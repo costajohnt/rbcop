@@ -318,6 +318,118 @@ pub fn argument_keyword(call: &CallNode, name: &str, t: f64) -> Option<String> {
 }
 
 
+/// Heredoc#range_including_heredoc: the node's whole lines (no final newline), down to the
+/// terminator of its last heredoc.
+pub fn range_including_heredoc(src: &crate::source::Source, node: &Node) -> (usize, usize) {
+    let (s, mut e) = helpers::node_types::range(node);
+    if let Some(&(_, he)) = helpers::rspec::heredoc_ends(node).iter().max_by_key(|(hs, _)| *hs) {
+        e = e.max(he);
+    }
+    helpers::whole_lines::range_by_whole_lines(src.text, s, e, false)
+}
+
+/// SwapRange#declaration: the whole lines of `range` (a node's), down to its last heredoc's
+/// terminator line, final newline included.
+pub fn declaration(src: &crate::source::Source, node: &Node, range: (usize, usize)) -> (usize, usize) {
+    let begin = helpers::whole_lines::range_by_whole_lines(src.text, range.0, range.1, false).0;
+    let mut line = src.line_of(range.1);
+    for (_, he) in helpers::rspec::heredoc_ends(node) {
+        line = line.max(src.line_of(he));
+    }
+    let ls = src.line_start(line);
+    (begin, helpers::whole_lines::range_by_whole_lines(src.text, ls, ls, true).1)
+}
+
+/// SwapRange#swap_range: move `current`'s declaration before `previous`'s.
+pub fn swap_range(c: &mut Corrector, src: &crate::source::Source, current: (usize, usize), previous: (usize, usize)) {
+    c.insert_before(previous.0, previous.1, &src.text[current.0..current.1]);
+    c.remove(current.0, current.1);
+}
+
+/// CompareOrder#correct_order?: alphabetical, or by the `Order` groups (`everything-else`,
+/// `/regexp/` and literal names) first.
+pub fn correct_order(cfg: &crate::config::CopConfig, previous: &str, current: &str) -> bool {
+    let order = match cfg.get("Order") {
+        Some(Value::Seq(items)) => items.iter().filter_map(Value::as_string).collect::<Vec<_>>(),
+        _ => return previous <= current,
+    };
+    let index = |field: &str| {
+        let mut everything_else = order.len();
+        for (i, item) in order.iter().enumerate() {
+            if item == "everything-else" {
+                everything_else = i;
+            } else if item.len() >= 2 && item.starts_with('/') && item.ends_with('/') {
+                if crate::config::value::ruby_regex(&item[1..item.len() - 1]).is_some_and(|r| r.is_match(field)) {
+                    return i;
+                }
+            } else if field == item {
+                return i;
+            }
+        }
+        everything_else
+    };
+    let (p, c) = (index(previous), index(current));
+    if p == c { previous <= current } else { p < c }
+}
+
+/// CommentsHelp#source_range_with_comment: from the newline before the line of the node's first
+/// associated comment (when above the node), else before the node's line, to the end of its last
+/// line.
+pub fn source_range_with_comment(src: &crate::source::Source, program: &Node, node: &Node) -> (usize, usize) {
+    let (s, e) = helpers::node_types::range(node);
+    let first = helpers::rspec::first_comment(src, program, s, e).filter(|&c| src.line_of(c) < src.line_of(s));
+    let begin = src.line_start(src.line_of(first.unwrap_or(s))).saturating_sub(1);
+    (begin, helpers::rspec::line_range(src, src.line_of(e)).1)
+}
+
+/// The parser `block` (BlockNode without numbered or `it` parameters, or a lambda literal) at
+/// `ancestors[i]`: its full range (the owning call's for a BlockNode) and the owner's method name.
+pub fn parser_block_at(ancestors: &[Node], i: usize) -> Option<((usize, usize), String)> {
+    let n = &ancestors[i];
+    if n.as_lambda_node().is_some() {
+        return Some((helpers::node_types::range(n), "lambda".into()));
+    }
+    if !n.as_block_node().is_some_and(|b| helpers::node_types::plain_block_params(b.parameters())) {
+        return None;
+    }
+    let owner = ancestors.get(i.checked_sub(1)?)?;
+    Some((helpers::node_types::range(owner), owner.as_call_node().map(|c| method_name(&c).to_string()).unwrap_or_default()))
+}
+
+/// The parser parent of a node whose ancestors are `ancestors`, when that parent is a `block`
+/// (the node is the block body's only statement): the block's range.
+pub fn parent_block(ancestors: &[Node]) -> Option<(usize, usize)> {
+    let mut i = ancestors.len().checked_sub(1)?;
+    if ancestors[i].as_statements_node().is_some_and(|s| s.body().len() == 1) {
+        i = i.checked_sub(1)?;
+    }
+    parser_block_at(ancestors, i).map(|(r, _)| r)
+}
+
+/// `node = node.parent if field_definition_with_body?(node.parent)`: the field's own block, or the
+/// `field` block whose body is this field alone. Returns the field node's range and name.
+pub fn field_node(cx: &Cx, call: &CallNode, name: String) -> ((usize, usize), String) {
+    let t = cx.src.target_ruby;
+    if call.block().and_then(|b| b.as_block_node()).is_some_and(|b| helpers::node_types::plain_block_params(b.parameters())) {
+        return (helpers::node_types::range(&call.as_node()), name);
+    }
+    let anc = cx.ancestors;
+    let mut i = anc.len();
+    if i > 0 && anc[i - 1].as_statements_node().is_some_and(|s| s.body().len() == 1) {
+        i -= 1;
+    }
+    if i >= 2
+        && let Some(b) = anc[i - 1].as_block_node()
+        && helpers::node_types::plain_block_params(b.parameters())
+        && let Some(owner) = anc[i - 2].as_call_node()
+        && let Some(owner_name) = field_name(&owner, t)
+    {
+        return (helpers::node_types::range(&anc[i - 2]), owner_name);
+    }
+    (send_range(call), name)
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;

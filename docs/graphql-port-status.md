@@ -1,7 +1,7 @@
 # rubocop-graphql port status
 
 Tracking issue #838. rubocop-graphql 1.9.0 is ported natively in four batches on the branch
-`feat/graphql-plugin`. The plugin is wired as a native plugin (vendored
+`feat/graphql-plugin`; all 32 cops are ported, and the FRESH gate is pending (below). The plugin is wired as a native plugin (vendored
 `config/plugins/rubocop-graphql.yml` and its MIT license, `NATIVE_PLUGINS`, registry.tsv,
 cop_docs.txt, `config/all-cops-graphql.yml`, `config/plugin-graphql.yml`, a `graphql` iteration in
 `scripts/check-plugins.sh`, the ci.yml `GEMS` pin) and the cops not ported yet go to the RuboCop
@@ -39,8 +39,7 @@ cops `src/cops` implements, so each batch extends the gate by landing its cops.
 - Field::CONFLICT_FIELD_NAMES includes `Object.instance_methods` as RuboCop loads it; the list in
   `graphql::CONFLICT_FIELD_NAMES` was dumped from RuboCop 1.92.2 with the plugin and matches the
   Object methods in helpers::nil_methods (Ruby 4.0).
-- README.md and docs/migration.md list the natively run plugins; the last batch adds
-  rubocop-graphql there.
+- README.md and docs/migration.md list rubocop-graphql among the natively run plugins (G4).
 
 ## Pending on the CI host (owner)
 
@@ -65,7 +64,7 @@ The FRESH remote gate has not run for any batch. Before it can, the CI host need
 | G1 | 12 | `graphql` (Field, Argument, Kwargs, Block, DescriptionMethod, SchemaMember body, SnakeCase) | ported |
 | G2 | 8 | `graphql::walk`, `class_full_name`, `block_owners`, `field_statement` | ported |
 | G3 | 7 | `graphql::schema_member_body`, `find_method_definition`, `resolver_method_name`, `is_conflict_field_name`, `is_sorbet_signature`, `left_siblings`, `argument_keyword` | ported |
-| G4 | 5 | | not started |
+| G4 | 5 | `graphql::range_including_heredoc`, `declaration`, `swap_range`, `correct_order`, `source_range_with_comment`, `parser_block_at`, `parent_block`, `field_node` | ported |
 
 ## Cops
 
@@ -98,8 +97,8 @@ The FRESH remote gate has not run for any batch. Before it can, the CI host need
 | GraphQL/NullabilityMismatch | G3 | no | 1 | ported |
 | GraphQL/UnnecessaryFieldAlias | G3 | yes | 1 | ported |
 | GraphQL/UselessMethodOption | G3 | no | 1 | ported |
-| GraphQL/FieldDefinitions | G4 | yes | 1 | fallback |
-| GraphQL/MultipleFieldDefinitions | G4 | yes | 1 | fallback |
-| GraphQL/OrderedArguments | G4 | yes | 1 | fallback |
-| GraphQL/OrderedFields | G4 | yes | 1 | fallback |
-| GraphQL/UnusedArgument | G4 | yes | 1 | fallback |
+| GraphQL/FieldDefinitions | G4 | yes | 1 | ported |
+| GraphQL/MultipleFieldDefinitions | G4 | yes | 1 | ported |
+| GraphQL/OrderedArguments | G4 | yes | 1 | ported |
+| GraphQL/OrderedFields | G4 | yes | 1 | ported |
+| GraphQL/UnusedArgument | G4 | yes | 1 | ported |

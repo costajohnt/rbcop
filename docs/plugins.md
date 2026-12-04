@@ -17,7 +17,7 @@ running the pinned plugin version below.
 | rubocop-sorbet | 0.17.2 | Sorbet | 63 of 63 (docs/sorbet-port-status.md) | #760 |
 | rubocop-packaging | 0.6.0 | Packaging | all 4 | |
 | rubocop-rake | 0.7.1 | Rake | all 5 | |
-| rubocop-graphql | 1.9.0 | GraphQL | 27 of 32 (docs/graphql-port-status.md) | #838 |
+| rubocop-graphql | 1.9.0 | GraphQL | all 32 (docs/graphql-port-status.md) | #838 |
 
 Each version is the newest release that supports RuboCop 1.92.2 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
