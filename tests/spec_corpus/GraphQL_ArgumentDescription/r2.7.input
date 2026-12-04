@@ -1,0 +1,230 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 97 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, "UUID of the user to ban", required: true
+end
+
+==> graphql/001/001.rb 122 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, "UUID of "                       "the user to ban", required: true
+end
+
+==> graphql/002/002.rb 100 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, "UUID of the #{role} to ban", required: true
+end
+
+==> graphql/003/003.rb 200 <==
+class UserType < BaseObject
+  field :things, String, null: true, description: "Things." do
+    argument :thing_id, ID, "The id of "                             "the thing.", required: false
+  end
+end
+
+==> graphql/004/004.rb 110 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, required: true, description: "UUID of the user to ban"
+end
+
+==> graphql/005/005.rb 121 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, required: true do
+    description "UUID of the user to ban"
+  end
+end
+
+==> graphql/006/006.rb 154 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, required: true do
+    description "UUID of the user to ban"
+    deprecation_reason "because"
+  end
+end
+
+==> graphql/007/007.rb 143 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, required: true do |argument|
+    argument.description = "UUID of the user to ban"
+  end
+end
+
+==> graphql/008/008.rb 141 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, required: true do |argument|
+    argument.description "UUID of the user to ban"
+  end
+end
+
+==> graphql/009/009.rb 70 <==
+class BanUser < BaseMutation
+  argument :uuid, ID, required: true
+end
+
+==> graphql/010/010.rb 125 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, "Size of avatar", required: true
+  end
+end
+
+==> graphql/011/011.rb 138 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, description: "Size of avatar", required: true
+  end
+end
+
+==> graphql/012/012.rb 153 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do
+      description "Size of avatar"
+    end
+  end
+end
+
+==> graphql/013/013.rb 175 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do |argument|
+      argument.description = "Size of avatar"
+    end
+  end
+end
+
+==> graphql/014/014.rb 173 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do |argument|
+      argument.description "Size of avatar"
+    end
+  end
+end
+
+==> graphql/015/015.rb 176 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do
+      description <<~EOT
+        Size of avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/016/016.rb 198 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do |argument|
+      argument.description = <<~EOT
+        Size of avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/017/017.rb 196 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do |argument|
+      argument.description <<~EOT
+        Size of avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/018/018.rb 192 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do
+      description <<~EOT
+        Size
+        of
+        avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/019/019.rb 214 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do |argument|
+      argument.description = <<~EOT
+        Size
+        of
+        avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/020/020.rb 212 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do |argument|
+      argument.description <<~EOT
+        Size
+        of
+        avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/021/021.rb 198 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do
+      description <<-EOT.strip
+        Size
+        of
+        avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/022/022.rb 220 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do |argument|
+      argument.description = <<-EOT.strip
+        Size
+        of
+        avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/023/023.rb 218 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true do |argument|
+      argument.description <<-EOT.strip
+        Size
+        of
+        avatar
+      EOT
+    end
+  end
+end
+
+==> graphql/024/024.rb 107 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, required: true
+  end
+end
+

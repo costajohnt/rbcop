@@ -1,4 +1,4 @@
-# Available cops (835) + config for <project>: 
+# Available cops (867) + config for <project>: 
 # Department 'Bundler' (7):
 Bundler/DuplicatedGem:
   Description: Checks for duplicate gem entries in Gemfile.
@@ -402,6 +402,230 @@ Gemspec/RubyVersionGlobalsUsage:
   VersionChanged: '1.40'
   Include:
   - "**/*.gemspec"
+
+# Department 'GraphQL' (32):
+GraphQL/ArgumentDescription:
+  Enabled: true
+  VersionAdded: 0.2.0
+  Description: Ensures all arguments have a description
+
+GraphQL/ArgumentName:
+  Enabled: true
+  VersionAdded: 0.2.0
+  Description: This cop checks whether argument names are snake_case
+
+GraphQL/ArgumentUniqueness:
+  Enabled: true
+  VersionAdded: 0.11.0
+  Description: This cop enforces arguments to be defined once per block
+
+GraphQL/ContextWriteInType:
+  Enabled: false
+  VersionAdded: 1.6.0
+  Description: Detects writes to context in GraphQL types, which mutates shared state
+  Include:
+  - "**/graphql/types/**/*"
+
+GraphQL/DefaultForOptionalArgument:
+  Enabled: true
+  VersionAdded: 1.8.0
+  Description: Optional arguments should have a default value in the resolver signature
+
+GraphQL/DisallowedTypes:
+  Enabled: false
+  VersionAdded: 1.8.0
+  Description: Flags field and argument types the project has decided not to expose
+  Types: {}
+
+GraphQL/ExtractInputType:
+  Enabled: true
+  VersionAdded: 0.2.0
+  Description: Suggests using input type instead of many arguments
+  MaxArguments: 2
+  Include:
+  - "**/graphql/mutations/**/*.rb"
+
+GraphQL/ExtractType:
+  Enabled: true
+  VersionAdded: 0.2.0
+  Description: Suggests extracting fields with common prefixes to the separate type
+  MaxFields: 2
+  Prefixes:
+  - is
+  - has
+  - with
+  - avg
+  - min
+  - max
+  Exclude:
+  - "<project>/**/graphql/mutations/**/*.rb"
+
+# Supports --autocorrect
+GraphQL/FieldDefinitions:
+  Enabled: true
+  VersionAdded: 0.1.0
+  Description: Checks consistency of field definitions
+  EnforcedStyle: group_definitions
+  SupportedStyles:
+  - group_definitions
+  - define_resolver_after_definition
+
+GraphQL/FieldDescription:
+  Enabled: true
+  VersionAdded: 0.1.0
+  Description: Ensures all fields have a description
+
+# Supports --autocorrect
+GraphQL/FieldHashKey:
+  Enabled: true
+  VersionAdded: 0.4.0
+  Description: Checks :hash_key option is used for appropriate fields
+
+# Supports --autocorrect
+GraphQL/FieldMethod:
+  Enabled: true
+  VersionAdded: 0.2.0
+  Description: Checks :method option is used for appropriate fields
+
+# Supports --autocorrect
+GraphQL/FieldName:
+  Enabled: true
+  VersionAdded: 0.2.0
+  Description: This cop checks whether field names are snake_case
+  SafeAutoCorrect: false
+
+GraphQL/FieldUniqueness:
+  Enabled: true
+  VersionAdded: 0.11.0
+  Description: This cop enforces fields to be defined once
+
+GraphQL/GraphqlName:
+  Enabled: true
+  VersionAdded: 1.0.0
+  Description: This cop check proper configuration of graphql_name
+  Include:
+  - "**/graphql/types/**/*"
+  - "**/graphql/mutations/**/*"
+  EnforcedStyle: only_override
+  SupportedStyles:
+  - required
+  - only_override
+
+GraphQL/LegacyDsl:
+  Enabled: true
+  VersionAdded: 0.9.0
+  Description: Checks that types are defined with class-based API
+
+GraphQL/MaxComplexitySchema:
+  Enabled: true
+  VersionAdded: 1.0.0
+  Description: Enforces max_complexity configuration in schema
+  Include:
+  - "**/graphql/**/*_schema.rb"
+
+GraphQL/MaxDepthSchema:
+  Enabled: true
+  VersionAdded: 1.0.0
+  Description: Enforces max_depth configuration in schema
+  Include:
+  - "**/graphql/**/*_schema.rb"
+
+GraphQL/MethodShadowedByResolverMethod:
+  Enabled: true
+  VersionAdded: 1.8.0
+  Description: Checks for method definitions shadowed by the field's effective resolver_method
+
+# Supports --autocorrect
+GraphQL/MultipleFieldDefinitions:
+  Enabled: true
+  VersionAdded: 0.15.0
+  Description: Ensures that fields with multiple definitions are grouped together
+
+GraphQL/NotAuthorizedNodeType:
+  Enabled: true
+  VersionAdded: 1.0.0
+  Description: Detects types that implement Node interface and not have `.authorized?`
+    check
+  Include:
+  - "**/graphql/types/**/*"
+  SafeBaseClasses: []
+
+GraphQL/NullabilityMismatch:
+  Enabled: true
+  VersionAdded: 1.8.0
+  Description: Detects a non-null field whose Sorbet resolver signature returns a nilable
+    type
+
+GraphQL/ObjectDescription:
+  Enabled: true
+  VersionAdded: 0.3.0
+  Description: Ensures all types have a description
+  IgnoreRootTypes: true
+  AdditionalTypeBases: []
+  AdditionalTypeBaseSuffixes: []
+  Exclude:
+  - "<project>/spec/**/*"
+  - "<project>/test/**/*"
+  - "<project>/**/*_schema.rb"
+  - "<project>/**/base_*.rb"
+  - "<project>/**/graphql/query_context.rb"
+
+# Supports --autocorrect
+GraphQL/OrderedArguments:
+  Enabled: true
+  VersionAdded: 0.7.0
+  Description: Arguments should be alphabetically sorted within groups
+  Order:
+
+# Supports --autocorrect
+GraphQL/OrderedFields:
+  Enabled: true
+  VersionAdded: 0.5.0
+  Description: Fields should be alphabetically sorted within groups
+  Groups: true
+  Order:
+
+# Supports --autocorrect
+GraphQL/PrepareMethod:
+  Enabled: true
+
+GraphQL/ResolverMethodLength:
+  Enabled: true
+  VersionAdded: 0.1.0
+  Description: Checks resolver methods are not too long
+  Max: 10
+  CountComments: false
+  ExcludedMethods: []
+  CountAsOne: []
+
+GraphQL/UnnecessaryArgumentCamelize:
+  Enabled: true
+  VersionAdded: 0.18.0
+  Description: Camelize isn't necessary if the argument name doesn't contain underscores
+
+# Supports --autocorrect
+GraphQL/UnnecessaryFieldAlias:
+  Enabled: true
+  VersionAdded: 0.18.0
+  Description: Field aliases should be different than their field names
+
+GraphQL/UnnecessaryFieldCamelize:
+  Enabled: true
+  VersionAdded: 0.18.0
+  Description: Camelize isn't necessary if the field name doesn't contain underscores
+
+# Supports --autocorrect
+GraphQL/UnusedArgument:
+  Enabled: true
+  VersionAdded: 0.12.0
+  Description: Arguments should either be listed explicitly or **rest should be in the
+    resolve signature
+
+GraphQL/UselessMethodOption:
+  Enabled: true
+  VersionAdded: 1.8.0
+  Description: 'Checks for resolver_method:/method: made ineffective by resolver:, or
+    method: shadowed by a same-named def'
 
 # Department 'Layout' (100):
 # Supports --autocorrect

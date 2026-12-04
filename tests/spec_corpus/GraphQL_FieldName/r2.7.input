@@ -1,0 +1,32 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+
+==> graphql/001/001.rb 127 <==
+class MyExtension < GraphQL::Schema::FieldExtension
+  def apply
+    field.argument(:width, Integer, required: false)
+  end
+end
+
+==> graphql/002/002.rb 53 <==
+class UserType < BaseType
+  field field: MyField
+end
+
+==> graphql/003/003.rb 69 <==
+class UserType < BaseType
+  field :firstName, String, null: true
+end
+

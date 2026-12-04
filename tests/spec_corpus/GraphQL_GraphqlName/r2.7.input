@@ -1,0 +1,53 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/types/000/000.rb 52 <==
+class UserType < BaseType
+  graphql_name 'User'
+end
+
+==> graphql/types/001/001.rb 30 <==
+class UserType < BaseType
+end
+
+==> graphql/types/002/002.rb 54 <==
+class UserType < BaseType
+  graphql_name 'Viewer'
+end
+
+==> graphql/types/003/003.rb 59 <==
+class Admin::UserType < BaseType
+  graphql_name 'User'
+end
+
+==> graphql/types/004/004.rb 61 <==
+class Admin::UserType < BaseType
+  graphql_name 'Viewer'
+end
+
+==> graphql/types/005/005.rb 44 <==
+class CreateUserMutation < BaseMutation
+end
+
+==> graphql/types/006/006.rb 80 <==
+class CreateUserMutation < BaseMutation
+  graphql_name 'CreateUserMutation'
+end
+
+==> graphql/types/007/007.rb 74 <==
+class User::CreateMutation < BaseMutation
+  graphql_name 'CreateUser'
+end
+
+==> graphql/types/008/008.rb 78 <==
+class User::CreateMutation < BaseMutation
+  graphql_name 'CreateMutation'
+end
+

@@ -1,0 +1,6 @@
+==> offenses exit=1 88 <==
+graphql/002/002.rb:2:3: C: GraphQL/UnnecessaryFieldCamelize: Unnecessary field camelize
+
+==> autocorrect exit=1 88 <==
+graphql/002/002.rb:2:3: C: GraphQL/UnnecessaryFieldCamelize: Unnecessary field camelize
+

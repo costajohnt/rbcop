@@ -1,0 +1,101 @@
+# rubocop-graphql port status
+
+Tracking issue #838. rubocop-graphql 1.9.0 is ported natively in four batches on the branch
+`feat/graphql-plugin`. The plugin is wired as a native plugin (vendored
+`config/plugins/rubocop-graphql.yml` and its MIT license, `NATIVE_PLUGINS`, registry.tsv,
+cop_docs.txt, `config/all-cops-graphql.yml`, `config/plugin-graphql.yml`, a `graphql` iteration in
+`scripts/check-plugins.sh`, the ci.yml `GEMS` pin) and the cops not ported yet go to the RuboCop
+fallback like any unimplemented cop (`src/fallback.rs`). `scripts/check-plugins.sh` checks only the
+cops `src/cops` implements, so each batch extends the gate by landing its cops.
+
+## Per batch
+
+1. Port the batch's cops into `src/cops/graphql/` (Ruby source: the gem's
+   `lib/rubocop/cop/graphql/` and `lib/rubocop/graphql/`). Shared code goes in
+   `src/helpers/graphql.rs`; a helper belongs to the batch that writes it, and later batches reuse
+   or extend it.
+2. Spec corpus: record the gem's specs at v1.9.0 into a scratch tree
+   (`git clone --depth 1 --branch v1.9.0 https://github.com/DmitryTsepelev/rubocop-graphql`, then
+   `PLUGIN=rubocop-graphql scripts/record-spec-corpus.sh <clone>`; the gem is tested with RSpec, so
+   scripts/extract_cold_corpus.rb reads its specs) and commit only the `tests/spec_corpus/GraphQL_<Cop>/`
+   directories of the batch's cops. Every committed variant is checked, so directories of unported
+   cops stay out.
+3. `SPEC_CORPUS_ONLY=GraphQL_ cargo test --release --test spec_corpus`, a scratch comparison with
+   RuboCop 1.92.2 and rubocop-graphql 1.9.0 on hand-written files for each cop, then the FRESH remote
+   gate: its check-plugins graphql iteration must show the batch's cops and `diff 0` on every corpus.
+4. Update the tables below and the docs/plugins.md row.
+
+## Notes for every batch
+
+- The department's default `Include` is `**/graphql/**/*` (and narrower per cop), so on the corpora
+  only paths with a `graphql` directory are inspected; graphql-ruby (corpus2) is the corpus where
+  the cops fire, and check-plugins adds it to the `-A` pass for this plugin.
+- GraphQL/PrepareMethod has no default.yml entry; it is registered from registry.tsv
+  (`cop_registry::register_plugin`), and the spec corpus has nothing for it (the recorder reads cop
+  names from default.yml), so it is checked against RuboCop on scratch files and a scenario.
+- The gem's specs live under `spec/rubocop/cop/graphql/`; the extractor maps the `GraphQL`
+  department to that directory.
+- README.md and docs/migration.md list the natively run plugins; the last batch adds
+  rubocop-graphql there.
+
+## Pending on the CI host (owner)
+
+The FRESH remote gate has not run for any batch. Before it can, the CI host needs:
+
+1. rubocop-graphql 1.9.0 installed beside the other plugin pins in `~/rubocop-1.92.2`
+   (`gem install --no-document --ignore-dependencies rubocop-graphql -v 1.9.0` into that gem home;
+   its runtime dependencies, rubocop and lint_roller, are already there). Every script that sources
+   `scripts/rubocop.sh` compares `rubocop -V` with the docs/plugins.md table, so until the gem is
+   installed those scripts stop on the CI host.
+2. The oracle set `oracle-graphql`, next to `$RBCOP_ORACLE` like the other plugin sets:
+   `CONFIG=$PWD/config/all-cops-graphql.yml scripts/oracle.sh $RBCOP_CORPUS/<c> $ORACLES/oracle-graphql/<c>.txt`
+   for the nine corpora and the corpus2 projects. `scripts/check-plugins.sh` exits at the graphql
+   iteration while that directory is missing.
+3. Then the FRESH gate (`scripts/ci.sh` with the corpus tier), whose check-plugins graphql iteration
+   must print `diff 0` for the ported cops on every corpus.
+
+## Batches
+
+| Batch | Cops | Helpers it owns | Status |
+|---|---:|---|---|
+| G1 | 12 | `graphql` (Field, Argument, Kwargs, Block, DescriptionMethod, SchemaMember body, SnakeCase) | ported |
+| G2 | 8 | | not started |
+| G3 | 7 | | not started |
+| G4 | 5 | | not started |
+
+## Cops
+
+| Cop | Batch | Correctable | Spec corpus variants | Status |
+|---|---|---|---:|---|
+| GraphQL/ArgumentDescription | G1 | no | 1 | ported |
+| GraphQL/ArgumentName | G1 | no | 1 | ported |
+| GraphQL/ContextWriteInType | G1 | no | 1 | ported |
+| GraphQL/ExtractInputType | G1 | no | 1 | ported |
+| GraphQL/FieldDescription | G1 | no | 1 | ported |
+| GraphQL/FieldName | G1 | yes | 1 | ported |
+| GraphQL/GraphqlName | G1 | no | 1 | ported |
+| GraphQL/LegacyDsl | G1 | no | 1 | ported |
+| GraphQL/MaxComplexitySchema | G1 | no | 1 | ported |
+| GraphQL/MaxDepthSchema | G1 | no | 1 | ported |
+| GraphQL/UnnecessaryArgumentCamelize | G1 | no | 1 | ported |
+| GraphQL/UnnecessaryFieldCamelize | G1 | no | 1 | ported |
+| GraphQL/ArgumentUniqueness | G2 | no | 1 | fallback |
+| GraphQL/DisallowedTypes | G2 | no | 8 | fallback |
+| GraphQL/ExtractType | G2 | no | 1 | fallback |
+| GraphQL/FieldUniqueness | G2 | no | 1 | fallback |
+| GraphQL/NotAuthorizedNodeType | G2 | no | 1 | fallback |
+| GraphQL/ObjectDescription | G2 | no | 4 | fallback |
+| GraphQL/PrepareMethod | G2 | yes | 0 | fallback |
+| GraphQL/ResolverMethodLength | G2 | no | 1 | fallback |
+| GraphQL/DefaultForOptionalArgument | G3 | no | 1 | fallback |
+| GraphQL/FieldHashKey | G3 | yes | 1 | fallback |
+| GraphQL/FieldMethod | G3 | yes | 1 | fallback |
+| GraphQL/MethodShadowedByResolverMethod | G3 | no | 1 | fallback |
+| GraphQL/NullabilityMismatch | G3 | no | 1 | fallback |
+| GraphQL/UnnecessaryFieldAlias | G3 | yes | 1 | fallback |
+| GraphQL/UselessMethodOption | G3 | no | 1 | fallback |
+| GraphQL/FieldDefinitions | G4 | yes | 1 | fallback |
+| GraphQL/MultipleFieldDefinitions | G4 | yes | 1 | fallback |
+| GraphQL/OrderedArguments | G4 | yes | 1 | fallback |
+| GraphQL/OrderedFields | G4 | yes | 1 | fallback |
+| GraphQL/UnusedArgument | G4 | yes | 1 | fallback |

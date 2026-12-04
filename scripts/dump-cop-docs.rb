@@ -11,7 +11,7 @@
 require 'rubocop'
 %w[rubocop-performance rubocop-rails rubocop-minitest rubocop-rspec rubocop-rspec_rails
    rubocop-factory_bot rubocop-capybara rubocop-thread_safety rubocop-sorbet
-   rubocop-packaging rubocop-rake].each { |gem| require gem }
+   rubocop-packaging rubocop-rake rubocop-graphql].each { |gem| require gem }
 
 RuboCop::Cop::Registry.global.sort_by(&:cop_name).each do |cop|
   sections = RuboCop::Cop::CopDocumentation.new(cop).sections

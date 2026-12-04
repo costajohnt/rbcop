@@ -482,8 +482,8 @@ cops.each do |cop|
   dept, _, name = cop.rpartition("/")
   underscore = ->(s) { s.gsub(/([A-Z]+)([A-Z][a-z])/, '\1_\2').gsub(/([a-z\d])([A-Z])/, '\1_\2').downcase }
   snake = underscore.call(name)
-  # Plugin departments: RSpecRails -> rspec_rails, Capybara/RSpec -> capybara/rspec.
-  dept_dir = dept.split("/").map { |d| underscore.call(d.sub("RSpec", "Rspec")) }.join("/")
+  # Plugin departments: RSpecRails -> rspec_rails, Capybara/RSpec -> capybara/rspec, GraphQL -> graphql.
+  dept_dir = dept.split("/").map { |d| underscore.call(d.sub("RSpec", "Rspec").sub("GraphQL", "Graphql")) }.join("/")
   spec = File.join(spec_root, dept_dir, "#{snake}_spec.rb")
   # Some cops split their spec (conditional_assignment_assign_in_condition_spec.rb, ...).
   specs = File.exist?(spec) ? [spec] : Dir[File.join(spec_root, dept_dir, "#{snake}_*_spec.rb")].sort

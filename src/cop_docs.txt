@@ -1531,6 +1531,894 @@ L   # good
 L   Gem::Specification.new do |spec|
 L     spec.add_dependency 'gem_a'
 L   end
+C GraphQL/ArgumentDescription
+S Details
+L  This cop checks if each field has a description.
+S Example
+L   # good
+L 
+L   class BanUser < BaseMutation
+L     argument :uuid, ID, required: true, description: "UUID of the user to ban"
+L   end
+L 
+L   # bad
+L 
+L   class BanUser < BaseMutation
+L     argument :uuid, ID, required: true
+L   end
+C GraphQL/ArgumentName
+S Details
+L  This cop checks whether field names are snake_case.
+S Example
+L   # good
+L 
+L   class BanUser < BaseMutation
+L     argument :user_id, ID, required: true
+L   end
+L 
+L   # bad
+L 
+L   class BanUser < BaseMutation
+L     argument :userId, ID, required: true
+L   end
+C GraphQL/ArgumentUniqueness
+S Details
+L  This cop detects duplicate argument definitions
+S Example
+L   # good
+L 
+L   class BanUser < BaseMutation
+L     argument :user_id, ID, required: true
+L   end
+L 
+L   # bad
+L 
+L   class BanUser < BaseMutation
+L     argument :user_id, ID, required: true
+L     argument :user_id, ID, required: true
+L   end
+C GraphQL/ContextWriteInType
+S Details
+L Detects writes to the `context` object within GraphQL types.
+L Writing to `context` mutates shared state across the query execution,
+L which can lead to unexpected behavior and makes code harder to reason about.
+L 
+L This cop is disabled by default.
+S Example
+L   # bad
+L   class UserType < BaseType
+L     field :name, String, null: false
+L 
+L     def name
+L       context[:current_user] = object.user
+L       object.name
+L     end
+L   end
+L 
+L   # bad
+L   class UserType < BaseType
+L     field :name, String, null: false
+L 
+L     def name
+L       context.merge!(current_user: object.user)
+L       object.name
+L     end
+L   end
+L 
+L   # good
+L   class UserType < BaseType
+L     field :name, String, null: false
+L 
+L     def name
+L       viewer = context[:current_user]
+L       object.name
+L     end
+L   end
+C GraphQL/DefaultForOptionalArgument
+S Details
+L Optional arguments should have a default value in the resolver signature.
+L 
+L When the client omits an argument declared `required: false`, graphql-ruby leaves it
+L out of the keyword arguments entirely, so a required keyword raises
+L `ArgumentError: missing keyword`. Giving the keyword a default value is what makes the
+L argument actually optional at runtime.
+L 
+L Arguments declared with a `default_value:` are always passed, so they are not reported.
+L Neither is `required: :nullable`, which still demands the argument be present.
+L 
+L Both class-level arguments (checked against `#resolve` and `#authorized?`) and
+L arguments defined inside a field block (checked against that field's resolver method)
+L are covered.
+S Example
+L   # bad
+L 
+L   class SomeResolver < Resolvers::Base
+L     argument :name, String, required: false
+L 
+L     def resolve(name:); end
+L   end
+L 
+L   # good
+L 
+L   class SomeResolver < Resolvers::Base
+L     argument :name, String, required: false
+L 
+L     def resolve(name: nil); end
+L   end
+L 
+L   # good - a default value means the keyword is always passed
+L 
+L   class SomeResolver < Resolvers::Base
+L     argument :name, String, required: false, default_value: "anonymous"
+L 
+L     def resolve(name:); end
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseObject
+L     field :posts, [PostType], null: false do
+L       argument :limit, Integer, required: false
+L     end
+L 
+L     def posts(limit:); end
+L   end
+L 
+L   # good
+L 
+L   class UserType < BaseObject
+L     field :posts, [PostType], null: false do
+L       argument :limit, Integer, required: false
+L     end
+L 
+L     def posts(limit: 10); end
+L   end
+C GraphQL/DisallowedTypes
+S Details
+L Flags field and argument types the project has decided not to expose, with a message
+L explaining what to use instead.
+L 
+L Every schema accumulates types that are still resolvable but shouldn't be reached for
+L in new code: a scalar kept alive only for backwards compatibility, a type that predates
+L a better one, or a builtin whose semantics don't fit the domain -- `Float` for money,
+L say, where the serialization loses precision. The convention is usually documented and
+L then re-litigated in review; this makes it fail the build instead.
+L 
+L Nothing is disallowed by default: the cop is inert until `Types` is configured.
+L 
+L A configured name matches the written constant exactly, or as a trailing segment of it,
+L so `Float` covers `Float`, `Types::Float` and `GraphQL::Types::Float`. Configure
+L `GraphQL::Types::Float` instead to match only the fully qualified form.
+L 
+L List types are unwrapped, so `[Float]` and `[Float, null: true]` are flagged too, and
+L both the positional type and the `type:` keyword are checked.
+S Example: Types: {'Float' => 'Use Types::Decimal, which serializes as a string.'}
+L   # bad
+L   field :amount, Float, null: false
+L   argument :amount, Float, required: true
+L   field :amounts, [Float], null: false
+L   field :amount, type: Float, null: false
+L 
+L   # good
+L   field :amount, Types::Decimal, null: false
+L   argument :amount, Types::Decimal, required: true
+S Example: Types: {'Types::LegacyDate' => 'Use GraphQL::Types::ISO8601Date.'}
+L   # bad
+L   field :starts_on, Types::LegacyDate, null: false
+L 
+L   # good
+L   field :starts_on, GraphQL::Types::ISO8601Date, null: false
+C GraphQL/FieldDefinitions
+S Details
+L Checks consistency of field definitions
+L 
+L EnforcedStyle supports two modes:
+L 
+L `group_definitions` : all field definitions should be grouped together.
+L 
+L `define_resolver_after_definition` : if resolver method exists it should
+L be defined right after the field definition.
+S Example: EnforcedStyle: group_definitions (default)
+L   # good
+L 
+L   class UserType < BaseType
+L     field :first_name, String, null: true
+L     field :last_name, String, null: true
+L 
+L     def first_name
+L       object.contact_data.first_name
+L     end
+L 
+L     def last_name
+L       object.contact_data.last_name
+L     end
+L   end
+S Example: EnforcedStyle: define_resolver_after_definition
+L   # good
+L 
+L   class UserType < BaseType
+L     field :first_name, String, null: true
+L 
+L     def first_name
+L       object.contact_data.first_name
+L     end
+L 
+L     field :last_name, String, null: true
+L 
+L     def last_name
+L       object.contact_data.last_name
+L     end
+L   end
+C GraphQL/FieldDescription
+S Details
+L  This cop checks if each field has a description.
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     field :name, String, "Name of the user", null: true
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     field :name, String, null: true
+L   end
+L 
+L Fields built from a resolver, mutation or subscription class are not
+L flagged: graphql-ruby takes their description from that class.
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     field :posts, resolver: PostsResolver
+L   end
+C GraphQL/FieldHashKey
+S Details
+L  This cop prevents defining unnecessary resolver methods in cases
+L  when :hash_key option can be used
+S Example
+L   # good
+L 
+L   class Types::UserType < Types::BaseObject
+L     field :phone, String, null: true, hash_key: :home_phone
+L   end
+L 
+L   # bad
+L 
+L   class Types::UserType < Types::BaseObject
+L     field :phone, String, null: true
+L 
+L     def phone
+L       object[:home_phone]
+L     end
+L   end
+C GraphQL/FieldMethod
+S Details
+L  This cop prevents defining unnecessary resolver methods in cases
+L  when :method option can be used
+S Example
+L   # good
+L 
+L   class Types::UserType < Types::BaseObject
+L     field :phone, String, null: true, method: :home_phone
+L   end
+L 
+L   # bad
+L 
+L   class Types::UserType < Types::BaseObject
+L     field :phone, String, null: true
+L 
+L     def phone
+L       object.home_phone
+L     end
+L   end
+C GraphQL/FieldName
+S Details
+L  This cop checks whether field names are snake_case.
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     field :first_name, String, null: true
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     field :firstName, String, null: true
+L   end
+C GraphQL/FieldUniqueness
+S Details
+L Detects duplicate field definitions within
+L the same type
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     field :name, String, null: true
+L     field :phone, String, null: true do
+L       argument :something, String, required: false
+L     end
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     field :name, String, null: true
+L     field :phone, String, null: true
+L     field :phone, String, null: true do
+L       argument :something, String, required: false
+L     end
+L   end
+C GraphQL/GraphqlName
+S Details
+L Checks consistency of graphql_name usage
+L 
+L EnforcedStyle supports two modes:
+L 
+L `only_override` : types and mutations should have graphql_name configured only if it's
+L  different from the default name
+L 
+L `required` : all types and mutations should have graphql_name configured
+S Example: EnforcedStyle: only_override (default)
+L   # good
+L 
+L   class UserType < BaseType
+L     graphql_name 'Viewer'
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     graphql_name 'User'
+L   end
+S Example: EnforcedStyle: required
+L   # good
+L 
+L   class UserType < BaseType
+L     graphql_name 'User'
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L   end
+C GraphQL/MaxComplexitySchema
+S Details
+L Detects missing max_complexity configuration in schema files
+S Example
+L   # good
+L 
+L   class AppSchema < BaseSchema
+L     max_complexity 42
+L   end
+C GraphQL/MaxDepthSchema
+S Details
+L Detects missing max_depth configuration in schema files
+S Example
+L   # good
+L 
+L   class AppSchema < BaseSchema
+L     max_depth 42
+L   end
+C GraphQL/MethodShadowedByResolverMethod
+S Details
+L  This cop detects method definitions that are never called because
+L  the field's effective `resolver_method` points somewhere else.
+L 
+L  graphql-ruby only ever calls a single method on the type instance:
+L  the field's `resolver_method` (which is the resolver class's own
+L  method when `resolver:` is set, the explicit `resolver_method:`
+L  value when given, or the field name otherwise). Any other
+L  same-named method left on the type is unreachable:
+L 
+L  - When `resolver:` is set, the resolver class handles resolution
+L    entirely, so neither the field name, `resolver_method:`, nor
+L    `method:` (if also given) is ever dispatched to a method on the type.
+L  - When only `resolver_method:` is set, that name is the one
+L    actually called -- a leftover method matching the plain field
+L    name is never reached.
+S Example
+L   # good
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, resolver: Resolvers::AuthorResolver
+L   end
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, String, null: true, resolver_method: :fetch_author
+L 
+L     def fetch_author
+L       object.author
+L     end
+L   end
+L 
+L   # bad
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, resolver: Resolvers::AuthorResolver
+L 
+L     def author
+L       object.author
+L     end
+L   end
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, String, null: true, resolver_method: :fetch_author
+L 
+L     def author
+L       object.author
+L     end
+L 
+L     def fetch_author
+L       object.author
+L     end
+L   end
+C GraphQL/MultipleFieldDefinitions
+S Details
+L Checks whether fields with multiple definitions are grouped together.
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     field :first_name, String, null: true
+L     field :first_name, Name, null: true
+L 
+L     def first_name
+L       object.contact_data.first_name
+L     end
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     field :first_name, String, null: true
+L 
+L     def first_name
+L       object.contact_data.first_name
+L     end
+L     field :first_name, Name, null: true
+L   end
+C GraphQL/NotAuthorizedNodeType
+S Details
+L Detects types that implement Node interface and not have `.authorized?` check.
+L Such types can be fetched by ID and therefore should have type level check to
+L avoid accidental information exposure.
+L 
+L If `.authorized?` is defined in a parent class, you can add parent to the "SafeBaseClasses"
+L to avoid offenses in children.
+L 
+L This cop also checks the `can_can_action` or `pundit_role` methods that
+L can be used as part of the Ruby GraphQL Pro.
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     implements GraphQL::Types::Relay::Node
+L 
+L     field :uuid, ID, null: false
+L 
+L     def self.authorized?(object, context)
+L       super && object.owner == context[:viewer]
+L     end
+L   end
+L 
+L   # good
+L 
+L   class UserType < BaseType
+L     implements GraphQL::Types::Relay::Node
+L 
+L     field :uuid, ID, null: false
+L 
+L     class << self
+L       def authorized?(object, context)
+L         super && object.owner == context[:viewer]
+L       end
+L     end
+L   end
+L 
+L   # good
+L 
+L   class UserType < BaseType
+L     implements GraphQL::Types::Relay::Node
+L 
+L     pundit_role :staff
+L 
+L     field :uuid, ID, null: false
+L   end
+L 
+L   # good
+L 
+L   class UserType < BaseType
+L     implements GraphQL::Types::Relay::Node
+L 
+L     can_can_action :staff
+L 
+L     field :uuid, ID, null: false
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     implements GraphQL::Types::Relay::Node
+L 
+L     field :uuid, ID, null: false
+L   end
+C GraphQL/NullabilityMismatch
+S Details
+L A non-null field should not have a resolver whose Sorbet signature returns a nilable
+L type. The two disagree: the schema promises a value, the signature admits `nil`, and
+L graphql-ruby raises an invalid-null error for every object that resolves to `nil`.
+L 
+L Sorbet cannot catch this, because the field declaration is not part of the signature.
+L Only the crashing direction is reported: a nullable field with a non-nilable resolver
+L is merely imprecise, not broken.
+L 
+L Codebases without Sorbet signatures never trigger this cop.
+S Example
+L   # bad
+L 
+L   class UserType < BaseObject
+L     field :name, String, null: false
+L 
+L     sig { override.returns(T.nilable(String)) }
+L     def name
+L       object.name
+L     end
+L   end
+L 
+L   # good - the schema admits what the resolver may return
+L 
+L   class UserType < BaseObject
+L     field :name, String, null: true
+L 
+L     sig { override.returns(T.nilable(String)) }
+L     def name
+L       object.name
+L     end
+L   end
+L 
+L   # good - the resolver guarantees what the schema promises
+L 
+L   class UserType < BaseObject
+L     field :name, String, null: false
+L 
+L     sig { override.returns(String) }
+L     def name
+L       object.name || "anonymous"
+L     end
+L   end
+C GraphQL/ObjectDescription
+S Details
+L  This cop checks if a type (object, input, interface, scalar, union,
+L  mutation, subscription, and resolver) has a description.
+L 
+L  Only classes that actually declare a GraphQL type are checked: those whose
+L  superclass resolves to a GraphQL base (`Object`, `InputObject`, `Union`,
+L  `Enum`, `Scalar`, or anything ending in `Mutation`, `Subscription` or
+L  `Resolver`), plus modules that `include` an `*Interface` base. Plain Ruby
+L  classes that happen to live alongside types - error classes, analyzers,
+L  validators, loaders, generators - are skipped, so they no longer need to be
+L  silenced one by one.
+L 
+L  Two kinds of real type declarations are also skipped, because neither
+L  surfaces a description in the schema: abstract `Base*` types that other
+L  types inherit from, and (unless `IgnoreRootTypes` is disabled) the root
+L  operation types `Query`, `Mutation` and `Subscription`.
+S Example
+L   # good
+L 
+L   class Types::UserType < Types::BaseObject
+L     description "Represents application user"
+L     # ...
+L   end
+L 
+L   # bad
+L 
+L   class Types::UserType < Types::BaseObject
+L     # ...
+L   end
+S Example
+L   # good - not a GraphQL type, so no description is expected
+L 
+L   class TrackingInfoNotAvailable < StandardError; end
+L   class UserLoader < GraphQL::Batch::Loader; end
+S Example
+L   # good - abstract base and root operation types carry no description
+L 
+L   class Types::BaseObject < GraphQL::Schema::Object; end
+L   class Types::Query < Types::BaseObject; end
+S Example: AdditionalTypeBases: [] (default)
+L   # good - `ApplicationType` is not a recognized GraphQL base, so this
+L   # class is not checked
+L 
+L   class Types::UserType < ApplicationType
+L   end
+S Example: AdditionalTypeBases: ['ApplicationType']
+L   # bad - `ApplicationType` is now treated as a GraphQL base
+L 
+L   class Types::UserType < ApplicationType
+L   end
+S Example: AdditionalTypeBaseSuffixes: [] (default)
+L   # good - only `Object` exactly, or with a `Base` prefix, is a recognized
+L   # object base, so a plain Ruby `ValueObject` is not mistaken for one
+L 
+L   class Money < ValueObject
+L   end
+S Example: AdditionalTypeBaseSuffixes: ['Object']
+L   # bad - every base whose name ends in `Object` is now treated as a GraphQL
+L   # base, which suits an app whose bases carry a domain prefix
+L 
+L   class Types::UserType < PermissionedObject
+L   end
+C GraphQL/OrderedArguments
+S Details
+L Arguments should be alphabetically sorted within groups.
+S Example
+L   # good
+L 
+L   class UpdateProfile < BaseMutation
+L     argument :email, String, required: false
+L     argument :name, String, required: false
+L   end
+L 
+L   # good
+L 
+L   class UpdateProfile < BaseMutation
+L     argument :uuid, ID, required: true
+L 
+L     argument :email, String, required: false
+L     argument :name, String, required: false
+L   end
+L 
+L   # good
+L 
+L   class UserType < BaseType
+L     field :posts, PostType do
+L       argument :created_after, ISO8601DateTime, required: false
+L       argument :created_before, ISO8601DateTime, required: false
+L     end
+L   end
+L 
+L   # bad
+L 
+L   class UpdateProfile < BaseMutation
+L     argument :uuid, ID, required: true
+L     argument :name, String, required: false
+L     argument :email, String, required: false
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     field :posts, PostType do
+L       argument :created_before, ISO8601DateTime, required: false
+L       argument :created_after, ISO8601DateTime, required: false
+L     end
+L   end
+C GraphQL/OrderedFields
+S Details
+L Fields should be alphabetically sorted within groups.
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     field :name, String, null: true
+L     field :phone, String, null: true do
+L       argument :something, String, required: false
+L     end
+L   end
+L 
+L   # good
+L 
+L   class UserType < BaseType
+L     field :phone, String, null: true
+L 
+L     field :name, String, null: true
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     field :phone, String, null: true
+L     field :name, String, null: true
+L   end
+C GraphQL/PrepareMethod
+S Details
+L Checks that GraphQL Argument definitions prepare arguments use String or constants
+L instead of `prepare: CONST_REF`
+L This allows better Sorbet typing.
+L 
+L Preference is given to an input object declaring a `def prepare(...); end` method
+S Example
+L   # bad
+L   PREPARE = ->(input, context) { ... }
+L 
+L   argument :input, prepare: PREPARE
+L 
+L   # good
+L   def input_prepare(input); ...; end
+L 
+L   argument :input, prepare: :input_prepare
+C GraphQL/ResolverMethodLength
+S Details
+L Checks if the length of a resolver method exceeds some maximum value.
+L Comment lines can optionally be ignored.
+L 
+L The maximum allowed length is configurable using the Max option.
+C GraphQL/UnnecessaryArgumentCamelize
+S Details
+L  This cop checks if each argument has an unnecessary camelize.
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     field :name, String, "Name of the user", null: true do
+L       argument :filter, String, required: false
+L     end
+L   end
+L 
+L   # good
+L 
+L   class UserType < BaseType
+L     argument :filter, String, required: false
+L   end
+L 
+L   # good
+L 
+L   class UserType < BaseType
+L     argument :email_filter, String, required: false, camelize: true
+L   end
+L 
+L  # bad
+L 
+L   class UserType < BaseType
+L     argument :filter, String, required: false, camelize: false
+L   end
+L 
+L  # bad
+L 
+L   class UserType < BaseType
+L     field :name, String, "Name of the user", null: true do
+L       argument :filter, String, required: false, camelize: false
+L     end
+L   end
+C GraphQL/UnnecessaryFieldAlias
+S Details
+L  This cop prevents defining an unnecessary alias, method, or resolver_method.
+S Example
+L   # good
+L 
+L   field :name, String, "Name of the user", null: true, alias: :real_name
+L   field :name, String, "Name of the user", null: true, method: :real_name
+L   field :name, String, "Name of the user", null: true, resolver_method: :real_name
+L   field :name, String, "Name of the user", null: true, hash_key: :real_name
+L 
+L   # bad
+L 
+L   field :name, "Name of the user" String, null: true, alias: :name
+L   field :name, String, "Name of the user", null: true, method: :name
+L   field :name, String, "Name of the user", null: true, resolver_method: :name
+L   field :name, String, "Name of the user", null: true, hash_key: :name
+C GraphQL/UnnecessaryFieldCamelize
+S Details
+L  This cop checks if each field has an unnecessary camelize.
+S Example
+L   # good
+L 
+L   class UserType < BaseType
+L     field :name, String, "Name of the user", null: true
+L   end
+L 
+L   # bad
+L 
+L   class UserType < BaseType
+L     field :name, "Name of the user", String, null: true, camelize: true
+L   end
+C GraphQL/UnusedArgument
+S Details
+L Arguments should either be listed explicitly or **rest should be in the resolve signature
+L (and similar methods, such as #authorized?).
+S Example
+L   # good
+L 
+L   class SomeResolver < Resolvers::Base
+L     argument :arg1, String, required: true
+L     argument :user_id, String, required: true, loads: Types::UserType
+L     argument :post_id, String, loads: Types::PostType, as: :article
+L     argument :comment_ids, String, loads: Types::CommentType
+L 
+L     def authorized?(arg1:, user:, article:, comments:); end
+L     def resolve(arg1:, user:, article:, comments:); end
+L   end
+L 
+L   # good
+L 
+L   class SomeResolver < Resolvers::Base
+L     argument :arg1, String, required: true
+L     argument :user_id, String, required: true, loads: Types::UserType
+L     argument :comment_ids, String, loads: Types::CommentType
+L 
+L     def resolve(arg1:, **rest); end
+L   end
+L 
+L   # good
+L 
+L   class SomeResolver < Resolvers::Base
+L     type SomeType, null: false
+L 
+L     argument :arg1, String, required: true
+L     argument :arg2, String, required: true
+L 
+L     def resolve(args); end
+L   end
+L 
+L   # bad
+L 
+L   class SomeResolver < Resolvers::Base
+L     type SomeType, null: false
+L 
+L     argument :arg1, String, required: true
+L     argument :arg2, String, required: true
+L 
+L     def authorized?; end
+L     def resolve(arg1:); end
+L   end
+L 
+L   # bad
+L 
+L   class SomeResolver < Resolvers::Base
+L     type SomeType, null: false
+L 
+L     argument :arg1, String, required: true
+L     argument :arg2, String, required: true
+L 
+L     def resolve; end
+L   end
+C GraphQL/UselessMethodOption
+S Details
+L  This cop detects `resolver_method:` or `method:` options that have no
+L  effect, either because:
+L 
+L  - the same field also sets `resolver:` -- graphql-ruby always calls
+L    the resolver class's own resolver_method once `resolver:` is set,
+L    silently ignoring both `resolver_method:` and `method:` regardless
+L    of whether a method by either name exists; or
+L  - a method matching the field's own plain name is also defined on the
+L    type -- that method is checked (and wins) before `method:` is ever
+L    considered, since `method:` is only consulted as a fallback when no
+L    such method exists. This only applies to `method:`: `resolver_method:`
+L    redirects which name is checked instead of competing with it, so it
+L    can't be shadowed by a same-named `def` the way `method:` can.
+S Example
+L   # good
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, resolver: Resolvers::AuthorResolver
+L   end
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, String, null: true, method: :ghostwriter
+L   end
+L 
+L   # bad
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, resolver: Resolvers::AuthorResolver, resolver_method: :fetch_author
+L   end
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, resolver: Resolvers::AuthorResolver, method: :ghostwriter
+L   end
+L 
+L   class Types::PostType < Types::BaseObject
+L     field :author, String, null: true, method: :ghostwriter
+L 
+L     def author
+L       object.author
+L     end
+L   end
 C Layout/AccessModifierIndentation
 S Details
 L Bare access modifiers (those not applying to specific methods) should be

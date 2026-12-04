@@ -109,6 +109,14 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         default_yml: include_str!("../../config/plugins/rubocop-rake.yml"),
         obsoletion: None,
     },
+    NativePlugin {
+        gem: "rubocop-graphql",
+        version: "1.9.0",
+        plugin_class: "RuboCop::GraphQL::Plugin",
+        departments: &["GraphQL"],
+        default_yml: include_str!("../../config/plugins/rubocop-graphql.yml"),
+        obsoletion: None,
+    },
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
