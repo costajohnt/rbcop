@@ -1,0 +1,68 @@
+==> offenses exit=1 1273 <==
+graphql/000/000.rb:3:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `alpha`.
+graphql/001/001.rb:4:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `zelda` should appear before `created_at`.
+graphql/002/002.rb:3:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `created_at` should appear before `updated_at`.
+graphql/002/002.rb:4:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `deleted_at` should appear before `created_at`.
+graphql/002/002.rb:6:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `link` should appear before `zelda`.
+graphql/002/002.rb:7:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `link`.
+graphql/002/002.rb:9:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `org_id`.
+
+==> autocorrect exit=0 5762 <==
+graphql/000/000.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `alpha`.
+graphql/001/001.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `zelda` should appear before `created_at`.
+graphql/002/002.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `created_at` should appear before `updated_at`.
+graphql/002/002.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `deleted_at` should appear before `created_at`.
+graphql/002/002.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `deleted_at`.
+graphql/002/002.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `id_kind`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `deleted_at` should appear before `created_at`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `deleted_at` should appear before `updated_at`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `link`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `deleted_at`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `link` should appear before `created_at`.
+graphql/002/002.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `created_at`.
+graphql/002/002.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `link`.
+graphql/002/002.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `link` should appear before `updated_at`.
+graphql/002/002.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `org_id` should appear before `deleted_at`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `link`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `updated_at`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `created_at`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `link` should appear before `zelda`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `org_id` should appear before `link`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `link`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `zelda`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `id_kind`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `updated_at`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `org_id` should appear before `created_at`.
+graphql/002/002.rb:8:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `id_kind`.
+graphql/002/002.rb:8:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `zelda`.
+graphql/002/002.rb:8:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `org_id` should appear before `updated_at`.
+graphql/002/002.rb:8:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `zelda` should appear before `created_at`.
+graphql/002/002.rb:9:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `id` should appear before `org_id`.
+graphql/002/002.rb:9:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `org_id` should appear before `zelda`.
+graphql/002/002.rb:9:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `zelda` should appear before `updated_at`.
+
+==> corrected/graphql/000/000.rb 94 <==
+class UserType < BaseType
+  field :id, ID, null: false
+  field :alpha, String, null: true
+end
+
+==> corrected/graphql/001/001.rb 133 <==
+class UserType < BaseType
+  field :id, ID, null: false
+  field :zelda, String, null: true
+  field :created_at, Date, null: false
+end
+
+==> corrected/graphql/002/002.rb 321 <==
+class UserType < BaseType
+  field :id, ID, null: false
+  field :id_kind, String, null: false
+  field :org_id, String, null: true
+  field :deleted_at, Date, null: false
+  field :link, String, null: false
+  field :zelda, String, null: false
+  field :created_at, Date, null: false
+  field :updated_at, Date, null: false
+end
+

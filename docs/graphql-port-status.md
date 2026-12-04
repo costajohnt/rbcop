@@ -31,17 +31,45 @@ cops `src/cops` implements, so each batch extends the gate by landing its cops.
   only paths with a `graphql` directory are inspected; graphql-ruby (corpus2) is the corpus where
   the cops fire, and check-plugins adds it to the `-A` pass for this plugin.
 - GraphQL/PrepareMethod has no default.yml entry; it is registered from registry.tsv
-  (`cop_registry::register_plugin`), and the spec corpus has nothing for it (the recorder reads cop
-  names from default.yml), so it is checked against RuboCop on scratch files and the `graphql_prepare_method` scenario.
-  The config validator accepts such a cop's name in `.rubocop.yml` once its plugin is loaded.
+  (`cop_registry::register_plugin`), the spec recorder adds it from registry.tsv for this plugin
+  only, and the `graphql_prepare_method` scenario covers its EnforcedStyle settings. The config
+  validator accepts such a cop's name in `.rubocop.yml` once its plugin is loaded.
 - The gem's specs live under `spec/rubocop/cop/graphql/`; the extractor maps the `GraphQL`
-  department to that directory.
-- Field::CONFLICT_FIELD_NAMES includes `Object.instance_methods` as RuboCop loads it; the list in
-  `graphql::CONFLICT_FIELD_NAMES` was dumped from RuboCop 1.92.2 with the plugin and matches the
-  Object methods in helpers::nil_methods (Ruby 4.0).
+  department to that directory and, for this department only, reads the specs'
+  `let(:config) { RuboCop::Config.new(...) }` as the cop's config. The corpus has 32 cop
+  directories and 50 variants holding 496 of the specs' 497 examples; the one left out has the same
+  source and config as another GraphqlName example, so the recorder writes it once.
+- Field::CONFLICT_FIELD_NAMES is built from `Object.instance_methods` when the gem loads, so it
+  depends on what was required first. `src/helpers/graphql_conflict_names.txt` is the set with only
+  RuboCop loaded. Of the native plugins only rubocop-sorbet changes it: it loads `pp`, which adds
+  `pretty_inspect`, `pretty_print`, `pretty_print_cycle`, `pretty_print_inspect` and
+  `pretty_print_instance_variables`, so those count when rubocop-sorbet is loaded before
+  rubocop-graphql (`cop_registry::loaded_before`; scenarios `graphql_conflict_sorbet_first` and
+  `graphql_conflict_graphql_first`). `require: pp` does not count: RuboCop requires plugins first.
+  A `require:`d gem of the project's own that adds methods to Object is not modelled. The CI
+  `fixtures` job runs `scripts/check-graphql-conflict-names.sh`, which compares both sets with the
+  gem on CI's Ruby.
+- `__FILE__` is a parser `str` holding the file's path; the cops that match `str` take it as one
+  (`graphql::str_value`).
 - README.md and docs/migration.md list rubocop-graphql among the natively run plugins (G4).
 
+## Known behaviours shared with RuboCop
+
+- With `GraphQL/OrderedFields: Groups: false`, `-A` with OrderedFields and MultipleFieldDefinitions
+  together never finishes in RuboCop or rbcop: the corrections undo each other and the file keeps
+  growing. `config/all-cops-graphql.yml` and `config/plugin-graphql.yml` keep the default
+  `Groups: true`, and no fixture sets it to false with both cops.
+- On a class whose fields both precede and follow a resolver, FieldDefinitions loops under `-A`
+  in both tools ("Infinite loop detected").
+- GraphQL/ExtractType with `MaxFields` of 0 or less raises in RuboCop when a prefix group empties
+  (`nil.node`); rbcop reports the same cop error and drops the class's remaining groups
+  (scenario `graphql_extract_type_max_zero`).
+
 ## Pending on the CI host (owner)
+
+Do not merge this branch before these steps: merging first would stop every corpus-tier script on
+the CI host at the `scripts/rubocop.sh` `-V` pin check, and `scripts/check-plugins.sh` at the
+missing `oracle-graphql` directory.
 
 The FRESH remote gate has not run for any batch. Before it can, the CI host needs:
 

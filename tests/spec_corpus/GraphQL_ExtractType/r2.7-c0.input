@@ -1,4 +1,4 @@
-==> .rubocop.yml 135 <==
+==> .rubocop.yml 222 <==
 ---
 plugins:
 - rubocop-graphql
@@ -7,6 +7,14 @@ AllCops:
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
+GraphQL/ExtractType:
+  MaxFields: 2
+  Prefixes:
+  - is
+  - has
+  - avg
+  - min
+  - max
 
 ==> graphql/000/000.rb 74 <==
 class UserType < BaseType

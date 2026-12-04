@@ -1,11 +1,11 @@
 ==> offenses exit=1 428 <==
-graphql/types/000/000.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
+graphql/types/001/001.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
 graphql/types/003/003.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
 graphql/types/006/006.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
 graphql/types/008/008.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
 
 ==> autocorrect exit=1 428 <==
-graphql/types/000/000.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
+graphql/types/001/001.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
 graphql/types/003/003.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
 graphql/types/006/006.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.
 graphql/types/008/008.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be specified only for overrides.

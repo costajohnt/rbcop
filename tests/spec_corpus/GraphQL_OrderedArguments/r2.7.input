@@ -96,28 +96,3 @@ class UpdateProfile < BaseMutation
   end
 end
 
-==> graphql/011/011.rb 109 <==
-class UpdateProfile < BaseMutation
-  argument :alpha, String, null: true
-  argument :id, ID, null: false
-end
-
-==> graphql/012/012.rb 151 <==
-class UpdateProfile < BaseMutation
-  argument :id, ID, null: false
-  argument :created_at, Date, null: false
-  argument :zelda, String, null: true
-end
-
-==> graphql/013/013.rb 354 <==
-class UpdateProfile < BaseMutation
-  argument :updated_at, Date, null: false
-  argument :created_at, Date, null: false
-  argument :deleted_at, Date, null: false
-  argument :zelda, String, null: false
-  argument :link, String, null: false
-  argument :id_kind, String, null: false
-  argument :org_id, String, null: true
-  argument :id, ID, null: false
-end
-

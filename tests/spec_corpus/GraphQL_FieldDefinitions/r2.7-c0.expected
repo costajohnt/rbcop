@@ -1,4 +1,4 @@
-==> offenses exit=1 2155 <==
+==> offenses exit=1 1206 <==
 graphql/007/007.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
 graphql/008/008.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
 graphql/009/009.rb:7:5: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
@@ -11,17 +11,8 @@ graphql/015/015.rb:8:3: C: GraphQL/FieldDefinitions: Group all field definitions
 graphql/016/016.rb:6:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
 graphql/017/017.rb:7:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
 graphql/018/018.rb:7:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/019/019.rb:10:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/021/021.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/025/025.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/034/034.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/036/036.rb:9:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/037/037.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/037/037.rb:10:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/038/038.rb:14:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/039/039.rb:10:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
 
-==> autocorrect exit=1 2121 <==
+==> autocorrect exit=1 1190 <==
 graphql/007/007.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
 graphql/008/008.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
 graphql/009/009.rb:7:5: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
@@ -34,15 +25,6 @@ graphql/015/015.rb:8:3: C: GraphQL/FieldDefinitions: Group all field definitions
 graphql/016/016.rb:6:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
 graphql/017/017.rb:7:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
 graphql/018/018.rb:7:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/019/019.rb:10:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/021/021.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/025/025.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/034/034.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/036/036.rb:9:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/037/037.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/037/037.rb:10:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/038/038.rb:14:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
-graphql/039/039.rb:10:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
 
 ==> corrected/graphql/007/007.rb 227 <==
 class UserType < BaseType
@@ -175,140 +157,6 @@ class UserType < BaseType
 
 
   class ItemsConnection < BaseConnection
-  end
-end
-
-==> corrected/graphql/019/019.rb 316 <==
-class UserType < BaseType
-  field :first_name, String, null: true, description: <<~DESC
-    First Name.
-  DESC
-
-  field :last_name, String, null: true, description: <<~DESC
-    Last Name.
-  DESC
-
-
-  def first_name
-    object.contact_data.first_name
-  end
-
-  def last_name
-    object.contact_data.last_name
-  end
-end
-
-==> corrected/graphql/021/021.rb 170 <==
-class UserType < BaseType
-  field :first_name, String, null: true
-
-  field :last_name, String, null: true
-
-
-  def first_name
-    object.contact_data.first_name
-  end
-end
-
-==> corrected/graphql/025/025.rb 289 <==
-class UserType < BaseType
-  field :first_name, ID, null: false
-
-  field :image_url, String, null: false do
-    argument :width, Integer, required: false
-    argument :height, Integer, required: false
-  end
-
-
-  def first_name
-    object.name
-  end
-
-  def image_url
-    object.url
-  end
-end
-
-==> corrected/graphql/034/034.rb 206 <==
-class UserType < BaseType
-  field :first_name, String, null: true, resolver_method: :name
-
-  field :last_name, String, null: true, resolver_method: :name
-
-
-  def name
-    object.contact_data.name
-  end
-end
-
-==> corrected/graphql/036/036.rb 265 <==
-class UserType < BaseType
-  field :first_name, Name, null: true
-
-  field :last_name, String, null: true
-
-  field :first_name, String, null: true
-
-  def first_name
-    object.contact_data.first_name
-  end
-
-  def last_name
-    object.contact_data.last_name
-  end
-end
-
-==> corrected/graphql/037/037.rb 267 <==
-class UserType < BaseType
-  field :first_name, Name, null: true
-
-  field :first_name, String, null: true
-
-
-  field :last_name, String, null: true
-
-
-  def first_name
-    object.contact_data.first_name
-  end
-
-  def last_name
-    object.contact_data.last_name
-  end
-end
-
-==> corrected/graphql/038/038.rb 354 <==
-class UserType < BaseType
-  field :image_url, String, null: false do
-    argument :width, Integer, required: false
-  end
-
-  field :first_name, String, null: false
-
-  field :image_url, String, null: false do
-    argument :width, Integer, required: false
-    argument :height, Integer, required: false
-  end
-
-  def image_url
-    object.image_url
-  end
-end
-
-==> corrected/graphql/039/039.rb 313 <==
-class UserType < BaseType
-  field :image_url, String, null: false do
-    argument :width, Integer, required: false
-  end
-
-  field :image_url, String, null: false do
-    argument :width, Integer, required: false
-    argument :height, Integer, required: false
-  end
-
-
-  def image_url
-    object.image_url
   end
 end
 

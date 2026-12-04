@@ -1,4 +1,4 @@
-==> .rubocop.yml 135 <==
+==> .rubocop.yml 196 <==
 ---
 plugins:
 - rubocop-graphql
@@ -7,6 +7,9 @@ AllCops:
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
+GraphQL/ResolverMethodLength:
+  Max: 2
+  ExcludedMethods: []
 
 ==> graphql/000/000.rb 116 <==
 class UserType < BaseType
@@ -41,21 +44,7 @@ class UserType < BaseType
   end
 end
 
-==> graphql/003/003.rb 152 <==
-class UserType < BaseType
-  field :first_name, String, null: true
-
-  def first_name
-    line_1
-    {
-      a: 1,
-      b: 2,
-      c: 3
-    }
-  end
-end
-
-==> graphql/004/004.rb 76 <==
+==> graphql/003/003.rb 76 <==
 class SomeClass
   def first_name
     line_1

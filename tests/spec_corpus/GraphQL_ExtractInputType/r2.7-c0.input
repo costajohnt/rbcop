@@ -1,4 +1,4 @@
-==> .rubocop.yml 135 <==
+==> .rubocop.yml 179 <==
 ---
 plugins:
 - rubocop-graphql
@@ -7,6 +7,8 @@ AllCops:
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
+GraphQL/ExtractInputType:
+  MaxArguments: 2
 
 ==> graphql/mutations/000/000.rb 126 <==
 class UpdateUser < BaseMutation

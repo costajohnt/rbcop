@@ -1,4 +1,4 @@
-==> .rubocop.yml 135 <==
+==> .rubocop.yml 231 <==
 ---
 plugins:
 - rubocop-graphql
@@ -7,6 +7,10 @@ AllCops:
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
+GraphQL/NotAuthorizedNodeType:
+  SafeBaseClasses:
+  - BaseUserType
+  - Types::OtherBaseUserType
 
 ==> 000/graphql/types/user_type.rb 61 <==
 class UserType < BaseType

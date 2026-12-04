@@ -227,6 +227,13 @@ class Extractor
 
     cop_config = let_value("cop_config", ctx) || {}
     other = let_value("other_cops", ctx) || {}
+    # rubocop-graphql's specs configure with `let(:config) { RuboCop::Config.new(hash) }` instead:
+    # its entry for the cop is the cop's config, the rest other cops'. Only for that department, so
+    # the other plugins' corpora are recorded as before.
+    if @cop.start_with?("GraphQL/") && (whole = config_new_value(ctx))
+      cop_config = (whole[@cop] || {}).merge(cop_config)
+      other = whole.except(@cop).merge(other)
+    end
     # A config value that is not valid UTF-8 (`"\x82"`) cannot be written to .rubocop.yml.
     raise Unresolved, "invalid UTF-8 in cop_config" unless valid_utf8?([cop_config, other])
     ruby = ctx.ruby || (let_value("ruby_version", ctx)&.to_s)
@@ -256,6 +263,21 @@ class Extractor
     when Hash then v.all? { |k, e| valid_utf8?(k) && valid_utf8?(e) }
     else true
     end
+  end
+
+  # `let(:config) { RuboCop::Config.new(<hash>) }`: the hash, else nil.
+  def config_new_value(ctx)
+    entry = ctx.lets["config"] or return nil
+    stmts = body_of(entry.first)
+    call = stmts.last
+    return nil unless stmts.size == 1 && call.is_a?(Prism::CallNode) && call.name == :new &&
+                      call.receiver&.slice == "RuboCop::Config"
+
+    args = call.arguments&.arguments || []
+    hash = args.first && value(args.first, ctx)
+    raise Unresolved, "RuboCop::Config.new of #{hash.class}" unless hash.is_a?(Hash)
+
+    hash
   end
 
   def let_value(name, ctx)

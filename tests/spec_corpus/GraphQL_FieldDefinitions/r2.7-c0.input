@@ -1,0 +1,266 @@
+==> .rubocop.yml 274 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/FieldDefinitions:
+  EnforcedStyle: group_definitions
+  SupportedStyles:
+  - group_definitions
+  - define_resolver_after_definition
+
+==> graphql/000/000.rb 109 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true
+end
+
+==> graphql/001/001.rb 30 <==
+class UserType < BaseType
+end
+
+==> graphql/002/002.rb 225 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/003/003.rb 277 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true
+
+  sig { returns(String) }
+  def first_name
+    object.contact_data.first_name
+  end
+
+  sig { returns(String) }
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/004/004.rb 317 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def first_name
+    object.contact_data.first_name
+  end
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/005/005.rb 54 <==
+class UserType < BaseType
+  field :first_name, ID
+end
+
+==> graphql/006/006.rb 248 <==
+class UserType < BaseType
+  field :first_name, ID, null: false
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+  field :last_name, String, null: true
+end
+
+==> graphql/007/007.rb 226 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/008/008.rb 216 <==
+module UserType
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/009/009.rb 158 <==
+module SomeModule
+  module UserType
+    field :first_name, String, null: true
+
+    some_other_method_call
+
+    field :last_name, String, null: true
+  end
+end
+
+==> graphql/010/010.rb 278 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  sig { returns(String) }
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  sig { returns(String) }
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/011/011.rb 318 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/012/012.rb 260 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :body, String, null: false, description: <<~DOCS
+    Multi-line
+    description.
+  DOCS
+
+  def body
+    object.body
+  end
+end
+
+==> graphql/013/013.rb 320 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :body, String, null: false, description: <<~DOCS, deprecation_reason: <<~REASON
+    Multi-line description.
+  DOCS
+    Use something else.
+  REASON
+
+  def body
+    object.body
+  end
+end
+
+==> graphql/014/014.rb 221 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  def name
+    "x"
+  end
+
+  class ItemsConnection < BaseConnection
+  end
+
+  field :items, ItemsConnection, null: false
+
+  def items
+    object.items
+  end
+end
+
+==> graphql/015/015.rb 172 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  module Kinds
+    ADMIN = "admin"
+  end
+
+  field :kind, String, null: false, default_value: Kinds::ADMIN
+end
+
+==> graphql/016/016.rb 135 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  Status = Class.new(BaseEnum)
+
+  field :status, Status, null: false
+end
+
+==> graphql/017/017.rb 214 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  class ItemsConnection < BaseConnection
+  end
+
+  field :items, ItemsConnection, null: false do
+    argument :first, Integer, required: false
+  end
+end
+
+==> graphql/018/018.rb 150 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  class ItemsConnection < BaseConnection
+  end
+
+  field :title, String, null: false
+end
+
