@@ -1,0 +1,309 @@
+==> offenses exit=1 2710 <==
+graphql/010/010.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/010/010.rb:3:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/011/011.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/012/012.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/013/013.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/014/014.rb:3:5: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/014/014.rb:4:5: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/015/015.rb:3:5: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/015/015.rb:4:5: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/016/016.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/016/016.rb:3:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/017/017.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/017/017.rb:4:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/018/018.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/018/018.rb:3:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/019/019.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/019/019.rb:3:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/020/020.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/021/021.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after last field definition sharing resolver method.
+graphql/022/022.rb:2:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/022/022.rb:3:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/024/024.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after last field definition sharing resolver method.
+graphql/026/026.rb:10:3: C: [Correctable] GraphQL/FieldDefinitions: Define resolver method after last field definition sharing resolver method.
+
+==> autocorrect exit=0 2664 <==
+graphql/010/010.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/010/010.rb:3:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/011/011.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/012/012.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/013/013.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/014/014.rb:3:5: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/014/014.rb:4:5: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/015/015.rb:3:5: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/015/015.rb:4:5: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/016/016.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/016/016.rb:3:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/017/017.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/017/017.rb:4:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/018/018.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/018/018.rb:3:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/019/019.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/019/019.rb:3:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/020/020.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/021/021.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after last field definition sharing resolver method.
+graphql/022/022.rb:2:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/022/022.rb:3:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after field definition.
+graphql/024/024.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after last field definition sharing resolver method.
+graphql/026/026.rb:10:3: C: [Corrected] GraphQL/FieldDefinitions: Define resolver method after last field definition sharing resolver method.
+
+==> corrected/graphql/010/010.rb 227 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+
+end
+
+==> corrected/graphql/011/011.rb 271 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC
+    First name.
+  DESC
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> corrected/graphql/012/012.rb 321 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC, deprecation_reason: <<~DEP
+    First name.
+  DESC
+    Deprecated.
+  DEP
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> corrected/graphql/013/013.rb 278 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC.squish
+    First name.
+  DESC
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> corrected/graphql/014/014.rb 264 <==
+module Types
+  class UserType < BaseType
+    field :first_name, String, null: true
+
+    def first_name
+      object.contact_data.first_name
+    end
+
+    field :last_name, String, null: true
+
+    def last_name
+      object.contact_data.last_name
+    end
+
+  end
+end
+
+==> corrected/graphql/015/015.rb 254 <==
+module Types
+  module UserType
+    field :first_name, String, null: true
+
+    def first_name
+      object.contact_data.first_name
+    end
+
+    field :last_name, String, null: true
+
+    def last_name
+      object.contact_data.last_name
+    end
+
+  end
+end
+
+==> corrected/graphql/016/016.rb 271 <==
+class UserType < BaseType
+  field :first_name, String, null: true, resolver_method: :custom_first_name
+
+  def custom_first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+
+end
+
+==> corrected/graphql/017/017.rb 290 <==
+class UserType < BaseType
+  field :first_name, ID, null: false
+
+  def first_name
+    object.name
+  end
+
+
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+
+  def image_url
+    object.url
+  end
+
+end
+
+==> corrected/graphql/018/018.rb 279 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  sig { returns(String) }
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  sig { returns(String) }
+  def last_name
+    object.contact_data.last_name
+  end
+
+end
+
+==> corrected/graphql/019/019.rb 319 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def last_name
+    object.contact_data.last_name
+  end
+
+end
+
+==> corrected/graphql/020/020.rb 199 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true, resolver_method: :first_name
+end
+
+==> corrected/graphql/021/021.rb 206 <==
+class UserType < BaseType
+  field :first_name, String, null: true, resolver_method: :name
+
+  field :last_name, String, null: true, resolver_method: :name
+
+  def name
+    object.contact_data.name
+  end
+
+end
+
+==> corrected/graphql/022/022.rb 293 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  # Comment.
+  sig { returns(String) }
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  # Multiline
+  # comment.
+  def last_name
+    object.contact_data.last_name
+  end
+
+end
+
+==> corrected/graphql/024/024.rb 266 <==
+class UserType < BaseType
+  field :first_name, Name, null: true
+
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> corrected/graphql/026/026.rb 313 <==
+class UserType < BaseType
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+  end
+
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+
+  def image_url
+    object.image_url
+  end
+
+end
+

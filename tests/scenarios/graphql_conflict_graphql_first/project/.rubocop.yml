@@ -1,0 +1,7 @@
+plugins:
+  - rubocop-graphql
+  - rubocop-sorbet
+AllCops:
+  SuggestExtensions: false
+  NewCops: enable
+  TargetRubyVersion: 3.4

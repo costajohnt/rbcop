@@ -1,0 +1,22 @@
+==> offenses exit=1 1533 <==
+graphql/003/003.rb:3:3: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `email` is duplicated.
+graphql/004/004.rb:4:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field `posts`.
+graphql/005/005.rb:6:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field with name from `field_name` variable.
+graphql/006/006.rb:4:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field with name from `FIELD_NAME` expression.
+graphql/008/008.rb:4:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field with name from `name_for(:posts)` expression.
+graphql/009/009.rb:4:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field without a name.
+graphql/011/011.rb:3:3: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `email` is duplicated.
+graphql/014/014.rb:6:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `test_argument` is duplicated.
+graphql/014/014.rb:10:7: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `field_arg` is duplicated in field `test_field`.
+
+==> autocorrect exit=1 1533 <==
+graphql/003/003.rb:3:3: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `email` is duplicated.
+graphql/004/004.rb:4:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field `posts`.
+graphql/005/005.rb:6:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field with name from `field_name` variable.
+graphql/006/006.rb:4:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field with name from `FIELD_NAME` expression.
+graphql/008/008.rb:4:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field with name from `name_for(:posts)` expression.
+graphql/009/009.rb:4:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `created_after` is duplicated in field without a name.
+graphql/011/011.rb:3:3: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `email` is duplicated.
+graphql/014/014.rb:6:5: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `test_argument` is duplicated.
+graphql/014/014.rb:10:7: C: GraphQL/ArgumentUniqueness: Argument names should only be defined once per block. Argument `field_arg` is duplicated in field `test_field`.
+

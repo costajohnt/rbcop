@@ -1,0 +1,86 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 86 <==
+class UserType < BaseType
+  field :phone, String, null: true, method: :home_phone
+end
+
+==> graphql/001/001.rb 127 <==
+class UserType < BaseType
+  field :phone, String, null: true, method: :home_phone
+
+  def phone
+    object.home_phone
+  end
+end
+
+==> graphql/002/002.rb 120 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :phone, String, null: true, method: :home_phone
+end
+
+==> graphql/003/003.rb 106 <==
+class UserType < BaseType
+  field :phone, String, null: true
+
+  def phone
+    object.home_phone
+  end
+end
+
+==> graphql/004/004.rb 178 <==
+class UserType < BaseType
+  field :name, String, null: false
+  field :phone, String, null: true
+  field :address, String, null: true
+
+  def phone
+    object.home_phone
+  end
+end
+
+==> graphql/005/005.rb 107 <==
+class UserType < BaseType
+  field(:phone, String, null: true)
+
+  def phone
+    object.home_phone
+  end
+end
+
+==> graphql/006/006.rb 112 <==
+class UserType < BaseType
+  field :phone, String, null: true, &blk
+
+  def phone
+    object.home_phone
+  end
+end
+
+==> graphql/007/007.rb 144 <==
+class UserType < BaseType
+  field :context, String, null: true, resolver_method: :user_context
+
+  def user_context
+    object.context
+  end
+end
+
+==> graphql/008/008.rb 114 <==
+class UserType < BaseType
+  field :phone, String, null: true
+
+  def phone
+    object.contact.home_phone
+  end
+end
+

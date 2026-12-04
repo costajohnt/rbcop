@@ -1,0 +1,8 @@
+==> offenses exit=1 188 <==
+graphql/003/003.rb:2:3: C: GraphQL/UnnecessaryArgumentCamelize: Unnecessary argument camelize
+graphql/004/004.rb:3:5: C: GraphQL/UnnecessaryArgumentCamelize: Unnecessary argument camelize
+
+==> autocorrect exit=1 188 <==
+graphql/003/003.rb:2:3: C: GraphQL/UnnecessaryArgumentCamelize: Unnecessary argument camelize
+graphql/004/004.rb:3:5: C: GraphQL/UnnecessaryArgumentCamelize: Unnecessary argument camelize
+

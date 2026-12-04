@@ -1,0 +1,140 @@
+==> offenses exit=1 1838 <==
+graphql/001/001.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :alias configured
+graphql/003/003.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/006/006.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :hash_key configured
+graphql/007/007.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/008/008.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/009/009.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/010/010.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/011/011.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/012/012.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/013/013.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/014/014.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/015/015.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/016/016.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/017/017.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/019/019.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :resolver_method configured
+graphql/021/021.rb:2:3: C: [Correctable] GraphQL/UnnecessaryFieldAlias: Unnecessary :hash_key configured
+graphql/024/024.rb:2:3: C: GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/025/025.rb:2:3: C: GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+
+==> autocorrect exit=1 1806 <==
+graphql/001/001.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :alias configured
+graphql/003/003.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/006/006.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :hash_key configured
+graphql/007/007.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/008/008.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/009/009.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/010/010.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/011/011.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/012/012.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/013/013.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/014/014.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/015/015.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/016/016.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/017/017.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/019/019.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :resolver_method configured
+graphql/021/021.rb:2:3: C: [Corrected] GraphQL/UnnecessaryFieldAlias: Unnecessary :hash_key configured
+graphql/024/024.rb:2:3: C: GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+graphql/025/025.rb:2:3: C: GraphQL/UnnecessaryFieldAlias: Unnecessary :method configured
+
+==> corrected/graphql/001/001.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+
+==> corrected/graphql/003/003.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+
+==> corrected/graphql/006/006.rb 86 <==
+class UserType < BaseType
+  field :first_name, String, null: true, method: METHOD
+end
+
+==> corrected/graphql/007/007.rb 123 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false,
+        description: "The question."
+end
+
+==> corrected/graphql/008/008.rb 133 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false, # keep me
+        description: "The question."
+end
+
+==> corrected/graphql/009/009.rb 85 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false
+end
+
+==> corrected/graphql/010/010.rb 85 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false
+end
+
+==> corrected/graphql/011/011.rb 103 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false # keep me, please
+end
+
+==> corrected/graphql/012/012.rb 95 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false # keep me
+end
+
+==> corrected/graphql/013/013.rb 75 <==
+class UserType < BaseType
+  field :question,
+        String # the type
+end
+
+==> corrected/graphql/014/014.rb 96 <==
+class UserType < BaseType
+  field(:question,
+        String,
+        null: false) # keep me
+end
+
+==> corrected/graphql/015/015.rb 96 <==
+class UserType < BaseType
+  field(:question,
+        String,
+        null: false) # keep me
+end
+
+==> corrected/graphql/016/016.rb 64 <==
+class UserType < BaseType
+  field :question,
+        String
+end
+
+==> corrected/graphql/017/017.rb 69 <==
+class UserType < BaseType
+  field :question, String, null: false
+end
+
+==> corrected/graphql/019/019.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+
+==> corrected/graphql/021/021.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+

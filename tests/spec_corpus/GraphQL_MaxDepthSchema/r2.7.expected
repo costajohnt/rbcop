@@ -1,0 +1,6 @@
+==> offenses exit=1 101 <==
+graphql/002/app_schema.rb:1:1: C: GraphQL/MaxDepthSchema: max_depth should be configured for schema.
+
+==> autocorrect exit=1 101 <==
+graphql/002/app_schema.rb:1:1: C: GraphQL/MaxDepthSchema: max_depth should be configured for schema.
+

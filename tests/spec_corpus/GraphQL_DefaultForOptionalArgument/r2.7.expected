@@ -1,0 +1,36 @@
+==> offenses exit=1 2597 <==
+graphql/000/000.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/008/008.rb:4:19: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `authorized?`, so omitting it raises ArgumentError.
+graphql/009/009.rb:4:19: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `authorized?`, so omitting it raises ArgumentError.
+graphql/009/009.rb:6:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/010/010.rb:5:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/010/010.rb:5:22: C: GraphQL/DefaultForOptionalArgument: Optional argument `limit` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/011/011.rb:5:26: C: GraphQL/DefaultForOptionalArgument: Optional argument `limit` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/012/012.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/019/019.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `article` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/021/021.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `user` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/022/022.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `comments` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/023/023.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `author` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/024/024.rb:6:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/025/025.rb:6:13: C: GraphQL/DefaultForOptionalArgument: Optional argument `limit` has no default value in `posts`, so omitting it raises ArgumentError.
+graphql/028/028.rb:6:17: C: GraphQL/DefaultForOptionalArgument: Optional argument `limit` has no default value in `all_posts`, so omitting it raises ArgumentError.
+graphql/030/030.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+
+==> autocorrect exit=1 2597 <==
+graphql/000/000.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/008/008.rb:4:19: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `authorized?`, so omitting it raises ArgumentError.
+graphql/009/009.rb:4:19: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `authorized?`, so omitting it raises ArgumentError.
+graphql/009/009.rb:6:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/010/010.rb:5:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/010/010.rb:5:22: C: GraphQL/DefaultForOptionalArgument: Optional argument `limit` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/011/011.rb:5:26: C: GraphQL/DefaultForOptionalArgument: Optional argument `limit` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/012/012.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/019/019.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `article` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/021/021.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `user` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/022/022.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `comments` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/023/023.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `author` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/024/024.rb:6:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+graphql/025/025.rb:6:13: C: GraphQL/DefaultForOptionalArgument: Optional argument `limit` has no default value in `posts`, so omitting it raises ArgumentError.
+graphql/028/028.rb:6:17: C: GraphQL/DefaultForOptionalArgument: Optional argument `limit` has no default value in `all_posts`, so omitting it raises ArgumentError.
+graphql/030/030.rb:4:15: C: GraphQL/DefaultForOptionalArgument: Optional argument `name` has no default value in `resolve`, so omitting it raises ArgumentError.
+

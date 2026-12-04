@@ -1,0 +1,170 @@
+==> .rubocop.yml 173 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/OrderedFields:
+  Groups: true
+
+==> graphql/000/000.rb 130 <==
+class UserType < BaseType
+  field :birthdate, Int, null: true do
+    description 'foo'
+  end
+  field :abc, String, null: true
+end
+
+==> graphql/001/001.rb 54 <==
+class A
+  field :c
+  field :b do
+  end
+  field :a
+end
+
+==> graphql/002/002.rb 193 <==
+class UserType < BaseType
+  field :birthdate, Int, null: true
+  field :name, String, null: true
+  field :phone, String, null: true do
+    argument :something, String, required: false
+  end
+end
+
+==> graphql/003/003.rb 227 <==
+class UserType < BaseType
+  field :birthdate, Int, null: true
+  field :name, String, null: true
+  field :name, String, null: true
+  field :phone, String, null: true do
+    argument :something, String, required: false
+  end
+end
+
+==> graphql/004/004.rb 172 <==
+class UserType < BaseType
+  field :birthdate, Int, null: true
+  field :name, Staring, null: true
+
+  field :email, String, null: true
+  field :phone, String, null: true
+end
+
+==> graphql/005/005.rb 99 <==
+class UserType < BaseType
+  field :phone, String, null: true
+  field :name, String, null: true
+end
+
+==> graphql/006/006.rb 133 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :phone, String, null: true
+  field :name, String, null: true
+end
+
+==> graphql/007/007.rb 157 <==
+class UserType < BaseType
+  field :phone, String, null: true
+  field :name, String, null: true do
+    argument :something, String, required: false
+  end
+end
+
+==> graphql/008/008.rb 127 <==
+module UserType
+  include GraphQL::Schema::Interface
+
+  field :phone, String, null: true
+  field :name, String, null: true
+end
+
+==> graphql/009/009.rb 115 <==
+class UserType < BaseType
+  field :phone,
+        String,
+        null: true
+  field :name, String, null: true
+end
+
+==> graphql/010/010.rb 154 <==
+class UserType < BaseType
+  field :phone, String, null: true
+  field :name, String, null: true, description: <<~HEREDOC
+    heredoc_example
+  HEREDOC
+end
+
+==> graphql/011/011.rb 141 <==
+class SomeType < Types::BaseObject
+  field :id, Integer
+  field :some_field, Integer
+  field :field_too, Integer
+  field :field, Integer
+end
+
+==> graphql/012/012.rb 158 <==
+module Types
+  class AType < BaseType
+    field :z_field, String, null: true
+  end
+
+  class BType < BaseType
+    field :a_field, String, null: true
+  end
+end
+
+==> graphql/013/013.rb 197 <==
+module Types
+  class AType < BaseType
+    field :z_field, String, null: true
+    field :a_field, String, null: true
+  end
+
+  class BType < BaseType
+    field :b_field, String, null: true
+  end
+end
+
+==> graphql/014/014.rb 157 <==
+class UserType < BaseType
+  field :z_field, String, null: true
+
+  with_options(access_scope: "internal") do
+    field :a_field, String, null: true
+  end
+end
+
+==> graphql/015/015.rb 158 <==
+class UserType < BaseType
+  with_options(access_scope: "internal") do
+    field :z_field, String, null: true
+    field :a_field, String, null: true
+  end
+end
+
+==> graphql/016/016.rb 194 <==
+class UserType < BaseType
+  field :z_field, String, null: true
+  field :a_field, String, null: true
+
+  with_options(access_scope: "internal") do
+    field :b_field, String, null: true
+  end
+end
+
+==> graphql/017/017.rb 190 <==
+module UserInterface
+  include GraphQL::Schema::Interface
+
+  field :z_field, String, null: true
+
+  with_options(access_scope: "internal") do
+    field :a_field, String, null: true
+  end
+end
+

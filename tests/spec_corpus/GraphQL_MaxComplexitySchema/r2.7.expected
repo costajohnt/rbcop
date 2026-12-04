@@ -1,0 +1,6 @@
+==> offenses exit=1 111 <==
+graphql/002/app_schema.rb:1:1: C: GraphQL/MaxComplexitySchema: max_complexity should be configured for schema.
+
+==> autocorrect exit=1 111 <==
+graphql/002/app_schema.rb:1:1: C: GraphQL/MaxComplexitySchema: max_complexity should be configured for schema.
+

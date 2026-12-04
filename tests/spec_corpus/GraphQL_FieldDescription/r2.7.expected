@@ -1,0 +1,8 @@
+==> offenses exit=1 158 <==
+graphql/014/014.rb:2:3: C: GraphQL/FieldDescription: Missing field description
+graphql/015/015.rb:2:3: C: GraphQL/FieldDescription: Missing field description
+
+==> autocorrect exit=1 158 <==
+graphql/014/014.rb:2:3: C: GraphQL/FieldDescription: Missing field description
+graphql/015/015.rb:2:3: C: GraphQL/FieldDescription: Missing field description
+

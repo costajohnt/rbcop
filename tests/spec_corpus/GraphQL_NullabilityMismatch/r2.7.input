@@ -1,0 +1,259 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 147 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/001/001.rb 146 <==
+class UserType < BaseObject
+  field :name, String, null: true
+
+  sig { override.returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/002/002.rb 136 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(String) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/003/003.rb 139 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(T.untyped) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/004/004.rb 101 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  def name
+    object.name
+  end
+end
+
+==> graphql/005/005.rb 116 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { void }
+  def name
+    object.name
+  end
+end
+
+==> graphql/006/006.rb 153 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(T.any(String, NilClass)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/007/007.rb 151 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(T.any(String, Symbol)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/008/008.rb 174 <==
+class UserType < BaseObject
+  field :names, [String, null: true], null: false
+
+  sig { override.returns(T::Array[T.nilable(String)]) }
+  def names
+    object.names
+  end
+end
+
+==> graphql/009/009.rb 162 <==
+class UserType < BaseObject
+  field :names, [String], null: false
+
+  sig { override.returns(T.nilable(T::Array[String])) }
+  def names
+    object.names
+  end
+end
+
+==> graphql/010/010.rb 180 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { params(upcase: T::Boolean).returns(T.nilable(String)) }
+  def name(upcase: false)
+    object.name
+  end
+end
+
+==> graphql/011/011.rb 149 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(::T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/012/012.rb 183 <==
+class UserType < BaseObject
+  field :name, String, null: false do
+    description "The name"
+  end
+
+  sig { override.returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/013/013.rb 186 <==
+class UserType < BaseObject
+  field :name, String, null: false, resolver_method: :full_name
+
+  sig { override.returns(T.nilable(String)) }
+  def full_name
+    object.full_name
+  end
+end
+
+==> graphql/014/014.rb 246 <==
+class UserType < BaseObject
+  field :name, String, null: false, resolver_method: :full_name
+
+  sig { override.returns(String) }
+  def full_name
+    object.full_name
+  end
+
+  sig { returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/015/015.rb 166 <==
+class UserType < BaseObject
+  field :name, resolver: Resolvers::Name, null: false
+
+  sig { override.returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/016/016.rb 172 <==
+module UserInterface
+  include Types::BaseInterface
+
+  field :name, String, null: false
+
+  sig { override.returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/017/017.rb 263 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  class AddressType < BaseObject
+    sig { override.returns(T.nilable(String)) }
+    def name
+      object.name
+    end
+  end
+
+  sig { override.returns(String) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/018/018.rb 188 <==
+class UserType < BaseObject
+  class AddressType < BaseObject
+    field :name, String, null: false
+  end
+
+  sig { override.returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/019/019.rb 287 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+class AddressType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(String) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/020/020.rb 111 <==
+class UserType < BaseObject
+  sig { override.returns(T.nilable(String)) }
+  def name
+    object.name
+  end
+end
+
+==> graphql/021/021.rb 227 <==
+class UserType < BaseObject
+  field :name, String, null: false
+
+  sig { override.returns(String) }
+  def name
+    nickname || object.name
+  end
+
+  sig { returns(T.nilable(String)) }
+  def nickname
+    object.nickname
+  end
+end
+

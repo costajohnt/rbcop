@@ -1,0 +1,17 @@
+==> offenses exit=1 249 <==
+graphql/000/000.rb:6:14: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: "method_name" instead.
+graphql/001/001.rb:6:14: C: [Correctable] GraphQL/PrepareMethod: Avoid using prepare symbols, use prepare: "prepare_method" instead.
+
+==> autocorrect exit=1 247 <==
+graphql/000/000.rb:6:14: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: "method_name" instead.
+graphql/001/001.rb:6:14: C: [Corrected] GraphQL/PrepareMethod: Avoid using prepare symbols, use prepare: "prepare_method" instead.
+
+==> corrected/graphql/001/001.rb 221 <==
+class CheckAlertSourceUsageCreate
+  public_argument :input,
+    Types::CheckAlertSourceUsageCreateInput,
+    Types.t("check_alert_source_usage_create_input", "self"),
+    required: true,
+    prepare: "prepare_method"
+end
+

@@ -1,0 +1,137 @@
+==> offenses exit=1 2511 <==
+graphql/000/000.rb:5:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `abc` should appear before `birthdate`.
+graphql/001/001.rb:3:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `b` should appear before `c`.
+graphql/001/001.rb:5:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a` should appear before `b`.
+graphql/005/005.rb:3:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/006/006.rb:4:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/007/007.rb:3:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/008/008.rb:5:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/009/009.rb:5:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/010/010.rb:3:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/011/011.rb:4:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `field_too` should appear before `some_field`.
+graphql/011/011.rb:5:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `field` should appear before `field_too`.
+graphql/013/013.rb:4:5: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a_field` should appear before `z_field`.
+graphql/015/015.rb:4:5: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a_field` should appear before `z_field`.
+graphql/016/016.rb:3:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a_field` should appear before `z_field`.
+
+==> autocorrect exit=0 3536 <==
+graphql/000/000.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `abc` should appear before `birthdate`.
+graphql/001/001.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `b` should appear before `c`.
+graphql/001/001.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a` should appear before `b`.
+graphql/001/001.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a` should appear before `b`.
+graphql/001/001.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a` should appear before `c`.
+graphql/005/005.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/006/006.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/007/007.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/008/008.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/009/009.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/010/010.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/011/011.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `field_too` should appear before `id`.
+graphql/011/011.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `field` should appear before `field_too`.
+graphql/011/011.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `field_too` should appear before `some_field`.
+graphql/011/011.rb:4:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `field` should appear before `id`.
+graphql/011/011.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `field` should appear before `field_too`.
+graphql/011/011.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `field` should appear before `some_field`.
+graphql/013/013.rb:4:5: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a_field` should appear before `z_field`.
+graphql/015/015.rb:4:5: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a_field` should appear before `z_field`.
+graphql/016/016.rb:3:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `a_field` should appear before `z_field`.
+
+==> corrected/graphql/000/000.rb 130 <==
+class UserType < BaseType
+  field :abc, String, null: true
+  field :birthdate, Int, null: true do
+    description 'foo'
+  end
+end
+
+==> corrected/graphql/001/001.rb 54 <==
+class A
+  field :a
+  field :b do
+  end
+  field :c
+end
+
+==> corrected/graphql/005/005.rb 99 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :phone, String, null: true
+end
+
+==> corrected/graphql/006/006.rb 133 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :name, String, null: true
+  field :phone, String, null: true
+end
+
+==> corrected/graphql/007/007.rb 157 <==
+class UserType < BaseType
+  field :name, String, null: true do
+    argument :something, String, required: false
+  end
+  field :phone, String, null: true
+end
+
+==> corrected/graphql/008/008.rb 127 <==
+module UserType
+  include GraphQL::Schema::Interface
+
+  field :name, String, null: true
+  field :phone, String, null: true
+end
+
+==> corrected/graphql/009/009.rb 115 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :phone,
+        String,
+        null: true
+end
+
+==> corrected/graphql/010/010.rb 154 <==
+class UserType < BaseType
+  field :name, String, null: true, description: <<~HEREDOC
+    heredoc_example
+  HEREDOC
+  field :phone, String, null: true
+end
+
+==> corrected/graphql/011/011.rb 141 <==
+class SomeType < Types::BaseObject
+  field :field, Integer
+  field :field_too, Integer
+  field :id, Integer
+  field :some_field, Integer
+end
+
+==> corrected/graphql/013/013.rb 197 <==
+module Types
+  class AType < BaseType
+    field :a_field, String, null: true
+    field :z_field, String, null: true
+  end
+
+  class BType < BaseType
+    field :b_field, String, null: true
+  end
+end
+
+==> corrected/graphql/015/015.rb 158 <==
+class UserType < BaseType
+  with_options(access_scope: "internal") do
+    field :a_field, String, null: true
+    field :z_field, String, null: true
+  end
+end
+
+==> corrected/graphql/016/016.rb 194 <==
+class UserType < BaseType
+  field :a_field, String, null: true
+  field :z_field, String, null: true
+
+  with_options(access_scope: "internal") do
+    field :b_field, String, null: true
+  end
+end
+

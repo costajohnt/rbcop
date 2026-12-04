@@ -1,0 +1,41 @@
+==> .rubocop.yml 182 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/PrepareMethod:
+  EnforcedStyle: symbol
+
+==> graphql/000/000.rb 303 <==
+class CheckAlertSourceUsageCreate
+  public_argument :input,
+    Types::CheckAlertSourceUsageCreateInput,
+    Types.t("check_alert_source_usage_create_input", "self"),
+    required: true,
+    prepare: ->(input, context, type: check_type_from_enum) do
+      PREPARE.call(input, context, type)
+    end
+end
+
+==> graphql/001/001.rb 221 <==
+class CheckAlertSourceUsageCreate
+  public_argument :input,
+    Types::CheckAlertSourceUsageCreateInput,
+    Types.t("check_alert_source_usage_create_input", "self"),
+    required: true,
+    prepare: "prepare_method"
+end
+
+==> graphql/002/002.rb 219 <==
+class CheckAlertSourceUsageCreate
+  public_argument :input,
+    Types::CheckAlertSourceUsageCreateInput,
+    Types.t("check_alert_source_usage_create_input", "self"),
+    required: true,
+    prepare: prepare_method
+end
+

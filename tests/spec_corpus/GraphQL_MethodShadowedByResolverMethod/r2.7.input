@@ -1,0 +1,131 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 98 <==
+class UserType < BaseType
+  field :name, String, null: true
+
+  def name
+    object.name
+  end
+end
+
+==> graphql/001/001.rb 72 <==
+class PostType < BaseType
+  field :author, resolver: AuthorResolver
+end
+
+==> graphql/002/002.rb 110 <==
+class PostType < BaseType
+  field :author, resolver: AuthorResolver
+
+  def author
+    object.author
+  end
+end
+
+==> graphql/003/003.rb 179 <==
+class PostType < BaseType
+  field :name, String, null: false
+  field :author, resolver: AuthorResolver
+
+  def name
+    object.name
+  end
+
+  def author
+    object.author
+  end
+end
+
+==> graphql/004/004.rb 142 <==
+class PostType < BaseType
+  field :author, resolver: AuthorResolver, resolver_method: :fetch_author
+
+  def author
+    object.author
+  end
+end
+
+==> graphql/005/005.rb 148 <==
+class PostType < BaseType
+  field :author, resolver: AuthorResolver, resolver_method: :fetch_author
+
+  def fetch_author
+    object.author
+  end
+end
+
+==> graphql/006/006.rb 186 <==
+class PostType < BaseType
+  field :author, resolver: AuthorResolver, resolver_method: :fetch_author
+
+  def author
+    object.author
+  end
+
+  def fetch_author
+    object.author
+  end
+end
+
+==> graphql/007/007.rb 137 <==
+class PostType < BaseType
+  field :author, resolver: AuthorResolver, method: :ghostwriter
+
+  def ghostwriter
+    object.author
+  end
+end
+
+==> graphql/008/008.rb 175 <==
+class PostType < BaseType
+  field :author, resolver: AuthorResolver, method: :ghostwriter
+
+  def author
+    object.author
+  end
+
+  def ghostwriter
+    object.author
+  end
+end
+
+==> graphql/009/009.rb 142 <==
+class PostType < BaseType
+  field :author, String, null: true, resolver_method: :fetch_author
+
+  def fetch_author
+    object.author
+  end
+end
+
+==> graphql/010/010.rb 180 <==
+class PostType < BaseType
+  field :author, String, null: true, resolver_method: :fetch_author
+
+  def author
+    object.author
+  end
+
+  def fetch_author
+    object.author
+  end
+end
+
+==> graphql/011/011.rb 130 <==
+class PostType < BaseType
+  field :author, String, null: true, resolver_method: :author
+
+  def author
+    object.author
+  end
+end
+

@@ -555,6 +555,10 @@ impl Validator<'_> {
             if registry.iter().any(|c| c == name || department(c) == name)
                 || crate::helpers::cop_registry::LEGACY_COP_NAMES.contains(&name.as_str())
                 || name == "inherit_mode"
+                // A loaded plugin's cop without a default.yml entry (GraphQL/PrepareMethod).
+                || (crate::helpers::cop_registry::plugin_of(name).is_some()
+                    && crate::helpers::cop_registry::is_registered(name)
+                    && crate::autocorrect::registry_cops().any(|c| c == name))
                 || name.split('/').all(|part| self.plugin_constants.contains(part))
             {
                 continue;

@@ -1,0 +1,166 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 124 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :name, String, required: false
+end
+
+==> graphql/001/001.rb 205 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :name, String, required: false
+
+  field :photos, PhotoType do
+    argument :name, String, required: false
+  end
+end
+
+==> graphql/002/002.rb 360 <==
+class UpdateProfile < BaseMutation
+  field :photos, PhotoType do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_before, ISO8601DateTime, required: false
+  end
+
+  field :posts, PostType do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_before, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/003/003.rb 167 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :email, String, required: false
+  argument :name, String, required: false
+end
+
+==> graphql/004/004.rb 251 <==
+class UserType < BaseType
+  field :posts, PostType do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_before, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/005/005.rb 284 <==
+class UserType < BaseType
+  field_name = "field_name"
+
+  field field_name, PostType do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_before, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/006/006.rb 192 <==
+class UserType < BaseType
+  field FIELD_NAME, PostType do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_after, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/007/007.rb 232 <==
+class UserType < BaseType
+  field FIRST_NAME, PostType do
+    argument :created_after, ISO8601DateTime, required: false
+  end
+
+  field SECOND_NAME, PostType do
+    argument :created_after, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/008/008.rb 198 <==
+class UserType < BaseType
+  field name_for(:posts), PostType do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_after, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/009/009.rb 171 <==
+class UserType < BaseType
+  field do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_after, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/010/010.rb 172 <==
+class UserType < BaseType
+  field do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_before, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/011/011.rb 189 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :email,
+           String,
+           required: false
+  argument :name, String, required: false
+end
+
+==> graphql/012/012.rb 266 <==
+class RootMutationClassTest
+  class UnitTest
+    class Input < TestType
+      argument :test_argument, String, required: false
+    end
+  end
+
+  class IntegrationTest
+    class Input < TestType
+      argument :test_argument, String, required: false
+    end
+  end
+end
+
+==> graphql/013/013.rb 381 <==
+class RootMutationClass < BaseMutation
+  argument :test_argument, String, required: false
+
+  field :test_field, TestType do
+    argument :test_argument, String, required: false
+  end
+
+  class NestedInputType < TestType
+    argument :test_argument, String, required: false
+
+    field :test_field, TestType do
+      argument :test_argument, String, required: false
+    end
+  end
+end
+
+==> graphql/014/014.rb 400 <==
+class RootMutationClass < BaseMutation
+  argument :unique_argument, NestedInputType, required: false
+
+  class NestedInputType < TestType
+    argument :test_argument, String, required: false
+    argument :test_argument, String, required: false
+
+    field :test_field, TestType do
+      argument :field_arg, String, required: false
+      argument :field_arg, String, required: false
+
+    end
+  end
+end
+

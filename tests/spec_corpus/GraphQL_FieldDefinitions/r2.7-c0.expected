@@ -1,0 +1,162 @@
+==> offenses exit=1 1206 <==
+graphql/007/007.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/008/008.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/009/009.rb:7:5: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/010/010.rb:9:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/011/011.rb:11:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/012/012.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/013/013.rb:8:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/014/014.rb:11:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/015/015.rb:8:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/016/016.rb:6:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/017/017.rb:7:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/018/018.rb:7:3: C: [Correctable] GraphQL/FieldDefinitions: Group all field definitions together.
+
+==> autocorrect exit=1 1190 <==
+graphql/007/007.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/008/008.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/009/009.rb:7:5: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/010/010.rb:9:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/011/011.rb:11:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/012/012.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/013/013.rb:8:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/014/014.rb:11:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/015/015.rb:8:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/016/016.rb:6:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/017/017.rb:7:3: C: GraphQL/FieldDefinitions: Group all field definitions together.
+graphql/018/018.rb:7:3: C: [Corrected] GraphQL/FieldDefinitions: Group all field definitions together.
+
+==> corrected/graphql/007/007.rb 227 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  field :last_name, String, null: true
+
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> corrected/graphql/008/008.rb 217 <==
+module UserType
+  field :first_name, String, null: true
+
+  field :last_name, String, null: true
+
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> corrected/graphql/009/009.rb 159 <==
+module SomeModule
+  module UserType
+    field :first_name, String, null: true
+
+    field :last_name, String, null: true
+
+
+    some_other_method_call
+  end
+end
+
+==> corrected/graphql/010/010.rb 279 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  field :last_name, String, null: true
+
+
+  sig { returns(String) }
+  def first_name
+    object.contact_data.first_name
+  end
+
+  sig { returns(String) }
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> corrected/graphql/011/011.rb 319 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  field :last_name, String, null: true
+
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def first_name
+    object.contact_data.first_name
+  end
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> corrected/graphql/012/012.rb 261 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  field :body, String, null: false, description: <<~DOCS
+    Multi-line
+    description.
+  DOCS
+
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  def body
+    object.body
+  end
+end
+
+==> corrected/graphql/013/013.rb 321 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  field :body, String, null: false, description: <<~DOCS, deprecation_reason: <<~REASON
+    Multi-line description.
+  DOCS
+    Use something else.
+  REASON
+
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  def body
+    object.body
+  end
+end
+
+==> corrected/graphql/018/018.rb 151 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  field :title, String, null: false
+
+
+  class ItemsConnection < BaseConnection
+  end
+end
+

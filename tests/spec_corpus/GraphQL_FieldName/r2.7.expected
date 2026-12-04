@@ -1,0 +1,11 @@
+==> offenses exit=1 91 <==
+graphql/003/003.rb:2:3: C: [Correctable] GraphQL/FieldName: Use snake_case for field names
+
+==> autocorrect exit=0 89 <==
+graphql/003/003.rb:2:3: C: [Corrected] GraphQL/FieldName: Use snake_case for field names
+
+==> corrected/graphql/003/003.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+

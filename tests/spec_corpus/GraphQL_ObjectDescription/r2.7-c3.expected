@@ -1,0 +1,10 @@
+==> offenses exit=1 237 <==
+graphql/000/000.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/001/001.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/003/003.rb:1:8: C: GraphQL/ObjectDescription: Missing type description
+
+==> autocorrect exit=1 237 <==
+graphql/000/000.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/001/001.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/003/003.rb:1:8: C: GraphQL/ObjectDescription: Missing type description
+

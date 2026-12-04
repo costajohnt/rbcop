@@ -1,0 +1,2 @@
+graphql/types/a_type.rb:2:3: C: [Correctable] GraphQL/FieldMethod: Use method: :pretty_inspect
+graphql/types/a_type.rb:9:3: C: [Correctable] GraphQL/FieldHashKey: Use hash_key: :pretty_print

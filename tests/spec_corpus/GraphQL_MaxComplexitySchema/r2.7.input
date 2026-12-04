@@ -1,0 +1,26 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/app_schema.rb 53 <==
+class AppSchema < BaseSchema
+  max_complexity 42
+end
+
+==> graphql/001/app_schema.rb 109 <==
+class AppSchema < BaseSchema
+  max_complexity 42
+
+  class CustomException < GraphQL::ExecutionError; end
+end
+
+==> graphql/002/app_schema.rb 33 <==
+class AppSchema < BaseSchema
+end
+
