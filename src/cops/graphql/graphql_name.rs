@@ -1,4 +1,4 @@
-use crate::helpers::graphql::is_bare;
+use crate::helpers::graphql::{is_bare, str_value};
 use crate::prelude::*;
 
 pub const NAME: &str = "GraphQL/GraphqlName";
@@ -6,13 +6,12 @@ pub static COP: GraphqlName = GraphqlName;
 pub struct GraphqlName;
 
 /// `` `(send nil? :graphql_name (str $_)) ``: the first such call's string, in pre-order.
-fn specified_name(node: &Node) -> Option<Vec<u8>> {
+fn specified_name(node: &Node, src: &crate::source::Source) -> Option<Vec<u8>> {
     helpers::thread_safety::each_node(node).iter().find_map(|n| {
         let call = n.as_call_node().filter(|c| is_bare(c, "graphql_name"))?;
         let args = send_args(&call);
         let [arg] = args.as_slice() else { return None };
-        let s = arg.as_string_node().filter(|_| !is_parser_dstr(arg))?;
-        Some(s.unescaped().to_vec())
+        str_value(arg, src)
     })
 }
 
@@ -23,7 +22,7 @@ impl Cop for GraphqlName {
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let class = node.as_class_node().unwrap();
-        let specified = specified_name(node);
+        let specified = specified_name(node, cx.src);
         let loc = node.location();
         match cx.cfg.str("EnforcedStyle") {
             Some("required") if specified.is_none() => {

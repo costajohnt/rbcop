@@ -122,5 +122,8 @@ jobs:
           for g in $FIXTURE_GEMS; do
             gem install --no-document --ignore-dependencies --install-dir "$RUNNER_TEMP/fixture-gems" "${g%%:*}" -v "${g#*:}"
           done
+      # rubocop-graphql's conflict names come from Object.instance_methods on this Ruby.
+      - name: rubocop-graphql conflict names match the port
+        run: scripts/check-graphql-conflict-names.sh
       - name: Fixtures match RuboCop 1.92.2
         run: GEM_PATH="$RUNNER_TEMP/fixture-gems:$(gem env gempath)" scripts/check-fixtures.sh

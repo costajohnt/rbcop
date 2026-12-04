@@ -63,9 +63,13 @@ impl Cop for ExtractType {
         for &(_, k) in keyed.iter().rev() {
             let (prefix, members) = &fractured[k];
             let members: Vec<usize> = members.iter().copied().filter(|m| !offended.contains(m)).collect();
-            // shortcut: with MaxFields <= 0 an emptied group raises in Ruby (`nil.node`); skipped here.
-            if (members.len() as i64) < max || members.is_empty() {
+            if (members.len() as i64) < max {
                 continue;
+            }
+            // With MaxFields <= 0 an emptied group reaches `fields.last.node` (nil): the cop raises
+            // and the class's remaining groups are never checked.
+            if members.is_empty() {
+                return crate::runner::cop_error_at(NAME, cx.src, crate::runner::visiting());
             }
             let names: Vec<&str> = members.iter().map(|&m| fields[m].0.as_str()).collect();
             let (s, e) = fields[*members.last().unwrap()].1;

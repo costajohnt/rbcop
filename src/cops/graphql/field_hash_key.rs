@@ -1,5 +1,6 @@
 use crate::helpers::graphql::{
     field_name, find_method_definition, is_bare, is_conflict_field_name, resolver_method_name, schema_member_body,
+    str_value,
 };
 use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
 use crate::prelude::*;
@@ -9,7 +10,8 @@ pub static COP: FieldHashKey = FieldHashKey;
 pub struct FieldHashKey;
 
 /// `(def _ (args) (send (send nil? :object) :[] ({sym str} $_)))`: the key's `inspect`, and its value.
-fn object_index(def: &Node, target_ruby: f64, binary: bool) -> Option<(String, String)> {
+fn object_index(def: &Node, src: &crate::source::Source) -> Option<(String, String)> {
+    let target_ruby = src.target_ruby;
     let def = def.as_def_node()?;
     if def.parameters().is_some() {
         return None;
@@ -29,13 +31,13 @@ fn object_index(def: &Node, target_ruby: f64, binary: bool) -> Option<(String, S
         let name = String::from_utf8_lossy(s.unescaped()).into_owned();
         return Some((helpers::ruby_string::symbol_inspect(s.unescaped()), name));
     }
-    let s = key.as_string_node().filter(|_| !is_parser_dstr(key))?;
-    let inspect = if binary {
-        helpers::ruby_string::inspect_binary(s.unescaped())
+    let value = str_value(key, src)?;
+    let inspect = if src.binary {
+        helpers::ruby_string::inspect_binary(&value)
     } else {
-        helpers::ruby_string::inspect(s.unescaped())
+        helpers::ruby_string::inspect(&value)
     };
-    Some((inspect, String::from_utf8_lossy(s.unescaped()).into_owned()))
+    Some((inspect, String::from_utf8_lossy(&value).into_owned()))
 }
 
 impl Cop for FieldHashKey {
@@ -57,7 +59,7 @@ impl Cop for FieldHashKey {
         let Some(name) = field_name(&call, t) else { return };
         let body = schema_member_body(cx.ancestors);
         let Some(def) = find_method_definition(&body, &resolver_method_name(&call, &name, t)) else { return };
-        let Some((inspect, key)) = object_index(def, t, cx.src.binary) else { return };
+        let Some((inspect, key)) = object_index(def, cx.src) else { return };
         if is_conflict_field_name(&key) {
             return;
         }

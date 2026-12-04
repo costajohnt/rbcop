@@ -1,6 +1,6 @@
 use crate::helpers::graphql::{
     body_children, field_name, field_node, field_statement, find_method_definition, is_sorbet_signature, kwarg,
-    range_including_heredoc, resolver_method_name, schema_member_body, source_range_with_comment,
+    FirstComments, range_including_heredoc, resolver_method_name, schema_member_body, source_range_with_comment,
 };
 use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
 use crate::prelude::*;
@@ -25,19 +25,19 @@ fn indent(src: &Source, node: &Node) -> String {
 }
 
 /// source_range_with_comment_and_heredoc
-fn range_with_comment_and_heredoc(src: &Source, program: &Node, node: &Node) -> (usize, usize) {
-    let (s, e) = source_range_with_comment(src, program, node);
+fn range_with_comment_and_heredoc(src: &Source, comments: &FirstComments, node: &Node) -> (usize, usize) {
+    let (s, e) = source_range_with_comment(src, comments, node);
     (s, e.max(range_including_heredoc(src, node).1))
 }
 
 /// insert_new_resolver + remove_old_resolver: move `moved` (body[idx]) after `after`, with the
 /// Sorbet signature before it.
-fn move_after(src: &Source, program: &Node, body: &[Node], idx: usize, after: &Node) -> Vec<(usize, usize, String)> {
+fn move_after(src: &Source, comments: &FirstComments, body: &[Node], idx: usize, after: &Node) -> Vec<(usize, usize, String)> {
     let moved = &body[idx];
     let sig = idx.checked_sub(1).map(|i| &body[i]).filter(|n| is_sorbet_signature(n));
-    let range = range_with_comment_and_heredoc(src, program, moved);
+    let range = range_with_comment_and_heredoc(src, comments, moved);
     let signature = sig.map_or(String::new(), |s| {
-        let (a, b) = source_range_with_comment(src, program, s);
+        let (a, b) = source_range_with_comment(src, comments, s);
         format!("\n{}{}", indent(src, s), strip(&src.text[a..b]))
     });
     let text = format!("\n{signature}\n{}{}\n", indent(src, moved), strip(&src.text[range.0..range.1]));
@@ -46,7 +46,7 @@ fn move_after(src: &Source, program: &Node, body: &[Node], idx: usize, after: &N
     let (rs, re) = range_with_surrounding_space(src.text, range.0, range.1, left());
     edits.push((rs, re, String::new()));
     if let Some(s) = sig {
-        let (a, b) = source_range_with_comment(src, program, s);
+        let (a, b) = source_range_with_comment(src, comments, s);
         let (rs, re) = range_with_surrounding_space(src.text, a, b, left());
         edits.push((rs, re, String::new()));
     }
@@ -121,6 +121,7 @@ impl Cop for FieldDefinitions {
         let body = body_children(node.as_class_node().map_or_else(|| node.as_module_node().unwrap().body(), |c| c.body()));
         let fields: Vec<usize> = (0..body.len()).filter(|&i| field_statement(&body[i], t).is_some()).collect();
         let Some(&first) = fields.first() else { return };
+        let mut comments: Option<FirstComments> = None;
         for (k, &idx) in fields.iter().enumerate() {
             if idx == first + k {
                 continue;
@@ -130,7 +131,8 @@ impl Cop for FieldDefinitions {
                 cx.add_with(s, e, "Group all field definitions together.", false);
                 continue;
             }
-            let edits = move_after(src, program, &body, idx, &body[first]);
+            let comments = comments.get_or_insert_with(|| FirstComments::new(src, program));
+            let edits = move_after(src, comments, &body, idx, &body[first]);
             cx.add_fix(s, e, "Group all field definitions together.", |c| apply(c, &edits));
         }
     }
@@ -188,6 +190,6 @@ fn resolver_after_definition(cx: &mut Cx, call: &ruby_prism::CallNode, name: Str
     } else {
         "Define resolver method after last field definition sharing resolver method."
     };
-    let edits = move_after(src, program, &body, def_idx, &body[field_idx]);
+    let edits = move_after(src, &FirstComments::new(src, program), &body, def_idx, &body[field_idx]);
     cx.add_fix(s, e, msg, |c| apply(c, &edits));
 }

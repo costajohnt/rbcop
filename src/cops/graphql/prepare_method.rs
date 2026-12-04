@@ -1,4 +1,4 @@
-use crate::helpers::graphql::{is_bare, is_pair, kwargs, sym_value};
+use crate::helpers::graphql::{is_bare, is_pair, kwargs, str_value, sym_value};
 use crate::helpers::node_types::plain_block_params;
 use crate::prelude::*;
 
@@ -55,8 +55,8 @@ impl Cop for PrepareMethod {
         let source = &cx.src.text[s..e];
         let (msg, from, to) = match style.as_deref() {
             Some("symbol") => {
-                let Some(name) = value.as_string_node().filter(|_| !is_parser_dstr(&value)) else { return };
-                let name = String::from_utf8_lossy(name.unescaped()).into_owned();
+                let Some(name) = str_value(&value, cx.src) else { return };
+                let name = String::from_utf8_lossy(&name).into_owned();
                 (format!("Avoid using prepare string, use prepare: :{name} instead."), format!("\"{name}\""), format!(":{name}"))
             }
             Some("string") => {

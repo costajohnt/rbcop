@@ -193,6 +193,14 @@ pub fn with_view<T>(len: Option<usize>, f: impl FnOnce() -> T) -> T {
     f()
 }
 
+/// Whether native plugin gem `first` was loaded, and before `second` (RuboCop requires plugins in
+/// load order, so a gem's load-time state can depend on the plugins required before it).
+pub fn loaded_before(first: &str, second: &str) -> bool {
+    let reg = REGISTRY.plugins.read().unwrap();
+    let pos = |g: &str| reg.1.iter().position(|p| *p == g);
+    matches!((pos(first), pos(second)), (Some(a), Some(b)) if a < b)
+}
+
 /// Registers a native plugin's cops (once; later calls are no-ops).
 pub fn register_plugin(plugin: &'static NativePlugin) {
     let mut reg = REGISTRY.plugins.write().unwrap();

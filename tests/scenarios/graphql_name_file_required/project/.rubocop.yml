@@ -1,0 +1,8 @@
+plugins:
+  - rubocop-graphql
+AllCops:
+  SuggestExtensions: false
+  NewCops: enable
+  TargetRubyVersion: 3.4
+GraphQL/GraphqlName:
+  EnforcedStyle: required

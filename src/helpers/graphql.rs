@@ -16,6 +16,16 @@ pub fn sym_value(node: &Node, target_ruby: f64) -> Option<String> {
     Some(String::from_utf8_lossy(s.unescaped()).into_owned())
 }
 
+/// The value of a parser `str` node: a string literal that is no `dstr`, or `__FILE__` (both
+/// parsers make it a `str` of the file's path).
+pub fn str_value(node: &Node, src: &crate::source::Source) -> Option<Vec<u8>> {
+    if node.as_source_file_node().is_some() {
+        return Some(src.absolute_path().into_bytes());
+    }
+    let s = node.as_string_node().filter(|_| !is_parser_dstr(node))?;
+    Some(s.unescaped().to_vec())
+}
+
 /// `(send nil? :<method> (:sym $_) ...)`: the name of a `field` or `argument` definition (a call
 /// with a block is the block's send).
 pub fn definition_name(call: &CallNode, method: &str, target_ruby: f64) -> Option<String> {
@@ -216,24 +226,19 @@ pub fn field_statement<'pr>(node: &Node<'pr>, target_ruby: f64) -> Option<(Strin
 }
 
 /// Field::CONFLICT_FIELD_NAMES: graphql-ruby's reserved names, Ruby's keywords and
-/// `Object.instance_methods` as loaded with RuboCop and the plugin (the same list on Ruby 3.3 and
-/// 4.0, compare helpers::nil_methods).
-const CONFLICT_FIELD_NAMES: &[&str] = &[
-    "context", "object", "raw_value", "class", "module", "def", "undef", "begin", "rescue", "ensure", "end", "if",
-    "unless", "then", "elsif", "else", "case", "when", "while", "until", "for", "break", "next", "redo", "retry", "in",
-    "do", "return", "yield", "super", "self", "nil", "true", "false", "and", "or", "not", "alias", "defined?", "BEGIN",
-    "END", "__LINE__", "__FILE__", "!", "!=", "!~", "<=>", "==", "===", "__id__", "__send__", "clone",
-    "define_singleton_method", "display", "dup", "enum_for", "eql?", "equal?", "extend", "freeze", "frozen?", "hash",
-    "inspect", "instance_eval", "instance_exec", "instance_of?", "instance_variable_defined?",
-    "instance_variable_get", "instance_variable_set", "instance_variables", "is_a?", "itself", "kind_of?", "method",
-    "methods", "nil?", "object_id", "private_methods", "protected_methods", "public_method", "public_methods",
-    "public_send", "remove_instance_variable", "respond_to?", "send", "singleton_class", "singleton_method",
-    "singleton_methods", "tap", "to_enum", "to_json", "to_s", "to_yaml", "yield_self",
-];
+/// `Object.instance_methods` when the gem loads, one per line, sorted. CI's `fixtures` job checks
+/// the file against the gem on the Ruby it runs (scripts/check-graphql-conflict-names.sh).
+const CONFLICT_FIELD_NAMES: &str = include_str!("graphql_conflict_names.txt");
+
+/// What `pp` adds to `Object`. rubocop-sorbet loads it, so a run that loads rubocop-sorbet before
+/// rubocop-graphql has these names in the set too (`require: pp` loads after the plugins).
+const PP_METHODS: &[&str] =
+    &["pretty_inspect", "pretty_print", "pretty_print_cycle", "pretty_print_inspect", "pretty_print_instance_variables"];
 
 /// `CONFLICT_FIELD_NAMES.include?(name)`
 pub fn is_conflict_field_name(name: &str) -> bool {
-    CONFLICT_FIELD_NAMES.contains(&name)
+    CONFLICT_FIELD_NAMES.lines().any(|l| l == name)
+        || (PP_METHODS.contains(&name) && crate::helpers::cop_registry::loaded_before("rubocop-sorbet", "rubocop-graphql"))
 }
 
 /// Field#schema_member.body: the statements of the nearest class or module around the field (none
@@ -372,12 +377,35 @@ pub fn correct_order(cfg: &crate::config::CopConfig, previous: &str, current: &s
     if p == c { previous <= current } else { p < c }
 }
 
+/// `processed_source.ast_with_comments[node].first` for every node, from one Comment::Associator
+/// walk over the file (helpers::rspec::first_comment walks it per query).
+pub struct FirstComments(std::collections::HashMap<(usize, usize), Option<usize>>);
+
+impl FirstComments {
+    pub fn new(src: &crate::source::Source, program: &Node) -> Self {
+        use helpers::comment_association::{Associator, skipped_directives};
+        let mut a = Associator::new(src, skipped_directives(src));
+        ruby_prism::Visit::visit(&mut a, program);
+        let mut map = std::collections::HashMap::new();
+        // Associator#comments_of takes the first node with the span.
+        for n in &a.nodes {
+            map.entry((n.0, n.1)).or_insert_with(|| n.2.first().map(|&c| src.comments[c].start));
+        }
+        FirstComments(map)
+    }
+
+    /// The start of the first comment associated with the node spanning `start..end`.
+    pub fn first(&self, start: usize, end: usize) -> Option<usize> {
+        self.0.get(&(start, end)).copied().flatten()
+    }
+}
+
 /// CommentsHelp#source_range_with_comment: from the newline before the line of the node's first
 /// associated comment (when above the node), else before the node's line, to the end of its last
 /// line.
-pub fn source_range_with_comment(src: &crate::source::Source, program: &Node, node: &Node) -> (usize, usize) {
+pub fn source_range_with_comment(src: &crate::source::Source, comments: &FirstComments, node: &Node) -> (usize, usize) {
     let (s, e) = helpers::node_types::range(node);
-    let first = helpers::rspec::first_comment(src, program, s, e).filter(|&c| src.line_of(c) < src.line_of(s));
+    let first = comments.first(s, e).filter(|&c| src.line_of(c) < src.line_of(s));
     let begin = src.line_start(src.line_of(first.unwrap_or(s))).saturating_sub(1);
     (begin, helpers::rspec::line_range(src, src.line_of(e)).1)
 }

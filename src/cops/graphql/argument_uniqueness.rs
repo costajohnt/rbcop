@@ -1,4 +1,4 @@
-use crate::helpers::graphql::{argument_name, block_owners, class_full_name, is_nested_class, sym_value, walk};
+use crate::helpers::graphql::{argument_name, block_owners, class_full_name, is_nested_class, str_value, sym_value, walk};
 use crate::prelude::*;
 use std::collections::HashSet;
 
@@ -7,14 +7,15 @@ pub static COP: ArgumentUniqueness = ArgumentUniqueness;
 pub struct ArgumentUniqueness;
 
 /// `describe_field_name` of the nearest `field` block around the argument.
-fn field_description(ancestors: &[Node], target_ruby: f64) -> Option<String> {
+fn field_description(ancestors: &[Node], src: &crate::source::Source) -> Option<String> {
+    let target_ruby = src.target_ruby;
     let field = block_owners(ancestors).find(|c| method_name(c) == "field")?;
     let args = send_args(&field);
     Some(match args.first() {
         None => "without a name".into(),
         Some(n) if sym_value(n, target_ruby).is_some() => format!("`{}`", sym_value(n, target_ruby).unwrap()),
-        Some(n) if n.as_string_node().is_some() && !is_parser_dstr(n) => {
-            format!("`{}`", String::from_utf8_lossy(n.as_string_node().unwrap().unescaped()))
+        Some(n) if str_value(n, src).is_some() => {
+            format!("`{}`", String::from_utf8_lossy(&str_value(n, src).unwrap()))
         }
         Some(n) if n.as_local_variable_read_node().is_some() => {
             format!("with name from `{}` variable", node_text(n))
@@ -32,13 +33,14 @@ impl Cop for ArgumentUniqueness {
         if is_nested_class(cx.ancestors) {
             return;
         }
-        let t = cx.src.target_ruby;
+        let src = cx.src;
+        let t = src.target_ruby;
         let mut seen: HashSet<(String, Option<String>, String)> = HashSet::new();
         let mut offenses = Vec::new();
         walk(node, &mut |n, anc| {
             let Some(call) = n.as_call_node() else { return };
             let Some(name) = argument_name(&call, t) else { return };
-            let field = field_description(anc, t);
+            let field = field_description(anc, src);
             if !seen.insert((class_full_name(anc), field.clone(), name.clone())) {
                 let in_field = field.map(|f| format!(" in field {f}")).unwrap_or_default();
                 let msg = format!(
