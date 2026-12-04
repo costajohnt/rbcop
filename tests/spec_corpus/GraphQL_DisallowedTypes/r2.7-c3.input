@@ -1,0 +1,22 @@
+==> .rubocop.yml 225 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/DisallowedTypes:
+  Types:
+    Types::LegacyDate: Use GraphQL::Types::ISO8601Date.
+
+==> graphql/000/000.rb 49 <==
+field :starts_on, Types::LegacyDate, null: false
+
+==> graphql/001/001.rb 59 <==
+field :starts_on, MySchema::Types::LegacyDate, null: false
+
+==> graphql/002/002.rb 42 <==
+field :starts_on, LegacyDate, null: false
+

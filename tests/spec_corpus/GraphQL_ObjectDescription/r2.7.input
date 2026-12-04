@@ -1,0 +1,458 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 90 <==
+class Types::UserType < Types::BaseObject
+  description "Represents application user"
+end
+
+==> graphql/001/001.rb 107 <==
+class Types::UserType < Types::BaseObject
+  description "Represents application "               "user"
+end
+
+==> graphql/002/002.rb 109 <==
+class Types::UserType < Types::BaseObject
+  description <<~MSG
+    Represents application
+    user
+  MSG
+end
+
+==> graphql/003/003.rb 111 <==
+class Types::UserType < Types::BaseObject
+  description <<-MSG.strip
+    Represents application user
+  MSG
+end
+
+==> graphql/004/004.rb 82 <==
+class Types::UserType < Types::BaseObject
+  description USER_TYPE_DESCRIPTION
+end
+
+==> graphql/005/005.rb 74 <==
+class Types::UserType < Types::BaseObject
+  description t(:user_type)
+end
+
+==> graphql/006/006.rb 84 <==
+class Types::UserType < Types::BaseObject
+  description DESCRIPTION[:user_type]
+end
+
+==> graphql/007/007.rb 46 <==
+class Types::UserType < Types::BaseObject
+end
+
+==> graphql/008/008.rb 102 <==
+module Admin
+  class UserType < ::Types::BaseObject
+  end
+
+  class QueryType < ::BaseObject
+  end
+end
+
+==> graphql/009/009.rb 89 <==
+module Admin
+  class QueryType < ::BaseObject
+    description "An admin query"
+  end
+end
+
+==> graphql/010/010.rb 30 <==
+class Point < ::T::Struct
+end
+
+==> graphql/011/011.rb 91 <==
+class Mutations::User::Create < Mutations::BaseMutation
+  description "Creates a user"
+end
+
+==> graphql/012/012.rb 108 <==
+class Mutations::User::Create < Mutations::BaseMutation
+  description "Creates a "               "user"
+end
+
+==> graphql/013/013.rb 106 <==
+class Mutations::User::Create < Mutations::BaseMutation
+  description <<~MSG
+    Creates a user
+  MSG
+end
+
+==> graphql/014/014.rb 107 <==
+class Mutations::User::Create < Mutations::BaseMutation
+  description USER_CREATE_MUTATION_DESCRIPTION
+end
+
+==> graphql/015/015.rb 109 <==
+class Mutations::User::Create < Mutations::BaseMutation
+  description DESCRIPTION[:user_create_mutation]
+end
+
+==> graphql/016/016.rb 60 <==
+class Mutations::User::Create < Mutations::BaseMutation
+end
+
+==> graphql/017/017.rb 115 <==
+class Subscriptions::MessageWasPosted < Subscriptions::BaseSubscription
+  description "Subscribes to messages"
+end
+
+==> graphql/018/018.rb 132 <==
+class Subscriptions::MessageWasPosted < Subscriptions::BaseSubscription
+  description "Subscribes to "               "messages"
+end
+
+==> graphql/019/019.rb 130 <==
+class Subscriptions::MessageWasPosted < Subscriptions::BaseSubscription
+  description <<~MSG
+    Subscribes to messages
+  MSG
+end
+
+==> graphql/020/020.rb 121 <==
+class Subscriptions::MessageWasPosted < Subscriptions::BaseSubscription
+  description MESSAGE_WAS_POSTED_DESCRIPTION
+end
+
+==> graphql/021/021.rb 123 <==
+class Subscriptions::MessageWasPosted < Subscriptions::BaseSubscription
+  description DESCRIPTION[:message_was_posted]
+end
+
+==> graphql/022/022.rb 76 <==
+class Subscriptions::MessageWasPosted < Subscriptions::BaseSubscription
+end
+
+==> graphql/023/023.rb 77 <==
+class Resolvers::User < Resolvers::Base
+  description "Returns the user"
+end
+
+==> graphql/024/024.rb 94 <==
+class Resolvers::User < Resolvers::Base
+  description "Returns the "               "user"
+end
+
+==> graphql/025/025.rb 92 <==
+class Resolvers::User < Resolvers::Base
+  description <<~MSG
+    Returns the user
+  MSG
+end
+
+==> graphql/026/026.rb 84 <==
+class Resolvers::User < Resolvers::Base
+  description USER_RESOLVER_DESCRIPTION
+end
+
+==> graphql/027/027.rb 86 <==
+class Resolvers::User < Resolvers::Base
+  description DESCRIPTION[:user_resolver]
+end
+
+==> graphql/028/028.rb 44 <==
+class Resolvers::User < Resolvers::Base
+end
+
+==> graphql/029/029.rb 107 <==
+class Types::User::CreateInput < Types::BaseInputObject
+  description "Attributes for creating a user"
+end
+
+==> graphql/030/030.rb 124 <==
+class Types::User::CreateInput < Types::BaseInputObject
+  description "Attributes for creating a "               "user"
+end
+
+==> graphql/031/031.rb 122 <==
+class Types::User::CreateInput < Types::BaseInputObject
+  description <<~MSG
+    Attributes for creating a user
+  MSG
+end
+
+==> graphql/032/032.rb 104 <==
+class Types::User::CreateInput < Types::BaseInputObject
+  description USER_CREATE_INPUT_DESCRIPTION
+end
+
+==> graphql/033/033.rb 106 <==
+class Types::User::CreateInput < Types::BaseInputObject
+  description DESCRIPTION[:user_create_input]
+end
+
+==> graphql/034/034.rb 60 <==
+class Types::User::CreateInput < Types::BaseInputObject
+end
+
+==> graphql/035/035.rb 100 <==
+module Types::NodeInterface
+  include Types::BaseInterface
+  description "An object with an ID"
+end
+
+==> graphql/036/036.rb 117 <==
+module Types::NodeInterface
+  include Types::BaseInterface
+  description "An object with an "               "ID"
+end
+
+==> graphql/037/037.rb 115 <==
+module Types::NodeInterface
+  include Types::BaseInterface
+  description <<~MSG
+    An object with an ID
+  MSG
+end
+
+==> graphql/038/038.rb 104 <==
+module Types::NodeInterface
+  include Types::BaseInterface
+  description NODE_INTERFACE_DESCRIPTION
+end
+
+==> graphql/039/039.rb 106 <==
+module Types::NodeInterface
+  include Types::BaseInterface
+  description DESCRIPTION[:base_interface]
+end
+
+==> graphql/040/040.rb 63 <==
+module Types::NodeInterface
+  include Types::BaseInterface
+end
+
+==> graphql/041/041.rb 83 <==
+class Types::Money < Types::BaseScalar
+  description "A monetary value number"
+end
+
+==> graphql/042/042.rb 100 <==
+class Types::Money < Types::BaseScalar
+  description "A monetary value "               "number"
+end
+
+==> graphql/043/043.rb 98 <==
+class Types::Money < Types::BaseScalar
+  description <<~MSG
+    A monetary value number
+  MSG
+end
+
+==> graphql/044/044.rb 75 <==
+class Types::Money < Types::BaseScalar
+  description MONEY_DESCRIPTION
+end
+
+==> graphql/045/045.rb 77 <==
+class Types::Money < Types::BaseScalar
+  description DESCRIPTION[:money]
+end
+
+==> graphql/046/046.rb 43 <==
+class Types::Money < Types::BaseScalar
+end
+
+==> graphql/047/047.rb 101 <==
+class Types::CommentSubject < Types::BaseUnion
+  description "Objects which may be commented on"
+end
+
+==> graphql/048/048.rb 118 <==
+class Types::CommentSubject < Types::BaseUnion
+  description "Objects which may be commented "               "on"
+end
+
+==> graphql/049/049.rb 106 <==
+class Types::Money < Types::BaseScalar
+  description <<~MSG
+  Objects which may be commented on
+  MSG
+end
+
+==> graphql/050/050.rb 93 <==
+class Types::CommentSubject < Types::BaseUnion
+  description COMMENT_SUBJECT_DESCRIPTION
+end
+
+==> graphql/051/051.rb 95 <==
+class Types::CommentSubject < Types::BaseUnion
+  description DESCRIPTION[:comment_subject]
+end
+
+==> graphql/052/052.rb 51 <==
+class Types::CommentSubject < Types::BaseUnion
+end
+
+==> graphql/053/053.rb 168 <==
+module Types
+  module Inputs
+    class UserCreateInput < ::Types::Base::InputObject
+      description I18n.t("graphql.inputs.user_create_input.desc")
+    end
+  end
+end
+
+==> graphql/054/054.rb 102 <==
+module Types
+  module Inputs
+    class UserCreateInput < ::Types::Base::InputObject
+    end
+  end
+end
+
+==> graphql/055/055.rb 192 <==
+class Types::UserType < Types::BaseObject
+  graphql_name "UserType"
+
+  description "Represents application user"
+
+  field :first_name, String, null: true, description: "User's first name"
+end
+
+==> graphql/056/056.rb 147 <==
+class Types::UserType < Types::BaseObject
+  graphql_name "UserType"
+
+  field :first_name, String, null: true, description: "User's first name"
+end
+
+==> graphql/057/057.rb 52 <==
+class TrackingInfoNotAvailable < StandardError; end
+
+==> graphql/058/058.rb 157 <==
+class Mutations::ApplyPromotion < GraphQL::Schema::Resolver
+  description "Applies a promotion"
+
+  class OrderNotFound < Errors::PreconditionFailed; end
+end
+
+==> graphql/059/059.rb 64 <==
+class QueryDepthAnalyzer < GraphQL::Analysis::AST::Analyzer
+end
+
+==> graphql/060/060.rb 63 <==
+class PositiveNumberValidator < GraphQL::Schema::Validator
+end
+
+==> graphql/061/061.rb 59 <==
+class MutationGenerator < Rails::Generators::NamedBase
+end
+
+==> graphql/062/062.rb 46 <==
+class UserLoader < GraphQL::Batch::Loader
+end
+
+==> graphql/063/063.rb 60 <==
+class UsersConnection < GraphQL::Pagination::Connection
+end
+
+==> graphql/064/064.rb 56 <==
+class BackingObject < T::Struct
+  const :id, String
+end
+
+==> graphql/065/065.rb 83 <==
+class IneligibleReason < T::Enum
+  enums do
+    Unknown = new("UNKNOWN")
+  end
+end
+
+==> graphql/066/066.rb 40 <==
+class UserPresenter
+  def call; end
+end
+
+==> graphql/067/067.rb 37 <==
+class Point < Struct.new(:x, :y)
+end
+
+==> graphql/068/068.rb 68 <==
+class BillsPaginatedQuery < Pagination::PaginatedApi::Interface
+end
+
+==> graphql/069/069.rb 89 <==
+class BaseObject < GraphQL::Schema::Object
+  field :page_info, PageInfo, null: false
+end
+
+==> graphql/070/070.rb 41 <==
+class Base < GraphQL::Schema::Object
+end
+
+==> graphql/071/071.rb 54 <==
+class BaseTimeOffMutation < Types::Base::Mutation
+end
+
+==> graphql/072/072.rb 62 <==
+module BaseInterface
+  include GraphQL::Schema::Interface
+end
+
+==> graphql/073/073.rb 41 <==
+class Basename < Types::Base::Object
+end
+
+==> graphql/074/074.rb 83 <==
+class Query < Types::BaseObject
+  field :users, [Types::UserType], null: false
+end
+
+==> graphql/075/075.rb 39 <==
+class Mutation < Types::BaseObject
+end
+
+==> graphql/076/076.rb 64 <==
+class EmptyQuery < Types::BaseObject
+  graphql_name "Query"
+end
+
+==> graphql/077/077.rb 30 <==
+class Money < ValueObject
+end
+
+==> graphql/078/078.rb 40 <==
+module Helpers
+  def self.call; end
+end
+
+==> graphql/079/079.rb 52 <==
+module Helpers
+  include ActiveSupport::Concern
+end
+
+==> graphql/080/080.rb 29 <==
+module Helpers
+  include
+end
+
+==> graphql/081/081.rb 81 <==
+module Types::NodeInterface
+  include Helpers
+  include Types::BaseInterface
+end
+
+==> graphql/082/082.rb 100 <==
+module Types::NodeInterface
+  description "An object with an ID"
+  include Types::BaseInterface
+end
+
+==> graphql/083/083.rb 111 <==
+module Types::NodeInterface
+  include Types::BaseInterface
+  config.description "not the type description"
+end
+

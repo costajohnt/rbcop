@@ -1,0 +1,102 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 74 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+end
+
+==> graphql/001/001.rb 172 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+
+  field :contact_first_name, String, null: false
+  field :contact_last_name, String, null: false
+end
+
+==> graphql/002/002.rb 231 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+
+  field :contact_first_name, String, null: false
+  field :contact_last_name, String, null: false do
+    argument :start_with, String, required: false
+  end
+end
+
+==> graphql/003/003.rb 170 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+
+  field :contact_first_name, String, null: false
+  field :contactLastName, String, null: false
+end
+
+==> graphql/004/004.rb 168 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+
+  field :contactFirstName, String, null: false
+  field :contactLastName, String, null: false
+end
+
+==> graphql/005/005.rb 156 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+
+  field :is_admin, String, null: false
+  field :is_director, String, null: false
+end
+
+==> graphql/006/006.rb 182 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+
+  field :contact_info_first_name, String, null: false
+  field :contact_info_last_name, String, null: false
+end
+
+==> graphql/007/007.rb 221 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+
+  field :contact_first_name, String, null: false
+  field :contact_last_name, String, null: false
+  field :contact_patronymic, String, null: false
+end
+
+==> graphql/008/008.rb 303 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+  field :contact_first_name, String, null: false
+  field :contact_last_name, String, null: false
+  field :contact_patronymic, String, null: false
+
+  field :bio_weight, String, null: false
+  field :bio_height, String, null: false
+end
+
+==> graphql/009/009.rb 380 <==
+class UserType < BaseType
+  field :registered_at, String, null: false
+
+  field :contact_bio_weight, String, null: false
+
+  field :contact_info_first_name, String, null: false
+
+  field :contact_info_last_name, String, null: false
+
+  field :contact_email, String, null: false
+
+  field :contact_bio_height, String, null: false
+
+  field :contact_mobile_phone, String, null: false
+end
+

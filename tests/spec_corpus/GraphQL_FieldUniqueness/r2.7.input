@@ -1,0 +1,98 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 157 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :phone, String, null: true do
+    argument :something, String, required: false
+  end
+end
+
+==> graphql/001/001.rb 191 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :name, String, null: true
+  field :phone, String, null: true do
+    argument :something, String, required: false
+  end
+end
+
+==> graphql/002/002.rb 192 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :phone, String, null: true
+  field :phone, String, null: true do
+    argument :something, String, required: false
+  end
+end
+
+==> graphql/003/003.rb 166 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :phone,
+        String,
+        null: true
+  field :phone,
+        String,
+        null: true
+end
+
+==> graphql/004/004.rb 198 <==
+class UserType < BaseType
+  class UserPhone < BaseType
+    field :phone, String
+    field :ext, String, null: true
+  end
+
+  field :name, String, null: true
+  field :phone, UserPhone, null: true
+end
+
+==> graphql/005/005.rb 234 <==
+class RootMutationClassTest
+  class UnitTest
+    class MyType < TestType
+      field :name, String, null: true
+    end
+  end
+
+  class IntegrationTest
+    class MyType < TestType
+      field :name, String, null: true
+    end
+  end
+end
+
+==> graphql/006/006.rb 215 <==
+class ParentType < BaseType
+  class ChildType < BaseType
+    field :name, String, null: true
+    field :name, String, null: true
+
+  end
+
+  field :name, String
+  field :child, ChildType
+  field :child, ChildType
+end
+
+==> graphql/007/007.rb 103 <==
+class UserType < BaseType
+  field :first_name, String
+  field :first_name, String, camelize: false
+end
+
+==> graphql/008/008.rb 100 <==
+class UserType < BaseType
+  field :last_name, String
+  field :last_name, String, camelize: true
+end
+

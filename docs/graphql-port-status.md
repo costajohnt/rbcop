@@ -32,7 +32,8 @@ cops `src/cops` implements, so each batch extends the gate by landing its cops.
   the cops fire, and check-plugins adds it to the `-A` pass for this plugin.
 - GraphQL/PrepareMethod has no default.yml entry; it is registered from registry.tsv
   (`cop_registry::register_plugin`), and the spec corpus has nothing for it (the recorder reads cop
-  names from default.yml), so it is checked against RuboCop on scratch files and a scenario.
+  names from default.yml), so it is checked against RuboCop on scratch files and the `graphql_prepare_method` scenario.
+  The config validator accepts such a cop's name in `.rubocop.yml` once its plugin is loaded.
 - The gem's specs live under `spec/rubocop/cop/graphql/`; the extractor maps the `GraphQL`
   department to that directory.
 - README.md and docs/migration.md list the natively run plugins; the last batch adds
@@ -59,7 +60,7 @@ The FRESH remote gate has not run for any batch. Before it can, the CI host need
 | Batch | Cops | Helpers it owns | Status |
 |---|---:|---|---|
 | G1 | 12 | `graphql` (Field, Argument, Kwargs, Block, DescriptionMethod, SchemaMember body, SnakeCase) | ported |
-| G2 | 8 | | not started |
+| G2 | 8 | `graphql::walk`, `class_full_name`, `block_owners`, `field_statement` | ported |
 | G3 | 7 | | not started |
 | G4 | 5 | | not started |
 
@@ -79,14 +80,14 @@ The FRESH remote gate has not run for any batch. Before it can, the CI host need
 | GraphQL/MaxDepthSchema | G1 | no | 1 | ported |
 | GraphQL/UnnecessaryArgumentCamelize | G1 | no | 1 | ported |
 | GraphQL/UnnecessaryFieldCamelize | G1 | no | 1 | ported |
-| GraphQL/ArgumentUniqueness | G2 | no | 1 | fallback |
-| GraphQL/DisallowedTypes | G2 | no | 8 | fallback |
-| GraphQL/ExtractType | G2 | no | 1 | fallback |
-| GraphQL/FieldUniqueness | G2 | no | 1 | fallback |
-| GraphQL/NotAuthorizedNodeType | G2 | no | 1 | fallback |
-| GraphQL/ObjectDescription | G2 | no | 4 | fallback |
-| GraphQL/PrepareMethod | G2 | yes | 0 | fallback |
-| GraphQL/ResolverMethodLength | G2 | no | 1 | fallback |
+| GraphQL/ArgumentUniqueness | G2 | no | 1 | ported |
+| GraphQL/DisallowedTypes | G2 | no | 8 | ported |
+| GraphQL/ExtractType | G2 | no | 1 | ported |
+| GraphQL/FieldUniqueness | G2 | no | 1 | ported |
+| GraphQL/NotAuthorizedNodeType | G2 | no | 1 | ported |
+| GraphQL/ObjectDescription | G2 | no | 4 | ported |
+| GraphQL/PrepareMethod | G2 | yes | 0 | ported |
+| GraphQL/ResolverMethodLength | G2 | no | 1 | ported |
 | GraphQL/DefaultForOptionalArgument | G3 | no | 1 | fallback |
 | GraphQL/FieldHashKey | G3 | yes | 1 | fallback |
 | GraphQL/FieldMethod | G3 | yes | 1 | fallback |

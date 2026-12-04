@@ -1,0 +1,140 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/graphql/types/user_type.rb 61 <==
+class UserType < BaseType
+  field :uuid, ID, null: false
+end
+
+==> 001/graphql/types/user_type.rb 20 <==
+class UserType; end
+
+==> 002/graphql/types/user_type.rb 60 <==
+class UserType
+  implements GraphQL::Types::Relay::Node
+end
+
+==> 003/graphql/types/user_type.rb 196 <==
+class UserType < BaseType
+  implements GraphQL::Types::Relay::Node
+
+  field :uuid, ID, null: false
+
+  def self.authorized?(object, context)
+    super && object.owner == context[:viewer]
+  end
+end
+
+==> 004/graphql/types/user_type.rb 219 <==
+class UserType < BaseType
+  implements GraphQL::Types::Relay::Node
+
+  field :uuid, ID, null: false
+
+  class << self
+    def authorized?(object, context)
+      super && object.owner == context[:viewer]
+    end
+  end
+end
+
+==> 005/graphql/types/user_type.rb 103 <==
+class UserType < BaseType
+  implements GraphQL::Types::Relay::Node
+
+  field :uuid, ID, null: false
+end
+
+==> 006/graphql/types/user_type.rb 107 <==
+class BaseUserType < BaseType
+  implements GraphQL::Types::Relay::Node
+
+  field :uuid, ID, null: false
+end
+
+==> 007/graphql/types/user_type.rb 107 <==
+class UserType < BaseUserType
+  implements GraphQL::Types::Relay::Node
+
+  field :uuid, ID, null: false
+end
+
+==> 008/graphql/types/user_type.rb 132 <==
+module Types
+  class UserType < BaseUserType
+    implements GraphQL::Types::Relay::Node
+
+    field :uuid, ID, null: false
+  end
+end
+
+==> 009/graphql/types/user_type.rb 134 <==
+module Types
+  class UserType < ::BaseUserType
+    implements GraphQL::Types::Relay::Node
+
+    field :uuid, ID, null: false
+  end
+end
+
+==> 010/graphql/types/user_type.rb 137 <==
+module Types
+  class UserType < OtherBaseUserType
+    implements GraphQL::Types::Relay::Node
+
+    field :uuid, ID, null: false
+  end
+end
+
+==> 011/graphql/types/user_type.rb 144 <==
+module Types
+  class UserType < Types::OtherBaseUserType
+    implements GraphQL::Types::Relay::Node
+
+    field :uuid, ID, null: false
+  end
+end
+
+==> 012/graphql/types/user_type.rb 114 <==
+class UserType
+  implements GraphQL::Types::Relay::Node
+
+  pundit_role :staff
+
+  field :uuid, ID, null: false
+end
+
+==> 013/graphql/types/user_type.rb 111 <==
+class UserType
+  implements GraphQL::Types::Relay::Node
+
+  pundit_role nil
+
+  field :uuid, ID, null: false
+end
+
+==> 014/graphql/types/user_type.rb 116 <==
+class UserType
+  implements GraphQL::Types::Relay::Node
+
+  can_can_action :read
+
+  field :uuid, ID, null: false
+end
+
+==> 015/graphql/types/user_type.rb 114 <==
+class UserType
+  implements GraphQL::Types::Relay::Node
+
+  can_can_action nil
+
+  field :uuid, ID, null: false
+end
+
