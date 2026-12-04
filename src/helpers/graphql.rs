@@ -215,6 +215,109 @@ pub fn field_statement<'pr>(node: &Node<'pr>, target_ruby: f64) -> Option<(Strin
     Some((field_name(&call, target_ruby)?, call))
 }
 
+/// Field::CONFLICT_FIELD_NAMES: graphql-ruby's reserved names, Ruby's keywords and
+/// `Object.instance_methods` as loaded with RuboCop and the plugin (the same list on Ruby 3.3 and
+/// 4.0, compare helpers::nil_methods).
+const CONFLICT_FIELD_NAMES: &[&str] = &[
+    "context", "object", "raw_value", "class", "module", "def", "undef", "begin", "rescue", "ensure", "end", "if",
+    "unless", "then", "elsif", "else", "case", "when", "while", "until", "for", "break", "next", "redo", "retry", "in",
+    "do", "return", "yield", "super", "self", "nil", "true", "false", "and", "or", "not", "alias", "defined?", "BEGIN",
+    "END", "__LINE__", "__FILE__", "!", "!=", "!~", "<=>", "==", "===", "__id__", "__send__", "clone",
+    "define_singleton_method", "display", "dup", "enum_for", "eql?", "equal?", "extend", "freeze", "frozen?", "hash",
+    "inspect", "instance_eval", "instance_exec", "instance_of?", "instance_variable_defined?",
+    "instance_variable_get", "instance_variable_set", "instance_variables", "is_a?", "itself", "kind_of?", "method",
+    "methods", "nil?", "object_id", "private_methods", "protected_methods", "public_method", "public_methods",
+    "public_send", "remove_instance_variable", "respond_to?", "send", "singleton_class", "singleton_method",
+    "singleton_methods", "tap", "to_enum", "to_json", "to_s", "to_yaml", "yield_self",
+];
+
+/// `CONFLICT_FIELD_NAMES.include?(name)`
+pub fn is_conflict_field_name(name: &str) -> bool {
+    CONFLICT_FIELD_NAMES.contains(&name)
+}
+
+/// Field#schema_member.body: the statements of the nearest class or module around the field (none
+/// outside one).
+pub fn schema_member_body<'pr>(ancestors: &[Node<'pr>]) -> Vec<Node<'pr>> {
+    for a in ancestors.iter().rev() {
+        if let Some(c) = a.as_class_node() {
+            return body_children(c.body());
+        }
+        if let Some(m) = a.as_module_node() {
+            return body_children(m.body());
+        }
+    }
+    Vec::new()
+}
+
+/// SchemaMember#find_method_definition: the first `def <name>` (no receiver) in the body.
+pub fn find_method_definition<'a, 'pr>(body: &'a [Node<'pr>], name: &str) -> Option<&'a Node<'pr>> {
+    body.iter().find(|n| n.as_def_node().is_some_and(|d| d.receiver().is_none() && d.name().as_slice() == name.as_bytes()))
+}
+
+/// Field#resolver_method_name: the `resolver_method:` symbol, else the field's name.
+pub fn resolver_method_name(call: &CallNode, name: &str, target_ruby: f64) -> String {
+    resolver_method_option(call, target_ruby).unwrap_or_else(|| name.to_string())
+}
+
+/// Kwargs#resolver_method_name: the first `resolver_method: :sym` value.
+pub fn resolver_method_option(call: &CallNode, target_ruby: f64) -> Option<String> {
+    kwargs(call)
+        .iter()
+        .filter(|n| is_pair(n, "resolver_method", target_ruby))
+        .find_map(|n| sym_value(&n.as_assoc_node().unwrap().value(), target_ruby))
+}
+
+/// Sorbet#sorbet_signature: `(block (send nil? :sig) (args) ...)`.
+pub fn is_sorbet_signature(node: &Node) -> bool {
+    let Some(call) = node.as_call_node() else { return false };
+    let Some(b) = call.block().and_then(|b| b.as_block_node()) else { return false };
+    let no_params = match b.parameters() {
+        None => true,
+        Some(p) => p.as_block_parameters_node().is_some_and(|bp| bp.parameters().is_none() && bp.locals().iter().next().is_none()),
+    };
+    is_bare(&call, "sig") && call_args(&call).is_empty() && no_params
+}
+
+/// `node.left_sibling` of every node with a previous statement under `root` (parser `begin`
+/// children: a statement list of two or more), keyed by the node's start offset.
+pub fn left_siblings<'pr>(root: &Node<'pr>) -> Vec<(usize, Node<'pr>)> {
+    struct V<'pr>(Vec<(usize, Node<'pr>)>);
+    impl<'pr> ruby_prism::Visit<'pr> for V<'pr> {
+        fn visit_statements_node(&mut self, node: &ruby_prism::StatementsNode<'pr>) {
+            let mut prev: Option<Node<'pr>> = None;
+            for s in node.body().iter() {
+                if let Some(p) = prev.take() {
+                    self.0.push((s.location().start_offset(), p));
+                }
+                prev = Some(s);
+            }
+            ruby_prism::visit_statements_node(self, node);
+        }
+    }
+    let mut v = V(Vec::new());
+    ruby_prism::Visit::visit(&mut v, root);
+    v.0
+}
+
+/// Argument#keyword: `as:` (a symbol, else nil), the name a `loads:` argument arrives as, or the name.
+pub fn argument_keyword(call: &CallNode, name: &str, t: f64) -> Option<String> {
+    if let Some(as_) = kwarg(call, "as", t) {
+        return sym_value(&as_.value(), t);
+    }
+    if kwarg(call, "loads", t).is_none() {
+        return Some(name.to_string());
+    }
+    if let Some(base) = name.strip_suffix("_id") {
+        return Some(base.to_string());
+    }
+    if let Some(base) = name.strip_suffix("_ids") {
+        return Some(if base.is_empty() || base.ends_with('s') { base.to_string() } else { format!("{base}s") });
+    }
+    Some(name.to_string())
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;

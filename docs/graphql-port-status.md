@@ -36,6 +36,9 @@ cops `src/cops` implements, so each batch extends the gate by landing its cops.
   The config validator accepts such a cop's name in `.rubocop.yml` once its plugin is loaded.
 - The gem's specs live under `spec/rubocop/cop/graphql/`; the extractor maps the `GraphQL`
   department to that directory.
+- Field::CONFLICT_FIELD_NAMES includes `Object.instance_methods` as RuboCop loads it; the list in
+  `graphql::CONFLICT_FIELD_NAMES` was dumped from RuboCop 1.92.2 with the plugin and matches the
+  Object methods in helpers::nil_methods (Ruby 4.0).
 - README.md and docs/migration.md list the natively run plugins; the last batch adds
   rubocop-graphql there.
 
@@ -61,7 +64,7 @@ The FRESH remote gate has not run for any batch. Before it can, the CI host need
 |---|---:|---|---|
 | G1 | 12 | `graphql` (Field, Argument, Kwargs, Block, DescriptionMethod, SchemaMember body, SnakeCase) | ported |
 | G2 | 8 | `graphql::walk`, `class_full_name`, `block_owners`, `field_statement` | ported |
-| G3 | 7 | | not started |
+| G3 | 7 | `graphql::schema_member_body`, `find_method_definition`, `resolver_method_name`, `is_conflict_field_name`, `is_sorbet_signature`, `left_siblings`, `argument_keyword` | ported |
 | G4 | 5 | | not started |
 
 ## Cops
@@ -88,13 +91,13 @@ The FRESH remote gate has not run for any batch. Before it can, the CI host need
 | GraphQL/ObjectDescription | G2 | no | 4 | ported |
 | GraphQL/PrepareMethod | G2 | yes | 0 | ported |
 | GraphQL/ResolverMethodLength | G2 | no | 1 | ported |
-| GraphQL/DefaultForOptionalArgument | G3 | no | 1 | fallback |
-| GraphQL/FieldHashKey | G3 | yes | 1 | fallback |
-| GraphQL/FieldMethod | G3 | yes | 1 | fallback |
-| GraphQL/MethodShadowedByResolverMethod | G3 | no | 1 | fallback |
-| GraphQL/NullabilityMismatch | G3 | no | 1 | fallback |
-| GraphQL/UnnecessaryFieldAlias | G3 | yes | 1 | fallback |
-| GraphQL/UselessMethodOption | G3 | no | 1 | fallback |
+| GraphQL/DefaultForOptionalArgument | G3 | no | 1 | ported |
+| GraphQL/FieldHashKey | G3 | yes | 1 | ported |
+| GraphQL/FieldMethod | G3 | yes | 1 | ported |
+| GraphQL/MethodShadowedByResolverMethod | G3 | no | 1 | ported |
+| GraphQL/NullabilityMismatch | G3 | no | 1 | ported |
+| GraphQL/UnnecessaryFieldAlias | G3 | yes | 1 | ported |
+| GraphQL/UselessMethodOption | G3 | no | 1 | ported |
 | GraphQL/FieldDefinitions | G4 | yes | 1 | fallback |
 | GraphQL/MultipleFieldDefinitions | G4 | yes | 1 | fallback |
 | GraphQL/OrderedArguments | G4 | yes | 1 | fallback |

@@ -1,0 +1,24 @@
+==> offenses exit=1 1626 <==
+graphql/002/002.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/003/003.rb:9:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/004/004.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/005/005.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/006/006.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/006/006.rb:8:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/007/007.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/008/008.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/008/008.rb:8:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/010/010.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver_method: :fetch_author` is called instead.
+
+==> autocorrect exit=1 1626 <==
+graphql/002/002.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/003/003.rb:9:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/004/004.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/005/005.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/006/006.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/006/006.rb:8:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/007/007.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/008/008.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/008/008.rb:8:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver: AuthorResolver` resolves this field instead.
+graphql/010/010.rb:4:7: C: GraphQL/MethodShadowedByResolverMethod: Remove this method, it is never called: `resolver_method: :fetch_author` is called instead.
+
