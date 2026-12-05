@@ -472,6 +472,7 @@ pub fn correct_bytes(
 /// `Ok(false)` returned. Ok(true): written.
 // ponytail: extended attributes and ACLs are not copied to the renamed file.
 // ponytail: a change between this check and the rename is still overwritten (microseconds, not the run).
+#[cfg(unix)]
 pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBuf]) -> std::io::Result<bool> {
     use std::fs;
     use std::io::Write;
@@ -554,6 +555,7 @@ fn holds(file: &std::fs::File, read: &[u8]) -> std::io::Result<bool> {
 /// Whether the file at `real` (a canonical path) still holds `read`, for the check before
 /// `write_source`. Never follows a symlink or blocks on a FIFO; a file that cannot be opened or
 /// read, or is not a regular file, counts as unchanged, so `write_source` reports it as it did.
+#[cfg(unix)]
 pub fn unchanged(real: &Path, read: &[u8]) -> bool {
     use std::os::unix::fs::OpenOptionsExt;
     let file = std::fs::OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK).open(real);
@@ -588,6 +590,7 @@ impl Drop for SyncWrittenDirs {
 /// existing file that is not a regular file of the current user with a single link (a hard link
 /// to a file elsewhere). A replaced file is written to a new file renamed over it. Returns the
 /// open file.
+#[cfg(unix)]
 pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: bool) -> std::io::Result<std::fs::File> {
     use std::io::Write;
     use std::os::unix::fs::MetadataExt;
@@ -651,7 +654,66 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
     Ok(f)
 }
 
+/// Windows: `write_source` by path. The file is canonicalized and checked against the roots as on
+/// Unix, then written in place (no temporary file renamed over it, no descriptor walk: Windows
+/// paths here are not raced through symlinks the way the Unix writer guards against).
+#[cfg(not(unix))]
+pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBuf]) -> std::io::Result<bool> {
+    use std::io::{Seek, Write};
+    let target = std::fs::canonicalize(path)?;
+    if outside_roots(&target, roots) {
+        let msg = format!("{} resolves to {}, outside the project", path.display(), target.display());
+        return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, msg));
+    }
+    let mut file = std::fs::OpenOptions::new().read(true).write(true).open(&target)?;
+    if let Some(read) = read
+        && !holds(&file, read)?
+    {
+        return Ok(false);
+    }
+    file.seek(std::io::SeekFrom::Start(0))?;
+    file.write_all(new.as_bytes())?;
+    file.set_len(new.len() as u64)?;
+    file.sync_all()?;
+    Ok(true)
+}
+
+/// Windows: `unchanged` by path.
+#[cfg(not(unix))]
+pub fn unchanged(real: &Path, read: &[u8]) -> bool {
+    match std::fs::File::open(real) {
+        Ok(f) if f.metadata().is_ok_and(|m| m.is_file()) => holds(&f, read).unwrap_or(true),
+        _ => true,
+    }
+}
+
+/// Windows: `write_contained` by path, with the same root and symlink checks.
+#[cfg(not(unix))]
+pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: bool) -> std::io::Result<std::fs::File> {
+    use std::io::Write;
+    let refuse = |what: String| std::io::Error::new(std::io::ErrorKind::PermissionDenied, what);
+    let parent = path.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
+    if path.file_name().is_none() {
+        return Err(std::io::ErrorKind::InvalidInput.into());
+    }
+    let dir_path = std::fs::canonicalize(parent)?;
+    if outside_roots(&dir_path, roots) {
+        return Err(refuse(format!("{} resolves to {}, outside the project", path.display(), dir_path.display())));
+    }
+    if std::fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink()) {
+        return Err(refuse(format!("{} is a symbolic link", path.display())));
+    }
+    let target = dir_path.join(path.file_name().unwrap());
+    if std::fs::metadata(&target).is_ok_and(|m| !m.is_file()) {
+        return Err(refuse(format!("{} is not a regular file of its own (a link, or another user's)", path.display())));
+    }
+    let mut f = std::fs::OpenOptions::new().write(true).create(true).append(append).truncate(!append).open(&target)?;
+    f.write_all(content)?;
+    Ok(f)
+}
+
 /// `openat`, `renameat` and `unlinkat` relative to an open directory (also the result cache's).
+#[cfg(unix)]
 pub mod at {
     use std::ffi::{CString, OsStr};
     use std::fs::File;
@@ -866,6 +928,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(unix)]
     fn write_source_keeps_mode_and_refuses_outside_roots() {
         use std::os::unix::fs::PermissionsExt;
         let dir = std::env::temp_dir().join(format!("rbcop-write-source-{}", std::process::id()));

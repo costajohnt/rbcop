@@ -22,6 +22,7 @@ fn copy_dir(from: &Path, to: &Path) {
 /// Deliberate difference: RuboCop's tools read and write any path the client names (and
 /// `rubocop_explain` reads the configuration of any); rbcop's refuse one that resolves outside the
 /// working directory (absolute, `..`, or through a symlink).
+#[cfg(unix)] // symlinks, Unix modes or shell hook scripts
 #[test]
 fn mcp_tools_stay_inside_the_project() {
     use std::os::unix::fs::symlink;
@@ -185,6 +186,7 @@ fn mcp_tools_refuse_to_write_evaluated_config() {
 /// tools run or read (`.envrc`, `.bundle/config`, a shell `bin/setup`), even when the project
 /// config says `RubyInterpreters: []`; nor can it add, drop or change a `#!` line. A dry run
 /// writes nothing and is still answered.
+#[cfg(unix)] // symlinks, Unix modes or shell hook scripts
 #[test]
 fn mcp_inline_writes_only_existing_ruby_files() {
     use std::os::unix::fs::symlink;
@@ -309,6 +311,7 @@ fn mcp_autocorrection_refuses_invalid_utf8() {
 
 /// A scratch directory for the git hardening tests: `repo/` (canonical), a global git config with
 /// an identity, and a hook script that creates `ran` when anything executes it.
+#[cfg(unix)]
 struct GitScratch {
     base: std::path::PathBuf,
     dir: std::path::PathBuf,
@@ -317,6 +320,7 @@ struct GitScratch {
     hook: String,
 }
 
+#[cfg(unix)]
 impl GitScratch {
     fn new(name: &str) -> GitScratch {
         use std::os::unix::fs::PermissionsExt;
@@ -366,6 +370,7 @@ impl GitScratch {
     }
 }
 
+#[cfg(unix)]
 impl Drop for GitScratch {
     fn drop(&mut self) {
         let _ = std::fs::remove_dir_all(&self.base);
@@ -374,6 +379,7 @@ impl Drop for GitScratch {
 
 /// Deliberate difference: `--changed` and the MCP `changed` scope run git with the repository's
 /// command hooks off, so a planted `core.fsmonitor` (which plain `git diff` runs) never runs.
+#[cfg(unix)] // symlinks, Unix modes or shell hook scripts
 #[test]
 fn changed_never_runs_a_planted_fsmonitor() {
     let s = GitScratch::new("fsmonitor");
@@ -394,6 +400,7 @@ fn changed_never_runs_a_planted_fsmonitor() {
 
 /// The MCP `changed` scope reads attributes from the empty tree: a filter driver in the config
 /// that a `.gitattributes` names (which plain `git diff` runs on a modified file) never runs.
+#[cfg(unix)] // symlinks, Unix modes or shell hook scripts
 #[test]
 fn mcp_changed_never_runs_a_planted_filter() {
     let s = GitScratch::new("filter");
@@ -408,6 +415,7 @@ fn mcp_changed_never_runs_a_planted_filter() {
 
 /// A linked layout where `.git` is a `gitdir:` file pointing at a git dir elsewhere in the
 /// project: the MCP tools refuse that directory too, whatever it is called.
+#[cfg(unix)] // symlinks, Unix modes or shell hook scripts
 #[test]
 fn mcp_tools_refuse_a_pinned_git_dir_under_any_name() {
     let s = GitScratch::new("gitdir");
@@ -438,6 +446,7 @@ fn mcp_tools_refuse_a_pinned_git_dir_under_any_name() {
 /// client spells it: canonicalize keeps the caller's case there, so the check compares (device,
 /// inode). On a case-sensitive one (CT 440's ext4) `REPO.GIT` is another directory, and the test
 /// only checks that the real spelling is refused.
+#[cfg(unix)] // symlinks, Unix modes or shell hook scripts
 #[test]
 fn mcp_tools_refuse_the_git_dir_in_any_case() {
     let s = GitScratch::new("gitdircase");
@@ -461,6 +470,7 @@ fn mcp_tools_refuse_the_git_dir_in_any_case() {
 /// No repository at startup: a bare repository planted in the project (at its root, so that
 /// git's discovery would find it, or in a subdirectory) is never used by the `changed` scope, nor
 /// one planted after startup; its config's hook never runs.
+#[cfg(unix)] // symlinks, Unix modes or shell hook scripts
 #[test]
 fn mcp_changed_ignores_planted_repositories() {
     use std::io::{BufRead, BufReader};
@@ -515,6 +525,7 @@ fn mcp_changed_ignores_planted_repositories() {
 /// The MCP pinning fails closed: when `git hash-object` gives no empty tree id, or git is older
 /// than 2.40 (no GIT_ATTR_SOURCE), `changed` is an error instead of git running without it. A
 /// fake `git` first on PATH plays each part and passes everything else to the real one.
+#[cfg(unix)] // symlinks, Unix modes or shell hook scripts
 #[test]
 fn mcp_changed_fails_closed_without_the_attribute_source() {
     use std::os::unix::fs::PermissionsExt;

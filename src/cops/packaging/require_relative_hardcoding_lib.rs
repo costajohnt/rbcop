@@ -1,6 +1,5 @@
 use crate::helpers::packaging::{Inspected, expand, falls_in_lib, root_dir, single_arg, str_value};
 use crate::prelude::*;
-use std::os::unix::ffi::OsStrExt;
 
 pub const NAME: &str = "Packaging/RequireRelativeHardcodingLib";
 pub static COP: RequireRelativeHardcodingLib = RequireRelativeHardcodingLib;
@@ -31,7 +30,7 @@ impl Cop for RequireRelativeHardcodingLib {
             return;
         }
         let expanded = expand(&value, &file.dir);
-        let expanded = expanded.as_os_str().as_bytes();
+        let expanded = expanded.as_os_str().as_encoded_bytes();
         let prefix = format!("{}/lib/", root_dir());
         let good = String::from_utf8_lossy(expanded.strip_prefix(prefix.as_bytes()).unwrap_or(expanded)).into_owned();
         let (s, e) = send_range(&call);

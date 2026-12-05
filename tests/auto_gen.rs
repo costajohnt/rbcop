@@ -140,6 +140,7 @@ fn regenerate_todo_takes_only_auto_gen_options() {
 
 /// Deliberate difference: `.rubocop_todo.yml` is never written through a symlink (nor is the
 /// config it is wired into).
+#[cfg(unix)] // symlinks
 #[test]
 fn todo_symlink_is_not_followed() {
     let dir = project("todo-symlink");

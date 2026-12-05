@@ -159,6 +159,7 @@ fn profile_and_memory() {
 
 /// The reports are never written through a symlink (`tmp` or the report itself) nor outside the
 /// working directory and the command-line paths (a Gemfile above them).
+#[cfg(unix)] // symlinks
 #[test]
 fn profile_refuses_symlinks() {
     let dir = project("symlink");

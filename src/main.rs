@@ -1301,11 +1301,7 @@ fn profile_reports(memory: bool, elapsed: std::time::Duration, roots: &[PathBuf]
     }
     if memory {
         println!("Building memory report...");
-        // SAFETY: getrusage fills the struct it is given.
-        let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
-        unsafe { libc::getrusage(libc::RUSAGE_SELF, &mut usage) };
-        // ru_maxrss is in kilobytes on Linux, bytes on macOS.
-        let bytes = usage.ru_maxrss as u64 * if cfg!(target_os = "macos") { 1 } else { 1024 };
+        let bytes = peak_rss();
         let text = format!("rbcop --memory: peak resident set size {bytes} bytes\n");
         match write_report(&root, "rbcop-memory.txt", &text, roots) {
             Ok(path) => println!("Memory report generated at {}", path.display()),
@@ -1314,13 +1310,26 @@ fn profile_reports(memory: bool, elapsed: std::time::Duration, roots: &[PathBuf]
     }
 }
 
+/// Peak resident set size in bytes (0 where the platform has no getrusage).
+#[cfg(unix)]
+fn peak_rss() -> u64 {
+    // SAFETY: getrusage fills the struct it is given.
+    let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
+    unsafe { libc::getrusage(libc::RUSAGE_SELF, &mut usage) };
+    // ru_maxrss is in kilobytes on Linux, bytes on macOS.
+    usage.ru_maxrss as u64 * if cfg!(target_os = "macos") { 1 } else { 1024 }
+}
+#[cfg(not(unix))]
+fn peak_rss() -> u64 {
+    0
+}
+
 /// `<root>/tmp/<name>`, written as `--profile` writes its reports, but only inside the write roots
 /// (the working directory and the command-line paths, as for -a) and never through a symlink: the
 /// project root and `tmp` must be real directories there, and the report is a new temporary file
 /// (O_NOFOLLOW) renamed over `name`, which replaces a planted symlink instead of following it.
 fn write_report(root: &Path, name: &str, text: &str, roots: &[PathBuf]) -> Result<PathBuf, String> {
     use std::io::Write;
-    use std::os::unix::fs::OpenOptionsExt;
     let root = fs::canonicalize(root).map_err(|e| format!("{}: {e}", root.display()))?;
     if rbcop::autocorrect::outside_roots(&root, roots) {
         return Err(format!("{} is outside the project", root.display()));
@@ -1339,13 +1348,12 @@ fn write_report(root: &Path, name: &str, text: &str, roots: &[PathBuf]) -> Resul
     // ponytail: path-based checks; a `tmp` swapped for a symlink between the check and the open
     // is not caught (the -a writer walks directory descriptors for that).
     let part = tmp.join(format!(".{name}.{}", std::process::id()));
-    let written = fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .custom_flags(libc::O_NOFOLLOW)
-        .open(&part)
-        .and_then(|mut f| f.write_all(text.as_bytes()))
-        .and_then(|()| fs::rename(&part, &path));
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, libc::O_NOFOLLOW);
+    let written =
+        options.open(&part).and_then(|mut f| f.write_all(text.as_bytes())).and_then(|()| fs::rename(&part, &path));
     if let Err(e) = written {
         let _ = fs::remove_file(&part);
         return Err(format!("{}: {e}", path.display()));
@@ -1719,9 +1727,15 @@ struct Saving {
 
 /// Whether two targets are the same file on disk (one of them through a symlink, say).
 fn same_file_twice(jobs: &[(PathBuf, std::sync::Arc<Resolved>)]) -> bool {
-    use std::os::unix::fs::MetadataExt;
     let mut seen = std::collections::HashSet::new();
-    jobs.iter().filter_map(|(p, _)| fs::metadata(p).ok()).any(|m| !seen.insert((m.dev(), m.ino())))
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        jobs.iter().filter_map(|(p, _)| fs::metadata(p).ok()).any(|m| !seen.insert((m.dev(), m.ino())))
+    }
+    // Elsewhere: the canonical paths.
+    #[cfg(not(unix))]
+    jobs.iter().filter_map(|(p, _)| fs::canonicalize(p).ok()).any(|p| !seen.insert(p))
 }
 
 /// Returns the exit status. `phase` is the `--auto-gen-config` run (1 or 2) this is.

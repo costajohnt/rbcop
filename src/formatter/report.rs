@@ -18,16 +18,22 @@ pub fn ruby_platform() -> String {
         ("aarch64", "macos") => "arm64",
         (a, _) => a,
     };
-    if std::env::consts::OS != "macos" {
-        return format!("{arch}-{}", std::env::consts::OS);
+    // RubyInstaller's Ruby (the usual one on Windows) reports `x64-mingw-ucrt`.
+    #[cfg(windows)]
+    return format!("{}-mingw-ucrt", if arch == "x86_64" { "x64" } else { arch });
+    #[cfg(not(windows))]
+    {
+        if std::env::consts::OS != "macos" {
+            return format!("{arch}-{}", std::env::consts::OS);
+        }
+        // SAFETY: uname fills the struct we pass; release is NUL-terminated.
+        let release = unsafe {
+            let mut u: libc::utsname = std::mem::zeroed();
+            libc::uname(&mut u);
+            std::ffi::CStr::from_ptr(u.release.as_ptr()).to_string_lossy().into_owned()
+        };
+        format!("{arch}-darwin{}", release.split('.').next().unwrap_or(""))
     }
-    // SAFETY: uname fills the struct we pass; release is NUL-terminated.
-    let release = unsafe {
-        let mut u: libc::utsname = std::mem::zeroed();
-        libc::uname(&mut u);
-        std::ffi::CStr::from_ptr(u.release.as_ptr()).to_string_lossy().into_owned()
-    };
-    format!("{arch}-darwin{}", release.split('.').next().unwrap_or(""))
 }
 
 /// Ruby's JSON.generate string escaping.

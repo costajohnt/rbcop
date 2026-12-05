@@ -4,6 +4,7 @@
 mod common;
 
 use std::fs;
+#[cfg(unix)]
 use std::os::unix::fs::{MetadataExt, PermissionsExt, symlink};
 use std::path::{Path, PathBuf};
 use std::process::Output;
@@ -29,6 +30,7 @@ fn text(b: &[u8]) -> String {
 
 const SPACING: &[&str] = &["--only", "Layout/ExtraSpacing,Layout/SpaceAroundOperators", "-f", "e"];
 
+#[cfg(unix)] // symlinks, Unix modes or euid
 fn root() -> bool {
     // SAFETY: no preconditions.
     unsafe { libc::geteuid() == 0 }
@@ -37,6 +39,7 @@ fn root() -> bool {
 /// -a rewrites through a temporary file and a rename, yet keeps what RuboCop's in-place write
 /// keeps: the mode, a symlink (its target is corrected), a hard link (both names see the new
 /// content); line endings come out as LF, as RuboCop writes them. No temporary file is left.
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn autocorrect_write_keeps_mode_symlinks_and_hard_links() {
     let dir = scratch("write");
@@ -186,6 +189,7 @@ fn parallel_cop_errors_all_reach_the_summary() {
 
 /// A file -a refuses to correct (it resolves outside the project) is inspected twice; only the
 /// inspection it is reported from counts its cop errors for the summary (#720).
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn refused_autocorrect_counts_cop_errors_once() {
     let dir = scratch("refused-errors");
@@ -224,6 +228,7 @@ fn fail_fast_autocorrect_leaves_later_files_alone() {
 
 /// One file given twice (through a symlink) is corrected once, in order: the second path sees the
 /// corrected file and has nothing to report.
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn autocorrect_same_file_twice_is_sequential() {
     let dir = scratch("twice");
@@ -309,6 +314,7 @@ fn inherit_from_glob() {
 
 /// Directory walks keep symlinked files and follow symlinked directories, except into an excluded
 /// directory or a loop.
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn target_finder_follows_symlinks() {
     let dir = scratch("symlinks");
@@ -336,6 +342,7 @@ fn target_finder_follows_symlinks() {
 
 /// A cycle through two symlinked directories is entered once, not expanded until ELOOP, and a
 /// deep directory tree is walked without recursion.
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn target_finder_stops_at_symlink_cycles_and_survives_deep_trees() {
     let dir = scratch("cycles");
@@ -360,6 +367,7 @@ fn target_finder_stops_at_symlink_cycles_and_survives_deep_trees() {
 
 /// The temporary file behind an atomic -a write never has a wider mode than the file it replaces,
 /// and a pre-existing symlink at a temp-like name is not followed.
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn autocorrect_temp_file_does_not_widen_access() {
     let dir = scratch("tmpmode");
@@ -513,6 +521,7 @@ fn obsolete_plugin_config_warns_naming_the_plugin() {
 
 /// A failed write to an -o file (here a file size limit) fails the run like RuboCop's raise,
 /// instead of leaving a truncated report behind a normal exit status.
+#[cfg(unix)] // RLIMIT_FSIZE
 #[test]
 fn output_file_write_failure_is_an_error() {
     use std::os::unix::process::CommandExt;
@@ -1967,6 +1976,7 @@ fn autocorrect_writes_through_unreadable_directories() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn autocorrect_refuses_symlinked_dir_outside_project() {
     let dir = scratch("escape-dir");
@@ -1978,6 +1988,7 @@ fn autocorrect_refuses_symlinked_dir_outside_project() {
     let _ = fs::remove_dir_all(&outside);
 }
 
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn autocorrect_refuses_symlinked_file_outside_project() {
     let dir = scratch("escape-file");
@@ -1991,6 +2002,7 @@ fn autocorrect_refuses_symlinked_file_outside_project() {
 
 /// Paths given explicitly may lie outside the working directory; `..` that stays inside and a
 /// symlink that resolves inside are corrected as usual.
+#[cfg(unix)] // symlinks, Unix modes or euid
 #[test]
 fn autocorrect_writes_explicit_and_inside_paths() {
     let dir = scratch("inside");

@@ -649,7 +649,14 @@ pub fn display_width(s: &str) -> usize {
     crate::helpers::alignment::display_width(s)
 }
 
+/// Terminal columns of `fd`, if it is a terminal (Unix only; elsewhere None, the default width).
+#[cfg(not(unix))]
+pub fn winsize(_fd: i32) -> Option<usize> {
+    None
+}
+
 /// Terminal columns of `fd`, if it is a terminal.
+#[cfg(unix)]
 pub fn winsize(fd: i32) -> Option<usize> {
     // SAFETY: TIOCGWINSZ fills a winsize struct; we pass a valid pointer to one.
     unsafe {
