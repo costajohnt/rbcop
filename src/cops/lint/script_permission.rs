@@ -1,5 +1,4 @@
 use crate::prelude::*;
-use std::os::unix::fs::PermissionsExt;
 
 pub const NAME: &str = "Lint/ScriptPermission";
 pub static COP: ScriptPermission = ScriptPermission;
@@ -17,9 +16,19 @@ impl Cop for ScriptPermission {
     }
 
     fn on_file(&self, cx: &mut Cx) {
-        if !cx.src.text.starts_with("#!") || stdin_mode() || crate::helpers::lsp::serving() {
+        // `return if Platform.windows?`: no execute bit to check there.
+        if cfg!(windows) || !cx.src.text.starts_with("#!") || stdin_mode() || crate::helpers::lsp::serving() {
             return;
         }
+        #[cfg(unix)]
+        check(cx);
+    }
+}
+
+#[cfg(unix)]
+fn check(cx: &mut Cx) {
+    use std::os::unix::fs::PermissionsExt;
+    {
         let path = std::path::Path::new(cx.src.path);
         // ponytail: File.stat(..).executable? checks the bit for the effective user's class; any x bit
         // counts here.

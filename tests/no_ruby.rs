@@ -1,3 +1,4 @@
+#![cfg(unix)] // fake ruby, rubocop and bundle are shell scripts
 //! `--no-ruby` / `RBCOP_NO_RUBY=1` (#771): rbcop starts no `ruby`, `rubocop` or `bundle`, even
 //! under RBCOP_FALLBACK=1. What needs Ruby fails with exit 2; the cops the RuboCop fallback would
 //! run are skipped, named on stderr and listed in `-f json`.

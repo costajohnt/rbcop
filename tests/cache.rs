@@ -79,6 +79,7 @@ fn warm_run_prints_what_a_cold_run_prints() {
 
 /// ResultCache#write_cache_file (RuboCop 1.92.1): a cache directory that refuses the entry warns
 /// for each file it would save and the run goes on; a cache hit warns nothing.
+#[cfg(unix)] // Unix permission bits
 #[test]
 fn unwritable_cache_directory_warns() {
     use std::os::unix::fs::PermissionsExt;
@@ -145,6 +146,7 @@ fn autocorrect_on_a_warm_cache_still_corrects() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+#[cfg(unix)] // symlinks
 #[test]
 fn pruning_never_follows_a_symlink_in_the_cache_tree() {
     let dir = project("prune");

@@ -1044,9 +1044,18 @@ fn list(params: Option<&Json>, items: &[&str]) -> Result<String, Fail> {
 }
 
 /// A path's (device, inode), when it exists.
+#[cfg(unix)]
 fn file_id(path: &Path) -> Option<(u64, u64)> {
     use std::os::unix::fs::MetadataExt;
     std::fs::metadata(path).ok().map(|m| (m.dev(), m.ino()))
+}
+
+/// A path's identity elsewhere: a hash of its canonical path, when it exists.
+#[cfg(not(unix))]
+fn file_id(path: &Path) -> Option<(u64, u64)> {
+    use std::hash::{BuildHasher, BuildHasherDefault, DefaultHasher};
+    let p = std::fs::canonicalize(path).ok()?;
+    Some((0, BuildHasherDefault::<DefaultHasher>::default().hash_one(p)))
 }
 
 /// JSONFormatter#hash_for_problems' messages for one key, as plain strings: what a crash in

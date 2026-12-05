@@ -3,6 +3,7 @@
 //! inspected again. rbcop keeps its own `rbcop_cache` next to RuboCop's `rubocop_cache`: each
 //! tool's MaxFilesInCache pruning would otherwise delete the other's entries.
 
+#[cfg(unix)]
 use rbcop::autocorrect::at;
 use rbcop::cop::{Offense, Severity};
 use rbcop::runner::FileReport;
@@ -10,7 +11,6 @@ use std::collections::HashSet;
 use std::fs;
 use std::hash::{BuildHasher, Hasher};
 use std::io::{Read, Write};
-use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
 /// CacheConfig.root_dir, without its `rubocop_cache` part: `RUBOCOP_CACHE_ROOT`, then `configured`
@@ -26,9 +26,18 @@ pub fn root_dir(configured: Option<String>) -> Option<PathBuf> {
     }
     if let Some(xdg) = std::env::var_os("XDG_CACHE_HOME") {
         // SAFETY: getuid cannot fail.
-        return Some(PathBuf::from(xdg).join(unsafe { libc::getuid() }.to_string()));
+        #[cfg(unix)]
+        let uid = unsafe { libc::getuid() };
+        // Process.uid is 0 on Windows.
+        #[cfg(not(unix))]
+        let uid = 0;
+        return Some(PathBuf::from(xdg).join(uid.to_string()));
     }
     // ponytail: HOME unset (Dir.home's getpwuid fallback) runs without a cache.
+    // Dir.home on Windows: HOME, else USERPROFILE.
+    #[cfg(not(unix))]
+    let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"))?;
+    #[cfg(unix)]
     let home = std::env::var_os("HOME")?;
     fs::canonicalize(home).ok().map(|h| h.join(".cache"))
 }
@@ -109,7 +118,42 @@ pub struct Cache {
     saved: std::sync::atomic::AtomicUsize,
     /// `dir`, opened by the first save that found it fine, without following a symlink in its
     /// path; later saves create entries relative to it.
-    dir_fd: std::sync::Mutex<Option<fs::File>>,
+    dir_fd: std::sync::Mutex<Option<dir::Dir>>,
+}
+
+/// The cache directory as `store` holds it: an open descriptor on Unix (entries are created
+/// relative to it), the path elsewhere.
+#[cfg(unix)]
+mod dir {
+    use super::at;
+    use std::ffi::OsStr;
+    use std::io::Result;
+    pub type Dir = std::fs::File;
+    pub fn create(dir: &Dir, name: &OsStr) -> Result<std::fs::File> {
+        at::open(dir, name, libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL | libc::O_NOFOLLOW, 0o666)
+    }
+    pub fn rename(dir: &Dir, from: &OsStr, to: &OsStr) -> Result<()> {
+        at::rename(dir, from, to)
+    }
+    pub fn unlink(dir: &Dir, name: &OsStr) -> Result<()> {
+        at::unlink(dir, name)
+    }
+}
+
+#[cfg(not(unix))]
+mod dir {
+    use std::ffi::OsStr;
+    use std::io::Result;
+    pub type Dir = std::path::PathBuf;
+    pub fn create(dir: &Dir, name: &OsStr) -> Result<std::fs::File> {
+        std::fs::OpenOptions::new().write(true).create_new(true).open(dir.join(name))
+    }
+    pub fn rename(dir: &Dir, from: &OsStr, to: &OsStr) -> Result<()> {
+        std::fs::rename(dir.join(from), dir.join(to))
+    }
+    pub fn unlink(dir: &Dir, name: &OsStr) -> Result<()> {
+        std::fs::remove_file(dir.join(name))
+    }
 }
 
 impl Cache {
@@ -152,9 +196,12 @@ impl Cache {
     /// ResultCache#file_checksum: the path, the file mode, everything else that decides the file's
     /// offenses (`signature`) and the contents. None for anything but a regular file.
     pub fn key(&self, path: &Path, signature: &str, bytes: &[u8]) -> Option<String> {
-        use std::os::unix::fs::MetadataExt;
         let meta = fs::metadata(path).ok().filter(|m| m.is_file())?;
-        Some(digest(&[path.as_os_str().as_encoded_bytes(), &meta.mode().to_le_bytes(), signature.as_bytes(), bytes]))
+        #[cfg(unix)]
+        let mode = std::os::unix::fs::MetadataExt::mode(&meta);
+        #[cfg(not(unix))]
+        let mode = u32::from(meta.permissions().readonly());
+        Some(digest(&[path.as_os_str().as_encoded_bytes(), &mode.to_le_bytes(), signature.as_bytes(), bytes]))
     }
 
     /// The file a report is saved in.
@@ -166,8 +213,11 @@ impl Cache {
     pub fn load(&self, key: &str, bytes: &[u8]) -> Option<FileReport> {
         // Not through a symlink planted as an entry.
         let mut data = String::new();
-        let mut file =
-            fs::OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW).open(self.dir.join(key)).ok()?;
+        let mut options = fs::OpenOptions::new();
+        options.read(true);
+        #[cfg(unix)]
+        std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, libc::O_NOFOLLOW);
+        let mut file = options.open(self.dir.join(key)).ok()?;
         file.read_to_string(&mut data).ok()?;
         let mut lines = data.split('\n');
         let (text_len, text_digest) = lines.next()?.split_once(' ')?;
@@ -266,8 +316,7 @@ impl Cache {
         let random = std::collections::hash_map::RandomState::new().hash_one(n);
         let name = format!("{key}_{}_{random:016x}", std::process::id());
         let (tmp, dest) = (self.dir.join(&name), self.dir.join(key));
-        let flags = libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL | libc::O_NOFOLLOW;
-        let opened = at::open(dir, name.as_ref(), flags, 0o666);
+        let opened = dir::create(dir, name.as_ref());
         // The directory was removed meanwhile (a parallel run's pruning): the next save makes it again.
         let gone = opened.as_ref().is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound);
         let written = match opened {
@@ -275,13 +324,13 @@ impl Cache {
             Ok(_) if !write => Ok(()),
             Ok(mut f) => {
                 f.write_all(out.as_bytes()).map_err(|e| (e, format!("rb_sysopen - {}", tmp.display()))).and_then(|()| {
-                    at::rename(dir, name.as_ref(), key.as_ref())
+                    dir::rename(dir, name.as_ref(), key.as_ref())
                         .map_err(|e| (e, format!("rb_file_s_rename - ({}, {})", tmp.display(), dest.display())))
                 })
             }
         };
         if !write || written.is_err() {
-            let _ = at::unlink(dir, name.as_ref());
+            let _ = dir::unlink(dir, name.as_ref());
         }
         if gone {
             *dir_fd = None;
@@ -296,7 +345,13 @@ impl Cache {
 
     /// `dir`, each component opened relative to the last without following a symlink (unless
     /// AllowSymlinksInCacheRootDirectory).
-    fn open_dir(&self) -> std::io::Result<fs::File> {
+    #[cfg(not(unix))]
+    fn open_dir(&self) -> std::io::Result<dir::Dir> {
+        if self.dir.is_dir() { Ok(self.dir.clone()) } else { Err(std::io::ErrorKind::NotFound.into()) }
+    }
+
+    #[cfg(unix)]
+    fn open_dir(&self) -> std::io::Result<dir::Dir> {
         if self.allow_symlinks {
             return at::open_dir(&self.dir);
         }
@@ -503,6 +558,7 @@ mod tests {
     /// A symlink swapped into the cache directory's path after the first save is never followed:
     /// later saves go through the directory the first one opened.
     #[test]
+    #[cfg(unix)]
     fn saves_never_follow_a_symlink_swapped_in_later() {
         let base = std::env::temp_dir().join(format!("rbcop-cache-swap-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);

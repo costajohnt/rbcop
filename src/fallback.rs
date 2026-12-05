@@ -101,9 +101,31 @@ fn on_path(name: &str) -> bool {
                 f.metadata().is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
             }
             #[cfg(not(unix))]
-            f.is_file()
+            WINDOWS_EXTENSIONS.iter().any(|ext| f.with_file_name(format!("{name}{ext}")).is_file())
         })
     })
+}
+
+/// What a bare command name runs as on Windows: RubyGems installs `rubocop`, `bundle` and `ruby`
+/// as `.bat`/`.cmd` shims, which Command only finds by their full name.
+#[cfg(not(unix))]
+const WINDOWS_EXTENSIONS: &[&str] = &["", ".exe", ".bat", ".cmd"];
+
+/// The program to spawn for `bin`: itself on Unix; on Windows, a bare name resolved on PATH with
+/// its extension (`rubocop` -> `C:\Ruby\bin\rubocop.bat`).
+pub fn resolve_program(bin: &str) -> std::ffi::OsString {
+    #[cfg(not(unix))]
+    if !bin.contains(['/', '\\']) && std::path::Path::new(bin).extension().is_none() {
+        let found = std::env::var_os("PATH").and_then(|p| {
+            std::env::split_paths(&p).find_map(|d| {
+                WINDOWS_EXTENSIONS[1..].iter().map(|ext| d.join(format!("{bin}{ext}"))).find(|f| f.is_file())
+            })
+        });
+        if let Some(f) = found {
+            return f.into_os_string();
+        }
+    }
+    bin.into()
 }
 
 /// Hands the whole run to RuboCop, for Ruby code rbcop cannot load (`-r`/`--require`, `--plugin`,
@@ -111,7 +133,7 @@ fn on_path(name: &str) -> bool {
 pub fn delegate(program: &str, args: &[String]) -> u8 {
     let mut words = program.split_whitespace();
     let Some(bin) = words.next() else { return 2 };
-    let mut cmd = Command::new(bin);
+    let mut cmd = Command::new(resolve_program(bin));
     cmd.args(words).args(args);
     #[cfg(unix)]
     let e = {
@@ -299,7 +321,7 @@ pub fn run(
         .filter(|&n| n != "Lint/Syntax")
         .chain(c.except.iter().map(String::as_str))
         .collect();
-    let mut cmd = Command::new(bin);
+    let mut cmd = Command::new(resolve_program(bin));
     // The offenses go to a file: what cops print themselves (rubocop-require_tools' notes) reaches
     // stdout as it would from RuboCop.
     let report = dir.0.join("offenses");
@@ -336,6 +358,14 @@ pub fn run(
         )
         .stdin(Stdio::null());
     // The handshake's answer goes to the child's fd 3, so its stdin stays RuboCop's.
+    #[cfg(not(unix))]
+    let answer: Option<(std::io::PipeReader, std::io::PipeWriter)> = {
+        // shortcut: the cache handshake passes a pipe as the child's fd 3, which Windows has no
+        // equivalent for here; the child runs without it (no fallback result cache on Windows).
+        let _ = &cached;
+        None
+    };
+    #[cfg(unix)]
     let answer = match cached {
         Some(_) => {
             let (read, write) = std::io::pipe().map_err(|e| format!("rbcop: RBCOP_FALLBACK: {e}"))?;

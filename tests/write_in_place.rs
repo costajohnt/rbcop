@@ -1,3 +1,4 @@
+#![cfg(unix)] // RLIMIT_FSIZE and SIGXFSZ
 //! autocorrect::write_source's in-place path (a hard-linked file) writes the new content before
 //! cutting the file to its length, so a write that fails part way never leaves it truncated (#732).
 //! Alone in its test binary: RLIMIT_FSIZE is per process.

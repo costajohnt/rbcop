@@ -74,17 +74,24 @@ impl Pattern {
 
     /// PathUtil.match_path?
     pub fn matches(&self, path: &str) -> bool {
+        // Windows: globs and the path compared in Ruby's forward-slash spelling.
+        #[cfg(windows)]
+        let path = &*ruby_path(Path::new(path));
         match self {
-            Pattern::Exact(s) => s == path || hidden_file_in_not_hidden_dir(s, path),
+            Pattern::Exact(s) => {
+                #[cfg(windows)]
+                let s = &ruby_path(Path::new(s));
+                s == path || hidden_file_in_not_hidden_dir(s, path)
+            }
             Pattern::Regex(r) => r.is_match(path),
             // `pattern == path` first: a file named `[x].rb` matches itself.
             Pattern::Glob(p) if p == path => true,
             Pattern::Glob(p) => {
-                let p: std::borrow::Cow<str> = if p.starts_with("..") {
-                    expand_path(Path::new(p), &cwd()).display().to_string().into()
-                } else {
-                    p.into()
-                };
+                let p: std::borrow::Cow<str> =
+                    if p.starts_with("..") { ruby_path(&expand_path(Path::new(p), &cwd())).into() } else { p.into() };
+                // Absolute patterns are config paths joined with the platform's separator.
+                #[cfg(windows)]
+                let p: std::borrow::Cow<str> = ruby_path(Path::new(&*p)).into();
                 glob::fnmatch(&p, path, false) || hidden_file_in_not_hidden_dir(&p, path)
             }
         }
@@ -3191,10 +3198,20 @@ fn normalize(path: &Path) -> PathBuf {
     out
 }
 
+/// A path as Ruby spells it: itself on Unix; on Windows with forward slashes and without the
+/// `\\?\` prefix fs::canonicalize adds (`File.expand_path` gives `D:/a/b.rb`).
+pub fn ruby_path(p: &Path) -> String {
+    let s = p.display().to_string();
+    #[cfg(windows)]
+    return s.strip_prefix(r"\\?\").unwrap_or(&s).replace('\\', "/");
+    #[cfg(not(windows))]
+    s
+}
+
 /// PathUtil.relative_path(path, base).
 pub fn relative_path(path: &Path, base: &Path) -> String {
     if let Ok(rest) = path.strip_prefix(base) {
-        return rest.display().to_string();
+        return ruby_path(rest);
     }
     let (p, b): (Vec<_>, Vec<_>) = (path.components().collect(), base.components().collect());
     let common = p.iter().zip(&b).take_while(|(x, y)| x == y).count();
@@ -3205,7 +3222,7 @@ pub fn relative_path(path: &Path, base: &Path) -> String {
     for c in &p[common..] {
         out.push(c);
     }
-    out.display().to_string()
+    ruby_path(&out)
 }
 
 /// Topmost file named one of `names` from `start` up to `/` (FileFinder#find_last_file_upwards).
