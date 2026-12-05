@@ -1089,7 +1089,7 @@ unsafe fn parse_tokens_raw(
                 kind: name,
                 start: (*token).start.offset_from(base) as usize,
                 end: (*token).end.offset_from(base) as usize,
-                state: (*parser).lex_state as u32, // an i32 enum under MSVC
+                state: (*parser).lex_state.try_into().unwrap_or(0), // an i32 enum under MSVC
             });
         }
     }
