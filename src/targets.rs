@@ -119,7 +119,7 @@ fn walk(root: &Path, cfg: &Resolved, out: &mut Vec<PathBuf>) {
         .into_iter()
         .filter_map(|p| p.strip_suffix("/**/*").map(String::from))
         .collect();
-    let pruned = |p: &Path| prune.iter().any(|x| glob::fnmatch(x, &p.display().to_string(), true));
+    let pruned = |p: &Path| prune.iter().any(|x| glob::fnmatch(x, &crate::config::ruby_path(p), true));
     let Ok(root_meta) = fs::metadata(root) else { return };
     // (directory, (dev, ino) of it and every directory above it in this walk)
     let mut stack = vec![(root.to_path_buf(), vec![dir_id(root, &root_meta)])];

@@ -69,6 +69,7 @@ fn autocorrect_write_keeps_mode_symlinks_and_hard_links() {
 /// A file -a cannot write (or read) is an error that ends the run with status 2, as RuboCop's
 /// Errno::EACCES does; its offenses are not reported as corrected, and the file is unchanged even
 /// though its directory is writable.
+#[cfg(unix)] // Unix modes or shell-script stubs
 #[test]
 fn autocorrect_unwritable_or_unreadable_file_is_an_error() {
     if root() {
@@ -112,6 +113,7 @@ fn autocorrect_unwritable_or_unreadable_file_is_an_error() {
 /// A run that stops on a read, -a write or formatter write error raises out of Runner#run, so
 /// ExecuteRunner#display_summary prints neither the warning nor the error summary, and a file the
 /// run never reached prints no cop error (#720). RuboCop 1.92.2's output, recorded.
+#[cfg(unix)] // Unix modes or shell-script stubs
 #[test]
 fn stopped_run_prints_no_summaries() {
     if root() {
@@ -1810,6 +1812,7 @@ fn backtracking_config_regexp_on_a_long_name_is_bounded() {
 /// The corpus gates fail loudly when the binary they test is missing or lists no cops (#163). A
 /// missing binary once produced an empty cop list, filtered both sides to nothing and reported
 /// `all corpora match`. `cargo` is stubbed so the scripts' rebuild cannot restore the binary.
+#[cfg(unix)] // Unix modes or shell-script stubs
 #[test]
 fn gate_scripts_fail_without_a_binary_or_cops() {
     let dir = scratch("gate-scripts");
@@ -1942,6 +1945,7 @@ fn assert_refused(dir: &Path, outside_file: &Path, shown: &str, args: &[&str]) {
 /// Correcting needs only search (x) permission on the directories down to the file, as RuboCop's
 /// path-based write does: a directory that cannot be listed (mode 0300), as an intermediate
 /// directory, as the file's own directory, or as the working directory, is no obstacle.
+#[cfg(unix)] // Unix modes or shell-script stubs
 #[test]
 fn autocorrect_writes_through_unreadable_directories() {
     if root() {
