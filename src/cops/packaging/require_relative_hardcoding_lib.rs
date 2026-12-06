@@ -30,6 +30,8 @@ impl Cop for RequireRelativeHardcodingLib {
             return;
         }
         let expanded = expand(&value, &file.dir);
+        #[cfg(windows)]
+        let expanded = std::path::PathBuf::from(crate::config::ruby_path(&expanded));
         let expanded = expanded.as_os_str().as_encoded_bytes();
         let prefix = format!("{}/lib/", root_dir());
         let good = String::from_utf8_lossy(expanded.strip_prefix(prefix.as_bytes()).unwrap_or(expanded)).into_owned();

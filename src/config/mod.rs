@@ -3154,7 +3154,13 @@ fn batched_lookups_answer_as_single_rubies() {
         .iter()
         .map(|(k, n)| {
             let out = Command::new("ruby").args(["-e", k.script(), "--", n]).output().unwrap();
-            Some((out.status.success(), out.stdout, out.stderr))
+            // Windows Ruby's stdout is in text mode (CRLF); the batch answers carry the bytes.
+            let stdout = if cfg!(windows) {
+                String::from_utf8_lossy(&out.stdout).replace("\r\n", "\n").into()
+            } else {
+                out.stdout
+            };
+            Some((out.status.success(), stdout, out.stderr))
         })
         .collect();
     assert_eq!(batch, single);
@@ -3189,11 +3195,11 @@ pub fn cwd() -> PathBuf {
 }
 
 /// `p` without the `\\?\` prefix fs::canonicalize adds on Windows (`\\?\UNC\h\s` is `\\h\s`),
-/// which git and Ruby do not take.
+/// which git and Ruby do not take. Also as Ruby hands it back: `//?/C:/a`.
 pub fn without_verbatim(p: PathBuf) -> PathBuf {
     #[cfg(windows)]
     {
-        let s = p.display().to_string();
+        let s = p.display().to_string().replace('/', "\\");
         if let Some(unc) = s.strip_prefix(r"\\?\UNC\") {
             return format!(r"\\{unc}").into();
         }
