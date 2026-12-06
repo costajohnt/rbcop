@@ -91,7 +91,7 @@ fn autocorrect_unwritable_or_unreadable_file_is_an_error() {
             assert_eq!(out.status.code(), Some(2), "{name} -a={autocorrect}");
             assert_eq!(
                 text(&out.stderr).trim(),
-                format!("Permission denied @ rb_sysopen - {}", dir.join(name).display()),
+                format!("Permission denied @ rb_sysopen - {}", rbcop::config::ruby_path(&dir.join(name))),
                 "{name} -a={autocorrect}"
             );
             assert!(!text(&out.stdout).contains("Corrected"), "{name}");
@@ -135,7 +135,10 @@ fn stopped_run_prints_no_summaries() {
     };
     let cop_error = |dir: &Path, f: &str| {
         // Without RuboCop's backtrace hint (docs/known-gaps.md).
-        format!("An error occurred while Style/GuardClause cop was inspecting {}:1:0.\n", dir.join(f).display())
+        format!(
+            "An error occurred while Style/GuardClause cop was inspecting {}:1:0.\n",
+            rbcop::config::ruby_path(&dir.join(f))
+        )
     };
     let check = |dir: &Path, out: Output, stdout: &str, stderr: String| {
         assert_eq!(out.status.code(), Some(2), "{}", text(&out.stderr));
@@ -149,7 +152,7 @@ fn stopped_run_prints_no_summaries() {
     let dir = setup("stop-write");
     fs::set_permissions(dir.join("a.rb"), fs::Permissions::from_mode(0o444)).unwrap();
     let out = rbcop(&dir, &args(&["-a"]));
-    let denied = format!("Permission denied @ rb_sysopen - {}\n", dir.join("a.rb").display());
+    let denied = format!("Permission denied @ rb_sysopen - {}\n", rbcop::config::ruby_path(&dir.join("a.rb")));
     check(&dir, out, nothing, format!("{0}{0}{denied}", cop_error(&dir, "a.rb")));
 
     // b.rb cannot be read: a.rb is reported, then the run stops.
@@ -159,7 +162,7 @@ fn stopped_run_prints_no_summaries() {
     let stdout = "Inspecting 2 files\nC\n\nOffenses:\n\na.rb:6:6: C: [Correctable] Layout/TrailingWhitespace: \
                   Trailing whitespace detected.\nz = 1  \n     ^^\n\n1 file inspected, 1 offense detected, 1 offense \
                   autocorrectable\n";
-    let denied = format!("Permission denied @ rb_sysopen - {}\n", dir.join("b.rb").display());
+    let denied = format!("Permission denied @ rb_sysopen - {}\n", rbcop::config::ruby_path(&dir.join("b.rb")));
     check(&dir, out, stdout, format!("{}{denied}", cop_error(&dir, "a.rb")));
 
     // The formatter's output cannot be written. Ruby buffers the -o file and fails at its final
@@ -204,7 +207,10 @@ fn refused_autocorrect_counts_cop_errors_once() {
     let plain = rbcop(&dir, &args);
     let out = rbcop(&dir, &[&["-a"], &args[..]].concat());
     let real = outside.join("o.rb").canonicalize().unwrap();
-    let warning = format!("rbcop: not autocorrecting l.rb: it resolves to {}, outside the project\n", real.display());
+    let warning = format!(
+        "rbcop: not autocorrecting l.rb: it resolves to {}, outside the project\n",
+        rbcop::config::ruby_path(&real)
+    );
     assert!(text(&plain.stderr).contains("\n1 error occurred:\n"), "{}", text(&plain.stderr));
     assert_eq!(text(&out.stderr), format!("{warning}{}", text(&plain.stderr)));
     assert_eq!(text(&out.stdout), text(&plain.stdout));
@@ -260,7 +266,10 @@ fn invalid_utf8_is_a_syntax_error() {
         let out = rbcop(&dir, &args);
         let stdout = text(&out.stdout);
         let bad: Vec<_> = stdout.lines().filter(|l| l.contains("bad.rb")).collect();
-        assert_eq!(bad, [format!("{}/bad.rb:1:1: F: Lint/Syntax: Invalid byte sequence in utf-8.", dir.display())]);
+        assert_eq!(
+            bad,
+            [format!("{}/bad.rb:1:1: F: Lint/Syntax: Invalid byte sequence in utf-8.", rbcop::config::ruby_path(&dir))]
+        );
         assert!(stdout.contains("latin.rb:2:2: C:"), "{stdout}");
     }
     assert_eq!(fs::read(dir.join("bad.rb")).unwrap(), b"x  =  1\n__END__\n\xff\n");
@@ -274,7 +283,8 @@ fn unknown_encoding_name_is_not_corrected() {
     let src = b"# encoding: utf-8names = Array.new\nx = 1\n";
     fs::write(dir.join("t.rb"), src).unwrap();
     let out = rbcop(&dir, &["-A", "--force-default-config", "-f", "e", "t.rb"]);
-    let want = format!("{}/t.rb:1:1: F: Lint/Syntax: Unknown encoding name - utf-8names.\n", dir.display());
+    let want =
+        format!("{}/t.rb:1:1: F: Lint/Syntax: Unknown encoding name - utf-8names.\n", rbcop::config::ruby_path(&dir));
     assert_eq!(text(&out.stdout).lines().next().map(|l| format!("{l}\n")), Some(want));
     assert_eq!(fs::read(dir.join("t.rb")).unwrap(), src);
     let _ = fs::remove_dir_all(&dir);
@@ -553,7 +563,13 @@ fn arguments_file_shellwords() {
     let dir = scratch("shellwords");
     fs::write(dir.join(".rubocop"), "-c \"my\\cfg.yml\"\n").unwrap();
     let out = rbcop(&dir, &["x.rb"]);
-    assert!(text(&out.stderr).contains(&format!("{}/my\\cfg.yml", dir.display())), "{}", text(&out.stderr));
+    // A backslash is a path separator on Windows.
+    let sep = if cfg!(windows) { "/" } else { "\\" };
+    assert!(
+        text(&out.stderr).contains(&format!("{}/my{sep}cfg.yml", rbcop::config::ruby_path(&dir))),
+        "{}",
+        text(&out.stderr)
+    );
     fs::write(dir.join(".rubocop"), "-c \"my.yml\n").unwrap();
     let out = rbcop(&dir, &["x.rb"]);
     assert_eq!(out.status.code(), Some(2));
@@ -835,7 +851,11 @@ fn config_load_errors_worded_like_rubocop() {
         fs::write(dir.join(".rubocop.yml"), config).unwrap();
         let out = rbcop(&dir, &["-f", "s", "a.rb"]);
         let stderr = text(&out.stderr);
-        assert_eq!(stderr.lines().next(), Some(want.replace("{D}", &dir.display().to_string()).as_str()), "{config:?}");
+        assert_eq!(
+            stderr.lines().next(),
+            Some(want.replace("{D}", &rbcop::config::ruby_path(&dir)).as_str()),
+            "{config:?}"
+        );
         assert_eq!(out.status.code(), Some(2), "{config:?}");
     }
     let _ = fs::remove_dir_all(&dir);
@@ -965,7 +985,7 @@ fn top_level_group_cop_errors_have_no_location() {
     let spec = "# rubocop:disable SelfAssignment\ndescribe \"foo\" do\n  it { expect(1).to eq 1 }\nend\ndescribe Bar do\nend\n";
     fs::write(dir.join("spec/e_spec.rb"), spec).unwrap();
     let out = rbcop(&dir, &["spec/e_spec.rb"]);
-    let file = dir.join("spec/e_spec.rb").display().to_string();
+    let file = rbcop::config::ruby_path(&dir.join("spec/e_spec.rb"));
     let errors: Vec<String> = text(&out.stderr)
         .lines()
         .filter_map(|l| l.strip_prefix("An error occurred while "))
@@ -1002,7 +1022,7 @@ fn local_require_between_gems_registers_in_place() {
     )
     .unwrap();
     let out = rbcop(&dir, &["-f", "e", "a.rb"]);
-    let stderr = text(&out.stderr).replace(&format!("{}/", dir.display()), "");
+    let stderr = text(&out.stderr).replace(&format!("{}/", rbcop::config::ruby_path(&dir)), "");
     assert_eq!(out.status.code(), Some(2));
     assert!(!stderr.contains("no department given"), "{stderr}");
     assert!(stderr.contains("An error occurred while Style/DirectiveScope cop was inspecting a.rb.\n"), "{stderr}");
@@ -1067,7 +1087,7 @@ fn enable_directive_opts_in_outside_target_ruby() {
     )
     .unwrap();
     let out = rbcop(&dir, &["-f", "e", "c.rb", "d.rb"]);
-    let d = dir.display().to_string();
+    let d = rbcop::config::ruby_path(&dir);
     assert_eq!(
         text(&out.stdout).replace(&d, "D"),
         "D/c.rb:3:18: W: [Correctable] Lint/RedundantCopEnableDirective: Unnecessary enabling of Security/YAMLLoad.\n\
@@ -1091,7 +1111,7 @@ fn rspec_language_list_set_to_nil_raises() {
     )
     .unwrap();
     let out = rbcop(&dir, &["--only", "RSpec", "spec/foo_spec.rb"]);
-    let file = dir.join("spec/foo_spec.rb").display().to_string();
+    let file = rbcop::config::ruby_path(&dir.join("spec/foo_spec.rb"));
     let printed: Vec<String> = text(&out.stderr)
         .lines()
         .take_while(|l| !l.is_empty())
@@ -1117,7 +1137,7 @@ fn rspec_language_list_set_to_nil_raises() {
 fn rspec_language_nil_list_asked_in_rubocop_order() {
     let dir = scratch("rspec-language-nil-order");
     fs::create_dir_all(dir.join("spec")).unwrap();
-    let file = dir.join("spec/foo_spec.rb").display().to_string();
+    let file = rbcop::config::ruby_path(&dir.join("spec/foo_spec.rb"));
     type Case<'a> = (&'a str, &'a str, &'a str, &'a [&'a str], &'a [&'a str]);
     let cases: [Case; 21] = [
         (
@@ -1293,7 +1313,7 @@ fn rspec_language_nil_list_asked_in_rubocop_order() {
 #[test]
 fn string_numeric_setting_raises_where_compared() {
     let dir = scratch("string-numeric");
-    let file = dir.join("a.rb").display().to_string();
+    let file = rbcop::config::ruby_path(&dir.join("a.rb"));
     let cases: [(&str, &str, &[&str]); 3] = [
         ("Layout/LineLength:\n  Max: \"80\"", "x = 1\nfoo(1, 2)\n", &["F:2:0.", "F."]),
         ("Naming/BlockParameterName:\n  MinNameLength: \"2\"", "foo do |a|\nend\n", &["F:1:0."]),
@@ -1327,9 +1347,9 @@ fn numeric_settings_read_per_cop() {
     let dir = scratch("numeric-per-cop");
     fs::create_dir_all(dir.join("spec")).unwrap();
     fs::create_dir_all(dir.join("test")).unwrap();
-    let test = dir.join("test/a_test.rb").display().to_string();
-    let file = dir.join("a.rb").display().to_string();
-    let spec = dir.join("spec/a_spec.rb").display().to_string();
+    let test = rbcop::config::ruby_path(&dir.join("test/a_test.rb"));
+    let file = rbcop::config::ruby_path(&dir.join("a.rb"));
+    let spec = rbcop::config::ruby_path(&dir.join("spec/a_spec.rb"));
     let nesting = "def a\n  if x\n    if y\n      1\n    end\n  end\nend\ndef b; end\n";
     let minitest =
         "class FooTest < Minitest::Test\n  def test_a\n    assert a\n    assert b\n    assert c\n  end\nend\n";
@@ -1469,7 +1489,7 @@ fn discarded_matcher_string_setting_raises_per_callback() {
     fs::create_dir_all(dir.join("spec")).unwrap();
     fs::write(dir.join("spec/a_spec.rb"), "describe \"x\" do\nend\nbar { _1 }\nx.y { 1 }\n").unwrap();
     let out = rbcop(&dir, &["--only", "RSpec/DiscardedMatcher"]);
-    let file = dir.join("spec/a_spec.rb").display().to_string();
+    let file = rbcop::config::ruby_path(&dir.join("spec/a_spec.rb"));
     let stderr = text(&out.stderr);
     let printed: Vec<String> = stderr
         .lines()
@@ -1516,7 +1536,12 @@ fn cop_error_summary_keeps_duplicates() {
         let summary = stderr.split_once("3 errors occurred:\n").map(|s| s.1).unwrap_or_else(|| panic!("{stderr}"));
         let want: Vec<String> = lines
             .iter()
-            .map(|l| format!("An error occurred while Lint/Debugger cop was inspecting {}:{l}:0.", file.display()))
+            .map(|l| {
+                format!(
+                    "An error occurred while Lint/Debugger cop was inspecting {}:{l}:0.",
+                    rbcop::config::ruby_path(&file)
+                )
+            })
             .collect();
         assert_eq!(summary.lines().take(3).collect::<Vec<_>>(), want, "{args:?}");
     }
@@ -1539,7 +1564,10 @@ fn cop_errors_print_in_target_order() {
         // Bigger files first in the worker queue: the last target is the largest.
         let body = format!("# frozen_string_literal: true\n\n{}class Other; end\n", "x = 1\n".repeat(i * 200));
         fs::write(dir.join(&name), body).unwrap();
-        want.push(format!("An error occurred while Naming/FileName cop was inspecting {}.", dir.join(&name).display()));
+        want.push(format!(
+            "An error occurred while Naming/FileName cop was inspecting {}.",
+            rbcop::config::ruby_path(&dir.join(&name))
+        ));
     }
     for _ in 0..3 {
         let out = rbcop(&dir, &["--only", "Naming/FileName"]);
@@ -1564,8 +1592,10 @@ fn cop_error_is_located_at_the_visited_node() {
     let err = text(&out.stderr);
     // Team#process_errors names the file by its absolute path (Dir.pwd is physical).
     let abs = dir.join("t.rb");
-    let want =
-        format!("An error occurred while Style/ClassMethodsDefinitions cop was inspecting {}:2:0.\n", abs.display());
+    let want = format!(
+        "An error occurred while Style/ClassMethodsDefinitions cop was inspecting {}:2:0.\n",
+        rbcop::config::ruby_path(&abs)
+    );
     assert!(err.starts_with(&want), "{err}");
     assert_eq!(out.status.code(), Some(1));
     let _ = fs::remove_dir_all(&dir);
@@ -1587,7 +1617,7 @@ fn unescaped_bracket_in_regexp_corrections_converge() {
         fs::write(dir.join(name), source).unwrap();
     }
     let out = rbcop(&dir, &["-A", "--only", "Lint/UnescapedBracketInRegexp", "--force-default-config", "-f", "e", "."]);
-    let report = text(&out.stdout).replace(&format!("{}/", dir.canonicalize().unwrap().display()), "");
+    let report = text(&out.stdout).replace(&format!("{}/", rbcop::config::ruby_path(&dir.canonicalize().unwrap())), "");
     let msg = "Lint/UnescapedBracketInRegexp: Regular expression has `]` without escape.";
     assert_eq!(report, format!("025.rb:1:16: W: [Corrected] {msg}\n042.rb:1:22: W: [Corrected] {msg}\n"));
     for (name, _, want) in cases {
@@ -1636,7 +1666,7 @@ fn config_values_cops_raise_on_are_cop_errors() {
         .unwrap();
         fs::write(dir.join("a.rb"), source).unwrap();
         let out = rbcop(&dir, &["--only", only, "-f", "e", "a.rb"]);
-        let abs = dir.join("a.rb").display().to_string();
+        let abs = rbcop::config::ruby_path(&dir.join("a.rb"));
         let want: Vec<String> = want
             .iter()
             .map(|w| match w.split_once(':') {
@@ -1673,7 +1703,7 @@ fn file_name_is_the_absolute_path() {
     fs::write(dir.join("sub/t.rb"), "x = __FILE__ + 'top'\n").unwrap();
     let only = "Style/StringConcatenation,Style/Copyright";
     let out = rbcop(&dir, &["-A", "--only", only, "--force-default-config", "-f", "e", "sub/../sub/t.rb"]);
-    let abs = dir.join("sub/t.rb").display().to_string();
+    let abs = rbcop::config::ruby_path(&dir.join("sub/t.rb"));
     // 1.92: Style/StringConcatenation interpolates `__FILE__` as written.
     assert_eq!(fs::read_to_string(dir.join("sub/t.rb")).unwrap(), "x = \"#{__FILE__}top\"\n");
     let warning =
@@ -1718,7 +1748,7 @@ fn init_writes_rubocop_yml_once() {
     let dir = scratch("init");
     fs::remove_file(dir.join(".rubocop.yml")).unwrap();
     let out = rbcop(&dir, &["--init"]);
-    let path = dir.join(".rubocop.yml").display().to_string();
+    let path = rbcop::config::ruby_path(&dir.join(".rubocop.yml"));
     assert_eq!(text(&out.stdout), format!("Writing new .rubocop.yml to {path}\n"));
     assert_eq!(out.status.code(), Some(0));
     let written = fs::read_to_string(dir.join(".rubocop.yml")).unwrap();
@@ -1842,7 +1872,7 @@ fn gate_scripts_fail_without_a_binary_or_cops() {
         &stub_rubocop,
         format!(
             "#!/bin/sh\n[ \"$1\" = -V ] && exec cat {}\necho {}\n",
-            verbose.display(),
+            rbcop::config::ruby_path(&verbose),
             rbcop::config::RUBOCOP_VERSION
         ),
     )
@@ -1936,8 +1966,10 @@ fn assert_refused(dir: &Path, outside_file: &Path, shown: &str, args: &[&str]) {
         assert!(!text(&out.stdout).contains("[Corrected]"), "{flag}");
         assert_eq!(out.status.code(), Some(1), "{flag}");
         let real = outside_file.canonicalize().unwrap();
-        let warning =
-            format!("rbcop: not autocorrecting {shown}: it resolves to {}, outside the project\n", real.display());
+        let warning = format!(
+            "rbcop: not autocorrecting {shown}: it resolves to {}, outside the project\n",
+            rbcop::config::ruby_path(&real)
+        );
         assert_eq!(text(&out.stderr), warning, "{flag}");
     }
 }
@@ -2063,7 +2095,8 @@ fn ambiguous_directive_errors_once_for_the_variable_force() {
             })
             .map(String::from)
             .collect();
-        let want = format!("An error occurred while {cop} cop was inspecting {}.", dir.join(name).display());
+        let want =
+            format!("An error occurred while {cop} cop was inspecting {}.", rbcop::config::ruby_path(&dir.join(name)));
         // The run ends at the file: no error summary.
         assert_eq!(force, [want], "{name}");
         assert_eq!(out.status.code(), Some(2), "{name}");
@@ -2153,7 +2186,7 @@ fn string_list_settings_raise_where_rubocop_does() {
     for (name, want) in cases {
         let project = root.join(name).join("project");
         let out = rbcop(&project, &["-f", "e"]);
-        let dir = format!("{}/", project.canonicalize().unwrap().display());
+        let dir = format!("{}/", rbcop::config::ruby_path(&project.canonicalize().unwrap()));
         // Each error is printed as it happens and again in the summary.
         let mut errors: Vec<String> = text(&out.stderr)
             .lines()
@@ -2218,7 +2251,7 @@ fn migrated_file_still_runs_cops() {
         fs::write(dir.join(old), source).unwrap();
         fs::write(dir.join(new), source).unwrap();
         let out = rbcop(&dir, args);
-        let stderr = text(&out.stderr).replace(&format!("{}/", dir.display()), "");
+        let stderr = text(&out.stderr).replace(&format!("{}/", rbcop::config::ruby_path(&dir)), "");
         let printed: Vec<&str> = stderr.lines().take_while(|l| !l.is_empty()).collect();
         let warning = |f: &str| {
             format!(

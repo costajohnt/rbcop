@@ -1029,7 +1029,7 @@ impl Store {
     /// Version.parser_version's ConfigLoader.load_yaml_configuration of the config file found from
     /// the working directory (not `-c`), which `-d` names.
     pub fn debug_pwd_yaml(&mut self) {
-        let shown = self.find_config_path(&self.cwd).map_or(BUILT_IN_DEFAULT.into(), |p| p.display().to_string());
+        let shown = self.find_config_path(&self.cwd).map_or(BUILT_IN_DEFAULT.into(), |p| ruby_path(&p));
         self.debug(&format!("configuration from {shown}\n"));
     }
 
@@ -1213,7 +1213,7 @@ impl Store {
         if let Some(r) = self.resolved.get(&file) {
             return Ok(r.clone());
         }
-        self.debug(&format!("For {}: ", dir.display()));
+        self.debug(&format!("For {}: ", ruby_path(dir)));
         let hash = match &file {
             // ConfigLoader.apply_default_overrides: only the command line can turn preview on here.
             None => {
@@ -1280,8 +1280,8 @@ impl Store {
         let printed_from = debug_out().len();
         let text = std::fs::read(path).map_err(|e| match e.kind() {
             // ConfigLoader.read_file's ConfigNotFoundError.
-            std::io::ErrorKind::NotFound => format!("Configuration file not found: {}", path.display()),
-            _ => format!("{}: {e}", path.display()),
+            std::io::ErrorKind::NotFound => format!("Configuration file not found: {}", ruby_path(path)),
+            _ => format!("{}: {e}", ruby_path(path)),
         })?;
         // ConfigLoader.load_yaml_configuration runs every config file through ERB; text without
         // `<%` comes out of ERB unchanged.
@@ -1291,7 +1291,7 @@ impl Store {
                 None => {
                     self.warnings.push(format!(
                         "{}: ERB in config needs ruby, which cannot be run; parsed as plain YAML",
-                        path.display()
+                        ruby_path(path)
                     ));
                     text
                 }
@@ -1300,13 +1300,13 @@ impl Store {
         };
         let parsed = parse_yaml_bytes(&text, &path.display().to_string())?;
         // ConfigLoader.load_yaml_configuration
-        self.debug(&format!("configuration from {}\n", path.display()));
+        self.debug(&format!("configuration from {}\n", ruby_path(path)));
         let mut hash = match parsed {
             Value::Map(m) => Arc::unwrap_or_clone(m),
             // `yaml_tree_to_hash(yaml_tree) || {}`
             Value::Null | Value::Bool(false) => Map::default(),
             // A ValidationError, which the CLI prints as `Error: ...`.
-            _ => return Err(format!("Error: Malformed configuration in {}", path.display())),
+            _ => return Err(format!("Error: Malformed configuration in {}", ruby_path(path))),
         };
         // What this file's `plugins:`, `require:` and inherit_gem will likely look up, for the first
         // lookup that runs ruby to answer too (ruby_lookup). Each costs the batch ~10 ms, so not
@@ -1357,7 +1357,7 @@ impl Store {
                         if key == "require" && capable {
                             migrate.push((plugins.len(), true, format!(
                                 "{s} extension supports plugin, specify `plugins: {s}` instead of `require: {s}` in {}.\nFor more information, see https://docs.rubocop.org/rubocop/plugin_migration_guide.html.\n",
-                                path.display()
+                                ruby_path(path)
                             )));
                         }
                         // Plugin::Loader.normalize
@@ -1429,7 +1429,7 @@ impl Store {
                 _ => PathBuf::from(format!("{}.rb", p.display())),
             };
             let Some(file) = [rb(at(n)), rb(at(&n.replace('-', "/")))].into_iter().find(|f| f.is_file()) else {
-                missing.get_or_insert_with(|| (i, format!("cannot load such file -- {}", at(n).display())));
+                missing.get_or_insert_with(|| (i, format!("cannot load such file -- {}", ruby_path(&at(n)))));
                 continue;
             };
             ruby_file_constants(&file, &mut self.plugin_constants);
@@ -1550,7 +1550,7 @@ impl Store {
                     let Some((url, cache)) = self.remote_file(&url, relative)? else {
                         self.warnings.push(format!(
                             "{}: remote inherit_from {entry} needs ruby, which cannot be run; skipped",
-                            path.display()
+                            ruby_path(path)
                         ));
                         continue;
                     };
@@ -1573,7 +1573,7 @@ impl Store {
             }
             // RuboCop recurses until its stack overflows; report the cycle instead.
             if self.loading.contains(&base_path) {
-                return Err(format!("{}: inherit_from cycle through {}", path.display(), base_path.display()));
+                return Err(format!("{}: inherit_from cycle through {}", ruby_path(path), ruby_path(&base_path)));
             }
             self.loading.push(base_path.clone());
             let base = self.load_file(&base_path, true);
@@ -2330,7 +2330,7 @@ fn batch_answers(mut out: &[u8]) -> Vec<Option<Answer>> {
 fn render_erb(path: &Path, text: &[u8]) -> Result<Option<Vec<u8>>, String> {
     use std::io::Write;
     use std::process::{Command, Stdio};
-    crate::no_ruby::refuse(&format!("{}: ERB in config", path.display()))?;
+    crate::no_ruby::refuse(&format!("{}: ERB in config", ruby_path(path)))?;
     // No local variables before `result`: ERB's default binding is a fresh top level. Inside
     // RuboCop the rubocop gem is activated; templates such as rubocop-shopify's read its version
     // from Gem.loaded_specs, so that sees the version rbcop matches.
@@ -2357,7 +2357,7 @@ end"#
     };
     // A template that exits before reading its input closes the pipe; the exit status tells.
     let _ = child.stdin.take().expect("piped stdin").write_all(text);
-    let out = child.wait_with_output().map_err(|e| format!("{}: ruby: {e}", path.display()))?;
+    let out = child.wait_with_output().map_err(|e| format!("{}: ruby: {e}", ruby_path(path)))?;
     if !out.status.success() {
         return Err(String::from_utf8_lossy(&out.stderr).trim_end().to_string());
     }
@@ -3176,7 +3176,21 @@ pub fn cwd() -> PathBuf {
     // Ruby's Dir.pwd is getcwd(3), the physical path (/private/tmp, not /tmp); so is current_dir.
     // Read once: cops ask per file, getcwd is slow on macOS, and rbcop never changes directory.
     static CWD: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    CWD.get_or_init(|| std::env::current_dir().unwrap_or_default()).clone()
+    #[cfg(not(windows))]
+    return CWD.get_or_init(|| std::env::current_dir().unwrap_or_default()).clone();
+    // Windows: the long name (C:\Users\runneradmin, not a TEMP spelled C:\Users\RUNNER~1), without
+    // the `\\?\` prefix canonicalize adds.
+    #[cfg(windows)]
+    CWD.get_or_init(|| {
+        let dir = std::env::current_dir().unwrap_or_default();
+        let long = std::fs::canonicalize(&dir).unwrap_or(dir);
+        let s = long.display().to_string();
+        match s.strip_prefix(r"\\?\UNC\") {
+            Some(unc) => format!(r"\\{unc}").into(),
+            None => s.strip_prefix(r"\\?\").map_or(long.clone(), PathBuf::from),
+        }
+    })
+    .clone()
 }
 
 /// File.expand_path(path, base): absolute, with `.` and `..` folded, symlinks untouched.
@@ -3203,7 +3217,10 @@ fn normalize(path: &Path) -> PathBuf {
 pub fn ruby_path(p: &Path) -> String {
     let s = p.display().to_string();
     #[cfg(windows)]
-    return s.strip_prefix(r"\\?\").unwrap_or(&s).replace('\\', "/");
+    {
+        let s = s.replace('\\', "/");
+        return s.strip_prefix("//?/").map_or(s.clone(), str::to_string);
+    }
     #[cfg(not(windows))]
     s
 }

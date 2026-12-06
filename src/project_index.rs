@@ -56,8 +56,10 @@ pub fn install(paths: Vec<String>) {
         .values()
         .filter_map(|doc| {
             let path = doc.uri().strip_prefix("file://")?;
-            let (mtime, size) = std::fs::metadata(path)
-                .ok()
+            // The decoded path: `file:///C:/a.rb` on Windows, `%20` for a space.
+            let (mtime, size) = doc
+                .file_path()
+                .and_then(|p| std::fs::metadata(p).ok())
                 .map(|m| {
                     let t = m.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok());
                     (t.map_or(0, |d| d.as_nanos()), m.len())

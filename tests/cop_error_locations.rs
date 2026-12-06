@@ -13,7 +13,7 @@ fn cop_errors_are_located_at_the_parser_node() {
         .join("tests/scenarios/cop_error_location_block_and_args/project");
     let out =
         common::command(env!("CARGO_BIN_EXE_rbcop")).args(["-f", "emacs", "a.rb"]).current_dir(&dir).output().unwrap();
-    let prefix = format!("{}/", dir.display());
+    let prefix = format!("{}/", rbcop::config::ruby_path(&dir));
     let stderr = String::from_utf8_lossy(&out.stderr).replace(&prefix, "");
     let mut errors: Vec<&str> = stderr.lines().filter(|l| l.starts_with("An error") && l.contains("a.rb:")).collect();
     errors.sort();
@@ -41,7 +41,7 @@ fn line_length_string_max_errors_at_short_lines() {
         .current_dir(&dir)
         .output()
         .unwrap();
-    let prefix = format!("{}/", dir.display());
+    let prefix = format!("{}/", rbcop::config::ruby_path(&dir));
     let stderr = String::from_utf8_lossy(&out.stderr).replace(&prefix, "");
     let mut errors: Vec<&str> = stderr.lines().filter(|l| l.starts_with("An error")).collect();
     errors.sort();
@@ -65,7 +65,7 @@ fn variable_force_errors_at_encoding_option_matches() {
         .current_dir(&dir)
         .output()
         .unwrap();
-    let prefix = format!("{}/", dir.display());
+    let prefix = format!("{}/", rbcop::config::ruby_path(&dir));
     let stderr = String::from_utf8_lossy(&out.stderr).replace(&prefix, "");
     let mut errors: Vec<&str> = stderr.lines().filter(|l| l.starts_with("An error")).collect();
     errors.sort();

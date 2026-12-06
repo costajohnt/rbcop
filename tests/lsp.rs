@@ -28,7 +28,7 @@ fn lsp_transcripts_match_rubocop() {
     assert!(!names.is_empty());
     for dir in names {
         let project = dir.join("project").canonicalize().unwrap();
-        let ids = project.display().to_string();
+        let ids = rbcop::config::ruby_path(&project);
         let mut input = Vec::new();
         for line in std::fs::read_to_string(dir.join("input.jsonl")).unwrap().lines() {
             let m = line.replace("$ROOT", &ids);
@@ -95,14 +95,14 @@ fn lsp_rebuilds_the_project_index_on_save() {
         .unwrap();
     let mut input = child.stdin.take().unwrap();
     let mut output = BufReader::new(child.stdout.take().unwrap());
-    let root = format!("file://{}", dir.display());
+    let root = format!("file://{}", rbcop::config::ruby_path(&dir));
     let text = r"# frozen_string_literal: true\n\nFoo[1, 2] += 1\nFoo.bar(1, 2)\n";
     let mut send = |m: String| write!(input, "Content-Length: {}\r\n\r\n{m}", m.len()).unwrap();
     let mut read = || {
         let mut n = 0;
         loop {
             let mut line = String::new();
-            output.read_line(&mut line).unwrap();
+            assert!(output.read_line(&mut line).unwrap() > 0, "the server closed its output");
             if let Some(len) = line.strip_prefix("Content-Length: ") {
                 n = len.trim().parse().unwrap();
             } else if line == "\r\n" {

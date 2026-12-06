@@ -49,7 +49,7 @@ fn show_cops_matches_rubocop() {
             .env_remove("CI")
             .output()
             .unwrap();
-        let actual = String::from_utf8(out.stdout).unwrap().replace(&project.display().to_string(), "<project>");
+        let actual = String::from_utf8(out.stdout).unwrap().replace(&rbcop::config::ruby_path(&project), "<project>");
         let expected = std::fs::read_to_string(dir.join(format!("expected/{name}.txt"))).unwrap();
         if actual != expected {
             let first = expected

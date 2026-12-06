@@ -26,7 +26,11 @@ pub fn find(
             walk(&abs, &cfg, &mut all);
             // Ruby String#sort: byte order of the whole path (`foo-baz.rb` < `foo.rb` < `foo/bar.rb`),
             // not PathBuf's per-component order.
+            #[cfg(not(windows))]
             all.sort_by(|a, b| a.as_os_str().as_encoded_bytes().cmp(b.as_os_str().as_encoded_bytes()));
+            // Windows: as Ruby spells the paths, with `/` (`\` sorts after digits and capitals).
+            #[cfg(windows)]
+            all.sort_by_cached_key(|p| crate::config::ruby_path(p));
             let hidden_base = is_hidden_dir(&abs);
             for f in all {
                 let keep = if hidden_base {

@@ -54,7 +54,7 @@ fn check(top: &Path, cases: &[(&str, &[&str], &str, &str, i32)]) {
             .env_remove("GIT_INDEX_FILE")
             .output()
             .unwrap();
-        let got_out = String::from_utf8_lossy(&out.stdout).replace(&format!("{}/", dir.display()), "");
+        let got_out = String::from_utf8_lossy(&out.stdout).replace(&format!("{}/", rbcop::config::ruby_path(&dir)), "");
         let got_err = String::from_utf8_lossy(&out.stderr);
         if (got_out.as_str(), got_err.as_ref(), out.status.code()) != (stdout, stderr, Some(status)) {
             failures.push(format!(

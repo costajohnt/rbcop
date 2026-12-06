@@ -491,13 +491,13 @@ pub struct Ctx {
 impl Ctx {
     /// PathUtil.smart_path
     pub fn smart_path(&self, path: &Path) -> String {
-        let p = path.display().to_string();
+        let p = crate::config::ruby_path(path);
         if p.starts_with(&self.pwd) { self.relative(path) } else { p }
     }
 
     /// PathUtil.relative_path(path, pwd)
     pub fn relative(&self, path: &Path) -> String {
-        let p = path.display().to_string();
+        let p = crate::config::ruby_path(path);
         if p.starts_with(&self.pwd) {
             p.get(self.pwd.len() + 1..).unwrap_or("").to_string()
         } else {

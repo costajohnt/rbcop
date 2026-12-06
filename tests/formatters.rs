@@ -22,7 +22,7 @@ fn formatters_match_rubocop() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).canonicalize().unwrap();
     let dir = root.join("tests/formatters");
     let cops = std::fs::read_to_string(dir.join("cops.txt")).unwrap().lines().collect::<Vec<_>>().join(",");
-    let root_s = root.display().to_string();
+    let root_s = rbcop::config::ruby_path(&root);
     let mut failures = Vec::new();
     let mut count = 0;
     for line in std::fs::read_to_string(dir.join("cases.txt")).unwrap().lines() {

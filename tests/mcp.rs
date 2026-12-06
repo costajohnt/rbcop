@@ -37,7 +37,7 @@ fn mcp_tools_stay_inside_the_project() {
     std::fs::write(project.join("lib/a.rb"), "puts( 1)\n").unwrap();
     std::fs::write(outside.join("o.rb"), "puts( 9)\n").unwrap();
     symlink(outside.join("o.rb"), project.join("lib/evil.rb")).unwrap();
-    let o = outside.join("o.rb").display().to_string();
+    let o = rbcop::config::ruby_path(&outside.join("o.rb"));
     let call = |id: u32, tool: &str, args: &str| {
         format!(
             "{{\"jsonrpc\":\"2.0\",\"id\":{id},\"method\":\"tools/call\",\"params\":{{\"name\":\"rubocop_{tool}\",\"arguments\":{args}}}}}\n"
@@ -615,7 +615,7 @@ fn mcp_changed_selects_the_files_git_reports() {
     let _ = std::fs::remove_dir_all(&base);
     let expected =
         std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/mcp_changed.jsonl")).unwrap();
-    assert_eq!(out.replace(&dir.display().to_string(), "$ROOT"), expected);
+    assert_eq!(out.replace(&rbcop::config::ruby_path(&dir), "$ROOT"), expected);
 }
 
 #[test]
@@ -631,7 +631,7 @@ fn mcp_transcripts_match_rubocop() {
         let _ = std::fs::remove_dir_all(&scratch);
         copy_dir(&dir.join("project"), &scratch);
         let project = scratch.canonicalize().unwrap();
-        let ids = project.display().to_string();
+        let ids = rbcop::config::ruby_path(&project);
         let input = std::fs::read_to_string(dir.join("input.jsonl")).unwrap().replace("$ROOT", &ids);
         let mut child = common::command(env!("CARGO_BIN_EXE_rbcop"))
             .arg("--mcp")

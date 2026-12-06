@@ -210,7 +210,10 @@ impl Validator<'_> {
                 }
                 let v = all.remove(&plural).unwrap();
                 all.insert(key, v);
-                out.push((false, format!("{} - AllCops/{plural} was renamed to AllCops/{key}", path.display())));
+                out.push((
+                    false,
+                    format!("{} - AllCops/{plural} was renamed to AllCops/{key}", crate::config::ruby_path(path)),
+                ));
             }
         }
         let shown = smart_path(path, self.pwd);

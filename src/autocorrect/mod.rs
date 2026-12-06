@@ -662,7 +662,11 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
     use std::io::{Seek, Write};
     let target = std::fs::canonicalize(path)?;
     if outside_roots(&target, roots) {
-        let msg = format!("{} resolves to {}, outside the project", path.display(), target.display());
+        let msg = format!(
+            "{} resolves to {}, outside the project",
+            crate::config::ruby_path(path),
+            crate::config::ruby_path(&target)
+        );
         return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, msg));
     }
     let mut file = std::fs::OpenOptions::new().read(true).write(true).open(&target)?;
@@ -698,14 +702,21 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
     }
     let dir_path = std::fs::canonicalize(parent)?;
     if outside_roots(&dir_path, roots) {
-        return Err(refuse(format!("{} resolves to {}, outside the project", path.display(), dir_path.display())));
+        return Err(refuse(format!(
+            "{} resolves to {}, outside the project",
+            crate::config::ruby_path(path),
+            crate::config::ruby_path(&dir_path)
+        )));
     }
     if std::fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink()) {
-        return Err(refuse(format!("{} is a symbolic link", path.display())));
+        return Err(refuse(format!("{} is a symbolic link", crate::config::ruby_path(path))));
     }
     let target = dir_path.join(path.file_name().unwrap());
     if std::fs::metadata(&target).is_ok_and(|m| !m.is_file()) {
-        return Err(refuse(format!("{} is not a regular file of its own (a link, or another user's)", path.display())));
+        return Err(refuse(format!(
+            "{} is not a regular file of its own (a link, or another user's)",
+            crate::config::ruby_path(path)
+        )));
     }
     let mut f = std::fs::OpenOptions::new().write(true).create(true).append(append).truncate(!append).open(&target)?;
     f.write_all(content)?;
@@ -825,7 +836,7 @@ fn infinite_loop(path: &Path, iterations: &[Vec<Offense>]) -> String {
             names.join(", ")
         })
         .collect();
-    format!("Infinite loop detected in {} and caused by {}", path.display(), cause.join(" -> "))
+    format!("Infinite loop detected in {} and caused by {}", crate::config::ruby_path(path), cause.join(" -> "))
 }
 
 /// Line/column lookups for offenses of a file's sources (one per -A iteration), with each

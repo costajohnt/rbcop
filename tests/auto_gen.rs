@@ -158,6 +158,7 @@ fn todo_symlink_is_not_followed() {
 }
 
 /// Nor through a hard link to a file outside the project.
+#[cfg(unix)] // the link count check is Unix-only (src/autocorrect/mod.rs Windows writer)
 #[test]
 fn todo_hard_link_is_not_written() {
     let dir = project("todo-hardlink");

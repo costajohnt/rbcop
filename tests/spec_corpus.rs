@@ -68,7 +68,7 @@ fn run(dir: &Path, cop: &str, autocorrect: bool) -> (String, String) {
         cmd.args(["--only", cop]);
     }
     let out = cmd.current_dir(dir).args(["--config", ".rubocop.yml", "--format", "emacs", "."]).output().unwrap();
-    let prefix = format!("{}/", dir.canonicalize().unwrap().display());
+    let prefix = format!("{}/", rbcop::config::ruby_path(&dir.canonicalize().unwrap()));
     let stdout = String::from_utf8_lossy(&out.stdout).replace(&prefix, "");
     let status = out.status.code().map_or("signal".into(), |c| c.to_string());
     (stdout, status)

@@ -1077,7 +1077,7 @@ fn main() -> ExitCode {
 /// A write `--auto-gen-config` makes failed, or was refused (autocorrect::write_contained).
 fn not_writing(e: &std::io::Error, path: &Path) -> String {
     match e.kind() {
-        std::io::ErrorKind::PermissionDenied => format!("rbcop: not writing {}: {e}", path.display()),
+        std::io::ErrorKind::PermissionDenied => format!("rbcop: not writing {}: {e}", rbcop::config::ruby_path(path)),
         _ => runner::io_error(e, path),
     }
 }
@@ -1106,7 +1106,7 @@ fn auto_gen_config(mut cli: Cli, global: bool, parse_color: bool) -> Result<u8, 
     if let Some(c) = &cli.opts.config_file {
         let abs = expand_path(c, &rbcop::config::cwd());
         if !abs.is_file() {
-            return Err(format!("Configuration file not found: {}", abs.display()));
+            return Err(format!("Configuration file not found: {}", rbcop::config::ruby_path(&abs)));
         }
     }
     cli.opts.color = parse_color;
@@ -1296,7 +1296,7 @@ fn profile_reports(memory: bool, elapsed: std::time::Duration, roots: &[PathBuf]
         text.push_str(&format!("{:>12.3}  {calls:>10}  {cop}\n", time.as_secs_f64() * 1e3));
     }
     match write_report(&root, "rbcop-profile.txt", &text, roots) {
-        Ok(path) => println!("Profile report generated at {}", path.display()),
+        Ok(path) => println!("Profile report generated at {}", rbcop::config::ruby_path(&path)),
         Err(e) => eprintln!("rbcop: not writing the --profile report: {e}"),
     }
     if memory {
@@ -1304,7 +1304,7 @@ fn profile_reports(memory: bool, elapsed: std::time::Duration, roots: &[PathBuf]
         let bytes = peak_rss();
         let text = format!("rbcop --memory: peak resident set size {bytes} bytes\n");
         match write_report(&root, "rbcop-memory.txt", &text, roots) {
-            Ok(path) => println!("Memory report generated at {}", path.display()),
+            Ok(path) => println!("Memory report generated at {}", rbcop::config::ruby_path(&path)),
             Err(e) => eprintln!("rbcop: not writing the --memory report: {e}"),
         }
     }
@@ -1376,7 +1376,7 @@ fn init_dotfile(color: bool) -> u8 {
 # See https://docs.rubocop.org/rubocop/configuration
 ";
     // File.expand_path: Dir.pwd, the real working directory.
-    let path = env::current_dir().map(|d| d.join(DOTFILE).display().to_string()).unwrap_or(DOTFILE.into());
+    let path = rbcop::config::ruby_path(&rbcop::config::cwd().join(DOTFILE));
     if Path::new(DOTFILE).exists() {
         warn_red(color, &format!("{DOTFILE} already exists at {path}"));
         return ERROR;
@@ -1835,7 +1835,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     if let Some(c) = &cli.opts.config_file {
         let abs = expand_path(c, &rbcop::config::cwd());
         if !abs.is_file() {
-            return Err(format!("Configuration file not found: {}", abs.display()));
+            return Err(format!("Configuration file not found: {}", rbcop::config::ruby_path(&abs)));
         }
     }
     // CLI#act_on_options loads the -c and pwd configs before --color/--no-color reach Rainbow.
@@ -1856,7 +1856,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     };
     store.set_color(global);
     let cwd = store.cwd().to_path_buf();
-    let pwd = cwd.display().to_string();
+    let pwd = rbcop::config::ruby_path(&cwd);
     let configured_root =
         cli.cache_root.clone().or_else(|| pwd_config.all_cops().get("CacheRootDirectory")?.as_string());
     store.set_cache_root(configured_root.clone());
@@ -2368,11 +2368,11 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
             for (i, text) in loading.iter_mut().enumerate() {
                 print!("{}", std::mem::take(text));
                 if let Some(Some(Ok((.., Saving { loaded: Some(entry), .. }, _)))) = reports.get(i) {
-                    println!("Loading cache from {}", entry.display());
+                    println!("Loading cache from {}", rbcop::config::ruby_path(entry));
                 }
             }
             for (path, _) in &jobs {
-                println!("Scanning {}", path.display());
+                println!("Scanning {}", rbcop::config::ruby_path(path));
             }
         }
     }
@@ -2413,7 +2413,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         for (idx, ((path, cfg), linted)) in jobs.iter().zip(reports.iter_mut()).enumerate() {
             // Runner#file_started, then the file's config loading (Runner#process_file).
             if cli.debug && !in_parallel {
-                println!("Scanning {}", path.display());
+                println!("Scanning {}", rbcop::config::ruby_path(path));
             }
             set.file_started(&cx, path);
             if cli.debug {
@@ -2482,7 +2482,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                 && !in_parallel
                 && let Ok((.., Saving { loaded: Some(entry), .. }, _)) = &linted
             {
-                println!("Loading cache from {}", entry.display());
+                println!("Loading cache from {}", rbcop::config::ruby_path(entry));
             }
             let (mut report, corrected, loop_error, warnings, errors, saving, updates) = match linted {
                 Ok(l) => l,
@@ -2626,7 +2626,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         }
         if !stopped && let Some((path, e)) = config_error {
             if cli.debug && !in_parallel {
-                println!("Scanning {}", path.display());
+                println!("Scanning {}", rbcop::config::ruby_path(&path));
             }
             set.file_started(&cx, &path);
             if cli.debug {
@@ -2767,8 +2767,8 @@ fn warn_if_cache_root_changed(parse_color: bool, early_root: Option<String>, con
                      (`{}`) was not set at the top level. Consider setting `AllCops: CacheRootDirectory` in your \
                      toplevel configuration file, using the `RUBOCOP_CACHE_ROOT` environment variable, or using \
                      CLI options.",
-                    early.display(),
-                    desired.display()
+                    rbcop::config::ruby_path(&early),
+                    rbcop::config::ruby_path(&desired)
                 ))
             );
         }

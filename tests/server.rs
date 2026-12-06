@@ -84,7 +84,7 @@ fn server_options_match_rubocop_without_a_running_server() {
         ("", &["--start-server"], "", "", 0),
         ("", &["--restart-server"], "", NOT_RUNNING, 0),
     ];
-    let prefix = format!("{}/", dir.canonicalize().unwrap().display());
+    let prefix = format!("{}/", rbcop::config::ruby_path(&dir.canonicalize().unwrap()));
     for (opts, args, stdout, stderr, status) in cases {
         let out = common::command(env!("CARGO_BIN_EXE_rbcop"))
             .args(*args)

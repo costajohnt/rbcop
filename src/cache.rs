@@ -262,7 +262,14 @@ impl Cache {
         // Deliberate difference: RuboCop's load leaves the mtime alone, so `cleanup`, which removes
         // the oldest entries, removed the ones every warm run reads first (#778). Best effort: a
         // read-only cache still loads.
+        #[cfg(unix)]
         let _ = file.set_modified(std::time::SystemTime::now());
+        // Windows: SetFileTime needs write access, which the read handle lacks.
+        #[cfg(not(unix))]
+        let _ = fs::OpenOptions::new()
+            .write(true)
+            .open(self.dir.join(key))
+            .and_then(|f| f.set_modified(std::time::SystemTime::now()));
         Some(FileReport { offenses, text, warnings: Vec::new(), abort: None, diffs: Vec::new() })
     }
 
@@ -298,7 +305,7 @@ impl Cache {
             // A symbolic link anywhere in the cache directory's path can be a symlink attack.
             if let Some(link) = self.refused_symlink(&self.dir) {
                 if warn {
-                    eprintln!("Warning: {} is a symlink, which is not allowed.", link.display());
+                    eprintln!("Warning: {} is a symlink, which is not allowed.", rbcop::config::ruby_path(link));
                 }
                 return;
             }
@@ -401,7 +408,7 @@ impl Cache {
         }
         let remove = files.len() / 2 + 1;
         if verbose {
-            println!("Removing the {remove} oldest files from {}", self.top.display());
+            println!("Removing the {remove} oldest files from {}", rbcop::config::ruby_path(&self.top));
         }
         files.sort_by_cached_key(|f| fs::symlink_metadata(f).and_then(|m| m.modified()).ok());
         for f in &files[..remove] {
@@ -478,7 +485,7 @@ fn mkdir_p(dir: &Path) -> Result<(), Option<String>> {
             && !d.is_dir()
         {
             let Some(what) = errno_message(&e) else { return Err(None) };
-            return Err(Some(format!("{what} @ dir_s_mkdir - {}", d.display())));
+            return Err(Some(format!("{what} @ dir_s_mkdir - {}", rbcop::config::ruby_path(d))));
         }
     }
     Ok(())

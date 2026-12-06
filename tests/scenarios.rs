@@ -61,7 +61,7 @@ fn config_scenarios_match_rubocop() {
             .env("PWD", &project)
             .output()
             .unwrap();
-        let prefix = format!("{}/", project.display());
+        let prefix = format!("{}/", rbcop::config::ruby_path(&project));
         let mut actual: Vec<String> =
             String::from_utf8(out.stdout).unwrap().lines().map(|l| l.replace(&prefix, "")).collect();
         actual.sort();

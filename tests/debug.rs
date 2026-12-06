@@ -39,7 +39,7 @@ fn run(dir: &Path, args: &[&str]) -> String {
         .unwrap();
     assert_eq!(out.status.code(), Some(1), "{out:?}");
     assert_eq!(String::from_utf8_lossy(&out.stderr), "");
-    let stdout = String::from_utf8_lossy(&out.stdout).replace(&dir.display().to_string(), "<dir>");
+    let stdout = String::from_utf8_lossy(&out.stdout).replace(&rbcop::config::ruby_path(dir), "<dir>");
     let (head, time) = stdout.trim_end().rsplit_once("Finished in ").unwrap();
     assert!(time.ends_with(" seconds") && time[..time.len() - 8].parse::<f64>().is_ok(), "{time}");
     format!("{head}Finished in <t> seconds\n")
@@ -138,8 +138,8 @@ fn profile_and_memory() {
     assert!(
         stdout.ends_with(&format!(
             "Profile report generated at {}\nBuilding memory report...\nMemory report generated at {}\n",
-            tmp.join("rbcop-profile.txt").display(),
-            tmp.join("rbcop-memory.txt").display()
+            rbcop::config::ruby_path(&tmp.join("rbcop-profile.txt")),
+            rbcop::config::ruby_path(&tmp.join("rbcop-memory.txt"))
         )),
         "{stdout}"
     );
@@ -177,7 +177,8 @@ fn profile_refuses_symlinks() {
     std::os::unix::fs::symlink(&outside, dir.join("tmp")).unwrap();
     let (stdout, stderr) = profile(&dir);
     assert!(!stdout.contains("report generated"), "{stdout}");
-    let want = format!("rbcop: not writing the --profile report: {} is a symlink", dir.join("tmp").display());
+    let want =
+        format!("rbcop: not writing the --profile report: {} is a symlink", rbcop::config::ruby_path(&dir.join("tmp")));
     assert!(stderr.contains(&want), "{stderr}");
     assert_eq!(fs::read_dir(&outside).unwrap().count(), 0);
 
@@ -192,7 +193,7 @@ fn profile_refuses_symlinks() {
     // The project root (the Gemfile's directory) is above the working directory.
     fs::copy(dir.join("a.rb"), dir.join("sub/a.rb")).unwrap();
     let (_, stderr) = profile(&dir.join("sub"));
-    assert!(stderr.contains(&format!("{} is outside the project", dir.display())), "{stderr}");
+    assert!(stderr.contains(&format!("{} is outside the project", rbcop::config::ruby_path(&dir))), "{stderr}");
     let _ = fs::remove_dir_all(&dir);
     let _ = fs::remove_dir_all(&outside);
 }
