@@ -655,11 +655,14 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
 }
 
 /// Windows: `write_source` by path. The file is canonicalized and checked against the roots as on
-/// Unix, then written in place (no temporary file renamed over it, no descriptor walk: Windows
-/// paths here are not raced through symlinks the way the Unix writer guards against).
+/// Unix (no descriptor walk: Windows paths here are not raced through symlinks the way the Unix
+/// writer guards against), then, as there, the new content goes to an exclusively created
+/// temporary file beside it that is renamed over it (MoveFileEx replaces), so a failed write
+/// leaves the old file whole. In place when no temporary file can be made.
 #[cfg(not(unix))]
 pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBuf]) -> std::io::Result<bool> {
     use std::io::{Seek, Write};
+    static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     let target = std::fs::canonicalize(path)?;
     if outside_roots(&target, roots) {
         let msg = format!(
@@ -669,12 +672,38 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
         );
         return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, msg));
     }
+    let (Some(parent), Some(name)) = (target.parent(), target.file_name()) else {
+        return Err(std::io::ErrorKind::InvalidInput.into());
+    };
+    // Opened for writing as File.open(path, 'w') would be: a read-only file is refused, and the
+    // rename must not get round that.
     let mut file = std::fs::OpenOptions::new().read(true).write(true).open(&target)?;
+    let meta = file.metadata()?;
     if let Some(read) = read
         && !holds(&file, read)?
     {
         return Ok(false);
     }
+    let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
+    let tmp = parent.join(format!(".{}.rbcop-{}-{n}-{nanos:x}.tmp", name.to_string_lossy(), std::process::id()));
+    if let Ok(mut f) = std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
+        // No handle of rbcop's on the file the rename replaces.
+        drop(file);
+        let written = (|| {
+            f.write_all(new.as_bytes())?;
+            f.set_permissions(meta.permissions())?;
+            f.sync_all()?;
+            drop(f);
+            std::fs::rename(&tmp, &target)
+        })();
+        if written.is_err() {
+            let _ = std::fs::remove_file(&tmp);
+        }
+        written?;
+        return Ok(true);
+    }
+    // In place: the new content over the old before the file is cut to its length.
     file.seek(std::io::SeekFrom::Start(0))?;
     file.write_all(new.as_bytes())?;
     file.set_len(new.len() as u64)?;

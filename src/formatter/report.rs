@@ -693,7 +693,7 @@ impl Formatter for Sarif {
                 json(o.cop),
                 sarif_level(o.severity.name()),
                 json(&o.message),
-                json(&cx.smart_path(f.path)),
+                json(&cx.smart_path(f.path).replace('\\', "/")),
                 o.line,
                 o.real_column(),
                 o.last_line,

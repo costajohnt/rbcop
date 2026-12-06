@@ -56,7 +56,9 @@ pub fn install(paths: Vec<String>) {
         .values()
         .filter_map(|doc| {
             let path = doc.uri().strip_prefix("file://")?;
-            // The decoded path: `file:///C:/a.rb` on Windows, `%20` for a space.
+            // Deliberate difference: RuboCop stats the URI less `file://`, undecoded, which names no
+            // file for `a%20b.rb` (a space) or `/C:/a.rb` (Windows), so editing such a file never
+            // changed the signature. rbcop stats the decoded path.
             let (mtime, size) = doc
                 .file_path()
                 .and_then(|p| std::fs::metadata(p).ok())

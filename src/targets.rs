@@ -177,7 +177,8 @@ fn dir_id(_path: &Path, m: &fs::Metadata) -> Option<(u64, u64, PathBuf)> {
 }
 #[cfg(not(unix))]
 fn dir_id(path: &Path, _m: &fs::Metadata) -> Option<(u64, u64, PathBuf)> {
-    fs::canonicalize(path).ok().map(|p| (0, 0, p))
+    // Not canonical (unreadable): the path itself, so two such directories never look the same.
+    Some((0, 0, fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())))
 }
 
 fn is_hidden_dir(dir: &Path) -> bool {

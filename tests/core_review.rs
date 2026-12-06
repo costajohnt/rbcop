@@ -2459,3 +2459,16 @@ fn leaky_local_variable_error_cuts_the_force_walk() {
     assert!(text(&out.stderr).contains("An error occurred while RSpec/LeakyLocalVariable cop was inspecting"));
     let _ = fs::remove_dir_all(&dir);
 }
+
+/// SARIF's artifact URI turns backslashes into slashes on every platform
+/// (`PathUtil.smart_path(file).tr('\\', '/')`): on Unix a backslash is part of the file name.
+#[cfg(unix)] // a backslash in a file name
+#[test]
+fn sarif_uri_turns_backslashes() {
+    let dir = scratch("sarif-backslash");
+    fs::write(dir.join("a\\b.rb"), "binding.pry\n").unwrap();
+    let out = rbcop(&dir, &["--only", "Lint/Debugger", "-f", "sarif", "a\\b.rb"]);
+    let stdout = text(&out.stdout);
+    assert!(stdout.contains(r#""artifactLocation":{"uri":"a/b.rb"}"#), "{stdout}");
+    let _ = fs::remove_dir_all(&dir);
+}

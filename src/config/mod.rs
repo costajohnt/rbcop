@@ -3132,6 +3132,17 @@ fn lockfile_gem_versions() {
     assert!(!v.contains_key("actionpack") && !v.contains_key("rails"));
 }
 
+/// Windows: verbatim paths (fs::canonicalize's, and Ruby's `//?/` spelling of them) lose the prefix,
+/// a verbatim UNC path becomes `//host/share/...`.
+#[cfg(windows)]
+#[test]
+fn ruby_path_drops_verbatim_prefixes() {
+    assert_eq!(ruby_path(Path::new(r"\\?\C:\a\b.rb")), "C:/a/b.rb");
+    assert_eq!(ruby_path(Path::new(r"\\?\UNC\h\s\a.rb")), "//h/s/a.rb");
+    assert_eq!(ruby_path(Path::new("//?/C:/a/b.rb")), "C:/a/b.rb");
+    assert_eq!(ruby_path(Path::new(r"lib\m.rb")), "lib/m.rb");
+}
+
 /// #777: one ruby answers lookups as a ruby per lookup would (found or not, gem or standard
 /// library), and an unfinished batch answers only what it finished.
 #[test]
@@ -3181,14 +3192,29 @@ pub fn cwd() -> PathBuf {
     static CWD: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     #[cfg(not(windows))]
     return CWD.get_or_init(|| std::env::current_dir().unwrap_or_default()).clone();
-    // Windows: the long name (C:\Users\runneradmin, not a TEMP spelled C:\Users\RUNNER~1), without
-    // the `\\?\` prefix canonicalize adds.
+    // Windows: the long name (C:\Users\runneradmin, not a TEMP spelled C:\Users\RUNNER~1), without a
+    // `\\?\` prefix. Not canonicalized: a mapped or `subst` drive keeps its letter (`Z:\proj`).
     #[cfg(windows)]
-    CWD.get_or_init(|| {
-        let dir = std::env::current_dir().unwrap_or_default();
-        without_verbatim(std::fs::canonicalize(&dir).unwrap_or(dir))
-    })
-    .clone()
+    CWD.get_or_init(|| without_verbatim(long_path(std::env::current_dir().unwrap_or_default()))).clone()
+}
+
+/// Windows: `p` with 8.3 short names expanded (GetLongPathNameW); drive mappings, junctions and
+/// symlinks are left alone. `p` itself when that fails.
+#[cfg(windows)]
+fn long_path(p: PathBuf) -> PathBuf {
+    use std::os::windows::ffi::{OsStrExt, OsStringExt};
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetLongPathNameW(short: *const u16, long: *mut u16, len: u32) -> u32;
+    }
+    let wide: Vec<u16> = p.as_os_str().encode_wide().chain(Some(0)).collect();
+    let mut buf = vec![0u16; 32768];
+    // SAFETY: `wide` is NUL-terminated and `buf` holds `buf.len()` u16s.
+    let n = unsafe { GetLongPathNameW(wide.as_ptr(), buf.as_mut_ptr(), buf.len() as u32) } as usize;
+    if n == 0 || n >= buf.len() {
+        return p;
+    }
+    PathBuf::from(std::ffi::OsString::from_wide(&buf[..n]))
 }
 
 /// `p` without the `\\?\` prefix fs::canonicalize adds on Windows (`\\?\UNC\h\s` is `\\h\s`),
@@ -3229,14 +3255,10 @@ fn normalize(path: &Path) -> PathBuf {
 /// A path as Ruby spells it: itself on Unix; on Windows with forward slashes and without the
 /// `\\?\` prefix fs::canonicalize adds (`File.expand_path` gives `D:/a/b.rb`).
 pub fn ruby_path(p: &Path) -> String {
-    let s = p.display().to_string();
     #[cfg(windows)]
-    {
-        let s = s.replace('\\', "/");
-        return s.strip_prefix("//?/").map_or(s.clone(), str::to_string);
-    }
+    return without_verbatim(p.to_path_buf()).display().to_string().replace('\\', "/");
     #[cfg(not(windows))]
-    s
+    p.display().to_string()
 }
 
 /// PathUtil.relative_path(path, base).
