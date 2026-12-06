@@ -1,0 +1,71 @@
+==> offenses exit=1 474 <==
+graphql/001/001.rb:6:3: C: [Correctable] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+graphql/003/003.rb:8:3: C: [Correctable] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+graphql/005/005.rb:14:3: C: [Correctable] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+graphql/006/006.rb:16:3: C: [Correctable] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+
+==> autocorrect exit=0 700 <==
+graphql/001/001.rb:6:3: C: [Corrected] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+graphql/003/003.rb:8:3: C: [Corrected] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+graphql/005/005.rb:13:3: C: [Corrected] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+graphql/005/005.rb:14:3: C: [Corrected] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+graphql/006/006.rb:15:3: C: [Corrected] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+graphql/006/006.rb:16:3: C: [Corrected] GraphQL/MultipleFieldDefinitions: Group multiple field definitions together.
+
+==> corrected/graphql/001/001.rb 150 <==
+class UserType < BaseType
+  field :image_url, String, null: true
+  field :image_url, Image, null: false
+
+  field :first_name, String, null: false
+end
+
+==> corrected/graphql/003/003.rb 309 <==
+class UserType < BaseType
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+  end
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+
+  field :first_name, String, null: false
+end
+
+==> corrected/graphql/005/005.rb 329 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC
+    First Name.
+  DESC
+  field :first_name, String, null: false, description: <<~DESC
+    First Name.
+  DESC
+  field :first_name, String, null: false, description: "First Name."
+
+  def first_name
+    object.contact_data.first_name
+  end
+end
+
+==> corrected/graphql/006/006.rb 440 <==
+class UserType < BaseType
+  field :first_name, String, null: true do
+    field.description = <<~DESC
+      First Name.
+    DESC
+  end
+  field :first_name, String, null: false, description: "First Name"
+  field :first_name, Name, null: false do
+    field.description = <<~DESC
+      First Name.
+    DESC
+  end
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: false, description: "Last Name."
+end
+

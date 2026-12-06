@@ -1,0 +1,12 @@
+==> offenses exit=1 607 <==
+graphql/003/003.rb:2:44: C: GraphQL/UselessMethodOption: Remove `resolver_method:`, it has no effect: `resolver: AuthorResolver` always takes precedence.
+graphql/004/004.rb:2:44: C: GraphQL/UselessMethodOption: Remove `method:`, it has no effect: `resolver: AuthorResolver` always takes precedence.
+graphql/005/005.rb:2:55: C: GraphQL/UselessMethodOption: Remove `resolver_method:`, it has no effect: `resolver: Resolvers::AuthorResolver` always takes precedence.
+graphql/006/006.rb:2:38: C: GraphQL/UselessMethodOption: Remove `method:`, it has no effect: `def author` on the type always takes precedence.
+
+==> autocorrect exit=1 607 <==
+graphql/003/003.rb:2:44: C: GraphQL/UselessMethodOption: Remove `resolver_method:`, it has no effect: `resolver: AuthorResolver` always takes precedence.
+graphql/004/004.rb:2:44: C: GraphQL/UselessMethodOption: Remove `method:`, it has no effect: `resolver: AuthorResolver` always takes precedence.
+graphql/005/005.rb:2:55: C: GraphQL/UselessMethodOption: Remove `resolver_method:`, it has no effect: `resolver: Resolvers::AuthorResolver` always takes precedence.
+graphql/006/006.rb:2:38: C: GraphQL/UselessMethodOption: Remove `method:`, it has no effect: `def author` on the type always takes precedence.
+

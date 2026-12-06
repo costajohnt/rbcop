@@ -1,0 +1,40 @@
+==> .rubocop.yml 174 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/OrderedFields:
+  Groups: false
+
+==> graphql/000/000.rb 166 <==
+class UserType < BaseType
+  field :phone, String, null: true do
+    argument :something, String, required: false
+  end
+  field :name, String, null: true do
+  end
+end
+
+==> graphql/001/001.rb 101 <==
+class UserType < BaseType
+  field :phone, String, null: true
+
+
+  field :name, String, null: true
+end
+
+==> graphql/002/002.rb 158 <==
+module Types
+  class AType < BaseType
+    field :z_field, String, null: true
+  end
+
+  class BType < BaseType
+    field :a_field, String, null: true
+  end
+end
+

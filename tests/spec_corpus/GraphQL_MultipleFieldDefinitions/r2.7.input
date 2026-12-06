@@ -1,0 +1,109 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 150 <==
+class UserType < BaseType
+  field :image_url, String, null: true
+  field :image_url, Image, null: false
+
+  field :first_name, String, null: false
+end
+
+==> graphql/001/001.rb 151 <==
+class UserType < BaseType
+  field :image_url, String, null: true
+
+  field :first_name, String, null: false
+
+  field :image_url, Image, null: false
+end
+
+==> graphql/002/002.rb 309 <==
+class UserType < BaseType
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+  end
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+
+  field :first_name, String, null: false
+end
+
+==> graphql/003/003.rb 310 <==
+class UserType < BaseType
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+  end
+
+  field :first_name, String, null: false
+
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+end
+
+==> graphql/004/004.rb 261 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC
+    First Name.
+  DESC
+
+  field :first_name, String, null: false, description: <<~DESC
+    First Name.
+  DESC
+
+  def first_name
+    object.contact_data.first_name
+  end
+end
+
+==> graphql/005/005.rb 331 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC
+    First Name.
+  DESC
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :first_name, String, null: false, description: <<~DESC
+    First Name.
+  DESC
+
+  field :first_name, String, null: false, description: "First Name."
+end
+
+==> graphql/006/006.rb 442 <==
+class UserType < BaseType
+  field :first_name, String, null: true do
+    field.description = <<~DESC
+      First Name.
+    DESC
+  end
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: false, description: "Last Name."
+
+  field :first_name, String, null: false, description: "First Name"
+
+  field :first_name, Name, null: false do
+    field.description = <<~DESC
+      First Name.
+    DESC
+  end
+end
+

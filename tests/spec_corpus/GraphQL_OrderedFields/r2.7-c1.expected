@@ -1,0 +1,25 @@
+==> offenses exit=1 356 <==
+graphql/000/000.rb:5:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/001/001.rb:5:3: C: [Correctable] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+
+==> autocorrect exit=0 352 <==
+graphql/000/000.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+graphql/001/001.rb:5:3: C: [Corrected] GraphQL/OrderedFields: Fields should be sorted in an alphabetical order within their section. Field `name` should appear before `phone`.
+
+==> corrected/graphql/000/000.rb 166 <==
+class UserType < BaseType
+  field :name, String, null: true do
+  end
+  field :phone, String, null: true do
+    argument :something, String, required: false
+  end
+end
+
+==> corrected/graphql/001/001.rb 101 <==
+class UserType < BaseType
+  field :name, String, null: true
+  field :phone, String, null: true
+
+
+end
+

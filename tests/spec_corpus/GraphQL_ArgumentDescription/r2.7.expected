@@ -1,0 +1,8 @@
+==> offenses exit=1 170 <==
+graphql/009/009.rb:2:3: C: GraphQL/ArgumentDescription: Missing argument description
+graphql/024/024.rb:3:5: C: GraphQL/ArgumentDescription: Missing argument description
+
+==> autocorrect exit=1 170 <==
+graphql/009/009.rb:2:3: C: GraphQL/ArgumentDescription: Missing argument description
+graphql/024/024.rb:3:5: C: GraphQL/ArgumentDescription: Missing argument description
+

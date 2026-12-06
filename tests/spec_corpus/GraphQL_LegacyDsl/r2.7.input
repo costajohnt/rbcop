@@ -1,0 +1,20 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 68 <==
+User = GraphQL::Object.define do
+       field :foo, type.String
+end
+
+==> graphql/001/001.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+

@@ -1,0 +1,124 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 84 <==
+class UserType < BaseType
+  field :first_name, String, "First name", null: true
+end
+
+==> graphql/001/001.rb 137 <==
+class UserType < BaseType
+  field :foo_bar,
+    [String],
+    <<~TXT,
+      description text
+      more text
+    TXT
+    null: false
+end
+
+==> graphql/002/002.rb 97 <==
+class UserType < BaseType
+  field :first_name, String, description: "First name", null: true
+end
+
+==> graphql/003/003.rb 150 <==
+class UserType < BaseType
+  field :foo_bar,
+    [String],
+    description: <<~TXT,
+      description text
+      more text
+    TXT
+    null: false
+end
+
+==> graphql/004/004.rb 108 <==
+class UserType < BaseType
+  field :first_name, String, null: true do
+    description "First name"
+  end
+end
+
+==> graphql/005/005.rb 160 <==
+class UserType < BaseType
+  field :first_name, String, null: true do
+    description "First name"
+
+    argument :capitalized, String, required: false
+  end
+end
+
+==> graphql/006/006.rb 124 <==
+class UserType < BaseType
+  field :first_name, String, null: true do |field|
+    field.description = "First name"
+  end
+end
+
+==> graphql/007/007.rb 182 <==
+class UserType < BaseType
+  field :first_name, String, null: true do |field|
+    field.description = "First name"
+
+    field.argument :capitalized, String, required: false
+  end
+end
+
+==> graphql/008/008.rb 122 <==
+class UserType < BaseType
+  field :first_name, String, null: true do |field|
+    field.description "First name"
+  end
+end
+
+==> graphql/009/009.rb 180 <==
+class UserType < BaseType
+  field :first_name, String, null: true do |field|
+    field.description "First name"
+
+    field.argument :capitalized, String, required: false
+  end
+end
+
+==> graphql/010/010.rb 70 <==
+class UserType < BaseType
+  field :posts, resolver: PostsResolver
+end
+
+==> graphql/011/011.rb 125 <==
+class UserType < BaseType
+  field :posts, resolver: PostsResolver do
+    argument :short, Boolean, required: false
+  end
+end
+
+==> graphql/012/012.rb 88 <==
+class MutationType < BaseType
+  field :create_post, mutation: Mutations::CreatePost
+end
+
+==> graphql/013/013.rb 98 <==
+class SubscriptionType < BaseType
+  field :post_added, subscription: Subscriptions::PostAdded
+end
+
+==> graphql/014/014.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+
+==> graphql/015/015.rb 125 <==
+class UserType < BaseType
+  field :first_name, String, null: true do
+    argument :short, Boolean, required: false
+  end
+end
+

@@ -60,6 +60,11 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
   names -= names.map { |n| n.rpartition("/").first }
   # A plugin's default.yml also configures some of RuboCop's cops: those stay RuboCop's.
   names -= File.read(File.join(root, "config/default.yml")).scan(%r{^([A-Z]\w+/\w+):$}).flatten if plugin
+  # GraphQL/PrepareMethod has no default.yml entry; registry.tsv lists it (rubocop-graphql only, so
+  # other plugins' cop lists are unchanged).
+  if plugin == "rubocop-graphql"
+    names |= File.readlines(File.join(root, "src/autocorrect/registry.tsv")).map { |l| l.split("\t").first }.grep(%r{\AGraphQL/})
+  end
   File.write(cops, names.join("\n"))
   log = File.join(tmp, "extract.log")
   # A plugin tested with Minitest (rubocop-minitest) has test/rubocop/cop instead of specs.

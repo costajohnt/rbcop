@@ -1,0 +1,18 @@
+==> .rubocop.yml 240 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/DisallowedTypes:
+  Types:
+    Float: Use Types::Decimal.
+    Types::LegacyDate: Use ISO8601Date.
+
+==> graphql/000/000.rb 83 <==
+field :amount, Float, null: false
+field :starts_on, Types::LegacyDate, null: false
+

@@ -109,6 +109,14 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         default_yml: include_str!("../../config/plugins/rubocop-rake.yml"),
         obsoletion: None,
     },
+    NativePlugin {
+        gem: "rubocop-graphql",
+        version: "1.9.0",
+        plugin_class: "RuboCop::GraphQL::Plugin",
+        departments: &["GraphQL"],
+        default_yml: include_str!("../../config/plugins/rubocop-graphql.yml"),
+        obsoletion: None,
+    },
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
@@ -183,6 +191,14 @@ pub fn with_view<T>(len: Option<usize>, f: impl FnOnce() -> T) -> T {
     }
     let _restore = Restore(VIEW.with(|v| v.replace(len)));
     f()
+}
+
+/// Whether native plugin gem `first` was loaded, and before `second` (RuboCop requires plugins in
+/// load order, so a gem's load-time state can depend on the plugins required before it).
+pub fn loaded_before(first: &str, second: &str) -> bool {
+    let reg = REGISTRY.plugins.read().unwrap();
+    let pos = |g: &str| reg.1.iter().position(|p| *p == g);
+    matches!((pos(first), pos(second)), (Some(a), Some(b)) if a < b)
 }
 
 /// Registers a native plugin's cops (once; later calls are no-ops).

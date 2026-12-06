@@ -1,0 +1,41 @@
+==> offenses exit=1 446 <==
+graphql/002/002.rb:2:3: C: [Correctable] GraphQL/FieldHashKey: Use hash_key: :home_phone
+graphql/003/003.rb:2:3: C: [Correctable] GraphQL/FieldHashKey: Use hash_key: "home_phone"
+graphql/005/005.rb:3:3: C: [Correctable] GraphQL/FieldHashKey: Use hash_key: :home_phone
+graphql/006/006.rb:2:3: C: [Correctable] GraphQL/FieldHashKey: Use hash_key: :home_phone
+graphql/007/007.rb:2:3: C: [Correctable] GraphQL/FieldHashKey: Use hash_key: :home_phone
+
+==> autocorrect exit=0 436 <==
+graphql/002/002.rb:2:3: C: [Corrected] GraphQL/FieldHashKey: Use hash_key: :home_phone
+graphql/003/003.rb:2:3: C: [Corrected] GraphQL/FieldHashKey: Use hash_key: "home_phone"
+graphql/005/005.rb:3:3: C: [Corrected] GraphQL/FieldHashKey: Use hash_key: :home_phone
+graphql/006/006.rb:2:3: C: [Corrected] GraphQL/FieldHashKey: Use hash_key: :home_phone
+graphql/007/007.rb:2:3: C: [Corrected] GraphQL/FieldHashKey: Use hash_key: :home_phone
+
+==> corrected/graphql/002/002.rb 88 <==
+class UserType < BaseType
+  field :phone, String, null: true, hash_key: :home_phone
+end
+
+==> corrected/graphql/003/003.rb 89 <==
+class UserType < BaseType
+  field :phone, String, null: true, hash_key: "home_phone"
+end
+
+==> corrected/graphql/005/005.rb 160 <==
+class UserType < BaseType
+  field :name, String, null: false
+  field :phone, String, null: true, hash_key: :home_phone
+  field :address, String, null: true
+end
+
+==> corrected/graphql/006/006.rb 89 <==
+class UserType < BaseType
+  field(:phone, String, null: true, hash_key: :home_phone)
+end
+
+==> corrected/graphql/007/007.rb 94 <==
+class UserType < BaseType
+  field :phone, String, null: true, hash_key: :home_phone, &blk
+end
+

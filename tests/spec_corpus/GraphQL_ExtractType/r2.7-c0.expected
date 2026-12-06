@@ -1,0 +1,26 @@
+==> offenses exit=1 1755 <==
+graphql/001/001.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contact_last_name to a new type and adding the `contact` field instead
+graphql/002/002.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contact_last_name to a new type and adding the `contact` field instead
+graphql/003/003.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contactLastName to a new type and adding the `contact` field instead
+graphql/004/004.rb:5:3: C: GraphQL/ExtractType: Consider moving contactFirstName, contactLastName to a new type and adding the `contact` field instead
+graphql/006/006.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_info_first_name, contact_info_last_name to a new type and adding the `contact_info` field instead
+graphql/007/007.rb:6:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contact_last_name, contact_patronymic to a new type and adding the `contact` field instead
+graphql/008/008.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contact_last_name, contact_patronymic to a new type and adding the `contact` field instead
+graphql/008/008.rb:8:3: C: GraphQL/ExtractType: Consider moving bio_weight, bio_height to a new type and adding the `bio` field instead
+graphql/009/009.rb:8:3: C: GraphQL/ExtractType: Consider moving contact_info_first_name, contact_info_last_name to a new type and adding the `contact_info` field instead
+graphql/009/009.rb:12:3: C: GraphQL/ExtractType: Consider moving contact_bio_weight, contact_bio_height to a new type and adding the `contact_bio` field instead
+graphql/009/009.rb:14:3: C: GraphQL/ExtractType: Consider moving contact_email, contact_mobile_phone to a new type and adding the `contact` field instead
+
+==> autocorrect exit=1 1755 <==
+graphql/001/001.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contact_last_name to a new type and adding the `contact` field instead
+graphql/002/002.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contact_last_name to a new type and adding the `contact` field instead
+graphql/003/003.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contactLastName to a new type and adding the `contact` field instead
+graphql/004/004.rb:5:3: C: GraphQL/ExtractType: Consider moving contactFirstName, contactLastName to a new type and adding the `contact` field instead
+graphql/006/006.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_info_first_name, contact_info_last_name to a new type and adding the `contact_info` field instead
+graphql/007/007.rb:6:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contact_last_name, contact_patronymic to a new type and adding the `contact` field instead
+graphql/008/008.rb:5:3: C: GraphQL/ExtractType: Consider moving contact_first_name, contact_last_name, contact_patronymic to a new type and adding the `contact` field instead
+graphql/008/008.rb:8:3: C: GraphQL/ExtractType: Consider moving bio_weight, bio_height to a new type and adding the `bio` field instead
+graphql/009/009.rb:8:3: C: GraphQL/ExtractType: Consider moving contact_info_first_name, contact_info_last_name to a new type and adding the `contact_info` field instead
+graphql/009/009.rb:12:3: C: GraphQL/ExtractType: Consider moving contact_bio_weight, contact_bio_height to a new type and adding the `contact_bio` field instead
+graphql/009/009.rb:14:3: C: GraphQL/ExtractType: Consider moving contact_email, contact_mobile_phone to a new type and adding the `contact` field instead
+

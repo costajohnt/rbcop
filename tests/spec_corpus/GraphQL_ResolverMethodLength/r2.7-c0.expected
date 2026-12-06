@@ -1,0 +1,8 @@
+==> offenses exit=1 196 <==
+graphql/001/001.rb:4:3: C: GraphQL/ResolverMethodLength: ResolverMethod has too many lines. [3/2]
+graphql/002/002.rb:5:3: C: GraphQL/ResolverMethodLength: ResolverMethod has too many lines. [3/2]
+
+==> autocorrect exit=1 196 <==
+graphql/001/001.rb:4:3: C: GraphQL/ResolverMethodLength: ResolverMethod has too many lines. [3/2]
+graphql/002/002.rb:5:3: C: GraphQL/ResolverMethodLength: ResolverMethod has too many lines. [3/2]
+

@@ -1,0 +1,70 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/graphql/types/user_type.rb 140 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  def name
+    context[:current_user] = object.user
+    object.name
+  end
+end
+
+==> 001/graphql/types/user_type.rb 145 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  def name
+    context.merge!(current_user: object.user)
+    object.name
+  end
+end
+
+==> 002/graphql/types/user_type.rb 145 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  def name
+    context.store(:current_user, object.user)
+    object.name
+  end
+end
+
+==> 003/graphql/types/user_type.rb 135 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  def name
+    viewer = context[:current_user]
+    object.name
+  end
+end
+
+==> 004/graphql/types/user_type.rb 116 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  def name
+    context.fetch(:current_user)
+  end
+end
+
+==> 005/graphql/types/user_type.rb 138 <==
+class UserType < BaseType
+  field :name, String, null: false
+
+  def name
+    hash = {}
+    hash[:key] = "value"
+    object.name
+  end
+end
+

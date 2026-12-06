@@ -1,0 +1,60 @@
+==> .rubocop.yml 230 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/DisallowedTypes:
+  Types:
+    Float: Use Types::Decimal, which serializes as a string.
+
+==> graphql/000/000.rb 34 <==
+field :amount, Float, null: false
+
+==> graphql/001/001.rb 40 <==
+argument :amount, Float, required: true
+
+==> graphql/002/002.rb 92 <==
+field :amount, Types::Decimal, null: false
+argument :amount, Types::Decimal, required: true
+
+==> graphql/003/003.rb 76 <==
+field :amount, FloatingRate, null: false
+field :other, MyFloat, null: false
+
+==> graphql/004/004.rb 41 <==
+field :amount, Types::Float, null: false
+
+==> graphql/005/005.rb 50 <==
+field :amount, GraphQL::Types::Float, null: false
+
+==> graphql/006/006.rb 52 <==
+field :amount, ::GraphQL::Types::Float, null: false
+
+==> graphql/007/007.rb 37 <==
+field :amounts, [Float], null: false
+
+==> graphql/008/008.rb 49 <==
+field :amounts, [Float, null: true], null: false
+
+==> graphql/009/009.rb 39 <==
+field :amounts, [[Float]], null: false
+
+==> graphql/010/010.rb 40 <==
+field :amount, type: Float, null: false
+
+==> graphql/011/011.rb 49 <==
+argument :amounts, type: [Float], required: true
+
+==> graphql/012/012.rb 83 <==
+field :amount, resolver_type, null: false
+field :amount, null: false
+field :amount
+
+==> graphql/013/013.rb 45 <==
+Float(value)
+something.field(:amount, Float)
+

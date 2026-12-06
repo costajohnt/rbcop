@@ -1,0 +1,34 @@
+==> offenses exit=1 1186 <==
+graphql/007/007.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/008/008.rb:2:9: C: GraphQL/ObjectDescription: Missing type description
+graphql/008/008.rb:5:9: C: GraphQL/ObjectDescription: Missing type description
+graphql/016/016.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/022/022.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/028/028.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/034/034.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/040/040.rb:1:8: C: GraphQL/ObjectDescription: Missing type description
+graphql/046/046.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/052/052.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/054/054.rb:3:11: C: GraphQL/ObjectDescription: Missing type description
+graphql/056/056.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/073/073.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/081/081.rb:1:8: C: GraphQL/ObjectDescription: Missing type description
+graphql/083/083.rb:1:8: C: GraphQL/ObjectDescription: Missing type description
+
+==> autocorrect exit=1 1186 <==
+graphql/007/007.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/008/008.rb:2:9: C: GraphQL/ObjectDescription: Missing type description
+graphql/008/008.rb:5:9: C: GraphQL/ObjectDescription: Missing type description
+graphql/016/016.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/022/022.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/028/028.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/034/034.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/040/040.rb:1:8: C: GraphQL/ObjectDescription: Missing type description
+graphql/046/046.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/052/052.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/054/054.rb:3:11: C: GraphQL/ObjectDescription: Missing type description
+graphql/056/056.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/073/073.rb:1:7: C: GraphQL/ObjectDescription: Missing type description
+graphql/081/081.rb:1:8: C: GraphQL/ObjectDescription: Missing type description
+graphql/083/083.rb:1:8: C: GraphQL/ObjectDescription: Missing type description
+

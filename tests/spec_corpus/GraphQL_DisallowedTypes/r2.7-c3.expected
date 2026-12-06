@@ -1,0 +1,8 @@
+==> offenses exit=1 300 <==
+graphql/000/000.rb:1:19: C: GraphQL/DisallowedTypes: `Types::LegacyDate` is not allowed as a field or argument type. Use GraphQL::Types::ISO8601Date.
+graphql/001/001.rb:1:19: C: GraphQL/DisallowedTypes: `Types::LegacyDate` is not allowed as a field or argument type. Use GraphQL::Types::ISO8601Date.
+
+==> autocorrect exit=1 300 <==
+graphql/000/000.rb:1:19: C: GraphQL/DisallowedTypes: `Types::LegacyDate` is not allowed as a field or argument type. Use GraphQL::Types::ISO8601Date.
+graphql/001/001.rb:1:19: C: GraphQL/DisallowedTypes: `Types::LegacyDate` is not allowed as a field or argument type. Use GraphQL::Types::ISO8601Date.
+

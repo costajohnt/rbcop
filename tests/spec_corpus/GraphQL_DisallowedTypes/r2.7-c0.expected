@@ -1,0 +1,24 @@
+==> offenses exit=1 1550 <==
+graphql/000/000.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/001/001.rb:1:19: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/004/004.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/005/005.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/006/006.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/007/007.rb:1:18: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/008/008.rb:1:18: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/009/009.rb:1:19: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/010/010.rb:1:22: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/011/011.rb:1:27: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+
+==> autocorrect exit=1 1550 <==
+graphql/000/000.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/001/001.rb:1:19: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/004/004.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/005/005.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/006/006.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/007/007.rb:1:18: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/008/008.rb:1:18: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/009/009.rb:1:19: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/010/010.rb:1:22: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+graphql/011/011.rb:1:27: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal, which serializes as a string.
+

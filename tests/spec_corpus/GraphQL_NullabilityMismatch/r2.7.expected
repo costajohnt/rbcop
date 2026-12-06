@@ -1,0 +1,22 @@
+==> offenses exit=1 1630 <==
+graphql/000/000.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/006/006.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/009/009.rb:2:3: C: GraphQL/NullabilityMismatch: Field `names` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/010/010.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/011/011.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/012/012.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/013/013.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/016/016.rb:4:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/019/019.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+
+==> autocorrect exit=1 1630 <==
+graphql/000/000.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/006/006.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/009/009.rb:2:3: C: GraphQL/NullabilityMismatch: Field `names` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/010/010.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/011/011.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/012/012.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/013/013.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/016/016.rb:4:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+graphql/019/019.rb:2:3: C: GraphQL/NullabilityMismatch: Field `name` is `null: false` but its resolver signature returns a nilable type, so a nil resolves to an invalid null error.
+

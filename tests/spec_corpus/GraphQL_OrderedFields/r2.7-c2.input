@@ -1,0 +1,42 @@
+==> .rubocop.yml 257 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/OrderedFields:
+  Order:
+  - id
+  - "/^id_.*$/"
+  - "/^.*_id$/"
+  - everything-else
+  - "/^(created|updated)_at$/"
+
+==> graphql/000/000.rb 94 <==
+class UserType < BaseType
+  field :alpha, String, null: true
+  field :id, ID, null: false
+end
+
+==> graphql/001/001.rb 133 <==
+class UserType < BaseType
+  field :id, ID, null: false
+  field :created_at, Date, null: false
+  field :zelda, String, null: true
+end
+
+==> graphql/002/002.rb 321 <==
+class UserType < BaseType
+  field :updated_at, Date, null: false
+  field :created_at, Date, null: false
+  field :deleted_at, Date, null: false
+  field :zelda, String, null: false
+  field :link, String, null: false
+  field :id_kind, String, null: false
+  field :org_id, String, null: true
+  field :id, ID, null: false
+end
+

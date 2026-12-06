@@ -1,0 +1,43 @@
+==> .rubocop.yml 203 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/ObjectDescription:
+  AdditionalTypeBaseSuffixes:
+  - Object
+
+==> graphql/000/000.rb 47 <==
+class Types::UserType < PermissionedObject
+end
+
+==> graphql/001/001.rb 58 <==
+class Savings < Base::BankingBridge::AuthorizedObject
+end
+
+==> graphql/002/002.rb 91 <==
+class Types::UserType < PermissionedObject
+  description "Represents application user"
+end
+
+==> graphql/003/003.rb 46 <==
+module Types::Node
+  include SharedObject
+end
+
+==> graphql/004/004.rb 47 <==
+class UserPresenter < ApplicationPresenter
+end
+
+==> graphql/005/005.rb 59 <==
+class BasePermissionedObject < GraphQL::Schema::Object
+end
+
+==> graphql/006/006.rb 33 <==
+class Money < T::ValueObject
+end
+

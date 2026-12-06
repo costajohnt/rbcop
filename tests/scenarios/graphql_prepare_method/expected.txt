@@ -1,0 +1,5 @@
+graphql/mutations/prep.rb:2:33: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: :method_name instead.
+graphql/mutations/prep.rb:4:33: C: [Correctable] GraphQL/PrepareMethod: Avoid using prepare string, use prepare: :strip_it instead.
+graphql/mutations/prep.rb:5:33: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: :method_name instead.
+graphql/mutations/prep.rb:6:40: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: :method_name instead.
+graphql/mutations/prep.rb:8:33: C: [Correctable] GraphQL/PrepareMethod: Avoid using prepare string, use prepare: :single instead.

@@ -1,0 +1,8 @@
+==> offenses exit=1 259 <==
+graphql/000/000.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal.
+graphql/000/000.rb:2:19: C: GraphQL/DisallowedTypes: `Types::LegacyDate` is not allowed as a field or argument type. Use ISO8601Date.
+
+==> autocorrect exit=1 259 <==
+graphql/000/000.rb:1:16: C: GraphQL/DisallowedTypes: `Float` is not allowed as a field or argument type. Use Types::Decimal.
+graphql/000/000.rb:2:19: C: GraphQL/DisallowedTypes: `Types::LegacyDate` is not allowed as a field or argument type. Use ISO8601Date.
+
