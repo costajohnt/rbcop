@@ -761,14 +761,18 @@ mod tests {
     // including under a pattern guard, whose IfNode/UnlessNode it walks by hand (#780).
     #[test]
     fn pre_cop_checks_depth_agrees_with_deeper_than() {
-        let max = crate::runner::MAX_AST_DEPTH;
-        for guard in ["if", "unless"] {
-            for k in max - 8..max {
-                let text = format!("case x\nin [a] {guard} {}b{}\nend\n", "[".repeat(k), "]".repeat(k));
-                let result = ruby_prism::parse(text.as_bytes());
-                let deep = crate::ast::deeper_than(&result.node(), max);
-                assert_eq!(super::pre_cop_checks(&result.node(), Some(&text)).is_none(), deep, "{guard} {k}");
+        // On the runner's 64 MB stack (src/main.rs): the 2 MB test thread overflows on Windows.
+        let run = || {
+            let max = crate::runner::MAX_AST_DEPTH;
+            for guard in ["if", "unless"] {
+                for k in max - 8..max {
+                    let text = format!("case x\nin [a] {guard} {}b{}\nend\n", "[".repeat(k), "]".repeat(k));
+                    let result = ruby_prism::parse(text.as_bytes());
+                    let deep = crate::ast::deeper_than(&result.node(), max);
+                    assert_eq!(super::pre_cop_checks(&result.node(), Some(&text)).is_none(), deep, "{guard} {k}");
+                }
             }
-        }
+        };
+        std::thread::Builder::new().stack_size(64 << 20).spawn(run).unwrap().join().unwrap();
     }
 }

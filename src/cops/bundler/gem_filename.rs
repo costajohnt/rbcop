@@ -16,7 +16,7 @@ impl Cop for GemFilename {
             _ => return,
         };
         // processed_source.file_path: RuboCop resolves the real absolute path.
-        let full = std::fs::canonicalize(path).map_or_else(|_| path.to_string(), |p| p.display().to_string());
+        let full = std::fs::canonicalize(path).map_or_else(|_| path.to_string(), |p| crate::config::ruby_path(&p));
         // add_global_offense: RuboCop reports it at line 1, column 1 with no source range.
         cx.add_global(format!("{msg} (file path: {full})."));
     }

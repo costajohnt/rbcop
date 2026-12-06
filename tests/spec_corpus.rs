@@ -79,8 +79,12 @@ fn check(root: &Path, variant: &str, work: &Path) -> Vec<String> {
     let cop = variant.split('/').next().unwrap().replace('_', "/");
     let input = sections(&root.join(format!("{variant}.input")));
     let expected = sections(&root.join(format!("{variant}.expected")));
-    // Windows refuses these characters in file names: such a variant cannot be set up there.
-    if cfg!(windows) && input.iter().any(|(name, _)| name.contains(['<', '>', ':', '"', '|', '?', '*'])) {
+    // Windows refuses these characters in file names: such a variant cannot be set up there. And
+    // RuboCop skips Lint/ScriptPermission on Windows, as rbcop does.
+    if cfg!(windows)
+        && (cop == "Lint/ScriptPermission"
+            || input.iter().any(|(name, _)| name.contains(['<', '>', ':', '"', '|', '?', '*'])))
+    {
         return Vec::new();
     }
     let _ = fs::remove_dir_all(work);

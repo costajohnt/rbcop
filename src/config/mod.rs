@@ -3238,6 +3238,9 @@ pub fn ruby_path(p: &Path) -> String {
 
 /// PathUtil.relative_path(path, base).
 pub fn relative_path(path: &Path, base: &Path) -> String {
+    // Windows: `\\?\C:\a` and `C:\a` share no component, so compare them without the prefix.
+    #[cfg(windows)]
+    let (path, base) = (&without_verbatim(path.to_path_buf()), &without_verbatim(base.to_path_buf()));
     if let Ok(rest) = path.strip_prefix(base) {
         return ruby_path(rest);
     }

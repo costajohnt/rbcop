@@ -70,6 +70,8 @@ fn config_scenarios_match_rubocop() {
             .lines()
             // Lint/Syntax is not in --show-cops output but rbcop always reports it.
             .filter(|l| cop_of(l).is_some_and(|c| c == "Lint/Syntax" || cops.contains(c)))
+            // RuboCop skips Lint/ScriptPermission on Windows, and so does rbcop.
+            .filter(|l| !(cfg!(windows) && cop_of(l) == Some("Lint/ScriptPermission")))
             .map(String::from)
             .collect();
         expected.sort();
