@@ -46,6 +46,11 @@ fn config_scenarios_match_rubocop() {
     let mut names: Vec<_> = std::fs::read_dir(&root).unwrap().flatten().map(|e| e.path()).collect();
     names.sort();
     for dir in names {
+        // Its plugin_class_name is looked up in the installed rubocop-rspec gem; the Windows job
+        // installs no gems.
+        if cfg!(windows) && dir.ends_with("plugin_class_name_not_required") {
+            continue;
+        }
         let project = dir.join("project");
         let args = std::fs::read_to_string(dir.join("args")).unwrap_or_default();
         let mut cmd = common::command(bin());

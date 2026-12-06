@@ -3154,13 +3154,10 @@ fn batched_lookups_answer_as_single_rubies() {
         .iter()
         .map(|(k, n)| {
             let out = Command::new("ruby").args(["-e", k.script(), "--", n]).output().unwrap();
-            // Windows Ruby's stdout is in text mode (CRLF); the batch answers carry the bytes.
-            let stdout = if cfg!(windows) {
-                String::from_utf8_lossy(&out.stdout).replace("\r\n", "\n").into()
-            } else {
-                out.stdout
-            };
-            Some((out.status.success(), stdout, out.stderr))
+            // Windows Ruby writes stdout and stderr in text mode (CRLF); the batch answers carry LF.
+            let lf =
+                |b: Vec<u8>| if cfg!(windows) { String::from_utf8_lossy(&b).replace("\r\n", "\n").into() } else { b };
+            Some((out.status.success(), lf(out.stdout), lf(out.stderr)))
         })
         .collect();
     assert_eq!(batch, single);
