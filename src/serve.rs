@@ -391,7 +391,16 @@ fn ensure_uri_scheme(path: &str) -> Result<String, String> {
         s.starts_with(|c: char| c.is_ascii_alphabetic())
             && s.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '-' | '.'))
     });
-    Ok(if scheme { path.to_string() } else { format!("file://{path}") })
+    // Windows: `C:/a.rb` is a drive, not a `C` scheme (uri_path took it from `file:///C:/a.rb`).
+    let drive =
+        cfg!(windows) && path.as_bytes().get(1) == Some(&b':') && path.starts_with(|c: char| c.is_ascii_alphabetic());
+    Ok(if drive {
+        format!("file:///{path}")
+    } else if scheme {
+        path.to_string()
+    } else {
+        format!("file://{path}")
+    })
 }
 
 /// A parsed JSON value (`JSON.parse(message, symbolize_names: true)`), keys in order.

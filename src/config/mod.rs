@@ -1049,7 +1049,7 @@ impl Store {
             },
             false => text,
         };
-        Ok(match parse_yaml_bytes(&text, &path.display().to_string()) {
+        Ok(match parse_yaml_bytes(&text, &ruby_path(&path)) {
             Ok(Value::Map(m)) => m.map("AllCops").and_then(|a| a.get("CacheRootDirectory")?.as_string()),
             _ => None,
         })
@@ -1298,7 +1298,7 @@ impl Store {
             },
             false => text,
         };
-        let parsed = parse_yaml_bytes(&text, &path.display().to_string())?;
+        let parsed = parse_yaml_bytes(&text, &ruby_path(path))?;
         // ConfigLoader.load_yaml_configuration
         self.debug(&format!("configuration from {}\n", ruby_path(path)));
         let mut hash = match parsed {
@@ -1696,7 +1696,7 @@ impl Store {
     fn add_missing_namespaces(&mut self, path: &Path, hash: &mut Map) -> Result<(), String> {
         let legacy = validator::legacy_cop_names();
         let shown = validator::smart_path(path, &self.cwd);
-        let origin = path.display().to_string();
+        let origin = ruby_path(path);
         let keys: Vec<String> = hash.keys().filter(|k| !legacy.contains(&k.to_string())).map(String::from).collect();
         let mut warnings = Vec::new();
         let mut result = Ok(());
@@ -1743,7 +1743,7 @@ impl Store {
         let top_dir = top.parent().unwrap();
         for e in seq(Some(high_excludes)) {
             let e = match &e {
-                Value::Str(s) if !s.starts_with('/') => Value::Str(top_dir.join(s).display().to_string()),
+                Value::Str(s) if !s.starts_with('/') => Value::Str(ruby_path(&top_dir.join(s))),
                 _ => e,
             };
             if !excludes.contains(&e) {
@@ -1953,7 +1953,7 @@ impl Store {
             let mut config = Map::default();
             for path in &paths {
                 let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-                if let Value::Map(m) = parse_yaml_file(&text, &path.display().to_string())? {
+                if let Value::Map(m) = parse_yaml_file(&text, &ruby_path(path))? {
                     for (k, v) in Arc::unwrap_or_clone(m).0 {
                         config.insert(k, v);
                     }
@@ -3025,7 +3025,7 @@ fn make_excludes_absolute(hash: &mut Map, base: &Path) {
     for (_, v) in &hash.0 {
         let Some(Value::Seq(items)) = v.as_map().and_then(|m| m.get("Exclude")) else { continue };
         let absolute = items.iter().map(|item| match item {
-            Value::Str(s) if !s.starts_with('/') => Value::Str(normalize(&base.join(s)).display().to_string()),
+            Value::Str(s) if !s.starts_with('/') => Value::Str(ruby_path(&normalize(&base.join(s)))),
             item => item.clone(),
         });
         memo.insert(Arc::as_ptr(items) as usize, Some(Value::Seq(Arc::new(absolute.collect()))));
@@ -3183,14 +3183,25 @@ pub fn cwd() -> PathBuf {
     #[cfg(windows)]
     CWD.get_or_init(|| {
         let dir = std::env::current_dir().unwrap_or_default();
-        let long = std::fs::canonicalize(&dir).unwrap_or(dir);
-        let s = long.display().to_string();
-        match s.strip_prefix(r"\\?\UNC\") {
-            Some(unc) => format!(r"\\{unc}").into(),
-            None => s.strip_prefix(r"\\?\").map_or(long.clone(), PathBuf::from),
-        }
+        without_verbatim(std::fs::canonicalize(&dir).unwrap_or(dir))
     })
     .clone()
+}
+
+/// `p` without the `\\?\` prefix fs::canonicalize adds on Windows (`\\?\UNC\h\s` is `\\h\s`),
+/// which git and Ruby do not take.
+pub fn without_verbatim(p: PathBuf) -> PathBuf {
+    #[cfg(windows)]
+    {
+        let s = p.display().to_string();
+        if let Some(unc) = s.strip_prefix(r"\\?\UNC\") {
+            return format!(r"\\{unc}").into();
+        }
+        if let Some(rest) = s.strip_prefix(r"\\?\") {
+            return rest.into();
+        }
+    }
+    p
 }
 
 /// File.expand_path(path, base): absolute, with `.` and `..` folded, symlinks untouched.

@@ -20,6 +20,12 @@ fn bodies(mut out: &[u8]) -> Vec<String> {
     list
 }
 
+/// `dir` as a `file://` URI spells it after the scheme: `/C:/a` on Windows.
+fn uri_path(dir: &Path) -> String {
+    let p = rbcop::config::ruby_path(dir);
+    if cfg!(windows) { format!("/{p}") } else { p }
+}
+
 #[test]
 fn lsp_transcripts_match_rubocop() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/lsp");
@@ -28,7 +34,7 @@ fn lsp_transcripts_match_rubocop() {
     assert!(!names.is_empty());
     for dir in names {
         let project = dir.join("project").canonicalize().unwrap();
-        let ids = rbcop::config::ruby_path(&project);
+        let ids = uri_path(&project);
         let mut input = Vec::new();
         for line in std::fs::read_to_string(dir.join("input.jsonl")).unwrap().lines() {
             let m = line.replace("$ROOT", &ids);
@@ -95,7 +101,7 @@ fn lsp_rebuilds_the_project_index_on_save() {
         .unwrap();
     let mut input = child.stdin.take().unwrap();
     let mut output = BufReader::new(child.stdout.take().unwrap());
-    let root = format!("file://{}", rbcop::config::ruby_path(&dir));
+    let root = format!("file://{}", uri_path(&dir));
     let text = r"# frozen_string_literal: true\n\nFoo[1, 2] += 1\nFoo.bar(1, 2)\n";
     let mut send = |m: String| write!(input, "Content-Length: {}\r\n\r\n{m}", m.len()).unwrap();
     let mut read = || {

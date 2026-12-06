@@ -1223,7 +1223,7 @@ fn add_inheritance_from_auto_generated_file(config_file: Option<&Path>, roots: &
         let text = fs::read(file).map_err(|e| runner::io_error(&e, file))?;
         let text = String::from_utf8_lossy(&text).into_owned();
         use rbcop::config::value::{Value, parse_yaml_file};
-        let inherit = match parse_yaml_file(&text, &file.display().to_string()) {
+        let inherit = match parse_yaml_file(&text, &rbcop::config::ruby_path(file)) {
             Ok(Value::Map(m)) => m.get("inherit_from").cloned(),
             _ => None,
         };
@@ -2952,7 +2952,7 @@ fn report_unused_todo_entries(
     }
     let dir = todo.parent().unwrap_or(cwd).to_path_buf();
     let text = fs::read_to_string(&todo).map_err(|e| runner::io_error(&e, &todo))?;
-    let yaml = rbcop::config::value::parse_yaml_file(&text, &todo.display().to_string())?;
+    let yaml = rbcop::config::value::parse_yaml_file(&text, &rbcop::config::ruby_path(&todo))?;
     // todo_exclude_entries: (cop, path as written), for registered cops with an Exclude list.
     // Deliberate difference: only cops rbcop implements are audited (it cannot tell whether another
     // cop still flags a file).
@@ -2990,7 +2990,7 @@ fn report_unused_todo_entries(
             let removals: Vec<Value> = entries
                 .iter()
                 .filter(|(c, _)| c == cop)
-                .map(|(_, p)| Value::Str(absolute(p).display().to_string()))
+                .map(|(_, p)| Value::Str(rbcop::config::ruby_path(&absolute(p))))
                 .collect();
             let kept: Vec<Value> = excludes.iter().filter(|e| !removals.contains(e)).cloned().collect();
             let mut new: Map = (*cop_cfg).clone();

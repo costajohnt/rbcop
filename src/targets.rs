@@ -310,9 +310,10 @@ fn discover() -> Result<Pinned, String> {
 /// The pinned repository's environment. Its attributes are read from the empty tree, so a
 /// `.gitattributes` a client wrote cannot name a filter driver for git to run.
 fn pin(cmd: &mut std::process::Command, p: &Pinned) {
-    cmd.env("GIT_DIR", &p.git_dir).env("GIT_WORK_TREE", &p.toplevel);
+    use crate::config::without_verbatim;
+    cmd.env("GIT_DIR", without_verbatim(p.git_dir.clone())).env("GIT_WORK_TREE", without_verbatim(p.toplevel.clone()));
     if let Some(parent) = p.toplevel.parent() {
-        cmd.env("GIT_CEILING_DIRECTORIES", parent);
+        cmd.env("GIT_CEILING_DIRECTORIES", without_verbatim(parent.to_path_buf()));
     }
     // While pinning, the empty tree's id is not known yet (only hash-object runs then).
     if !p.empty_tree.is_empty() {

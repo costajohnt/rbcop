@@ -28,6 +28,7 @@ fn rubocop_arguments_file_cannot_choose_output_files() {
 }
 
 /// HTML output escapes `<` in messages outside code spans, and paths.
+#[cfg(unix)] // `<` and `>` are not allowed in Windows file names
 #[test]
 fn html_escapes_messages_and_paths() {
     let dir = scratch("html");

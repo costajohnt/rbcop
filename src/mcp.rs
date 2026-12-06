@@ -399,7 +399,7 @@ impl Server {
             let targets = self.targets(path, scope)?;
             let mut entries = Vec::new();
             for file in &targets {
-                let abs = file.display().to_string();
+                let abs = rbcop::config::ruby_path(file);
                 let source = self.read_file(&abs)?;
                 entries.push(self.inspect_source(&abs, source, limit.as_mut(), scope)?);
             }
@@ -461,7 +461,7 @@ impl Server {
         let sources = targets
             .iter()
             .map(|file| {
-                let abs = file.display().to_string();
+                let abs = rbcop::config::ruby_path(file);
                 self.read_rewritable(&abs).map(|source| (abs, source))
             })
             .collect::<Result<Vec<_>, _>>()?;
