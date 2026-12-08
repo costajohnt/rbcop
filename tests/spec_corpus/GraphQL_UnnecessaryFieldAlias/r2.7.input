@@ -1,0 +1,175 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 92 <==
+class UserType < BaseType
+  field :first_name, String, null: true, alias: :proper_alias
+end
+
+==> graphql/001/001.rb 90 <==
+class UserType < BaseType
+  field :first_name, String, null: true, alias: :first_name
+end
+
+==> graphql/002/002.rb 93 <==
+class UserType < BaseType
+  field :first_name, String, null: true, method: :proper_alias
+end
+
+==> graphql/003/003.rb 91 <==
+class UserType < BaseType
+  field :first_name, String, null: true, method: :first_name
+end
+
+==> graphql/004/004.rb 86 <==
+class UserType < BaseType
+  field :first_name, String, null: true, method: METHOD
+end
+
+==> graphql/005/005.rb 91 <==
+class UserType < BaseType
+  field :first_name, String, null: true, method: method_name
+end
+
+==> graphql/006/006.rb 109 <==
+class UserType < BaseType
+  field :first_name, String, null: true, method: METHOD, hash_key: :first_name
+end
+
+==> graphql/007/007.rb 150 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false,
+        method: :question,
+        description: "The question."
+end
+
+==> graphql/008/008.rb 160 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false, # keep me
+        method: :question,
+        description: "The question."
+end
+
+==> graphql/009/009.rb 112 <==
+class UserType < BaseType
+  field :question,
+        String,
+        method: :question,
+        null: false
+end
+
+==> graphql/010/010.rb 112 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false,
+        method: :question
+end
+
+==> graphql/011/011.rb 130 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false, # keep me, please
+        method: :question
+end
+
+==> graphql/012/012.rb 141 <==
+class UserType < BaseType
+  field :question,
+        String,
+        null: false, # keep me
+        method: :question # about the method
+end
+
+==> graphql/013/013.rb 102 <==
+class UserType < BaseType
+  field :question,
+        String, # the type
+        method: :question
+end
+
+==> graphql/014/014.rb 123 <==
+class UserType < BaseType
+  field(:question,
+        String,
+        null: false, # keep me
+        method: :question)
+end
+
+==> graphql/015/015.rb 142 <==
+class UserType < BaseType
+  field(:question,
+        String,
+        null: false, # keep me
+        method: :question) # about the method
+end
+
+==> graphql/016/016.rb 91 <==
+class UserType < BaseType
+  field :question,
+        String,
+        method: :question
+end
+
+==> graphql/017/017.rb 88 <==
+class UserType < BaseType
+  field :question, String, method: :question, null: false
+end
+
+==> graphql/018/018.rb 102 <==
+class UserType < BaseType
+  field :first_name, String, null: true, resolver_method: :proper_alias
+end
+
+==> graphql/019/019.rb 100 <==
+class UserType < BaseType
+  field :first_name, String, null: true, resolver_method: :first_name
+end
+
+==> graphql/020/020.rb 95 <==
+class UserType < BaseType
+  field :first_name, String, null: true, hash_key: :proper_alias
+end
+
+==> graphql/021/021.rb 93 <==
+class UserType < BaseType
+  field :first_name, String, null: true, hash_key: :first_name
+end
+
+==> graphql/022/022.rb 85 <==
+class UserType < BaseType
+  field :first_name, String, null: true, hash_key: KEY
+end
+
+==> graphql/023/023.rb 90 <==
+class UserType < BaseType
+  field :first_name, String, null: true, hash_key: key_name
+end
+
+==> graphql/024/024.rb 127 <==
+class UserType < BaseType
+  field :question, String, null: false, description: <<~DOCS, method: :question
+    Body.
+  DOCS
+end
+
+==> graphql/025/025.rb 131 <==
+class UserType < BaseType
+  field :question, String, description: <<~DOCS, method: :question,
+    Body.
+  DOCS
+    null: false
+end
+

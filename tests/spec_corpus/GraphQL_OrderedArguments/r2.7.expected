@@ -1,0 +1,84 @@
+==> offenses exit=1 1490 <==
+graphql/004/004.rb:3:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/005/005.rb:3:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/005/005.rb:5:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `name`.
+graphql/006/006.rb:4:5: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `created_after` should appear before `created_before`.
+graphql/007/007.rb:5:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/008/008.rb:3:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/009/009.rb:3:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/010/010.rb:5:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+
+==> autocorrect exit=0 2380 <==
+graphql/004/004.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/004/004.rb:4:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `name` should appear before `uuid`.
+graphql/005/005.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/005/005.rb:4:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/005/005.rb:5:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `name`.
+graphql/005/005.rb:5:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `name` should appear before `uuid`.
+graphql/006/006.rb:4:5: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `created_after` should appear before `created_before`.
+graphql/007/007.rb:5:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/007/007.rb:6:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `name` should appear before `uuid`.
+graphql/008/008.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/008/008.rb:6:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `name` should appear before `uuid`.
+graphql/009/009.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+graphql/010/010.rb:5:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `email` should appear before `uuid`.
+
+==> corrected/graphql/004/004.rb 161 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :name, String, required: false
+  argument :uuid, ID, required: true
+end
+
+==> corrected/graphql/005/005.rb 204 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :email, String, required: false
+  argument :name, String, required: false
+  argument :uuid, ID, required: true
+end
+
+==> corrected/graphql/006/006.rb 189 <==
+class UserType < BaseType
+  field :posts, PostType do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_before, ISO8601DateTime, required: false
+  end
+end
+
+==> corrected/graphql/007/007.rb 183 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :name, String, required: false
+  argument :uuid,
+           ID,
+           required: true
+end
+
+==> corrected/graphql/008/008.rb 214 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false, description: <<~DESC
+    heredoc description
+  DESC
+  argument :name, String, required: false
+  argument :uuid, ID, required: true
+end
+
+==> corrected/graphql/009/009.rb 161 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false do
+    description 'the user email'
+  end
+  argument :uuid, ID, required: true
+end
+
+==> corrected/graphql/010/010.rb 205 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false do
+    description 'the user email'
+  end
+  argument :uuid, ID, required: true do
+    description 'the profile UUID'
+  end
+end
+

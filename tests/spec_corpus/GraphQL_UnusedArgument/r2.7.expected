@@ -1,0 +1,49 @@
+==> offenses exit=1 545 <==
+graphql/007/007.rb:5:3: C: [Correctable] GraphQL/UnusedArgument: Argument `arg2:` should be listed in the resolve signature.
+graphql/008/008.rb:6:3: C: [Correctable] GraphQL/UnusedArgument: Argument `arg2:` should be listed in the resolve signature.
+graphql/009/009.rb:9:3: C: [Correctable] GraphQL/UnusedArgument: Arguments `arg1:, arg2:, user:, cards:, article:, notes:` should be listed in the resolve signature.
+graphql/012/012.rb:5:3: C: [Correctable] GraphQL/UnusedArgument: Argument `arg2:` should be listed in the authorized? signature.
+
+==> autocorrect exit=0 537 <==
+graphql/007/007.rb:5:3: C: [Corrected] GraphQL/UnusedArgument: Argument `arg2:` should be listed in the resolve signature.
+graphql/008/008.rb:6:3: C: [Corrected] GraphQL/UnusedArgument: Argument `arg2:` should be listed in the resolve signature.
+graphql/009/009.rb:9:3: C: [Corrected] GraphQL/UnusedArgument: Arguments `arg1:, arg2:, user:, cards:, article:, notes:` should be listed in the resolve signature.
+graphql/012/012.rb:5:3: C: [Corrected] GraphQL/UnusedArgument: Argument `arg2:` should be listed in the authorized? signature.
+
+==> corrected/graphql/007/007.rb 157 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+
+  def resolve(arg1:, arg2:); end
+end
+
+==> corrected/graphql/008/008.rb 198 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+  argument :arg2, String, required: true
+
+  def resolve(arg1:, arg2:); end
+end
+
+==> corrected/graphql/009/009.rb 432 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+  argument :user_id, String, loads: Types::UserType
+  argument :card_ids, String, loads: Types::CardType
+  argument :post_id, String, loads: Types::PostType, as: :article
+  argument :comment_ids, String, loads: Types::CommentType, as: :notes
+
+  def resolve(arg1:, arg2:, user:, cards:, article:, notes:); end
+end
+
+==> corrected/graphql/012/012.rb 161 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+
+  def authorized?(arg1:, arg2:); end
+end
+

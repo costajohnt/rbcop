@@ -1,0 +1,16 @@
+==> .rubocop.yml 180 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/DisallowedTypes:
+  Types:
+    Float:
+
+==> graphql/000/000.rb 34 <==
+field :amount, Float, null: false
+

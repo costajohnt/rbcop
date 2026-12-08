@@ -1,0 +1,21 @@
+==> .rubocop.yml 187 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/ObjectDescription:
+  IgnoreRootTypes: false
+
+==> graphql/000/000.rb 36 <==
+class Query < Types::BaseObject
+end
+
+==> graphql/001/001.rb 64 <==
+class EmptyQuery < Types::BaseObject
+  graphql_name "Query"
+end
+

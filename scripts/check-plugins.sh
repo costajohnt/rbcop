@@ -7,7 +7,8 @@
 # env:   RBCOP_CORPUS, RBCOP_ORACLE (as for check-cops.sh); RBCOP_PLUGIN_ORACLE (default
 #        $RBCOP_ORACLE/../oracle-<plugin>), RBCOP_CORPUS2 (default $RBCOP_CORPUS/../corpus2);
 #        PLUGIN_AC_CORPORA (corpora for the -A pass, default specs rails discourse mastodon brew;
-#        the rspec family adds the corpus2 projects rspec and graphql-ruby; not solidus, where
+#        the rspec family adds the corpus2 projects rspec and graphql-ruby, rubocop-graphql adds
+#        graphql-ruby; not solidus, where
 #        corrections RuboCop and rbcop share leave intermediate syntax errors in 8 Ruby 3.2 files
 #        whose Lint/Syntax wording differs, a core gap in docs/known-gaps.md; final files match)
 # rubocop-rails also changes some of RuboCop's own cops (its default.yml settings, Style/HashExcept's
@@ -29,7 +30,7 @@ status=0
 # The cops rbcop implements (src/cops): a plugin ported in batches (rubocop-sorbet,
 # docs/sorbet-port-status.md) registers all its cops, and the unported ones go to the fallback.
 implemented=$(sed -n 's/^pub const NAME: &str = "\(.*\)";$/\1/p' "$root"/src/cops/*/*.rs)
-for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RSpecRails,FactoryBot,Capybara thread_safety:ThreadSafety sorbet:Sorbet packaging:Packaging rake:Rake; do
+for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RSpecRails,FactoryBot,Capybara thread_safety:ThreadSafety sorbet:Sorbet packaging:Packaging rake:Rake graphql:GraphQL; do
   plugin=${spec%%:*} dept=${spec#*:}
   oracle=${RBCOP_PLUGIN_ORACLE:-${RBCOP_ORACLE:?set RBCOP_ORACLE}/../oracle-$plugin}
   [ -d "$oracle" ] || { echo "check-plugins: no oracles for rubocop-$plugin in $oracle" >&2; exit 1; }
@@ -53,6 +54,11 @@ for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RS
   if [ "$plugin" = rspec ]; then
     CONFIG="$root/config/plugin-$plugin.yml" RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 \
       sh "$root/scripts/check-autocorrect.sh" "$cops" rspec graphql-ruby || status=1
+  fi
+  # rubocop-graphql's cops only inspect **/graphql/** paths, which graphql-ruby's own tree has.
+  if [ "$plugin" = graphql ]; then
+    CONFIG="$root/config/plugin-$plugin.yml" RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 \
+      sh "$root/scripts/check-autocorrect.sh" "$cops" graphql-ruby || status=1
   fi
   unset CONFIG BUNDLE_GEMFILE
   if [ "$plugin" = rspec ]; then

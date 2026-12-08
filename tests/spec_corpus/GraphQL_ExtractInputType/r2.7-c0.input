@@ -1,0 +1,42 @@
+==> .rubocop.yml 179 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/ExtractInputType:
+  MaxArguments: 2
+
+==> graphql/mutations/000/000.rb 126 <==
+class UpdateUser < BaseMutation
+  argument :uuid, ID, required: true
+  argument :user_attributes, UserAttributesInputType
+end
+
+==> graphql/mutations/001/001.rb 166 <==
+class UpdateUser < BaseMutation
+  argument :uuid, ID, required: true
+  argument :first_name, String, required: true
+  argument :last_name, String, required: true
+end
+
+==> graphql/mutations/002/002.rb 208 <==
+class UpdateUser < BaseMutation
+  argument :uuid, ID, required: true
+  argument :first_name, String, required: true
+  argument :last_name, String, required: true
+  argument :email, String, required: true
+end
+
+==> graphql/mutations/003/003.rb 199 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :width, Integer, required: true
+    argument :height, Integer, required: true
+    argument :format, String, required: true
+  end
+end
+

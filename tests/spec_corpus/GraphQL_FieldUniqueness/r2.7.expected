@@ -1,0 +1,16 @@
+==> offenses exit=1 789 <==
+graphql/001/001.rb:3:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `name` is duplicated.
+graphql/002/002.rb:4:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `phone` is duplicated.
+graphql/003/003.rb:6:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `phone` is duplicated.
+graphql/006/006.rb:4:5: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `name` is duplicated.
+graphql/006/006.rb:10:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `child` is duplicated.
+graphql/008/008.rb:3:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `last_name` is duplicated.
+
+==> autocorrect exit=1 789 <==
+graphql/001/001.rb:3:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `name` is duplicated.
+graphql/002/002.rb:4:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `phone` is duplicated.
+graphql/003/003.rb:6:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `phone` is duplicated.
+graphql/006/006.rb:4:5: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `name` is duplicated.
+graphql/006/006.rb:10:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `child` is duplicated.
+graphql/008/008.rb:3:3: C: GraphQL/FieldUniqueness: Field names should only be defined once per type. Field `last_name` is duplicated.
+

@@ -1,0 +1,98 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 124 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :name, String, required: false
+end
+
+==> graphql/001/001.rb 166 <==
+class UpdateProfile < BaseMutation
+  argument :email, String, required: false
+  argument :name, String, required: false
+  argument :name, String, required: false
+end
+
+==> graphql/002/002.rb 162 <==
+class UpdateProfile < BaseMutation
+  argument :uuid, ID, required: true
+
+  argument :email, String, required: false
+  argument :name, String, required: false
+end
+
+==> graphql/003/003.rb 189 <==
+class UserType < BaseType
+  field :posts, PostType do
+    argument :created_after, ISO8601DateTime, required: false
+    argument :created_before, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/004/004.rb 161 <==
+class UpdateProfile < BaseMutation
+  argument :uuid, ID, required: true
+  argument :email, String, required: false
+  argument :name, String, required: false
+end
+
+==> graphql/005/005.rb 204 <==
+class UpdateProfile < BaseMutation
+  argument :uuid, ID, required: true
+  argument :email, String, required: false
+  argument :name, String, required: false
+  argument :email, String, required: false
+end
+
+==> graphql/006/006.rb 189 <==
+class UserType < BaseType
+  field :posts, PostType do
+    argument :created_before, ISO8601DateTime, required: false
+    argument :created_after, ISO8601DateTime, required: false
+  end
+end
+
+==> graphql/007/007.rb 183 <==
+class UpdateProfile < BaseMutation
+  argument :uuid,
+           ID,
+           required: true
+  argument :email, String, required: false
+  argument :name, String, required: false
+end
+
+==> graphql/008/008.rb 214 <==
+class UpdateProfile < BaseMutation
+  argument :uuid, ID, required: true
+  argument :email, String, required: false, description: <<~DESC
+    heredoc description
+  DESC
+  argument :name, String, required: false
+end
+
+==> graphql/009/009.rb 161 <==
+class UpdateProfile < BaseMutation
+  argument :uuid, ID, required: true
+  argument :email, String, required: false do
+    description 'the user email'
+  end
+end
+
+==> graphql/010/010.rb 205 <==
+class UpdateProfile < BaseMutation
+  argument :uuid, ID, required: true do
+    description 'the profile UUID'
+  end
+  argument :email, String, required: false do
+    description 'the user email'
+  end
+end
+

@@ -1,0 +1,5 @@
+graphql/types/a_type.rb:13:3: C: GraphQL/ExtractType: Consider moving userName, userEmail, user_id to a new type and adding the `user` field instead
+graphql/types/a_type.rb:15:3: C: GraphQL/ExtractType: Consider moving HTMLBody, HTMLTitle to a new type and adding the `html` field instead
+graphql/types/a_type.rb:3:3: C: GraphQL/ExtractType: Consider moving avg_price_total, avg_price_count to a new type and adding the `avg_price` field instead
+graphql/types/a_type.rb:4:3: C: GraphQL/ExtractType: Consider moving avg_cost_total to a new type and adding the `avg_cost` field instead
+graphql/types/a_type.rb:7:3: C: GraphQL/ExtractType: Consider moving has_x_y to a new type and adding the `has_x` field instead

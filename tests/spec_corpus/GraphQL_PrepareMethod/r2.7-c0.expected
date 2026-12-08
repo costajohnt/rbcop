@@ -1,0 +1,8 @@
+==> offenses exit=1 282 <==
+graphql/000/000.rb:6:14: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: :method_name or prepare: "method_name" instead.
+graphql/001/001.rb:6:14: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: :method_name or prepare: "method_name" instead.
+
+==> autocorrect exit=1 282 <==
+graphql/000/000.rb:6:14: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: :method_name or prepare: "method_name" instead.
+graphql/001/001.rb:6:14: C: GraphQL/PrepareMethod: Avoid using prepare lambdas, use prepare: :method_name or prepare: "method_name" instead.
+

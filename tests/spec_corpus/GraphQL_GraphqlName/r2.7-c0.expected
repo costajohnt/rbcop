@@ -1,0 +1,6 @@
+==> offenses exit=1 89 <==
+graphql/types/001/001.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be configured.
+
+==> autocorrect exit=1 89 <==
+graphql/types/001/001.rb:1:1: C: GraphQL/GraphqlName: graphql_name should be configured.
+

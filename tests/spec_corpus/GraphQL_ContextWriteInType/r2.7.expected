@@ -1,0 +1,10 @@
+==> offenses exit=1 501 <==
+000/graphql/types/user_type.rb:5:5: C: GraphQL/ContextWriteInType: Avoid writing to `context` in GraphQL types. Mutating shared state can lead to unexpected behavior.
+001/graphql/types/user_type.rb:5:5: C: GraphQL/ContextWriteInType: Avoid writing to `context` in GraphQL types. Mutating shared state can lead to unexpected behavior.
+002/graphql/types/user_type.rb:5:5: C: GraphQL/ContextWriteInType: Avoid writing to `context` in GraphQL types. Mutating shared state can lead to unexpected behavior.
+
+==> autocorrect exit=1 501 <==
+000/graphql/types/user_type.rb:5:5: C: GraphQL/ContextWriteInType: Avoid writing to `context` in GraphQL types. Mutating shared state can lead to unexpected behavior.
+001/graphql/types/user_type.rb:5:5: C: GraphQL/ContextWriteInType: Avoid writing to `context` in GraphQL types. Mutating shared state can lead to unexpected behavior.
+002/graphql/types/user_type.rb:5:5: C: GraphQL/ContextWriteInType: Avoid writing to `context` in GraphQL types. Mutating shared state can lead to unexpected behavior.
+

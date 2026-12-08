@@ -1,0 +1,10 @@
+==> offenses exit=1 420 <==
+002/graphql/types/user_type.rb:1:1: C: GraphQL/NotAuthorizedNodeType: .authorized? should be defined for types implementing Node interface.
+005/graphql/types/user_type.rb:1:1: C: GraphQL/NotAuthorizedNodeType: .authorized? should be defined for types implementing Node interface.
+006/graphql/types/user_type.rb:1:1: C: GraphQL/NotAuthorizedNodeType: .authorized? should be defined for types implementing Node interface.
+
+==> autocorrect exit=1 420 <==
+002/graphql/types/user_type.rb:1:1: C: GraphQL/NotAuthorizedNodeType: .authorized? should be defined for types implementing Node interface.
+005/graphql/types/user_type.rb:1:1: C: GraphQL/NotAuthorizedNodeType: .authorized? should be defined for types implementing Node interface.
+006/graphql/types/user_type.rb:1:1: C: GraphQL/NotAuthorizedNodeType: .authorized? should be defined for types implementing Node interface.
+

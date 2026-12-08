@@ -1,0 +1,6 @@
+==> offenses exit=1 132 <==
+graphql/000/000.rb:1:8: C: GraphQL/LegacyDsl: Avoid using legacy based type-based definitions. Use class-based definitions instead.
+
+==> autocorrect exit=1 132 <==
+graphql/000/000.rb:1:8: C: GraphQL/LegacyDsl: Avoid using legacy based type-based definitions. Use class-based definitions instead.
+

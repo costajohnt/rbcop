@@ -1,0 +1,262 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 110 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  def resolve(name:); end
+end
+
+==> graphql/001/001.rb 114 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  def resolve(name: nil); end
+end
+
+==> graphql/002/002.rb 116 <==
+class SomeResolver < Resolvers::Base
+  argument :limit, Integer, required: false
+
+  def resolve(limit: 10); end
+end
+
+==> graphql/003/003.rb 109 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: true
+
+  def resolve(name:); end
+end
+
+==> graphql/004/004.rb 93 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String
+
+  def resolve(name:); end
+end
+
+==> graphql/005/005.rb 114 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: :nullable
+
+  def resolve(name:); end
+end
+
+==> graphql/006/006.rb 138 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false, default_value: "anonymous"
+
+  def resolve(name:); end
+end
+
+==> graphql/007/007.rb 130 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false, default_value: nil
+
+  def resolve(name:); end
+end
+
+==> graphql/008/008.rb 145 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  def authorized?(name:); end
+
+  def resolve(name: nil); end
+end
+
+==> graphql/009/009.rb 141 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  def authorized?(name:); end
+
+  def resolve(name:); end
+end
+
+==> graphql/010/010.rb 162 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+  argument :limit, Integer, required: false
+
+  def resolve(name:, limit:); end
+end
+
+==> graphql/011/011.rb 166 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+  argument :limit, Integer, required: false
+
+  def resolve(name: nil, limit:); end
+end
+
+==> graphql/012/012.rb 118 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  def resolve(name:, **rest); end
+end
+
+==> graphql/013/013.rb 111 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  def resolve(**rest); end
+end
+
+==> graphql/014/014.rb 109 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  def resolve(args); end
+end
+
+==> graphql/015/015.rb 87 <==
+class SomeInput < Types::BaseInputObject
+  argument :name, String, required: false
+end
+
+==> graphql/016/016.rb 41 <==
+class SomeResolver < Resolvers::Base
+end
+
+==> graphql/017/017.rb 67 <==
+class SomeResolver < Resolvers::Base
+  def resolve(name:); end
+end
+
+==> graphql/018/018.rb 79 <==
+class SomeResolver < Resolvers::Base
+  argument
+
+  def resolve(name:); end
+end
+
+==> graphql/019/019.rb 126 <==
+class SomeResolver < Resolvers::Base
+  argument :post_id, ID, required: false, as: :article
+
+  def resolve(article:); end
+end
+
+==> graphql/020/020.rb 140 <==
+class SomeResolver < Resolvers::Base
+  argument :post_id, ID, required: false, as: :article
+
+  def resolve(article: nil, post_id:); end
+end
+
+==> graphql/021/021.rb 133 <==
+class SomeResolver < Resolvers::Base
+  argument :user_id, ID, required: false, loads: Types::UserType
+
+  def resolve(user:); end
+end
+
+==> graphql/022/022.rb 146 <==
+class SomeResolver < Resolvers::Base
+  argument :comment_ids, [ID], required: false, loads: Types::CommentType
+
+  def resolve(comments:); end
+end
+
+==> graphql/023/023.rb 148 <==
+class SomeResolver < Resolvers::Base
+  argument :user_id, ID, required: false, loads: Types::UserType, as: :author
+
+  def resolve(author:); end
+end
+
+==> graphql/024/024.rb 146 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false do
+    description "The name"
+  end
+
+  def resolve(name:); end
+end
+
+==> graphql/025/025.rb 153 <==
+class UserType < BaseObject
+  field :posts, [PostType], null: false do
+    argument :limit, Integer, required: false
+  end
+
+  def posts(limit:); end
+end
+
+==> graphql/026/026.rb 156 <==
+class UserType < BaseObject
+  field :posts, [PostType], null: false do
+    argument :limit, Integer, required: false
+  end
+
+  def posts(limit: 10); end
+end
+
+==> graphql/027/027.rb 155 <==
+class UserType < BaseObject
+  field :posts, [PostType], null: false do
+    argument :limit, Integer, required: false
+  end
+
+  def resolve(limit:); end
+end
+
+==> graphql/028/028.rb 186 <==
+class UserType < BaseObject
+  field :posts, [PostType], null: false, resolver_method: :all_posts do
+    argument :limit, Integer, required: false
+  end
+
+  def all_posts(limit:); end
+end
+
+==> graphql/029/029.rb 156 <==
+class UserType < BaseObject
+  field :posts, resolver: Resolvers::Posts do
+    argument :limit, Integer, required: false
+  end
+
+  def posts(limit:); end
+end
+
+==> graphql/030/030.rb 181 <==
+class FirstResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  def resolve(name:); end
+end
+
+class SecondResolver < Resolvers::Base
+  def resolve(name:); end
+end
+
+==> graphql/031/031.rb 190 <==
+class OuterResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  class InnerResolver < Resolvers::Base
+    def resolve(name:); end
+  end
+
+  def resolve(name: nil); end
+end
+
+==> graphql/032/032.rb 135 <==
+class SomeResolver < Resolvers::Base
+  argument :name, String, required: false
+
+  module Helpers
+    def resolve(name:); end
+  end
+end
+

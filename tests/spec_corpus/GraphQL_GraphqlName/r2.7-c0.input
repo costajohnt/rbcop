@@ -1,0 +1,24 @@
+==> .rubocop.yml 232 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/GraphqlName:
+  EnforcedStyle: required
+  SupportedStyles:
+  - required
+  - only_override
+
+==> graphql/types/000/000.rb 52 <==
+class UserType < BaseType
+  graphql_name 'User'
+end
+
+==> graphql/types/001/001.rb 30 <==
+class UserType < BaseType
+end
+

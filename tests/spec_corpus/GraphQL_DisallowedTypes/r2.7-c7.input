@@ -1,0 +1,20 @@
+==> .rubocop.yml 200 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/DisallowedTypes:
+  Types:
+    Float: Use Types::Decimal.
+
+==> graphql/000/000.rb 128 <==
+class PaymentType < BaseObject
+  field :amount, Float, null: false do
+    argument :precision, Float, required: false
+  end
+end
+

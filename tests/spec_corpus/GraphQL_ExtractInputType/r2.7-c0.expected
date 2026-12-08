@@ -1,0 +1,10 @@
+==> offenses exit=1 327 <==
+graphql/mutations/001/001.rb:4:3: C: GraphQL/ExtractInputType: Consider moving arguments to a new input type
+graphql/mutations/002/002.rb:4:3: C: GraphQL/ExtractInputType: Consider moving arguments to a new input type
+graphql/mutations/002/002.rb:5:3: C: GraphQL/ExtractInputType: Consider moving arguments to a new input type
+
+==> autocorrect exit=1 327 <==
+graphql/mutations/001/001.rb:4:3: C: GraphQL/ExtractInputType: Consider moving arguments to a new input type
+graphql/mutations/002/002.rb:4:3: C: GraphQL/ExtractInputType: Consider moving arguments to a new input type
+graphql/mutations/002/002.rb:5:3: C: GraphQL/ExtractInputType: Consider moving arguments to a new input type
+

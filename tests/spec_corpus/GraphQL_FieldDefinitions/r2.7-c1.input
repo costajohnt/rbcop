@@ -1,0 +1,420 @@
+==> .rubocop.yml 289 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+GraphQL/FieldDefinitions:
+  EnforcedStyle: define_resolver_after_definition
+  SupportedStyles:
+  - group_definitions
+  - define_resolver_after_definition
+
+==> graphql/000/000.rb 226 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/001/001.rb 278 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  sig { returns(String) }
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  sig { returns(String) }
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/002/002.rb 318 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/003/003.rb 315 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC
+    First Name.
+  DESC
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true, description: <<~DESC
+    Last Name.
+  DESC
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/004/004.rb 70 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+end
+
+==> graphql/005/005.rb 169 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+end
+
+==> graphql/006/006.rb 195 <==
+class UserType < BaseType
+  field :first_name, String, null: true, resolver: FirstNameResolver
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/007/007.rb 195 <==
+class UserType < BaseType
+  field :first_name, String, null: true, method: :contact_first_name
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/008/008.rb 184 <==
+class UserType < BaseType
+  field :first_name, String, null: true, hash_key: :name1
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/009/009.rb 288 <==
+class UserType < BaseType
+  field :first_name, ID, null: false
+
+  def first_name
+    object.name
+  end
+
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+
+  def image_url
+    object.url
+  end
+end
+
+==> graphql/010/010.rb 225 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/011/011.rb 270 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC
+    First name.
+  DESC
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+
+  def first_name
+    object.contact_data.first_name
+  end
+end
+
+==> graphql/012/012.rb 320 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC, deprecation_reason: <<~DEP
+    First name.
+  DESC
+    Deprecated.
+  DEP
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+
+  def first_name
+    object.contact_data.first_name
+  end
+end
+
+==> graphql/013/013.rb 277 <==
+class UserType < BaseType
+  field :first_name, String, null: true, description: <<~DESC.squish
+    First name.
+  DESC
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+
+  def first_name
+    object.contact_data.first_name
+  end
+end
+
+==> graphql/014/014.rb 262 <==
+module Types
+  class UserType < BaseType
+    field :first_name, String, null: true
+    field :last_name, String, null: true
+
+    def first_name
+      object.contact_data.first_name
+    end
+
+    def last_name
+      object.contact_data.last_name
+    end
+  end
+end
+
+==> graphql/015/015.rb 252 <==
+module Types
+  module UserType
+    field :first_name, String, null: true
+    field :last_name, String, null: true
+
+    def first_name
+      object.contact_data.first_name
+    end
+
+    def last_name
+      object.contact_data.last_name
+    end
+  end
+end
+
+==> graphql/016/016.rb 269 <==
+class UserType < BaseType
+  field :first_name, String, null: true, resolver_method: :custom_first_name
+  field :last_name, String, null: true
+
+  def custom_first_name
+    object.contact_data.first_name
+  end
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/017/017.rb 288 <==
+class UserType < BaseType
+  field :first_name, ID, null: false
+
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+
+  def first_name
+    object.name
+  end
+
+  def image_url
+    object.url
+  end
+end
+
+==> graphql/018/018.rb 277 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true
+
+  sig { returns(String) }
+  def first_name
+    object.contact_data.first_name
+  end
+
+  sig { returns(String) }
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/019/019.rb 317 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def first_name
+    object.contact_data.first_name
+  end
+
+  sig do
+    T.nilable(returns(String))
+  end
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/020/020.rb 198 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true, resolver_method: :first_name
+
+  def first_name
+    object.contact_data.first_name
+  end
+end
+
+==> graphql/021/021.rb 205 <==
+class UserType < BaseType
+  field :first_name, String, null: true, resolver_method: :name
+
+  def name
+    object.contact_data.name
+  end
+
+  field :last_name, String, null: true, resolver_method: :name
+end
+
+==> graphql/022/022.rb 291 <==
+class UserType < BaseType
+  field :first_name, String, null: true
+  field :last_name, String, null: true
+
+  # Comment.
+  sig { returns(String) }
+  def first_name
+    object.contact_data.first_name
+  end
+
+  # Multiline
+  # comment.
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/023/023.rb 264 <==
+class UserType < BaseType
+  field :first_name, Name, null: true
+  field :first_name, String, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/024/024.rb 265 <==
+class UserType < BaseType
+  field :first_name, Name, null: true
+
+  def first_name
+    object.contact_data.first_name
+  end
+
+  field :first_name, String, null: true
+
+  field :last_name, String, null: true
+
+  def last_name
+    object.contact_data.last_name
+  end
+end
+
+==> graphql/025/025.rb 353 <==
+class UserType < BaseType
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+  end
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+
+  def image_url
+    object.image_url
+  end
+
+  field :first_name, String, null: false
+end
+
+==> graphql/026/026.rb 312 <==
+class UserType < BaseType
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+  end
+
+  def image_url
+    object.image_url
+  end
+
+  field :image_url, String, null: false do
+    argument :width, Integer, required: false
+    argument :height, Integer, required: false
+  end
+end
+

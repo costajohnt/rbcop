@@ -1,0 +1,41 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 125 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size, Integer, "Size of avatar", required: true
+  end
+end
+
+==> graphql/001/001.rb 149 <==
+class User < BaseType
+  field :avatar_url, String do
+    argument :size_example, Integer, "Size of avatar", required: true, camelize: true
+  end
+end
+
+==> graphql/002/002.rb 110 <==
+class User < BaseType
+  argument :size_example, Integer, "Size of avatar", required: true, camelize: true
+end
+
+==> graphql/003/003.rb 84 <==
+class UserType < BaseType
+  argument :first, String, null: true, camelize: true
+end
+
+==> graphql/004/004.rb 123 <==
+class UserType < BaseType
+  field :avatar_url, String do
+    argument :first, String, null: true, camelize: true
+  end
+end
+

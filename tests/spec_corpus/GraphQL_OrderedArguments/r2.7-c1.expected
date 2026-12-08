@@ -1,0 +1,68 @@
+==> offenses exit=1 1315 <==
+graphql/000/000.rb:3:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `alpha`.
+graphql/001/001.rb:4:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `zelda` should appear before `created_at`.
+graphql/002/002.rb:3:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `created_at` should appear before `updated_at`.
+graphql/002/002.rb:4:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `deleted_at` should appear before `created_at`.
+graphql/002/002.rb:6:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `link` should appear before `zelda`.
+graphql/002/002.rb:7:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `link`.
+graphql/002/002.rb:9:3: C: [Correctable] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `org_id`.
+
+==> autocorrect exit=0 5954 <==
+graphql/000/000.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `alpha`.
+graphql/001/001.rb:4:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `zelda` should appear before `created_at`.
+graphql/002/002.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `created_at` should appear before `updated_at`.
+graphql/002/002.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `deleted_at` should appear before `created_at`.
+graphql/002/002.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `deleted_at`.
+graphql/002/002.rb:3:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `id_kind`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `deleted_at` should appear before `created_at`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `deleted_at` should appear before `updated_at`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `link`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `deleted_at`.
+graphql/002/002.rb:4:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `link` should appear before `created_at`.
+graphql/002/002.rb:5:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `created_at`.
+graphql/002/002.rb:5:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `link`.
+graphql/002/002.rb:5:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `link` should appear before `updated_at`.
+graphql/002/002.rb:5:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `org_id` should appear before `deleted_at`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `link`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `updated_at`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `created_at`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `link` should appear before `zelda`.
+graphql/002/002.rb:6:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `org_id` should appear before `link`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `link`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id_kind` should appear before `zelda`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `id_kind`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `updated_at`.
+graphql/002/002.rb:7:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `org_id` should appear before `created_at`.
+graphql/002/002.rb:8:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `id_kind`.
+graphql/002/002.rb:8:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `zelda`.
+graphql/002/002.rb:8:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `org_id` should appear before `updated_at`.
+graphql/002/002.rb:8:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `zelda` should appear before `created_at`.
+graphql/002/002.rb:9:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `id` should appear before `org_id`.
+graphql/002/002.rb:9:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `org_id` should appear before `zelda`.
+graphql/002/002.rb:9:3: C: [Corrected] GraphQL/OrderedArguments: Arguments should be sorted in an alphabetical order within their section. Field `zelda` should appear before `updated_at`.
+
+==> corrected/graphql/000/000.rb 109 <==
+class UpdateProfile < BaseMutation
+  argument :id, ID, null: false
+  argument :alpha, String, null: true
+end
+
+==> corrected/graphql/001/001.rb 151 <==
+class UpdateProfile < BaseMutation
+  argument :id, ID, null: false
+  argument :zelda, String, null: true
+  argument :created_at, Date, null: false
+end
+
+==> corrected/graphql/002/002.rb 354 <==
+class UpdateProfile < BaseMutation
+  argument :id, ID, null: false
+  argument :id_kind, String, null: false
+  argument :org_id, String, null: true
+  argument :deleted_at, Date, null: false
+  argument :link, String, null: false
+  argument :zelda, String, null: false
+  argument :created_at, Date, null: false
+  argument :updated_at, Date, null: false
+end
+

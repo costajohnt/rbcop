@@ -1,0 +1,149 @@
+==> .rubocop.yml 135 <==
+---
+plugins:
+- rubocop-graphql
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> graphql/000/000.rb 306 <==
+class SomeResolver < Resolvers::Base
+  class Input < GraphQL::Schema::InputObject
+    argument :arg4, String, required: true
+  end
+
+  argument :arg1, String, required: true
+  argument :arg2, String, required: false
+  argument :arg3, Input, required: true
+
+  def resolve(arg1:, arg2: "hey", arg3:); end
+end
+
+==> graphql/001/001.rb 158 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+
+  def resolve(arg1:, **rest); end
+end
+
+==> graphql/002/002.rb 408 <==
+class SomeResolver < Resolvers::Base
+  argument :post_id, String, loads: Types::PostType
+  argument :comment_ids, String, loads: Types::CommentType
+  argument :user_id, String, loads: Types::UserType, as: :owner
+  argument :notes_ids, String, loads: Types::NoteType, as: :remarks
+  argument :data, String, required: false, as: :metadata
+
+  def resolve(post:, comments:, owner:, remarks:, metadata:); end
+end
+
+==> graphql/003/003.rb 171 <==
+class SomeResolver < Resolvers::Base
+  argument :id, ID, required: true, loads: Types::Foo
+
+  def load_id(id)
+    Foo.find_by!(uuid: id)
+  end
+
+  def resolve(id:) end
+end
+
+==> graphql/004/004.rb 165 <==
+class SomeResolver < Resolvers::Base
+  argument :foo, String
+  field :my_field, String, null: false do
+    argument :bar, String
+  end
+
+  def resolve(foo:); end
+end
+
+==> graphql/005/005.rb 149 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+
+  def resolve(args); end
+end
+
+==> graphql/006/006.rb 151 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+
+  def resolve(**args); end
+end
+
+==> graphql/007/007.rb 150 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+
+  def resolve(arg1:); end
+end
+
+==> graphql/008/008.rb 191 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+  argument :arg2, String, required: true
+
+  def resolve(arg1:); end
+end
+
+==> graphql/009/009.rb 385 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+  argument :user_id, String, loads: Types::UserType
+  argument :card_ids, String, loads: Types::CardType
+  argument :post_id, String, loads: Types::PostType, as: :article
+  argument :comment_ids, String, loads: Types::CommentType, as: :notes
+
+  def resolve; end
+end
+
+==> graphql/010/010.rb 148 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+
+  def resolve(...); end
+end
+
+==> graphql/011/011.rb 155 <==
+class MyMutation < GraphApi::Mutation
+  class MyHelper
+    def resolve
+    end
+  end
+
+  argument :arg1, String, required: true
+
+  self.resolve = -> {}
+end
+
+==> graphql/012/012.rb 154 <==
+class SomeResolver < Resolvers::Base
+  argument :arg1, String, required: true
+  argument :arg2, String, required: true
+
+  def authorized?(arg1:); end
+end
+
+==> graphql/013/013.rb 310 <==
+class SomeResolver < Resolvers::Base
+  class Input < GraphQL::Schema::InputObject
+    argument :arg4, String, required: true
+  end
+
+  argument :arg1, String, required: true
+  argument :arg2, String, required: false
+  argument :arg3, Input, required: true
+
+  def authorized?(arg1:, arg2: "hey", arg3:); end
+end
+
