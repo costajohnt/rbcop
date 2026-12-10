@@ -55,7 +55,7 @@ pub fn detect_source(all_cops: &Map, base_dir: &Path, smart_path: &str) -> (f64,
     for name in ["Gemfile.lock", "gems.locked"] {
         if let Some(file) = find_file_upwards(name, base_dir) {
             if let Some(v) = lockfile_version(&std::fs::read_to_string(&file).unwrap_or_default()) {
-                return (v, format!("`{}`", file.display()));
+                return (v, format!("`{}`", crate::config::ruby_path(&file)));
             }
             break;
         }

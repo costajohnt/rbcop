@@ -79,6 +79,7 @@ fn warm_run_prints_what_a_cold_run_prints() {
 
 /// ResultCache#write_cache_file (RuboCop 1.92.1): a cache directory that refuses the entry warns
 /// for each file it would save and the run goes on; a cache hit warns nothing.
+#[cfg(unix)] // Unix permission bits
 #[test]
 fn unwritable_cache_directory_warns() {
     use std::os::unix::fs::PermissionsExt;
@@ -145,6 +146,7 @@ fn autocorrect_on_a_warm_cache_still_corrects() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+#[cfg(unix)] // symlinks
 #[test]
 fn pruning_never_follows_a_symlink_in_the_cache_tree() {
     let dir = project("prune");
@@ -224,6 +226,30 @@ fn project_index_change_invalidates() {
     assert_same(&rbcop(&dir, &[&["--cache", "false"][..], &args].concat()), &warm, "index");
     let out = String::from_utf8_lossy(&warm.stdout);
     assert!(out.contains("Method `Base#get_name` is defined at both b.rb:5 and a.rb:5."), "{out}");
+    let _ = fs::remove_dir_all(&dir);
+}
+
+/// The same when the edited file's URI is percent-encoded (`b%20c.rb`): its signature stats the
+/// decoded path.
+#[test]
+fn project_index_change_invalidates_percent_encoded_names() {
+    let dir = project("index-space");
+    fs::write(
+        dir.join(".rubocop.yml"),
+        "AllCops:\n  UseProjectIndex: true\n  NewCops: enable\n  SuggestExtensions: false\n",
+    )
+    .unwrap();
+    let base =
+        |n: u8| format!("# frozen_string_literal: true\n\n# Doc.\nclass Base\n  def get_name\n    {n}\n  end\nend\n");
+    fs::write(dir.join("a.rb"), base(1)).unwrap();
+    fs::write(dir.join("b c.rb"), "# frozen_string_literal: true\n\nX = 1\n").unwrap();
+    let args = ["--only", "Lint/DuplicateMethods", "-f", "emacs", "a.rb"];
+    assert_eq!(rbcop(&dir, &args).status.code(), Some(0));
+    fs::write(dir.join("b c.rb"), base(2)).unwrap();
+    let warm = rbcop(&dir, &args);
+    assert_same(&rbcop(&dir, &[&["--cache", "false"][..], &args].concat()), &warm, "index");
+    let out = String::from_utf8_lossy(&warm.stdout);
+    assert!(out.contains("Method `Base#get_name` is defined at both b c.rb:5 and a.rb:5."), "{out}");
     let _ = fs::remove_dir_all(&dir);
 }
 

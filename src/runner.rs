@@ -234,11 +234,11 @@ pub fn encoding_error_offense(
 /// missing file).
 pub fn io_error(e: &std::io::Error, path: &Path) -> String {
     if e.kind() == std::io::ErrorKind::NotFound {
-        return format!("Error: No such file or directory: {}", path.display());
+        return format!("Error: No such file or directory: {}", crate::config::ruby_path(path));
     }
     let msg = e.to_string();
     let msg = msg.split(" (os error").next().unwrap_or(&msg);
-    format!("{msg} @ rb_sysopen - {}", path.display())
+    format!("{msg} @ rb_sysopen - {}", crate::config::ruby_path(path))
 }
 
 /// One autocorrect iteration (see `crate::autocorrect::correct`): the offenses and, unless nothing

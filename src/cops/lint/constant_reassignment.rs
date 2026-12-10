@@ -219,7 +219,7 @@ fn on_casgn(cx: &mut Cx, node: &Node) {
     });
     cx.state::<HashSet<String>>().insert(name);
     if let Some(path) = prior {
-        let msg = format!("Constant `{display}` is already assigned in `{}`.", path.display());
+        let msg = format!("Constant `{display}` is already assigned in `{}`.", crate::config::ruby_path(&path));
         cx.add(loc.start_offset(), loc.end_offset(), msg);
     }
 }

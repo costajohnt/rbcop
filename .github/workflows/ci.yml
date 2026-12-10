@@ -68,6 +68,31 @@ jobs:
       - name: Fast tier
         run: scripts/ci.sh
 
+  # Windows (#770): build and cargo test on x86_64-pc-windows-msvc. Git's autocrlf is off so the
+  # recorded fixtures keep their LF endings, as on the other platforms; CRLF sources are covered by
+  # their own fixtures. No RuboCop here: the tests that run it skip without it.
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        shell: bash
+        run: |
+          rustup toolchain install
+          rustc --version
+      # bindgen (ruby-prism-sys) loads libclang from the image's LLVM.
+      - name: Build and test
+        shell: bash
+        env:
+          LIBCLANG_PATH: C:\Program Files\LLVM\bin
+        run: |
+          cargo build --release --locked
+          cargo test --release --locked --no-fail-fast
+
   # Cargo.toml's rust-version still builds (overrides rust-toolchain.toml with `+<version>`).
   msrv:
     runs-on: ubuntu-24.04

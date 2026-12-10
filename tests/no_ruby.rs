@@ -1,3 +1,4 @@
+#![cfg(unix)] // fake ruby, rubocop and bundle are shell scripts
 //! `--no-ruby` / `RBCOP_NO_RUBY=1` (#771): rbcop starts no `ruby`, `rubocop` or `bundle`, even
 //! under RBCOP_FALLBACK=1. What needs Ruby fails with exit 2; the cops the RuboCop fallback would
 //! run are skipped, named on stderr and listed in `-f json`.
@@ -79,7 +80,7 @@ fn refuses(name: &str, config: &str, args: &[&str], check: impl Fn(&Path, &Outpu
 fn fails(stderr: impl Into<String>) -> impl Fn(&Path, &Output) {
     let stderr = stderr.into();
     move |dir, out| {
-        let want = stderr.replace("DIR", &dir.display().to_string());
+        let want = stderr.replace("DIR", &rbcop::config::ruby_path(dir));
         assert_eq!((text(&out.stderr), out.status.code()), (want, Some(2)));
     }
 }
@@ -129,7 +130,7 @@ fn ruby_options_fail() {
 #[test]
 fn fallback_cops_are_skipped_and_reported() {
     let tail = |dir: &Path, out: &Output, stderr: &str, json: &str| {
-        let want = stderr.replace("DIR", &dir.display().to_string());
+        let want = stderr.replace("DIR", &rbcop::config::ruby_path(dir));
         assert_eq!(text(&out.stderr), want);
         assert!(text(&out.stdout).ends_with(json), "{}", text(&out.stdout));
         assert_eq!(out.status.code(), Some(0));

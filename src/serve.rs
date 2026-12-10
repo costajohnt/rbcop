@@ -203,7 +203,7 @@ impl Runtime {
         let _ = runner::take_errors();
         rbcop::autogen::take_file();
         let (report, corrected, loop_error) =
-            linted.map_err(|_| format!("rbcop: internal error while inspecting {}", abs.display()))?;
+            linted.map_err(|_| format!("rbcop: internal error while inspecting {}", rbcop::config::ruby_path(&abs)))?;
         for w in &report.warnings {
             eprintln!("{w}");
         }
@@ -352,7 +352,11 @@ fn utf16(line: &str, chars: usize) -> usize {
 
 /// Routes#convert_file_uri_to_path: `URI.decode_www_form_component(uri.delete_prefix('file://'))`.
 pub fn uri_path(uri: &str) -> Result<String, String> {
-    let s = uri.strip_prefix("file://").unwrap_or(uri).as_bytes();
+    let s = uri.strip_prefix("file://").unwrap_or(uri);
+    // file:///C:/a.rb names C:/a.rb on Windows.
+    #[cfg(windows)]
+    let s = s.strip_prefix('/').filter(|r| r.as_bytes().get(1) == Some(&b':')).unwrap_or(s);
+    let s = s.as_bytes();
     let mut out = Vec::with_capacity(s.len());
     let mut i = 0;
     while i < s.len() {
@@ -387,7 +391,16 @@ fn ensure_uri_scheme(path: &str) -> Result<String, String> {
         s.starts_with(|c: char| c.is_ascii_alphabetic())
             && s.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '-' | '.'))
     });
-    Ok(if scheme { path.to_string() } else { format!("file://{path}") })
+    // Windows: `C:/a.rb` is a drive, not a `C` scheme (uri_path took it from `file:///C:/a.rb`).
+    let drive =
+        cfg!(windows) && path.as_bytes().get(1) == Some(&b':') && path.starts_with(|c: char| c.is_ascii_alphabetic());
+    Ok(if drive {
+        format!("file:///{path}")
+    } else if scheme {
+        path.to_string()
+    } else {
+        format!("file://{path}")
+    })
 }
 
 /// A parsed JSON value (`JSON.parse(message, symbolize_names: true)`), keys in order.

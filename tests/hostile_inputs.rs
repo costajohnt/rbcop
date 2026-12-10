@@ -15,7 +15,15 @@ const WALL_BUDGET: Duration = Duration::from_secs(600);
 /// RUSAGE_CHILDREN is per process: the tests' CPU measurements must not overlap.
 static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
+/// User + system CPU time of the waited-for child processes so far (zero where getrusage is
+/// missing: the CPU budget checks then only bound wall time).
+#[cfg(not(unix))]
+fn children_cpu() -> Duration {
+    Duration::ZERO
+}
+
 /// User + system CPU time of the waited-for child processes so far.
+#[cfg(unix)]
 fn children_cpu() -> Duration {
     // SAFETY: getrusage only writes the zeroed struct it is given.
     let ru = unsafe {

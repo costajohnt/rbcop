@@ -1077,7 +1077,7 @@ fn main() -> ExitCode {
 /// A write `--auto-gen-config` makes failed, or was refused (autocorrect::write_contained).
 fn not_writing(e: &std::io::Error, path: &Path) -> String {
     match e.kind() {
-        std::io::ErrorKind::PermissionDenied => format!("rbcop: not writing {}: {e}", path.display()),
+        std::io::ErrorKind::PermissionDenied => format!("rbcop: not writing {}: {e}", rbcop::config::ruby_path(path)),
         _ => runner::io_error(e, path),
     }
 }
@@ -1106,7 +1106,7 @@ fn auto_gen_config(mut cli: Cli, global: bool, parse_color: bool) -> Result<u8, 
     if let Some(c) = &cli.opts.config_file {
         let abs = expand_path(c, &rbcop::config::cwd());
         if !abs.is_file() {
-            return Err(format!("Configuration file not found: {}", abs.display()));
+            return Err(format!("Configuration file not found: {}", rbcop::config::ruby_path(&abs)));
         }
     }
     cli.opts.color = parse_color;
@@ -1206,7 +1206,8 @@ fn add_inheritance_from_auto_generated_file(config_file: Option<&Path>, roots: &
     let todo = match config_file {
         None => AUTO_GENERATED_FILE.to_string(),
         Some(c) => {
-            let base = rbcop::config::cwd();
+            // Both canonical: on Windows that adds `\\?\`, which cwd() lacks.
+            let base = fs::canonicalize(rbcop::config::cwd()).map_err(|e| e.to_string())?;
             let dir =
                 fs::canonicalize(c).map_err(|e| e.to_string())?.parent().map(Path::to_path_buf).unwrap_or_default();
             if dir == base {
@@ -1223,7 +1224,7 @@ fn add_inheritance_from_auto_generated_file(config_file: Option<&Path>, roots: &
         let text = fs::read(file).map_err(|e| runner::io_error(&e, file))?;
         let text = String::from_utf8_lossy(&text).into_owned();
         use rbcop::config::value::{Value, parse_yaml_file};
-        let inherit = match parse_yaml_file(&text, &file.display().to_string()) {
+        let inherit = match parse_yaml_file(&text, &rbcop::config::ruby_path(file)) {
             Ok(Value::Map(m)) => m.get("inherit_from").cloned(),
             _ => None,
         };
@@ -1296,22 +1297,32 @@ fn profile_reports(memory: bool, elapsed: std::time::Duration, roots: &[PathBuf]
         text.push_str(&format!("{:>12.3}  {calls:>10}  {cop}\n", time.as_secs_f64() * 1e3));
     }
     match write_report(&root, "rbcop-profile.txt", &text, roots) {
-        Ok(path) => println!("Profile report generated at {}", path.display()),
+        Ok(path) => println!("Profile report generated at {}", rbcop::config::ruby_path(&path)),
         Err(e) => eprintln!("rbcop: not writing the --profile report: {e}"),
     }
     if memory {
         println!("Building memory report...");
-        // SAFETY: getrusage fills the struct it is given.
-        let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
-        unsafe { libc::getrusage(libc::RUSAGE_SELF, &mut usage) };
-        // ru_maxrss is in kilobytes on Linux, bytes on macOS.
-        let bytes = usage.ru_maxrss as u64 * if cfg!(target_os = "macos") { 1 } else { 1024 };
+        let bytes = peak_rss();
         let text = format!("rbcop --memory: peak resident set size {bytes} bytes\n");
         match write_report(&root, "rbcop-memory.txt", &text, roots) {
-            Ok(path) => println!("Memory report generated at {}", path.display()),
+            Ok(path) => println!("Memory report generated at {}", rbcop::config::ruby_path(&path)),
             Err(e) => eprintln!("rbcop: not writing the --memory report: {e}"),
         }
     }
+}
+
+/// Peak resident set size in bytes (0 where the platform has no getrusage).
+#[cfg(unix)]
+fn peak_rss() -> u64 {
+    // SAFETY: getrusage fills the struct it is given.
+    let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
+    unsafe { libc::getrusage(libc::RUSAGE_SELF, &mut usage) };
+    // ru_maxrss is in kilobytes on Linux, bytes on macOS.
+    usage.ru_maxrss as u64 * if cfg!(target_os = "macos") { 1 } else { 1024 }
+}
+#[cfg(not(unix))]
+fn peak_rss() -> u64 {
+    0
 }
 
 /// `<root>/tmp/<name>`, written as `--profile` writes its reports, but only inside the write roots
@@ -1320,7 +1331,6 @@ fn profile_reports(memory: bool, elapsed: std::time::Duration, roots: &[PathBuf]
 /// (O_NOFOLLOW) renamed over `name`, which replaces a planted symlink instead of following it.
 fn write_report(root: &Path, name: &str, text: &str, roots: &[PathBuf]) -> Result<PathBuf, String> {
     use std::io::Write;
-    use std::os::unix::fs::OpenOptionsExt;
     let root = fs::canonicalize(root).map_err(|e| format!("{}: {e}", root.display()))?;
     if rbcop::autocorrect::outside_roots(&root, roots) {
         return Err(format!("{} is outside the project", root.display()));
@@ -1339,13 +1349,12 @@ fn write_report(root: &Path, name: &str, text: &str, roots: &[PathBuf]) -> Resul
     // ponytail: path-based checks; a `tmp` swapped for a symlink between the check and the open
     // is not caught (the -a writer walks directory descriptors for that).
     let part = tmp.join(format!(".{name}.{}", std::process::id()));
-    let written = fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .custom_flags(libc::O_NOFOLLOW)
-        .open(&part)
-        .and_then(|mut f| f.write_all(text.as_bytes()))
-        .and_then(|()| fs::rename(&part, &path));
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, libc::O_NOFOLLOW);
+    let written =
+        options.open(&part).and_then(|mut f| f.write_all(text.as_bytes())).and_then(|()| fs::rename(&part, &path));
     if let Err(e) = written {
         let _ = fs::remove_file(&part);
         return Err(format!("{}: {e}", path.display()));
@@ -1368,7 +1377,7 @@ fn init_dotfile(color: bool) -> u8 {
 # See https://docs.rubocop.org/rubocop/configuration
 ";
     // File.expand_path: Dir.pwd, the real working directory.
-    let path = env::current_dir().map(|d| d.join(DOTFILE).display().to_string()).unwrap_or(DOTFILE.into());
+    let path = rbcop::config::ruby_path(&rbcop::config::cwd().join(DOTFILE));
     if Path::new(DOTFILE).exists() {
         warn_red(color, &format!("{DOTFILE} already exists at {path}"));
         return ERROR;
@@ -1719,9 +1728,15 @@ struct Saving {
 
 /// Whether two targets are the same file on disk (one of them through a symlink, say).
 fn same_file_twice(jobs: &[(PathBuf, std::sync::Arc<Resolved>)]) -> bool {
-    use std::os::unix::fs::MetadataExt;
     let mut seen = std::collections::HashSet::new();
-    jobs.iter().filter_map(|(p, _)| fs::metadata(p).ok()).any(|m| !seen.insert((m.dev(), m.ino())))
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        jobs.iter().filter_map(|(p, _)| fs::metadata(p).ok()).any(|m| !seen.insert((m.dev(), m.ino())))
+    }
+    // Elsewhere: the canonical paths.
+    #[cfg(not(unix))]
+    jobs.iter().filter_map(|(p, _)| fs::canonicalize(p).ok()).any(|p| !seen.insert(p))
 }
 
 /// Returns the exit status. `phase` is the `--auto-gen-config` run (1 or 2) this is.
@@ -1821,7 +1836,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     if let Some(c) = &cli.opts.config_file {
         let abs = expand_path(c, &rbcop::config::cwd());
         if !abs.is_file() {
-            return Err(format!("Configuration file not found: {}", abs.display()));
+            return Err(format!("Configuration file not found: {}", rbcop::config::ruby_path(&abs)));
         }
     }
     // CLI#act_on_options loads the -c and pwd configs before --color/--no-color reach Rainbow.
@@ -1842,7 +1857,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     };
     store.set_color(global);
     let cwd = store.cwd().to_path_buf();
-    let pwd = cwd.display().to_string();
+    let pwd = rbcop::config::ruby_path(&cwd);
     let configured_root =
         cli.cache_root.clone().or_else(|| pwd_config.all_cops().get("CacheRootDirectory")?.as_string());
     store.set_cache_root(configured_root.clone());
@@ -2354,11 +2369,11 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
             for (i, text) in loading.iter_mut().enumerate() {
                 print!("{}", std::mem::take(text));
                 if let Some(Some(Ok((.., Saving { loaded: Some(entry), .. }, _)))) = reports.get(i) {
-                    println!("Loading cache from {}", entry.display());
+                    println!("Loading cache from {}", rbcop::config::ruby_path(entry));
                 }
             }
             for (path, _) in &jobs {
-                println!("Scanning {}", path.display());
+                println!("Scanning {}", rbcop::config::ruby_path(path));
             }
         }
     }
@@ -2399,7 +2414,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         for (idx, ((path, cfg), linted)) in jobs.iter().zip(reports.iter_mut()).enumerate() {
             // Runner#file_started, then the file's config loading (Runner#process_file).
             if cli.debug && !in_parallel {
-                println!("Scanning {}", path.display());
+                println!("Scanning {}", rbcop::config::ruby_path(path));
             }
             set.file_started(&cx, path);
             if cli.debug {
@@ -2468,7 +2483,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                 && !in_parallel
                 && let Ok((.., Saving { loaded: Some(entry), .. }, _)) = &linted
             {
-                println!("Loading cache from {}", entry.display());
+                println!("Loading cache from {}", rbcop::config::ruby_path(entry));
             }
             let (mut report, corrected, loop_error, warnings, errors, saving, updates) = match linted {
                 Ok(l) => l,
@@ -2612,7 +2627,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         }
         if !stopped && let Some((path, e)) = config_error {
             if cli.debug && !in_parallel {
-                println!("Scanning {}", path.display());
+                println!("Scanning {}", rbcop::config::ruby_path(&path));
             }
             set.file_started(&cx, &path);
             if cli.debug {
@@ -2753,8 +2768,8 @@ fn warn_if_cache_root_changed(parse_color: bool, early_root: Option<String>, con
                      (`{}`) was not set at the top level. Consider setting `AllCops: CacheRootDirectory` in your \
                      toplevel configuration file, using the `RUBOCOP_CACHE_ROOT` environment variable, or using \
                      CLI options.",
-                    early.display(),
-                    desired.display()
+                    rbcop::config::ruby_path(&early),
+                    rbcop::config::ruby_path(&desired)
                 ))
             );
         }
@@ -2938,7 +2953,7 @@ fn report_unused_todo_entries(
     }
     let dir = todo.parent().unwrap_or(cwd).to_path_buf();
     let text = fs::read_to_string(&todo).map_err(|e| runner::io_error(&e, &todo))?;
-    let yaml = rbcop::config::value::parse_yaml_file(&text, &todo.display().to_string())?;
+    let yaml = rbcop::config::value::parse_yaml_file(&text, &rbcop::config::ruby_path(&todo))?;
     // todo_exclude_entries: (cop, path as written), for registered cops with an Exclude list.
     // Deliberate difference: only cops rbcop implements are audited (it cannot tell whether another
     // cop still flags a file).
@@ -2976,7 +2991,7 @@ fn report_unused_todo_entries(
             let removals: Vec<Value> = entries
                 .iter()
                 .filter(|(c, _)| c == cop)
-                .map(|(_, p)| Value::Str(absolute(p).display().to_string()))
+                .map(|(_, p)| Value::Str(rbcop::config::ruby_path(&absolute(p))))
                 .collect();
             let kept: Vec<Value> = excludes.iter().filter(|e| !removals.contains(e)).cloned().collect();
             let mut new: Map = (*cop_cfg).clone();

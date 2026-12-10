@@ -36,7 +36,7 @@ impl Cop for InitialIndentation {
 /// value (`"#"`, `'#'`, and the escapes `"\#"`, `"\x23"`, `"\043"`, `"\u0023"`, `"\u{23}"`,
 /// whose value is `#`); a character literal's value (`?#`). `%q(#)` and interpolated strings
 /// start with a tSTRING_BEG whose text is the delimiter.
-fn text_starts_with_hash(source: &str, kind: u32) -> bool {
+fn text_starts_with_hash(source: &str, kind: crate::source::TokenKind) -> bool {
     use helpers::parser_tokens::T_STRING;
     match kind {
         T_STRING if source.starts_with('\'') => source[1..].starts_with('#'),

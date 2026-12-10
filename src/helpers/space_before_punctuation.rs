@@ -6,7 +6,7 @@ use crate::helpers::space_after_punctuation::style_of;
 
 /// Reports `Space found before <kind>.` on the gap between a token of kind `kind` (e.g. COMMA)
 /// and the token before it on the same line, unless that is a `{` that wants a space after it.
-pub fn check(cx: &mut Cx, kind: u32, name: &str) {
+pub fn check(cx: &mut Cx, kind: crate::source::TokenKind, name: &str) {
     let src = cx.src;
     let lcurly_needs_space = style_of(cx, "Layout/SpaceInsideBlockBraces") == "space";
     for pair in sorted_tokens(src).windows(2) {

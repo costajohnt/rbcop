@@ -85,8 +85,8 @@ pub fn deprecated_names_for(cop: &str) -> Vec<String> {
 
 /// PathUtil.smart_path: relative to pwd when the path (as a string) starts with it.
 pub fn smart_path(path: &Path, pwd: &Path) -> String {
-    let p = path.display().to_string();
-    if p.starts_with(&pwd.display().to_string()) { relative_path(path, pwd) } else { p }
+    let p = crate::config::ruby_path(path);
+    if p.starts_with(&crate::config::ruby_path(pwd)) { relative_path(path, pwd) } else { p }
 }
 
 /// Ruby's `"#{value}"` for a YAML value.
@@ -210,7 +210,10 @@ impl Validator<'_> {
                 }
                 let v = all.remove(&plural).unwrap();
                 all.insert(key, v);
-                out.push((false, format!("{} - AllCops/{plural} was renamed to AllCops/{key}", path.display())));
+                out.push((
+                    false,
+                    format!("{} - AllCops/{plural} was renamed to AllCops/{key}", crate::config::ruby_path(path)),
+                ));
             }
         }
         let shown = smart_path(path, self.pwd);

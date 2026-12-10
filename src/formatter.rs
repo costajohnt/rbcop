@@ -491,13 +491,13 @@ pub struct Ctx {
 impl Ctx {
     /// PathUtil.smart_path
     pub fn smart_path(&self, path: &Path) -> String {
-        let p = path.display().to_string();
+        let p = crate::config::ruby_path(path);
         if p.starts_with(&self.pwd) { self.relative(path) } else { p }
     }
 
     /// PathUtil.relative_path(path, pwd)
     pub fn relative(&self, path: &Path) -> String {
-        let p = path.display().to_string();
+        let p = crate::config::ruby_path(path);
         if p.starts_with(&self.pwd) {
             p.get(self.pwd.len() + 1..).unwrap_or("").to_string()
         } else {
@@ -649,7 +649,14 @@ pub fn display_width(s: &str) -> usize {
     crate::helpers::alignment::display_width(s)
 }
 
+/// Terminal columns of `fd`, if it is a terminal (Unix only; elsewhere None, the default width).
+#[cfg(not(unix))]
+pub fn winsize(_fd: i32) -> Option<usize> {
+    None
+}
+
 /// Terminal columns of `fd`, if it is a terminal.
+#[cfg(unix)]
 pub fn winsize(fd: i32) -> Option<usize> {
     // SAFETY: TIOCGWINSZ fills a winsize struct; we pass a valid pointer to one.
     unsafe {

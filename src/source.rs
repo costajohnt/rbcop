@@ -3,10 +3,13 @@
 use std::cell::OnceCell;
 use std::ffi::c_void;
 
+/// A Prism `PM_TOKEN_*` value (bindgen's enum type: u32, or i32 under MSVC).
+pub type TokenKind = ruby_prism_sys::pm_token_type_t;
+
 /// One lexer token. `kind` is a Prism `PM_TOKEN_*` value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Token {
-    pub kind: u32,
+    pub kind: TokenKind,
     pub start: usize,
     pub end: usize,
 }
@@ -76,9 +79,7 @@ impl<'a> Source<'a> {
     /// The processed source's file name: TargetFinder's expanded absolute path (`.`/`..` folded,
     /// symlinks kept), which RuboCop uses for `__FILE__` and in cop error/warning locations.
     pub fn absolute_path(&self) -> String {
-        crate::config::expand_path(std::path::Path::new(self.path), &crate::config::cwd())
-            .to_string_lossy()
-            .into_owned()
+        crate::config::ruby_path(&crate::config::expand_path(std::path::Path::new(self.path), &crate::config::cwd()))
     }
 
     pub fn new(
@@ -223,12 +224,13 @@ impl<'a> Source<'a> {
     /// `lex_tokens` from a parse of this text with the same version and encoding (the runner's,
     /// from 3.3, where the text is lexed unedited and to its end).
     pub fn set_lex_tokens(&self, tokens: &[ruby_prism::Token]) {
-        static KINDS: std::sync::LazyLock<std::collections::HashMap<usize, u32>> = std::sync::LazyLock::new(|| {
-            (ruby_prism_sys::PM_TOKEN_EOF..ruby_prism_sys::PM_TOKEN_MAXIMUM)
-                // SAFETY: pm_token_type_name returns a static C string for every token type.
-                .map(|k| (unsafe { pm_token_type_name(k) } as usize, k))
-                .collect()
-        });
+        static KINDS: std::sync::LazyLock<std::collections::HashMap<usize, TokenKind>> =
+            std::sync::LazyLock::new(|| {
+                (ruby_prism_sys::PM_TOKEN_EOF..ruby_prism_sys::PM_TOKEN_MAXIMUM)
+                    // SAFETY: pm_token_type_name returns a static C string for every token type.
+                    .map(|k| (unsafe { pm_token_type_name(k) } as usize, k))
+                    .collect()
+            });
         if self.lex_end != self.text.len() || !self.lex_edits.is_empty() {
             return;
         }
@@ -418,7 +420,7 @@ mod tests {
     fn lexer_order_puts_heredoc_bodies_after_their_opener() {
         use ruby_prism_sys::*;
         let src = Source::new("t.rb", "x <<-EOT, 1\n  a\nEOT\n", Vec::new(), None, "3.4");
-        let kinds: Vec<u32> = src.lex_tokens().iter().map(|t| t.kind).collect();
+        let kinds: Vec<TokenKind> = src.lex_tokens().iter().map(|t| t.kind).collect();
         let want = [
             PM_TOKEN_IDENTIFIER,
             PM_TOKEN_HEREDOC_START,

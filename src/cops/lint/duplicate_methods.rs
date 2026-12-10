@@ -59,7 +59,7 @@ fn smart_path(display: &str) -> String {
             other => abs.push(other),
         }
     }
-    abs.display().to_string()
+    crate::config::ruby_path(&abs)
 }
 
 fn numbered(block: &ruby_prism::BlockNode) -> bool {
@@ -761,7 +761,7 @@ fn track_intentional_redefinition(cx: &mut Cx, ctx: &Ctx, name: &str) {
 
 /// PathUtil.smart_path of an absolute path: relative when it starts with the working directory.
 fn index_smart_path(path: &str) -> String {
-    let pwd = crate::config::cwd().display().to_string();
+    let pwd = crate::config::ruby_path(&crate::config::cwd());
     match path.strip_prefix(pwd.as_str()) {
         Some(rest) if !rest.is_empty() => rest[1..].to_string(),
         _ => path.to_string(),
@@ -839,7 +839,7 @@ fn cross_file_prior_definition(cx: &Cx, method: &str) -> Option<(String, u32)> {
         }
     }
     let (_, path, line) = others.into_iter().find(|o| !alias(o.0))?;
-    Some((path.display().to_string(), line))
+    Some((crate::config::ruby_path(&path), line))
 }
 
 /// `delegate_args` plus `delegate_prefix`: names `delegate :a, :b, to: :x, prefix: ...` defines.

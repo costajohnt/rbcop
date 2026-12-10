@@ -57,7 +57,7 @@ impl<'pr> Visit<'pr> for Pairs<'_, '_> {
     }
 }
 
-type Profile = (HashMap<usize, Vec<(usize, isize)>>, HashMap<(usize, u32), (Vec<usize>, Vec<isize>)>);
+type Profile = (HashMap<usize, Vec<(usize, isize)>>, HashMap<(usize, crate::source::TokenKind), (Vec<usize>, Vec<isize>)>);
 
 struct Run<'a, 's> {
     al: Alignment<'a, 's>,
@@ -87,7 +87,7 @@ impl Run<'_, '_> {
             return p.clone();
         }
         let mut by_column: HashMap<usize, Vec<(usize, isize)>> = HashMap::new();
-        let mut typed: HashMap<(usize, u32), (Vec<usize>, Vec<isize>)> = HashMap::new();
+        let mut typed: HashMap<(usize, crate::source::TokenKind), (Vec<usize>, Vec<isize>)> = HashMap::new();
         for &l in group.iter() {
             for w in self.tokens_on(l).windows(2) {
                 let spacing = w[1].start as isize - w[0].end as isize;

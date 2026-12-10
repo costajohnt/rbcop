@@ -1,6 +1,5 @@
 use crate::helpers::packaging::{Inspected, root_dir, single_arg, str_value};
 use crate::prelude::*;
-use std::os::unix::ffi::OsStrExt;
 
 pub const NAME: &str = "Packaging/BundlerSetupInTests";
 pub static COP: BundlerSetupInTests = BundlerSetupInTests;
@@ -26,7 +25,7 @@ impl Cop for BundlerSetupInTests {
             return;
         }
         let dir = Inspected::new(cx).dir;
-        let dir = dir.as_os_str().as_bytes();
+        let dir = dir.as_os_str().as_encoded_bytes();
         if !["spec", "specs", "test", "tests"].iter().any(|d| dir.starts_with(format!("{}/{d}", root_dir()).as_bytes())) {
             return;
         }

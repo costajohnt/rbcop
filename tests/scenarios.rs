@@ -48,6 +48,17 @@ fn config_scenarios_match_rubocop() {
     let mut names: Vec<_> = std::fs::read_dir(&root).unwrap().flatten().map(|e| e.path()).collect();
     names.sort();
     for dir in names {
+        // These need RuboCop, a plugin or Bundler's gems installed; the Windows job installs no gems.
+        const GEMS: &[&str] = &[
+            "plugin_class_name_not_required",
+            "plugin_internal_affairs",
+            "project_index_gems",
+            "require_namespace_feature",
+            "require_rubocop_gem",
+        ];
+        if cfg!(windows) && GEMS.iter().any(|g| dir.ends_with(g)) {
+            continue;
+        }
         let project = dir.join("project");
         let args = std::fs::read_to_string(dir.join("args")).unwrap_or_default();
         let mut cmd = common::command(bin());
@@ -63,7 +74,7 @@ fn config_scenarios_match_rubocop() {
             .env("PWD", &project)
             .output()
             .unwrap();
-        let prefix = format!("{}/", project.display());
+        let prefix = format!("{}/", rbcop::config::ruby_path(&project));
         let mut actual: Vec<String> =
             String::from_utf8(out.stdout).unwrap().lines().map(|l| l.replace(&prefix, "")).collect();
         actual.sort();
@@ -72,6 +83,8 @@ fn config_scenarios_match_rubocop() {
             .lines()
             // Lint/Syntax is not in --show-cops output but rbcop always reports it.
             .filter(|l| cop_of(l).is_some_and(|c| c == "Lint/Syntax" || cops.contains(c)))
+            // RuboCop skips Lint/ScriptPermission on Windows, and so does rbcop.
+            .filter(|l| !(cfg!(windows) && cop_of(l) == Some("Lint/ScriptPermission")))
             .map(String::from)
             .collect();
         expected.sort();
