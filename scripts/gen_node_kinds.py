@@ -1,6 +1,6 @@
 """Generate src/node_kind.rs from the ruby-prism crate's generated bindings.
 
-usage: python3 -I scripts/gen_node_kinds.py target/*/build/ruby-prism-*/out/bindings.rs > src/node_kind.rs
+usage: python3 -I scripts/gen_node_kinds.py target/*/build/rbcop-ruby-prism-*/out/bindings.rs > src/node_kind.rs
 Rerun after upgrading ruby-prism.
 """
 

@@ -11,7 +11,7 @@
 
 [package]
 edition = "2021"
-name = "ruby-prism"
+name = "rbcop-ruby-prism"
 version = "1.9.0"
 authors = [
     "Steve Loveless <steve.loveless@gmail.com>",
@@ -31,7 +31,7 @@ autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
-description = "Rustified version of Ruby's prism parsing library"
+description = "ruby-prism with the changes rbcop needs. Not a general-purpose copy: use ruby-prism"
 readme = false
 keywords = [
     "ruby",
@@ -47,7 +47,7 @@ categories = [
 ]
 license = "MIT"
 license-file = "LICENSE.md"
-repository = "https://github.com/ruby/prism"
+repository = "https://github.com/costajohnt/rbcop"
 
 [features]
 default = ["vendored"]

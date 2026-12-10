@@ -67,6 +67,9 @@ jobs:
           rubocop --version
       - name: Fast tier
         run: scripts/ci.sh
+      # The three crates build from their packages, as crates.io would ship them. Nothing is uploaded.
+      - name: Package
+        run: cargo package --workspace --locked
 
   # Cargo.toml's rust-version still builds (overrides rust-toolchain.toml with `+<version>`).
   msrv:

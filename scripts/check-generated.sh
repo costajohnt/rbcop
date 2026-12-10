@@ -67,8 +67,8 @@ ruby scripts/display_widths.rb > "$tmp/widths" 2> "$tmp/err" || { cat "$tmp/err"
 gen src/helpers/alignment.rs awk -v t="$tmp/widths" \
   'f && /^\];/ { f = 0 } !f { print } /^static WIDTHS: / { f = 1; while ((getline l < t) > 0) print l }' \
   src/helpers/alignment.rs
-# ponytail: newest bindings.rs; a target dir holding several ruby-prism builds picks the last built.
-bindings=$(ls -t "${CARGO_TARGET_DIR:-$root/target}"/release/build/ruby-prism-*/out/bindings.rs | head -n 1)
+# ponytail: newest bindings.rs; a target dir holding several rbcop-ruby-prism builds picks the last built.
+bindings=$(ls -t "${CARGO_TARGET_DIR:-$root/target}"/release/build/rbcop-ruby-prism-*/out/bindings.rs | head -n 1)
 gen src/node_kind.rs python3 -I scripts/gen_node_kinds.py "$bindings"
 gen src/help.txt rubocop -h
 gen "src/helpers/ruby_exceptions/$(uname -s | tr '[:upper:]' '[:lower:]').rs" ruby scripts/dump-ruby-exceptions.rb -

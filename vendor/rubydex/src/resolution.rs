@@ -2093,12 +2093,3 @@ impl<'a> Resolver<'a> {
         }
     }
 }
-
-#[cfg(test)]
-fn backend() -> crate::indexing::IndexerBackend {
-    crate::indexing::IndexerBackend::RubyIndexer
-}
-
-#[cfg(test)]
-#[path = "resolution_tests.rs"]
-mod tests;
