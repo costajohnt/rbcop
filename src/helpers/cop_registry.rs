@@ -2,7 +2,9 @@
 //! of the native plugins loaded so far) and `ConfigObsoletion.legacy_cop_names`.
 
 use regex::Regex;
-use std::sync::{LazyLock, RwLock};
+use std::cell::RefCell;
+use std::collections::HashSet;
+use std::sync::{Arc, LazyLock, OnceLock, RwLock};
 
 /// A plugin gem whose cops rbcop implements. Its `config/default.yml` is vendored, so the gem need
 /// not be installed: `plugins:` / `require:` of it registers its cops and merges that file.
@@ -155,19 +157,69 @@ fn in_registry_order(mut names: Vec<&'static str>) -> Vec<&'static str> {
 /// while configs load, before any file is inspected, as RuboCop's global registry fills up then.
 pub struct Registry {
     core: LazyLock<Vec<&'static str>>,
-    /// (every name once a plugin is loaded, the loaded plugins' gems)
-    plugins: RwLock<(Option<&'static [&'static str]>, Vec<&'static str>)>,
 }
 
-pub static REGISTRY: Registry = Registry {
-    core: LazyLock::new(|| in_registry_order(cop_names(crate::config::DEFAULT_YML))),
-    plugins: RwLock::new((None, Vec::new())),
-};
+pub static REGISTRY: Registry =
+    Registry { core: LazyLock::new(|| in_registry_order(cop_names(crate::config::DEFAULT_YML))) };
+
+/// What loading configs adds to the registry. RuboCop keeps it for the whole process, and so does
+/// the command line (`RUN`); the library keeps one per config (`scoped`), so that one project's
+/// plugins and `require:`d files change nothing in another's.
+pub struct Loaded {
+    /// (every name once a plugin is loaded, the loaded plugins' gems)
+    plugins: RwLock<(Option<&'static [&'static str]>, Vec<&'static str>)>,
+    /// The cops `require:`d local files define (`register_custom`).
+    custom: RwLock<Vec<String>>,
+    foreign_autocorrect: RwLock<Vec<String>>,
+    open: RwLock<Open>,
+    unqualified_cop_names: OnceLock<HashSet<&'static str>>,
+}
+
+impl Loaded {
+    pub const fn new() -> Loaded {
+        Loaded {
+            plugins: RwLock::new((None, Vec::new())),
+            custom: RwLock::new(Vec::new()),
+            foreign_autocorrect: RwLock::new(Vec::new()),
+            open: RwLock::new(Open { custom: false, foreign: false, constants: Vec::new() }),
+            unqualified_cop_names: OnceLock::new(),
+        }
+    }
+}
+
+impl Default for Loaded {
+    fn default() -> Loaded {
+        Loaded::new()
+    }
+}
+
+static RUN: Loaded = Loaded::new();
+
+thread_local! {
+    /// What this thread sees instead of `RUN` (see `scoped`).
+    static SCOPE: RefCell<Option<Arc<Loaded>>> = const { RefCell::new(None) };
+}
+
+/// Runs `f` with `loaded` in place of the process's registrations, on this thread.
+pub fn scoped<T>(loaded: &Arc<Loaded>, f: impl FnOnce() -> T) -> T {
+    struct Restore(Option<Arc<Loaded>>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            SCOPE.set(self.0.take());
+        }
+    }
+    let _restore = Restore(SCOPE.replace(Some(loaded.clone())));
+    f()
+}
+
+fn loaded<T>(f: impl FnOnce(&Loaded) -> T) -> T {
+    SCOPE.with_borrow(|s| f(s.as_deref().unwrap_or(&RUN)))
+}
 
 impl std::ops::Deref for Registry {
     type Target = [&'static str];
     fn deref(&self) -> &[&'static str] {
-        let all = self.plugins.read().unwrap().0.unwrap_or_else(|| self.core.as_slice());
+        let all = loaded(|l| l.plugins.read().unwrap().0).unwrap_or_else(|| self.core.as_slice());
         VIEW.with(|v| v.get()).map_or(all, |n| &all[..n.min(all.len())])
     }
 }
@@ -196,14 +248,20 @@ pub fn with_view<T>(len: Option<usize>, f: impl FnOnce() -> T) -> T {
 /// Whether native plugin gem `first` was loaded, and before `second` (RuboCop requires plugins in
 /// load order, so a gem's load-time state can depend on the plugins required before it).
 pub fn loaded_before(first: &str, second: &str) -> bool {
-    let reg = REGISTRY.plugins.read().unwrap();
-    let pos = |g: &str| reg.1.iter().position(|p| *p == g);
-    matches!((pos(first), pos(second)), (Some(a), Some(b)) if a < b)
+    loaded(|l| {
+        let reg = l.plugins.read().unwrap();
+        let pos = |g: &str| reg.1.iter().position(|p| *p == g);
+        matches!((pos(first), pos(second)), (Some(a), Some(b)) if a < b)
+    })
 }
 
 /// Registers a native plugin's cops (once; later calls are no-ops).
 pub fn register_plugin(plugin: &'static NativePlugin) {
-    let mut reg = REGISTRY.plugins.write().unwrap();
+    loaded(|l| add_plugin(l, plugin));
+}
+
+fn add_plugin(loaded: &Loaded, plugin: &'static NativePlugin) {
+    let mut reg = loaded.plugins.write().unwrap();
     if reg.1.contains(&plugin.gem) {
         return;
     }
@@ -220,7 +278,7 @@ pub fn register_plugin(plugin: &'static NativePlugin) {
     }
     names.extend(in_registry_order(new));
     internal_affairs_last(&mut names);
-    // ponytail: leaks one name list per plugin load (a handful per process at most).
+    // ponytail: leaks one name list per plugin load (a handful per process, or per library config).
     reg.0 = Some(Vec::leak(names));
 }
 
@@ -235,7 +293,11 @@ fn internal_affairs_last(names: &mut [&'static str]) {
 /// Registers the cops a plugin rbcop does not implement declares in its default.yml: RuboCop
 /// knows them (directives naming them are not unknown), but rbcop cannot run them.
 pub fn register_foreign(names: Vec<String>) {
-    let mut reg = REGISTRY.plugins.write().unwrap();
+    loaded(|l| add_foreign(l, names));
+}
+
+fn add_foreign(loaded: &Loaded, names: Vec<String>) {
+    let mut reg = loaded.plugins.write().unwrap();
     let mut all = reg.0.unwrap_or_else(|| REGISTRY.core.as_slice()).to_vec();
     let new: Vec<String> = without_departments(names).into_iter().filter(|n| !all.contains(&n.as_str())).collect();
     if new.is_empty() {
@@ -245,39 +307,35 @@ pub fn register_foreign(names: Vec<String>) {
     internal_affairs_last(&mut all);
     reg.0 = Some(Vec::leak(all));
     drop(reg);
-    OPEN.write().unwrap().foreign = true;
+    loaded.open.write().unwrap().foreign = true;
 }
-
-static CUSTOM: RwLock<Vec<String>> = RwLock::new(Vec::new());
 
 /// Registers the cops a `require:`d local Ruby file defines (their classes register in RuboCop when
 /// the file loads), each with whether it supports autocorrect.
 pub fn register_custom(cops: Vec<(String, bool)>) {
-    CUSTOM.write().unwrap().extend(cops.iter().map(|(c, _)| c.clone()));
+    loaded(|l| l.custom.write().unwrap().extend(cops.iter().map(|(c, _)| c.clone())));
     set_foreign_autocorrect(cops.iter().filter(|(_, ac)| *ac).map(|(c, _)| c.clone()));
     register_foreign(cops.into_iter().map(|(c, _)| c).collect());
 }
 
 /// A cop a `require:`d local Ruby file defines (or reopens: then rbcop does not run its own port).
 pub fn is_custom(cop: &str) -> bool {
-    CUSTOM.read().unwrap().iter().any(|c| c == cop)
+    loaded(|l| l.custom.read().unwrap().iter().any(|c| c == cop))
 }
 
 /// Every custom cop, for the result cache's key: which of rbcop's own cops run depends on it.
 pub fn custom_key() -> String {
-    CUSTOM.read().unwrap().join(",")
+    loaded(|l| l.custom.read().unwrap().join(","))
 }
-
-static FOREIGN_AUTOCORRECT: RwLock<Vec<String>> = RwLock::new(Vec::new());
 
 /// The cops of plugins rbcop does not implement that support autocorrect (`extend AutoCorrector`).
 pub fn set_foreign_autocorrect(names: impl IntoIterator<Item = String>) {
-    FOREIGN_AUTOCORRECT.write().unwrap().extend(names);
+    loaded(|l| l.foreign_autocorrect.write().unwrap().extend(names));
 }
 
 /// Cop.support_autocorrect? for a foreign plugin's cop.
 pub fn foreign_autocorrect(cop: &str) -> bool {
-    FOREIGN_AUTOCORRECT.read().unwrap().iter().any(|c| c == cop)
+    loaded(|l| l.foreign_autocorrect.read().unwrap().iter().any(|c| c == cop))
 }
 
 /// What rbcop cannot enumerate of RuboCop's registry: cops an unfound gem, a gem without
@@ -289,13 +347,13 @@ struct Open {
     constants: Vec<String>,
 }
 
-static OPEN: RwLock<Open> = RwLock::new(Open { custom: false, foreign: false, constants: Vec::new() });
-
 /// Set when configs load: see `Open`.
-pub fn set_open(custom: bool, constants: &std::collections::HashSet<String>) {
-    let mut open = OPEN.write().unwrap();
-    open.custom |= custom;
-    open.constants = constants.iter().cloned().collect();
+pub fn set_open(custom: bool, constants: &HashSet<String>) {
+    loaded(|l| {
+        let mut open = l.open.write().unwrap();
+        open.custom |= custom;
+        open.constants = constants.iter().cloned().collect();
+    });
 }
 
 /// Whether RuboCop's registry would know `cop` (a qualified name): a registered name, or, where
@@ -305,16 +363,18 @@ pub fn is_known(cop: &str) -> bool {
     if REGISTRY.contains(&cop) {
         return true;
     }
-    let open = OPEN.read().unwrap();
-    (!open.constants.is_empty() && cop.split('/').all(|p| open.constants.iter().any(|c| c == p)))
-        || (open.custom && cop.contains('/') && !is_department(department_of(cop)))
+    loaded(|l| {
+        let open = l.open.read().unwrap();
+        (!open.constants.is_empty() && cop.split('/').all(|p| open.constants.iter().any(|c| c == p)))
+            || (open.custom && cop.contains('/') && !is_department(department_of(cop)))
+    })
 }
 
 /// A cop RuboCop would run that rbcop has no implementation of (a foreign plugin's or a custom
 /// one, also one whose class a `require:`d local file defines or reopens, #801): its offenses are
 /// unknowable, so a directive naming it is never judged redundant.
 pub fn is_unrunnable(cop: &str) -> bool {
-    static IMPLEMENTED: LazyLock<std::collections::HashSet<&'static str>> =
+    static IMPLEMENTED: LazyLock<HashSet<&'static str>> =
         LazyLock::new(|| crate::cops::ALL.iter().map(|r| r.name).chain(["Lint/Syntax"]).collect());
     is_known(cop) && (!IMPLEMENTED.contains(cop) || is_custom(cop))
 }
@@ -322,9 +382,10 @@ pub fn is_unrunnable(cop: &str) -> bool {
 /// Whether any loaded cop not in `disabled` (the cops the config turns off) is unrunnable (then a
 /// `disable all` range is never judged redundant). Unenumerable cops count as enabled.
 pub fn has_unrunnable(disabled: &[&str]) -> bool {
-    let open = OPEN.read().unwrap();
-    let (unknown, foreign) = (open.custom || !open.constants.is_empty(), open.foreign);
-    drop(open);
+    let (unknown, foreign) = loaded(|l| {
+        let open = l.open.read().unwrap();
+        (open.custom || !open.constants.is_empty(), open.foreign)
+    });
     unknown || (foreign && REGISTRY.iter().any(|c| !disabled.contains(c) && is_unrunnable(c)))
 }
 
@@ -335,17 +396,17 @@ pub fn is_builtin(cop: &str) -> bool {
 
 /// Whether a native plugin's gem has been loaded (required) in this process.
 pub fn plugin_loaded(gem: &str) -> bool {
-    REGISTRY.plugins.read().unwrap().1.contains(&gem)
+    loaded(|l| l.plugins.read().unwrap().1.contains(&gem))
 }
 
 /// The loaded native plugins, in load order.
 pub fn loaded_plugins() -> Vec<&'static NativePlugin> {
-    REGISTRY.plugins.read().unwrap().1.iter().filter_map(|g| native_plugin(g)).collect()
+    loaded(|l| l.plugins.read().unwrap().1.iter().filter_map(|g| native_plugin(g)).collect())
 }
 
 /// Whether a cop is registered: RuboCop's own always, a native plugin's once its gem is loaded.
 pub fn is_registered(cop: &str) -> bool {
-    plugin_of(cop).is_none_or(|p| REGISTRY.plugins.read().unwrap().1.contains(&p.gem))
+    plugin_of(cop).is_none_or(|p| plugin_loaded(p.gem))
 }
 
 /// The old names of renamed/removed/split/extracted cops (obsoletion.yml `cop_rules`).
@@ -436,15 +497,18 @@ pub fn qualified_cop_name(name: &str) -> Option<String> {
 /// subdirectory config names), or of a local file required after a plugin, never get the
 /// `no department given` warning.
 pub fn is_unqualified_cop_name(name: &str) -> bool {
-    UNQUALIFIED_COP_NAMES
-        .get_or_init(|| {
-            REGISTRY.iter().map(|c| c.rsplit('/').next().unwrap_or(c)).chain(["RedundantCopDisableDirective"]).collect()
-        })
-        .contains(name)
+    loaded(|l| {
+        l.unqualified_cop_names
+            .get_or_init(|| {
+                REGISTRY
+                    .iter()
+                    .map(|c| c.rsplit('/').next().unwrap_or(c))
+                    .chain(["RedundantCopDisableDirective"])
+                    .collect()
+            })
+            .contains(name)
+    })
 }
-
-static UNQUALIFIED_COP_NAMES: std::sync::OnceLock<std::collections::HashSet<&'static str>> =
-    std::sync::OnceLock::new();
 
 /// Memoizes Registry#unqualified_cop_names now, if nothing has yet.
 pub fn fill_unqualified_cop_names() {

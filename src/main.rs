@@ -1772,10 +1772,7 @@ impl<'a> Badges<'a> {
     }
 
     /// Without --only, --only-guide-cops or `AllCops: StyleGuideCopsOnly` keeps only cops whose
-    /// own config has a StyleGuide. Lint/RedundantCopDisableDirective is not a team cop:
-    /// Runner#redundant_cop_disable_directive runs it past this filter.
-    // ponytail: it so also enters Registry#disabled_names under the filter, which matters only
-    // for a config that disables it.
+    /// own config has a StyleGuide (`Resolved::in_style_guide`).
     fn badge_selected(&self, cop: &str, cfg: &Resolved) -> bool {
         self.badge_selected_in(cop, cfg, self.guide_only(cfg))
     }
@@ -1786,10 +1783,7 @@ impl<'a> Badges<'a> {
     }
 
     fn badge_selected_in(&self, cop: &str, cfg: &Resolved, guide_only: bool) -> bool {
-        self.selected(cop)
-            && (!guide_only
-                || cfg.hash.map(cop).is_some_and(|c| c.truthy("StyleGuide"))
-                || cop == "Lint/RedundantCopDisableDirective")
+        self.selected(cop) && (!guide_only || cfg.in_style_guide(cop))
     }
 }
 
@@ -2293,7 +2287,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     };
     // Cops recurse over the AST; runner::MAX_AST_DEPTH (1000) needs under 2 MiB, the rest is
     // headroom. Only touched pages are committed.
-    let big_stack = || thread::Builder::new().stack_size(64 << 20);
+    let big_stack = || thread::Builder::new().stack_size(runner::STACK_SIZE);
     // Files are linted in parallel up front, unless RuboCop's sequential order is observable:
     // --fail-fast stops at the first failing file (later files are neither inspected nor corrected),
     // and under -a a file reached through two paths (a symlink) must see the first correction.
