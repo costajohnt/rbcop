@@ -1772,10 +1772,7 @@ impl<'a> Badges<'a> {
     }
 
     /// Without --only, --only-guide-cops or `AllCops: StyleGuideCopsOnly` keeps only cops whose
-    /// own config has a StyleGuide. Lint/RedundantCopDisableDirective is not a team cop:
-    /// Runner#redundant_cop_disable_directive runs it past this filter.
-    // ponytail: it so also enters Registry#disabled_names under the filter, which matters only
-    // for a config that disables it.
+    /// own config has a StyleGuide (`Resolved::in_style_guide`).
     fn badge_selected(&self, cop: &str, cfg: &Resolved) -> bool {
         self.badge_selected_in(cop, cfg, self.guide_only(cfg))
     }
@@ -1786,10 +1783,7 @@ impl<'a> Badges<'a> {
     }
 
     fn badge_selected_in(&self, cop: &str, cfg: &Resolved, guide_only: bool) -> bool {
-        self.selected(cop)
-            && (!guide_only
-                || cfg.hash.map(cop).is_some_and(|c| c.truthy("StyleGuide"))
-                || cop == "Lint/RedundantCopDisableDirective")
+        self.selected(cop) && (!guide_only || cfg.in_style_guide(cop))
     }
 }
 
