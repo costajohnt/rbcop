@@ -56,6 +56,8 @@ fn backslash_path_argument_on_windows() {
     fs::write(dir.join(".rubocop.yml"), "AllCops:\n  SuggestExtensions: false\n  Exclude:\n    - 'lib/skip.rb'\n")
         .unwrap();
     fs::write(dir.join("lib/skip.rb"), "x  =  1\n").unwrap();
+    fs::create_dir(dir.join("lib/.hidden")).unwrap();
+    fs::write(dir.join("lib/.hidden/h.rb"), "x  =  1\n").unwrap();
     let mut args: Vec<&str> = SPACING.to_vec();
     args.extend(["lib\\m.rb", "lib/m.rb"]);
     let out = rbcop(&dir, &args);
@@ -67,5 +69,7 @@ fn backslash_path_argument_on_windows() {
     let stdout = String::from_utf8_lossy(&out.stdout);
     assert!(stdout.contains("== lib/m.rb =="), "{stdout}");
     assert!(!stdout.contains("skip.rb"), "{stdout}");
+    // A file below a hidden directory is not a target.
+    assert!(!stdout.contains("h.rb"), "{stdout}");
     let _ = fs::remove_dir_all(&dir);
 }

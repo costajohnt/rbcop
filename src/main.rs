@@ -1206,7 +1206,8 @@ fn add_inheritance_from_auto_generated_file(config_file: Option<&Path>, roots: &
     let todo = match config_file {
         None => AUTO_GENERATED_FILE.to_string(),
         Some(c) => {
-            let base = rbcop::config::cwd();
+            // Both canonical: on Windows that adds `\\?\`, which cwd() lacks.
+            let base = fs::canonicalize(rbcop::config::cwd()).map_err(|e| e.to_string())?;
             let dir =
                 fs::canonicalize(c).map_err(|e| e.to_string())?.parent().map(Path::to_path_buf).unwrap_or_default();
             if dir == base {

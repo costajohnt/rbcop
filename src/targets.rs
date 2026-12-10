@@ -187,7 +187,7 @@ fn is_hidden_dir(dir: &Path) -> bool {
 
 /// TargetFinder#hidden_file_in_dir?: any path component below `base` starts with a dot.
 fn hidden_in(file: &Path, base: &Path) -> bool {
-    let rel = file.strip_prefix(base).unwrap_or(file).display().to_string();
+    let rel = crate::config::ruby_path(file.strip_prefix(base).unwrap_or(file));
     rel.starts_with('.') || rel.contains("/.")
 }
 

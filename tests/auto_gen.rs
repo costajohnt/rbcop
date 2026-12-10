@@ -138,6 +138,17 @@ fn regenerate_todo_takes_only_auto_gen_options() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// `-c` naming the working directory's own config: the todo beside it is inherited by its bare name.
+#[test]
+fn config_option_in_the_working_directory_inherits_the_todo() {
+    let dir = project("todo-dash-c");
+    let out = rbcop(&dir, &["--cache", "false", "--auto-gen-config", "-c", ".rubocop.yml"]);
+    assert_eq!(out.status.code(), Some(0), "{}", String::from_utf8_lossy(&out.stderr));
+    let config = fs::read_to_string(dir.join(".rubocop.yml")).unwrap();
+    assert!(config.starts_with("inherit_from: .rubocop_todo.yml\n"), "{config}");
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// Deliberate difference: `.rubocop_todo.yml` is never written through a symlink (nor is the
 /// config it is wired into).
 #[cfg(unix)] // symlinks
