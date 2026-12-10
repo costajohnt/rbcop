@@ -62,6 +62,18 @@ built and uploaded by hand (steps 2 to 7) get no attestation. Check one with
 
 (`gh` 2.49 or newer, signed in; the attestations are public). Releases up to 0.1.4 have none.
 
+## crates.io
+
+After the release is published, from a clean checkout of its tag:
+
+    cargo publish --locked -p rbcop-ruby-prism   # only when vendor/ruby-prism changed
+    cargo publish --locked -p rbcop-rubydex      # only when vendor/rubydex changed
+    cargo publish --locked -p rbcop
+
+In that order: each needs the ones before it to be on crates.io. A published version cannot be
+replaced, so a change under `vendor/` also bumps that crate's version and the exact versions that
+name it in `Cargo.toml` and `vendor/rubydex/Cargo.toml`. CI packages all three on every pull request.
+
 ## glibc floor
 
 The `*-linux-gnu` archives target glibc 2.17 (`cargo zigbuild --target <target>.2.17` in

@@ -10,6 +10,8 @@ rust-version = "1.95"
 include = ["/src", "/config", "/build.rs", "/LICENSE", "/README.md"]
 edition = "2024"
 license = "MIT"
+keywords = ["ruby", "rubocop", "linter", "formatter"]
+categories = ["development-tools"]
 
 [dependencies]
 libc = "0.2"
