@@ -9,7 +9,7 @@ exit status). `README.md` covers install, usage, parity and speed.
 - Builds against the patched `vendor/ruby-prism` (package `rbcop-ruby-prism`) and `vendor/rubydex`
   (package `rbcop-rubydex`), both workspace members.
 - `scripts/ci.sh` is the gate: `cargo fmt --check`,
-  `cargo clippy --release --all-targets -- -D warnings`, `cargo build --release`,
+  `cargo clippy --release --all-targets --no-deps -- -D warnings`, `cargo build --release`,
   `cargo test --release`. With `RBCOP_CORPUS` and `RBCOP_ORACLE` set it also runs
   `check-cops.sh all`, `check-cold.sh`, `check-plugins.sh`, `check-generated.sh`,
   `check-cache.sh` (mastodon) and `check-autocorrect-all.sh` (`LIMIT=100`). Prints `ci: ok at <sha>`.

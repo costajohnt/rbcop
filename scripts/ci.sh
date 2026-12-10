@@ -17,7 +17,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 cargo fmt --check
-cargo clippy --release --locked --all-targets -- -D warnings
+# --no-deps: rbcop only, not the vendored workspace members.
+cargo clippy --release --locked --all-targets --no-deps -- -D warnings
 cargo build --release --locked
 cargo test --release --locked
 if [ -n "${RBCOP_CORPUS:-}" ] && [ -n "${RBCOP_ORACLE:-}" ]; then
