@@ -152,7 +152,7 @@ fn required_ruby_code_is_named_on_stderr() {
 fn unloadable_requires_abort() {
     let dir = project("unloadable");
     for (entry, message) in [
-        ("./nope.rb", format!("{}/./nope.rb", dir.canonicalize().unwrap().display())),
+        ("./nope.rb", format!("{}/./nope.rb", rbcop::config::ruby_path(&dir.canonicalize().unwrap()))),
         ("no_foo.rb", "no_foo.rb".to_string()),
         ("rbcop_no_such_gem_x", "rbcop_no_such_gem_x".to_string()),
     ] {
@@ -525,7 +525,7 @@ fn fallback_fail_fast_autocorrect_stops_correcting() {
     }
     let a = rbcop(&ours, true, &["-A", "-F", "-f", "e", "a.rb", "b.rb"]);
     let b = rubocop(&theirs, &["--cache", "false", "-A", "-F", "-f", "e", "a.rb", "b.rb"]);
-    let rel = |s: String, d: &Path| s.replace(&d.display().to_string(), "DIR");
+    let rel = |s: String, d: &Path| s.replace(&rbcop::config::ruby_path(d), "DIR");
     assert_eq!(rel(text(&a.stdout), &ours), rel(text(&b.stdout), &theirs));
     assert_eq!(a.status.code(), b.status.code());
     for f in ["a.rb", "b.rb"] {
@@ -634,6 +634,7 @@ fn fallback_output_matches_rubocop() {
 /// default.yml (its `AllCops: Include` brings in the .erb files, its Lint/Syntax Exclude applies),
 /// runs no cops on the files it brings in, names it on stderr, and under RBCOP_FALLBACK=1 hands
 /// those files whole to RuboCop (#484).
+#[cfg(unix)] // shell-script stub
 #[test]
 fn copless_plugin_files_go_to_rubocop() {
     let dir = project("copless");
@@ -722,7 +723,7 @@ fn fallback_autocorrect_matches_rubocop() {
     let theirs = project("ac-theirs");
     let a = rbcop(&ours, true, &["-A", "-f", "e"]);
     let b = rubocop(&theirs, &["--cache", "false", "-A", "-f", "e"]);
-    let rel = |s: String, d: &Path| s.replace(&d.display().to_string(), "DIR");
+    let rel = |s: String, d: &Path| s.replace(&rbcop::config::ruby_path(d), "DIR");
     assert_eq!(rel(text(&a.stdout), &ours), rel(text(&b.stdout), &theirs));
     for f in ["a.rb", "b.rb"] {
         assert_eq!(fs::read_to_string(ours.join(f)).unwrap(), fs::read_to_string(theirs.join(f)).unwrap(), "{f}");
@@ -738,6 +739,7 @@ const MISSING: &str = "rbcop: RuboCop runs them when one is found: add the ruboc
 /// when the bundle locks the gem, else `rubocop` on PATH), and `-r`, `--plugin` and custom formatter
 /// classes hand the whole run to it. With none found, or under RBCOP_FALLBACK=0, rbcop skips or
 /// refuses as before.
+#[cfg(unix)] // shell-script stub
 #[test]
 fn fallback_is_the_default() {
     let dir = project("default");
@@ -806,7 +808,7 @@ fn fallback_is_the_default() {
         r#"{"jsonrpc":"2.0","method":"initialized","params":{}}"#.to_string(),
         format!(
             r#"{{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{{"textDocument":{{"uri":"file://{}/a.rb","languageId":"ruby","version":1,"text":"foo(1)\n"}}}}}}"#,
-            dir.display()
+            rbcop::config::ruby_path(&dir)
         ),
         r#"{"jsonrpc":"2.0","id":2,"method":"shutdown"}"#.to_string(),
         r#"{"jsonrpc":"2.0","method":"exit"}"#.to_string(),
@@ -1025,6 +1027,7 @@ fn fallback_file_selection_matches_rubocop() {
 /// The child's offenses are kept in the result cache (#805): a warm run starts RuboCop (it loads
 /// the required code every run) but it skips the files rbcop has offenses for; a changed file, a
 /// changed loaded Ruby file, or a file a cop raised an error or a warning on is inspected again.
+#[cfg(unix)] // shell-script stub
 #[test]
 fn fallback_results_are_cached() {
     let dir = project("cached");
@@ -1588,7 +1591,7 @@ fn required_class_new_replaces_a_native_cop() {
     }
     let a = rbcop(&dir, true, &["--cache", "false", "-a", "-f", "e"]);
     let b = rubocop(&theirs, &["--cache", "false", "-a", "-f", "e"]);
-    let rel = |s: String, d: &Path| s.replace(&d.display().to_string(), "DIR");
+    let rel = |s: String, d: &Path| s.replace(&rbcop::config::ruby_path(d), "DIR");
     assert_eq!(rel(text(&a.stdout), &dir), rel(text(&b.stdout), &theirs));
     assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), fs::read_to_string(theirs.join("a.rb")).unwrap());
 }
@@ -1734,6 +1737,7 @@ fn child_inspects_in_parallel_workers() {
 
 /// #831: the child's arguments with and without parallel inspection, and its cache directory
 /// removed when it fails.
+#[cfg(unix)] // shell-script stub
 #[test]
 fn parallel_child_cache_is_removed_on_failure() {
     let dir = project("parallel-fail");

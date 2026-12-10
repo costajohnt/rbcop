@@ -83,7 +83,7 @@ fn remote_inherit_from() {
             .env("RUBOCOP_CACHE_ROOT", dir.join("cache"))
             .output()
             .unwrap();
-        let stdout = String::from_utf8_lossy(&out.stdout).replace(&format!("{}/", dir.display()), "");
+        let stdout = String::from_utf8_lossy(&out.stdout).replace(&format!("{}/", rbcop::config::ruby_path(&dir)), "");
         (out.status.code(), stdout, String::from_utf8_lossy(&out.stderr).into_owned())
     };
     let take = || std::mem::take(&mut *log.lock().unwrap());
@@ -180,8 +180,8 @@ fn remote_cache_root_option() {
         "Warning: Remote configuration cache files were stored in `{}` because a desired cache root (`{}`) was \
          not set at the top level. Consider setting `AllCops: CacheRootDirectory` in your toplevel configuration \
          file, using the `RUBOCOP_CACHE_ROOT` environment variable, or using CLI options.\n",
-        early.display(),
-        root.join("rubocop_cache").display()
+        rbcop::config::ruby_path(&early),
+        rbcop::config::ruby_path(&root.join("rubocop_cache"))
     );
     assert_eq!(stderr, want);
     let _ = fs::remove_dir_all(&dir);

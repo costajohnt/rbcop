@@ -74,17 +74,24 @@ impl Pattern {
 
     /// PathUtil.match_path?
     pub fn matches(&self, path: &str) -> bool {
+        // Windows: globs and the path compared in Ruby's forward-slash spelling.
+        #[cfg(windows)]
+        let path = &*ruby_path(Path::new(path));
         match self {
-            Pattern::Exact(s) => s == path || hidden_file_in_not_hidden_dir(s, path),
+            Pattern::Exact(s) => {
+                #[cfg(windows)]
+                let s = &ruby_path(Path::new(s));
+                s == path || hidden_file_in_not_hidden_dir(s, path)
+            }
             Pattern::Regex(r) => r.is_match(path),
             // `pattern == path` first: a file named `[x].rb` matches itself.
             Pattern::Glob(p) if p == path => true,
             Pattern::Glob(p) => {
-                let p: std::borrow::Cow<str> = if p.starts_with("..") {
-                    expand_path(Path::new(p), &cwd()).display().to_string().into()
-                } else {
-                    p.into()
-                };
+                let p: std::borrow::Cow<str> =
+                    if p.starts_with("..") { ruby_path(&expand_path(Path::new(p), &cwd())).into() } else { p.into() };
+                // Absolute patterns are config paths joined with the platform's separator.
+                #[cfg(windows)]
+                let p: std::borrow::Cow<str> = ruby_path(Path::new(&*p)).into();
                 glob::fnmatch(&p, path, false) || hidden_file_in_not_hidden_dir(&p, path)
             }
         }
@@ -1022,7 +1029,7 @@ impl Store {
     /// Version.parser_version's ConfigLoader.load_yaml_configuration of the config file found from
     /// the working directory (not `-c`), which `-d` names.
     pub fn debug_pwd_yaml(&mut self) {
-        let shown = self.find_config_path(&self.cwd).map_or(BUILT_IN_DEFAULT.into(), |p| p.display().to_string());
+        let shown = self.find_config_path(&self.cwd).map_or(BUILT_IN_DEFAULT.into(), |p| ruby_path(&p));
         self.debug(&format!("configuration from {shown}\n"));
     }
 
@@ -1042,7 +1049,7 @@ impl Store {
             },
             false => text,
         };
-        Ok(match parse_yaml_bytes(&text, &path.display().to_string()) {
+        Ok(match parse_yaml_bytes(&text, &ruby_path(&path)) {
             Ok(Value::Map(m)) => m.map("AllCops").and_then(|a| a.get("CacheRootDirectory")?.as_string()),
             _ => None,
         })
@@ -1206,7 +1213,7 @@ impl Store {
         if let Some(r) = self.resolved.get(&file) {
             return Ok(r.clone());
         }
-        self.debug(&format!("For {}: ", dir.display()));
+        self.debug(&format!("For {}: ", ruby_path(dir)));
         let hash = match &file {
             // ConfigLoader.apply_default_overrides: only the command line can turn preview on here.
             None => {
@@ -1273,8 +1280,8 @@ impl Store {
         let printed_from = debug_out().len();
         let text = std::fs::read(path).map_err(|e| match e.kind() {
             // ConfigLoader.read_file's ConfigNotFoundError.
-            std::io::ErrorKind::NotFound => format!("Configuration file not found: {}", path.display()),
-            _ => format!("{}: {e}", path.display()),
+            std::io::ErrorKind::NotFound => format!("Configuration file not found: {}", ruby_path(path)),
+            _ => format!("{}: {e}", ruby_path(path)),
         })?;
         // ConfigLoader.load_yaml_configuration runs every config file through ERB; text without
         // `<%` comes out of ERB unchanged.
@@ -1284,22 +1291,22 @@ impl Store {
                 None => {
                     self.warnings.push(format!(
                         "{}: ERB in config needs ruby, which cannot be run; parsed as plain YAML",
-                        path.display()
+                        ruby_path(path)
                     ));
                     text
                 }
             },
             false => text,
         };
-        let parsed = parse_yaml_bytes(&text, &path.display().to_string())?;
+        let parsed = parse_yaml_bytes(&text, &ruby_path(path))?;
         // ConfigLoader.load_yaml_configuration
-        self.debug(&format!("configuration from {}\n", path.display()));
+        self.debug(&format!("configuration from {}\n", ruby_path(path)));
         let mut hash = match parsed {
             Value::Map(m) => Arc::unwrap_or_clone(m),
             // `yaml_tree_to_hash(yaml_tree) || {}`
             Value::Null | Value::Bool(false) => Map::default(),
             // A ValidationError, which the CLI prints as `Error: ...`.
-            _ => return Err(format!("Error: Malformed configuration in {}", path.display())),
+            _ => return Err(format!("Error: Malformed configuration in {}", ruby_path(path))),
         };
         // What this file's `plugins:`, `require:` and inherit_gem will likely look up, for the first
         // lookup that runs ruby to answer too (ruby_lookup). Each costs the batch ~10 ms, so not
@@ -1350,7 +1357,7 @@ impl Store {
                         if key == "require" && capable {
                             migrate.push((plugins.len(), true, format!(
                                 "{s} extension supports plugin, specify `plugins: {s}` instead of `require: {s}` in {}.\nFor more information, see https://docs.rubocop.org/rubocop/plugin_migration_guide.html.\n",
-                                path.display()
+                                ruby_path(path)
                             )));
                         }
                         // Plugin::Loader.normalize
@@ -1422,7 +1429,7 @@ impl Store {
                 _ => PathBuf::from(format!("{}.rb", p.display())),
             };
             let Some(file) = [rb(at(n)), rb(at(&n.replace('-', "/")))].into_iter().find(|f| f.is_file()) else {
-                missing.get_or_insert_with(|| (i, format!("cannot load such file -- {}", at(n).display())));
+                missing.get_or_insert_with(|| (i, format!("cannot load such file -- {}", ruby_path(&at(n)))));
                 continue;
             };
             ruby_file_constants(&file, &mut self.plugin_constants);
@@ -1543,7 +1550,7 @@ impl Store {
                     let Some((url, cache)) = self.remote_file(&url, relative)? else {
                         self.warnings.push(format!(
                             "{}: remote inherit_from {entry} needs ruby, which cannot be run; skipped",
-                            path.display()
+                            ruby_path(path)
                         ));
                         continue;
                     };
@@ -1566,7 +1573,7 @@ impl Store {
             }
             // RuboCop recurses until its stack overflows; report the cycle instead.
             if self.loading.contains(&base_path) {
-                return Err(format!("{}: inherit_from cycle through {}", path.display(), base_path.display()));
+                return Err(format!("{}: inherit_from cycle through {}", ruby_path(path), ruby_path(&base_path)));
             }
             self.loading.push(base_path.clone());
             let base = self.load_file(&base_path, true);
@@ -1689,7 +1696,7 @@ impl Store {
     fn add_missing_namespaces(&mut self, path: &Path, hash: &mut Map) -> Result<(), String> {
         let legacy = validator::legacy_cop_names();
         let shown = validator::smart_path(path, &self.cwd);
-        let origin = path.display().to_string();
+        let origin = ruby_path(path);
         let keys: Vec<String> = hash.keys().filter(|k| !legacy.contains(&k.to_string())).map(String::from).collect();
         let mut warnings = Vec::new();
         let mut result = Ok(());
@@ -1736,7 +1743,7 @@ impl Store {
         let top_dir = top.parent().unwrap();
         for e in seq(Some(high_excludes)) {
             let e = match &e {
-                Value::Str(s) if !s.starts_with('/') => Value::Str(top_dir.join(s).display().to_string()),
+                Value::Str(s) if !s.starts_with('/') => Value::Str(ruby_path(&top_dir.join(s))),
                 _ => e,
             };
             if !excludes.contains(&e) {
@@ -1946,7 +1953,7 @@ impl Store {
             let mut config = Map::default();
             for path in &paths {
                 let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-                if let Value::Map(m) = parse_yaml_file(&text, &path.display().to_string())? {
+                if let Value::Map(m) = parse_yaml_file(&text, &ruby_path(path))? {
                     for (k, v) in Arc::unwrap_or_clone(m).0 {
                         config.insert(k, v);
                     }
@@ -2323,7 +2330,7 @@ fn batch_answers(mut out: &[u8]) -> Vec<Option<Answer>> {
 fn render_erb(path: &Path, text: &[u8]) -> Result<Option<Vec<u8>>, String> {
     use std::io::Write;
     use std::process::{Command, Stdio};
-    crate::no_ruby::refuse(&format!("{}: ERB in config", path.display()))?;
+    crate::no_ruby::refuse(&format!("{}: ERB in config", ruby_path(path)))?;
     // No local variables before `result`: ERB's default binding is a fresh top level. Inside
     // RuboCop the rubocop gem is activated; templates such as rubocop-shopify's read its version
     // from Gem.loaded_specs, so that sees the version rbcop matches.
@@ -2350,7 +2357,7 @@ end"#
     };
     // A template that exits before reading its input closes the pipe; the exit status tells.
     let _ = child.stdin.take().expect("piped stdin").write_all(text);
-    let out = child.wait_with_output().map_err(|e| format!("{}: ruby: {e}", path.display()))?;
+    let out = child.wait_with_output().map_err(|e| format!("{}: ruby: {e}", ruby_path(path)))?;
     if !out.status.success() {
         return Err(String::from_utf8_lossy(&out.stderr).trim_end().to_string());
     }
@@ -3018,7 +3025,7 @@ fn make_excludes_absolute(hash: &mut Map, base: &Path) {
     for (_, v) in &hash.0 {
         let Some(Value::Seq(items)) = v.as_map().and_then(|m| m.get("Exclude")) else { continue };
         let absolute = items.iter().map(|item| match item {
-            Value::Str(s) if !s.starts_with('/') => Value::Str(normalize(&base.join(s)).display().to_string()),
+            Value::Str(s) if !s.starts_with('/') => Value::Str(ruby_path(&normalize(&base.join(s)))),
             item => item.clone(),
         });
         memo.insert(Arc::as_ptr(items) as usize, Some(Value::Seq(Arc::new(absolute.collect()))));
@@ -3125,6 +3132,17 @@ fn lockfile_gem_versions() {
     assert!(!v.contains_key("actionpack") && !v.contains_key("rails"));
 }
 
+/// Windows: verbatim paths (fs::canonicalize's, and Ruby's `//?/` spelling of them) lose the prefix,
+/// a verbatim UNC path becomes `//host/share/...`.
+#[cfg(windows)]
+#[test]
+fn ruby_path_drops_verbatim_prefixes() {
+    assert_eq!(ruby_path(Path::new(r"\\?\C:\a\b.rb")), "C:/a/b.rb");
+    assert_eq!(ruby_path(Path::new(r"\\?\UNC\h\s\a.rb")), "//h/s/a.rb");
+    assert_eq!(ruby_path(Path::new("//?/C:/a/b.rb")), "C:/a/b.rb");
+    assert_eq!(ruby_path(Path::new(r"lib\m.rb")), "lib/m.rb");
+}
+
 /// #777: one ruby answers lookups as a ruby per lookup would (found or not, gem or standard
 /// library), and an unfinished batch answers only what it finished.
 #[test]
@@ -3147,7 +3165,10 @@ fn batched_lookups_answer_as_single_rubies() {
         .iter()
         .map(|(k, n)| {
             let out = Command::new("ruby").args(["-e", k.script(), "--", n]).output().unwrap();
-            Some((out.status.success(), out.stdout, out.stderr))
+            // Windows Ruby writes stdout and stderr in text mode (CRLF); the batch answers carry LF.
+            let lf =
+                |b: Vec<u8>| if cfg!(windows) { String::from_utf8_lossy(&b).replace("\r\n", "\n").into() } else { b };
+            Some((out.status.success(), lf(out.stdout), lf(out.stderr)))
         })
         .collect();
     assert_eq!(batch, single);
@@ -3169,7 +3190,47 @@ pub fn cwd() -> PathBuf {
     // Ruby's Dir.pwd is getcwd(3), the physical path (/private/tmp, not /tmp); so is current_dir.
     // Read once: cops ask per file, getcwd is slow on macOS, and rbcop never changes directory.
     static CWD: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    CWD.get_or_init(|| std::env::current_dir().unwrap_or_default()).clone()
+    #[cfg(not(windows))]
+    return CWD.get_or_init(|| std::env::current_dir().unwrap_or_default()).clone();
+    // Windows: the long name (C:\Users\runneradmin, not a TEMP spelled C:\Users\RUNNER~1), without a
+    // `\\?\` prefix. Not canonicalized: a mapped or `subst` drive keeps its letter (`Z:\proj`).
+    #[cfg(windows)]
+    CWD.get_or_init(|| without_verbatim(long_path(std::env::current_dir().unwrap_or_default()))).clone()
+}
+
+/// Windows: `p` with 8.3 short names expanded (GetLongPathNameW); drive mappings, junctions and
+/// symlinks are left alone. `p` itself when that fails.
+#[cfg(windows)]
+fn long_path(p: PathBuf) -> PathBuf {
+    use std::os::windows::ffi::{OsStrExt, OsStringExt};
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetLongPathNameW(short: *const u16, long: *mut u16, len: u32) -> u32;
+    }
+    let wide: Vec<u16> = p.as_os_str().encode_wide().chain(Some(0)).collect();
+    let mut buf = vec![0u16; 32768];
+    // SAFETY: `wide` is NUL-terminated and `buf` holds `buf.len()` u16s.
+    let n = unsafe { GetLongPathNameW(wide.as_ptr(), buf.as_mut_ptr(), buf.len() as u32) } as usize;
+    if n == 0 || n >= buf.len() {
+        return p;
+    }
+    PathBuf::from(std::ffi::OsString::from_wide(&buf[..n]))
+}
+
+/// `p` without the `\\?\` prefix fs::canonicalize adds on Windows (`\\?\UNC\h\s` is `\\h\s`),
+/// which git and Ruby do not take. Also as Ruby hands it back: `//?/C:/a`.
+pub fn without_verbatim(p: PathBuf) -> PathBuf {
+    #[cfg(windows)]
+    {
+        let s = p.display().to_string().replace('/', "\\");
+        if let Some(unc) = s.strip_prefix(r"\\?\UNC\") {
+            return format!(r"\\{unc}").into();
+        }
+        if let Some(rest) = s.strip_prefix(r"\\?\") {
+            return rest.into();
+        }
+    }
+    p
 }
 
 /// File.expand_path(path, base): absolute, with `.` and `..` folded, symlinks untouched.
@@ -3191,10 +3252,22 @@ fn normalize(path: &Path) -> PathBuf {
     out
 }
 
+/// A path as Ruby spells it: itself on Unix; on Windows with forward slashes and without the
+/// `\\?\` prefix fs::canonicalize adds (`File.expand_path` gives `D:/a/b.rb`).
+pub fn ruby_path(p: &Path) -> String {
+    #[cfg(windows)]
+    return without_verbatim(p.to_path_buf()).display().to_string().replace('\\', "/");
+    #[cfg(not(windows))]
+    p.display().to_string()
+}
+
 /// PathUtil.relative_path(path, base).
 pub fn relative_path(path: &Path, base: &Path) -> String {
+    // Windows: `\\?\C:\a` and `C:\a` share no component, so compare them without the prefix.
+    #[cfg(windows)]
+    let (path, base) = (&without_verbatim(path.to_path_buf()), &without_verbatim(base.to_path_buf()));
     if let Ok(rest) = path.strip_prefix(base) {
-        return rest.display().to_string();
+        return ruby_path(rest);
     }
     let (p, b): (Vec<_>, Vec<_>) = (path.components().collect(), base.components().collect());
     let common = p.iter().zip(&b).take_while(|(x, y)| x == y).count();
@@ -3205,7 +3278,7 @@ pub fn relative_path(path: &Path, base: &Path) -> String {
     for c in &p[common..] {
         out.push(c);
     }
-    out.display().to_string()
+    ruby_path(&out)
 }
 
 /// Topmost file named one of `names` from `start` up to `/` (FileFinder#find_last_file_upwards).

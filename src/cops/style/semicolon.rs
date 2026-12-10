@@ -161,7 +161,7 @@ impl Cop for Semicolon {
                 lines.entry(src.line_of(t.start)).or_default().push(*t);
             }
             let semi = |t: Option<&Token>| t.is_some_and(|t| t.kind == sys::PM_TOKEN_SEMICOLON);
-            let kind_at = |t: Option<&Token>, k: u32| t.is_some_and(|t| t.kind == k);
+            let kind_at = |t: Option<&Token>, k: crate::source::TokenKind| t.is_some_and(|t| t.kind == k);
             let left_curly = |t: Option<&Token>| {
                 t.is_some_and(|t| {
                     t.kind == sys::PM_TOKEN_LAMBDA_BEGIN

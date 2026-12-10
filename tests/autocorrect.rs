@@ -43,7 +43,7 @@ fn autocorrect_matches_rubocop() {
             .arg(".")
             .output()
             .unwrap();
-        let prefix = format!("{}/", work.canonicalize().unwrap().display());
+        let prefix = format!("{}/", rbcop::config::ruby_path(&work.canonicalize().unwrap()));
         let report = String::from_utf8(out.stdout).unwrap().replace(&prefix, "");
         assert_eq!(report, fs::read_to_string(dir.join("expected.txt")).unwrap(), "{case}: report");
         for e in fs::read_dir(dir.join("expected")).unwrap().flatten() {
@@ -83,7 +83,7 @@ fn diff_matches_rubocop() {
             .arg(".")
             .output()
             .unwrap();
-        let prefix = format!("{}/", work.canonicalize().unwrap().display());
+        let prefix = format!("{}/", rbcop::config::ruby_path(&work.canonicalize().unwrap()));
         let report = String::from_utf8(out.stdout).unwrap().replace(&prefix, "");
         assert_eq!(report, fs::read_to_string(dir.join("diff.txt")).unwrap(), "{case}: --diff output");
         for e in fs::read_dir(dir.join("input")).unwrap().flatten() {

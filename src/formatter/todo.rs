@@ -41,7 +41,7 @@ pub(super) struct Todo {
 
 impl Todo {
     pub(super) fn new(path: &Path) -> Todo {
-        Todo { path: path.display().to_string(), ..Todo::default() }
+        Todo { path: crate::config::ruby_path(path), ..Todo::default() }
     }
 }
 
@@ -49,7 +49,7 @@ impl Formatter for Todo {
     fn file_finished(&mut self, _out: &mut String, _cx: &Ctx, f: &FileOut) {
         for o in &f.offenses {
             *self.counts.entry(o.cop.to_string()).or_default() += 1;
-            self.files.entry(o.cop.to_string()).or_default().insert(f.path.display().to_string());
+            self.files.entry(o.cop.to_string()).or_default().insert(crate::config::ruby_path(f.path));
         }
     }
 
@@ -162,7 +162,7 @@ impl Todo {
                         lit.strip_prefix('/').and_then(|r| r.rsplit_once('/')).map_or(lit.as_str(), |(s, _)| s);
                     let _ = writeln!(out, "    - !ruby/regexp /{source}/");
                 }
-                Value::Str(s) if s.starts_with('/') => {
+                Value::Str(s) if Path::new(&s).is_absolute() => {
                     let _ = writeln!(out, "    - '{}'", crate::config::relative_path(Path::new(&s), parent));
                 }
                 // Pathname#relative_path_from raises for a relative path, which is written as is.

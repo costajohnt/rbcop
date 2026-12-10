@@ -464,8 +464,13 @@ fn bar_width(tty: bool) -> usize {
     let w = if tty {
         winsize(1)
     } else {
-        use std::os::fd::AsRawFd;
-        std::fs::File::open("/dev/tty").ok().and_then(|f| winsize(f.as_raw_fd()))
+        #[cfg(unix)]
+        {
+            use std::os::fd::AsRawFd;
+            std::fs::File::open("/dev/tty").ok().and_then(|f| winsize(f.as_raw_fd()))
+        }
+        #[cfg(not(unix))]
+        None
     };
     w.filter(|&w| w >= 20).unwrap_or(80)
 }

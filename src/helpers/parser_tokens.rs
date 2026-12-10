@@ -1,6 +1,6 @@
 //! Prism lexer tokens shaped like rubocop-ast's `processed_source.sorted_tokens` (parser gem tokens).
 
-use crate::source::{Source, Token};
+use crate::source::{Source, Token, TokenKind};
 use ruby_prism_sys as sys;
 
 /// Prism tokens minus those the parser gem has no counterpart for: newlines the grammar ignores
@@ -54,7 +54,7 @@ pub fn first_non_comment_token(src: &Source, first_code: Option<usize>) -> Optio
     if !src.text[..first_code.unwrap_or(src.text.len())].contains(';') {
         return first_code;
     }
-    let comment = |k: u32| matches!(k, sys::PM_TOKEN_COMMENT | sys::PM_TOKEN_EMBDOC_BEGIN | sys::PM_TOKEN_NEWLINE);
+    let comment = |k: TokenKind| matches!(k, sys::PM_TOKEN_COMMENT | sys::PM_TOKEN_EMBDOC_BEGIN | sys::PM_TOKEN_NEWLINE);
     sorted_tokens(src).iter().find(|t| !comment(t.kind)).map(|t| t.start).or(first_code)
 }
 
@@ -64,7 +64,7 @@ pub fn first_non_comment_token(src: &Source, first_code: Option<usize>) -> Optio
 pub fn last_token_line(src: &Source) -> Option<usize> {
     use sys::*;
     let raw = src.lex_tokens();
-    let skip = |k: u32| matches!(k, PM_TOKEN_IGNORED_NEWLINE | PM_TOKEN___END__ | PM_TOKEN_EMBDOC_LINE | PM_TOKEN_EMBDOC_END);
+    let skip = |k: TokenKind| matches!(k, PM_TOKEN_IGNORED_NEWLINE | PM_TOKEN___END__ | PM_TOKEN_EMBDOC_LINE | PM_TOKEN_EMBDOC_END);
     let continuation = |t: Option<&Token>| {
         t.is_some_and(|t| matches!(t.kind, PM_TOKEN_COMMENT | PM_TOKEN_AMPERSAND_DOT | PM_TOKEN_DOT))
     };
@@ -181,13 +181,13 @@ pub fn left_curly_brace(t: &Token) -> bool {
 }
 
 /// Parser token types with no single Prism counterpart (see `translated`).
-pub const T_OP_ASGN: u32 = 1000;
+pub const T_OP_ASGN: TokenKind = 1000;
 /// A whole simple string literal (`'a'`, `"a"`, `""`): parser's `tSTRING`.
-pub const T_STRING: u32 = 1001;
+pub const T_STRING: TokenKind = 1001;
 /// `:sym` in one token: parser's `tSYMBOL`.
-pub const T_SYMBOL: u32 = 1002;
+pub const T_SYMBOL: TokenKind = 1002;
 /// Regexp options after the closing `/` (possibly empty): parser's `tREGEXP_OPT`.
-pub const T_REGEXP_OPT: u32 = 1003;
+pub const T_REGEXP_OPT: TokenKind = 1003;
 
 /// `processed_source.tokens` as RuboCop sees them with the Prism translation lexer
 /// (`Prism::Translation::Parser::Lexer#to_a`), in source order. Kinds are Prism kinds standing in
@@ -209,7 +209,7 @@ fn translate(src: &Source) -> Vec<Token> {
     let mut out: Vec<Token> = Vec::with_capacity(raw.len() + 16);
     let mut pending_nl: Option<Token> = None;
     let mut quotes: Vec<&[u8]> = Vec::new();
-    let tok = |kind: u32, start: usize, end: usize| Token { kind, start, end };
+    let tok = |kind: TokenKind, start: usize, end: usize| Token { kind, start, end };
     let mut i = 0;
     while i < raw.len() {
         let t = raw[i];
@@ -389,7 +389,7 @@ pub fn translated_sorted(src: &Source) -> Vec<Token> {
 }
 
 /// Prism kinds that share one parser token type, collapsed to one representative.
-fn canonical(kind: u32) -> u32 {
+fn canonical(kind: TokenKind) -> TokenKind {
     use sys::*;
     match kind {
         PM_TOKEN_AMPERSAND_AMPERSAND_EQUAL

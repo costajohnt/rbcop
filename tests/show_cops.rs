@@ -49,8 +49,21 @@ fn show_cops_matches_rubocop() {
             .env_remove("CI")
             .output()
             .unwrap();
-        let actual = String::from_utf8(out.stdout).unwrap().replace(&project.display().to_string(), "<project>");
+        let actual = String::from_utf8(out.stdout).unwrap().replace(&rbcop::config::ruby_path(&project), "<project>");
         let expected = std::fs::read_to_string(dir.join(format!("expected/{name}.txt"))).unwrap();
+        // Psych double-quotes a string that starts with a non-word character: the recorded
+        // `/home/...` paths, not `D:/a/...`.
+        let expected: String = if cfg!(windows) {
+            expected
+                .split_inclusive('\n')
+                .map(|l| match l.split_once("\"<project>").map(|(h, r)| (h, r.strip_suffix("\"\n"))) {
+                    Some((head, Some(rest))) => format!("{head}<project>{rest}\n"),
+                    _ => l.to_string(),
+                })
+                .collect()
+        } else {
+            expected
+        };
         if actual != expected {
             let first = expected
                 .lines()

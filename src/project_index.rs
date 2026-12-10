@@ -56,8 +56,12 @@ pub fn install(paths: Vec<String>) {
         .values()
         .filter_map(|doc| {
             let path = doc.uri().strip_prefix("file://")?;
-            let (mtime, size) = std::fs::metadata(path)
-                .ok()
+            // Deliberate difference: RuboCop stats the URI less `file://`, undecoded, which names no
+            // file for `a%20b.rb` (a space) or `/C:/a.rb` (Windows), so editing such a file never
+            // changed the signature. rbcop stats the decoded path.
+            let (mtime, size) = doc
+                .file_path()
+                .and_then(|p| std::fs::metadata(p).ok())
                 .map(|m| {
                     let t = m.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok());
                     (t.map_or(0, |d| d.as_nanos()), m.len())
@@ -475,11 +479,17 @@ fn shape_for(sig: &[Parameter]) -> Option<(usize, Option<usize>, bool)> {
 
 /// `File.identical?`: both exist and are the same file.
 pub fn identical(a: &Path, b: &Path) -> bool {
-    use std::os::unix::fs::MetadataExt;
-    match (std::fs::metadata(a), std::fs::metadata(b)) {
-        (Ok(x), Ok(y)) => x.dev() == y.dev() && x.ino() == y.ino(),
-        _ => false,
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        match (std::fs::metadata(a), std::fs::metadata(b)) {
+            (Ok(x), Ok(y)) => x.dev() == y.dev() && x.ino() == y.ino(),
+            _ => false,
+        }
     }
+    // Elsewhere: both resolve to the same canonical path.
+    #[cfg(not(unix))]
+    matches!((std::fs::canonicalize(a), std::fs::canonicalize(b)), (Ok(x), Ok(y)) if x == y)
 }
 
 /// `same_file?`.

@@ -18,16 +18,22 @@ pub fn ruby_platform() -> String {
         ("aarch64", "macos") => "arm64",
         (a, _) => a,
     };
-    if std::env::consts::OS != "macos" {
-        return format!("{arch}-{}", std::env::consts::OS);
+    // RubyInstaller's Ruby (the usual one on Windows) reports `x64-mingw-ucrt`.
+    #[cfg(windows)]
+    return format!("{}-mingw-ucrt", if arch == "x86_64" { "x64" } else { arch });
+    #[cfg(not(windows))]
+    {
+        if std::env::consts::OS != "macos" {
+            return format!("{arch}-{}", std::env::consts::OS);
+        }
+        // SAFETY: uname fills the struct we pass; release is NUL-terminated.
+        let release = unsafe {
+            let mut u: libc::utsname = std::mem::zeroed();
+            libc::uname(&mut u);
+            std::ffi::CStr::from_ptr(u.release.as_ptr()).to_string_lossy().into_owned()
+        };
+        format!("{arch}-darwin{}", release.split('.').next().unwrap_or(""))
     }
-    // SAFETY: uname fills the struct we pass; release is NUL-terminated.
-    let release = unsafe {
-        let mut u: libc::utsname = std::mem::zeroed();
-        libc::uname(&mut u);
-        std::ffi::CStr::from_ptr(u.release.as_ptr()).to_string_lossy().into_owned()
-    };
-    format!("{arch}-darwin{}", release.split('.').next().unwrap_or(""))
 }
 
 /// Ruby's JSON.generate string escaping.
@@ -100,7 +106,14 @@ impl Formatter for Emacs {
                 ""
             };
             let msg = format!("{tag}{}", o.message).replace('\n', " ");
-            let _ = writeln!(out, "{}:{}:{}: {}: {msg}", f.path.display(), o.line, o.real_column(), o.severity.code());
+            let _ = writeln!(
+                out,
+                "{}:{}:{}: {}: {msg}",
+                crate::config::ruby_path(f.path),
+                o.line,
+                o.real_column(),
+                o.severity.code()
+            );
         }
     }
 }
@@ -117,7 +130,7 @@ impl Formatter for Oracle {
             let _ = writeln!(
                 out,
                 "{}:{}:{}:{}:{}: {}: {msg}",
-                f.path.display(),
+                crate::config::ruby_path(f.path),
                 o.line,
                 o.real_column(),
                 o.last_line,
@@ -134,7 +147,7 @@ pub(super) struct Files;
 impl Formatter for Files {
     fn file_finished(&mut self, out: &mut String, _cx: &Ctx, f: &FileOut) {
         if !f.offenses.is_empty() {
-            let _ = writeln!(out, "{}", f.path.display());
+            let _ = writeln!(out, "{}", crate::config::ruby_path(f.path));
         }
     }
 }
@@ -289,7 +302,7 @@ pub fn hash_for_problems(path: &str, file: &Path, errors: &[String], warnings: &
     if errors.is_empty() && warnings.is_empty() {
         return (out, 0, 0);
     }
-    let abs = crate::config::expand_path(file, &crate::config::cwd()).to_string_lossy().into_owned();
+    let abs = crate::config::ruby_path(&crate::config::expand_path(file, &crate::config::cwd()));
     let location = regex::Regex::new(&format!("{}((?::[0-9]+)*)", regex::escape(&abs))).unwrap();
     for (i, (key, messages)) in [("errors", errors), ("warnings", warnings)].into_iter().enumerate() {
         if messages.is_empty() {
@@ -374,7 +387,7 @@ impl Formatter for Junit {
                 .classnames
                 .entry(f.path.to_path_buf())
                 .or_insert_with(|| {
-                    let p = f.path.display().to_string();
+                    let p = crate::config::ruby_path(f.path);
                     p.strip_suffix(".rb").unwrap_or(&p).replace(&pwd, "").replace('/', ".")
                 })
                 .clone();
@@ -386,7 +399,7 @@ impl Formatter for Junit {
                     let text = if o.global {
                         PSEUDO_SOURCE_RANGE.to_string()
                     } else {
-                        format!("{}:{}:{}", f.path.display(), o.line, o.real_column())
+                        format!("{}:{}:{}", crate::config::ruby_path(f.path), o.line, o.real_column())
                     };
                     (o.message.clone(), text)
                 })

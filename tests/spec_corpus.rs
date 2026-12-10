@@ -68,7 +68,7 @@ fn run(dir: &Path, cop: &str, autocorrect: bool) -> (String, String) {
         cmd.args(["--only", cop]);
     }
     let out = cmd.current_dir(dir).args(["--config", ".rubocop.yml", "--format", "emacs", "."]).output().unwrap();
-    let prefix = format!("{}/", dir.canonicalize().unwrap().display());
+    let prefix = format!("{}/", rbcop::config::ruby_path(&dir.canonicalize().unwrap()));
     let stdout = String::from_utf8_lossy(&out.stdout).replace(&prefix, "");
     let status = out.status.code().map_or("signal".into(), |c| c.to_string());
     (stdout, status)
@@ -79,6 +79,14 @@ fn check(root: &Path, variant: &str, work: &Path) -> Vec<String> {
     let cop = variant.split('/').next().unwrap().replace('_', "/");
     let input = sections(&root.join(format!("{variant}.input")));
     let expected = sections(&root.join(format!("{variant}.expected")));
+    // Windows refuses these characters in file names: such a variant cannot be set up there. And
+    // RuboCop skips Lint/ScriptPermission on Windows, as rbcop does.
+    if cfg!(windows)
+        && (cop == "Lint/ScriptPermission"
+            || input.iter().any(|(name, _)| name.contains(['<', '>', ':', '"', '|', '?', '*'])))
+    {
+        return Vec::new();
+    }
     let _ = fs::remove_dir_all(work);
     for (name, body) in &input {
         let path = work.join(name);

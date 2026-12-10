@@ -3,7 +3,6 @@
 use crate::config::{Resolved, Store, expand_path, glob};
 use std::fs;
 use std::io::{BufRead, BufReader};
-use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
 /// `only_recognized`: `--only-recognized-file-types` (TargetFinder mode :only_recognized_file_types).
@@ -27,7 +26,11 @@ pub fn find(
             walk(&abs, &cfg, &mut all);
             // Ruby String#sort: byte order of the whole path (`foo-baz.rb` < `foo.rb` < `foo/bar.rb`),
             // not PathBuf's per-component order.
-            all.sort_by(|a, b| a.as_os_str().as_bytes().cmp(b.as_os_str().as_bytes()));
+            #[cfg(not(windows))]
+            all.sort_by(|a, b| a.as_os_str().as_encoded_bytes().cmp(b.as_os_str().as_encoded_bytes()));
+            // Windows: as Ruby spells the paths, with `/` (`\` sorts after digits and capitals).
+            #[cfg(windows)]
+            all.sort_by_cached_key(|p| crate::config::ruby_path(p));
             let hidden_base = is_hidden_dir(&abs);
             for f in all {
                 let keep = if hidden_base {
@@ -114,18 +117,16 @@ fn executable(f: &Path, store: &mut Store) -> Result<bool, String> {
 /// through two links (`a/l -> ../b`, `b/l -> ../a`) and expands them until the OS refuses (ELOOP),
 /// listing the same files under ever longer paths.
 fn walk(root: &Path, cfg: &Resolved, out: &mut Vec<PathBuf>) {
-    use std::os::unix::fs::MetadataExt;
     let prune: Vec<String> = cfg
         .all_cops()
         .strings("Exclude")
         .into_iter()
         .filter_map(|p| p.strip_suffix("/**/*").map(String::from))
         .collect();
-    let pruned = |p: &Path| prune.iter().any(|x| glob::fnmatch(x, &p.display().to_string(), true));
-    let id = |m: &fs::Metadata| (m.dev(), m.ino());
+    let pruned = |p: &Path| prune.iter().any(|x| glob::fnmatch(x, &crate::config::ruby_path(p), true));
     let Ok(root_meta) = fs::metadata(root) else { return };
     // (directory, (dev, ino) of it and every directory above it in this walk)
-    let mut stack = vec![(root.to_path_buf(), vec![id(&root_meta)])];
+    let mut stack = vec![(root.to_path_buf(), vec![dir_id(root, &root_meta)])];
     while let Some((dir, chain)) = stack.pop() {
         let Ok(entries) = fs::read_dir(&dir) else { continue };
         for entry in entries.flatten() {
@@ -139,7 +140,7 @@ fn walk(root: &Path, cfg: &Resolved, out: &mut Vec<PathBuf>) {
             }
             let Ok(meta) = (if link { fs::metadata(&path) } else { entry.metadata() }) else { continue };
             if meta.is_dir() {
-                if pruned(&path) || chain.contains(&id(&meta)) {
+                if pruned(&path) || chain.contains(&dir_id(&path, &meta)) {
                     continue;
                 }
                 // symlink_excluded_or_infinite_loop? (a string prefix test, as RuboCop's start_with?).
@@ -150,7 +151,7 @@ fn walk(root: &Path, cfg: &Resolved, out: &mut Vec<PathBuf>) {
                     }
                 }
                 let mut below = chain.clone();
-                below.push(id(&meta));
+                below.push(dir_id(&path, &meta));
                 stack.push((path, below));
             } else if meta.is_file() {
                 out.push(path);
@@ -159,13 +160,34 @@ fn walk(root: &Path, cfg: &Resolved, out: &mut Vec<PathBuf>) {
     }
 }
 
+/// A path git printed as bytes: raw on Unix, UTF-8 (git's own encoding) elsewhere.
+fn os_path(bytes: &[u8]) -> PathBuf {
+    #[cfg(unix)]
+    return PathBuf::from(<std::ffi::OsStr as std::os::unix::ffi::OsStrExt>::from_bytes(bytes));
+    #[cfg(not(unix))]
+    return PathBuf::from(String::from_utf8_lossy(bytes).into_owned());
+}
+
+/// A directory's identity for the walk's loop check: device and inode on Unix, the canonical path
+/// elsewhere.
+#[cfg(unix)]
+fn dir_id(_path: &Path, m: &fs::Metadata) -> Option<(u64, u64, PathBuf)> {
+    use std::os::unix::fs::MetadataExt;
+    Some((m.dev(), m.ino(), PathBuf::new()))
+}
+#[cfg(not(unix))]
+fn dir_id(path: &Path, _m: &fs::Metadata) -> Option<(u64, u64, PathBuf)> {
+    // Not canonical (unreadable): the path itself, so two such directories never look the same.
+    Some((0, 0, fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())))
+}
+
 fn is_hidden_dir(dir: &Path) -> bool {
     dir.file_name().is_some_and(|n| n.to_string_lossy().starts_with('.'))
 }
 
 /// TargetFinder#hidden_file_in_dir?: any path component below `base` starts with a dot.
 fn hidden_in(file: &Path, base: &Path) -> bool {
-    let rel = file.strip_prefix(base).unwrap_or(file).display().to_string();
+    let rel = crate::config::ruby_path(file.strip_prefix(base).unwrap_or(file));
     rel.starts_with('.') || rel.contains("/.")
 }
 
@@ -179,7 +201,8 @@ pub fn changed(revision: &str) -> Result<std::collections::HashSet<PathBuf>, Str
     let root = git(&["rev-parse", "--show-toplevel"])?;
     // String#chomp
     let root = root.strip_suffix(b"\n").map(|r| r.strip_suffix(b"\r").unwrap_or(r)).unwrap_or(&root);
-    let root = Path::new(std::ffi::OsStr::from_bytes(root));
+    let root = os_path(root);
+    let root = root.as_path();
     // `diff.relative` would make git report paths relative to the current directory.
     // Deliberate difference: `--end-of-options` keeps a revision such as `--output=FILE` from
     // being read as a git option (RuboCop 1.92.2 passes it through, and git writes FILE). Git's
@@ -215,7 +238,7 @@ pub fn changed(revision: &str) -> Result<std::collections::HashSet<PathBuf>, Str
         .split(|&b| b == 0)
         .chain(untracked.split(|&b| b == 0))
         .filter(|p| !p.is_empty())
-        .map(|p| expand_path(Path::new(std::ffi::OsStr::from_bytes(p)), root))
+        .map(|p| expand_path(&os_path(p), root))
         .collect())
 }
 
@@ -288,9 +311,10 @@ fn discover() -> Result<Pinned, String> {
 /// The pinned repository's environment. Its attributes are read from the empty tree, so a
 /// `.gitattributes` a client wrote cannot name a filter driver for git to run.
 fn pin(cmd: &mut std::process::Command, p: &Pinned) {
-    cmd.env("GIT_DIR", &p.git_dir).env("GIT_WORK_TREE", &p.toplevel);
+    use crate::config::without_verbatim;
+    cmd.env("GIT_DIR", without_verbatim(p.git_dir.clone())).env("GIT_WORK_TREE", without_verbatim(p.toplevel.clone()));
     if let Some(parent) = p.toplevel.parent() {
-        cmd.env("GIT_CEILING_DIRECTORIES", parent);
+        cmd.env("GIT_CEILING_DIRECTORIES", without_verbatim(parent.to_path_buf()));
     }
     // While pinning, the empty tree's id is not known yet (only hash-object runs then).
     if !p.empty_tree.is_empty() {

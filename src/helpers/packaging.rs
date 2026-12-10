@@ -1,7 +1,6 @@
 //! rubocop-packaging's LibHelperModule.
 
 use crate::prelude::*;
-use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
@@ -9,7 +8,11 @@ use std::sync::OnceLock;
 pub fn root_dir() -> &'static str {
     static ROOT: OnceLock<String> = OnceLock::new();
     ROOT.get_or_init(|| {
-        crate::config::project_root(&crate::config::cwd()).map_or(String::new(), |r| r.to_string_lossy().into_owned())
+        let root = crate::config::project_root(&crate::config::cwd());
+        #[cfg(windows)]
+        return root.map_or(String::new(), |r| crate::config::ruby_path(&r));
+        #[cfg(not(windows))]
+        root.map_or(String::new(), |r| r.to_string_lossy().into_owned())
     })
 }
 
@@ -28,7 +31,7 @@ impl Inspected {
 
     /// `inspected_file_is_not_in_lib_or_gemspec?`
     pub fn not_in_lib_or_gemspec(&self) -> bool {
-        let p = self.path.as_os_str().as_bytes();
+        let p = self.path.as_os_str().as_encoded_bytes();
         !p.starts_with(format!("{}/lib", root_dir()).as_bytes()) && !p.ends_with(b"gemspec")
     }
 }
@@ -36,12 +39,20 @@ impl Inspected {
 /// `File.expand_path(str, base).start_with?("#{root_dir}/lib")`.
 // ponytail: no `~` (home) expansion; a require path starting with `~` is not seen as lib.
 pub fn falls_in_lib(s: &[u8], base: &Path) -> bool {
-    expand(s, base).as_os_str().as_bytes().starts_with(format!("{}/lib", root_dir()).as_bytes())
+    let p = expand(s, base);
+    // Windows: compared as Ruby spells it, `D:/a/lib`.
+    #[cfg(windows)]
+    let p = PathBuf::from(crate::config::ruby_path(&p));
+    p.as_os_str().as_encoded_bytes().starts_with(format!("{}/lib", root_dir()).as_bytes())
 }
 
 /// `File.expand_path(str, base)`
 pub fn expand(s: &[u8], base: &Path) -> PathBuf {
-    crate::config::expand_path(Path::new(std::ffi::OsStr::from_bytes(s)), base)
+    #[cfg(unix)]
+    let p = Path::new(<std::ffi::OsStr as std::os::unix::ffi::OsStrExt>::from_bytes(s)).to_path_buf();
+    #[cfg(not(unix))]
+    let p = std::path::PathBuf::from(String::from_utf8_lossy(s).into_owned());
+    crate::config::expand_path(&p, base)
 }
 
 /// The value of a parser `str` node.

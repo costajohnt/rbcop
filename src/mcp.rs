@@ -399,7 +399,7 @@ impl Server {
             let targets = self.targets(path, scope)?;
             let mut entries = Vec::new();
             for file in &targets {
-                let abs = file.display().to_string();
+                let abs = rbcop::config::ruby_path(file);
                 let source = self.read_file(&abs)?;
                 entries.push(self.inspect_source(&abs, source, limit.as_mut(), scope)?);
             }
@@ -461,7 +461,7 @@ impl Server {
         let sources = targets
             .iter()
             .map(|file| {
-                let abs = file.display().to_string();
+                let abs = rbcop::config::ruby_path(file);
                 self.read_rewritable(&abs).map(|source| (abs, source))
             })
             .collect::<Result<Vec<_>, _>>()?;
@@ -1044,9 +1044,18 @@ fn list(params: Option<&Json>, items: &[&str]) -> Result<String, Fail> {
 }
 
 /// A path's (device, inode), when it exists.
+#[cfg(unix)]
 fn file_id(path: &Path) -> Option<(u64, u64)> {
     use std::os::unix::fs::MetadataExt;
     std::fs::metadata(path).ok().map(|m| (m.dev(), m.ino()))
+}
+
+/// A path's identity elsewhere: a hash of its canonical path, when it exists.
+#[cfg(not(unix))]
+fn file_id(path: &Path) -> Option<(u64, u64)> {
+    use std::hash::{BuildHasher, BuildHasherDefault, DefaultHasher};
+    let p = std::fs::canonicalize(path).ok()?;
+    Some((0, BuildHasherDefault::<DefaultHasher>::default().hash_one(p)))
 }
 
 /// JSONFormatter#hash_for_problems' messages for one key, as plain strings: what a crash in
