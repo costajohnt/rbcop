@@ -46,8 +46,8 @@ index uses. Neither moves unless the new release needs it, but check both:
   its own port: `vendor/ruby-prism` is the crates.io crate plus `vendor/ruby-prism.patches/*.diff`
   (every hunk marked `rbcop patch`). `scripts/prism-patch.sh <version> <dir>` downloads the
   pristine crate and applies them; a patch that does not apply leaves `.rej` hunks to port by hand.
-  Once it builds, replace `vendor/ruby-prism` with the result (`Cargo.toml` pins `ruby-prism` and
-  `ruby-prism-sys` to the same version), re-extract each changed patch (`diff -u` against the
+  Once it builds, replace `vendor/ruby-prism` with the result (`Cargo.toml` and `vendor/rubydex/Cargo.toml` pin
+  `rbcop-ruby-prism`, and `Cargo.toml` pins `ruby-prism-sys`, to the same version), re-extract each changed patch (`diff -u` against the
   pristine crate, labels `a/src/lib.rs` and `b/src/lib.rs`, one file per group as now), rerun
   `scripts/gen_node_kinds.py` (usage in its header), and bump `PRISM_VERSION` and the `prism` entry of ci.yml `GEMS`.
   At the vendored version, `scripts/prism-patch.sh 1.9.0 $S/prism` reproduces `vendor/ruby-prism`

@@ -452,10 +452,39 @@ dependencies = [
  "fancy-regex",
  "libc",
  "mimalloc",
+ "rbcop-ruby-prism",
+ "rbcop-rubydex",
  "regex",
- "ruby-prism",
  "ruby-prism-sys",
- "rubydex",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "rbcop-ruby-prism"
+version = "1.9.0"
+dependencies = [
+ "ruby-prism-sys",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "rbcop-rubydex"
+version = "0.4.1"
+dependencies = [
+ "bitflags",
+ "bytecount",
+ "crossbeam-channel",
+ "crossbeam-deque",
+ "crossbeam-utils",
+ "glob",
+ "libc",
+ "line-index",
+ "rbcop-ruby-prism",
+ "ruby-rbs",
+ "serde",
+ "toml",
+ "url",
  "xxhash-rust",
 ]
 
@@ -489,15 +518,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
-name = "ruby-prism"
-version = "1.9.0"
-dependencies = [
- "ruby-prism-sys",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "ruby-prism-sys"
 version = "1.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -526,26 +546,6 @@ checksum = "d6dd91ae70c8232a7426445e7a687e0055c3619157fdcf43ab13776d09eeb939"
 dependencies = [
  "bindgen",
  "cc",
-]
-
-[[package]]
-name = "rubydex"
-version = "0.4.1"
-dependencies = [
- "bitflags",
- "bytecount",
- "crossbeam-channel",
- "crossbeam-deque",
- "crossbeam-utils",
- "glob",
- "libc",
- "line-index",
- "ruby-prism",
- "ruby-rbs",
- "serde",
- "toml",
- "url",
- "xxhash-rust",
 ]
 
 [[package]]

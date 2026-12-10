@@ -26,7 +26,7 @@ The Linux glibc binaries (`*-linux-gnu` archives and gems) need glibc 2.17 or ne
 cargo build --release   # needs Rust 1.95 or newer and libclang (e.g. libclang-dev), for bindgen
 ```
 
-The binary is `target/release/rbcop`. The crate is not published to crates.io: it builds against a patched copy of `ruby-prism` in `vendor/ruby-prism`.
+The binary is `target/release/rbcop`. The crate is not on crates.io yet.
 
 ## Usage
 
