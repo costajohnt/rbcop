@@ -1,11 +1,10 @@
 //! The library API, which lib.rs re-exports. Everything else is the command line's and may change
 //! in any release.
 
-use crate::config::{self, Options, Resolved, Store, validator, value};
+use crate::config::{self, Options, Resolved, Store, validator};
 use crate::cop::Offense;
 use crate::helpers::cop_registry::{self, Loaded};
-use crate::runner::{self, FileReport};
-use std::panic::AssertUnwindSafe;
+use crate::runner;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -66,39 +65,41 @@ impl Config {
         Ok(Config(Arc::new(Inner { cfg, loaded, warnings })))
     }
 
-    /// The report, and under `mode` the corrected source.
+    /// The report, and under `mode` the corrected source: on a thread with the stack deep nesting
+    /// needs, which the caller's may lack. What the runner keeps per thread starts out empty there.
     fn inspect(&self, source: &[u8], path: &Path, mode: Option<crate::Mode>) -> (Report, Option<String>) {
-        let cfg = &*self.0.cfg;
         let path = config::expand_path(path, &config::cwd());
-        let display = config::relative_path(&path, &config::cwd());
+        let inspected = std::thread::scope(|s| {
+            let thread = std::thread::Builder::new().stack_size(runner::STACK_SIZE);
+            let run = thread.spawn_scoped(s, || self.run(source, &path, mode)).map_err(|e| e.to_string())?;
+            run.join().map_err(|_| "internal error".to_string())
+        });
+        inspected.unwrap_or_else(|e| {
+            let errors = vec![format!("rbcop: not inspecting {}: {e}", config::ruby_path(&path))];
+            (Report { offenses: Vec::new(), text: String::from_utf8_lossy(source).into_owned(), errors }, None)
+        })
+    }
+
+    fn run(&self, source: &[u8], path: &Path, mode: Option<crate::Mode>) -> (Report, Option<String>) {
+        let cfg = &*self.0.cfg;
+        let display = config::relative_path(path, &config::cwd());
         let selected = |cop: &str| selected(cfg, cop);
-        value::reset_run_budget();
-        let inspected = std::panic::catch_unwind(AssertUnwindSafe(|| {
-            cop_registry::scoped(&self.0.loaded, || match mode {
-                None => (runner::inspect_bytes(&path, &display, source.to_vec(), cfg, &selected), None, None),
-                Some(mode) => {
-                    let c = crate::autocorrect::correct_bytes(&path, &display, source.to_vec(), cfg, &selected, mode);
-                    (c.report, c.source, c.error)
-                }
-            })
-        }));
-        // The runner keeps these on the thread, for the command line to print.
+        let (file, corrected, looped) = cop_registry::scoped(&self.0.loaded, || match mode {
+            None => (runner::inspect_bytes(path, &display, source.to_vec(), cfg, &selected), None, None),
+            Some(mode) => {
+                let c = crate::autocorrect::correct_bytes(path, &display, source.to_vec(), cfg, &selected, mode);
+                (c.report, c.source, c.error)
+            }
+        });
         let mut errors: Vec<String> =
             runner::take_file_errors().into_iter().filter(|(_, warning)| !warning).map(|(e, _)| e).collect();
-        runner::take_file_warnings();
-        runner::take_errored();
-        runner::take_errors();
-        let Ok((FileReport { mut offenses, text, abort, .. }, corrected, looped)) = inspected else {
-            errors.push(format!("rbcop: internal error while inspecting {}", config::ruby_path(&path)));
-            let text = String::from_utf8_lossy(source).into_owned();
-            return (Report { offenses: Vec::new(), text, errors }, None);
-        };
         errors.extend(looped);
-        errors.extend(abort);
+        errors.extend(file.abort);
+        let mut offenses = file.offenses;
         if mode.is_none() {
             offenses.sort_by(|a, b| (a.start, a.cop, &a.message).cmp(&(b.start, b.cop, &b.message)));
         }
-        (Report { offenses, text, errors }, corrected)
+        (Report { offenses, text: file.text, errors }, corrected)
     }
 }
 
@@ -139,7 +140,8 @@ pub struct Report {
     /// The source as cops see it: UTF-8, with CRLF line ends as LF. After [`autocorrect`], the
     /// corrected source.
     pub text: String,
-    /// Failures while inspecting this file: a cop that stopped, corrections that loop.
+    /// Failures while inspecting this file: a cop that stopped, corrections that loop, a thread
+    /// that did not start.
     pub errors: Vec<String>,
 }
 

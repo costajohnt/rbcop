@@ -1527,8 +1527,12 @@ pub fn aborting() -> bool {
 
 /// AST depth beyond which a file is not inspected. Real code stays under 50 (the deepest of the
 /// rails, discourse and RuboCop corpora is 46). At this depth every cop, inspecting and correcting,
-/// ran in the default 2 MiB thread stack; main.rs gives worker threads 64 MiB of headroom.
+/// ran in the default 2 MiB thread stack; `STACK_SIZE` is headroom.
 pub const MAX_AST_DEPTH: usize = 1000;
+
+/// The stack of a thread that inspects files (main.rs's workers, the library's). Only touched
+/// pages are committed.
+pub const STACK_SIZE: usize = 64 << 20;
 
 /// The cop errors recorded on this thread (the run's, on the reporting thread), sorted.
 pub fn take_errors() -> Vec<String> {

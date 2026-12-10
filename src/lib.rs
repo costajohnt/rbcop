@@ -15,6 +15,8 @@
 //!
 //! What a host should know:
 //!
+//! - Each call of [`lint`] or [`autocorrect()`] runs on a thread it starts, with a stack for deeply
+//!   nested Ruby. To use several cores, call them from a worker pool.
 //! - A cop that fails on a file is caught as a panic, so do not build with `panic = "abort"`.
 //!   The default panic hook prints it unless the host sets its own.
 //! - A few Rails and Sorbet cops read files under the working directory (`db/schema.rb`,

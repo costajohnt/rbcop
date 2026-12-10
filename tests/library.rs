@@ -362,6 +362,34 @@ fn autocorrect_changes_no_file() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// Ruby nested at the limit and past it, from a thread whose stack holds neither.
+#[test]
+fn deep_nesting_does_not_overflow_the_callers_stack() {
+    let dir = scratch("deep");
+    let yaml = "AllCops:\n  NewCops: enable\n";
+    let path = dir.join(".rubocop.yml");
+    fs::write(&path, yaml).unwrap();
+    let config = Config::from_yaml(yaml, &path).unwrap();
+    for depth in [990, 5000] {
+        let file = dir.join(format!("deep_{depth}.rb"));
+        let source = format!("x = {}1{}\n", "[".repeat(depth), "]".repeat(depth));
+        fs::write(&file, &source).unwrap();
+        let (report, fixed) = std::thread::scope(|s| {
+            let call =
+                || (lint(source.as_bytes(), &file, &config), autocorrect(source.as_bytes(), &file, &config, Mode::All));
+            std::thread::Builder::new().stack_size(512 << 10).spawn_scoped(s, call).unwrap().join().unwrap()
+        });
+        for (args, report) in [(&[][..], &report), (&["-A"][..], &fixed.report)] {
+            let out = cli(&path, args, &file);
+            assert_eq!(sorted(text(&out.stdout).lines().map(String::from).collect()), sorted(emacs(&file, report)));
+            assert_eq!(report.errors.is_empty(), depth == 990, "{:?}", report.errors);
+            assert!(report.errors.iter().all(|e| text(&out.stderr).contains(e)), "{:?}", report.errors);
+        }
+        assert_eq!(fixed.source.unwrap_or(source), fs::read_to_string(&file).unwrap());
+    }
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// One config on several threads at once, each file as on one thread.
 #[test]
 fn threads_share_a_config() {

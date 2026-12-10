@@ -2287,7 +2287,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     };
     // Cops recurse over the AST; runner::MAX_AST_DEPTH (1000) needs under 2 MiB, the rest is
     // headroom. Only touched pages are committed.
-    let big_stack = || thread::Builder::new().stack_size(64 << 20);
+    let big_stack = || thread::Builder::new().stack_size(runner::STACK_SIZE);
     // Files are linted in parallel up front, unless RuboCop's sequential order is observable:
     // --fail-fast stops at the first failing file (later files are neither inspected nor corrected),
     // and under -a a file reached through two paths (a symlink) must see the first correction.
