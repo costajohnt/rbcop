@@ -15,6 +15,8 @@ The target is byte-identical output: same offenses, ranges, messages, `[Correcta
 - Gemfile: `gem "rbcop", require: false`, then `bundle exec rbcop` where you ran `bundle exec rubocop`. The gem carries a prebuilt binary (macOS arm64/x86_64, Linux x86_64/aarch64 glibc and musl); no Rust toolchain is needed.
 - GitHub Actions: `uses: costajohnt/rbcop@v<version>` downloads and caches the release binary, and keeps rbcop's result cache between runs ([inputs](docs/migration.md#github-actions)).
 - Homebrew: `brew install costajohnt/tap/rbcop`. Release archives with each release.
+- Cargo: `cargo install rbcop` builds it from source (Rust 1.95 or newer, a C compiler and libclang).
+- In a Rust program: [As a library](#as-a-library).
 
 The Linux glibc binaries (`*-linux-gnu` archives and gems) need glibc 2.17 or newer (CentOS 7, Ubuntu 14.04, Debian 8 and later); the musl ones are statically linked. Each release lists every file's SHA-256 in `SHA256SUMS` (also committed as `packaging/checksums/<version>.sha256`), and releases after 0.1.4 carry a GitHub build-provenance attestation for each file: `gh attestation verify rbcop-<version>-<target>.tar.gz -R costajohnt/rbcop` checks that it was built by this repository's release workflow. rbcop is 0.x: every published release is meant to be pinned, and from the release after 0.1.4 on, patch releases fix bugs only ([docs/releasing.md](docs/releasing.md#versions)).
 
@@ -26,7 +28,23 @@ The Linux glibc binaries (`*-linux-gnu` archives and gems) need glibc 2.17 or ne
 cargo build --release   # needs Rust 1.95 or newer and libclang (e.g. libclang-dev), for bindgen
 ```
 
-The binary is `target/release/rbcop`. The crate is not on crates.io yet.
+The binary is `target/release/rbcop`.
+
+## As a library
+
+A Rust program can lint and correct Ruby in its own process, without starting Ruby or rbcop:
+
+```rust
+use std::path::Path;
+
+let config = rbcop::Config::from_file(Path::new("/app/.rubocop.yml"))?;
+let report = rbcop::lint(source, Path::new("/app/a.rb"), &config);
+for offense in &report.offenses {
+    println!("{}: {}", offense.cop, offense.message);
+}
+```
+
+The API is on [docs.rs](https://docs.rs/rbcop). Any release before 1.0 may change it, so pin an exact version (`rbcop = "=0.4.0"`). A build that has another version of Prism cannot link rbcop.
 
 ## Usage
 

@@ -773,6 +773,6 @@ mod tests {
                 }
             }
         };
-        std::thread::Builder::new().stack_size(64 << 20).spawn(run).unwrap().join().unwrap();
+        std::thread::Builder::new().stack_size(crate::runner::STACK_SIZE).spawn(run).unwrap().join().unwrap();
     }
 }

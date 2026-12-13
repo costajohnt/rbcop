@@ -51,6 +51,11 @@ pub struct Options {
     pub all_cops: Option<bool>,
     /// `-d/--debug` (ConfigLoader.debug): config loading prints what it loads (Store::take_debug).
     pub debug: bool,
+    /// The text of `config_file` (then an absolute path), which is not read from disk.
+    pub config_text: Option<Arc<str>>,
+    /// Loaded by the library (src/api.rs), not the command line: config loading prints nothing,
+    /// and cops neither change files nor read the process's arguments.
+    pub embedded: bool,
 }
 
 /// One include/exclude entry (FilePatterns / PathUtil.match_path?).
@@ -535,6 +540,20 @@ impl Resolved {
             self.team_plugins.get(),
             gems
         )
+    }
+
+    /// Whether the library loaded this config (`Options::embedded`).
+    pub fn embedded(&self) -> bool {
+        self.opts.embedded
+    }
+
+    /// Whether the style-guide filter (`AllCops: StyleGuideCopsOnly`) keeps `cop`: one whose own
+    /// config has a StyleGuide. Lint/RedundantCopDisableDirective is not a team cop:
+    /// Runner#redundant_cop_disable_directive runs it past this filter.
+    // ponytail: it so also enters Registry#disabled_names under the filter, which matters only
+    // for a config that disables it.
+    pub fn in_style_guide(&self, cop: &str) -> bool {
+        self.hash.map(cop).is_some_and(|c| c.truthy("StyleGuide")) || cop == "Lint/RedundantCopDisableDirective"
     }
 
     pub fn all_cops(&self) -> &Map {
@@ -1122,6 +1141,11 @@ impl Store {
         (out.status.success() && !out.stdout.is_empty()).then(|| String::from_utf8_lossy(&out.stdout).into_owned())
     }
 
+    /// What config loading would have written to stderr.
+    pub fn emitted(&self) -> impl Iterator<Item = &str> {
+        self.emitted.iter().map(|(_, text)| text.as_str())
+    }
+
     pub fn requires_ruby_code(&self) -> bool {
         self.custom_cops
     }
@@ -1193,7 +1217,9 @@ impl Store {
 
     /// Config-loading output goes to stderr as it happens, as RuboCop's `warn` does.
     fn emit(&mut self, out: &[(bool, String)]) {
-        eprint!("{}", validator::render(out, self.opts.color));
+        if !self.opts.embedded {
+            eprint!("{}", validator::render(out, self.opts.color));
+        }
         self.emitted.extend_from_slice(out);
     }
 
@@ -1278,11 +1304,14 @@ impl Store {
         }
         let start = self.emitted.len();
         let printed_from = debug_out().len();
-        let text = std::fs::read(path).map_err(|e| match e.kind() {
-            // ConfigLoader.read_file's ConfigNotFoundError.
-            std::io::ErrorKind::NotFound => format!("Configuration file not found: {}", ruby_path(path)),
-            _ => format!("{}: {e}", ruby_path(path)),
-        })?;
+        let text = match &self.opts.config_text {
+            Some(t) if self.opts.config_file.as_deref() == Some(path) => t.as_bytes().to_vec(),
+            _ => std::fs::read(path).map_err(|e| match e.kind() {
+                // ConfigLoader.read_file's ConfigNotFoundError.
+                std::io::ErrorKind::NotFound => format!("Configuration file not found: {}", ruby_path(path)),
+                _ => format!("{}: {e}", ruby_path(path)),
+            })?,
+        };
         // ConfigLoader.load_yaml_configuration runs every config file through ERB; text without
         // `<%` comes out of ERB unchanged.
         let text = match text.windows(2).any(|w| w == b"<%") {
