@@ -107,6 +107,23 @@ With plugins, install the bundle first so the fallback finds RuboCop:
 
 If the project already runs `bundle exec rubocop` in a Ruby job, swapping that step for `bundle exec rbcop` (with the gem in the Gemfile) works as well.
 
+### reviewdog
+
+[reviewdog/action-rubocop](https://github.com/reviewdog/action-rubocop) loads its `RdjsonFormatter` with `--require`, which hands the whole run to RuboCop. `rbcop -f rdjson` prints the same Reviewdog Diagnostic Format itself (diagnostics with the cop name as code, and the correction as a suggestion), so pipe it to reviewdog instead:
+
+```yaml
+      - uses: actions/checkout@v4
+      - uses: reviewdog/action-setup@v1
+      - uses: costajohnt/rbcop@v0.4.0
+        with:
+          args: ''
+      - env:
+          REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: rbcop -f rdjson --fail-level error | reviewdog -f=rdjson -name=rubocop -reporter=github-pr-review
+```
+
+The output matches the formatter's (action-rubocop at 3ed4a94, `scripts/rdjson_formatter.rb`) on a run without RuboCop's result cache. Two differences: RuboCop does not cache the correction the formatter's suggestions come from, so its files served from the cache carry no `suggestions`, where rbcop's always do; and `--fail-level A`, which the formatter rejects, counts as `refactor` for the top-level `severity`. Unlike the formatter, which prints to stdout, `-f rdjson` honours `-o`.
+
 ### Other CI systems
 
 Use the gem through Bundler (`bundle exec rbcop`), or `scripts/dist/install.sh` to fetch a binary.

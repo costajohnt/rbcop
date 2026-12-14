@@ -1890,8 +1890,8 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     if phase.is_some() {
         resolved.push((formatter::TODO, Some(PathBuf::from(AUTO_GENERATED_FILE))));
     }
-    // JSONFormatter prints Offense#corrections.
-    if resolved.iter().any(|(n, _)| *n == "[j]son") {
+    // JSONFormatter prints Offense#corrections, and the rdjson formatter a suggestion from them.
+    if resolved.iter().any(|(n, _)| matches!(*n, "[j]son" | formatter::RDJSON)) {
         rbcop::cop::record_edits();
     }
 

@@ -35,6 +35,18 @@ project-quiet|tests/formatters/project|-f q
 project-sarif|tests/formatters/project|-f sa
 project-tap|tests/formatters/project|-f t
 project-worst|tests/formatters/project|-f w
+# rbcop's own -f rdjson, recorded with reviewdog/action-rubocop's RdjsonFormatter (scripts/rdjson_formatter.rb).
+fixtures-rdjson|tests/fixtures|-f rdjson
+rdjson-edits|tests/formatters/rdjson|-f rdjson
+project-rdjson|tests/formatters/project|-f rdjson
+rdjson-fail-level|tests/formatters/project|-f rdjson --fail-level error
+rdjson-fail-level-info|tests/formatters/project|-f rdjson --fail-level I lib/clean.rb lib/style.rb
+rdjson-last-file-clean|tests/formatters/project|-f rdjson lib/style.rb lib/clean.rb
+rdjson-no-cop-names|tests/formatters/project|-f rdjson --no-display-cop-names
+rdjson-global-offense|tests/formatters/gemspec|-f rdjson x.gemspec
+rdjson-no-files|tests/formatters/project|-f rdjson --stdin vendor/x.rb --force-exclusion|tests/formatters/stdin.rb
+rdjson-stdin-outside|tests/formatters/project|-f rdjson --stdin ../foo.rb|tests/formatters/stdin.rb
+rdjson-stdin-autocorrect-all|tests/formatters/project|-f rdjson -A --stdin lib/foo.rb|tests/formatters/stdin.rb
 scenario-directives|tests/scenarios/directives/project|-f s
 scenario-nested|tests/scenarios/nested/project|-f c
 scenario-default-json|tests/scenarios/default/project|-f j
@@ -125,6 +137,7 @@ fix-safe-color|tests/formatters/fix|-f s -a --color
 fix-safe-one|tests/formatters/fix|-f s -a b.rb
 fix-safe-long|tests/formatters/fix|-f s --autocorrect a.rb
 fix-all-simple|tests/formatters/fix|-f s -A
+fix-rdjson|tests/formatters/fix|-f rdjson -A
 fix-all-progress|tests/formatters/fix|-f p --autocorrect-all --color
 fix-none-simple|tests/formatters/fix|-f s
 fix-safe-and-all|tests/formatters/fix|-f s -a -A

@@ -72,6 +72,8 @@ pub struct Off {
     pub edits: Option<Vec<(usize, usize, String)>>,
     /// Offense#corrections, located: `edits` in lines and characters.
     pub corrections: Vec<Edit>,
+    /// `edits` merged into one replacement, for `-f rdjson`'s suggestion.
+    pub merged_correction: Option<MergedCorrection>,
 }
 
 /// Offense::Correction with JSONFormatter#hash_for_edit_range's location: 1-based lines,
@@ -85,6 +87,19 @@ pub struct Edit {
     pub begin_pos: usize,
     pub end_pos: usize,
     pub replacement: String,
+}
+
+/// Offense#corrector's replacements as one: the range from the first edit's start to the last
+/// edit's end (1-based lines, 0-based columns in characters) and the text that replaces it, the
+/// source between the edits kept (RdjsonFormatter#determine_merged_range and
+/// #build_corrected_text, scripts/rdjson_formatter.rb).
+#[derive(Clone, Debug)]
+pub struct MergedCorrection {
+    pub line: usize,
+    pub column: usize,
+    pub last_line: usize,
+    pub last_column: usize,
+    pub text: String,
 }
 
 impl Off {
@@ -190,6 +205,31 @@ impl<'a> Positions<'a> {
         (line, self.count(ls, off) + overflow, ls, off)
     }
 
+    /// RdjsonFormatter#build_suggestions for non-empty `edits` (byte ranges): edits sorted by
+    /// start, the source between them copied, each edit's end becoming the next start.
+    fn merge(&self, edits: &[(usize, usize, String)]) -> MergedCorrection {
+        let begin = edits.iter().map(|e| e.0).min().unwrap_or(0);
+        let end = edits.iter().map(|e| e.1).max().unwrap_or(begin);
+        let source = |from: usize, to: usize| self.text.get(from.min(self.text.len())..to.min(self.text.len()));
+        let mut sorted: Vec<&(usize, usize, String)> = edits.iter().collect();
+        sorted.sort_by_key(|e| e.0);
+        let mut text = String::new();
+        let mut pos = begin;
+        for (b, e, replacement) in sorted {
+            if pos < *b {
+                text.push_str(source(pos, *b).unwrap_or(""));
+            }
+            text.push_str(replacement);
+            pos = *e;
+        }
+        if pos < end {
+            text.push_str(source(pos, end).unwrap_or(""));
+        }
+        let (line, column, _, _) = self.pos(begin);
+        let (last_line, last_column, _, _) = self.pos(end);
+        MergedCorrection { line, column, last_line, last_column, text }
+    }
+
     /// The line starting at `ls`, without its newline; shared by every offense on it.
     fn line(&mut self, ls: usize) -> Arc<str> {
         let text = self.text;
@@ -253,6 +293,7 @@ pub fn offenses(text: &str, list: &[Offense], message: impl Fn(&Offense) -> Stri
                     justification: o.justification.clone(),
                     edits: None,
                     corrections: Vec::new(),
+                    merged_correction: None,
                 };
             }
             let corrections = o
@@ -273,6 +314,7 @@ pub fn offenses(text: &str, list: &[Offense], message: impl Fn(&Offense) -> Stri
                     }
                 })
                 .collect();
+            let merged_correction = o.edits.as_deref().filter(|e| !e.is_empty()).map(|e| p.merge(e));
             Off {
                 severity: o.severity,
                 cop: o.cop,
@@ -288,6 +330,7 @@ pub fn offenses(text: &str, list: &[Offense], message: impl Fn(&Offense) -> Stri
                 justification: o.justification.clone(),
                 edits: o.edits.clone(),
                 corrections,
+                merged_correction,
             }
         })
         .collect();
@@ -690,6 +733,9 @@ const KEYS: &[&str] = &[
 /// The DisabledConfigFormatter `--auto-gen-config` writes `.rubocop_todo.yml` with.
 pub const TODO: &str = "rbcop-todo";
 
+/// `-f rdjson`: Reviewdog Diagnostic Format (formatter/report.rs, Rdjson).
+pub const RDJSON: &str = "rdjson";
+
 /// FormatterSet#add_formatter: a `-f` key naming a Ruby class (custom_formatter_class).
 pub fn is_class(key: &str) -> bool {
     key.starts_with(|c: char| c.is_ascii_uppercase()) || key.starts_with("::")
@@ -701,6 +747,11 @@ pub fn resolve(key: &str) -> Result<&'static str, String> {
     // scripts/oracle_formatter.rb, so the parity gate also checks ranges.
     if key == "rbcop-oracle" {
         return Ok("rbcop-oracle");
+    }
+    // Not a RuboCop formatter either: reviewdog/action-rubocop's RdjsonFormatter, which RuboCop
+    // loads with `-r`, so that a reviewdog run need not hand the whole run to RuboCop.
+    if key == RDJSON {
+        return Ok(RDJSON);
     }
     if is_class(key) {
         return Err(format!("custom formatter classes are not supported by rbcop: {key}"));
@@ -735,6 +786,7 @@ fn build(name: &str, color: bool, cx: &Ctx, tty: bool) -> Box<dyn Formatter> {
         "offenses" => Box::new(report::Offenses::new(tty, Paint(cx.global_color))),
         "pacman" => Box::new(Text::new(Kind::Pacman, p, tty)),
         "quiet" => Box::new(Text::new(Kind::Quiet, p, tty)),
+        RDJSON => Box::new(report::Rdjson::default()),
         "sarif" => Box::new(report::Sarif::default()),
         "simple" => Box::new(Text::new(Kind::Simple, p, tty)),
         "tap" => Box::new(Text::new(Kind::Tap, p, tty)),
@@ -918,6 +970,9 @@ mod tests {
         assert_eq!(resolve("fi"), Ok("[fi]les"));
         assert_eq!(resolve("junit"), Ok("[ju]nit"));
         assert!(resolve("f").is_err());
+        // rbcop's own formatter takes its full name only.
+        assert_eq!(resolve("rdjson"), Ok(RDJSON));
+        assert!(resolve("rd").is_err());
     }
 
     #[test]
