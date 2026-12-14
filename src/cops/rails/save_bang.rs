@@ -133,43 +133,6 @@ fn begin_children(n: &Node) -> Vec<(usize, usize)> {
     n.as_statements_node().map(|s| s.body().iter().map(|x| r(&x)).collect()).unwrap_or_default()
 }
 
-fn assignment(n: &Node) -> bool {
-    matches!(
-        n,
-        Node::LocalVariableWriteNode { .. }
-            | Node::InstanceVariableWriteNode { .. }
-            | Node::ClassVariableWriteNode { .. }
-            | Node::GlobalVariableWriteNode { .. }
-            | Node::ConstantWriteNode { .. }
-            | Node::ConstantPathWriteNode { .. }
-            | Node::MultiWriteNode { .. }
-            | Node::LocalVariableOrWriteNode { .. }
-            | Node::LocalVariableAndWriteNode { .. }
-            | Node::LocalVariableOperatorWriteNode { .. }
-            | Node::InstanceVariableOrWriteNode { .. }
-            | Node::InstanceVariableAndWriteNode { .. }
-            | Node::InstanceVariableOperatorWriteNode { .. }
-            | Node::ClassVariableOrWriteNode { .. }
-            | Node::ClassVariableAndWriteNode { .. }
-            | Node::ClassVariableOperatorWriteNode { .. }
-            | Node::GlobalVariableOrWriteNode { .. }
-            | Node::GlobalVariableAndWriteNode { .. }
-            | Node::GlobalVariableOperatorWriteNode { .. }
-            | Node::ConstantOrWriteNode { .. }
-            | Node::ConstantAndWriteNode { .. }
-            | Node::ConstantOperatorWriteNode { .. }
-            | Node::ConstantPathOrWriteNode { .. }
-            | Node::ConstantPathAndWriteNode { .. }
-            | Node::ConstantPathOperatorWriteNode { .. }
-            | Node::CallOrWriteNode { .. }
-            | Node::CallAndWriteNode { .. }
-            | Node::CallOperatorWriteNode { .. }
-            | Node::IndexOrWriteNode { .. }
-            | Node::IndexAndWriteNode { .. }
-            | Node::IndexOperatorWriteNode { .. }
-    )
-}
-
 /// The parser node at `i` (== anc.len(): the visited call, with its block if it has one) as a
 /// range.
 fn range_at(anc: &[Node], node: &Node, i: usize) -> (usize, usize) {
@@ -242,7 +205,7 @@ impl Cop for SaveBang {
         }
         let a_parent = parser_parent_index(anc, a);
         // return_value_assigned?
-        if a_parent.is_some_and(|p| assignment(&anc[p])) {
+        if a_parent.is_some_and(|p| is_assignment(&anc[p])) {
             return;
         }
         // implicit_return?

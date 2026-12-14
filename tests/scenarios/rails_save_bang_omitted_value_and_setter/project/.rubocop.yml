@@ -1,0 +1,13 @@
+# Rails/SaveBang on a persist call that is the omitted value of a hash pair (`f(update:)`), which
+# parser makes the pair's value (no Prism ImplicitNode in between), and on one assigned with a
+# safe-navigation setter (`x&.attr = create`), which rubocop-ast's `assignment?` counts (send and
+# csend alias it to `setter_method?`).
+plugins:
+  - rubocop-rails
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Rails/SaveBang:
+  Enabled: true
+  AllowImplicitReturn: false
