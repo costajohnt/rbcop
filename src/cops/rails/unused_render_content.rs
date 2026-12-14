@@ -4,22 +4,25 @@ pub const NAME: &str = "Rails/UnusedRenderContent";
 pub static COP: UnusedRenderContent = UnusedRenderContent;
 pub struct UnusedRenderContent;
 
-/// Rack::Utils::SYMBOL_TO_STATUS_CODE (rack 3.2) codes in 100..199, 204, 205, 304, and their names.
-const CODES: &[i128] = &[100, 101, 102, 103, 204, 205, 304];
-const STATUSES: &[&str] =
-    &["continue", "switching_protocols", "processing", "early_hints", "no_content", "reset_content", "not_modified"];
 const BODY_OPTIONS: &[&str] = &[
     "action", "body", "content_type", "file", "html", "inline", "json", "js", "layout", "plain", "raw", "template",
     "text", "xml",
 ];
 
-fn non_content_status(pair: &ruby_prism::AssocNode) -> bool {
+/// NON_CONTENT_STATUS_CODES and NON_CONTENT_STATUSES: the target Rack's codes in 100..199, 204,
+/// 205 and 304, and their names.
+fn non_content_status(codes: &[(&str, i64)], pair: &ruby_prism::AssocNode) -> bool {
     if helpers::rails::sym_value(&pair.key()).as_deref() != Some("status") {
         return false;
     }
+    let mut non_content = codes.iter().filter(|(_, c)| matches!(c, 100..=199 | 204 | 205 | 304));
     let v = pair.value();
-    helpers::rails::sym_value(&v).is_some_and(|s| STATUSES.contains(&s.as_str()))
-        || (v.as_integer_node().is_some() && int_literal_value(&v).is_some_and(|i| CODES.contains(&i)))
+    if let Some(s) = helpers::rails::sym_value(&v) {
+        non_content.any(|(name, _)| *name == s)
+    } else {
+        v.as_integer_node().is_some()
+            && int_literal_value(&v).is_some_and(|i| non_content.any(|(_, c)| i128::from(*c) == i))
+    }
 }
 
 impl Cop for UnusedRenderContent {
@@ -38,6 +41,8 @@ impl Cop for UnusedRenderContent {
         }
         let args = send_args(&call);
         let pairs = helpers::rails::hash_pairs;
+        let codes = helpers::rails::status_codes(cx);
+        let non_content_status = |p: &ruby_prism::AssocNode| non_content_status(&codes, p);
         let target = match args.as_slice() {
             [hash] if helpers::rails::hash_elements(hash).is_some() => {
                 let ps = pairs(hash);

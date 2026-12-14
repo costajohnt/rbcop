@@ -1,5 +1,4 @@
 use crate::prelude::*;
-use helpers::rails::SYMBOL_TO_STATUS_CODE as CODES;
 
 pub const NAME: &str = "Rails/HttpStatus";
 pub static COP: HttpStatus = HttpStatus;
@@ -46,13 +45,14 @@ impl Cop for HttpStatus {
             arg
         };
         let (s, e) = (status.location().start_offset(), status.location().end_offset());
+        let codes = helpers::rails::status_codes(cx);
         let (msg, preferred) = if cx.cfg.str("EnforcedStyle") == Some("numeric") {
             // NumericStyleChecker
             let Some(sym) = helpers::rails::sym_value(&status) else { return };
             if matches!(sym.as_str(), "error" | "success" | "missing" | "redirect") {
                 return;
             }
-            let Some((_, code)) = CODES.iter().find(|(k, _)| *k == sym) else { return };
+            let Some((_, code)) = codes.iter().find(|(k, _)| *k == sym) else { return };
             let shown = helpers::ruby_string::symbol_inspect(sym.as_bytes());
             (format!("Prefer `{code}` over `{shown}` to define HTTP status code."), code.to_string())
         } else {
@@ -62,7 +62,7 @@ impl Cop for HttpStatus {
             }
             let (number, to_i): (String, Option<i128>) = if status.as_integer_node().is_some() {
                 let Some(v) = int_literal_value(&status) else { return };
-                if !CODES.iter().any(|(_, c)| *c as i128 == v) {
+                if !codes.iter().any(|(_, c)| *c as i128 == v) {
                     return;
                 }
                 (v.to_string(), Some(v))
@@ -71,7 +71,7 @@ impl Cop for HttpStatus {
                 let to_i = ruby_to_i(&v);
                 (v, Some(to_i))
             };
-            let symbol = to_i.and_then(|n| CODES.iter().find(|(_, c)| *c as i128 == n).map(|(k, _)| *k));
+            let symbol = to_i.and_then(|n| codes.iter().find(|(_, c)| *c as i128 == n).map(|(k, _)| *k));
             let preferred = match symbol {
                 Some(k) => helpers::ruby_string::symbol_inspect(k.as_bytes()),
                 None => "nil".to_string(),

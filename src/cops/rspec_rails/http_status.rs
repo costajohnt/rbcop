@@ -1,5 +1,4 @@
 use crate::prelude::*;
-use helpers::rails::SYMBOL_TO_STATUS_CODE as CODES;
 
 pub const NAME: &str = "RSpecRails/HttpStatus";
 pub static COP: HttpStatus = HttpStatus;
@@ -38,10 +37,11 @@ impl Cop for HttpStatus {
         if !(int || sym || str) || (str && is_heredoc(arg)) {
             return;
         }
+        let codes = helpers::rails::status_codes(cx);
         let sym_value = if sym { helpers::rails::sym_value(arg) } else { None };
         let str_value = if str { Some(String::from_utf8_lossy(arg.as_string_node().unwrap().unescaped()).into_owned()) } else { None };
         let allowed_symbol = sym_value.as_deref().is_some_and(|v| ALLOWED.contains(&v));
-        let known_symbol = sym_value.as_deref().is_some_and(|v| CODES.iter().any(|(k, _)| *k == v));
+        let known_symbol = sym_value.as_deref().is_some_and(|v| codes.iter().any(|(k, _)| *k == v));
         let numeric_string = str_value.as_deref().is_some_and(|v| !v.is_empty() && v.bytes().all(|b| b.is_ascii_digit()));
         let numeric = int || numeric_string;
         let number = if int {
@@ -51,9 +51,9 @@ impl Cop for HttpStatus {
         } else {
             None
         };
-        let known_code = numeric && number.is_some_and(|n| CODES.iter().any(|(_, c)| *c == n));
+        let known_code = numeric && number.is_some_and(|n| codes.iter().any(|(_, c)| *c == n));
         let custom_code = numeric && !known_code;
-        let code_symbol = || number.and_then(|n| CODES.iter().find(|(_, c)| *c == n).map(|(k, _)| *k));
+        let code_symbol = || number.and_then(|n| codes.iter().find(|(_, c)| *c == n).map(|(k, _)| *k));
         let style = cx.cfg.str("EnforcedStyle");
         let (offensive, prefer, range) = match style {
             Some("symbolic") => {
@@ -67,7 +67,7 @@ impl Cop for HttpStatus {
                     number
                 } else {
                     let name = sym_value.clone().or(str_value.clone()).unwrap_or_default();
-                    CODES.iter().find(|(k, _)| *k == name).map(|(_, c)| *c)
+                    codes.iter().find(|(k, _)| *k == name).map(|(_, c)| *c)
                 };
                 (offensive, n.map(|n| n.to_string()), helpers::rspec::node_range(arg))
             }
@@ -80,7 +80,7 @@ impl Cop for HttpStatus {
                 } else {
                     // normalize_str: `node.value.to_s` when it names a status
                     let v = sym_value.clone().or(str_value.clone()).or_else(|| number.map(|n| n.to_string())).unwrap_or_default();
-                    CODES.iter().any(|(k, _)| *k == v).then_some(v)
+                    codes.iter().any(|(k, _)| *k == v).then_some(v)
                 };
                 (offensive, status.map(|s| format!("be_{s}")), send_range(&call))
             }
