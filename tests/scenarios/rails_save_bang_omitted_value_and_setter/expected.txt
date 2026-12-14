@@ -1,0 +1,2 @@
+omitted.rb:10:14: C: [Correctable] Rails/SaveBang: Use `update!` instead of `update` if the return value is not checked.
+setter.rb:4:10: C: [Correctable] Rails/SaveBang: Use `save!` instead of `save` if the return value is not checked.
