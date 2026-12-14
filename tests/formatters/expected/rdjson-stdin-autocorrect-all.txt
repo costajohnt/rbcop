@@ -1,0 +1,5 @@
+{"source":{"name":"rubocop","url":"https://rubocop.org/"},"diagnostics":[{"message":"Missing frozen string literal comment.","location":{"path":"lib/foo.rb","range":{"start":{"line":1,"column":1},"end":{"line":1,"column":2}}},"severity":"INFO","code":{"value":"Style/FrozenStringLiteralComment"},"original_output":"lib/foo.rb:1:1: C: Style/FrozenStringLiteralComment: Missing frozen string literal comment.","suggestions":[{"range":{"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"text":"# frozen_string_literal: true\n"}]},{"message":"Trailing whitespace detected.","location":{"path":"lib/foo.rb","range":{"start":{"line":1,"column":6},"end":{"line":1,"column":8}}},"severity":"INFO","code":{"value":"Layout/TrailingWhitespace"},"original_output":"lib/foo.rb:1:6: C: Layout/TrailingWhitespace: Trailing whitespace detected.","suggestions":[{"range":{"start":{"line":1,"column":6},"end":{"line":1,"column":8}},"text":""}]}],"severity":"ERROR"}
+====================
+# frozen_string_literal: true
+x = 1
+puts x

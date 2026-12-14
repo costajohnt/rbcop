@@ -1,0 +1,1 @@
+{"source":{"name":"rubocop","url":"https://rubocop.org/"},"diagnostics":[]}

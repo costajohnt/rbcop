@@ -1,8 +1,10 @@
-//! The non-text formatters: emacs, files, github, html, json, junit, markdown, offenses, sarif, worst.
+//! The non-text formatters: emacs, files, github, html, json, junit, markdown, offenses, rdjson,
+//! sarif, worst.
 
 use super::text::Bar;
-use super::{Ctx, FileOut, Formatter, Off, Paint, blank, minimum_to_fail, pluralize, sub_backticks};
+use super::{Ctx, FailLevel, FileOut, Formatter, Off, Paint, blank, minimum_to_fail, pluralize, sub_backticks};
 use crate::config::{RUBOCOP_VERSION, RUBY_VERSION, relative_path};
+use crate::cop::Severity;
 use std::collections::HashMap;
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
@@ -228,6 +230,96 @@ impl Formatter for Json {
             inspected.len(),
             problem_counts(self.error_count, self.warning_count)
         );
+    }
+}
+
+/// `-f rdjson`: not a RuboCop formatter. The Reviewdog Diagnostic Format, printed as
+/// reviewdog/action-rubocop's RdjsonFormatter prints it (scripts/rdjson_formatter.rb, which
+/// tests/formatters records it with), for `rbcop -f rdjson | reviewdog -f=rdjson`.
+#[derive(Default)]
+pub(super) struct Rdjson {
+    diagnostics: Vec<String>,
+    /// RdjsonFormatter#overall_severity, which each file overwrites: the last file's.
+    severity: Option<&'static str>,
+}
+
+impl Rdjson {
+    /// RdjsonFormatter#convert_severity
+    fn severity(sev: Severity) -> &'static str {
+        match sev {
+            Severity::Info | Severity::Refactor | Severity::Convention => "INFO",
+            Severity::Warning => "WARNING",
+            Severity::Error => "ERROR",
+            Severity::Fatal => "UNKNOWN_SEVERITY",
+        }
+    }
+
+    /// RdjsonFormatter#build_diagnostic: the message split at its first `:` into the code (the
+    /// cop name, when the message names it) and the rest.
+    fn diagnostic(cx: &Ctx, path: &Path, o: &Off) -> String {
+        // String#split(':', 2) then String#strip (whitespace and NUL); "" splits into nothing.
+        let strip = |s: &str| json(s.trim_matches(|c: char| c == '\0' || c.is_ascii_whitespace() || c == '\x0b'));
+        let (code, message) = match o.message.split_once(':') {
+            _ if o.message.is_empty() => ("null".to_string(), "null".to_string()),
+            Some((code, message)) => (strip(code), strip(message)),
+            None => (strip(&o.message), "null".to_string()),
+        };
+        let pos = |line: usize, column: usize| format!("{{\"line\":{line},\"column\":{column}}}");
+        // rubocop's columns are 0-based, reviewdog's 1-based.
+        let range = |(l, c, ll, lc): (usize, usize, usize, usize)| {
+            format!("{{\"start\":{},\"end\":{}}}", pos(l, c + 1), pos(ll, lc + 1))
+        };
+        let mut s = format!("{{\"message\":{message},\"location\":{{\"path\":{}", json(&cx.relative(path)));
+        if !o.global {
+            let _ = write!(s, ",\"range\":{}", range((o.line, o.column, o.last_line, o.last_column)));
+        }
+        let original =
+            format!("{}:{}:{}: {}: {}", cx.smart_path(path), o.line, o.real_column(), o.severity.code(), o.message);
+        let _ = write!(
+            s,
+            "}},\"severity\":\"{}\",\"code\":{{\"value\":{code}}},\"original_output\":{}",
+            Self::severity(o.severity),
+            json(&original)
+        );
+        // Offense#corrector is present exactly when the offense has corrections.
+        if let Some(m) = o.merged_correction.as_ref().filter(|_| o.status.correctable()) {
+            let r = range((m.line, m.column, m.last_line, m.last_column));
+            let _ = write!(s, ",\"suggestions\":[{{\"range\":{r},\"text\":{}}}]", json(&m.text));
+        }
+        s.push('}');
+        s
+    }
+}
+
+impl Formatter for Rdjson {
+    fn file_finished(&mut self, _out: &mut String, cx: &Ctx, f: &FileOut) {
+        self.diagnostics.extend(f.offenses.iter().map(|o| Self::diagnostic(cx, f.path, o)));
+        // RdjsonFormatter#minimum_severity_to_fail: `--fail-level`, else refactor (not
+        // `AllCops: FailLevel`). `--fail-level A` raises there (Severity.new(:autocorrect)); here
+        // it counts as refactor.
+        let min = match cx.opts.fail_level {
+            Some(FailLevel::Severity(s)) => s,
+            _ => Severity::Refactor,
+        };
+        self.severity = Some(if f.offenses.iter().any(|o| o.severity >= min) {
+            "ERROR"
+        } else if f.offenses.iter().all(|o| Self::severity(o.severity) == "INFO") {
+            "INFO"
+        } else {
+            "WARNING"
+        });
+    }
+
+    fn finished(&mut self, out: &mut String, _cx: &Ctx, _inspected: &[PathBuf]) {
+        let _ = write!(
+            out,
+            "{{\"source\":{{\"name\":\"rubocop\",\"url\":\"https://rubocop.org/\"}},\"diagnostics\":[{}]",
+            self.diagnostics.join(",")
+        );
+        if let Some(sev) = self.severity {
+            let _ = write!(out, ",\"severity\":\"{sev}\"");
+        }
+        out.push_str("}\n");
     }
 }
 

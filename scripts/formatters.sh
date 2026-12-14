@@ -32,6 +32,8 @@ while IFS='|' read -r name cwd args input; do
     rm -rf "$run_dir" && mkdir -p "$run_dir" && cp -R "$root/$cwd/." "$run_dir"
     run_dir=$(cd "$run_dir" && pwd -P) ;;
   esac
+  # rbcop's own `-f rdjson` is recorded with the RuboCop formatter it reimplements.
+  args=$(printf '%s' "$args" | sed "s|-f rdjson|-r $root/scripts/rdjson_formatter.rb -f RdjsonFormatter|g")
   force=--force-default-config
   case "$name" in cfg-*) force= ;; esac
   set +e
