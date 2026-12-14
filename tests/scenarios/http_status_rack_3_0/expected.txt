@@ -1,0 +1,10 @@
+app/controllers/statuses_controller.rb:13:35: C: [Correctable] Rails/HttpStatus: Prefer `:not_extended` over `510` to define HTTP status code.
+app/controllers/statuses_controller.rb:17:12: W: Rails/UnusedRenderContent: Do not specify body content for a response with a non-content status code
+app/controllers/statuses_controller.rb:5:30: C: [Correctable] Rails/HttpStatus: Prefer `:unprocessable_entity` over `422` to define HTTP status code.
+app/controllers/statuses_controller.rb:9:10: C: [Correctable] Rails/HttpStatus: Prefer `:payload_too_large` over `413` to define HTTP status code.
+spec/status_spec.rb:10:45: C: [Correctable] RSpecRails/HttpStatus: Prefer `:payload_too_large` over `'413'` to describe HTTP status code.
+spec/status_spec.rb:11:45: C: [Correctable] RSpecRails/HttpStatus: Prefer `:"(unused)"` over `306` to describe HTTP status code.
+spec/status_spec.rb:12:45: C: [Correctable] RSpecRails/HttpStatus: Prefer `:not_extended` over `510` to describe HTTP status code.
+spec/status_spec.rb:5:45: C: RSpecRails/HttpStatus: Unknown status code.
+spec/status_spec.rb:7:45: C: RSpecRails/HttpStatus: Unknown status code.
+spec/status_spec.rb:9:45: C: [Correctable] RSpecRails/HttpStatus: Prefer `:unprocessable_entity` over `422` to describe HTTP status code.

@@ -792,6 +792,12 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   its base URL for cops of other departments (#508). rbcop fills the cache in report order (files,
   then each file's sorted offenses); RuboCop fills it as offenses are added, so a disabled offense
   or one from a correcting pass can fill it first there.
+- Rails/HttpStatus, Rails/UnusedRenderContent and RSpecRails/HttpStatus read
+  `Rack::Utils::SYMBOL_TO_STATUS_CODE` from the Rack RuboCop has loaded, whose names and codes
+  differ across releases (Rack 3.1 renamed `:unprocessable_entity` to `:unprocessable_content`).
+  rbcop takes the `rack` version locked in the target's lockfile, as `requires_gem 'rack'` does for
+  the HttpStatusNameConsistency cops, and the newest table without one. That is the Rack a
+  `bundle exec rubocop` run loads; RuboCop run outside Bundler loads the newest installed Rack.
 - rubocop-sorbet (#760):
   - The TargetSorbetVersion cops (Sorbet/ObsoleteStrictMemoization,
     Sorbet/BuggyObsoleteStrictMemoization, Sorbet/RedundantTLet and Sorbet/RedundantTLetForLiteral)
