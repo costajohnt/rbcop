@@ -1,0 +1,6 @@
+a.rb:10:3: W: [Correctable] Lint/Void: Literal `[1, b: { c: 1 }]` used in void context.
+a.rb:11:3: W: [Correctable] Lint/Void: Literal `[b: [1], c: :d]` used in void context.
+a.rb:12:3: W: [Correctable] Lint/Void: Literal `[**a, b: 1]` used in void context.
+a.rb:7:3: W: [Correctable] Lint/Void: Literal `[**a]` used in void context.
+a.rb:8:3: W: [Correctable] Lint/Void: Literal `[1, b: 2]` used in void context.
+a.rb:9:3: W: [Correctable] Lint/Void: Literal `[b: 2]` used in void context.
