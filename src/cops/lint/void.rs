@@ -468,10 +468,17 @@ fn check_literal(cx: &mut Cx, ctx: &Ctx, node: &Node) {
 fn entirely_literal(node: &Node) -> bool {
     match node {
         Node::ArrayNode { .. } => node.as_array_node().unwrap().elements().iter().all(|e| entirely_literal(&e)),
-        Node::HashNode { .. } => node.as_hash_node().unwrap().elements().iter().all(|e| match e.as_assoc_node() {
-            Some(p) => entirely_literal(&p.key()) && entirely_literal(&p.value()),
-            None => true, // each_key / each_value skip `**kwsplat`
-        }),
+        // A hash without braces (`[a: 1]`, Prism's KeywordHashNode) is a `hash` in parser too.
+        Node::HashNode { .. } | Node::KeywordHashNode { .. } => {
+            let elements = match node.as_hash_node() {
+                Some(h) => h.elements(),
+                None => node.as_keyword_hash_node().unwrap().elements(),
+            };
+            elements.iter().all(|e| match e.as_assoc_node() {
+                Some(p) => entirely_literal(&p.key()) && entirely_literal(&p.value()),
+                None => true, // each_key / each_value skip `**kwsplat`
+            })
+        }
         Node::CallNode { .. } => {
             let c = node.as_call_node().unwrap();
             method_name(&c) == "freeze"

@@ -1,0 +1,6 @@
+# Lint/Void on an array literal whose last element is a hash without braces (`[a: foo]`), which
+# parser makes a `hash` (Prism: KeywordHashNode): entirely literal only when its keys and values are.
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
