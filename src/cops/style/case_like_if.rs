@@ -37,7 +37,7 @@ fn predicate_and_keyword<'pr>(n: &Node<'pr>) -> Option<(Node<'pr>, usize)> {
         return Some((i.predicate(), i.if_keyword_loc()?.start_offset()));
     }
     let u = n.as_unless_node()?;
-    Some((u.predicate(), u.keyword_loc().start_offset()))
+    Some((u.predicate(), u.unless_keyword_loc().start_offset()))
 }
 
 /// `branch_conditions`: the condition and keyword offset of the `if` and each `elsif`.

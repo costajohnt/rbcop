@@ -109,7 +109,7 @@ impl Cop for Blank {
                 }
                 let cond = u.predicate();
                 let Some(r) = recv_of(&cond, "present?") else { return };
-                let kw = u.keyword_loc();
+                let kw = u.unless_keyword_loc();
                 let (cs, ce) = (cond.location().start_offset(), cond.location().end_offset());
                 let range = if u.end_keyword_loc().is_none() { (kw.start_offset(), e) } else { (s, ce) };
                 let rep = replacement(&r);

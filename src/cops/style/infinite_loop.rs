@@ -62,10 +62,10 @@ impl Cop for InfiniteLoop {
             return;
         }
         let (keyword, pred, stmts, post, closing, do_kw) = match node.as_while_node() {
-            Some(w) => (w.keyword_loc(), w.predicate(), w.statements(), w.is_begin_modifier(), w.closing_loc(), w.do_keyword_loc()),
+            Some(w) => (w.while_keyword_loc(), w.predicate(), w.statements(), w.is_begin_modifier(), w.end_keyword_loc(), w.do_keyword_loc()),
             None => {
                 let u = node.as_until_node().unwrap();
-                (u.keyword_loc(), u.predicate(), u.statements(), u.is_begin_modifier(), u.closing_loc(), u.do_keyword_loc())
+                (u.until_keyword_loc(), u.predicate(), u.statements(), u.is_begin_modifier(), u.end_keyword_loc(), u.do_keyword_loc())
             }
         };
         let infinite = if node.as_while_node().is_some() {

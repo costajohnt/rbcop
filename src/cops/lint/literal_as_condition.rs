@@ -274,8 +274,8 @@ fn removable(cx: &Cx, node: &Node) -> bool {
                     helpers::if_node::cond(n).is_some_and(|c| c.has_end)
                 }
                 n => match (n.as_while_node(), n.as_until_node()) {
-                    (Some(w), _) => w.closing_loc().is_some(),
-                    (_, Some(u)) => u.closing_loc().is_some(),
+                    (Some(w), _) => w.end_keyword_loc().is_some(),
+                    (_, Some(u)) => u.end_keyword_loc().is_some(),
                     _ => false,
                 },
             })

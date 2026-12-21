@@ -61,7 +61,7 @@ impl Cop for EmptyCaseCondition {
         let kw = case.case_keyword_loc();
         let (ks, ke) = (kw.start_offset(), kw.end_offset());
         // case_range = case keyword joined with the first when keyword
-        let case_end = first_when.keyword_loc().end_offset();
+        let case_end = first_when.when_keyword_loc().end_offset();
         let column = src.column(ks);
         let indent = " ".repeat(column);
         let (first_line, last_line) = (src.line_of(ks), src.line_of(case_end));
@@ -75,7 +75,7 @@ impl Cop for EmptyCaseCondition {
         let has_grandparent = !parser_ancestors(cx.ancestors).is_empty();
         let mut edits: Vec<(usize, usize, String)> = Vec::new();
         for w in whens.iter().skip(1) {
-            let k = w.keyword_loc();
+            let k = w.when_keyword_loc();
             edits.push((k.start_offset(), k.end_offset(), "elsif".to_string()));
         }
         for w in &whens {

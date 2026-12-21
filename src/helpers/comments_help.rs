@@ -65,8 +65,8 @@ pub fn find_end_line(cx: &Cx, node: &ruby_prism::Node) -> usize {
             n.end_keyword_loc().filter(|_| n.if_keyword_loc().is_some_and(|k| k.as_slice() == b"if"))
         }
         Node::UnlessNode { .. } => p.as_unless_node().unwrap().end_keyword_loc(),
-        Node::WhileNode { .. } => p.as_while_node().unwrap().closing_loc(),
-        Node::UntilNode { .. } => p.as_until_node().unwrap().closing_loc(),
+        Node::WhileNode { .. } => p.as_while_node().unwrap().end_keyword_loc(),
+        Node::UntilNode { .. } => p.as_until_node().unwrap().end_keyword_loc(),
         Node::CaseNode { .. } => Some(p.as_case_node().unwrap().end_keyword_loc()),
         Node::CaseMatchNode { .. } => Some(p.as_case_match_node().unwrap().end_keyword_loc()),
         Node::ForNode { .. } => Some(p.as_for_node().unwrap().end_keyword_loc()),

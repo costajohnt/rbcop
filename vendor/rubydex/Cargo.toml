@@ -5,7 +5,7 @@
 # one more for each later change here, so it never collides with a gem version.
 [package]
 name = "rbcop-rubydex"
-version = "0.4.102"
+version = "0.4.103"
 edition = "2024"
 rust-version = "1.89.0"
 license = "MIT"
@@ -17,7 +17,7 @@ name = "rubydex"
 crate-type = ["rlib"]
 
 [dependencies]
-ruby-prism = { package = "rbcop-ruby-prism", version = "=1.9.100", path = "../ruby-prism" }
+ruby-prism = { package = "rbcop-ruby-prism", version = "=2.3.100", path = "../ruby-prism" }
 ruby-rbs = "0.3"
 url = "2.5.4"
 xxhash-rust = { version = "0.8.15", features = ["xxh3"] }

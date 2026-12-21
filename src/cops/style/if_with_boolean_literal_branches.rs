@@ -73,7 +73,7 @@ impl Cop for IfWithBooleanLiteralBranches {
         } else {
             let u = node.as_unless_node().unwrap();
             let Some(e) = u.else_clause() else { return };
-            (true, u.predicate(), u.statements(), e.statements(), Some(u.keyword_loc()))
+            (true, u.predicate(), u.statements(), e.statements(), Some(u.unless_keyword_loc()))
         };
         let (Some((if_branch, branch_at)), Some((else_branch, _))) = (boolean(body), boolean(els)) else { return };
         if if_branch == else_branch {

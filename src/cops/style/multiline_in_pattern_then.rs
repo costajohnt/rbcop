@@ -20,7 +20,7 @@ impl Cop for MultilineInPatternThen {
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let in_node = node.as_in_node().unwrap();
-        let Some(then) = in_node.then_loc().filter(|t| t.as_slice() == b"then") else { return };
+        let Some(then) = in_node.then_keyword_loc().filter(|t| t.as_slice() == b"then") else { return };
         // Prism wraps a guarded pattern (`in pat if cond`) in an IfNode/UnlessNode.
         let pat = in_node.pattern();
         let pattern = match (pat.as_if_node(), pat.as_unless_node()) {

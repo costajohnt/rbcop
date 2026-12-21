@@ -106,8 +106,8 @@ fn remove_prefix(cx: &mut Cx, op: &ruby_prism::Location, msg: String, (start, en
     let single_line = src.line_of(start) == src.line_of(end);
     let keep = (!single_line || src.slice(start, end).contains("<<"))
         && within(&translated_sorted(src), start, end).iter().any(|t| match t.kind {
-            sys::PM_TOKEN_STRING_BEGIN => src.slice(t.start, t.end).starts_with("<<"),
-            sys::PM_TOKEN_STRING_END | sys::PM_TOKEN_COMMENT => true,
+            crate::token_kind::PM_TOKEN_STRING_BEGIN => src.slice(t.start, t.end).starts_with("<<"),
+            crate::token_kind::PM_TOKEN_STRING_END | crate::token_kind::PM_TOKEN_COMMENT => true,
             _ => false,
         });
     cx.add_fix(op.start_offset(), op.end_offset(), msg, |c| {

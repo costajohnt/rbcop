@@ -44,7 +44,7 @@ impl Cop for UselessMethodDefinition {
                 v.extend(p.posts().iter());
                 v.extend(p.keywords().iter());
                 v.extend(p.keyword_rest());
-                v.extend(p.block().map(|b| b.as_node()));
+                v.extend(p.block());
                 v
             }
             None => Vec::new(),

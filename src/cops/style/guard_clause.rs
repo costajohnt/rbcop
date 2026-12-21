@@ -53,7 +53,7 @@ fn if_parts<'pr>(n: &Node<'pr>) -> Option<If<'pr>> {
     Some(If {
         node: u.as_node(),
         pred: u.predicate(),
-        keyword: u.keyword_loc(),
+        keyword: u.unless_keyword_loc(),
         then_kw: u.then_keyword_loc(),
         end_kw: u.end_keyword_loc(),
         else_kw: else_node.as_ref().map(|e| e.else_keyword_loc()),

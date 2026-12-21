@@ -16,7 +16,7 @@ pub fn check(cx: &mut Cx, kind: crate::source::TokenKind, name: &str) {
         if t2.kind != kind || !same_line(src, t1, t2) || t2.start <= t1.end {
             continue;
         }
-        if left_curly_brace(t1) && lcurly_needs_space || t1.kind == ruby_prism_sys::PM_TOKEN_PARENTHESIS_LEFT && lparen_needs_space {
+        if left_curly_brace(t1) && lcurly_needs_space || matches!(t1.kind, crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT | crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT_GROUPING) && lparen_needs_space {
             continue;
         }
         // PunctuationCorrector.remove_space

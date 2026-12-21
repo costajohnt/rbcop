@@ -3,7 +3,6 @@
 use crate::cop::Cx;
 use crate::helpers::parser_tokens::{same_line, sorted_tokens};
 use crate::source::Token;
-use ruby_prism_sys as sys;
 
 /// Reports `Space missing after <kind>.` on each token for which `kind(token, next)` names a kind,
 /// the next token starts right after it on the same line, and the next token needs a space before
@@ -20,8 +19,8 @@ pub fn check(cx: &mut Cx, rcurly_style: &str, kind: impl Fn(&Token, &Token) -> O
         }
         let allowed = matches!(
             t2.kind,
-            sys::PM_TOKEN_PARENTHESIS_RIGHT | sys::PM_TOKEN_BRACKET_RIGHT | sys::PM_TOKEN_PIPE | sys::PM_TOKEN_EMBEXPR_END
-        ) || (t2.kind == sys::PM_TOKEN_BRACE_RIGHT && rcurly_style == "no_space");
+            crate::token_kind::PM_TOKEN_PARENTHESIS_RIGHT | crate::token_kind::PM_TOKEN_BRACKET_RIGHT | crate::token_kind::PM_TOKEN_PIPE | crate::token_kind::PM_TOKEN_EMBEXPR_END
+        ) || (t2.kind == crate::token_kind::PM_TOKEN_BRACE_RIGHT && rcurly_style == "no_space");
         if !allowed {
             // PunctuationCorrector.add_space
             let text = format!("{} ", &src.text[t1.start..t1.end]);

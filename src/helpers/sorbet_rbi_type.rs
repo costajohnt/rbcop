@@ -758,7 +758,7 @@ pub fn method_params(node: &Node) -> Result<Vec<MethodParam>, Error> {
         .chain(p.posts().iter())
         .chain(p.keywords().iter())
         .chain(p.keyword_rest())
-        .chain(p.block().map(|b| b.as_node()))
+        .chain(p.block())
         .collect();
     for n in nodes {
         out.push(match &n {

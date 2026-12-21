@@ -103,7 +103,7 @@ impl Cop for RedundantEach {
                 let tokens = within(&tokens, start, end);
                 let between = tokens.get(1..tokens.len().saturating_sub(1)).unwrap_or_default();
                 let kinds: Vec<_> = between.iter().map(|t| t.kind).collect();
-                (kinds.is_empty() || kinds == [sys::PM_TOKEN_PARENTHESIS_LEFT, sys::PM_TOKEN_PARENTHESIS_RIGHT])
+                (kinds.is_empty() || kinds == [crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT, crate::token_kind::PM_TOKEN_PARENTHESIS_RIGHT])
                     .then_some(start.min(red_end))
                     .filter(|&s| helpers::ruby_string::strip(src.slice(s, start)).is_empty())
             })

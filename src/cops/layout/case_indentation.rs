@@ -35,7 +35,7 @@ impl Cop for CaseIndentation {
                     .filter_map(|w| w.as_when_node())
                     .map(|w| {
                         let last = w.conditions().iter().last().map_or(0, |c| c.location().end_offset());
-                        (w.keyword_loc(), begin_line(w.then_keyword_loc(), last, w.statements()))
+                        (w.when_keyword_loc(), begin_line(w.then_keyword_loc(), last, w.statements()))
                     })
                     .collect();
                 (c.case_keyword_loc(), c.end_keyword_loc(), c.else_clause().map(|e| e.else_keyword_loc()), b, "when")
@@ -47,7 +47,7 @@ impl Cop for CaseIndentation {
                     .filter_map(|w| w.as_in_node())
                     .map(|w| {
                         let pattern = w.pattern().location().end_offset();
-                        (w.in_loc(), begin_line(w.then_loc(), pattern, w.statements()))
+                        (w.in_keyword_loc(), begin_line(w.then_keyword_loc(), pattern, w.statements()))
                     })
                     .collect();
                 (c.case_keyword_loc(), c.end_keyword_loc(), c.else_clause().map(|e| e.else_keyword_loc()), b, "in")

@@ -24,7 +24,7 @@ fn parts<'pr>(node: Node<'pr>) -> Option<If<'pr>> {
         }
         Node::UnlessNode { .. } => {
             let n = node.as_unless_node().unwrap();
-            (n.keyword_loc().as_slice(), n.then_keyword_loc().is_some(), n.else_clause().map(|e| e.as_node()))
+            (n.unless_keyword_loc().as_slice(), n.then_keyword_loc().is_some(), n.else_clause().map(|e| e.as_node()))
         }
         _ => return None,
     };

@@ -38,11 +38,11 @@ pub fn is_statement(ancestors: &[Node], start: usize, modifier_body: bool) -> bo
         }
         Node::WhileNode { .. } => {
             let w = parent.as_while_node().unwrap();
-            not_at(w.predicate()) && (modifier_body || w.closing_loc().is_some())
+            not_at(w.predicate()) && (modifier_body || w.end_keyword_loc().is_some())
         }
         Node::UntilNode { .. } => {
             let u = parent.as_until_node().unwrap();
-            not_at(u.predicate()) && (modifier_body || u.closing_loc().is_some())
+            not_at(u.predicate()) && (modifier_body || u.end_keyword_loc().is_some())
         }
         Node::WhenNode { .. } => parent.as_when_node().unwrap().statements().is_some_and(|s| !not_at(s.as_node())),
         Node::InNode { .. } => parent.as_in_node().unwrap().statements().is_some_and(|s| !not_at(s.as_node())),

@@ -18,15 +18,15 @@ in a scratch gem home:
     S=~/scratch/rubocop-X.Y.Z; mkdir -p $S
     GEM_HOME=$S/gems gem install rubocop -v X.Y.Z --no-document --ignore-dependencies
     GEM_HOME=$S/gems gem install rubocop-ast -v 1.54.0 --no-document --ignore-dependencies
-    GEM_HOME=$S/gems gem install prism -v 1.9.0 --no-document --ignore-dependencies
+    GEM_HOME=$S/gems gem install prism -v 2.3.0 --no-document --ignore-dependencies
     export NEW="env GEM_PATH=$S/gems:$(gem env gempath) rubocop _X.Y.Z_"
     $NEW -V
 
 Install every gem with `--ignore-dependencies` at an exact version, as `.github/workflows/ci.yml`
 does (its `GEMS` list is the current set): a plain `gem install rubocop` resolves the newest
 rubocop-ast its gemspec allows, and since rubocop-ast 1.51.0 accepts `prism >= 1.7`, that pulls in
-Prism 2.x, which rbcop does not parse with. `rubocop-ast 1.54.0` and `prism 1.9.0` stay pinned until
-the Prism port below. `$NEW -V` must name the versions in `src/config/mod.rs`
+Prism 2.x in whatever version is newest. `rubocop-ast 1.54.0` and `prism 2.3.0`, the version rbcop
+parses with, stay pinned. `$NEW -V` must name the versions in `src/config/mod.rs`
 (`scripts/rubocop.sh` refuses any other).
 
 Check its gemspec: a new minimum for `rubocop-ast`, `parser` or `unicode-display_width` means
@@ -37,8 +37,7 @@ gem home; a plugin bump is its own port (docs/plugins.md, "Porting a plugin").
 
 ### Prism and rubydex
 
-rbcop parses with the `ruby-prism` crate at the version of the `prism` gem RuboCop runs on
-(`PRISM_VERSION`), and `vendor/rubydex` is the Rust core of the `rubydex` gem RuboCop's project
+rbcop parses with the `ruby-prism` crate (2.3.0; `PRISM_VERSION` names the `prism` gem of the recordings, the same version), and `vendor/rubydex` is the Rust core of the `rubydex` gem RuboCop's project
 index uses. Neither moves unless the new release needs it, but check both:
 
 - Prism: read the new release's rubocop-ast requirement and that rubocop-ast's `prism` requirement.
@@ -47,11 +46,11 @@ index uses. Neither moves unless the new release needs it, but check both:
   (every hunk marked `rbcop patch`). `scripts/prism-patch.sh <version> <dir>` downloads the
   pristine crate and applies them; a patch that does not apply leaves `.rej` hunks to port by hand.
   Once it builds, replace `vendor/ruby-prism` with the result (`Cargo.toml` and `vendor/rubydex/Cargo.toml` pin
-  `rbcop-ruby-prism`, whose version is the crate's plus 100 and one more for each later change here: 1.9.1xx for
-  1.9.0; `Cargo.toml` pins `ruby-prism-sys` to the crate's own version), re-extract each changed patch (`diff -u` against the
+  `rbcop-ruby-prism`, whose version is the crate's plus 100 and one more for each later change here: 2.3.1xx for
+  2.3.0; `Cargo.toml` pins `ruby-prism-sys` to the crate's own version), re-extract each changed patch (`diff -u` against the
   pristine crate, labels `a/src/lib.rs` and `b/src/lib.rs`, one file per group as now), rerun
-  `scripts/gen_node_kinds.py` (usage in its header), and bump `PRISM_VERSION` and the `prism` entry of ci.yml `GEMS`.
-  At the vendored version, `scripts/prism-patch.sh 1.9.0 $S/prism` reproduces `vendor/ruby-prism`
+  `scripts/gen_node_kinds.py` and `scripts/gen-token-kinds.py` (usage in their headers; the latter reads the new `ast.h`).
+  At the vendored version, `scripts/prism-patch.sh 2.3.0 $S/prism` reproduces `vendor/ruby-prism`
   exactly (`diff -r` prints nothing).
 - rubydex: `vendor/rubydex/Cargo.toml` names the gem version it came from (0.4.1) on its first line. If the gem home
   the recordings use holds another rubydex, copy that gem's `rust/rubydex` crate over it, redo the

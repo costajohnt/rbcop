@@ -108,10 +108,10 @@ impl Cop for OperatorMethodCall {
                 .find(|t| {
                     !matches!(
                         t.kind,
-                        sys::PM_TOKEN_COMMENT | sys::PM_TOKEN_NEWLINE | sys::PM_TOKEN_IGNORED_NEWLINE
+                        crate::token_kind::PM_TOKEN_COMMENT | crate::token_kind::PM_TOKEN_NEWLINE | crate::token_kind::PM_TOKEN_NEWLINE_TERMINATOR | crate::token_kind::PM_TOKEN_IGNORED_NEWLINE
                     )
                 })
-                .filter(|t| t.kind == sys::PM_TOKEN_COMMA && t.end <= c.start_offset())
+                .filter(|t| t.kind == crate::token_kind::PM_TOKEN_COMMA && t.end <= c.start_offset())
                 .map(|t| (t.start, t.end))
         });
         let paren_fix = if let Some((o, c)) = parens.filter(|_| chained) {

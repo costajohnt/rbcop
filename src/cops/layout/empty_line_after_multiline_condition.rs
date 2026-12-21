@@ -86,10 +86,10 @@ impl Cop for EmptyLineAfterMultilineCondition {
             }
             Node::WhileNode { .. } | Node::UntilNode { .. } => {
                 let (cond, post, modifier, body) = match node.as_while_node() {
-                    Some(w) => (w.predicate(), w.is_begin_modifier(), w.closing_loc().is_none(), w.statements()),
+                    Some(w) => (w.predicate(), w.is_begin_modifier(), w.end_keyword_loc().is_none(), w.statements()),
                     None => {
                         let u = node.as_until_node().unwrap();
-                        (u.predicate(), u.is_begin_modifier(), u.closing_loc().is_none(), u.statements())
+                        (u.predicate(), u.is_begin_modifier(), u.end_keyword_loc().is_none(), u.statements())
                     }
                 };
                 let following = if post || modifier {
@@ -114,7 +114,7 @@ impl Cop for EmptyLineAfterMultilineCondition {
                     }
                     // Parser's `when` ends at its body, or at the last condition without one.
                     let end = w.statements().map_or(range(last).1, |s| s.location().end_offset());
-                    report(cx, (w.keyword_loc().start_offset(), end), range(last));
+                    report(cx, (w.when_keyword_loc().start_offset(), end), range(last));
                 }
             }
             _ => {

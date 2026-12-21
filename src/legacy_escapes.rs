@@ -44,7 +44,9 @@ pub fn errors(tokens: &[Token], text: &str, target: f64) -> (Vec<Error>, Option<
                 open.push(if raw { Literal::Raw } else { Literal::Escapes });
             }
             "PERCENT_LOWER_W" | "PERCENT_LOWER_I" => open.push(Literal::Raw),
-            "BACKTICK" | "PERCENT_LOWER_X" | "PERCENT_UPPER_W" | "PERCENT_UPPER_I" => open.push(Literal::Escapes),
+            "BACKTICK" | "XSTRING_BEGIN" | "PERCENT_LOWER_X" | "PERCENT_UPPER_W" | "PERCENT_UPPER_I" => {
+                open.push(Literal::Escapes)
+            }
             "REGEXP_BEGIN" => open.push(Literal::Regexp),
             "STRING_END" | "REGEXP_END" | "LABEL_END" | "HEREDOC_END" => {
                 open.pop();

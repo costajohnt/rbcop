@@ -18,14 +18,14 @@ impl Cop for LineEndConcatenation {
         let tx = |t: &Token| &text[t.start..t.end];
         let standard = |t: &Token| match t.kind {
             T_STRING => true,
-            sys::PM_TOKEN_STRING_BEGIN | sys::PM_TOKEN_STRING_END => matches!(tx(t), "'" | "\""),
+            crate::token_kind::PM_TOKEN_STRING_BEGIN | crate::token_kind::PM_TOKEN_STRING_END => matches!(tx(t), "'" | "\""),
             _ => false,
         };
         for i in 0..tokens.len() {
             let (Some(pred), Some(op), Some(succ)) = (tokens.get(i), tokens.get(i + 1), tokens.get(i + 2)) else {
                 continue;
             };
-            if !standard(succ) || !matches!(op.kind, sys::PM_TOKEN_PLUS | sys::PM_TOKEN_LESS_LESS) || !standard(pred) {
+            if !standard(succ) || !matches!(op.kind, crate::token_kind::PM_TOKEN_PLUS | crate::token_kind::PM_TOKEN_LESS_LESS) || !standard(pred) {
                 continue;
             }
             if src.line_of(op.start) == src.line_of(succ.start) {
@@ -33,21 +33,21 @@ impl Cop for LineEndConcatenation {
             }
             // token_after_last_string
             let mut index = i + 3;
-            if succ.kind == sys::PM_TOKEN_STRING_BEGIN {
+            if succ.kind == crate::token_kind::PM_TOKEN_STRING_BEGIN {
                 let mut ends_to_find = 1;
                 while ends_to_find > 0 {
                     // ponytail: RuboCop raises (NoMethodError) past the last token; we stop there.
                     let Some(t) = tokens.get(index) else { break };
                     match t.kind {
-                        sys::PM_TOKEN_STRING_BEGIN => ends_to_find += 1,
-                        sys::PM_TOKEN_STRING_END => ends_to_find -= 1,
+                        crate::token_kind::PM_TOKEN_STRING_BEGIN => ends_to_find += 1,
+                        crate::token_kind::PM_TOKEN_STRING_END => ends_to_find -= 1,
                         _ => {}
                     }
                     index += 1;
                 }
             }
             if tokens.get(index).is_some_and(|t| {
-                matches!(t.kind, sys::PM_TOKEN_STAR | sys::PM_TOKEN_PERCENT | sys::PM_TOKEN_DOT | sys::PM_TOKEN_BRACKET_LEFT)
+                matches!(t.kind, crate::token_kind::PM_TOKEN_STAR | crate::token_kind::PM_TOKEN_PERCENT | crate::token_kind::PM_TOKEN_DOT | crate::token_kind::PM_TOKEN_BRACKET_LEFT)
             }) {
                 continue;
             }

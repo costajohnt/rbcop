@@ -1,7 +1,6 @@
 //! Prism lexer tokens shaped like rubocop-ast's `processed_source.sorted_tokens` (parser gem tokens).
 
 use crate::source::{Source, Token, TokenKind};
-use ruby_prism_sys as sys;
 
 /// Prism tokens minus those the parser gem has no counterpart for: newlines the grammar ignores
 /// (parser emits `tNL` only for significant ones), `__END__` (the translation lexer always skips
@@ -20,14 +19,14 @@ pub fn sorted_tokens(src: &Source) -> Vec<Token> {
         i += 1;
         if matches!(
             t.kind,
-            sys::PM_TOKEN_IGNORED_NEWLINE | sys::PM_TOKEN___END__ | sys::PM_TOKEN_EMBDOC_LINE | sys::PM_TOKEN_EMBDOC_END
+            crate::token_kind::PM_TOKEN_IGNORED_NEWLINE | crate::token_kind::PM_TOKEN___END__ | crate::token_kind::PM_TOKEN_EMBDOC_LINE | crate::token_kind::PM_TOKEN_EMBDOC_END
         ) {
             continue;
         }
-        if t.kind == sys::PM_TOKEN_STRING_BEGIN
+        if t.kind == crate::token_kind::PM_TOKEN_STRING_BEGIN
             && let [content, end, ..] = &raw[i..]
-            && content.kind == sys::PM_TOKEN_STRING_CONTENT
-            && end.kind == sys::PM_TOKEN_STRING_END
+            && content.kind == crate::token_kind::PM_TOKEN_STRING_CONTENT
+            && end.kind == crate::token_kind::PM_TOKEN_STRING_END
             && &src.text[t.start..t.end] == "\""
             && src.line_of(t.start) != src.line_of(end.start)
             && simplify_string(&src.text.as_bytes()[content.start..content.end], b"\"")
@@ -54,7 +53,7 @@ pub fn first_non_comment_token(src: &Source, first_code: Option<usize>) -> Optio
     if !src.text[..first_code.unwrap_or(src.text.len())].contains(';') {
         return first_code;
     }
-    let comment = |k: TokenKind| matches!(k, sys::PM_TOKEN_COMMENT | sys::PM_TOKEN_EMBDOC_BEGIN | sys::PM_TOKEN_NEWLINE);
+    let comment = |k: TokenKind| matches!(k, crate::token_kind::PM_TOKEN_COMMENT | crate::token_kind::PM_TOKEN_EMBDOC_BEGIN | crate::token_kind::PM_TOKEN_NEWLINE | crate::token_kind::PM_TOKEN_NEWLINE_TERMINATOR);
     sorted_tokens(src).iter().find(|t| !comment(t.kind)).map(|t| t.start).or(first_code)
 }
 
@@ -62,7 +61,7 @@ pub fn first_non_comment_token(src: &Source, first_code: Option<usize>) -> Optio
 /// that a newline followed by comments is emitted after them (`comment_newline_location`), so a
 /// file ending in comment lines ends with the last code line's `tNL`.
 pub fn last_token_line(src: &Source) -> Option<usize> {
-    use sys::*;
+    use crate::token_kind::*;
     let raw = src.lex_tokens();
     let skip = |k: TokenKind| matches!(k, PM_TOKEN_IGNORED_NEWLINE | PM_TOKEN___END__ | PM_TOKEN_EMBDOC_LINE | PM_TOKEN_EMBDOC_END);
     let continuation = |t: Option<&Token>| {
@@ -85,7 +84,7 @@ pub fn last_token_line(src: &Source) -> Option<usize> {
         }
         let mut line = src.line_of(t.start);
         let next = raw.get(i + 1);
-        if t.kind == PM_TOKEN_NEWLINE
+        if matches!(t.kind, PM_TOKEN_NEWLINE | PM_TOKEN_NEWLINE_TERMINATOR)
             && let Some(h) = heredoc_end.take()
             && src.parser_gem
             && i > 0
@@ -97,7 +96,7 @@ pub fn last_token_line(src: &Source) -> Option<usize> {
             line = h;
         }
         match t.kind {
-            PM_TOKEN_NEWLINE if next.is_some_and(|n| n.kind == PM_TOKEN_COMMENT) => deferred = Some(line),
+            PM_TOKEN_NEWLINE | PM_TOKEN_NEWLINE_TERMINATOR if next.is_some_and(|n| n.kind == PM_TOKEN_COMMENT) => deferred = Some(line),
             PM_TOKEN_COMMENT => {
                 let at_eol = !src.text[t.start..t.end].ends_with('\n');
                 let inline = i > 0 && src.line_of(raw[i - 1].start) == line;
@@ -125,7 +124,7 @@ pub fn last_token_line(src: &Source) -> Option<usize> {
 /// known local variable, a constant, `a.b`), `super`, `yield`, `defined?`, `return`, `break`, `next`.
 /// Literals, variables, `)`, `]`, `}`, `self`/`nil`/`true` and a comment leave it in expr_end.
 fn legacy_arg_state<'a>(t: &Token, lvar_ends: impl FnOnce() -> &'a Vec<usize>) -> bool {
-    use sys::*;
+    use crate::token_kind::*;
     match t.kind {
         PM_TOKEN_IDENTIFIER => lvar_ends().binary_search(&t.end).is_err(),
         PM_TOKEN_CONSTANT
@@ -177,7 +176,10 @@ pub fn same_line(src: &Source, a: &Token, b: &Token) -> bool {
 
 /// Token#left_curly_brace? (tLCURLY / tLAMBEG). Prism uses BRACE_LEFT for hash braces too.
 pub fn left_curly_brace(t: &Token) -> bool {
-    matches!(t.kind, sys::PM_TOKEN_BRACE_LEFT | sys::PM_TOKEN_LAMBDA_BEGIN)
+    matches!(t.kind, crate::token_kind::PM_TOKEN_BRACE_LEFT
+            | crate::token_kind::PM_TOKEN_BRACE_LEFT_ARGUMENT
+            | crate::token_kind::PM_TOKEN_BRACE_LEFT_HASH
+            | crate::token_kind::PM_TOKEN_LAMBDA_BEGIN)
 }
 
 /// Parser token types with no single Prism counterpart (see `translated`).
@@ -203,7 +205,7 @@ pub fn translated(src: &Source) -> Vec<Token> {
 }
 
 fn translate(src: &Source) -> Vec<Token> {
-    use sys::*;
+    use crate::token_kind::*;
     let raw = src.tokens();
     let text = src.text.as_bytes();
     let mut out: Vec<Token> = Vec::with_capacity(raw.len() + 16);
@@ -218,8 +220,7 @@ fn translate(src: &Source) -> Vec<Token> {
         let next_kind = next.map(|n| n.kind);
         let value = &text[t.start..t.end];
         match t.kind {
-            PM_TOKEN_IGNORED_NEWLINE | PM_TOKEN___END__ | PM_TOKEN_EOF | PM_TOKEN_EMBDOC_LINE | PM_TOKEN_EMBDOC_END
-            | PM_TOKEN_MISSING | PM_TOKEN_NOT_PROVIDED => {}
+            PM_TOKEN_IGNORED_NEWLINE | PM_TOKEN___END__ | PM_TOKEN_EOF | PM_TOKEN_EMBDOC_LINE | PM_TOKEN_EMBDOC_END => {}
             // `def foo?`: the lexer's tFID right after `def` is a tIDENTIFIER.
             PM_TOKEN_METHOD_NAME if out.last().is_some_and(|l| l.kind == PM_TOKEN_KEYWORD_DEF) => {
                 out.push(tok(PM_TOKEN_IDENTIFIER, t.start, t.end));
@@ -236,23 +237,39 @@ fn translate(src: &Source) -> Vec<Token> {
                 out.push(tok(PM_TOKEN_COMMENT, t.start, end));
             }
             PM_TOKEN_COMMENT => {
-                let at_eol = !value.ends_with(b"\n");
-                let comment = tok(PM_TOKEN_COMMENT, t.start, if at_eol { t.end } else { t.end - 1 });
-                // Below 3.3 the parser gem has no tNL after a comment whose newline its lexer skips.
+                // The comment's own newline is the token after it (an ignored one when the
+                // expression goes on, e.g. a leading `.` on the next line).
+                let after = match next {
+                    Some(n) if n.kind == PM_TOKEN_IGNORED_NEWLINE && n.start == t.end => raw.get(i + 1).map(|n| n.kind),
+                    _ => next_kind,
+                };
+                let continued = matches!(after, Some(PM_TOKEN_COMMENT | PM_TOKEN_AMPERSAND_DOT | PM_TOKEN_DOT));
+                out.push(t);
+                // The translation lexer gives a trailing comment its own tNL even where Prism
+                // ignores the newline (`begin # c`, `foo( # c`); the parser gem does not (below 3.3).
+                let ignored = next.filter(|n| n.kind == PM_TOKEN_IGNORED_NEWLINE && n.start == t.end);
                 let inline = i >= 2
                     && src.line_of(raw[i - 2].start) == src.line_of(t.start)
                     && !src.gem_silent_comments.contains(&t.start);
-                let continued = matches!(next_kind, Some(PM_TOKEN_COMMENT | PM_TOKEN_AMPERSAND_DOT | PM_TOKEN_DOT));
-                out.push(comment);
-                if inline && !at_eol && !continued {
-                    out.push(tok(PM_TOKEN_NEWLINE, t.end - 1, t.end));
-                } else if inline && next_kind == Some(PM_TOKEN_COMMENT) {
-                    pending_nl = Some(tok(PM_TOKEN_NEWLINE, t.end - 1, t.end));
-                } else if pending_nl.is_some() && !continued {
+                if let Some(n) = ignored
+                    && inline
+                    && !continued
+                {
+                    out.push(tok(PM_TOKEN_NEWLINE, n.start, n.end));
+                } else if ignored.is_some() && inline && after == Some(PM_TOKEN_COMMENT) {
+                    pending_nl = Some(tok(PM_TOKEN_NEWLINE, t.end, t.end + 1));
+                }
+                if pending_nl.is_some() && !continued {
                     out.push(pending_nl.take().unwrap());
                 }
             }
-            PM_TOKEN_NEWLINE => {
+            // Below 3.3 the parser gem has no tNL after a comment whose newline its lexer skips.
+            PM_TOKEN_NEWLINE | PM_TOKEN_NEWLINE_TERMINATOR
+                if i >= 2
+                    && raw[i - 2].kind == PM_TOKEN_COMMENT
+                    && raw[i - 2].end == t.start
+                    && src.gem_silent_comments.contains(&raw[i - 2].start) => {}
+            PM_TOKEN_NEWLINE | PM_TOKEN_NEWLINE_TERMINATOR => {
                 if next_kind == Some(PM_TOKEN_COMMENT) {
                     pending_nl = Some(t);
                 } else {
@@ -337,7 +354,7 @@ fn translate(src: &Source) -> Vec<Token> {
                     out.push(tok(T_REGEXP_OPT, t.start + 1, t.end));
                 }
             }
-            PM_TOKEN_WORDS_SEP => {
+            PM_TOKEN_WORDS_SEP | PM_TOKEN_WORDS_SEP_IMPLICIT => {
                 let len = if value.first() == Some(&b'\n') {
                     1
                 } else {
@@ -361,7 +378,7 @@ fn translate(src: &Source) -> Vec<Token> {
                 }
             }
             PM_TOKEN_PERCENT_LOWER_I | PM_TOKEN_PERCENT_LOWER_W | PM_TOKEN_PERCENT_UPPER_I | PM_TOKEN_PERCENT_UPPER_W => {
-                if next_kind == Some(PM_TOKEN_WORDS_SEP) {
+                if matches!(next_kind, Some(PM_TOKEN_WORDS_SEP | PM_TOKEN_WORDS_SEP_IMPLICIT)) {
                     i += 1;
                 }
                 quotes.push(value);
@@ -371,7 +388,7 @@ fn translate(src: &Source) -> Vec<Token> {
                 quotes.push(value);
                 out.push(t);
             }
-            PM_TOKEN_BACKTICK | PM_TOKEN_PERCENT_LOWER_X => {
+            PM_TOKEN_BACKTICK | PM_TOKEN_XSTRING_BEGIN | PM_TOKEN_PERCENT_LOWER_X => {
                 quotes.push(value);
                 out.push(tok(PM_TOKEN_BACKTICK, t.start, t.end));
             }
@@ -390,7 +407,7 @@ pub fn translated_sorted(src: &Source) -> Vec<Token> {
 
 /// Prism kinds that share one parser token type, collapsed to one representative.
 fn canonical(kind: TokenKind) -> TokenKind {
-    use sys::*;
+    use crate::token_kind::*;
     match kind {
         PM_TOKEN_AMPERSAND_AMPERSAND_EQUAL
         | PM_TOKEN_AMPERSAND_EQUAL

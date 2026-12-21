@@ -387,7 +387,7 @@ pub fn first_block_param(p: &ruby_prism::BlockParametersNode) -> Option<(usize, 
             .chain(params.posts().iter())
             .chain(params.keywords().iter())
             .chain(params.keyword_rest())
-            .chain(params.block().map(|b| b.as_node()))
+            .chain(params.block())
             .next();
         if let Some(n) = first {
             return match &n {
@@ -567,7 +567,7 @@ fn embedded_code<'a>(node: &Node, text: &'a str) -> Vec<&'a str> {
 /// a literal of several lines (`'a' \` / `'b'`) may remove or add.
 pub fn heredoc_opened_on_lines(cx: &Cx, (start, end): (usize, usize)) -> bool {
     let (first, last) = (cx.src.line_of(start), cx.src.line_of(end));
-    let opener = |t: &crate::source::Token| t.kind == ruby_prism_sys::PM_TOKEN_HEREDOC_START;
+    let opener = |t: &crate::source::Token| t.kind == crate::token_kind::PM_TOKEN_HEREDOC_START;
     cx.src.tokens().iter().any(|t| opener(t) && (first..=last).contains(&cx.src.line_of(t.start)))
 }
 

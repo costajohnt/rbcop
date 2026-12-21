@@ -8,7 +8,7 @@ use crate::helpers::const_name::const_name;
 use crate::helpers::node_types::plain_call;
 use crate::helpers::parser_tokens;
 use crate::prelude::*;
-use ruby_prism_sys::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
+use crate::token_kind::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
 
 pub const NAME: &str = "Lint/NumberConversion";
 pub static COP: NumberConversion = NumberConversion;

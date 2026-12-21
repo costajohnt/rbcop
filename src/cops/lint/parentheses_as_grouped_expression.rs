@@ -19,7 +19,7 @@ fn invalid_bare_argument(src: &crate::source::Source, paren: &ruby_prism::Parent
     // not_a_single_expression?: a `;` beside the expression.
     let (outer, inner) = (paren.location(), node.location());
     let semicolon = |t: &crate::source::Token| {
-        t.kind == ruby_prism_sys::PM_TOKEN_SEMICOLON
+        t.kind == crate::token_kind::PM_TOKEN_SEMICOLON
             && !(inner.start_offset() <= t.start && t.end <= inner.end_offset())
             && (outer.start_offset()..outer.end_offset()).contains(&t.start)
     };
@@ -77,10 +77,10 @@ fn keyword_operator_or_modifier(node: &Node) -> bool {
         return u.end_keyword_loc().is_none();
     }
     if let Some(w) = node.as_while_node() {
-        return w.closing_loc().is_none() && !w.is_begin_modifier();
+        return w.end_keyword_loc().is_none() && !w.is_begin_modifier();
     }
     if let Some(u) = node.as_until_node() {
-        return u.closing_loc().is_none() && !u.is_begin_modifier();
+        return u.end_keyword_loc().is_none() && !u.is_begin_modifier();
     }
     false
 }

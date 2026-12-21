@@ -22,9 +22,9 @@ fn modifier_parent(ancestors: &[Node]) -> Option<(usize, usize)> {
     } else if let Some(u) = parent.as_unless_node() {
         u.end_keyword_loc().is_none()
     } else if let Some(w) = parent.as_while_node() {
-        w.closing_loc().is_none() && !w.is_begin_modifier()
+        w.end_keyword_loc().is_none() && !w.is_begin_modifier()
     } else if let Some(u) = parent.as_until_node() {
-        u.closing_loc().is_none() && !u.is_begin_modifier()
+        u.end_keyword_loc().is_none() && !u.is_begin_modifier()
     } else {
         false
     };

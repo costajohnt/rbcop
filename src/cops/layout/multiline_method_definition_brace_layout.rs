@@ -32,7 +32,7 @@ impl Cop for MultilineMethodDefinitionBraceLayout {
         children.extend(params.posts().iter());
         children.extend(params.keywords().iter());
         children.extend(params.keyword_rest());
-        children.extend(params.block().map(|b| b.as_node()));
+        children.extend(params.block());
         children.sort_by_key(|n| n.location().start_offset());
         // The parser `args` node spans the parentheses.
         let close = (close.start_offset(), close.end_offset());

@@ -512,7 +512,7 @@ pub fn accepted_numbered_targets(program: &ruby_prism::Node) -> Vec<usize> {
         }
         fn visit_find_pattern_node(&mut self, n: &ruby_prism::FindPatternNode<'pr>) {
             self.target(n.left().expression());
-            self.target(n.right().as_splat_node().and_then(|s| s.expression()));
+            self.target(n.right().expression());
             ruby_prism::visit_find_pattern_node(self, n);
         }
     }
