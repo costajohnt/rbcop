@@ -268,7 +268,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   Capybara/SpecificFinders and Capybara/RedundantWithinFind withhold nothing: since
   rubocop-capybara 3.1.0 they write escaped `'...'` literals and argument source.
   Fixture: tests/autocorrect/rspec_untrusted_text (RuboCop's output in `rubocop-output/`).
-- The result cache (`src/cache.rs`, #281) follows RuboCop's `AllCops: UseCache`, `--cache`,
+- The result cache (`src/cli/cache.rs`, #281) follows RuboCop's `AllCops: UseCache`, `--cache`,
   root lookup (`RUBOCOP_CACHE_ROOT`, then `--cache-root`, then `AllCops: CacheRootDirectory`, then
   `$XDG_CACHE_HOME/<uid>`, then `~/.cache`), symlink refusal, `MaxFilesInCache` pruning and its
   warnings, with these differences:

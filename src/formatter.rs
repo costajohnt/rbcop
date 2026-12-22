@@ -564,7 +564,7 @@ impl Ctx {
 /// whether or not rbcop marks every offense of it correctable (LineLength only sometimes is).
 pub fn supports_autocorrect(cop: &str) -> bool {
     crate::autocorrect::registry_supports_autocorrect(cop)
-        || crate::cops::ALL.iter().any(|r| r.name == cop && r.cop.correctable())
+        || crate::plugin::cops().iter().any(|r| r.name == cop && r.cop.correctable())
         || crate::helpers::cop_registry::foreign_autocorrect(cop)
 }
 

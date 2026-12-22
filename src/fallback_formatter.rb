@@ -1,5 +1,5 @@
 # Loaded by `rubocop --require` when rbcop runs RuboCop for the cops it does not implement
-# (src/fallback.rs). One line per offense (and `rbcop-fallback-uncached<TAB>path` after a file a cop
+# (src/cli/fallback.rs). One line per offense (and `rbcop-fallback-uncached<TAB>path` after a file a cop
 # raised an error or a warning on), whether a cop has an external dependency, whether a cop raised
 # an error, `rbcop-fallback-custom<TAB>cop<TAB>autocorrect` for each cop rbcop implements whose class
 # the required code replaced or patched (#809), then `rbcop-fallback-done`. Offenses are tab-separated:

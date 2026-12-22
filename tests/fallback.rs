@@ -1,4 +1,4 @@
-//! Cops rbcop cannot run: the stderr notice, and RBCOP_FALLBACK=1 (src/fallback.rs) compared with
+//! Cops rbcop cannot run: the stderr notice, and RBCOP_FALLBACK=1 (src/cli/fallback.rs) compared with
 //! a live RuboCop 1.92.2 when one is on PATH.
 
 mod common;

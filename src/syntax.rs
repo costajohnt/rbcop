@@ -775,7 +775,7 @@ mod tests {
     // including under a pattern guard, whose IfNode/UnlessNode it walks by hand (#780).
     #[test]
     fn pre_cop_checks_depth_agrees_with_deeper_than() {
-        // On the runner's 64 MB stack (src/main.rs): the 2 MB test thread overflows on Windows.
+        // On the runner's 64 MB stack (src/cli/mod.rs): the 2 MB test thread overflows on Windows.
         let run = || {
             let max = crate::runner::MAX_AST_DEPTH;
             for guard in ["if", "unless"] {

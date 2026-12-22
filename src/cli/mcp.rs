@@ -2,10 +2,10 @@
 //! it: JSON-RPC over stdio, one message per line, each answer one line written as `JSON.generate`
 //! writes it. The inspection and autocorrection tools run on the same LSP::Runtime as `--lsp`,
 //! without LSP mode (offenses as `--format json` reports them) and with cop errors collected per
-//! file; `rubocop_explain` is `--explain` (src/explain.rs). RuboCop needs the gem installed;
+//! file; `rubocop_explain` is `--explain` (src/cli/explain.rs). RuboCop needs the gem installed;
 //! rbcop always serves.
 
-use crate::serve::{CallOptions, Json, Runtime};
+use super::serve::{CallOptions, Json, Runtime};
 use rbcop::autocorrect;
 use rbcop::config::validator::smart_path;
 use rbcop::config::{RUBOCOP_VERSION, Resolved, Store, expand_path};
@@ -52,11 +52,11 @@ enum ToolFail {
     Other(String),
 }
 
-impl From<crate::serve::Fail> for ToolFail {
-    fn from(f: crate::serve::Fail) -> ToolFail {
+impl From<super::serve::Fail> for ToolFail {
+    fn from(f: super::serve::Fail) -> ToolFail {
         match f {
-            crate::serve::Fail::Rubo(e) => ToolFail::Rubo(e),
-            crate::serve::Fail::Other(e) => ToolFail::Other(e),
+            super::serve::Fail::Rubo(e) => ToolFail::Rubo(e),
+            super::serve::Fail::Other(e) => ToolFail::Other(e),
         }
     }
 }
@@ -572,7 +572,7 @@ impl Server {
             }
         }
         .map_err(ToolFail::Rubo)?;
-        let (text, unknown) = crate::explain::explain(&names, &cfg, &self.runtime.cwd);
+        let (text, unknown) = super::explain::explain(&names, &cfg, &self.runtime.cwd);
         // `--explain` puts each explanation, a blank line between; the tool joins them the same way.
         let text = text.strip_suffix('\n').unwrap_or(&text);
         match unknown {

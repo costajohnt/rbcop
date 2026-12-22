@@ -3,7 +3,7 @@
 use std::ffi::OsStr;
 use std::process::Command;
 
-/// `program` with every variable rbcop reads (src/main.rs, src/config, src/formatter) cleared, and
+/// `program` with every variable rbcop reads (src/cli, src/config, src/formatter) cleared, and
 /// HOME pointed at a directory that does not exist so no user-level .rubocop.yml is picked up.
 pub fn command(program: impl AsRef<OsStr>) -> Command {
     let mut cmd = Command::new(program);

@@ -171,10 +171,13 @@ pub struct Cx<'s, 'pr> {
     pub cop: &'static str,
     /// `Cop::correctable()` of the running cop.
     pub correctable: bool,
+    #[doc(hidden)]
     pub out: &'s mut Vec<Offense>,
     /// Per-file scratch state of the running cop (cops themselves are shared and immutable).
+    #[doc(hidden)]
     pub state: &'s mut Option<Box<dyn std::any::Any>>,
     /// Autocorrect state of the running cop.
+    #[doc(hidden)]
     pub fixes: &'s mut Fixes,
 }
 
@@ -527,7 +530,8 @@ pub trait Cop: Send + Sync {
     }
 }
 
-/// A registered cop: qualified name plus implementation. The list lives in `crate::cops::ALL`.
+/// A registered cop: qualified name plus implementation. rbcop's own are in `crate::cops::ALL`.
+#[derive(Clone, Copy)]
 pub struct Registered {
     pub name: &'static str,
     pub cop: &'static dyn Cop,

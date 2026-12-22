@@ -5,7 +5,7 @@ Tracking issue #838. rubocop-graphql 1.9.0 is ported natively in four batches on
 `config/plugins/rubocop-graphql.yml` and its MIT license, `NATIVE_PLUGINS`, registry.tsv,
 cop_docs.txt, `config/all-cops-graphql.yml`, `config/plugin-graphql.yml`, a `graphql` iteration in
 `scripts/check-plugins.sh`, the ci.yml `GEMS` pin) and the cops not ported yet go to the RuboCop
-fallback like any unimplemented cop (`src/fallback.rs`). `scripts/check-plugins.sh` checks only the
+fallback like any unimplemented cop (`src/cli/fallback.rs`). `scripts/check-plugins.sh` checks only the
 cops `src/cops` implements, so each batch extends the gate by landing its cops.
 
 ## Per batch

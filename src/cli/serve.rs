@@ -2,7 +2,7 @@
 //! as a path, its offenses as LSP diagnostics or as they are), the URI helpers and the JSON both
 //! protocols speak.
 
-use crate::Badges;
+use super::Badges;
 use rbcop::autocorrect::Mode;
 use rbcop::config::{Resolved, Store, expand_path, relative_path};
 use rbcop::formatter::{self, Annotate, Off, json};
@@ -151,7 +151,7 @@ impl Runtime {
         // Runner#run builds the index from the targets (none when excluded) before inspecting.
         if !self.index_built && self.pwd_config.all_cops().truthy("UseProjectIndex") {
             let targets = if excluded { Vec::new() } else { vec![abs.clone()] };
-            crate::build_project_index(&mut self.store, &self.pwd_config, &targets, true, false)?;
+            super::build_project_index(&mut self.store, &self.pwd_config, &targets, true, false)?;
         }
         self.index_built = true;
         if excluded {
@@ -162,7 +162,7 @@ impl Runtime {
         let mut only = if options.only.is_empty() { self.only.clone() } else { options.only.clone() };
         let mut except = options.except.clone();
         // Runner#mobilize_team: Runner#qualify_option_cop_names, then validate_cop_list.
-        let (warnings, error) = crate::qualify_cop_lists(Some(&mut only), &mut except);
+        let (warnings, error) = super::qualify_cop_lists(Some(&mut only), &mut except);
         for w in warnings {
             eprintln!("{w}");
         }
