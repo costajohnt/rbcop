@@ -1,0 +1,58 @@
+block_chain.rb:15:18: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:18:24: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:1:14: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:21:9: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:2:14: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:3:14: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:4:14: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:5:14: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:6:14: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+block_chain.rb:7:14: C: [Correctable] Layout/SingleLineBlockChain: Put method call on a separate line if chained to a single line block.
+chain.rb:11:11: C: Style/SafeNavigationChainLength: Avoid safe navigation chains longer than 2 calls.
+chain.rb:14:1: C: Style/SafeNavigationChainLength: Avoid safe navigation chains longer than 2 calls.
+chain.rb:1:1: C: Style/SafeNavigationChainLength: Avoid safe navigation chains longer than 2 calls.
+chain.rb:2:1: C: Style/SafeNavigationChainLength: Avoid safe navigation chains longer than 2 calls.
+chain.rb:4:1: C: Style/SafeNavigationChainLength: Avoid safe navigation chains longer than 2 calls.
+chain.rb:6:1: C: Style/SafeNavigationChainLength: Avoid safe navigation chains longer than 2 calls.
+chain.rb:8:5: C: Style/SafeNavigationChainLength: Avoid safe navigation chains longer than 2 calls.
+infer/a.rb:19:19: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation on non-nil receiver (detected by analyzing previous code/method invocations).
+infer/a.rb:19:6: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation on non-nil receiver (detected by analyzing previous code/method invocations).
+infer/a.rb:23:17: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation on non-nil receiver (detected by analyzing previous code/method invocations).
+infer/a.rb:28:8: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation on non-nil receiver (detected by analyzing previous code/method invocations).
+infer/a.rb:3:6: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation on non-nil receiver (detected by analyzing previous code/method invocations).
+infer/a.rb:47:6: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation on non-nil receiver (detected by analyzing previous code/method invocations).
+infer/a.rb:4:6: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation on non-nil receiver (detected by analyzing previous code/method invocations).
+infer/a.rb:56:26: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation on non-nil receiver (detected by analyzing previous code/method invocations).
+redundant_self.rb:11:15: C: [Correctable] Style/RedundantSelf: Redundant `self` detected.
+redundant_self.rb:22:11: C: [Correctable] Style/RedundantSelf: Redundant `self` detected.
+redundant_self.rb:27:7: C: [Correctable] Style/RedundantSelf: Redundant `self` detected.
+redundant_self.rb:31:14: C: [Correctable] Style/RedundantSelf: Redundant `self` detected.
+redundant_self.rb:3:11: C: [Correctable] Style/RedundantSelf: Redundant `self` detected.
+redundant_self.rb:5:15: C: [Correctable] Style/RedundantSelf: Redundant `self` detected.
+redundant_self.rb:7:19: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:10:5: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:11:5: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:12:9: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:15:15: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:1:5: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:20:8: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:23:5: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:24:6: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:25:9: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:26:17: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:26:5: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:2:5: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:3:5: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:4:4: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:7:9: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+safe_navigation.rb:8:4: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+splat.rb:12:7: W: [Correctable] Lint/RedundantSplatExpansion: Pass array contents as separate arguments.
+splat.rb:15:13: W: [Correctable] Lint/RedundantSplatExpansion: Pass array contents as separate arguments.
+splat.rb:1:3: W: [Correctable] Lint/RedundantSplatExpansion: Pass array contents as separate arguments.
+splat.rb:2:3: W: [Correctable] Lint/RedundantSplatExpansion: Pass array contents as separate arguments.
+splat.rb:3:3: W: [Correctable] Lint/RedundantSplatExpansion: Pass array contents as separate arguments.
+splat.rb:4:3: W: [Correctable] Lint/RedundantSplatExpansion: Pass array contents as separate arguments.
+splat.rb:5:3: W: [Correctable] Lint/RedundantSplatExpansion: Pass array contents as separate arguments.
+splat.rb:6:3: W: [Correctable] Lint/RedundantSplatExpansion: Pass array contents as separate arguments.
+splat.rb:8:3: W: [Correctable] Lint/RedundantSplatExpansion: Replace splat expansion with comma separated values.
+splat.rb:9:3: W: [Correctable] Lint/RedundantSplatExpansion: Replace splat expansion with comma separated values.

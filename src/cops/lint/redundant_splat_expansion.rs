@@ -108,7 +108,15 @@ impl Cop for RedundantSplatExpansion {
                         range: (loc.start_offset(), loc.end_offset()),
                         count: a.elements().len(),
                     }
-                } else if p.as_call_node().is_some() {
+                } else if matches!(
+                    kind::of(p),
+                    kind::CALL_NODE
+                        // `a[*b] += 1`, `a[*b], c = 1`: an index send in parser.
+                        | kind::INDEX_OPERATOR_WRITE_NODE
+                        | kind::INDEX_OR_WRITE_NODE
+                        | kind::INDEX_AND_WRITE_NODE
+                        | kind::INDEX_TARGET_NODE
+                ) {
                     Parent::Call
                 } else if p.as_when_node().is_some() {
                     Parent::When

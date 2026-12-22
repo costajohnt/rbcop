@@ -2,7 +2,7 @@
 //! the code that runs before it? It walks parser-gem parents and left siblings, so it works on a
 //! small parser-shaped tree built from the Prism AST.
 
-use crate::ast::{method_name, send_range};
+use crate::ast::{method_name, send_range, written_call};
 use crate::helpers::node_types::range;
 use crate::source::Source;
 use ruby_prism::{CallNode, Node, Visit};
@@ -209,6 +209,10 @@ impl Tree {
                 i
             }
             Node::CallNode { .. } => self.call(&node.as_call_node().unwrap(), parent),
+            Node::CallOperatorWriteNode { .. }
+            | Node::CallOrWriteNode { .. }
+            | Node::CallAndWriteNode { .. }
+            | Node::CallTargetNode { .. } => return self.written_call(node, parent),
             Node::LambdaNode { .. } => {
                 let l = node.as_lambda_node().unwrap();
                 let i = self.push(Ty::Block, start, end, parent);
@@ -397,6 +401,32 @@ impl Tree {
             }
             None => top,
         }
+    }
+
+    /// `a.b += c`: (op-asgn (send a :b) ... c). A target (`rescue => a.b`) is the send alone.
+    fn written_call(&mut self, node: &Node, parent: Option<usize>) -> Option<usize> {
+        let call = written_call(node)?;
+        let value = match node {
+            Node::CallOperatorWriteNode { .. } => Some(node.as_call_operator_write_node()?.value()),
+            Node::CallOrWriteNode { .. } => Some(node.as_call_or_write_node()?.value()),
+            Node::CallAndWriteNode { .. } => Some(node.as_call_and_write_node()?.value()),
+            _ => None,
+        };
+        let (start, end) = range(node);
+        let asgn = value.as_ref().map(|_| self.push(Ty::Other, start, end, parent));
+        let ty = if call.csend { Ty::Csend } else { Ty::Send };
+        let send = self.push(ty, start, call.selector.as_ref()?.end_offset(), asgn.or(parent));
+        self.nodes[send].name = String::from_utf8_lossy(call.selector.as_ref()?.as_slice()).into_owned();
+        if asgn.is_none() {
+            self.nodes[send].name.push('=');
+        }
+        let receiver = call.receiver.and_then(|r| self.conv(&r, Some(send)));
+        self.nodes[send].children = receiver.into_iter().collect();
+        self.nodes[send].first = receiver;
+        let Some(i) = asgn else { return Some(send) };
+        let value = self.conv(&value?, Some(i));
+        self.nodes[i].children = std::iter::once(send).chain(value).collect();
+        Some(i)
     }
 
     fn call(&mut self, call: &CallNode, parent: Option<usize>) -> usize {
@@ -629,15 +659,15 @@ impl Checker<'_> {
     }
 }
 
-/// `NilReceiverChecker.new(call.receiver, additional).cant_be_nil?` for a `&.` call.
+/// `NilReceiverChecker.new(call.receiver, additional).cant_be_nil?` for the `&.` call (parser
+/// `csend`) spanning `range`.
 /// ponytail: rebuilds the parser-shaped tree per call (InferNonNilReceiver is opt-in); cache it
 /// per file if that ever shows up in profiles.
-pub fn cant_be_nil(src: &Source, ancestors: &[Node], call: &CallNode, additional: &[String]) -> bool {
+pub fn cant_be_nil(src: &Source, ancestors: &[Node], range: (usize, usize), additional: &[String]) -> bool {
     let Some(root) = ancestors.first() else { return false };
     let mut t = Tree { nodes: Vec::new() };
     t.conv(root, None);
-    let (s, e) = send_range(call);
-    let Some(csend) = t.nodes.iter().position(|n| n.ty == Ty::Csend && (n.start, n.end) == (s, e)) else {
+    let Some(csend) = t.nodes.iter().position(|n| n.ty == Ty::Csend && (n.start, n.end) == range) else {
         return false;
     };
     let Some(receiver) = t.nodes[csend].first else { return false };
