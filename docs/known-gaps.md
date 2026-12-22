@@ -102,6 +102,15 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - The JSON formatter's `metadata` names Ruby 4.0.6 (`ruby_version`, `ruby_patchlevel` 0), the Ruby
   rbcop's RuboCop recordings use (`.ruby-version`): rbcop runs no Ruby to ask. `ruby_platform` is
   the running OS's.
+- Layout/ClosingHeredocIndentation's correction is withheld for a terminator that follows a control
+  character (NUL, Ctrl-D, Ctrl-Z) on its line, with a target Ruby below 3.3 (#851). RuboCop 1.92.2
+  puts the whole line in place of the terminator, so the line keeps its indentation and doubles on
+  every pass: `rubocop -A` never ends and its memory grows. The offense is reported as RuboCop
+  reports it without `-A`, and stays uncorrected.
+- A correction that would make a file larger than 100 times its size plus 1 MiB counts as an
+  infinite loop (#851): the file is left as it was, its offenses are reported as not corrected, and
+  the run ends with the `Infinite loop detected in ...` error. RuboCop goes on for up to 200 passes,
+  which a correction that doubles the file never reaches.
 - `-o/--out` pointing at a file being inspected is refused (RuboCop truncates the file).
 - `-o/--out` (or anything that could become it) in a `.rubocop` arguments file is refused.
 - `-a`/`-A` never write a file whose canonical path (symlinks resolved) is outside the canonical

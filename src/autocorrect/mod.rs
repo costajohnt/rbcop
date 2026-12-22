@@ -190,6 +190,14 @@ pub fn collate(mut by_cop: Vec<(&'static str, Corrector)>, source: Arc<str>) -> 
 /// RuboCop's Runner::MAX_ITERATIONS.
 const MAX_ITERATIONS: usize = 200;
 
+/// Deliberate difference (#851): the size past which a corrected source counts as an infinite loop.
+/// A correction that repeats part of its own input doubles the file on each pass, so memory and time
+/// run out long before MAX_ITERATIONS. Far above what real corrections add, even splitting and
+/// indenting a minified file.
+fn growth_limit(original: usize) -> usize {
+    original.saturating_mul(100).saturating_add(1 << 20)
+}
+
 /// The result of autocorrecting one file.
 pub struct Corrected {
     pub report: FileReport,
@@ -344,6 +352,8 @@ fn inspection_loop(
     let mut by_iteration: Vec<Vec<Offense>> = Vec::new();
     let mut changed = false;
     let mut error = None;
+    let first = (written.clone(), view.clone());
+    let limit = growth_limit(view.as_ref().map_or(0, |v| v.len()));
     loop {
         // check_for_infinite_loop, then the iteration limit.
         if let Some(start) = seen.iter().position(|s| s.is_some() && *s == written) {
@@ -380,6 +390,15 @@ fn inspection_loop(
         match corrector {
             Some(c) => {
                 let w: Arc<str> = Arc::from(c.rewrite());
+                if w.len() > limit {
+                    // The source stays as it was given, with what the first pass found in it.
+                    error = Some(infinite_loop(path, &by_iteration[by_iteration.len() - 1..]));
+                    by_iteration.truncate(1);
+                    by_iteration[0].iter_mut().for_each(|o| o.corrected = false);
+                    (written, view) = first;
+                    changed = false;
+                    break;
+                }
                 view = reread(&w);
                 written = Some(w);
                 changed = true;
@@ -938,6 +957,13 @@ mod tests {
             "Infinite loop detected in /p/t.rb and caused by Layout/DefEndAlignment -> Layout/TrailingWhitespace, \
              Style/Semicolon -> Layout/LineLength, Style/RedundantAssignment, Style/MissingElse"
         );
+    }
+
+    #[test]
+    fn growth_limit_leaves_room_for_real_corrections() {
+        assert_eq!(growth_limit(0), 1 << 20);
+        assert_eq!(growth_limit(10_000), 1_000_000 + (1 << 20));
+        assert_eq!(growth_limit(usize::MAX), usize::MAX);
     }
 
     #[test]
