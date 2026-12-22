@@ -100,16 +100,17 @@ pub fn symbol_inspect(name: &[u8]) -> String {
     let ident_start = |c: char| c.is_alphabetic() || c == '_' || !c.is_ascii();
     let ident_char = |c: char| c.is_alphanumeric() || c == '_' || !c.is_ascii();
     let ident = |t: &str| t.chars().next().is_some_and(ident_start) && t.chars().all(ident_char);
-    const OPS: [&str; 30] = [
+    // Not `!@` and `~@`: Ruby reads `:!@` as `:!`, so those two are quoted.
+    const OPS: [&str; 28] = [
         "[]", "[]=", "!", "!=", "!~", "=~", "==", "===", "<=>", "<", "<=", ">", ">=", "<<", ">>", "+", "-", "*", "/",
-        "%", "**", "~", "+@", "-@", "!@", "~@", "&", "|", "^", "`",
+        "%", "**", "~", "+@", "-@", "&", "|", "^", "`",
     ];
     let simple = OPS.contains(&s)
         || s.strip_prefix("@@").is_some_and(ident)
         || s.strip_prefix('@').is_some_and(ident)
         || s.strip_prefix('$').is_some_and(|g| {
             ident(g)
-                || (!g.is_empty() && g.bytes().all(|b| b.is_ascii_digit()))
+                || (!g.is_empty() && !g.starts_with('0') && g.bytes().all(|b| b.is_ascii_digit()))
                 || (g.len() == 1 && "~*$?!@/\\;,.=:<>\"&`'+0".contains(g))
                 || (g.len() == 2 && g.starts_with('-') && g[1..].chars().all(ident_char))
         })
