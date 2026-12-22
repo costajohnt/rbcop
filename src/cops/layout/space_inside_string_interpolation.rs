@@ -27,7 +27,7 @@ fn lost_opening(cx: &Cx, open: usize) -> bool {
     let tokens = src.tokens();
     let from = tokens.partition_point(|t| t.end < open);
     let Some(content) =
-        tokens[from..].iter().take_while(|t| t.end == open).find(|t| t.kind == sys::PM_TOKEN_STRING_CONTENT)
+        tokens[from..].iter().take_while(|t| t.end == open).find(|t| t.kind == crate::token_kind::PM_TOKEN_STRING_CONTENT)
     else {
         return false;
     };
@@ -70,7 +70,7 @@ impl Cop for SpaceInsideStringInterpolation {
             let inner: Vec<&Token> = src
                 .tokens()
                 .iter()
-                .filter(|t| t.start >= o.1 && t.end <= c.0 && t.kind != sys::PM_TOKEN_IGNORED_NEWLINE)
+                .filter(|t| t.start >= o.1 && t.end <= c.0 && t.kind != crate::token_kind::PM_TOKEN_IGNORED_NEWLINE)
                 .collect();
             match inner.as_slice() {
                 [first, _, ..] => o = (first.start, first.end),

@@ -16,11 +16,11 @@ struct State {
 }
 
 fn left_bracket(t: &Token) -> bool {
-    matches!(t.kind, sys::PM_TOKEN_BRACKET_LEFT_ARRAY | sys::PM_TOKEN_BRACKET_LEFT)
+    matches!(t.kind, crate::token_kind::PM_TOKEN_BRACKET_LEFT_ARRAY | crate::token_kind::PM_TOKEN_BRACKET_LEFT)
 }
 
 fn right_bracket(t: &Token) -> bool {
-    t.kind == sys::PM_TOKEN_BRACKET_RIGHT
+    t.kind == crate::token_kind::PM_TOKEN_BRACKET_RIGHT
 }
 
 fn pattern_constant(node: &Node) -> bool {
@@ -33,7 +33,7 @@ fn pattern_constant(node: &Node) -> bool {
 fn multi_dimensional(tokens: &[Token], i: usize, left: bool) -> bool {
     let mut j = i as isize + if left { 1 } else { -1 };
     let at = |j: isize| tokens.get(if j < 0 { (tokens.len() as isize + j) as usize } else { j as usize });
-    while at(j).is_some_and(|t| t.kind == sys::PM_TOKEN_NEWLINE) {
+    while at(j).is_some_and(|t| matches!(t.kind, crate::token_kind::PM_TOKEN_NEWLINE | crate::token_kind::PM_TOKEN_NEWLINE_TERMINATOR)) {
         j += if left { 1 } else { -1 };
     }
     at(j).is_some_and(|t| if left { left_bracket(t) } else { right_bracket(t) })
@@ -129,7 +129,7 @@ impl Cop for SpaceInsideArrayLiteralBrackets {
         let unc = ss::uncorrectable(cx);
         let planned: Vec<Planned> = match style.as_str() {
             "no_space" => {
-                let start_ok = tokens[li + 1].kind == sys::PM_TOKEN_COMMENT;
+                let start_ok = tokens[li + 1].kind == crate::token_kind::PM_TOKEN_COMMENT;
                 ss::no_space_offenses(src, Some(&left), Some(&right), start_ok, end_ok, unc)
             }
             "space" => ss::space_offenses(src, Some(&left), Some(&right), start_ok, end_ok, unc),

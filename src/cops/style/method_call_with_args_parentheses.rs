@@ -564,7 +564,7 @@ mod omit {
             let from = last.location().end_offset();
             let tokens = cx.src.tokens();
             let after = &tokens[tokens.partition_point(|t| t.start < from)..];
-            if after.iter().take_while(|t| t.start <= close.0).any(|t| t.kind == sys::PM_TOKEN_COMMA && t.end <= close.0) {
+            if after.iter().take_while(|t| t.start <= close.0).any(|t| t.kind == crate::token_kind::PM_TOKEN_COMMA && t.end <= close.0) {
                 return true;
             }
         }
@@ -779,8 +779,8 @@ fn mergeable_parentheses(node: &Node) -> bool {
             i.if_keyword_loc().is_none() || i.end_keyword_loc().is_some()
         }
         Node::UnlessNode { .. } => node.as_unless_node().unwrap().end_keyword_loc().is_some(),
-        Node::WhileNode { .. } => node.as_while_node().unwrap().closing_loc().is_some(),
-        Node::UntilNode { .. } => node.as_until_node().unwrap().closing_loc().is_some(),
+        Node::WhileNode { .. } => node.as_while_node().unwrap().end_keyword_loc().is_some(),
+        Node::UntilNode { .. } => node.as_until_node().unwrap().end_keyword_loc().is_some(),
         // `keyword?` on a send: `not x`.
         Node::CallNode { .. } => !node.as_call_node().unwrap().message_loc().is_some_and(|m| m.as_slice() == b"not"),
         Node::RescueModifierNode { .. }

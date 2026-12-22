@@ -26,7 +26,7 @@ impl Cop for NegatedUnless {
         }
         if helpers::negative_conditional::single_negative(n.predicate()) {
             let loc = node.location();
-            let kw = n.keyword_loc();
+            let kw = n.unless_keyword_loc();
             let keyword = (kw.start_offset(), kw.end_offset());
             cx.add_fix(loc.start_offset(), loc.end_offset(), helpers::negative_conditional::message("if", "unless"), |c| {
                 helpers::negative_conditional::correct_negative_condition(c, keyword, "if", n.predicate())

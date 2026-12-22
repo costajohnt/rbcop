@@ -18,18 +18,6 @@ line_end.rb:3:5: C: [Correctable] Style/StringLiterals: Prefer single-quoted str
 line_end.rb:5:1: C: Style/NumberedParameters: Avoid using numbered parameters for multi-line blocks.
 line_end.rb:7:5: C: [Correctable] Layout/LineEndStringConcatenationIndentation: Align parts of a string concatenated with backslash.
 line_end.rb:7:5: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
-parens.rb:24:16: F: Lint/Syntax: unexpected '{', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:24:19: F: Lint/Syntax: expected a `=>` between the hash key and value (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:24:20: F: Lint/Syntax: unexpected '}'; expected a value in the hash literal (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:25:19: F: Lint/Syntax: unexpected '{', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:25:22: F: Lint/Syntax: expected a `=>` between the hash key and value (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:25:23: F: Lint/Syntax: unexpected '}'; expected a value in the hash literal (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:26:16: F: Lint/Syntax: unexpected '{', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:26:20: F: Lint/Syntax: expected a `=>` between the hash key and value (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:26:21: F: Lint/Syntax: unexpected '}'; expected a value in the hash literal (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:27:16: F: Lint/Syntax: unexpected '{', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:27:20: F: Lint/Syntax: expected a `=>` between the hash key and value (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-parens.rb:27:21: F: Lint/Syntax: unexpected '}'; expected a value in the hash literal (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 spec/a_spec.rb:10:14: W: Lint/UnreachableLoop: This loop will have at most one iteration.
 spec/a_spec.rb:10:39: C: RSpec/UnspecifiedException: Specify the exception being captured
 spec/a_spec.rb:11:14: W: Lint/UnreachableLoop: This loop will have at most one iteration.

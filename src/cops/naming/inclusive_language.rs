@@ -215,16 +215,16 @@ impl Cop for InclusiveLanguage {
         let src = cx.src;
         let mut prev = 0;
         for t in pt::translated(src) {
-            let after_def = std::mem::replace(&mut prev, t.kind) == sys::PM_TOKEN_KEYWORD_DEF;
+            let after_def = std::mem::replace(&mut prev, t.kind) == crate::token_kind::PM_TOKEN_KEYWORD_DEF;
             let checked = match t.kind {
-                sys::PM_TOKEN_IDENTIFIER => ident,
+                crate::token_kind::PM_TOKEN_IDENTIFIER => ident,
                 // The translation lexer makes `def foo?`'s tFID a tIDENTIFIER.
-                sys::PM_TOKEN_METHOD_NAME => ident && after_def,
-                sys::PM_TOKEN_CONSTANT => constant,
-                sys::PM_TOKEN_INSTANCE_VARIABLE | sys::PM_TOKEN_CLASS_VARIABLE | sys::PM_TOKEN_GLOBAL_VARIABLE => var,
+                crate::token_kind::PM_TOKEN_METHOD_NAME => ident && after_def,
+                crate::token_kind::PM_TOKEN_CONSTANT => constant,
+                crate::token_kind::PM_TOKEN_INSTANCE_VARIABLE | crate::token_kind::PM_TOKEN_CLASS_VARIABLE | crate::token_kind::PM_TOKEN_GLOBAL_VARIABLE => var,
                 T_SYMBOL => sym,
-                T_STRING | sys::PM_TOKEN_STRING_CONTENT => string,
-                sys::PM_TOKEN_COMMENT => comment,
+                T_STRING | crate::token_kind::PM_TOKEN_STRING_CONTENT => string,
+                crate::token_kind::PM_TOKEN_COMMENT => comment,
                 _ => false,
             };
             if !checked {

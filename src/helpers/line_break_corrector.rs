@@ -47,7 +47,7 @@ pub fn correct_trailing_body(c: &mut Corrector, src: &Source, node: &Node, keywo
     // remove_semicolon: a `;` after the node start, on the body's line, left of the body.
     let (body_line, body_col) = (src.line_of(first.0), src.column(first.0));
     let semi = src.tokens().iter().find(|t| {
-        t.kind == sys::PM_TOKEN_SEMICOLON
+        t.kind == crate::token_kind::PM_TOKEN_SEMICOLON
             && t.end > range.0
             && src.line_of(t.start) == body_line
             && src.column(t.start) < body_col

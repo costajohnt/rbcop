@@ -93,8 +93,8 @@ fn modifier_form(node: &Node) -> bool {
             i.if_keyword_loc().is_some_and(|k| k.as_slice() == b"if") && i.end_keyword_loc().is_none()
         }
         Node::UnlessNode { .. } => node.as_unless_node().unwrap().end_keyword_loc().is_none(),
-        Node::WhileNode { .. } => node.as_while_node().unwrap().closing_loc().is_none(),
-        Node::UntilNode { .. } => node.as_until_node().unwrap().closing_loc().is_none(),
+        Node::WhileNode { .. } => node.as_while_node().unwrap().end_keyword_loc().is_none(),
+        Node::UntilNode { .. } => node.as_until_node().unwrap().end_keyword_loc().is_none(),
         _ => false,
     }
 }

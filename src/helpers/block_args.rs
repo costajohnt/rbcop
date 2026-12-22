@@ -14,7 +14,7 @@ pub fn children<'pr>(params: &BlockParametersNode<'pr>) -> Vec<Node<'pr>> {
         out.extend(p.posts().iter());
         out.extend(p.keywords().iter());
         out.extend(p.keyword_rest());
-        out.extend(p.block().map(|b| b.as_node()));
+        out.extend(p.block());
     }
     out.extend(params.locals().iter());
     finish(out)

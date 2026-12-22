@@ -41,17 +41,17 @@ impl Cop for AmbiguousEndlessMethodDefinition {
             Node::UnlessNode { .. } => {
                 let u = op.as_unless_node().unwrap();
                 let modifier = u.end_keyword_loc().is_none();
-                (modifier && u.else_clause().is_none() && is_def(only(u.statements()))).then(|| Some(u.keyword_loc()))
+                (modifier && u.else_clause().is_none() && is_def(only(u.statements()))).then(|| Some(u.unless_keyword_loc()))
             }
             Node::WhileNode { .. } => {
                 let w = op.as_while_node().unwrap();
-                (w.closing_loc().is_none() && !w.is_begin_modifier() && is_def(only(w.statements())))
-                    .then(|| Some(w.keyword_loc()))
+                (w.end_keyword_loc().is_none() && !w.is_begin_modifier() && is_def(only(w.statements())))
+                    .then(|| Some(w.while_keyword_loc()))
             }
             Node::UntilNode { .. } => {
                 let w = op.as_until_node().unwrap();
-                (w.closing_loc().is_none() && !w.is_begin_modifier() && is_def(only(w.statements())))
-                    .then(|| Some(w.keyword_loc()))
+                (w.end_keyword_loc().is_none() && !w.is_begin_modifier() && is_def(only(w.statements())))
+                    .then(|| Some(w.until_keyword_loc()))
             }
             Node::AndNode { .. } => {
                 let a = op.as_and_node().unwrap();

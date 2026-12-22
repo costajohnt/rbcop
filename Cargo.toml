@@ -19,8 +19,8 @@ fancy-regex = "0.21.0"
 regex = "1.13.1"
 # crates.io's ruby-prism plus vendor/ruby-prism.patches (scripts/prism-patch.sh), under a name of its
 # own: crates that depend on rbcop would not see a [patch] table.
-ruby-prism = { package = "rbcop-ruby-prism", version = "=1.9.0", path = "vendor/ruby-prism" }
-ruby-prism-sys = "1.9.0"
+ruby-prism = { package = "rbcop-ruby-prism", version = "=2.3.0", path = "vendor/ruby-prism" }
+ruby-prism-sys = "2.3.0"
 # AllCops/UseProjectIndex (#295): RuboCop builds its project index with the rubydex gem;
 # vendor/rubydex is that gem's Rust core, so the index resolves exactly as RuboCop's does.
 rubydex = { package = "rbcop-rubydex", version = "=0.4.1", path = "vendor/rubydex" }

@@ -251,7 +251,7 @@ pub fn parameter_nodes<'pr>(params: &ruby_prism::ParametersNode<'pr>) -> Vec<Nod
     out.extend(params.posts().iter());
     out.extend(params.keywords().iter());
     out.extend(params.keyword_rest());
-    out.extend(params.block().map(|b| b.as_node()));
+    out.extend(params.block());
     out.sort_by_key(|n| n.location().start_offset());
     out
 }

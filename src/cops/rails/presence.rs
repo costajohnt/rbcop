@@ -100,7 +100,7 @@ impl Cop for Presence {
             let kw = node
                 .as_if_node()
                 .and_then(|n| n.if_keyword_loc())
-                .or_else(|| node.as_unless_node().map(|n| n.keyword_loc()));
+                .or_else(|| node.as_unless_node().map(|n| n.unless_keyword_loc()));
             let sel_end = helpers::rails::send_node(&c).and_then(|cc| cc.message_loc()).map(|m| m.end_offset());
             match (kw, sel_end) {
                 (Some(k), Some(se)) => format!("{} ... end", src.slice(k.start_offset(), se)),

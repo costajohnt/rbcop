@@ -47,7 +47,7 @@ impl Cop for CaseWhenSplat {
             ignored.push(w);
             let when = &whens[w];
             let cond = condition((w, c));
-            let start = when.keyword_loc().start_offset();
+            let start = when.when_keyword_loc().start_offset();
             let end = cond.location().end_offset();
             let msg = "Reordering `when` conditions with a splat to the end of the `when` branches can improve performance.";
             let conditions: Vec<Node> = when.conditions().iter().collect();

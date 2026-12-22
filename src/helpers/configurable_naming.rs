@@ -157,6 +157,8 @@ pub fn variable(node: &ruby_prism::Node, ancestors: &[ruby_prism::Node]) -> Opti
             (Lvar, s(n.name()), crate::helpers::lvar::range(&n.location(), n.name().as_slice()))
         }
         // the implicit `it` block parameter (3.4+) is an lvar for parser
+        // ...except as the value of a `foo(it:)` shorthand, which RuboCop's translation leaves a `send`
+        N::ItLocalVariableReadNode { .. } if ancestors.last().is_some_and(|p| p.as_implicit_node().is_some()) => return None,
         N::ItLocalVariableReadNode { .. } => (Lvar, "it".to_string(), crate::helpers::lvar::range(&node.location(), b"it")),
         N::LocalVariableWriteNode { .. } => {
             let n = node.as_local_variable_write_node()?;

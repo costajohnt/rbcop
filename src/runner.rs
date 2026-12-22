@@ -576,7 +576,13 @@ fn investigate(
         .filter(|e| !tolerated(e, parser_gem, cfg.target_ruby, text, &sclass_returns))
         .map(|e| {
             let loc = e.location();
-            crate::syntax::translate(e.type_name(), e.message(), loc.start_offset(), loc.end_offset(), text)
+            let message = String::from_utf8_lossy(e.message());
+            if e.type_name() == "regexp_parse_error"
+                && let Some(t) = crate::legacy_syntax::prism_regexp_error(&message, loc.start_offset(), &tokens, text)
+            {
+                return t;
+            }
+            crate::syntax::translate(e.type_name(), &message, loc.start_offset(), loc.end_offset(), text)
         })
         .collect();
     // ...rejects syntax newer than the target, and reports where its grammar fails rather than
@@ -589,6 +595,25 @@ fn investigate(
             return (Vec::new(), None, Vec::new());
         }
         errors = parser_gem_errors(&result, &tokens, text, cfg.target_ruby, &sclass_returns);
+    } else if !too_deep() {
+        // Prism 2.x leaves some Onigmo compile errors (look-behind patterns) to Ruby's own regexp
+        // compiler; RuboCop's Prism reports them, on the literal.
+        // Prism 1.9's `empty char-class` has no source suffix, and Prism 2.x lacks it for `/[]a]/`.
+        for e in errors.iter_mut().filter(|e| e.2.starts_with("empty char-class: ")) {
+            e.2 = "empty char-class".to_string();
+        }
+        let node = result.node();
+        // Prism 1.9 reports these in place of any other error at the `return`.
+        let lambda_returns = crate::syntax::lambda_parameter_returns(&node);
+        errors.retain(|e| !lambda_returns.iter().any(|r| r.0 == e.0));
+        errors.extend(lambda_returns);
+        let mut reported: Vec<usize> = errors.iter().map(|e| e.0).collect();
+        let empty_classes = crate::syntax::empty_char_class_errors(&node, text);
+        errors.extend(empty_classes.into_iter().filter(|e| !reported.contains(&e.0)));
+        reported = errors.iter().map(|e| e.0).collect();
+        errors
+            .extend(crate::syntax::regexp_compile_errors(&node, text).into_iter().filter(|e| !reported.contains(&e.0)));
+        errors.sort_by_key(|e| e.0);
     }
     // Pattern variable names the parser gem's builder rejects, only reached when Prism found no
     // error (a tree walk, so only on trees the depth check below accepts).
@@ -1057,7 +1082,16 @@ fn parser_gem_errors(
     let fatal_at = result.errors().filter(|e| kept(e) && fatal(e)).map(|e| e.location().start_offset()).min();
     // A string left open at the end of the file: the lexer's fatal string_eof at its opener,
     // whatever the parser reported before.
-    let open_literal = crate::legacy_syntax::unterminated_literal(result.errors().map(|e| e.type_name()), tokens);
+    // `%` and a multibyte character no other `%` form takes: Prism 2.x rejects it (`invalid_percent`),
+    // the parser gem's lexer takes the character as the delimiter of a string, left open when it
+    // does not come again.
+    let multibyte_percent = result.errors().filter(|e| e.type_name() == "invalid_percent").find_map(|e| {
+        let at = e.location().start_offset();
+        let delimiter = text.get(at + 1..)?.chars().next().filter(|c| !c.is_ascii() && !c.is_alphanumeric())?;
+        (!text[at + 1 + delimiter.len_utf8()..].contains(delimiter)).then_some((at, at))
+    });
+    let open_literal = crate::legacy_syntax::unterminated_literal(result.errors().map(|e| e.type_name()), tokens)
+        .or(multibyte_percent);
     let open_string = open_literal.map(|o| o.1);
     let semantic_kind = |e: &ruby_prism::Diagnostic| {
         let (k, l) = (e.type_name(), e.location());
@@ -1119,13 +1153,14 @@ fn parser_gem_errors(
                 return None;
             }
             if e.type_name() == "regexp_parse_error"
-                && let Some(t) = crate::legacy_syntax::invalid_regexp(e.message(), s, tokens, text)
+                && let Some(t) =
+                    crate::legacy_syntax::invalid_regexp(&String::from_utf8_lossy(e.message()), s, tokens, text)
             {
                 actions.push(t.1);
                 return Some(t);
             }
             let kind = crate::syntax::parser_gem_kind(e.type_name());
-            let t = crate::syntax::translate(kind, e.message(), s, end, text);
+            let t = crate::syntax::translate(kind, &String::from_utf8_lossy(e.message()), s, end, text);
             actions.push(t.1);
             Some(t)
         })
@@ -1668,11 +1703,24 @@ pub fn tolerated(
         || (kind == "parameter_numbered_reserved" && target_ruby < 3.0)
         || ((kind.starts_with("numbered_parameter_") || kind == "expression_not_writable_numbered")
             && target_ruby < 2.7)
-        || (parser_gem && e.message().starts_with("unterminated heredoc; can't find string \"\"") && {
+        // Prism 2.x rejects `CONST ||= 1` in a def too, which RuboCop 1.92.2 (Prism 1.9) accepts from
+        // 3.3 on; below 3.3 the parser gem's simulation reports it (`legacy_syntax::diagnostics`),
+        // with its own recovery.
+        || (kind == "write_target_in_method" && is_constant_op_assign(text, e.location().start_offset()))
+        || (parser_gem && e.message().starts_with(b"unterminated heredoc; can't find string \"\"") && {
             // The parser gem ends the heredoc at the empty line after a final newline (a line of
             // spaces and tabs before it is rewritten into an empty line by `parse_for_target`).
             text.ends_with('\n')
         })
+}
+
+/// Whether `text` at `at` is a constant assigned with an operator (`C ||= 1`, `A::B += 1`), not `=`.
+fn is_constant_op_assign(text: &str, at: usize) -> bool {
+    let rest = text.get(at..).unwrap_or("");
+    let name_end = rest.find(|c: char| !(c.is_alphanumeric() || c == '_' || c == ':')).unwrap_or(rest.len());
+    let op = rest[name_end..].trim_start_matches([' ', '\t']);
+    let sym = op.find(|c: char| c.is_whitespace()).map_or(op, |i| &op[..i]);
+    sym.len() > 1 && sym.ends_with('=') && !matches!(sym, "==" | "===" | "=~" | "=>")
 }
 
 /// Up to Ruby 2.5 the parser gem only warns (`useless_else`) about an `else` without `rescue` in a
@@ -1711,11 +1759,18 @@ pub fn useless_elses(tokens: &[ruby_prism::Token], errors: bool, target_ruby: f6
             "KEYWORD_BEGIN" | "KEYWORD_DEF" | "KEYWORD_CLASS" | "KEYWORD_MODULE" => {
                 stack.push((Owner::Body, false, false))
             }
-            "KEYWORD_DO" => stack.push((if lambda { Owner::Other } else { Owner::DoBlock }, false, false)),
-            "KEYWORD_IF" | "KEYWORD_UNLESS" | "KEYWORD_CASE" => stack.push((Owner::Branch, false, false)),
-            "KEYWORD_WHILE" | "KEYWORD_UNTIL" | "KEYWORD_FOR" | "BRACE_LEFT" | "LAMBDA_BEGIN" | "EMBEXPR_BEGIN" => {
-                stack.push((Owner::Other, false, false))
+            "KEYWORD_DO" | "KEYWORD_DO_BLOCK" => {
+                stack.push((if lambda { Owner::Other } else { Owner::DoBlock }, false, false))
             }
+            "KEYWORD_IF" | "KEYWORD_UNLESS" | "KEYWORD_CASE" => stack.push((Owner::Branch, false, false)),
+            "KEYWORD_WHILE"
+            | "KEYWORD_UNTIL"
+            | "KEYWORD_FOR"
+            | "BRACE_LEFT"
+            | "BRACE_LEFT_ARGUMENT"
+            | "BRACE_LEFT_HASH"
+            | "LAMBDA_BEGIN"
+            | "EMBEXPR_BEGIN" => stack.push((Owner::Other, false, false)),
             "KEYWORD_END" | "BRACE_RIGHT" | "EMBEXPR_END" => {
                 stack.pop();
             }
@@ -1736,7 +1791,7 @@ pub fn useless_elses(tokens: &[ruby_prism::Token], errors: bool, target_ruby: f6
         }
         lambda = match t.kind {
             "MINUS_GREATER" => true,
-            "KEYWORD_DO" | "LAMBDA_BEGIN" => false,
+            "KEYWORD_DO" | "KEYWORD_DO_BLOCK" | "KEYWORD_DO_LAMBDA" | "LAMBDA_BEGIN" => false,
             _ => lambda,
         };
         prev = t.kind;

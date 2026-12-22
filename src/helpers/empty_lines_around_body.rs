@@ -158,7 +158,7 @@ fn leading_dot_line(cx: &Cx, line: i64) -> bool {
     let src = cx.src;
     let tokens = crate::helpers::parser_tokens::sorted_tokens(src);
     let first = tokens.iter().find(|t| src.line_of(t.start) as i64 == line);
-    first.is_some_and(|t| matches!(t.kind, ruby_prism_sys::PM_TOKEN_DOT | ruby_prism_sys::PM_TOKEN_AMPERSAND_DOT))
+    first.is_some_and(|t| matches!(t.kind, crate::token_kind::PM_TOKEN_DOT | crate::token_kind::PM_TOKEN_AMPERSAND_DOT))
 }
 
 fn check_deferred(cx: &mut Cx, body: &[Node]) {

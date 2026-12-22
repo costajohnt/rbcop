@@ -46,7 +46,7 @@ fn text_starts_with_hash(source: &str, kind: crate::source::TokenKind) -> bool {
                 || ["\\#", "\\x23", "\\043", "\\u0023", "\\u{23}"].iter().any(|e| v.starts_with(e))
         }
         T_STRING => false,
-        ruby_prism_sys::PM_TOKEN_CHARACTER_LITERAL => source == "?#",
+        crate::token_kind::PM_TOKEN_CHARACTER_LITERAL => source == "?#",
         _ => source.starts_with('#'),
     }
 }

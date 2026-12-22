@@ -499,7 +499,7 @@ impl Tree {
             all.extend(p.posts().iter());
             all.extend(p.keywords().iter());
             all.extend(p.keyword_rest());
-            all.extend(p.block().map(|b| b.as_node()));
+            all.extend(p.block());
         }
         all.extend(locals);
         all.sort_by_key(|n| n.location().start_offset());
@@ -678,10 +678,10 @@ impl Tree {
             }
             kind::WHILE_NODE | kind::UNTIL_NODE => {
                 let (post, closing, pred, st, (t, tpost)) = match node.as_while_node() {
-                    Some(w) => (w.is_begin_modifier(), w.closing_loc(), w.predicate(), w.statements(), (T::While, T::WhilePost)),
+                    Some(w) => (w.is_begin_modifier(), w.end_keyword_loc(), w.predicate(), w.statements(), (T::While, T::WhilePost)),
                     None => {
                         let u = node.as_until_node().unwrap();
-                        (u.is_begin_modifier(), u.closing_loc(), u.predicate(), u.statements(), (T::Until, T::UntilPost))
+                        (u.is_begin_modifier(), u.end_keyword_loc(), u.predicate(), u.statements(), (T::Until, T::UntilPost))
                     }
                 };
                 let i = self.mk(if post { tpost } else { t }, range);

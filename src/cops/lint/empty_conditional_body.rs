@@ -27,7 +27,7 @@ impl Cop for EmptyConditionalBody {
             _ => {
                 let n = node.as_unless_node().unwrap();
                 let sub = n.else_clause().map(|e| e.as_node());
-                (n.keyword_loc(), n.then_keyword_loc(), n.end_keyword_loc(), n.statements().is_some(), n.predicate(), sub)
+                (n.unless_keyword_loc(), n.then_keyword_loc(), n.end_keyword_loc(), n.statements().is_some(), n.predicate(), sub)
             }
         };
         let keyword = text(&keyword);

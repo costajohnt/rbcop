@@ -274,11 +274,11 @@ impl Cop for ParallelAssignment {
             let kw = if let Some(i) = p.as_if_node() {
                 i.if_keyword_loc().filter(|k| k.as_slice() == b"if" && i.end_keyword_loc().is_none())
             } else if let Some(u) = p.as_unless_node() {
-                u.end_keyword_loc().is_none().then(|| u.keyword_loc())
+                u.end_keyword_loc().is_none().then(|| u.unless_keyword_loc())
             } else if let Some(w) = p.as_while_node() {
-                w.closing_loc().is_none().then(|| w.keyword_loc())
+                w.end_keyword_loc().is_none().then(|| w.while_keyword_loc())
             } else if let Some(u) = p.as_until_node() {
-                u.closing_loc().is_none().then(|| u.keyword_loc())
+                u.end_keyword_loc().is_none().then(|| u.until_keyword_loc())
             } else {
                 None
             };

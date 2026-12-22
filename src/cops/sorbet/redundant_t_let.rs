@@ -54,7 +54,7 @@ pub fn def_params<'pr>(params: Option<ruby_prism::ParametersNode<'pr>>) -> Vec<D
         add(r);
     }
     if let Some(b) = p.block() {
-        add(b.as_node());
+        add(b);
     }
     out.sort_by_key(|x| x.2.0);
     out

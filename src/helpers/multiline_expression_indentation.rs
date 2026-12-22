@@ -145,7 +145,7 @@ pub fn pancestors(ancestors: &[Node], node: &Node) -> Vec<PAnc> {
                 }
                 let kw = match a.as_if_node() {
                     Some(n) => n.if_keyword_loc().map_or(ps, |l| l.start_offset()),
-                    None => a.as_unless_node().unwrap().keyword_loc().start_offset(),
+                    None => a.as_unless_node().unwrap().unless_keyword_loc().start_offset(),
                 };
                 out.push(PAnc { kind: PK::Other, idx: i, start: kw, end: pe });
                 continue;
@@ -230,9 +230,9 @@ impl<'a, 'pr> Ctx<'a, 'pr> {
         let n = self.prism(a);
         let loc = match kind::of(n) {
             kind::IF_NODE => n.as_if_node().unwrap().if_keyword_loc(),
-            kind::UNLESS_NODE => Some(n.as_unless_node().unwrap().keyword_loc()),
-            kind::WHILE_NODE => Some(n.as_while_node().unwrap().keyword_loc()),
-            kind::UNTIL_NODE => Some(n.as_until_node().unwrap().keyword_loc()),
+            kind::UNLESS_NODE => Some(n.as_unless_node().unwrap().unless_keyword_loc()),
+            kind::WHILE_NODE => Some(n.as_while_node().unwrap().while_keyword_loc()),
+            kind::UNTIL_NODE => Some(n.as_until_node().unwrap().until_keyword_loc()),
             kind::FOR_NODE => Some(n.as_for_node().unwrap().for_keyword_loc()),
             kind::RETURN_NODE => Some(n.as_return_node().unwrap().keyword_loc()),
             _ => None,

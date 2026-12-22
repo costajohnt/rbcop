@@ -165,7 +165,7 @@ impl Run<'_, '_> {
     }
 
     fn aligned_tok(&self, prev: &Token, token: &Token) -> bool {
-        if token.kind == sys::PM_TOKEN_COMMENT {
+        if token.kind == crate::token_kind::PM_TOKEN_COMMENT {
             return self.aligned_comments.contains(&self.al.line(token.start));
         }
         self.al.aligned_with_something(Range { start: token.start, end: token.end })
@@ -235,7 +235,7 @@ impl Cop for ExtraSpacing {
         let lex_ordered = helpers::parser_tokens::in_lex_order(src, &data.tokens);
         for w in lex_ordered.windows(2) {
             let (t1, t2) = (&w[0], &w[1]);
-            if t2.kind == sys::PM_TOKEN_NEWLINE {
+            if matches!(t2.kind, crate::token_kind::PM_TOKEN_NEWLINE | crate::token_kind::PM_TOKEN_NEWLINE_TERMINATOR) {
                 continue;
             }
             if force && assignment_starts.contains(&t2.start) {

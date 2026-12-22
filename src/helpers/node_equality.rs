@@ -5,7 +5,6 @@
 use crate::helpers::parser_sexp::{hash_sexp, key_sexp, Numbers};
 use crate::source::Source;
 use ruby_prism::Node;
-use ruby_prism_sys as sys;
 use crate::config::FnvBuild;
 use std::collections::HashMap;
 
@@ -83,16 +82,16 @@ fn tokens(src: &Source, start: usize, end: usize) -> Vec<String> {
     let mut out = significant(src, in_range.iter().copied());
     // A heredoc's body lies after its opening line, outside the node's range, but parser's node
     // includes it: append each body, matched to its opener by order on that line.
-    for opener in in_range.iter().filter(|t| t.kind == sys::PM_TOKEN_HEREDOC_START) {
+    for opener in in_range.iter().filter(|t| t.kind == crate::token_kind::PM_TOKEN_HEREDOC_START) {
         let line = src.line_of(opener.start);
         let line_from = tokens.partition_point(|t| t.start < src.line_start(line));
         let nth = tokens[line_from..opener_index(tokens, opener)]
             .iter()
-            .filter(|t| t.kind == sys::PM_TOKEN_HEREDOC_START && src.line_of(t.start) == line)
+            .filter(|t| t.kind == crate::token_kind::PM_TOKEN_HEREDOC_START && src.line_of(t.start) == line)
             .count();
         if line < src.line_count() {
             let body_from = tokens.partition_point(|t| t.start < src.line_start(line + 1));
-            let body = tokens[body_from..].split_inclusive(|t| t.kind == sys::PM_TOKEN_HEREDOC_END).nth(nth);
+            let body = tokens[body_from..].split_inclusive(|t| t.kind == crate::token_kind::PM_TOKEN_HEREDOC_END).nth(nth);
             out.push("<<".to_string());
             out.extend(significant(src, body.unwrap_or_default().iter()));
         }
@@ -112,32 +111,32 @@ fn significant<'a>(src: &Source, tokens: impl Iterator<Item = &'a crate::source:
     for t in tokens {
         if matches!(
             t.kind,
-            sys::PM_TOKEN_COMMENT
-                | sys::PM_TOKEN_IGNORED_NEWLINE
-                | sys::PM_TOKEN_EMBDOC_BEGIN
-                | sys::PM_TOKEN_EMBDOC_LINE
-                | sys::PM_TOKEN_EMBDOC_END
-                | sys::PM_TOKEN_EOF
+            crate::token_kind::PM_TOKEN_COMMENT
+                | crate::token_kind::PM_TOKEN_IGNORED_NEWLINE
+                | crate::token_kind::PM_TOKEN_EMBDOC_BEGIN
+                | crate::token_kind::PM_TOKEN_EMBDOC_LINE
+                | crate::token_kind::PM_TOKEN_EMBDOC_END
+                | crate::token_kind::PM_TOKEN_EOF
         ) {
             continue;
         }
         let s = text(t);
         match (t.kind, open) {
-            (sys::PM_TOKEN_STRING_END, Some((i, q))) if s == q && out.len() <= i + 2 => {
+            (crate::token_kind::PM_TOKEN_STRING_END, Some((i, q))) if s == q && out.len() <= i + 2 => {
                 let value = out.get(i + 1).cloned().unwrap_or_default();
                 out.truncate(i);
                 out.push(format!("\0str:{value}"));
                 open = None;
                 continue;
             }
-            (sys::PM_TOKEN_STRING_CONTENT, Some((i, _))) if out.len() == i + 1 && !s.contains('\\') => {}
+            (crate::token_kind::PM_TOKEN_STRING_CONTENT, Some((i, _))) if out.len() == i + 1 && !s.contains('\\') => {}
             _ => open = None,
         }
-        if t.kind == sys::PM_TOKEN_STRING_BEGIN && (s == "'" || s == "\"") {
+        if t.kind == crate::token_kind::PM_TOKEN_STRING_BEGIN && (s == "'" || s == "\"") {
             open = Some((out.len(), s));
         }
         out.push(match t.kind {
-            sys::PM_TOKEN_NEWLINE | sys::PM_TOKEN_SEMICOLON => ";".to_string(),
+            crate::token_kind::PM_TOKEN_NEWLINE | crate::token_kind::PM_TOKEN_NEWLINE_TERMINATOR | crate::token_kind::PM_TOKEN_SEMICOLON => ";".to_string(),
             _ => s.to_string(),
         });
     }

@@ -156,7 +156,7 @@ fn case_parts<'pr>(node: &Node<'pr>) -> CaseParts<'pr> {
             .iter()
             .map(|w| {
                 let w = w.as_when_node().unwrap();
-                (Body::new(w.statements()), w.keyword_loc().start_offset())
+                (Body::new(w.statements()), w.when_keyword_loc().start_offset())
             })
             .collect();
         return (whens, c.else_clause(), c.end_keyword_loc().start_offset());
@@ -167,7 +167,7 @@ fn case_parts<'pr>(node: &Node<'pr>) -> CaseParts<'pr> {
         .iter()
         .map(|i| {
             let i = i.as_in_node().unwrap();
-            (Body::new(i.statements()), i.in_loc().start_offset())
+            (Body::new(i.statements()), i.in_keyword_loc().start_offset())
         })
         .collect();
     (ins, c.else_clause(), c.end_keyword_loc().start_offset())

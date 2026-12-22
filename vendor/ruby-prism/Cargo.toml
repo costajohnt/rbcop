@@ -12,7 +12,7 @@
 [package]
 edition = "2021"
 name = "rbcop-ruby-prism"
-version = "1.9.0"
+version = "2.3.0"
 authors = [
     "Steve Loveless <steve.loveless@gmail.com>",
     "Ian Ker-Seymer <hello@ianks.com>",
@@ -24,6 +24,7 @@ include = [
     "build.rs",
     "Cargo.toml",
     "Cargo.lock",
+    "LICENSE.md",
     "vendor",
 ]
 autolib = false
@@ -46,7 +47,6 @@ categories = [
     "parsing",
 ]
 license = "MIT"
-license-file = "LICENSE.md"
 repository = "https://github.com/costajohnt/rbcop"
 
 [features]
@@ -58,7 +58,7 @@ name = "ruby_prism"
 path = "src/lib.rs"
 
 [dependencies.ruby-prism-sys]
-version = "1.9.0"
+version = "2.3.0"
 
 [build-dependencies.serde]
 version = "1.0"

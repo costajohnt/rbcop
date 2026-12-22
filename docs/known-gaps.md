@@ -99,6 +99,25 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 
 ## Deliberate differences from RuboCop
 
+- rbcop parses with Prism 2.3.0, RuboCop 1.92.2 with the `prism` 1.9.0 gem. Where a file has a syntax
+  error, Prism 2.x recovers differently, so the follow-up `Lint/Syntax` diagnostics after the first
+  error can differ from RuboCop's (for example `unexpected token )` where RuboCop prints
+  `expected a => between the hash key and value`); the first error and its position match.
+  `tests/prism_followups` holds two such inputs, with the output rbcop gives (`tests/prism_followups.rs`);
+  they are not RuboCop recordings. Where Prism 1.9 and 2.x differ on what is a syntax error, rbcop
+  follows Prism 1.9: `A ||= 1` in a method is accepted from Ruby 3.3 on, `/[]a]/` is `empty char-class`,
+  a `return` in a lambda's parameter default inside a class or module body is `Invalid return in
+  class/module body`, `...` in a block's or lambda's parameters is `unexpected ... when the parent
+  method is not forwarding`, and `x = (a rescue b) or c` gets no `Style/RedundantParentheses`
+  offense (Prism 1.9 reads `x = a rescue b or c` as `x = a rescue (b or c)`, so RuboCop's reparse check
+  rejects the correction). Not matched:
+  - An invalid regexp can get more `Lint/Syntax` lines than from RuboCop: `/[a[]b]/` is
+    `premature end of char-class` (and `empty char-class`), and an undefined `\k<name>` is reported on
+    the literal and again on the backreference.
+  - Prism 2.3.0 rejects `x = foo 1 or c` (and `and`, `x += foo 1 or c`, `x = a.foo 1 or c`: an
+    assignment of a command call without parentheses, followed by `and`/`or`) with
+    `unexpected 'or', expecting end-of-input`, which Ruby, Prism 1.9 and RuboCop accept. The file gets
+    only that `Lint/Syntax` offense. It is a Prism 2.x bug, not rbcop's.
 - The JSON formatter's `metadata` names Ruby 4.0.6 (`ruby_version`, `ruby_patchlevel` 0), the Ruby
   rbcop's RuboCop recordings use (`.ruby-version`): rbcop runs no Ruby to ask. `ruby_platform` is
   the running OS's.

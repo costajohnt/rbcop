@@ -46,21 +46,21 @@ fn keyword_and_end(node: &Node) -> Option<(Span, Option<Span>)> {
         }
         kind::UNLESS_NODE => {
             let n = node.as_unless_node().unwrap();
-            (lspan(n.keyword_loc()), n.end_keyword_loc().map(lspan))
+            (lspan(n.unless_keyword_loc()), n.end_keyword_loc().map(lspan))
         }
         kind::WHILE_NODE => {
             let n = node.as_while_node().unwrap();
             if n.is_begin_modifier() {
                 return None;
             }
-            (lspan(n.keyword_loc()), n.closing_loc().map(lspan))
+            (lspan(n.while_keyword_loc()), n.end_keyword_loc().map(lspan))
         }
         kind::UNTIL_NODE => {
             let n = node.as_until_node().unwrap();
             if n.is_begin_modifier() {
                 return None;
             }
-            (lspan(n.keyword_loc()), n.closing_loc().map(lspan))
+            (lspan(n.until_keyword_loc()), n.end_keyword_loc().map(lspan))
         }
         kind::CASE_NODE => {
             let n = node.as_case_node().unwrap();

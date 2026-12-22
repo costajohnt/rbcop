@@ -513,7 +513,7 @@ impl<'pr> Check<'_, 'pr> {
             return Some("a method argument");
         }
         if self.oneline_rescue_parentheses_required(node) {
-            return Some("a one-line rescue");
+            return (!self.rescue_value_swallows_keyword_operator()).then_some("a one-line rescue");
         }
         if self.chained() {
             return None;
@@ -592,6 +592,21 @@ impl<'pr> Check<'_, 'pr> {
         i >= 2
             && kind::of(&self.anc[i - 1]) == kind::EMBEDDED_STATEMENTS_NODE
             && kind::of(&self.anc[i - 2]) == kind::INTERPOLATED_STRING_NODE
+    }
+
+    /// `x = (a rescue b) or c`: Prism 1.9, which RuboCop 1.92.2 parses Ruby 3.3+ with, takes the
+    /// `or`/`and` after an unparenthesized `x = a rescue b` as part of the rescue's value, so the
+    /// corrected source never reparses to the same tree and RuboCop reports no offense. Prism 2.x
+    /// (and the parser gem below 3.3) parse it as `(x = a rescue b) or c`.
+    fn rescue_value_swallows_keyword_operator(&self) -> bool {
+        if self.src.legacy().is_some() {
+            return false;
+        }
+        let Some(parent) = self.parent().filter(|p| helpers::node_types::is_assignment(p)) else { return false };
+        let rest = self.src.text.get(range(parent).1..).unwrap_or("").trim_start_matches([' ', '\t']);
+        ["or", "and"]
+            .iter()
+            .any(|k| rest.strip_prefix(k).is_some_and(|r| !r.starts_with(|c: char| c.is_alphanumeric() || c == '_')))
     }
 
     fn oneline_rescue_parentheses_required(&self, node: &Node) -> bool {

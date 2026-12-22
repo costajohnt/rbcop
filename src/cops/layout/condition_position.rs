@@ -22,15 +22,15 @@ impl Cop for ConditionPosition {
             }
             kind::UNLESS_NODE => {
                 let n = node.as_unless_node().unwrap();
-                (n.keyword_loc(), n.predicate(), n.statements())
+                (n.unless_keyword_loc(), n.predicate(), n.statements())
             }
             kind::WHILE_NODE => {
                 let n = node.as_while_node().unwrap();
-                (n.keyword_loc(), n.predicate(), n.statements())
+                (n.while_keyword_loc(), n.predicate(), n.statements())
             }
             _ => {
                 let n = node.as_until_node().unwrap();
-                (n.keyword_loc(), n.predicate(), n.statements())
+                (n.until_keyword_loc(), n.predicate(), n.statements())
             }
         };
         // modifier_form?: the body comes before the keyword.

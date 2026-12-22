@@ -149,8 +149,8 @@ fn require_parentheses(node: &Node) -> bool {
             n.if_keyword_loc().is_some_and(|k| k.as_slice() == b"if") && n.end_keyword_loc().is_none()
         }
         kind::UNLESS_NODE => node.as_unless_node().unwrap().end_keyword_loc().is_none(),
-        kind::WHILE_NODE => node.as_while_node().unwrap().closing_loc().is_none(),
-        kind::UNTIL_NODE => node.as_until_node().unwrap().closing_loc().is_none(),
+        kind::WHILE_NODE => node.as_while_node().unwrap().end_keyword_loc().is_none(),
+        kind::UNTIL_NODE => node.as_until_node().unwrap().end_keyword_loc().is_none(),
         _ => false,
     };
     let semantic = match kind::of(node) {

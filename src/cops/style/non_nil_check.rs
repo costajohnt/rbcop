@@ -92,7 +92,7 @@ impl Cop for NonNilCheck {
             }
             // autocorrect_unless_nil raises on a receiver-less `nil?`: the offense is lost.
             let Some(recv) = call.receiver() else { return };
-            let kw = parent.keyword_loc();
+            let kw = parent.unless_keyword_loc();
             let fix = node_text(&recv).to_string();
             cx.add_fix(s, e, "Explicit non-nil checks are usually redundant.", |c| {
                 c.replace(kw.start_offset(), kw.end_offset(), "if");

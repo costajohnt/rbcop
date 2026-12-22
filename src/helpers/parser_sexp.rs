@@ -688,7 +688,7 @@ impl Cv<'_> {
                 for k in f.requireds().iter() {
                     kids.push(self.pat(&k, depth)?);
                 }
-                kids.push(rest(&f.right())?);
+                kids.push(rest(&f.right().as_node())?);
                 wrap(f.constant(), n("find-pattern", kids))
             }
             Node::HashPatternNode { .. } => {

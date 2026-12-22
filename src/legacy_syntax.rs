@@ -338,7 +338,7 @@ pub fn defs_and_dots(text: &str, tokens: &[Token], target: f64) -> Vec<usize> {
         })
     };
     // Also on the next line, when the lexer joins it as for a leading `.` (#504).
-    let trivia = |k: &str| matches!(k, "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT");
+    let trivia = |k: &str| matches!(k, "NEWLINE" | "NEWLINE_TERMINATOR" | "IGNORED_NEWLINE" | "COMMENT");
     (2..tokens.len())
         .filter(|&i| tokens[i].kind == "AMPERSAND_DOT")
         .filter(|&i| {
@@ -448,10 +448,18 @@ fn line_begin(text: &str, tokens: &[Token], i: usize) -> bool {
     let prev = tokens[..i].iter().rposition(|p| !skipped(p.kind));
     // The `|` at `j` closes a block's parameters (`{ |a, b|`, `do |a|`).
     let block_params_end = |j: usize| {
-        tokens[..j]
-            .iter()
-            .rposition(|x| x.kind == "PIPE")
-            .is_some_and(|k| k > 0 && matches!(tokens[k - 1].kind, "BRACE_LEFT" | "KEYWORD_DO" | "KEYWORD_DO_BLOCK"))
+        tokens[..j].iter().rposition(|x| x.kind == "PIPE").is_some_and(|k| {
+            k > 0
+                && matches!(
+                    tokens[k - 1].kind,
+                    "BRACE_LEFT"
+                        | "BRACE_LEFT_ARGUMENT"
+                        | "BRACE_LEFT_HASH"
+                        | "KEYWORD_DO"
+                        | "KEYWORD_DO_BLOCK"
+                        | "KEYWORD_DO_LAMBDA"
+                )
+        })
     };
     prev.is_none_or(|j| {
         let p = &tokens[j];
@@ -459,7 +467,7 @@ fn line_begin(text: &str, tokens: &[Token], i: usize) -> bool {
         let gap = &text[p.end.min(line)..line];
         let continued = gap.ends_with("\\\n") || gap.ends_with("\\\r\n");
         !continued
-            && (matches!(p.kind, "NEWLINE" | "SEMICOLON")
+            && (matches!(p.kind, "NEWLINE" | "NEWLINE_TERMINATOR" | "SEMICOLON")
                 || p.state & NEWLINE_IGNORED == 0
                 || (p.kind == "PIPE" && block_params_end(j))
                 || (p.state & (EXPR_BEG | EXPR_LABEL) == EXPR_BEG
@@ -470,9 +478,18 @@ fn line_begin(text: &str, tokens: &[Token], i: usize) -> bool {
                         ))
                     && !matches!(
                         p.kind,
-                        "PIPE" | "TILDE" | "BANG" | "COMMA" | "BRACE_LEFT" | "UCOLON_COLON" | "COLON"
+                        "PIPE"
+                            | "TILDE"
+                            | "BANG"
+                            | "COMMA"
+                            | "BRACE_LEFT"
+                            | "BRACE_LEFT_ARGUMENT"
+                            | "BRACE_LEFT_HASH"
+                            | "UCOLON_COLON"
+                            | "COLON"
                     )
-                    || p.kind == "BRACE_LEFT" && p.state & EXPR_LABEL == 0))
+                    || matches!(p.kind, "BRACE_LEFT" | "BRACE_LEFT_ARGUMENT" | "BRACE_LEFT_HASH")
+                        && p.state & EXPR_LABEL == 0))
     })
 }
 
@@ -566,7 +583,25 @@ pub fn invalid_regexp(message: &str, at: usize, tokens: &[Token], text: &str) ->
     let close = tokens[i..].iter().find(|t| t.kind == "REGEXP_END")?;
     let source = text.get(tokens[i].end..close.start)?.replace("\\\n", "");
     let extended = text.get(close.start..close.end)?.get(1..)?.contains('x');
-    Some((tokens[i].start, close.end, format!("{message}: /{source}/{}", if extended { "x" } else { "" })))
+    // Prism 2.x ends its message with the regexp as written (with all flags); the parser gem's
+    // names the source, and the `x` flag only.
+    let flags = text.get(close.start..close.end)?.get(1..)?;
+    let raw = text.get(tokens[i].end..close.start)?;
+    let message =
+        [raw, source.as_str()].iter().find_map(|r| message.strip_suffix(&format!(": /{r}/{flags}"))).unwrap_or(message);
+    let message = format!("{message}: /{source}/{}", if extended { "x" } else { "" });
+    Some((tokens[i].start, close.end, message))
+}
+
+/// A Prism-target (3.4+) regexp error: RuboCop reports it on the whole literal with Prism's message
+/// up to the regexp, without its flags (Prism 2.x puts the flags after the regexp, and the error
+/// inside it).
+pub fn prism_regexp_error(message: &str, at: usize, tokens: &[Token], text: &str) -> Option<(usize, usize, String)> {
+    let i = tokens.iter().rposition(|t| t.kind == "REGEXP_BEGIN" && t.start <= at)?;
+    let close = tokens[i..].iter().find(|t| t.kind == "REGEXP_END")?;
+    let flags = text.get(close.start..close.end)?.get(1..)?;
+    let message = message.strip_suffix(flags).unwrap_or(message);
+    Some((tokens[i].start, close.end, message.to_string()))
 }
 
 /// Where the parser gem's lexer raises "unterminated string meets end of file": the opener of the
@@ -593,8 +628,8 @@ pub fn unterminated_literal<'a>(mut kinds: impl Iterator<Item = &'a str>, tokens
             // `:foo`, `:%`: a one-token symbol (no content or end follows its SYMBOL_BEGIN).
             "SYMBOL_BEGIN" if !matches!(next, "STRING_CONTENT" | "EMBEXPR_BEGIN" | "EMBVAR" | "STRING_END" | "EOF") => {
             }
-            "STRING_BEGIN" | "SYMBOL_BEGIN" | "REGEXP_BEGIN" | "BACKTICK" | "PERCENT_LOWER_X" | "PERCENT_LOWER_W"
-            | "PERCENT_UPPER_W" | "PERCENT_LOWER_I" | "PERCENT_UPPER_I" => open.push(t.start),
+            "STRING_BEGIN" | "SYMBOL_BEGIN" | "REGEXP_BEGIN" | "BACKTICK" | "XSTRING_BEGIN" | "PERCENT_LOWER_X"
+            | "PERCENT_LOWER_W" | "PERCENT_UPPER_W" | "PERCENT_LOWER_I" | "PERCENT_UPPER_I" => open.push(t.start),
             "STRING_END" | "REGEXP_END" | "LABEL_END" => {
                 open.pop();
             }
@@ -614,7 +649,7 @@ pub fn class_name_failure(kind: &str, start: usize, end: usize, tokens: &[Token]
     if !matches!(kind, "class_name" | "module_name") {
         return None;
     }
-    let code = |t: &&Token| !matches!(t.kind, "COMMENT" | "NEWLINE" | "IGNORED_NEWLINE");
+    let code = |t: &&Token| !matches!(t.kind, "COMMENT" | "NEWLINE" | "NEWLINE_TERMINATOR" | "IGNORED_NEWLINE");
     let at_keyword = tokens.iter().any(|t| t.start == start && matches!(t.kind, "KEYWORD_CLASS" | "KEYWORD_MODULE"));
     if at_keyword {
         // The lexer skips newlines after `class`/`module` (EXPR_CLASS), not `;`.
@@ -638,13 +673,24 @@ pub fn class_name_failure(kind: &str, start: usize, end: usize, tokens: &[Token]
 pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) -> usize {
     // Input that ends inside a construct (`if`, `[1,`, `def (`): the token the parser cannot shift
     // is `$end`, for an error about what is missing there and for one located at the EOF token.
-    let eof = tokens.last().map_or(start, |t| t.end);
+    let eof = tokens.iter().map(|t| t.end).max().unwrap_or(start);
+    // Prism 2.x puts its EOF token (and the errors there) before a data marker's `__END__`.
+    if tokens.iter().any(|t| t.kind == "EOF" && t.start == start) && kind.contains("unexpected") {
+        return eof;
+    }
     let only_trivia_from = |from: usize| {
         !tokens.iter().any(|t| {
             t.start >= from
                 && !matches!(
                     t.kind,
-                    "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT" | "EOF" | "EMBDOC_BEGIN" | "EMBDOC_LINE" | "EMBDOC_END"
+                    "NEWLINE"
+                        | "NEWLINE_TERMINATOR"
+                        | "IGNORED_NEWLINE"
+                        | "COMMENT"
+                        | "EOF"
+                        | "EMBDOC_BEGIN"
+                        | "EMBDOC_LINE"
+                        | "EMBDOC_END"
                 )
         })
     };
@@ -670,7 +716,9 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
         // A trailing `,` in parameters: `f_args` shifts it and fails on the `)` / `|` after it.
         "parameter_wild_loose_comma" => tokens
             .iter()
-            .find(|t| t.start >= end && !matches!(t.kind, "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT"))
+            .find(|t| {
+                t.start >= end && !matches!(t.kind, "NEWLINE" | "NEWLINE_TERMINATOR" | "IGNORED_NEWLINE" | "COMMENT")
+            })
             .map_or(end, |t| t.start),
         k if k.starts_with("expect_expression_after_") && k != "expect_expression_after_operator" => end,
         "ternary_expression_true" | "ternary_expression_false" => end,
@@ -679,7 +727,7 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
         | "until_term" | "conditional_term" | "block_term_end" | "lambda_term_end"
             if tokens.iter().any(|t| t.start == start && t.kind.starts_with("KEYWORD_")) =>
         {
-            tokens.last().map_or(start, |t| t.end)
+            tokens.iter().map(|t| t.end).max().unwrap_or(start)
         }
         // Reported at the `{` whatever is wrong inside: at the latest the parser fails at `$end`.
         "hash_term" => eof,
@@ -771,11 +819,11 @@ fn parser_type(kind: &str) -> Option<&'static str> {
         "AMPERSAND_AMPERSAND" => "tANDOP",
         "AMPERSAND_DOT" => "tANDDOT",
         "BACK_REFERENCE" => "tBACK_REF",
-        "BACKTICK" | "PERCENT_LOWER_X" => "tXSTRING_BEG",
+        "BACKTICK" | "XSTRING_BEGIN" | "PERCENT_LOWER_X" => "tXSTRING_BEG",
         "BANG" => "tBANG",
         "BANG_EQUAL" => "tNEQ",
         "BANG_TILDE" => "tNMATCH",
-        "BRACE_LEFT" => "tLCURLY",
+        "BRACE_LEFT" | "BRACE_LEFT_ARGUMENT" | "BRACE_LEFT_HASH" => "tLCURLY",
         "BRACE_RIGHT" => "tRCURLY",
         "BRACKET_LEFT" => "tLBRACK2",
         "BRACKET_LEFT_ARRAY" => "tLBRACK",
@@ -823,7 +871,7 @@ fn parser_type(kind: &str) -> Option<&'static str> {
         "KEYWORD_CLASS" => "kCLASS",
         "KEYWORD_DEF" => "kDEF",
         "KEYWORD_DEFINED" => "kDEFINED",
-        "KEYWORD_DO" => "kDO",
+        "KEYWORD_DO" | "KEYWORD_DO_BLOCK" | "KEYWORD_DO_LAMBDA" => "kDO",
         "KEYWORD_DO_LOOP" => "kDO_COND",
         "KEYWORD_END" => "kEND",
         "KEYWORD_END_UPCASE" => "klEND",
@@ -871,9 +919,9 @@ fn parser_type(kind: &str) -> Option<&'static str> {
         "METHOD_NAME" => "tFID",
         "MINUS" => "tMINUS",
         "MINUS_GREATER" => "tLAMBDA",
-        "NEWLINE" => "tNL",
+        "NEWLINE" | "NEWLINE_TERMINATOR" => "tNL",
         "NUMBERED_REFERENCE" => "tNTH_REF",
-        "PARENTHESIS_LEFT" => "tLPAREN2",
+        "PARENTHESIS_LEFT" | "PARENTHESIS_LEFT_GROUPING" => "tLPAREN2",
         "PARENTHESIS_LEFT_PARENTHESES" => "tLPAREN_ARG",
         "PARENTHESIS_RIGHT" => "tRPAREN",
         "PERCENT" => "tPERCENT",
@@ -902,7 +950,7 @@ fn parser_type(kind: &str) -> Option<&'static str> {
         "UPLUS" => "tUPLUS",
         "USTAR" => "tSTAR",
         "USTAR_STAR" => "tDSTAR",
-        "WORDS_SEP" => "tSPACE",
+        "WORDS_SEP" | "WORDS_SEP_IMPLICIT" => "tSPACE",
         k if k.ends_with("_EQUAL") => "tOP_ASGN",
         _ => return None,
     })
@@ -960,7 +1008,9 @@ pub fn comments_without_newline(tokens: &[Token], text: &str, target: f64) -> Ve
     let mut candidates = Vec::new();
     for t in tokens {
         match t.kind {
-            "COMMENT" if state & NEWLINE_IGNORED != 0 && text[t.start..t.end].ends_with('\n') => candidates.push(t),
+            "COMMENT" if state & NEWLINE_IGNORED != 0 && text.as_bytes().get(t.end) == Some(&b'\n') => {
+                candidates.push(t)
+            }
             "COMMENT" | "EMBDOC_BEGIN" | "EMBDOC_LINE" | "EMBDOC_END" => {}
             _ => state = t.state,
         }
@@ -969,7 +1019,7 @@ pub fn comments_without_newline(tokens: &[Token], text: &str, target: f64) -> Ve
         return Vec::new();
     }
     let newlines: std::collections::HashSet<usize> = newline_offsets(tokens, text, target).into_iter().collect();
-    candidates.into_iter().filter(|t| !newlines.contains(&(t.end - 1))).map(|t| t.start).collect()
+    candidates.into_iter().filter(|t| !newlines.contains(&t.end)).map(|t| t.start).collect()
 }
 
 /// Prism's tokens converted the way Prism::Translation::Parser::Lexer#to_a does for the parts the
@@ -993,7 +1043,16 @@ fn embdoc_eqls(tokens: &[Token], text: &str) -> Vec<(usize, usize)> {
         return out;
     }
     let trivia = |k: &str| {
-        matches!(k, "COMMENT" | "NEWLINE" | "IGNORED_NEWLINE" | "EMBDOC_BEGIN" | "EMBDOC_LINE" | "EMBDOC_END")
+        matches!(
+            k,
+            "COMMENT"
+                | "NEWLINE"
+                | "NEWLINE_TERMINATOR"
+                | "IGNORED_NEWLINE"
+                | "EMBDOC_BEGIN"
+                | "EMBDOC_LINE"
+                | "EMBDOC_END"
+        )
     };
     // Unclosed openers: is each a `foo (` (tLPAREN_ARG)?
     let mut open: Vec<bool> = Vec::new();
@@ -1048,6 +1107,8 @@ fn embdoc_eqls(tokens: &[Token], text: &str) -> Vec<(usize, usize)> {
                 || matches!(
                     k,
                     "BRACE_LEFT"
+                        | "BRACE_LEFT_ARGUMENT"
+                        | "BRACE_LEFT_HASH"
                         | "LAMBDA_BEGIN"
                         | "EMBEXPR_BEGIN"
                         | "KEYWORD_IF"
@@ -1062,6 +1123,7 @@ fn embdoc_eqls(tokens: &[Token], text: &str) -> Vec<(usize, usize)> {
                         | "KEYWORD_FOR"
                         | "KEYWORD_DO"
                         | "KEYWORD_DO_BLOCK"
+                        | "KEYWORD_DO_LAMBDA"
                 ) =>
             {
                 open.push(false);
@@ -1123,32 +1185,6 @@ fn convert(tokens: &[Token], text: &str, target: f64) -> Vec<Tok> {
         let state_before = state;
         if !matches!(t.kind, "COMMENT" | "EMBDOC_BEGIN" | "EMBDOC_LINE" | "EMBDOC_END") {
             state = t.state;
-        }
-        // Prism folds a significant newline after a trailing comment into the COMMENT token; the
-        // parser gem lexes tNL there (unless the next line continues with a leading `.`/`&.`).
-        if t.kind == "COMMENT" && text[t.start..t.end].ends_with('\n') && state & NEWLINE_IGNORED == 0 {
-            // Before 2.7 a comment line between the receiver and a leading `.`/`&.` ends the
-            // statement (only the very next line can continue it).
-            // A blank line after the comment (IGNORED_NEWLINE) leaves the comment's newline the
-            // significant one (#635).
-            let next = if target < 2.7 {
-                tokens.get(i).map_or("", |n| n.kind).replace("IGNORED_NEWLINE", "")
-            } else {
-                tokens[i..]
-                    .iter()
-                    .find(|n| !matches!(n.kind, "COMMENT" | "IGNORED_NEWLINE"))
-                    .map_or("", |n| n.kind)
-                    .to_string()
-            };
-            let next = next.as_str();
-            // Blank lines up to the end of the file come out as IGNORED_NEWLINE tokens; the
-            // comment's newline is still significant (`(a, # a\nb) # b\n\n`).
-            let blank_to_eof = tokens[i..].iter().all(|n| matches!(n.kind, "COMMENT" | "IGNORED_NEWLINE" | "EOF"));
-            if blank_to_eof || !matches!(next, "NEWLINE" | "IGNORED_NEWLINE" | "DOT" | "AMPERSAND_DOT") {
-                out.push(Tok { name: "tNL", start: t.end - 1, end: t.end, cmd_do: false });
-                state = EXPR_BEG;
-            }
-            continue;
         }
         // The newline Prism ignores before comment lines and a leading `.`/`&.` (2.7+ only).
         if target < 2.7
@@ -1673,13 +1709,13 @@ impl Walk<'_> {
             return modifier(n.if_keyword_loc()?, first_stmt(n.statements()));
         }
         if let Some(n) = x.as_unless_node() {
-            return modifier(n.keyword_loc(), first_stmt(n.statements()));
+            return modifier(n.unless_keyword_loc(), first_stmt(n.statements()));
         }
         if let Some(n) = x.as_while_node() {
-            return modifier(n.keyword_loc(), first_stmt(n.statements()));
+            return modifier(n.while_keyword_loc(), first_stmt(n.statements()));
         }
         if let Some(n) = x.as_until_node() {
-            return modifier(n.keyword_loc(), first_stmt(n.statements()));
+            return modifier(n.until_keyword_loc(), first_stmt(n.statements()));
         }
         if let Some(n) = x.as_rescue_modifier_node() {
             return modifier(n.keyword_loc(), Some(n.expression()));
@@ -1899,9 +1935,9 @@ impl<'pr> Visit<'pr> for Walk<'_> {
 
     fn visit_unless_node(&mut self, n: &ruby_prism::UnlessNode<'pr>) {
         self.check_condition(&n.predicate());
-        self.keyword_condition(n.keyword_loc().start_offset(), &n.predicate());
+        self.keyword_condition(n.unless_keyword_loc().start_offset(), &n.predicate());
         if n.end_keyword_loc().is_some() {
-            let kw = n.keyword_loc().start_offset();
+            let kw = n.unless_keyword_loc().start_offset();
             let body = n
                 .then_keyword_loc()
                 .map_or_else(|| self.term_after(n.predicate().location().end_offset()), |t| t.end_offset());
@@ -1916,8 +1952,8 @@ impl<'pr> Visit<'pr> for Walk<'_> {
 
     fn visit_while_node(&mut self, n: &ruby_prism::WhileNode<'pr>) {
         self.check_condition(&n.predicate());
-        if n.closing_loc().is_some() {
-            let kw = n.keyword_loc().start_offset();
+        if n.end_keyword_loc().is_some() {
+            let kw = n.while_keyword_loc().start_offset();
             let body = n
                 .do_keyword_loc()
                 .map_or_else(|| self.term_after(n.predicate().location().end_offset()), |d| d.end_offset());
@@ -1932,8 +1968,8 @@ impl<'pr> Visit<'pr> for Walk<'_> {
 
     fn visit_until_node(&mut self, n: &ruby_prism::UntilNode<'pr>) {
         self.check_condition(&n.predicate());
-        if n.closing_loc().is_some() {
-            let kw = n.keyword_loc().start_offset();
+        if n.end_keyword_loc().is_some() {
+            let kw = n.until_keyword_loc().start_offset();
             let body = n
                 .do_keyword_loc()
                 .map_or_else(|| self.term_after(n.predicate().location().end_offset()), |d| d.end_offset());
@@ -1965,13 +2001,16 @@ impl<'pr> Visit<'pr> for Walk<'_> {
         let mut first = true;
         for c in n.conditions().iter() {
             let Some(w) = c.as_when_node() else { continue };
-            self.owner.insert(w.keyword_loc().start_offset(), kw);
+            self.owner.insert(w.when_keyword_loc().start_offset(), kw);
             if let Some(t) = w.then_keyword_loc() {
                 self.owner.insert(t.start_offset(), kw);
             }
             if first {
-                let last =
-                    w.conditions().iter().last().map_or(w.keyword_loc().end_offset(), |c| c.location().end_offset());
+                let last = w
+                    .conditions()
+                    .iter()
+                    .last()
+                    .map_or(w.when_keyword_loc().end_offset(), |c| c.location().end_offset());
                 let body = w.then_keyword_loc().map_or_else(|| self.term_after(last), |t| t.end_offset());
                 self.body.insert(kw, body);
                 self.term_headers.insert(kw);
@@ -1990,14 +2029,14 @@ impl<'pr> Visit<'pr> for Walk<'_> {
         let mut first = true;
         for c in n.conditions().iter() {
             let Some(i) = c.as_in_node() else { continue };
-            self.owner.insert(i.in_loc().start_offset(), kw);
-            if let Some(t) = i.then_loc() {
+            self.owner.insert(i.in_keyword_loc().start_offset(), kw);
+            if let Some(t) = i.then_keyword_loc() {
                 self.owner.insert(t.start_offset(), kw);
             }
             if first {
-                self.violation(i.in_loc().start_offset(), 2.7);
+                self.violation(i.in_keyword_loc().start_offset(), 2.7);
                 let body = i
-                    .then_loc()
+                    .then_keyword_loc()
                     .map_or_else(|| self.term_after(i.pattern().location().end_offset()), |t| t.end_offset());
                 self.body.insert(kw, body);
                 self.term_headers.insert(kw);
@@ -2352,10 +2391,10 @@ impl<'pr> Visit<'pr> for Walk<'_> {
             || v.as_yield_node().is_some_and(|y| y.arguments().is_some() && y.lparen_loc().is_none())
             || v.as_super_node().is_some_and(|y| y.arguments().is_some() && y.lparen_loc().is_none());
         if command || command_asgn(&v) {
-            self.violation(n.operator_loc().start_offset(), 3.3);
+            self.violation(n.keyword_loc().start_offset(), 3.3);
         }
         self.in_ctx(n.location().start_offset(), |s| {
-            s.violation(n.operator_loc().start_offset(), 2.7);
+            s.violation(n.keyword_loc().start_offset(), 2.7);
             ruby_prism::visit_match_predicate_node(s, n);
         });
     }

@@ -166,7 +166,7 @@ pub fn cond<'pr>(node: &Node<'pr>) -> Option<Cond<'pr>> {
         }
         Node::UnlessNode { .. } => {
             let n = node.as_unless_node().unwrap();
-            let kw = n.keyword_loc();
+            let kw = n.unless_keyword_loc();
             ("unless", Some((kw.start_offset(), kw.end_offset())), n.end_keyword_loc().is_some())
         }
         _ => return None,

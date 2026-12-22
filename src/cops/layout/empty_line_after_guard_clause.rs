@@ -217,7 +217,7 @@ impl Cop for EmptyLineAfterGuardClause {
             }
             _ => {
                 let n = node.as_unless_node().unwrap();
-                (Some(n.keyword_loc()), n.end_keyword_loc())
+                (Some(n.unless_keyword_loc()), n.end_keyword_loc())
             }
         };
         let modifier = keyword.is_some() && end_kw.is_none();

@@ -363,14 +363,14 @@ fn on_while(cx: &mut Cx, node: &Node, base: usize) {
             if w.is_begin_modifier() {
                 return;
             }
-            (w.keyword_loc(), w.predicate(), w.statements())
+            (w.while_keyword_loc(), w.predicate(), w.statements())
         }
         None => {
             let u = node.as_until_node().unwrap();
             if u.is_begin_modifier() {
                 return;
             }
-            (u.keyword_loc(), u.predicate(), u.statements())
+            (u.until_keyword_loc(), u.predicate(), u.statements())
         }
     };
     let src = cx.src;
@@ -622,8 +622,8 @@ impl Cop for IndentationWidth {
                 for w in c.conditions().iter() {
                     let Some(w) = w.as_when_node() else { continue };
                     let body = Body::of(w.statements().map(|s| s.as_node()));
-                    check_indentation(cx, lstart(w.keyword_loc()), body.as_ref(), "normal", &no_macro);
-                    last = Some(lstart(w.keyword_loc()));
+                    check_indentation(cx, lstart(w.when_keyword_loc()), body.as_ref(), "normal", &no_macro);
+                    last = Some(lstart(w.when_keyword_loc()));
                 }
                 let (Some(last), Some(e)) = (last, c.else_clause()) else { return };
                 let body = Body::of(e.statements().map(|s| s.as_node()));
@@ -635,8 +635,8 @@ impl Cop for IndentationWidth {
                 for i in c.conditions().iter() {
                     let Some(i) = i.as_in_node() else { continue };
                     let body = Body::of(i.statements().map(|s| s.as_node()));
-                    check_indentation(cx, lstart(i.in_loc()), body.as_ref(), "normal", &no_macro);
-                    last = Some(lstart(i.in_loc()));
+                    check_indentation(cx, lstart(i.in_keyword_loc()), body.as_ref(), "normal", &no_macro);
+                    last = Some(lstart(i.in_keyword_loc()));
                 }
                 let (Some(last), Some(e)) = (last, c.else_clause()) else { return };
                 let body = Body::of(e.statements().map(|s| s.as_node()));

@@ -1,35 +1,80 @@
---- a/src/lib.rs
-+++ b/src/lib.rs
-@@ -144,6 +144,12 @@
-         Node::new(self.parser, node)
-     }
+--- a/src/node.rs
++++ b/src/node.rs
+@@ -45,10 +45,26 @@
+     pub(crate) marker: PhantomData<&'pr mut pm_node_list>,
+ }
  
++/// rbcop patch: `SymbolNode::value_loc` as ruby-prism 1.x had it (optional, though a symbol always
++/// has content in 2.x), which `content_loc` replaced.
++impl<'pr> crate::SymbolNode<'pr> {
++    /// The content of the symbol, as `Some`.
++    #[must_use]
++    pub fn value_loc(&self) -> Option<crate::Location<'pr>> {
++        Some(self.content_loc())
++    }
++}
++
+ impl<'pr> NodeList<'pr> {
+     unsafe fn at(&self, index: usize) -> Node<'pr> {
+         let node: *mut pm_node_t = *(self.pointer.as_ref().nodes.add(index));
+         Node::new(self.parser, node)
++    }
++
 +    /// rbcop patch: the element at `index` in O(1) (the iterator's `nth` walks the list).
 +    #[must_use]
 +    pub fn get(&self, index: usize) -> Option<Node<'pr>> {
 +        (index < self.len()).then(|| unsafe { self.at(index) })
-+    }
-+
-     /// Returns an iterator over the nodes.
-     #[must_use]
-     pub const fn iter(&self) -> NodeListIter<'pr> {
-@@ -415,6 +421,19 @@
-     pub const fn location(&self) -> Location<'pr> {
-         Location::new(self.parser, unsafe { &self.diag.as_ref().location })
      }
+ 
+     /// Returns an iterator over the nodes.
+--- a/src/parse_result/diagnostics.rs
++++ b/src/parse_result/diagnostics.rs
+@@ -3,7 +3,7 @@
+ use std::ffi::CStr;
+ use std::marker::PhantomData;
+ 
+-use ruby_prism_sys::{pm_diagnostic_location, pm_diagnostic_message, pm_diagnostic_t, pm_parser_t};
++use ruby_prism_sys::{pm_diagnostic_location, pm_diagnostic_message, pm_diagnostic_t, pm_diagnostic_type, pm_parser_t};
+ 
+ use super::Location;
+ 
+@@ -39,6 +39,18 @@
+             length: loc.length,
+             marker: PhantomData,
+         }
++    }
 +
 +    /// rbcop patch: the diagnostic's type name, as Ruby's `Prism::ParseError#type` reports it
 +    /// (e.g. `"unexpected_token_ignore"`).
 +    #[must_use]
 +    pub fn type_name(&self) -> &'static str {
-+        extern "C" {
-+            fn pm_diagnostic_id_human(diag_id: ruby_prism_sys::pm_diagnostic_id_t) -> *const c_char;
-+        }
-+        unsafe {
-+            let name = pm_diagnostic_id_human(self.diag.as_ref().diag_id);
-+            CStr::from_ptr(name).to_str().unwrap_or("")
-+        }
++        // SAFETY: `raw` is a live diagnostic; the name is a static C string.
++        unsafe { CStr::from_ptr(pm_diagnostic_type(self.raw)).to_str().unwrap_or("") }
 +    }
++
++    pub(crate) const fn raw_ptr(&self) -> *const pm_diagnostic_t {
++        self.raw
+     }
  }
  
- /// A comment that was found during parsing.
+--- a/src/parse_result/mod.rs
++++ b/src/parse_result/mod.rs
+@@ -56,6 +56,18 @@
+         self.start + self.length
+     }
+ 
++    /// rbcop patch: [`Location::start`] as the `usize` ruby-prism 1.x's `start_offset` returned.
++    #[must_use]
++    pub const fn start_offset(&self) -> usize {
++        self.start as usize
++    }
++
++    /// rbcop patch: [`Location::end`] as the `usize` ruby-prism 1.x's `end_offset` returned.
++    #[must_use]
++    pub const fn end_offset(&self) -> usize {
++        (self.start + self.length) as usize
++    }
++
+     /// Return a Location starting at self and ending at the end of other.
+     /// Returns None if both locations did not originate from the same parser,
+     /// or if self starts after other.

@@ -48,26 +48,11 @@ enum NodeFieldType {
 }
 
 #[derive(Debug, Deserialize)]
-#[allow(dead_code)]
-struct OnErrorType {
-    #[serde(rename = "on error")]
-    kind: String,
-}
-
-#[derive(Debug, Deserialize)]
-#[serde(untagged)]
-#[allow(dead_code)]
-enum UnionKind {
-    OnSuccess(String),
-    OnError(OnErrorType),
-}
-
-#[derive(Debug, Deserialize)]
 #[serde(untagged)]
 #[allow(dead_code)]
 enum NodeFieldKind {
     Concrete(String),
-    Union(Vec<UnionKind>),
+    Union(Vec<String>),
 }
 
 #[derive(Debug, Deserialize)]
@@ -235,7 +220,7 @@ fn write_node(file: &mut File, flags: &[Flags], node: &Node) -> Result<(), Box<d
 
     writeln!(file, "pub struct {}<'pr> {{", node.name)?;
     writeln!(file, "    /// The pointer to the parser this node came from.")?;
-    writeln!(file, "    parser: NonNull<pm_parser_t>,")?;
+    writeln!(file, "    parser: *const pm_parser_t,")?;
     writeln!(file)?;
     writeln!(file, "    /// The raw pointer to the node allocated by prism.")?;
     writeln!(file, "    pointer: *mut pm{}_t,", struct_name(&node.name))?;
@@ -266,7 +251,7 @@ fn write_node(file: &mut File, flags: &[Flags], node: &Node) -> Result<(), Box<d
 
     if let Some(kind) = &node.flags {
         let our_flags = flags.iter().filter(|f| &f.name == kind).collect::<Vec<_>>();
-        assert!(our_flags.len() == 1);
+        assert_eq!(our_flags.len(), 1);
 
         for flag in our_flags {
             for value in &flag.values {
@@ -372,8 +357,8 @@ fn write_node(file: &mut File, flags: &[Flags], node: &Node) -> Result<(), Box<d
             NodeFieldType::OptionalLocation => {
                 writeln!(file, "    pub fn {}(&self) -> Option<Location<'pr>> {{", field.name)?;
                 writeln!(file, "        let pointer: *mut pm_location_t = unsafe {{ &raw mut (*self.pointer).{} }};", field.name)?;
-                writeln!(file, "        let start = unsafe {{ (*pointer).start }};")?;
-                writeln!(file, "        if start.is_null() {{")?;
+                writeln!(file, "        let length = unsafe {{ (*pointer).length }};")?;
+                writeln!(file, "        if length == 0 {{")?;
                 writeln!(file, "            None")?;
                 writeln!(file, "        }} else {{")?;
                 writeln!(file, "            Some(Location::new(self.parser, unsafe {{ &(*pointer) }}))")?;
@@ -554,11 +539,10 @@ fn write_bindings(config: &Config) -> Result<(), Box<dyn std::error::Error>> {
         file,
         r"
 use std::marker::PhantomData;
-use std::ptr::NonNull;
 
 #[allow(clippy::wildcard_imports)]
 use ruby_prism_sys::*;
-use crate::{{ConstantId, ConstantList, Integer, Location, NodeList}};
+use crate::{{ConstantId, ConstantList, Integer, Location, NodeComments, NodeList}};
 "
     )?;
 
@@ -569,7 +553,7 @@ use crate::{{ConstantId, ConstantList, Integer, Location, NodeList}};
     for flag in &config.flags {
         for value in &flag.values {
             let const_name = enum_const_name(&flag.name, &value.name);
-            writeln!(file, "const {}: u16 = {}::{} as u16;", &const_name, enum_type_name(&flag.name), &const_name)?;
+            writeln!(file, "const {}: u16 = {}::{} as u16;", const_name, enum_type_name(&flag.name), const_name)?;
         }
     }
     writeln!(file)?;
@@ -581,7 +565,7 @@ use crate::{{ConstantId, ConstantList, Integer, Location, NodeList}};
         writeln!(file, "    /// The `{}` node", node.name)?;
         writeln!(file, "    {} {{", node.name)?;
         writeln!(file, "        /// The pointer to the associated parser this node came from.")?;
-        writeln!(file, "        parser: NonNull<pm_parser_t>,")?;
+        writeln!(file, "        parser: *const pm_parser_t,")?;
         writeln!(file)?;
         writeln!(file, "        /// The raw pointer to the node allocated by prism.")?;
         writeln!(file, "        pointer: *mut pm{}_t,", struct_name(&node.name))?;
@@ -605,9 +589,9 @@ impl<'pr> Node<'pr> {{
     /// Panics if the node type cannot be read.
     ///
     #[allow(clippy::not_unsafe_ptr_arg_deref)]
-    pub(crate) fn new(parser: NonNull<pm_parser_t>, node: *mut pm_node_t) -> Self {{
-        match unsafe {{ (*node).type_ }} {{
-"
+    #[allow(clippy::cast_ptr_alignment)]
+    pub(crate) fn new(parser: *const pm_parser_t, node: *mut pm_node_t) -> Self {{
+        match unsafe {{ (*node).type_ }} {{"
     )?;
 
     for node in &config.nodes {
@@ -627,6 +611,24 @@ impl<'pr> Node<'pr> {{
         writeln!(file, "            Self::{} {{ pointer, parser, .. }} => Location::new(parser, unsafe {{ &((*pointer.cast::<pm_node_t>()).location) }}),", node.name)?;
     }
     writeln!(file, "        }}")?;
+    writeln!(file, "    }}")?;
+    writeln!(file)?;
+
+    writeln!(file, "    /// Returns an iterator over the comments attached to this node, ordered by")?;
+    writeln!(file, "    /// start offset.")?;
+    writeln!(file, "    ///")?;
+    writeln!(file, "    /// Comments are only attached when the source is parsed with the")?;
+    writeln!(file, "    /// [`attach_comments`](crate::Options::attach_comments) option.")?;
+    writeln!(file, "    #[allow(clippy::match_same_arms)]")?;
+    writeln!(file, "    #[must_use]")?;
+    writeln!(file, "    pub fn comments(&self) -> NodeComments<'pr> {{")?;
+    writeln!(file, "        let (parser, node) = match *self {{")?;
+    for node in &config.nodes {
+        writeln!(file, "            Self::{} {{ parser, pointer, .. }} => (parser, pointer.cast::<pm_node_t>()),", node.name)?;
+    }
+    writeln!(file, "        }};")?;
+    writeln!(file, "        let count = unsafe {{ pm_node_comments_size(parser, node) }};")?;
+    writeln!(file, "        NodeComments::new(parser, node, count)")?;
     writeln!(file, "    }}")?;
     writeln!(file)?;
 

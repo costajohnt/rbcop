@@ -19,7 +19,7 @@ impl Cop for WhenThen {
             return;
         }
         let Some(body) = when.statements() else { return };
-        let start = when.keyword_loc().start_offset();
+        let start = when.when_keyword_loc().start_offset();
         if cx.src.line_of(start) != cx.src.line_of(body.location().end_offset()) {
             return;
         }

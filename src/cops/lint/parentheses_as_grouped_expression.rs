@@ -49,10 +49,10 @@ fn keyword_operator_or_modifier(node: &Node) -> bool {
         return u.end_keyword_loc().is_none();
     }
     if let Some(w) = node.as_while_node() {
-        return w.closing_loc().is_none() && !w.is_begin_modifier();
+        return w.end_keyword_loc().is_none() && !w.is_begin_modifier();
     }
     if let Some(u) = node.as_until_node() {
-        return u.closing_loc().is_none() && !u.is_begin_modifier();
+        return u.end_keyword_loc().is_none() && !u.is_begin_modifier();
     }
     false
 }

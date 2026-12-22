@@ -18,7 +18,7 @@ pub static SIGIL: LazyLock<Regex> = LazyLock::new(|| {
 pub fn leading_comments(src: &Source) -> Vec<(usize, usize)> {
     helpers::parser_tokens::translated(src)
         .iter()
-        .take_while(|t| t.kind == sys::PM_TOKEN_COMMENT)
+        .take_while(|t| t.kind == crate::token_kind::PM_TOKEN_COMMENT)
         .map(|t| (t.start, t.end))
         .collect()
 }

@@ -9,15 +9,15 @@ const MSG_SPACE: &str = "No space inside parentheses detected.";
 
 fn left(t: &Token) -> bool {
     // tLPAREN, tLPAREN2; not tLPAREN_ARG (PARENTHESIS_LEFT_PARENTHESES)
-    t.kind == sys::PM_TOKEN_PARENTHESIS_LEFT
+    matches!(t.kind, crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT | crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT_GROUPING)
 }
 
 fn right(t: &Token) -> bool {
-    t.kind == sys::PM_TOKEN_PARENTHESIS_RIGHT
+    t.kind == crate::token_kind::PM_TOKEN_PARENTHESIS_RIGHT
 }
 
 fn comment(t: &Token) -> bool {
-    matches!(t.kind, sys::PM_TOKEN_COMMENT | sys::PM_TOKEN_EMBDOC_BEGIN)
+    matches!(t.kind, crate::token_kind::PM_TOKEN_COMMENT | crate::token_kind::PM_TOKEN_EMBDOC_BEGIN)
 }
 
 impl Cop for SpaceInsideParens {
@@ -38,10 +38,10 @@ impl Cop for SpaceInsideParens {
         // Prism tokenizes like tLPAREN_ARG: retype it.
         if src.parser_gem {
             for i in 1..tokens.len() {
-                if tokens[i].kind == sys::PM_TOKEN_PARENTHESIS_LEFT_PARENTHESES
-                    && matches!(tokens[i - 1].kind, sys::PM_TOKEN_LABEL | sys::PM_TOKEN_LABEL_END)
+                if tokens[i].kind == crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT_PARENTHESES
+                    && matches!(tokens[i - 1].kind, crate::token_kind::PM_TOKEN_LABEL | crate::token_kind::PM_TOKEN_LABEL_END)
                 {
-                    tokens[i].kind = sys::PM_TOKEN_PARENTHESIS_LEFT;
+                    tokens[i].kind = crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT;
                 }
             }
         }

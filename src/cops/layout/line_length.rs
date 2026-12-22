@@ -109,13 +109,13 @@ fn init(cx: &mut Cx) {
     let openers: Vec<(usize, usize)> = src
         .tokens()
         .iter()
-        .filter(|t| t.kind == sys::PM_TOKEN_HEREDOC_START)
+        .filter(|t| t.kind == crate::token_kind::PM_TOKEN_HEREDOC_START)
         .map(|t| (src.line_of(t.start), t.start))
         .collect();
     let after_opener = |pos: usize| openers.iter().any(|&(l, o)| l == src.line_of(pos) && o < pos);
     let mut found = Vec::new();
     if src.text.contains(';') {
-        for t in src.tokens().iter().rev().filter(|t| t.kind == sys::PM_TOKEN_SEMICOLON) {
+        for t in src.tokens().iter().rev().filter(|t| t.kind == crate::token_kind::PM_TOKEN_SEMICOLON) {
             // breakable_range_after_semicolon: the next character, if it is on the same line and
             // neither a line break nor another semicolon.
             match src.text[t.end..].chars().next() {
@@ -412,7 +412,7 @@ fn def_params(def: &ruby_prism::DefNode) -> Vec<Element> {
     nodes.extend(p.keywords().iter());
     nodes.extend(p.keyword_rest());
     if let Some(b) = p.block() {
-        nodes.push(b.as_node());
+        nodes.push(b);
     }
     let mut els: Vec<Element> = nodes.iter().map(element).collect();
     els.sort_by_key(|e| e.start);

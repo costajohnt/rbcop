@@ -235,14 +235,14 @@ impl Cop for SpaceAroundKeyword {
             }
             kind::UNLESS_NODE => {
                 let n = node.as_unless_node().unwrap();
-                c.keyword(n.keyword_loc());
+                c.keyword(n.unless_keyword_loc());
                 if !is_pattern_guard(node, all) {
                     c.opt_keyword(n.else_clause().map(|e| e.else_keyword_loc()));
                     c.opt_keyword(n.then_keyword_loc().filter(|l| l.as_slice() == b"then"));
                     c.end_keyword(n.end_keyword_loc());
                 }
             }
-            kind::IN_NODE => c.keyword(node.as_in_node().unwrap().in_loc()),
+            kind::IN_NODE => c.keyword(node.as_in_node().unwrap().in_keyword_loc()),
             kind::BEGIN_NODE => {
                 let n = node.as_begin_node().unwrap();
                 if let Some(kw) = n.begin_keyword_loc() {
@@ -259,7 +259,7 @@ impl Cop for SpaceAroundKeyword {
                     c.keyword(node.as_match_required_node().unwrap().operator_loc());
                 }
             }
-            kind::MATCH_PREDICATE_NODE => c.keyword(node.as_match_predicate_node().unwrap().operator_loc()),
+            kind::MATCH_PREDICATE_NODE => c.keyword(node.as_match_predicate_node().unwrap().keyword_loc()),
             kind::POST_EXECUTION_NODE => c.keyword(node.as_post_execution_node().unwrap().keyword_loc()),
             kind::PRE_EXECUTION_NODE => c.keyword(node.as_pre_execution_node().unwrap().keyword_loc()),
             kind::RESCUE_NODE => c.keyword(node.as_rescue_node().unwrap().keyword_loc()),
@@ -278,18 +278,18 @@ impl Cop for SpaceAroundKeyword {
                 if n.is_begin_modifier() {
                     return;
                 }
-                c.do_end(n.do_keyword_loc(), n.closing_loc());
-                c.keyword(n.keyword_loc());
+                c.do_end(n.do_keyword_loc(), n.end_keyword_loc());
+                c.keyword(n.until_keyword_loc());
             }
             kind::WHILE_NODE => {
                 let n = node.as_while_node().unwrap();
                 if n.is_begin_modifier() {
                     return;
                 }
-                c.do_end(n.do_keyword_loc(), n.closing_loc());
-                c.keyword(n.keyword_loc());
+                c.do_end(n.do_keyword_loc(), n.end_keyword_loc());
+                c.keyword(n.while_keyword_loc());
             }
-            kind::WHEN_NODE => c.keyword(node.as_when_node().unwrap().keyword_loc()),
+            kind::WHEN_NODE => c.keyword(node.as_when_node().unwrap().when_keyword_loc()),
             _ => {}
         }
     }

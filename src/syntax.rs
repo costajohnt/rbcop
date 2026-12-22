@@ -51,6 +51,11 @@ pub fn translate(kind: &str, prism_message: &str, start: usize, end: usize, text
         // (still matching `_amp`) passes through with Prism's message; the parser gem (targets
         // below 3.3, `parser_gem_kind`) has its own wording.
         "argument_no_forwarding_amp" => (start, end, fixed("no anonymous block parameter")),
+        // Prism 2.x words `...` in a block's or lambda's parameters by where it stands; Prism 1.9
+        // (RuboCop 1.92.2) uses the one message for all three places.
+        "argument_no_forwarding_ellipses_block" | "argument_no_forwarding_ellipses_lambda" => {
+            (start, end, fixed("unexpected ... when the parent method is not forwarding"))
+        }
         "argument_no_forwarding_star" => (start, end, fixed("no anonymous rest parameter")),
         "argument_no_forwarding_star_star" => (start, end, fixed("no anonymous keyword rest parameter")),
         "begin_lonely_else" => (start, start + 4, fixed("else without rescue is useless")),
@@ -456,7 +461,7 @@ pub fn accepted_numbered_targets(program: &ruby_prism::Node) -> Vec<usize> {
         }
         fn visit_find_pattern_node(&mut self, n: &ruby_prism::FindPatternNode<'pr>) {
             self.target(n.left().expression());
-            self.target(n.right().as_splat_node().and_then(|s| s.expression()));
+            self.target(n.right().expression());
             ruby_prism::visit_find_pattern_node(self, n);
         }
     }
@@ -677,6 +682,44 @@ pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str) -> Vec<(usi
     w.out
 }
 
+/// Prism 1.9 (RuboCop 1.92.2's parser for Ruby 3.3+) reports `empty char-class` at the `]` that
+/// directly follows an unescaped `[` of a static regexp (`/[]a]/`, `/[a[]]/`), where Prism 2.x
+/// takes the `]` as a member (Onigmo too, with a warning). (start, end, message) of each.
+pub fn empty_char_class_errors(program: &ruby_prism::Node, text: &str) -> Vec<(usize, usize, String)> {
+    use ruby_prism::Visit;
+    struct Walk<'t> {
+        text: &'t str,
+        out: Vec<(usize, usize, String)>,
+    }
+    impl Walk<'_> {
+        fn check(&mut self, content: ruby_prism::Location) {
+            let bytes = self.text.as_bytes();
+            let (mut i, end) = (content.start_offset(), content.end_offset().min(bytes.len()));
+            while i < end {
+                match bytes[i] {
+                    b'\\' => i += 1,
+                    b'[' if bytes.get(i + 1) == Some(&b']') && i + 1 < end => {
+                        self.out.push((i + 1, i + 2, "empty char-class".to_string()));
+                    }
+                    _ => {}
+                }
+                i += 1;
+            }
+        }
+    }
+    impl<'pr> Visit<'pr> for Walk<'_> {
+        fn visit_regular_expression_node(&mut self, n: &ruby_prism::RegularExpressionNode<'pr>) {
+            self.check(n.content_loc());
+        }
+        fn visit_match_last_line_node(&mut self, n: &ruby_prism::MatchLastLineNode<'pr>) {
+            self.check(n.content_loc());
+        }
+    }
+    let mut w = Walk { text, out: Vec::new() };
+    w.visit(program);
+    w.out
+}
+
 /// One regexp literal's `regexp_compile_errors` entry.
 fn regexp_error(
     node: &ruby_prism::Node,
@@ -753,6 +796,84 @@ pub fn sclass_returns(result: &ruby_prism::ParseResult) -> Vec<usize> {
         Ok(()) => w.found,
         Err(_) => Vec::new(),
     }
+}
+
+/// Prism 1.9 (RuboCop 1.92.2's parser for Ruby 3.3+) takes a lambda literal's parameter list as part
+/// of the enclosing class, module or singleton class body, so a `return` in a default
+/// (`class B; ->(a = (return; 1)) {}; end`) is `Invalid return in class/module body`; Prism 2.x
+/// makes the parameters a scope of their own. A `def`, a block or a lambda's body ends the search.
+/// (start, end, message) of each such `return`. Needs a tree no deeper than `runner::MAX_AST_DEPTH`.
+pub fn lambda_parameter_returns(program: &ruby_prism::Node) -> Vec<(usize, usize, String)> {
+    use ruby_prism::Visit;
+    #[derive(Clone, Copy, PartialEq)]
+    enum Scope {
+        Body,
+        Boundary,
+        LambdaParameters,
+    }
+    struct Walk {
+        scopes: Vec<Scope>,
+        out: Vec<(usize, usize, String)>,
+    }
+    impl Walk {
+        fn scoped(&mut self, scope: Scope, f: impl FnOnce(&mut Self)) {
+            self.scopes.push(scope);
+            f(self);
+            self.scopes.pop();
+        }
+        /// Whether the innermost scope that is not a lambda's parameter list is a class-like body,
+        /// with a lambda's parameter list between it and the `return`.
+        fn in_class_through_lambda_parameters(&self) -> bool {
+            let mut through = false;
+            for scope in self.scopes.iter().rev() {
+                match scope {
+                    Scope::LambdaParameters => through = true,
+                    Scope::Body => return through,
+                    Scope::Boundary => return false,
+                }
+            }
+            false
+        }
+    }
+    impl<'pr> Visit<'pr> for Walk {
+        fn visit_def_node(&mut self, n: &ruby_prism::DefNode<'pr>) {
+            self.scoped(Scope::Boundary, |w| ruby_prism::visit_def_node(w, n));
+        }
+        fn visit_block_node(&mut self, n: &ruby_prism::BlockNode<'pr>) {
+            self.scoped(Scope::Boundary, |w| ruby_prism::visit_block_node(w, n));
+        }
+        fn visit_class_node(&mut self, n: &ruby_prism::ClassNode<'pr>) {
+            self.scoped(Scope::Body, |w| ruby_prism::visit_class_node(w, n));
+        }
+        fn visit_module_node(&mut self, n: &ruby_prism::ModuleNode<'pr>) {
+            self.scoped(Scope::Body, |w| ruby_prism::visit_module_node(w, n));
+        }
+        fn visit_singleton_class_node(&mut self, n: &ruby_prism::SingletonClassNode<'pr>) {
+            self.scoped(Scope::Body, |w| ruby_prism::visit_singleton_class_node(w, n));
+        }
+        fn visit_lambda_node(&mut self, n: &ruby_prism::LambdaNode<'pr>) {
+            if let Some(parameters) = n.parameters() {
+                self.scoped(Scope::LambdaParameters, |w| w.visit(&parameters));
+            }
+            if let Some(body) = n.body() {
+                self.scoped(Scope::Boundary, |w| w.visit(&body));
+            }
+        }
+        fn visit_return_node(&mut self, n: &ruby_prism::ReturnNode<'pr>) {
+            if self.in_class_through_lambda_parameters() {
+                let keyword = n.keyword_loc();
+                self.out.push((
+                    keyword.start_offset(),
+                    keyword.end_offset(),
+                    "Invalid return in class/module body".to_string(),
+                ));
+            }
+            ruby_prism::visit_return_node(self, n);
+        }
+    }
+    let mut w = Walk { scopes: Vec::new(), out: Vec::new() };
+    w.visit(program);
+    w.out
 }
 
 #[cfg(test)]

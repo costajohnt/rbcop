@@ -387,7 +387,7 @@ pub fn first_block_param(p: &ruby_prism::BlockParametersNode) -> Option<(usize, 
             .chain(params.posts().iter())
             .chain(params.keywords().iter())
             .chain(params.keyword_rest())
-            .chain(params.block().map(|b| b.as_node()))
+            .chain(params.block())
             .next();
         if let Some(n) = first {
             return match &n {

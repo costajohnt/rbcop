@@ -1,10 +1,9 @@
 //! A file's text in RuboCop's terms: lines, offsets, comments and lexer tokens.
 
 use std::cell::OnceCell;
-use std::ffi::c_void;
 
 /// A Prism `PM_TOKEN_*` value (bindgen's enum type: u32, or i32 under MSVC).
-pub type TokenKind = ruby_prism_sys::pm_token_type_t;
+pub type TokenKind = crate::token_kind::TokenKind;
 
 /// One lexer token. `kind` is a Prism `PM_TOKEN_*` value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -205,15 +204,15 @@ impl<'a> Source<'a> {
             let mut tokens = lex(&copy, self.version, !self.binary);
             // Below 3.3 the parser gem's tIDENTIFIER (`Ж`, as `runner::parse_for_target` parses it).
             if self.parser_gem {
-                for t in tokens.iter_mut().filter(|t| t.kind == ruby_prism_sys::PM_TOKEN_CONSTANT) {
+                for t in tokens.iter_mut().filter(|t| t.kind == crate::token_kind::PM_TOKEN_CONSTANT) {
                     if crate::legacy_syntax::non_ascii_constant_start(&self.text[t.start..]).is_some() {
-                        t.kind = ruby_prism_sys::PM_TOKEN_IDENTIFIER;
+                        t.kind = crate::token_kind::PM_TOKEN_IDENTIFIER;
                     }
                 }
                 // `def self&.foo`, parsed as `def self .foo` (#492): the `&.` token.
-                for t in tokens.iter_mut().filter(|t| t.kind == ruby_prism_sys::PM_TOKEN_DOT && t.start > 0) {
+                for t in tokens.iter_mut().filter(|t| t.kind == crate::token_kind::PM_TOKEN_DOT && t.start > 0) {
                     if self.lex_edits.contains(&(t.start - 1, b' ')) && self.text.as_bytes()[t.start - 1] == b'&' {
-                        (t.start, t.kind) = (t.start - 1, ruby_prism_sys::PM_TOKEN_AMPERSAND_DOT);
+                        (t.start, t.kind) = (t.start - 1, crate::token_kind::PM_TOKEN_AMPERSAND_DOT);
                     }
                 }
             }
@@ -224,20 +223,13 @@ impl<'a> Source<'a> {
     /// `lex_tokens` from a parse of this text with the same version and encoding (the runner's,
     /// from 3.3, where the text is lexed unedited and to its end).
     pub fn set_lex_tokens(&self, tokens: &[ruby_prism::Token]) {
-        static KINDS: std::sync::LazyLock<std::collections::HashMap<usize, TokenKind>> =
-            std::sync::LazyLock::new(|| {
-                (ruby_prism_sys::PM_TOKEN_EOF..ruby_prism_sys::PM_TOKEN_MAXIMUM)
-                    // SAFETY: pm_token_type_name returns a static C string for every token type.
-                    .map(|k| (unsafe { pm_token_type_name(k) } as usize, k))
-                    .collect()
-            });
         if self.lex_end != self.text.len() || !self.lex_edits.is_empty() {
             return;
         }
         let tokens = tokens
             .iter()
             .filter(|t| t.kind != "EOF")
-            .map(|t| Token { kind: KINDS[&(t.kind.as_ptr() as usize)], start: t.start, end: t.end })
+            .map(|t| Token { kind: token_kind(t.kind), start: t.start, end: t.end })
             .collect();
         let _ = self.lex_tokens.set(tokens);
     }
@@ -267,62 +259,23 @@ impl<'a> Source<'a> {
     }
 }
 
-struct LexState {
-    base: *const u8,
-    tokens: Vec<Token>,
-}
-
-unsafe extern "C" fn on_token(
-    data: *mut c_void,
-    _parser: *mut ruby_prism_sys::pm_parser_t,
-    token: *mut ruby_prism_sys::pm_token_t,
-) {
-    // SAFETY: `data` is the LexState passed to pm_parser_init below, alive for the whole parse;
-    // token pointers point into the source buffer that starts at `base`.
-    unsafe {
-        let state = &mut *(data as *mut LexState);
-        let t = &*token;
-        state.tokens.push(Token {
-            kind: t.type_,
-            start: t.start.offset_from(state.base) as usize,
-            end: t.end.offset_from(state.base) as usize,
+/// The token type with the name Prism's lexer reports for it (`"COMMA"`).
+fn token_kind(name: &str) -> TokenKind {
+    static KINDS: std::sync::LazyLock<std::collections::HashMap<&'static str, TokenKind>> =
+        std::sync::LazyLock::new(|| {
+            crate::token_kind::ALL.iter().map(|&(n, k)| (n.strip_prefix("PM_TOKEN_").unwrap_or(n), k)).collect()
         });
-    }
-}
-
-unsafe extern "C" {
-    // Exported by libprism but missing from ruby-prism-sys's generated bindings.
-    fn pm_options_version_set(options: *mut ruby_prism_sys::pm_options_t, version: *const u8, length: usize) -> bool;
-    fn pm_options_free(options: *mut ruby_prism_sys::pm_options_t);
-    fn pm_token_type_name(token_type: ruby_prism_sys::pm_token_type_t) -> *const std::ffi::c_char;
-    fn pm_options_partial_script_set(options: *mut ruby_prism_sys::pm_options_t, partial_script: bool);
+    KINDS[name]
 }
 
 /// Tokens in source order, as Prism's own `Prism.lex` produces them (via the parser's lex callback).
 fn lex(source: &[u8], version: &str, encoding_locked: bool) -> Vec<Token> {
-    use ruby_prism_sys::*;
-    let mut state = LexState { base: source.as_ptr(), tokens: Vec::new() };
-    // SAFETY: mirrors ruby_prism::parse_with_version: the parser is initialised, used and freed
-    // here, and the options, callback struct and state outlive the parse.
-    unsafe {
-        let mut options = std::mem::MaybeUninit::<pm_options_t>::zeroed().assume_init();
-        pm_options_version_set(&mut options, version.as_ptr(), version.len());
-        options.encoding_locked = encoding_locked;
-        pm_options_partial_script_set(&mut options, true);
-        let parser = Box::into_raw(Box::new(std::mem::MaybeUninit::<pm_parser_t>::uninit())) as *mut pm_parser_t;
-        pm_parser_init(parser, source.as_ptr(), source.len(), &options);
-        let mut callback =
-            pm_lex_callback_t { data: &mut state as *mut LexState as *mut c_void, callback: Some(on_token) };
-        (*parser).lex_callback = &mut callback;
-        let node = pm_parse(parser);
-        pm_node_destroy(parser, node);
-        pm_parser_free(parser);
-        pm_options_free(&mut options);
-        drop(Box::from_raw(parser as *mut std::mem::MaybeUninit<pm_parser_t>));
-    }
-    let mut tokens = state.tokens;
-    tokens.retain(|t| t.kind != ruby_prism_sys::PM_TOKEN_EOF);
+    let (_, tokens) = ruby_prism::parse_with_version_and_tokens(source, version, encoding_locked);
     tokens
+        .iter()
+        .filter(|t| t.kind != "EOF")
+        .map(|t| Token { kind: token_kind(t.kind), start: t.start, end: t.end })
+        .collect()
 }
 
 static ENCODING_RE: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
@@ -418,7 +371,7 @@ mod tests {
 
     #[test]
     fn lexer_order_puts_heredoc_bodies_after_their_opener() {
-        use ruby_prism_sys::*;
+        use crate::token_kind::*;
         let src = Source::new("t.rb", "x <<-EOT, 1\n  a\nEOT\n", Vec::new(), None, "3.4");
         let kinds: Vec<TokenKind> = src.lex_tokens().iter().map(|t| t.kind).collect();
         let want = [

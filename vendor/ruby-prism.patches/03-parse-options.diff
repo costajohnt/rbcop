@@ -1,44 +1,66 @@
 --- a/src/lib.rs
 +++ b/src/lib.rs
-@@ -983,6 +983,141 @@
-     }
- }
+@@ -20,7 +20,7 @@
+ mod parse_result;
+ mod string_query;
  
-+// rbcop patch: options are not in ruby-prism-sys's generated bindings, but libprism exports them.
-+extern "C" {
-+    fn pm_options_version_set(options: *mut ruby_prism_sys::pm_options_t, version: *const c_char, length: usize) -> bool;
-+    fn pm_options_free(options: *mut ruby_prism_sys::pm_options_t);
-+    fn pm_options_partial_script_set(options: *mut ruby_prism_sys::pm_options_t, partial_script: bool);
+-use std::ffi::CString;
++use std::ffi::{CStr, CString};
+ use std::ptr::NonNull;
+ 
+ pub use self::bindings::*;
+@@ -31,7 +31,7 @@
+ 
+ use ruby_prism_sys::{
+     pm_arena_new, pm_options_attach_comments_set, pm_options_command_line_set, pm_options_encoding_locked_set, pm_options_encoding_set, pm_options_filepath_set, pm_options_free, pm_options_frozen_string_literal_set, pm_options_line_set, pm_options_main_script_set, pm_options_new,
+-    pm_options_partial_script_set, pm_options_scope_forwarding_set, pm_options_scope_init, pm_options_scope_local_mut, pm_options_scope_mut, pm_options_scopes_init, pm_options_t, pm_options_version_set, pm_parse, pm_parser_new, pm_string_init,
++    pm_options_partial_script_set, pm_options_scope_forwarding_set, pm_options_scope_init, pm_options_scope_local_mut, pm_options_scope_mut, pm_options_scopes_init, pm_options_t, pm_options_version_set, pm_parse, pm_parser_new, pm_parser_start, pm_parser_t, pm_string_init,
+ };
+ 
+ /// The version of Ruby syntax to parse with.
+@@ -398,6 +398,133 @@
+ pub fn parse_with_options<'a>(source: &'a [u8], options: &'a ParseOptions) -> ParseResult<'a> {
+     unsafe { parse_impl(source, options.options) }
+ }
++
++/// rbcop patch: options `parse_with_version` builds, freed after the parser that uses them.
++pub(crate) struct OwnedOptions(*mut pm_options_t);
++
++impl std::fmt::Debug for OwnedOptions {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.write_str("OwnedOptions")
++    }
 +}
 +
-+/// rbcop patch: parse as a given Ruby version (`"3.3"`, `"3.4"`, `"4.0"`, ...), like
-+/// `Prism.parse(source, version: ...)`. Unknown versions fall back to the latest grammar.
-+/// `encoding_locked` is `Prism.parse(..., encoding: false)`: magic encoding comments are ignored
-+/// (what Prism::Translation::Parser does for every source that is not binary).
++impl Drop for OwnedOptions {
++    fn drop(&mut self) {
++        unsafe { pm_options_free(self.0) };
++    }
++}
++
++/// rbcop patch: options for a parse as Ruby `version` (`"3.3"`, `"3.4"`, `"4.0"`, ...); unknown
++/// versions fall back to the latest grammar. `encoding_locked` is `Prism.parse(..., encoding:
++/// false)`: magic encoding comments are ignored (what Prism::Translation::Parser does for every
++/// source that is not binary). Prism::Translation::Parser (what RuboCop uses) always parses with
++/// partial_script: true.
++fn version_options(version: &str, encoding_locked: bool) -> OwnedOptions {
++    unsafe {
++        let options = pm_options_new();
++        pm_options_version_set(options, version.as_ptr().cast(), version.len());
++        pm_options_encoding_locked_set(options, encoding_locked);
++        pm_options_partial_script_set(options, true);
++        OwnedOptions(options)
++    }
++}
++
++/// rbcop patch: parse as a given Ruby version, like `Prism.parse(source, version: ...)`.
 +#[must_use]
 +pub fn parse_with_version<'a>(source: &'a [u8], version: &str, encoding_locked: bool) -> ParseResult<'a> {
-+    unsafe {
-+        // A zeroed pm_options_t is prism's own default (`pm_options_t options = { 0 }`).
-+        let mut options = MaybeUninit::<ruby_prism_sys::pm_options_t>::zeroed().assume_init();
-+        pm_options_version_set(&mut options, version.as_ptr().cast(), version.len());
-+        options.encoding_locked = encoding_locked;
-+        // Prism::Translation::Parser (what RuboCop uses) always parses with partial_script: true.
-+        pm_options_partial_script_set(&mut options, true);
-+
-+        let uninit = Box::new(MaybeUninit::<pm_parser_t>::uninit());
-+        let uninit = Box::into_raw(uninit);
-+
-+        pm_parser_init((*uninit).as_mut_ptr(), source.as_ptr(), source.len(), &options);
-+
-+        let parser = (*uninit).assume_init_mut();
-+        let parser = NonNull::new_unchecked(parser);
-+
-+        let node = pm_parse(parser.as_ptr());
-+        let node = NonNull::new_unchecked(node);
-+        pm_options_free(&mut options);
-+
-+        ParseResult { source, parser, node }
-+    }
++    let options = version_options(version, encoding_locked);
++    // SAFETY: the options are kept in the result, which frees the parser before them.
++    let mut result = unsafe { parse_impl(source, options.0) };
++    result.owned_options = Some(options);
++    result
 +}
 +
 +/// rbcop patch: a token as prism's lexer produced it (what `Prism.lex` returns).
@@ -56,14 +78,9 @@
 +
 +/// rbcop patch: `parse_with_version` that also returns every token lexed, in order.
 +#[must_use]
-+pub fn parse_with_version_and_tokens<'a>(
-+    source: &'a [u8],
-+    version: &str,
-+    encoding_locked: bool,
-+) -> (ParseResult<'a>, Vec<Token>) {
++pub fn parse_with_version_and_tokens<'a>(source: &'a [u8], version: &str, encoding_locked: bool) -> (ParseResult<'a>, Vec<Token>) {
 +    // SAFETY: prism only reads the buffer, which `source` keeps alive and unchanged for 'a.
-+    let (parser, node, tokens) = unsafe { parse_tokens_raw(source.as_ptr(), source.len(), version, encoding_locked) };
-+    (ParseResult { source, parser, node }, tokens)
++    unsafe { parse_tokens_raw(source.as_ptr(), source.len(), version, encoding_locked, source) }
 +}
 +
 +/// rbcop patch: `parse_with_version_and_tokens`, then each `(offset, byte)` of `restore` written
@@ -73,72 +90,82 @@
 +/// # Panics
 +/// Panics if an offset of `restore` is out of bounds.
 +#[must_use]
-+pub fn parse_with_version_and_tokens_restoring<'a>(
-+    source: &'a mut [u8],
-+    version: &str,
-+    encoding_locked: bool,
-+    restore: &[(usize, u8)],
-+) -> (ParseResult<'a>, Vec<Token>) {
++pub fn parse_with_version_and_tokens_restoring<'a>(source: &'a mut [u8], version: &str, encoding_locked: bool, restore: &[(usize, u8)]) -> (ParseResult<'a>, Vec<Token>) {
 +    let len = source.len();
 +    assert!(restore.iter().all(|&(i, _)| i < len), "restore offset out of bounds");
 +    let ptr = source.as_mut_ptr();
 +    // SAFETY: prism keeps raw pointers derived from `ptr`; the writes go through `ptr` as well,
 +    // before any shared reference to the buffer exists.
-+    let (parser, node, tokens) = unsafe { parse_tokens_raw(ptr, len, version, encoding_locked) };
++    let parsed = unsafe { parse_tokens_raw(ptr, len, version, encoding_locked, std::slice::from_raw_parts(ptr, len)) };
 +    for &(i, b) in restore {
 +        unsafe { *ptr.add(i) = b };
 +    }
-+    let source: &'a [u8] = source;
-+    (ParseResult { source, parser, node }, tokens)
++    parsed
 +}
 +
-+unsafe fn parse_tokens_raw(
-+    source: *const u8,
-+    len: usize,
-+    version: &str,
-+    encoding_locked: bool,
-+) -> (NonNull<pm_parser_t>, NonNull<pm_node_t>, Vec<Token>) {
-+    extern "C" {
-+        fn pm_token_type_name(token_type: ruby_prism_sys::pm_token_type_t) -> *const c_char;
++/// # Safety
++/// `source` is the buffer `ptr` points to, and stays alive and (but for `restore`) unchanged.
++unsafe fn parse_tokens_raw<'a>(ptr: *const u8, len: usize, version: &str, encoding_locked: bool, source: &'a [u8]) -> (ParseResult<'a>, Vec<Token>) {
++    /// prism's `pm_token_t`, which the bindings leave out.
++    #[repr(C)]
++    struct RawToken {
++        type_: std::ffi::c_uint,
++        start: *const u8,
++        end: *const u8,
 +    }
-+    unsafe extern "C" fn collect(data: *mut std::ffi::c_void, parser: *mut pm_parser_t, token: *mut ruby_prism_sys::pm_token_t) {
++    extern "C" {
++        fn pm_parser_lex_callback_set(parser: *mut pm_parser_t, callback: unsafe extern "C" fn(*mut pm_parser_t, *mut std::ffi::c_void, *mut std::ffi::c_void), data: *mut std::ffi::c_void);
++        fn pm_parser_lex_state(parser: *const pm_parser_t) -> std::ffi::c_int;
++        fn pm_token_type(token_type: std::ffi::c_uint) -> *const std::ffi::c_char;
++    }
++    unsafe extern "C" fn collect(parser: *mut pm_parser_t, token: *mut std::ffi::c_void, data: *mut std::ffi::c_void) {
 +        unsafe {
++            let token = token.cast::<RawToken>();
 +            let tokens = &mut *data.cast::<Vec<Token>>();
-+            let base = (*parser).start;
-+            let name = CStr::from_ptr(pm_token_type_name((*token).type_)).to_str().unwrap_or("");
++            let base = pm_parser_start(parser);
++            // The names are `PM_TOKEN_IDENTIFIER`; the lexer's callers know them without the prefix.
++            let name = CStr::from_ptr(pm_token_type((*token).type_)).to_str().unwrap_or("");
 +            tokens.push(Token {
-+                kind: name,
++                kind: name.strip_prefix("PM_TOKEN_").unwrap_or(name),
 +                start: (*token).start.offset_from(base) as usize,
 +                end: (*token).end.offset_from(base) as usize,
-+                state: (*parser).lex_state.try_into().unwrap_or(0), // an i32 enum under MSVC
++                state: u32::try_from(pm_parser_lex_state(parser)).unwrap_or(0),
 +            });
 +        }
 +    }
 +    unsafe {
-+        let mut options = MaybeUninit::<ruby_prism_sys::pm_options_t>::zeroed().assume_init();
-+        pm_options_version_set(&mut options, version.as_ptr().cast(), version.len());
-+        options.encoding_locked = encoding_locked;
-+        pm_options_partial_script_set(&mut options, true);
-+
-+        let uninit = Box::into_raw(Box::new(MaybeUninit::<pm_parser_t>::uninit()));
-+        pm_parser_init((*uninit).as_mut_ptr(), source, len, &options);
-+        let parser = (*uninit).assume_init_mut();
++        let options = version_options(version, encoding_locked);
++        let arena = pm_arena_new();
++        let parser = pm_parser_new(arena, ptr, len, options.0);
 +        let mut tokens: Box<Vec<Token>> = Box::default();
-+        let mut callback = Box::new(ruby_prism_sys::pm_lex_callback_t {
-+            data: std::ptr::from_mut::<Vec<Token>>(&mut tokens).cast(),
-+            callback: Some(collect),
-+        });
-+        parser.lex_callback = &mut *callback;
-+        let parser = NonNull::new_unchecked(parser);
-+
-+        let node = NonNull::new_unchecked(pm_parse(parser.as_ptr()));
-+        (*parser.as_ptr()).lex_callback = std::ptr::null_mut();
-+        pm_options_free(&mut options);
-+
-+        (parser, node, *tokens)
++        pm_parser_lex_callback_set(parser, collect, std::ptr::from_mut::<Vec<Token>>(&mut tokens).cast());
++        let node = NonNull::new_unchecked(pm_parse(parser));
++        // The tokens are collected: nothing may call back into the box once it moves.
++        pm_parser_lex_callback_set(parser, no_lex, std::ptr::null_mut());
++        let mut result = ParseResult::new(source, arena, parser, node);
++        result.owned_options = Some(options);
++        (result, *tokens)
 +    }
 +}
 +
++unsafe extern "C" fn no_lex(_: *mut pm_parser_t, _: *mut std::ffi::c_void, _: *mut std::ffi::c_void) {}
+ 
  #[cfg(test)]
  mod tests {
-     use super::parse;
+--- a/src/parse_result/mod.rs
++++ b/src/parse_result/mod.rs
+@@ -175,11 +175,13 @@
+     hidden_errors: Vec<*const pm_diagnostic_t>,
+     /// rbcop patch: nodes `add_numbered_parameters` made; the arena does not own them.
+     added_nodes: Vec<Box<ruby_prism_sys::pm_numbered_parameters_node_t>>,
++    /// rbcop patch: the options of `parse_with_version`, which the parser needs until it is freed.
++    pub(crate) owned_options: Option<crate::OwnedOptions>,
+ }
+ 
+ impl<'pr> ParseResult<'pr> {
+     pub(crate) const unsafe fn new(source: &'pr [u8], arena: *mut pm_arena_t, parser: *mut pm_parser_t, node: NonNull<pm_node_t>) -> Self {
+-        ParseResult { source, arena, parser, node, hidden_errors: Vec::new(), added_nodes: Vec::new() }
++        ParseResult { source, arena, parser, node, hidden_errors: Vec::new(), added_nodes: Vec::new(), owned_options: None }
+     }
+ 
+     /// Returns the source string that was parsed.

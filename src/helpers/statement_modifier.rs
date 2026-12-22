@@ -39,11 +39,11 @@ impl<'pr> Stmt<'pr> {
         let (kw, cond, stmts, closing) = match node {
             Node::WhileNode { .. } => {
                 let w = node.as_while_node().unwrap();
-                (w.keyword_loc(), w.predicate(), w.statements(), w.closing_loc())
+                (w.while_keyword_loc(), w.predicate(), w.statements(), w.end_keyword_loc())
             }
             Node::UntilNode { .. } => {
                 let w = node.as_until_node().unwrap();
-                (w.keyword_loc(), w.predicate(), w.statements(), w.closing_loc())
+                (w.until_keyword_loc(), w.predicate(), w.statements(), w.end_keyword_loc())
             }
             _ => return None,
         };

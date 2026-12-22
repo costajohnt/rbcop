@@ -5,7 +5,6 @@
 use crate::helpers::parser_tokens::{T_OP_ASGN, is_ruby_space, translated, within};
 use crate::source::{Source, Token};
 use ruby_prism::{Node, Visit};
-use ruby_prism_sys as sys;
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
@@ -14,20 +13,20 @@ use std::rc::Rc;
 pub fn assignment_or_comparison(t: &Token) -> bool {
     matches!(
         t.kind,
-        sys::PM_TOKEN_EQUAL
-            | sys::PM_TOKEN_EQUAL_EQUAL
-            | sys::PM_TOKEN_EQUAL_EQUAL_EQUAL
-            | sys::PM_TOKEN_BANG_EQUAL
-            | sys::PM_TOKEN_LESS_EQUAL
-            | sys::PM_TOKEN_GREATER_EQUAL
+        crate::token_kind::PM_TOKEN_EQUAL
+            | crate::token_kind::PM_TOKEN_EQUAL_EQUAL
+            | crate::token_kind::PM_TOKEN_EQUAL_EQUAL_EQUAL
+            | crate::token_kind::PM_TOKEN_BANG_EQUAL
+            | crate::token_kind::PM_TOKEN_LESS_EQUAL
+            | crate::token_kind::PM_TOKEN_GREATER_EQUAL
             | T_OP_ASGN
-            | sys::PM_TOKEN_LESS_LESS
+            | crate::token_kind::PM_TOKEN_LESS_LESS
     )
 }
 
 /// Token#equal_sign? (tEQL, tOP_ASGN).
 pub fn equal_sign(t: &Token) -> bool {
-    matches!(t.kind, sys::PM_TOKEN_EQUAL | T_OP_ASGN)
+    matches!(t.kind, crate::token_kind::PM_TOKEN_EQUAL | T_OP_ASGN)
 }
 
 /// A source range as the mixin sees it (start/end byte offsets).
@@ -237,7 +236,7 @@ impl<'s> Alignment<'_, 's> {
         if source.ends_with('=') && last_col == op_last_col {
             return true;
         }
-        ((source == "<<" && equal_sign(&op)) || (source.ends_with('=') && op.kind == sys::PM_TOKEN_LESS_LESS))
+        ((source == "<<" && equal_sign(&op)) || (source.ends_with('=') && op.kind == crate::token_kind::PM_TOKEN_LESS_LESS))
             && last_col == op_last_col
     }
 

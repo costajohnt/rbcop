@@ -89,8 +89,8 @@ fn low_precedence_body(body: &Node) -> bool {
         Node::AndNode { .. } => is_semantic(body.as_and_node().unwrap().operator_loc()),
         Node::OrNode { .. } => is_semantic(body.as_or_node().unwrap().operator_loc()),
         // while_post / until_post, or a modifier `while` / `until`
-        Node::WhileNode { .. } => body.as_while_node().unwrap().closing_loc().is_none(),
-        Node::UntilNode { .. } => body.as_until_node().unwrap().closing_loc().is_none(),
+        Node::WhileNode { .. } => body.as_while_node().unwrap().end_keyword_loc().is_none(),
+        Node::UntilNode { .. } => body.as_until_node().unwrap().end_keyword_loc().is_none(),
         Node::IfNode { .. } => {
             let i = body.as_if_node().unwrap();
             i.if_keyword_loc().is_some() && i.end_keyword_loc().is_none()

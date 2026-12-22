@@ -68,8 +68,8 @@ fn ambiguous_when_made_endless(node: &Node, ancestors: &[Node]) -> bool {
             i.if_keyword_loc().is_some_and(|k| k.as_slice() == b"if") && i.end_keyword_loc().is_none()
         }
         g @ Node::UnlessNode { .. } => g.as_unless_node().unwrap().end_keyword_loc().is_none(),
-        g @ Node::WhileNode { .. } => g.as_while_node().unwrap().closing_loc().is_none(),
-        g @ Node::UntilNode { .. } => g.as_until_node().unwrap().closing_loc().is_none(),
+        g @ Node::WhileNode { .. } => g.as_while_node().unwrap().end_keyword_loc().is_none(),
+        g @ Node::UntilNode { .. } => g.as_until_node().unwrap().end_keyword_loc().is_none(),
         _ => false,
     }
 }

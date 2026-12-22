@@ -17,7 +17,7 @@ impl Cop for RedundantBlockCall {
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let def = node.as_def_node().unwrap();
         // (def _ (args ... (blockarg $_)) $_), with a named block argument and a body.
-        let Some(name) = def.parameters().and_then(|p| p.block()).and_then(|b| b.name()) else { return };
+        let Some(name) = def.parameters().and_then(|p| p.block()).and_then(|b| b.as_block_parameter_node()).and_then(|b| b.name()) else { return };
         let Some(body) = def.body() else { return };
         let name = name.as_slice();
         // blockarg_assigned? / shadowed_block_argument?

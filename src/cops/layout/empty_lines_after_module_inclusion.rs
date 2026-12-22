@@ -27,11 +27,11 @@ fn allowed(node: &Node) -> bool {
     {
         body(u.statements())
     } else if let Some(w) = node.as_while_node()
-        && w.closing_loc().is_none()
+        && w.end_keyword_loc().is_none()
     {
         body(w.statements())
     } else if let Some(w) = node.as_until_node()
-        && w.closing_loc().is_none()
+        && w.end_keyword_loc().is_none()
     {
         body(w.statements())
     } else {

@@ -42,7 +42,7 @@ impl Cop for SpaceInsideHashLiteralBraces {
         // tokens.first.left_brace? (the hash's own `{`) && tokens.last.right_curly_brace?
         let hash_open = open.as_ref().filter(|o| o.as_slice() == b"{").map(|o| o.start_offset());
         let (Some(first), Some(last)) = (tokens.first(), tokens.last()) else { return };
-        if hash_open != Some(first.start) || last.kind != sys::PM_TOKEN_BRACE_RIGHT {
+        if hash_open != Some(first.start) || last.kind != crate::token_kind::PM_TOKEN_BRACE_RIGHT {
             return;
         }
         let style = cx.cfg.str("EnforcedStyle").unwrap_or("space").to_string();
@@ -55,10 +55,10 @@ impl Cop for SpaceInsideHashLiteralBraces {
         }
         for (t1, t2) in pairs {
             let Some(t2) = t2 else { continue };
-            if src.line_of(t1.start) < src.line_of(t2.start) || t2.kind == sys::PM_TOKEN_COMMENT {
+            if src.line_of(t1.start) < src.line_of(t2.start) || t2.kind == crate::token_kind::PM_TOKEN_COMMENT {
                 continue;
             }
-            let right_curly = t2.kind == sys::PM_TOKEN_BRACE_RIGHT;
+            let right_curly = t2.kind == crate::token_kind::PM_TOKEN_BRACE_RIGHT;
             let is_empty = left_brace(&t1) && right_curly;
             // ponytail: token types compared by Prism kind; a block's `{` vs a hash's `{` (tLCURLY vs
             // tLBRACE) never meet here.

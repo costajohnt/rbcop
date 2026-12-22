@@ -83,10 +83,10 @@ impl Cop for RedundantBegin {
             }
             kind::WHILE_NODE | kind::UNTIL_NODE => {
                 let (closing, post, body) = match node.as_while_node() {
-                    Some(w) => (w.closing_loc(), w.is_begin_modifier(), w.statements()),
+                    Some(w) => (w.end_keyword_loc(), w.is_begin_modifier(), w.statements()),
                     None => {
                         let u = node.as_until_node().unwrap();
-                        (u.closing_loc(), u.is_begin_modifier(), u.statements())
+                        (u.end_keyword_loc(), u.is_begin_modifier(), u.statements())
                     }
                 };
                 if closing.is_none() || post {
@@ -294,10 +294,10 @@ fn low_precedence_statement(node: &Node) -> bool {
         return modifier_if(node).is_some();
     }
     if let Some(w) = node.as_while_node() {
-        return w.closing_loc().is_none() && !w.is_begin_modifier();
+        return w.end_keyword_loc().is_none() && !w.is_begin_modifier();
     }
     if let Some(u) = node.as_until_node() {
-        return u.closing_loc().is_none() && !u.is_begin_modifier();
+        return u.end_keyword_loc().is_none() && !u.is_begin_modifier();
     }
     if let Some(c) = node.as_call_node() {
         return !is_csend(&c) && method_name(&c) == "!" && c.message_loc().is_some_and(|m| m.as_slice() == b"not");
@@ -336,5 +336,5 @@ fn modifier_if(node: &Node) -> Option<(usize, usize)> {
         return Some((kw.start_offset(), n.predicate().location().end_offset()));
     }
     let n = node.as_unless_node().filter(|u| u.end_keyword_loc().is_none())?;
-    Some((n.keyword_loc().start_offset(), n.predicate().location().end_offset()))
+    Some((n.unless_keyword_loc().start_offset(), n.predicate().location().end_offset()))
 }

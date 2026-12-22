@@ -71,7 +71,7 @@ fn on_if(cx: &mut Cx, node: &Node, ancestors: &[Node], base: Option<(usize, usiz
         None => {
             let keyword = |f: &Node| match f.as_if_node() {
                 Some(n) => lspan(n.if_keyword_loc().unwrap()),
-                None => lspan(f.as_unless_node().unwrap().keyword_loc()),
+                None => lspan(f.as_unless_node().unwrap().unless_keyword_loc()),
             };
             let found = if if_or_unless(node) {
                 Some(keyword(node))
@@ -163,13 +163,13 @@ impl Cop for ElseAlignment {
                 let c = node.as_case_node().unwrap();
                 let (Some(e), Some(last)) = (c.else_clause(), c.conditions().iter().last()) else { return };
                 let Some(w) = last.as_when_node() else { return };
-                check_alignment(cx, lspan(w.keyword_loc()), lspan(e.else_keyword_loc()));
+                check_alignment(cx, lspan(w.when_keyword_loc()), lspan(e.else_keyword_loc()));
             }
             kind::CASE_MATCH_NODE => {
                 let c = node.as_case_match_node().unwrap();
                 let (Some(e), Some(last)) = (c.else_clause(), c.conditions().iter().last()) else { return };
                 let Some(i) = last.as_in_node() else { return };
-                check_alignment(cx, lspan(i.in_loc()), lspan(e.else_keyword_loc()));
+                check_alignment(cx, lspan(i.in_keyword_loc()), lspan(e.else_keyword_loc()));
             }
             _ => {
                 // CheckAssignment (on_*asgn, on_send).

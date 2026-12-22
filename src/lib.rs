@@ -62,6 +62,8 @@ pub mod syntax;
 #[doc(hidden)]
 pub mod targets;
 #[doc(hidden)]
+pub mod token_kind;
+#[doc(hidden)]
 pub mod unified_diff;
 #[doc(hidden)]
 pub mod yaml;

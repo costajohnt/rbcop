@@ -37,7 +37,7 @@ fn if_parts<'pr>(n: &Node<'pr>) -> Option<If<'pr>> {
         body: u.statements(),
         has_else: u.else_clause().is_some(),
         ternary: false,
-        keyword: u.keyword_loc(),
+        keyword: u.unless_keyword_loc(),
         end_kw: u.end_keyword_loc(),
         inverse: "if",
     })

@@ -187,7 +187,7 @@ impl UselessTimes {
                     v.extend(p.posts().iter());
                     v.extend(p.keywords().iter());
                     v.extend(p.keyword_rest());
-                    v.extend(p.block().map(|x| x.as_node()));
+                    v.extend(p.block());
                 }
                 v.extend(bp.locals().iter());
                 v

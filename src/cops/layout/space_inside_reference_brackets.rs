@@ -11,15 +11,15 @@ pub struct SpaceInsideReferenceBrackets;
 struct State(Option<Vec<Token>>);
 
 fn left_ref(t: &Token) -> bool {
-    t.kind == sys::PM_TOKEN_BRACKET_LEFT
+    t.kind == crate::token_kind::PM_TOKEN_BRACKET_LEFT
 }
 
 fn left_bracket(t: &Token) -> bool {
-    matches!(t.kind, sys::PM_TOKEN_BRACKET_LEFT | sys::PM_TOKEN_BRACKET_LEFT_ARRAY)
+    matches!(t.kind, crate::token_kind::PM_TOKEN_BRACKET_LEFT | crate::token_kind::PM_TOKEN_BRACKET_LEFT_ARRAY)
 }
 
 fn right_bracket(t: &Token) -> bool {
-    t.kind == sys::PM_TOKEN_BRACKET_RIGHT
+    t.kind == crate::token_kind::PM_TOKEN_BRACKET_RIGHT
 }
 
 impl Cop for SpaceInsideReferenceBrackets {

@@ -84,7 +84,7 @@ fn branches<'pr>(src: &crate::source::Source, node: &Node<'pr>) -> Vec<Branch<'p
             let n = node.as_case_node().unwrap();
             for w in n.conditions().iter() {
                 let w = w.as_when_node().unwrap();
-                let start = w.keyword_loc().start_offset();
+                let start = w.when_keyword_loc().start_offset();
                 push(&mut out, w.statements(), (start, body_end(&w.statements(), start)), false);
             }
             if let Some(e) = n.else_clause() {
@@ -95,7 +95,7 @@ fn branches<'pr>(src: &crate::source::Source, node: &Node<'pr>) -> Vec<Branch<'p
             let n = node.as_case_match_node().unwrap();
             for i in n.conditions().iter() {
                 let i = i.as_in_node().unwrap();
-                let start = i.in_loc().start_offset();
+                let start = i.in_keyword_loc().start_offset();
                 push(&mut out, i.statements(), (start, body_end(&i.statements(), start)), false);
             }
             if let Some(e) = n.else_clause() {

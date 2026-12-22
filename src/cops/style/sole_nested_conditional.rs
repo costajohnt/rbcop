@@ -43,7 +43,7 @@ fn as_if<'pr>(node: &Node<'pr>) -> Option<If<'pr>> {
     let u = node.as_unless_node()?;
     Some(If {
         node: u.as_node(),
-        keyword: loc(u.keyword_loc()),
+        keyword: loc(u.unless_keyword_loc()),
         unless: true,
         condition: u.predicate(),
         body: u.statements(),

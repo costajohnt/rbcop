@@ -358,10 +358,10 @@ impl BlockAlignment {
         let mut depth = 0i64;
         for t in src.tokens().iter().filter(|t| t.start >= from && t.start < pos) {
             match t.kind {
-                sys::PM_TOKEN_PARENTHESIS_LEFT | sys::PM_TOKEN_BRACKET_LEFT | sys::PM_TOKEN_BRACKET_LEFT_ARRAY => {
+                crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT | crate::token_kind::PM_TOKEN_PARENTHESIS_LEFT_GROUPING | crate::token_kind::PM_TOKEN_BRACKET_LEFT | crate::token_kind::PM_TOKEN_BRACKET_LEFT_ARRAY => {
                     depth += 1
                 }
-                sys::PM_TOKEN_PARENTHESIS_RIGHT | sys::PM_TOKEN_BRACKET_RIGHT => depth -= 1,
+                crate::token_kind::PM_TOKEN_PARENTHESIS_RIGHT | crate::token_kind::PM_TOKEN_BRACKET_RIGHT => depth -= 1,
                 _ => {}
             }
         }

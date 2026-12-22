@@ -25,7 +25,7 @@ impl Cop for BlockGivenWithExplicitBlock {
         }
         // each_ancestor(:any_def).first
         let Some(def) = cx.ancestors.iter().rev().find_map(|a| a.as_def_node()) else { return };
-        let Some(block_arg) = def.parameters().and_then(|p| p.block()) else { return };
+        let Some(block_arg) = def.parameters().and_then(|p| p.block()).and_then(|b| b.as_block_parameter_node()) else { return };
         let Some(name) = block_arg.name() else { return };
         let name = String::from_utf8_lossy(name.as_slice()).into_owned();
         // reassigns_block_arg?: `(lvasgn %1 ...)` anywhere in the def.

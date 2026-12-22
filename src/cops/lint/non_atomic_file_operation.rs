@@ -144,7 +144,7 @@ impl Cop for NonAtomicFileOperation {
         }
         let (keyword, end_kw) = match (parent.as_if_node(), parent.as_unless_node()) {
             (Some(i), _) => (i.if_keyword_loc(), i.end_keyword_loc()),
-            (_, Some(u)) => (Some(u.keyword_loc()), u.end_keyword_loc()),
+            (_, Some(u)) => (Some(u.unless_keyword_loc()), u.end_keyword_loc()),
             _ => return,
         };
         let Some(keyword) = keyword else { return };

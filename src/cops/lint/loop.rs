@@ -15,10 +15,10 @@ impl Cop for Loop {
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let (post, kw, pred, stmts, cond_kw) = match node.as_while_node() {
-            Some(w) => (w.is_begin_modifier(), w.keyword_loc(), w.predicate(), w.statements(), "unless"),
+            Some(w) => (w.is_begin_modifier(), w.while_keyword_loc(), w.predicate(), w.statements(), "unless"),
             None => {
                 let u = node.as_until_node().unwrap();
-                (u.is_begin_modifier(), u.keyword_loc(), u.predicate(), u.statements(), "if")
+                (u.is_begin_modifier(), u.until_keyword_loc(), u.predicate(), u.statements(), "if")
             }
         };
         if !post {

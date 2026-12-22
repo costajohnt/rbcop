@@ -56,10 +56,10 @@ impl Cop for TrailingCommaInBlockArgs {
             let st = cx.state::<State>();
             let all = st.tokens.get_or_insert_with(|| helpers::parser_tokens::translated_sorted(src));
             let tokens = helpers::parser_tokens::within(all, start, end);
-            let mut pipes = tokens.iter().enumerate().filter(|(_, t)| t.kind == sys::PM_TOKEN_PIPE).map(|(i, _)| i);
+            let mut pipes = tokens.iter().enumerate().filter(|(_, t)| t.kind == crate::token_kind::PM_TOKEN_PIPE).map(|(i, _)| i);
             let (Some(b), Some(e)) = (pipes.next(), pipes.next()) else { return };
             let Some(last) = tokens[b + 1..e].last() else { return };
-            if last.kind != sys::PM_TOKEN_COMMA {
+            if last.kind != crate::token_kind::PM_TOKEN_COMMA {
                 return;
             }
             (last.start, last.end)

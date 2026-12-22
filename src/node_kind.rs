@@ -3,7 +3,7 @@
 
 use ruby_prism::Node;
 
-pub const COUNT: usize = 151;
+pub const COUNT: usize = 152;
 
 pub const ALIAS_GLOBAL_VARIABLE_NODE: usize = 0;
 pub const ALIAS_METHOD_NODE: usize = 1;
@@ -55,107 +55,108 @@ pub const ELSE_NODE: usize = 46;
 pub const EMBEDDED_STATEMENTS_NODE: usize = 47;
 pub const EMBEDDED_VARIABLE_NODE: usize = 48;
 pub const ENSURE_NODE: usize = 49;
-pub const FALSE_NODE: usize = 50;
-pub const FIND_PATTERN_NODE: usize = 51;
-pub const FLIP_FLOP_NODE: usize = 52;
-pub const FLOAT_NODE: usize = 53;
-pub const FOR_NODE: usize = 54;
-pub const FORWARDING_ARGUMENTS_NODE: usize = 55;
-pub const FORWARDING_PARAMETER_NODE: usize = 56;
-pub const FORWARDING_SUPER_NODE: usize = 57;
-pub const GLOBAL_VARIABLE_AND_WRITE_NODE: usize = 58;
-pub const GLOBAL_VARIABLE_OPERATOR_WRITE_NODE: usize = 59;
-pub const GLOBAL_VARIABLE_OR_WRITE_NODE: usize = 60;
-pub const GLOBAL_VARIABLE_READ_NODE: usize = 61;
-pub const GLOBAL_VARIABLE_TARGET_NODE: usize = 62;
-pub const GLOBAL_VARIABLE_WRITE_NODE: usize = 63;
-pub const HASH_NODE: usize = 64;
-pub const HASH_PATTERN_NODE: usize = 65;
-pub const IF_NODE: usize = 66;
-pub const IMAGINARY_NODE: usize = 67;
-pub const IMPLICIT_NODE: usize = 68;
-pub const IMPLICIT_REST_NODE: usize = 69;
-pub const IN_NODE: usize = 70;
-pub const INDEX_AND_WRITE_NODE: usize = 71;
-pub const INDEX_OPERATOR_WRITE_NODE: usize = 72;
-pub const INDEX_OR_WRITE_NODE: usize = 73;
-pub const INDEX_TARGET_NODE: usize = 74;
-pub const INSTANCE_VARIABLE_AND_WRITE_NODE: usize = 75;
-pub const INSTANCE_VARIABLE_OPERATOR_WRITE_NODE: usize = 76;
-pub const INSTANCE_VARIABLE_OR_WRITE_NODE: usize = 77;
-pub const INSTANCE_VARIABLE_READ_NODE: usize = 78;
-pub const INSTANCE_VARIABLE_TARGET_NODE: usize = 79;
-pub const INSTANCE_VARIABLE_WRITE_NODE: usize = 80;
-pub const INTEGER_NODE: usize = 81;
-pub const INTERPOLATED_MATCH_LAST_LINE_NODE: usize = 82;
-pub const INTERPOLATED_REGULAR_EXPRESSION_NODE: usize = 83;
-pub const INTERPOLATED_STRING_NODE: usize = 84;
-pub const INTERPOLATED_SYMBOL_NODE: usize = 85;
-pub const INTERPOLATED_X_STRING_NODE: usize = 86;
-pub const IT_LOCAL_VARIABLE_READ_NODE: usize = 87;
-pub const IT_PARAMETERS_NODE: usize = 88;
-pub const KEYWORD_HASH_NODE: usize = 89;
-pub const KEYWORD_REST_PARAMETER_NODE: usize = 90;
-pub const LAMBDA_NODE: usize = 91;
-pub const LOCAL_VARIABLE_AND_WRITE_NODE: usize = 92;
-pub const LOCAL_VARIABLE_OPERATOR_WRITE_NODE: usize = 93;
-pub const LOCAL_VARIABLE_OR_WRITE_NODE: usize = 94;
-pub const LOCAL_VARIABLE_READ_NODE: usize = 95;
-pub const LOCAL_VARIABLE_TARGET_NODE: usize = 96;
-pub const LOCAL_VARIABLE_WRITE_NODE: usize = 97;
-pub const MATCH_LAST_LINE_NODE: usize = 98;
-pub const MATCH_PREDICATE_NODE: usize = 99;
-pub const MATCH_REQUIRED_NODE: usize = 100;
-pub const MATCH_WRITE_NODE: usize = 101;
-pub const MISSING_NODE: usize = 102;
+pub const ERROR_RECOVERY_NODE: usize = 50;
+pub const FALSE_NODE: usize = 51;
+pub const FIND_PATTERN_NODE: usize = 52;
+pub const FLIP_FLOP_NODE: usize = 53;
+pub const FLOAT_NODE: usize = 54;
+pub const FOR_NODE: usize = 55;
+pub const FORWARDING_ARGUMENTS_NODE: usize = 56;
+pub const FORWARDING_PARAMETER_NODE: usize = 57;
+pub const FORWARDING_SUPER_NODE: usize = 58;
+pub const GLOBAL_VARIABLE_AND_WRITE_NODE: usize = 59;
+pub const GLOBAL_VARIABLE_OPERATOR_WRITE_NODE: usize = 60;
+pub const GLOBAL_VARIABLE_OR_WRITE_NODE: usize = 61;
+pub const GLOBAL_VARIABLE_READ_NODE: usize = 62;
+pub const GLOBAL_VARIABLE_TARGET_NODE: usize = 63;
+pub const GLOBAL_VARIABLE_WRITE_NODE: usize = 64;
+pub const HASH_NODE: usize = 65;
+pub const HASH_PATTERN_NODE: usize = 66;
+pub const IF_NODE: usize = 67;
+pub const IMAGINARY_NODE: usize = 68;
+pub const IMPLICIT_NODE: usize = 69;
+pub const IMPLICIT_REST_NODE: usize = 70;
+pub const IN_NODE: usize = 71;
+pub const INDEX_AND_WRITE_NODE: usize = 72;
+pub const INDEX_OPERATOR_WRITE_NODE: usize = 73;
+pub const INDEX_OR_WRITE_NODE: usize = 74;
+pub const INDEX_TARGET_NODE: usize = 75;
+pub const INSTANCE_VARIABLE_AND_WRITE_NODE: usize = 76;
+pub const INSTANCE_VARIABLE_OPERATOR_WRITE_NODE: usize = 77;
+pub const INSTANCE_VARIABLE_OR_WRITE_NODE: usize = 78;
+pub const INSTANCE_VARIABLE_READ_NODE: usize = 79;
+pub const INSTANCE_VARIABLE_TARGET_NODE: usize = 80;
+pub const INSTANCE_VARIABLE_WRITE_NODE: usize = 81;
+pub const INTEGER_NODE: usize = 82;
+pub const INTERPOLATED_MATCH_LAST_LINE_NODE: usize = 83;
+pub const INTERPOLATED_REGULAR_EXPRESSION_NODE: usize = 84;
+pub const INTERPOLATED_STRING_NODE: usize = 85;
+pub const INTERPOLATED_SYMBOL_NODE: usize = 86;
+pub const INTERPOLATED_X_STRING_NODE: usize = 87;
+pub const IT_LOCAL_VARIABLE_READ_NODE: usize = 88;
+pub const IT_PARAMETERS_NODE: usize = 89;
+pub const KEYWORD_HASH_NODE: usize = 90;
+pub const KEYWORD_REST_PARAMETER_NODE: usize = 91;
+pub const LAMBDA_NODE: usize = 92;
+pub const LOCAL_VARIABLE_AND_WRITE_NODE: usize = 93;
+pub const LOCAL_VARIABLE_OPERATOR_WRITE_NODE: usize = 94;
+pub const LOCAL_VARIABLE_OR_WRITE_NODE: usize = 95;
+pub const LOCAL_VARIABLE_READ_NODE: usize = 96;
+pub const LOCAL_VARIABLE_TARGET_NODE: usize = 97;
+pub const LOCAL_VARIABLE_WRITE_NODE: usize = 98;
+pub const MATCH_LAST_LINE_NODE: usize = 99;
+pub const MATCH_PREDICATE_NODE: usize = 100;
+pub const MATCH_REQUIRED_NODE: usize = 101;
+pub const MATCH_WRITE_NODE: usize = 102;
 pub const MODULE_NODE: usize = 103;
 pub const MULTI_TARGET_NODE: usize = 104;
 pub const MULTI_WRITE_NODE: usize = 105;
 pub const NEXT_NODE: usize = 106;
 pub const NIL_NODE: usize = 107;
-pub const NO_KEYWORDS_PARAMETER_NODE: usize = 108;
-pub const NUMBERED_PARAMETERS_NODE: usize = 109;
-pub const NUMBERED_REFERENCE_READ_NODE: usize = 110;
-pub const OPTIONAL_KEYWORD_PARAMETER_NODE: usize = 111;
-pub const OPTIONAL_PARAMETER_NODE: usize = 112;
-pub const OR_NODE: usize = 113;
-pub const PARAMETERS_NODE: usize = 114;
-pub const PARENTHESES_NODE: usize = 115;
-pub const PINNED_EXPRESSION_NODE: usize = 116;
-pub const PINNED_VARIABLE_NODE: usize = 117;
-pub const POST_EXECUTION_NODE: usize = 118;
-pub const PRE_EXECUTION_NODE: usize = 119;
-pub const PROGRAM_NODE: usize = 120;
-pub const RANGE_NODE: usize = 121;
-pub const RATIONAL_NODE: usize = 122;
-pub const REDO_NODE: usize = 123;
-pub const REGULAR_EXPRESSION_NODE: usize = 124;
-pub const REQUIRED_KEYWORD_PARAMETER_NODE: usize = 125;
-pub const REQUIRED_PARAMETER_NODE: usize = 126;
-pub const RESCUE_MODIFIER_NODE: usize = 127;
-pub const RESCUE_NODE: usize = 128;
-pub const REST_PARAMETER_NODE: usize = 129;
-pub const RETRY_NODE: usize = 130;
-pub const RETURN_NODE: usize = 131;
-pub const SELF_NODE: usize = 132;
-pub const SHAREABLE_CONSTANT_NODE: usize = 133;
-pub const SINGLETON_CLASS_NODE: usize = 134;
-pub const SOURCE_ENCODING_NODE: usize = 135;
-pub const SOURCE_FILE_NODE: usize = 136;
-pub const SOURCE_LINE_NODE: usize = 137;
-pub const SPLAT_NODE: usize = 138;
-pub const STATEMENTS_NODE: usize = 139;
-pub const STRING_NODE: usize = 140;
-pub const SUPER_NODE: usize = 141;
-pub const SYMBOL_NODE: usize = 142;
-pub const TRUE_NODE: usize = 143;
-pub const UNDEF_NODE: usize = 144;
-pub const UNLESS_NODE: usize = 145;
-pub const UNTIL_NODE: usize = 146;
-pub const WHEN_NODE: usize = 147;
-pub const WHILE_NODE: usize = 148;
-pub const X_STRING_NODE: usize = 149;
-pub const YIELD_NODE: usize = 150;
+pub const NO_BLOCK_PARAMETER_NODE: usize = 108;
+pub const NO_KEYWORDS_PARAMETER_NODE: usize = 109;
+pub const NUMBERED_PARAMETERS_NODE: usize = 110;
+pub const NUMBERED_REFERENCE_READ_NODE: usize = 111;
+pub const OPTIONAL_KEYWORD_PARAMETER_NODE: usize = 112;
+pub const OPTIONAL_PARAMETER_NODE: usize = 113;
+pub const OR_NODE: usize = 114;
+pub const PARAMETERS_NODE: usize = 115;
+pub const PARENTHESES_NODE: usize = 116;
+pub const PINNED_EXPRESSION_NODE: usize = 117;
+pub const PINNED_VARIABLE_NODE: usize = 118;
+pub const POST_EXECUTION_NODE: usize = 119;
+pub const PRE_EXECUTION_NODE: usize = 120;
+pub const PROGRAM_NODE: usize = 121;
+pub const RANGE_NODE: usize = 122;
+pub const RATIONAL_NODE: usize = 123;
+pub const REDO_NODE: usize = 124;
+pub const REGULAR_EXPRESSION_NODE: usize = 125;
+pub const REQUIRED_KEYWORD_PARAMETER_NODE: usize = 126;
+pub const REQUIRED_PARAMETER_NODE: usize = 127;
+pub const RESCUE_MODIFIER_NODE: usize = 128;
+pub const RESCUE_NODE: usize = 129;
+pub const REST_PARAMETER_NODE: usize = 130;
+pub const RETRY_NODE: usize = 131;
+pub const RETURN_NODE: usize = 132;
+pub const SELF_NODE: usize = 133;
+pub const SHAREABLE_CONSTANT_NODE: usize = 134;
+pub const SINGLETON_CLASS_NODE: usize = 135;
+pub const SOURCE_ENCODING_NODE: usize = 136;
+pub const SOURCE_FILE_NODE: usize = 137;
+pub const SOURCE_LINE_NODE: usize = 138;
+pub const SPLAT_NODE: usize = 139;
+pub const STATEMENTS_NODE: usize = 140;
+pub const STRING_NODE: usize = 141;
+pub const SUPER_NODE: usize = 142;
+pub const SYMBOL_NODE: usize = 143;
+pub const TRUE_NODE: usize = 144;
+pub const UNDEF_NODE: usize = 145;
+pub const UNLESS_NODE: usize = 146;
+pub const UNTIL_NODE: usize = 147;
+pub const WHEN_NODE: usize = 148;
+pub const WHILE_NODE: usize = 149;
+pub const X_STRING_NODE: usize = 150;
+pub const YIELD_NODE: usize = 151;
 
 pub fn of(node: &Node) -> usize {
     match node {
@@ -209,6 +210,7 @@ pub fn of(node: &Node) -> usize {
         Node::EmbeddedStatementsNode { .. } => EMBEDDED_STATEMENTS_NODE,
         Node::EmbeddedVariableNode { .. } => EMBEDDED_VARIABLE_NODE,
         Node::EnsureNode { .. } => ENSURE_NODE,
+        Node::ErrorRecoveryNode { .. } => ERROR_RECOVERY_NODE,
         Node::FalseNode { .. } => FALSE_NODE,
         Node::FindPatternNode { .. } => FIND_PATTERN_NODE,
         Node::FlipFlopNode { .. } => FLIP_FLOP_NODE,
@@ -261,12 +263,12 @@ pub fn of(node: &Node) -> usize {
         Node::MatchPredicateNode { .. } => MATCH_PREDICATE_NODE,
         Node::MatchRequiredNode { .. } => MATCH_REQUIRED_NODE,
         Node::MatchWriteNode { .. } => MATCH_WRITE_NODE,
-        Node::MissingNode { .. } => MISSING_NODE,
         Node::ModuleNode { .. } => MODULE_NODE,
         Node::MultiTargetNode { .. } => MULTI_TARGET_NODE,
         Node::MultiWriteNode { .. } => MULTI_WRITE_NODE,
         Node::NextNode { .. } => NEXT_NODE,
         Node::NilNode { .. } => NIL_NODE,
+        Node::NoBlockParameterNode { .. } => NO_BLOCK_PARAMETER_NODE,
         Node::NoKeywordsParameterNode { .. } => NO_KEYWORDS_PARAMETER_NODE,
         Node::NumberedParametersNode { .. } => NUMBERED_PARAMETERS_NODE,
         Node::NumberedReferenceReadNode { .. } => NUMBERED_REFERENCE_READ_NODE,
@@ -364,6 +366,7 @@ pub const NAMES: [&str; COUNT] = [
     "EmbeddedStatementsNode",
     "EmbeddedVariableNode",
     "EnsureNode",
+    "ErrorRecoveryNode",
     "FalseNode",
     "FindPatternNode",
     "FlipFlopNode",
@@ -416,12 +419,12 @@ pub const NAMES: [&str; COUNT] = [
     "MatchPredicateNode",
     "MatchRequiredNode",
     "MatchWriteNode",
-    "MissingNode",
     "ModuleNode",
     "MultiTargetNode",
     "MultiWriteNode",
     "NextNode",
     "NilNode",
+    "NoBlockParameterNode",
     "NoKeywordsParameterNode",
     "NumberedParametersNode",
     "NumberedReferenceReadNode",

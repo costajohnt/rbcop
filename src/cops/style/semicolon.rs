@@ -160,12 +160,12 @@ impl Cop for Semicolon {
             for t in &tokens {
                 lines.entry(src.line_of(t.start)).or_default().push(*t);
             }
-            let semi = |t: Option<&Token>| t.is_some_and(|t| t.kind == sys::PM_TOKEN_SEMICOLON);
+            let semi = |t: Option<&Token>| t.is_some_and(|t| t.kind == crate::token_kind::PM_TOKEN_SEMICOLON);
             let kind_at = |t: Option<&Token>, k: crate::source::TokenKind| t.is_some_and(|t| t.kind == k);
             let left_curly = |t: Option<&Token>| {
                 t.is_some_and(|t| {
-                    t.kind == sys::PM_TOKEN_LAMBDA_BEGIN
-                        || (t.kind == sys::PM_TOKEN_BRACE_LEFT && !facts.hash_braces.contains(&t.start))
+                    t.kind == crate::token_kind::PM_TOKEN_LAMBDA_BEGIN
+                        || (matches!(t.kind, crate::token_kind::PM_TOKEN_BRACE_LEFT | crate::token_kind::PM_TOKEN_BRACE_LEFT_ARGUMENT | crate::token_kind::PM_TOKEN_BRACE_LEFT_HASH) && !facts.hash_braces.contains(&t.start))
                 })
             };
             for toks in lines.values() {
@@ -178,13 +178,13 @@ impl Cop for Semicolon {
                     -1
                 } else if semi(at(0)) {
                     0
-                } else if kind_at(at(-2), sys::PM_TOKEN_BRACE_RIGHT) && semi(at(-3)) {
+                } else if kind_at(at(-2), crate::token_kind::PM_TOKEN_BRACE_RIGHT) && semi(at(-3)) {
                     -3
-                } else if (left_curly(at(1)) || kind_at(at(1), sys::PM_TOKEN_EMBEXPR_BEGIN)) && semi(at(2)) {
+                } else if (left_curly(at(1)) || kind_at(at(1), crate::token_kind::PM_TOKEN_EMBEXPR_BEGIN)) && semi(at(2)) {
                     2
-                } else if kind_at(at(2), sys::PM_TOKEN_LAMBDA_BEGIN) && semi(at(3)) {
+                } else if kind_at(at(2), crate::token_kind::PM_TOKEN_LAMBDA_BEGIN) && semi(at(3)) {
                     3
-                } else if kind_at(at(-3), sys::PM_TOKEN_EMBEXPR_END) && semi(at(-4)) {
+                } else if kind_at(at(-3), crate::token_kind::PM_TOKEN_EMBEXPR_END) && semi(at(-4)) {
                     -4
                 } else {
                     continue;
@@ -196,9 +196,9 @@ impl Cop for Semicolon {
                 let mut wrap: Option<(usize, usize)> = None;
                 let mut args: Option<Args> = None;
                 let tb = (before.start, before.end);
-                if matches!(before.kind, sys::PM_TOKEN_DOT_DOT | sys::PM_TOKEN_DOT_DOT_DOT) {
+                if matches!(before.kind, crate::token_kind::PM_TOKEN_DOT_DOT | crate::token_kind::PM_TOKEN_DOT_DOT_DOT) {
                     wrap = facts.ranges.iter().copied().find(|r| overlaps(*r, tb));
-                } else if before.kind == sys::PM_TOKEN_LABEL
+                } else if before.kind == crate::token_kind::PM_TOKEN_LABEL
                     && let Some(&(_, a)) = facts.pairs.iter().find(|p| overlaps(p.0, tb))
                 {
                     // `args_begin(call)` raises when the hash is not an argument of a call, super
@@ -238,7 +238,7 @@ impl Cop for Semicolon {
                 semis.extend(
                     tokens
                         .iter()
-                        .filter(|t| t.kind == sys::PM_TOKEN_SEMICOLON && src.line_of(t.start) == line)
+                        .filter(|t| t.kind == crate::token_kind::PM_TOKEN_SEMICOLON && src.line_of(t.start) == line)
                         .map(|t| t.start),
                 );
             }

@@ -235,7 +235,7 @@ fn param_names(node: &Node, out: &mut Vec<String>) {
             if let Some(r) = p.keyword_rest() {
                 param_names(&r, out);
             }
-            if let Some(n) = p.block().and_then(|b| b.name()) {
+            if let Some(n) = p.block().and_then(|b| b.as_block_parameter_node()).and_then(|b| b.name()) {
                 out.push(name(&n));
             }
         }
