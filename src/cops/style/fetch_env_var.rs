@@ -33,6 +33,7 @@ fn child_nodes(node: &Node) -> Vec<Range> {
             out.extend(send_args(&c).iter().map(range));
             out
         }
+        Node::MatchWriteNode { .. } => child_nodes(&node.as_match_write_node().unwrap().call().as_node()),
         Node::AndNode { .. } => {
             let a = node.as_and_node().unwrap();
             vec![range(&a.left()), range(&a.right())]
@@ -59,8 +60,13 @@ fn eq_list(src: &Source, a: &[Range], b: &[Range]) -> bool {
 
 const COMPARISON: &[&str] = &["==", "===", "!=", "<=", ">=", ">", "<"];
 
+/// `condition.send_type?`
+fn is_send(condition: &Node) -> bool {
+    plain_send(condition).is_some_and(|c| !crate::ast::is_match_with_lvasgn(&c))
+}
+
 fn used_in_condition(src: &Source, node: Range, children: &[Range], condition: &Node) -> bool {
-    if plain_send(condition).is_some() {
+    if is_send(condition) {
         let c = condition.as_call_node().unwrap();
         let name = method_name(&c);
         let cond_children = child_nodes(condition);
@@ -136,7 +142,7 @@ impl Cop for FetchEnvVar {
                 cond.filter(|_| !guard)
             });
             if let Some(condition) = if_node {
-                if plain_send(&condition).is_some() && eq_list(src, &child_nodes(&condition), &children) {
+                if is_send(&condition) && eq_list(src, &child_nodes(&condition), &children) {
                     return;
                 }
                 if used_in_condition(src, this, &children, &condition) {
