@@ -1,1 +1,1 @@
---only Lint/RedundantSafeNavigation,Layout/SingleLineBlockChain,Style/RedundantSelf,Lint/RedundantSplatExpansion
+--only Lint/RedundantSafeNavigation,Layout/SingleLineBlockChain,Style/RedundantSelf,Lint/RedundantSplatExpansion,Style/SafeNavigationChainLength,Style/SafeNavigation,Style/RedundantDoubleSplatHashBraces
