@@ -25,6 +25,7 @@ struct Ctx<'a> {
     code: &'a [bool],
     checked: &'a [Span],
     own: Vec<(i64, i64)>,
+    config_disabled: &'a [&'static str],
 }
 
 impl Ctx<'_> {
@@ -51,7 +52,10 @@ impl Ctx<'_> {
     }
     fn redundant_department(&self, cop: &str, r: &DirectiveRange) -> Option<String> {
         let dept = cop.split('/').next().unwrap_or("");
-        self.free(r, |c| c.starts_with(dept)).then(|| format!("{MARKER}{dept}"))
+        // An enabled cop of the department that rbcop cannot run may have offenses there (#905).
+        let redundant = self.free(r, |c| c.starts_with(dept))
+            && !crate::helpers::cop_registry::department_has_unrunnable(dept, self.config_disabled);
+        redundant.then(|| format!("{MARKER}{dept}"))
     }
 }
 
@@ -196,7 +200,7 @@ pub fn check(cx: &mut Cx, checked: &[Span]) {
     let facts = cx.facts;
     let cc = &facts.comment_config;
     let own = cc.ranges.get(NAME).map_or(vec![(0, 0)], |rs| rs.iter().map(|&(a, b, _)| (a, b)).collect());
-    let ctx = Ctx { src, code: &facts.code_lines, checked, own };
+    let ctx = Ctx { src, code: &facts.code_lines, checked, own, config_disabled: &facts.config_disabled };
 
     // comment index -> redundant cop names (a Set, insertion ordered)
     let mut redundant: Vec<(usize, Vec<String>)> = Vec::new();
