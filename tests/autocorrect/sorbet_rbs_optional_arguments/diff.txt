@@ -1,0 +1,75 @@
+a.rb:2:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:5:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:8:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:11:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:14:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:17:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:20:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:23:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:26:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:29:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:34:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:40:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:43:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+
+--- a/a.rb
++++ b/a.rb
+@@ -1,45 +1,42 @@
+ class A
+-  #: (?String? a) -> void
++  sig { params(a: ::T.nilable(String)).void }
+   def a(a = nil); end
+ 
+-  #: (?Integer a) -> void
++  sig { params(a: Integer).void }
+   def b(a = 1); end
+ 
+-  #: (?Integer) -> void
++  sig { params(a: Integer).void }
+   def c(a = 1); end
+ 
+-  #: (? Integer a, ?String b) -> void
++  sig { params(a: Integer, b: String).void }
+   def d(a = 1, b = ""); end
+ 
+-  #: (?a: Integer, ?b: String?) -> void
++  sig { params(a: Integer, b: ::T.nilable(String)).void }
+   def e(a: 1, b: nil); end
+ 
+-  #: (?Integer a, ?b: String, **untyped c) -> Integer
++  sig { params(a: Integer, b: String, c: ::T.untyped).returns(Integer) }
+   def f(a = 1, b: "", **c); end
+ 
+-  #: (Integer a, ?Integer b) ?{ (?Integer x) -> void } -> void
++  sig { params(a: Integer, b: Integer, block: ::T.nilable(::T.proc.params(x: Integer).void)).void }
+   def g(a, b = 1, &block); end
+ 
+-  #: (?^(?Integer) -> String a) -> void
++  sig { params(a: ::T.proc.params(arg0: Integer).returns(String)).void }
+   def h(a = nil); end
+ 
+-  #: (?(String | Symbol) name, ?Array[Integer] b) -> bool
++  sig { params(name: ::T.any(String, Symbol), b: ::T::Array[Integer]).returns(::T::Boolean) }
+   def i(name = :a, b = []); end
+ 
+-  #: -> (Bundler::StubSpecification | ::Gem::Specification)
++  sig { returns(::T.any(Bundler::StubSpecification, ::Gem::Specification)) }
+   def j
+     1
+   end
+ 
+-  #: (
+-  #|   ?String a,
+-  #|   ?b: Integer
+-  #| ) -> void
++  sig { params(a: String, b: Integer).void }
+   def k(a = "", b: 1); end
+ 
+-  #: (?String a, Integer b) -> void
++  sig { params(a: String, b: Integer).void }
+   def l(a = "", b); end
+ 
+-  #: [T] (?T a) -> T
++  sig { type_parameters(:T).params(a: ::T.type_parameter(:T)).returns(::T.type_parameter(:T)) }
+   def m(a = nil); end
+ end

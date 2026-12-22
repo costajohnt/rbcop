@@ -994,11 +994,19 @@ impl<'a> RbsParser<'a> {
         Ok(Type::Simple(name))
     }
 
+    /// At the `?` of an untyped function, `(?) -> T`, rather than of an optional argument, `(?T)`.
+    fn untyped_parameters(&mut self) -> bool {
+        let start = self.i;
+        let untyped = self.eat("?") && self.peek(")");
+        self.i = start;
+        untyped
+    }
+
     /// A parameter list `( ... )` (or none) and `-> type`; `proc` for `^`, no block allowed.
     fn function(&mut self, proc: bool) -> R<Function> {
         let mut f = Function::default();
         if self.eat("(") {
-            if self.eat("?") {
+            if self.untyped_parameters() {
                 return Err(true);
             }
             if !self.eat(")") {
@@ -1127,7 +1135,7 @@ fn parse_method_type(s: &str) -> R<MethodType> {
     p.vars = type_params.clone();
     let mut function = Function::default();
     if p.eat("(") {
-        if p.eat("?") {
+        if p.untyped_parameters() {
             return Err(true);
         }
         if !p.eat(")") {
