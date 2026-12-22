@@ -15,13 +15,31 @@ struct Ends(Vec<usize>);
 impl<'pr> Visit<'pr> for Ends {
     fn visit_branch_node_enter(&mut self, node: Node<'pr>) {
         self.0.push(node.location().end_offset());
+        self.0.extend(block_call_end(&node));
     }
     fn visit_leaf_node_enter(&mut self, node: Node<'pr>) {
         self.0.push(node.location().end_offset());
     }
 }
 
-/// Every Prism node's end offset under `root`, sorted (the input `documentation_comment` expects).
+/// Where the call of a literal block ends (`foo` in `foo do # note`): a node of its own in parser,
+/// which a comment on the opening line decorates.
+pub fn block_call_end(node: &Node) -> Option<usize> {
+    let literal = |b: Option<Node>| b.is_some_and(|b| b.as_block_node().is_some());
+    if let Some(c) = node.as_call_node() {
+        return literal(c.block()).then(|| send_range(&c).1);
+    }
+    if let Some(s) = node.as_super_node() {
+        let end = s.rparen_loc().or(s.arguments().map(|a| a.location())).unwrap_or(s.keyword_loc());
+        return literal(s.block()).then(|| end.end_offset());
+    }
+    if let Some(s) = node.as_forwarding_super_node() {
+        return s.block().map(|_| s.location().start_offset() + "super".len());
+    }
+    node.as_lambda_node().map(|l| l.operator_loc().end_offset())
+}
+
+/// Every Prism node's end offset under `root`, with those of `block_call_end`, sorted (the input `documentation_comment` expects).
 pub fn node_ends(root: &Node) -> Vec<usize> {
     let mut v = Ends::default();
     v.visit(root);
