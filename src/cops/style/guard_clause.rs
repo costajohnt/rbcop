@@ -96,8 +96,18 @@ fn body_statements<'pr>(body: Option<Node<'pr>>) -> Option<Vec<Node<'pr>>> {
 
 #[derive(Default)]
 struct Lvars {
+    /// Parser `lvasgn` names: not pattern variables (`match_var`) or named captures.
     asgn: HashSet<Vec<u8>>,
     reads: HashSet<Vec<u8>>,
+    in_pattern: bool,
+}
+
+impl Lvars {
+    fn visit_pattern(&mut self, pattern: &Node) {
+        let outer = std::mem::replace(&mut self.in_pattern, true);
+        self.visit(pattern);
+        self.in_pattern = outer;
+    }
 }
 
 impl<'pr> Visit<'pr> for Lvars {
@@ -106,7 +116,26 @@ impl<'pr> Visit<'pr> for Lvars {
         ruby_prism::visit_local_variable_write_node(self, n);
     }
     fn visit_local_variable_target_node(&mut self, n: &ruby_prism::LocalVariableTargetNode<'pr>) {
-        self.asgn.insert(n.name().as_slice().to_vec());
+        if !self.in_pattern {
+            self.asgn.insert(n.name().as_slice().to_vec());
+        }
+    }
+    fn visit_match_write_node(&mut self, n: &ruby_prism::MatchWriteNode<'pr>) {
+        self.visit_call_node(&n.call());
+    }
+    fn visit_match_predicate_node(&mut self, n: &ruby_prism::MatchPredicateNode<'pr>) {
+        self.visit(&n.value());
+        self.visit_pattern(&n.pattern());
+    }
+    fn visit_match_required_node(&mut self, n: &ruby_prism::MatchRequiredNode<'pr>) {
+        self.visit(&n.value());
+        self.visit_pattern(&n.pattern());
+    }
+    fn visit_in_node(&mut self, n: &ruby_prism::InNode<'pr>) {
+        self.visit_pattern(&n.pattern());
+        if let Some(s) = n.statements() {
+            self.visit_statements_node(&s);
+        }
     }
     fn visit_local_variable_operator_write_node(&mut self, n: &ruby_prism::LocalVariableOperatorWriteNode<'pr>) {
         self.asgn.insert(n.name().as_slice().to_vec());

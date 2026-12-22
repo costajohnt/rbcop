@@ -86,6 +86,14 @@ pub fn is_csend(call: &CallNode) -> bool {
     call.call_operator_loc().is_some_and(|l| l.as_slice() == b"&.")
 }
 
+/// `/re/ =~ x` with a static regexp: parser `match_with_lvasgn`, not a `send`. (Prism wraps the call
+/// in a MatchWriteNode when the regexp has named captures.)
+pub fn is_match_with_lvasgn(call: &CallNode) -> bool {
+    call.name().as_slice() == b"=~"
+        && call.call_operator_loc().is_none()
+        && call.receiver().is_some_and(|r| r.as_regular_expression_node().is_some())
+}
+
 /// rubocop-ast ENUMERATOR_METHODS.
 #[rustfmt::skip]
 const ENUMERATOR_METHODS: &[&str] = &[

@@ -132,6 +132,9 @@ impl<'pr> Visit<'pr> for Walk {
         if node.block().is_some_and(|b| b.as_block_node().is_some()) {
             return;
         }
+        if crate::ast::is_match_with_lvasgn(node) {
+            return ruby_prism::visit_call_node(self, node);
+        }
         if !assignment_method(node.name().as_slice()) {
             return;
         }

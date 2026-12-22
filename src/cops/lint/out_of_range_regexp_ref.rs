@@ -61,6 +61,17 @@ impl Walk {
         }
     }
 
+    /// parser `match_with_lvasgn`: checked before its children, and no send, so no after_send.
+    fn match_with_lvasgn(&mut self, call: &CallNode) {
+        if let Some(r) = call.receiver() {
+            self.check_regexp(&r);
+            self.visit(&r);
+        }
+        if let Some(a) = call.arguments() {
+            self.visit_arguments_node(&a);
+        }
+    }
+
     fn visit_index_write(&mut self, receiver: Option<Node<'_>>, args: Option<ruby_prism::ArgumentsNode<'_>>) {
         if let Some(r) = &receiver {
             self.visit(r);
@@ -75,6 +86,9 @@ impl Walk {
 
 impl<'pr> Visit<'pr> for Walk {
     fn visit_call_node(&mut self, node: &CallNode<'pr>) {
+        if crate::ast::is_match_with_lvasgn(node) {
+            return self.match_with_lvasgn(node);
+        }
         if let Some(r) = node.receiver() {
             self.visit(&r);
         }
@@ -106,16 +120,8 @@ impl<'pr> Visit<'pr> for Walk {
         self.visit(&node.value());
     }
 
-    /// parser `match_with_lvasgn`: no send, so no after_send.
     fn visit_match_write_node(&mut self, node: &ruby_prism::MatchWriteNode<'pr>) {
-        let call = node.call();
-        if let Some(r) = call.receiver() {
-            self.check_regexp(&r);
-            self.visit(&r);
-        }
-        if let Some(a) = call.arguments() {
-            self.visit_arguments_node(&a);
-        }
+        self.match_with_lvasgn(&node.call());
     }
 
     fn visit_when_node(&mut self, node: &ruby_prism::WhenNode<'pr>) {

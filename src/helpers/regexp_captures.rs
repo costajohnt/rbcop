@@ -74,6 +74,8 @@ fn scan(s: &[u8], extended: bool) -> (Vec<&[u8]>, usize) {
                                 i += 1;
                             }
                         }
+                        // `(?(<a>)b|c)`, `(?(1)b|c)`: the condition is no group.
+                        (Some(b'('), _) => i += s[i..].iter().position(|&b| b == b')').unwrap_or(0),
                         _ => {}
                     }
                 }

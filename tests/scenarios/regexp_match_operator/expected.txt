@@ -1,0 +1,34 @@
+assignment.rb:1:16: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+assignment.rb:2:20: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+assignment.rb:3:25: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+assignment.rb:7:17: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+captures.rb:3:1: W: Lint/MixedRegexpCaptureTypes: Do not mix named captures and numbered captures in a Regexp literal.
+captures.rb:5:1: W: Lint/MixedRegexpCaptureTypes: Do not mix named captures and numbered captures in a Regexp literal.
+fetch_env_var.rb:10:15: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+fetch_env_var.rb:11:18: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+fetch_env_var.rb:14:3: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('Q', nil)` instead of `ENV['Q']`.
+fetch_env_var.rb:17:17: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+fetch_env_var.rb:18:10: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+fetch_env_var.rb:4:6: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+fetch_env_var.rb:5:17: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+fetch_env_var.rb:6:12: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+fetch_env_var.rb:7:8: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+fetch_env_var.rb:9:16: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+guard_clause.rb:14:10: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+guard_clause.rb:20:3: C: [Correctable] Style/GuardClause: Use a guard clause (`return unless line in { sp: }`) instead of wrapping the code inside a conditional expression.
+guard_clause.rb:26:13: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+guard_clause.rb:2:3: C: [Correctable] Style/GuardClause: Use a guard clause (`return unless /(?<sp>a)/ =~ line`) instead of wrapping the code inside a conditional expression.
+guard_clause.rb:32:23: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+guard_clause.rb:38:33: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+guard_clause.rb:38:3: C: [Correctable] Style/GuardClause: Use a guard clause (`return unless (case line; in [sp] then x = sp end)`) instead of wrapping the code inside a conditional expression.
+guard_clause.rb:44:10: W: Lint/AssignmentInCondition: Use `==` if you meant to do a comparison or move the assignment up out of the condition.
+guard_clause.rb:8:3: C: [Correctable] Style/GuardClause: Use a guard clause (`return unless %r<(?<sp>a)> =~ line`) instead of wrapping the code inside a conditional expression.
+out_of_range.rb:11:8: C: [Correctable] Style/FetchEnvVar: Use `ENV.fetch('P', nil)` instead of `ENV['P']`.
+out_of_range.rb:12:13: W: Lint/OutOfRangeRegexpRef: $2 is out of range (1 regexp capture group detected).
+out_of_range.rb:13:27: W: Lint/OutOfRangeRegexpRef: $1 is out of range (no regexp capture groups detected).
+out_of_range.rb:15:26: W: Lint/OutOfRangeRegexpRef: $2 is out of range (1 regexp capture group detected).
+out_of_range.rb:16:39: W: Lint/OutOfRangeRegexpRef: $3 is out of range (2 regexp capture groups detected).
+out_of_range.rb:3:23: W: Lint/OutOfRangeRegexpRef: $1 is out of range (no regexp capture groups detected).
+out_of_range.rb:5:12: W: Lint/OutOfRangeRegexpRef: $2 is out of range (1 regexp capture group detected).
+out_of_range.rb:6:3: W: Lint/OutOfRangeRegexpRef: $2 is out of range (1 regexp capture group detected).
+out_of_range.rb:9:21: W: Lint/OutOfRangeRegexpRef: $1 is out of range (no regexp capture groups detected).
