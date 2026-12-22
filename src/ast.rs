@@ -51,6 +51,36 @@ pub fn send_range(call: &CallNode) -> (usize, usize) {
     (loc.start_offset(), end)
 }
 
+/// An attribute call that is written to: the parser `send`/`csend` inside `a.b += 1` and `a.b ||= 1`,
+/// and `a.b` as a target (`rescue => a.b`, `for a.b in c`, `a.b, d = e`).
+pub struct WrittenCall<'pr> {
+    pub receiver: Option<Node<'pr>>,
+    pub dot: Option<ruby_prism::Location<'pr>>,
+    pub selector: Option<ruby_prism::Location<'pr>>,
+    pub csend: bool,
+}
+
+pub fn written_call<'pr>(node: &Node<'pr>) -> Option<WrittenCall<'pr>> {
+    macro_rules! write {
+        ($n:expr) => {{
+            let n = $n;
+            (n.receiver(), n.call_operator_loc(), n.message_loc())
+        }};
+    }
+    let (receiver, dot, selector) = match node {
+        Node::CallOperatorWriteNode { .. } => write!(node.as_call_operator_write_node()?),
+        Node::CallOrWriteNode { .. } => write!(node.as_call_or_write_node()?),
+        Node::CallAndWriteNode { .. } => write!(node.as_call_and_write_node()?),
+        Node::CallTargetNode { .. } => {
+            let n = node.as_call_target_node()?;
+            (Some(n.receiver()), Some(n.call_operator_loc()), Some(n.message_loc()))
+        }
+        _ => return None,
+    };
+    let csend = dot.as_ref().is_some_and(|d| d.as_slice() == b"&.");
+    Some(WrittenCall { receiver, dot, selector, csend })
+}
+
 /// `foo&.bar` (parser `csend`).
 pub fn is_csend(call: &CallNode) -> bool {
     call.call_operator_loc().is_some_and(|l| l.as_slice() == b"&.")
