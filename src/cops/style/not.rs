@@ -1,3 +1,4 @@
+use crate::ast::is_match_with_lvasgn;
 use crate::helpers::node_types::{is_assignment, is_binary_operation, is_unary_operation};
 use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
 use crate::prelude::*;
@@ -41,6 +42,12 @@ impl Cop for Not {
             || child_call.as_ref().is_some_and(|c| is_binary_operation(c) || (is_unary_operation(c) && method_name(c) == "~"))
             || child.as_if_node().is_some_and(|i| i.if_keyword_loc().is_none())
             || is_assignment(&child);
+        // `not /re/ =~ x` is `not (match_with_lvasgn ...)`: RuboCop writes `!/re/ =~ x`, which negates
+        // the regexp. Deliberate difference (#899): keep the match in parentheses, unless the `not`
+        // has its own.
+        let regexp_match =
+            child.as_match_write_node().is_some() || child_call.as_ref().is_some_and(is_match_with_lvasgn);
+        let parens = if regexp_match { call.opening_loc().is_none() } else { parens };
         let node_end = send_range(&call).1;
         cx.add_fix(s, e, "Use `!` instead of `not`.", |c| {
             if let Some((a, b, op)) = opposite {

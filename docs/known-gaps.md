@@ -248,6 +248,10 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   corrected as usual; once it is, the argument is no longer reported (its parent's receiver is not
   `.all` any more), so under `-a`/`-A` rbcop reports only offenses that remain. Fixture:
   tests/autocorrect/rails_all_argument (RuboCop's output in `rubocop-output/`).
+- Style/Not keeps a match with a regexp literal on the left in parentheses: `not /a/ =~ x` becomes
+  `!(/a/ =~ x)`. RuboCop writes `!/a/ =~ x`, which negates the regexp instead of the match (it adds
+  parentheses only for a `send`, and parser has `match_with_lvasgn` there). Offenses are the same.
+  Fixture: tests/autocorrect/not_regexp_match (RuboCop's output in `rubocop-output/`).
 - rubocop-minitest corrections were checked against the same rule: none splices string or symbol
   content into new source (they move the source of whole arguments and receivers, and write method
   names and operators, which are identifiers), so none is withheld.
