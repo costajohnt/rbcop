@@ -1,4 +1,3 @@
-use crate::helpers::parser_tokens::T_STRING;
 use crate::helpers::preceding_following_alignment::{Alignment, Data, Range, assignment_or_comparison};
 use crate::prelude::*;
 use ruby_prism::Visit;
@@ -173,11 +172,13 @@ impl Run<'_, '_> {
     }
 }
 
-/// Token#text starts with `#` (comments, `#{`, string content starting with `#`).
+/// Token#text starts with `#`: comments, `#{`, string content, and a string or character literal in
+/// one token, whose text is its value (`"\#a"`, `?#`, #896).
 fn text_starts_with_hash(src: &Source, t: &Token) -> bool {
     let s = src.slice(t.start, t.end);
-    if t.kind == T_STRING && (s.starts_with('\'') || s.starts_with('"')) {
-        return s[1..].starts_with('#');
+    if s.starts_with(['\'', '"', '?']) {
+        let string = src.node_at((t.start, t.end)).and_then(|n| n.as_string_node());
+        return string.is_some_and(|n| n.unescaped().starts_with(b"#"));
     }
     s.starts_with('#')
 }
@@ -287,14 +288,14 @@ impl Cop for ExtraSpacing {
                 });
                 continue;
             }
-            if allow_comments && text_starts_with_hash(src, t2) {
-                continue;
-            }
             if src.line_of(t1.start) != src.line_of(t2.start) {
                 continue;
             }
             let (start, end) = (t1.end, t2.start.wrapping_sub(1));
             if t2.start == 0 || end <= start {
+                continue;
+            }
+            if allow_comments && text_starts_with_hash(src, t2) {
                 continue;
             }
             if allow_alignment && run.aligned_tok(t1, t2) {

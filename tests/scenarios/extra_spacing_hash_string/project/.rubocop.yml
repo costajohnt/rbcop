@@ -1,0 +1,10 @@
+# Token#text of a string literal is its value, so AllowBeforeTrailingComments also allows space
+# before a string that starts with a hash sign (#896).
+AllCops:
+  DisabledByDefault: true
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Layout/ExtraSpacing:
+  Enabled: true
+  AllowForAlignment: false
+  AllowBeforeTrailingComments: true
