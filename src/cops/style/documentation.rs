@@ -1,4 +1,4 @@
-use crate::helpers::documentation_comment::{comments_taken_by_ancestor, documentation_comment, enclosing_start};
+use crate::helpers::documentation_comment::{block_call_end, comments_taken_by_ancestor, documentation_comment, enclosing_start};
 use crate::helpers::comment_association::leading;
 use crate::helpers::node_types::range;
 use crate::helpers::parser_parent::parser_parent_index;
@@ -14,13 +14,16 @@ static NODOC: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^#(?-u:\s)*:no
 // `"\s+all\s*$"` is a double-quoted Ruby string there: its `\s` is a literal space.
 static NODOC_ALL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^#(?-u:\s)*:nodoc: +all *$").unwrap());
 
-/// Every Prism node range in the file, sorted by end (for comment-association frontiers).
+/// Every Prism node range in the file, with those of `block_call_end`, sorted by end (for
+/// comment-association frontiers).
 #[derive(Default)]
 struct Ranges(Vec<(usize, usize)>);
 
 impl<'pr> Visit<'pr> for Ranges {
     fn visit_branch_node_enter(&mut self, node: Node<'pr>) {
-        self.0.push((node.location().start_offset(), node.location().end_offset()));
+        let start = node.location().start_offset();
+        self.0.push((start, node.location().end_offset()));
+        self.0.extend(block_call_end(&node).map(|end| (start, end)));
     }
     fn visit_leaf_node_enter(&mut self, node: Node<'pr>) {
         self.0.push((node.location().start_offset(), node.location().end_offset()));

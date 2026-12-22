@@ -52,3 +52,19 @@ end
 foo[1] do # note
   def r = 1
 end
+foo do # :nodoc: all
+  class Hidden
+    def s = 1
+  end
+end
+foo do # :nodoc:
+  class Shown
+    def t = 1
+  end
+end
+bar(1) { # note
+  # Documented.
+  class Qux
+    def u = 1
+  end
+}

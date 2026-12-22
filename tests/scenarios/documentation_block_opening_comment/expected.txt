@@ -23,6 +23,10 @@ b.rb:44:3: C: Style/DocumentationMethod: Missing method documentation comment.
 b.rb:47:3: C: Style/DocumentationMethod: Missing method documentation comment.
 b.rb:50:3: C: Style/DocumentationMethod: Missing method documentation comment.
 b.rb:53:3: C: Style/DocumentationMethod: Missing method documentation comment.
+b.rb:57:5: C: Style/DocumentationMethod: Missing method documentation comment.
 b.rb:5:3: C: Style/DocumentationMethod: Missing method documentation comment.
+b.rb:61:3: C: Style/Documentation: Missing top-level documentation comment for `class Shown`.
+b.rb:62:5: C: Style/DocumentationMethod: Missing method documentation comment.
+b.rb:68:5: C: Style/DocumentationMethod: Missing method documentation comment.
 b.rb:7:1: C: Style/DocumentationMethod: Missing method documentation comment.
 b.rb:9:5: C: Style/DocumentationMethod: Missing method documentation comment.

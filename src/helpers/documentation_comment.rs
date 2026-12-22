@@ -24,7 +24,7 @@ impl<'pr> Visit<'pr> for Ends {
 
 /// Where the call of a literal block ends (`foo` in `foo do # note`): a node of its own in parser,
 /// which a comment on the opening line decorates.
-fn block_call_end(node: &Node) -> Option<usize> {
+pub fn block_call_end(node: &Node) -> Option<usize> {
     let literal = |b: Option<Node>| b.is_some_and(|b| b.as_block_node().is_some());
     if let Some(c) = node.as_call_node() {
         return literal(c.block()).then(|| send_range(&c).1);
