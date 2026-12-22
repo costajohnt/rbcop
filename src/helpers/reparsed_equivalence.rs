@@ -434,12 +434,10 @@ impl<'pr> Visit<'pr> for Ser<'_> {
             Node::StatementsNode { .. } => Frame::Pass,
             Node::ParenthesesNode { .. } => {
                 let p = node.as_parentheses_node().unwrap();
-                if p.body().is_none() {
-                    Frame::Open(k)
-                } else if is_sequence(&p) && self.last() != Some(Frame::Stmts) {
+                // One statement is unwrapped, and a sequence spliced into an enclosing one.
+                if p.body().is_none() || (is_sequence(&p) && self.last() != Some(Frame::Stmts)) {
                     Frame::Open(k)
                 } else {
-                    // One statement, or spliced into an enclosing statement list.
                     Frame::Inline
                 }
             }

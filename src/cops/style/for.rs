@@ -166,14 +166,7 @@ impl Cop for For {
         if (vars.len() == 1 && vars[0].as_rest_parameter_node().is_some()) || !plain_args(&vars) {
             return;
         }
-        // rescue_or_ensure_body?: `a rescue b` alone is a parser `rescue` too.
-        let rescue_modifier = |b: &Node| {
-            b.as_statements_node()
-                .is_some_and(|s| s.body().len() == 1 && s.body().iter().all(|n| n.as_rescue_modifier_node().is_some()))
-        };
-        if block.body().is_some_and(|b| {
-            b.as_begin_node().is_some_and(|b| b.begin_keyword_loc().is_none()) || rescue_modifier(&b)
-        }) {
+        if block.body().is_some_and(|b| helpers::node_types::rescue_or_ensure_body(&b)) {
             return;
         }
         // do_end_block_in_collection?
