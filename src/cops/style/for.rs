@@ -166,7 +166,7 @@ impl Cop for For {
         if (vars.len() == 1 && vars[0].as_rest_parameter_node().is_some()) || !plain_args(&vars) {
             return;
         }
-        if block.body().is_some_and(|b| b.as_begin_node().is_some_and(|b| b.begin_keyword_loc().is_none())) {
+        if block.body().is_some_and(|b| helpers::node_types::rescue_or_ensure_body(&b)) {
             return;
         }
         // do_end_block_in_collection?

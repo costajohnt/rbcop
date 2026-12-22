@@ -54,6 +54,13 @@ impl Cop for SpaceInsideArrayLiteralBrackets {
         {
             return;
         }
+        // `in [a,]` is parser's `array_pattern_with_tail`, which has no hook.
+        if node
+            .as_array_pattern_node()
+            .is_some_and(|a| a.rest().is_some_and(|r| r.as_implicit_rest_node().is_some()))
+        {
+            return;
+        }
         // find_node_with_brackets: the nearest const_pattern ancestor (a Prism pattern with a constant).
         // `Const[...]` is one Prism node standing for both.
         let loc = if pattern_constant(node) {

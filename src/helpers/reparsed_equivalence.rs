@@ -399,6 +399,14 @@ impl Ser<'_> {
     }
 }
 
+/// Parentheses that hold several statements, their own or those of the parentheses that are their
+/// only statement: `((a; b))` normalizes to `(a; b)`.
+fn is_sequence(p: &ruby_prism::ParenthesesNode) -> bool {
+    let Some(s) = p.body().and_then(|b| b.as_statements_node()) else { return false };
+    s.body().len() > 1
+        || s.body().iter().next().and_then(|n| n.as_parentheses_node()).is_some_and(|inner| is_sequence(&inner))
+}
+
 impl<'pr> Visit<'pr> for Ser<'_> {
     fn visit_branch_node_enter(&mut self, node: Node<'pr>) {
         if self.suppress > 0 {
@@ -426,15 +434,11 @@ impl<'pr> Visit<'pr> for Ser<'_> {
             Node::StatementsNode { .. } => Frame::Pass,
             Node::ParenthesesNode { .. } => {
                 let p = node.as_parentheses_node().unwrap();
-                match p.body() {
-                    None => Frame::Open(k),
-                    Some(b) => match b.as_statements_node() {
-                        Some(s) if s.body().len() > 1 => {
-                            // Spliced into an enclosing statement list.
-                            if self.last() == Some(Frame::Stmts) { Frame::Inline } else { Frame::Open(k) }
-                        }
-                        _ => Frame::Inline,
-                    },
+                // One statement is unwrapped, and a sequence spliced into an enclosing one.
+                if p.body().is_none() || (is_sequence(&p) && self.last() != Some(Frame::Stmts)) {
+                    Frame::Open(k)
+                } else {
+                    Frame::Inline
                 }
             }
             Node::AndNode { .. } | Node::OrNode { .. } if self.emitted_parent() == Some(k) => Frame::Inline,

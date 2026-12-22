@@ -1,4 +1,4 @@
-use crate::helpers::node_types::range;
+use crate::helpers::node_types::{range, rescue_or_ensure_body};
 use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
 use crate::prelude::*;
 use crate::source::Source;
@@ -49,7 +49,12 @@ fn block_args(b: &BlockNode) -> Option<Option<R>> {
         None => Some(None),
         Some(p) => p.as_block_parameters_node().map(|bp| match bp.parameters() {
             None if bp.locals().iter().next().is_none() => None,
-            _ => Some(range(&p)),
+            // `|a,|` is the same `args` node as `|a|`: compare up to the comma or the closing `|`.
+            params => {
+                let tail = params.and_then(|n| n.rest()).filter(|r| r.as_implicit_rest_node().is_some());
+                let end = tail.map(|t| t.location()).or_else(|| bp.closing_loc());
+                Some((range(&p).0, end.map_or(range(&p).1, |l| l.start_offset())))
+            }
         }),
     }
 }
@@ -61,13 +66,6 @@ fn implicit_args(b: &BlockNode) -> Option<u8> {
         return Some(n.maximum());
     }
     p.as_it_parameters_node().map(|_| 0)
-}
-
-/// A `rescue`/`ensure` body (parser's `rescue` or `ensure` node).
-fn rescue_or_ensure(body: &Node) -> bool {
-    body.as_begin_node().is_some_and(|b| {
-        b.begin_keyword_loc().is_none() && (b.rescue_clause().is_some() || b.ensure_clause().is_some())
-    })
 }
 
 fn body_first_line(src: &Source, body: &Node) -> usize {
@@ -116,8 +114,8 @@ fn combinable_blocks(src: &Source, node: &Blk, sibling: &Blk) -> bool {
     same_args
         && implicit_args(&node.block) == implicit_args(&sibling.block)
         && !directive_after_opening(src, block_opening(node), &nb)
-        && !rescue_or_ensure(&nb)
-        && !rescue_or_ensure(&sb)
+        && !rescue_or_ensure_body(&nb)
+        && !rescue_or_ensure_body(&sb)
 }
 
 const MSG: &str = "Combine this loop with the previous loop.";

@@ -266,6 +266,8 @@ fn keyword_with_redundant_parentheses(n: &Node) -> bool {
             let args = arguments(n);
             if only_paren(&args) { true } else { args.is_empty() || parenthesized(n) }
         }
+        // `not(x)`, not `not x`
+        kind::CALL_NODE => prefix_not(n) && parenthesized(n),
         kind::BEGIN_NODE => {
             let b = n.as_begin_node().unwrap();
             if b.begin_keyword_loc().is_none() || b.rescue_clause().is_some() || b.ensure_clause().is_some() {

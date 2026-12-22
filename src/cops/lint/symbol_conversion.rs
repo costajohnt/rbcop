@@ -123,12 +123,7 @@ fn dstr_value(node: &Node) -> Vec<u8> {
 
 fn on_sym(cx: &mut Cx, node: &Node, strict: bool) {
     let sym = node.as_symbol_node().unwrap();
-    // A multi-line quoted symbol is a parser `dsym`.
-    // ponytail: ignores backslash-newline continuations (see ast::is_parser_dstr) in `:"..."`.
-    if sym.value_loc().is_some_and(|v| {
-        let t = text(&v);
-        t.strip_suffix('\n').unwrap_or(t).contains('\n')
-    }) {
+    if is_parser_dsym(node, cx.config.target_ruby) {
         return;
     }
     let parent = cx.ancestors.last();

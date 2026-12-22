@@ -155,3 +155,16 @@ pub fn lambda_or_proc(node: &Node) -> bool {
         }
     }
 }
+
+/// A block or method body that is parser's `rescue` or `ensure`: with clauses of its own, or only
+/// `a rescue b`.
+pub fn rescue_or_ensure_body(body: &Node) -> bool {
+    match body {
+        Node::BeginNode { .. } => body.as_begin_node().unwrap().begin_keyword_loc().is_none(),
+        Node::StatementsNode { .. } => {
+            let stmts = body.as_statements_node().unwrap().body();
+            stmts.len() == 1 && stmts.iter().all(|n| n.as_rescue_modifier_node().is_some())
+        }
+        _ => false,
+    }
+}

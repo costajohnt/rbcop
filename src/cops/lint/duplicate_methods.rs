@@ -546,7 +546,10 @@ impl<'pr> Ctx<'_, 'pr> {
 }
 
 fn sym_value(n: &Node) -> Option<String> {
-    n.as_symbol_node().map(|s| String::from_utf8_lossy(s.unescaped()).into_owned())
+    // No label is a method name here, so the target Ruby doesn't matter.
+    n.as_symbol_node()
+        .filter(|_| !is_parser_dsym(n, f64::INFINITY))
+        .map(|s| String::from_utf8_lossy(s.unescaped()).into_owned())
 }
 
 fn str_or_sym_value(n: &Node) -> Option<String> {
