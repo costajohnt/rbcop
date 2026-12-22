@@ -135,6 +135,16 @@ fn directives_know_the_department() {
     assert_eq!((status, found), (1, vec![format!("typo:3:8: W: [Correctable] {message}")]));
 }
 
+/// Style/DirectiveScope starts from the cops the config turns off.
+#[test]
+fn a_built_in_cop_sees_the_plugins_cops() {
+    let config = ACME_ONLY.replace("Acme:\n  Enabled: true\n", "Style/DirectiveScope:\n  Enabled: true\n");
+    let source = "# rubocop:enable Acme/CommentLength\nfoo\n# rubocop:disable Acme/CommentLength\n";
+    let dir = project("built-in", &config, &[("a.rb", source)]);
+    let (_, found) = emacs(&dir, &["--only", "Style/DirectiveScope"]);
+    assert!(found.len() == 1 && found[0].contains("Use `enable-next`"), "{found:?}");
+}
+
 #[test]
 fn the_command_line_describes_the_plugin() {
     let dir = project("describe", ACME_ONLY, &[("test/a.rb", SLEEPY)]);
@@ -161,8 +171,8 @@ fn a_cop_not_ported_goes_to_rubocop() {
     assert!(except.contains(&"Acme/NoSleep") && !except.contains(&"Acme/NotPorted"), "{args}");
 }
 
-/// Half ported, with a live RuboCop: the gem is installed and has both cops, of which RuboCop runs
-/// the one without Rust and rbcop its own port of the other.
+/// Half ported, with a live RuboCop: the gem is installed and has two cops, of which RuboCop runs
+/// the one without Rust and rbcop its own port of the other. RuboCop does not know the third.
 #[cfg(unix)]
 #[test]
 fn a_half_ported_gem_runs_on_both_sides() {
@@ -175,7 +185,7 @@ fn a_half_ported_gem_runs_on_both_sides() {
                 LintRoller::About.new(name: 'rubocop-acme', version: '1.2.3')\n    def supported?(context) = \
                 context.engine == :rubocop\n    def rules(_context) = LintRoller::Rules.new(type: :path, \
                 config_format: :rubocop, value: File.join(__dir__, '../config/default.yml'))\n  end\nend\n\
-                module RuboCop\n  module Cop\n    module Acme\n      %w[NoSleep CommentLength NotPorted].each do |name|\n        \
+                module RuboCop\n  module Cop\n    module Acme\n      %w[NoSleep NotPorted].each do |name|\n        \
                 const_set(name, Class.new(Base) { def on_new_investigation = add_global_offense('Ruby.') })\n      end\n    \
                 end\n  end\nend\n";
     let spec = "Gem::Specification.new do |s|\n  s.name = 'rubocop-acme'\n  s.version = '1.2.3'\n  s.summary = 'x'\n  \
@@ -183,11 +193,14 @@ fn a_half_ported_gem_runs_on_both_sides() {
                 s.metadata = { 'default_lint_roller_plugin' => 'Acme::Plugin' }\nend\n";
     let dir = project(
         "half-ported",
-        &format!("{ACME_ONLY}Acme/NotPorted:\n  Enabled: true\n"),
+        &format!("{ACME_ONLY}Acme/NotPorted:\n  Enabled: true\nAcme/CommentLength:\n  Max: 1\n"),
         &[
             ("test/a.rb", SLEEPY),
             ("gems/gems/rubocop-acme-1.2.3/lib/rubocop-acme.rb", ruby),
-            ("gems/gems/rubocop-acme-1.2.3/config/default.yml", example::ACME.default_yml),
+            (
+                "gems/gems/rubocop-acme-1.2.3/config/default.yml",
+                "Acme/NoSleep:\n  Enabled: true\nAcme/NotPorted:\n  Enabled: false\n",
+            ),
             ("gems/specifications/rubocop-acme-1.2.3.gemspec", spec),
         ],
     );
@@ -218,6 +231,21 @@ fn a_config_that_does_not_name_the_plugin_is_unaffected() {
 struct Silent;
 impl Cop for Silent {}
 
+struct NoKind;
+impl Cop for NoKind {
+    fn kinds(&self) -> &'static [usize] {
+        &[kind::COUNT]
+    }
+}
+
+/// Its node sees the field: not zero-sized, so a `const` plugin's has several addresses.
+struct Named(&'static str);
+impl Cop for Named {
+    fn on_file(&self, cx: &mut Cx) {
+        cx.add_global(self.0);
+    }
+}
+
 /// Calls its cop twice for each `sleep`.
 struct Twice;
 impl Cop for Twice {
@@ -238,6 +266,7 @@ const fn plugin(name: &'static str, default_yml: &'static str, cops: &'static [R
 #[test]
 fn register_refuses_a_plugin_that_cannot_work() {
     const YML: &str = "Beta/Silent:\n  Enabled: true\n";
+    const GAMMA: &[Registered] = &[Registered { name: "Gamma/Named", cop: &Named("Gamma.") }];
     const SILENT: Registered = Registered { name: "Beta/Silent", cop: &Silent };
     let beta = plugin("rubocop-beta", YML, &[SILENT]);
     for (plugins, said) in [
@@ -250,19 +279,30 @@ fn register_refuses_a_plugin_that_cannot_work() {
         (vec![plugin("b", YML, &[Registered { name: "Beta/Silent", cop: &Twice }])], "a method twice"),
         (
             vec![plugin("b", "Style/Mine:\n  Enabled: true\n", &[Registered { name: "Style/Mine", cop: &Silent }])],
-            "Style is a department of RuboCop",
+            "Style/Mine is in a department of RuboCop",
         ),
-        (vec![plugin("b", "Rails/Mine:\n  Enabled: true\n", &[])], "Rails is a department of RuboCop"),
+        (
+            vec![plugin("b", "Rails/Mine:\n  Enabled: true\n", &[Registered { name: "Rails/Mine", cop: &Silent }])],
+            "Rails/Mine is in a department of RuboCop",
+        ),
+        (
+            vec![plugin("b", YML, &[Registered { name: "Beta/Silent", cop: &NoKind }])],
+            "a node kind that does not exist",
+        ),
         (vec![beta, plugin("c", YML, &[SILENT])], "c: Beta is a department of rubocop-beta"),
         (vec![beta, beta], "registered twice"),
     ] {
         let e = register(&plugins).unwrap_err();
         assert!(e.contains(said), "{said}: {e}");
     }
-    let gamma = plugin("rubocop-gamma", "Gamma/Silent:\n  Enabled: true\n", &[]);
+    let gamma = plugin("rubocop-gamma", "'Gamma/Named':\n  Enabled: true\nStyle/Not:\n  Enabled: false\n", GAMMA);
     register(&[beta, gamma, example::ACME]).unwrap();
     register(&[beta, gamma, example::ACME]).unwrap();
     register(&[gamma]).unwrap();
+    let same_but_elsewhere: &'static [Registered] =
+        Box::leak(Box::new([Registered { name: "Gamma/Named", cop: Box::leak(Box::new(Named("Gamma."))) }]));
+    register(&[Plugin { cops: same_but_elsewhere, ..gamma }]).unwrap();
+    assert!(register(&[Plugin { default_yml: "Gamma/Named: {}\n", ..gamma }]).is_err());
     let late = plugin("rubocop-late", "Late/Silent:\n  Enabled: true\n", &[]);
     assert!(register(&[late]).unwrap_err().contains("before the first config loads"));
 
@@ -290,5 +330,10 @@ fn register_refuses_a_plugin_that_cannot_work() {
         "Beta/Silent: expected\n\nx = 1\n^ No.\n\nbut found\n\nx = 1\n"
     );
     assert!(panics(&|| test.expect_no_offenses("x = (\n")).contains("(Using Ruby"));
+    assert!(panics(&|| test.expect_offense("x = 1\n")).contains("use expect_no_offenses"));
+    let elsewhere = CopTest::new(&example::ACME, "Acme/NoSleep");
+    assert!(panics(&|| elsewhere.expect_no_offenses("sleep 1\n")).contains("does not run on example.rb"));
+    let typo = CopTest::new(&example::ACME, "Acme/CommentLength").config("Acme/CommentLength:\n  Mxa: 1\n");
+    assert!(panics(&|| typo.expect_no_offenses("x = 1\n")).contains("does not support Mxa"));
     assert!(panics(&|| drop(CopTest::new(&beta, "Beta/Other"))).contains("has no cop Beta/Other"));
 }

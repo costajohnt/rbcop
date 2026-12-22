@@ -118,14 +118,15 @@ sleep 1
 }
 ```
 
-`config` sets options, `expect_correction` also checks what `-A` writes, and `[...]` at the end of
+`path` places the source, which a cop with an `Include` needs. `config` sets options, `expect_correction` also checks what `-A` writes, and `[...]` at the end of
 a message matches the rest of it.
 
 ## Moving from Ruby, a cop at a time
 
 - While the gem `rubocop-acme` still has cops you have not ported, keep their entries in
   `default_yml`. RuboCop runs a cop that has an entry but no Rust, and rbcop runs the ported ones.
-  This needs a real gem, in the Gemfile with `path:` if it lives in the project.
+  This needs a real gem, in the Gemfile with `path:` if it lives in the project. Its Ruby copy of a
+  ported cop can stay or go.
 - Remove a `require:` of the Ruby files once their cops are ported. While a config requires a Ruby
   file that defines a cop, RuboCop runs that cop, whether or not you registered one of its name.
 - RuboCop reads the same config. As long as anything still needs it (another custom cop, a plugin
@@ -135,6 +136,8 @@ a message matches the rest of it.
 ## Limits
 
 - A plugin's departments are its own: `Style/Mine` and `Rails/Mine` are refused.
+- `--plugin rubocop-acme` on the command line hands the run to RuboCop, as for any plugin. Name the
+  plugin in the config.
 - Every plugin is registered in one call, before the first config loads.
 - A cop that panics is reported as a cop error for that file, so do not build with
   `panic = "abort"`.

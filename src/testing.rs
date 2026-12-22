@@ -63,7 +63,8 @@ impl CopTest {
         self
     }
 
-    /// The source's path in the project, for a cop with an `Include`. `example.rb` by default.
+    /// The source's path in the project, `example.rb` by default. A cop with an `Include` needs one
+    /// that matches: the `expect_` methods panic when the config keeps the cop from the file.
     #[must_use]
     pub fn path(mut self, path: &str) -> CopTest {
         self.path = path.into();
@@ -76,6 +77,7 @@ impl CopTest {
     #[track_caller]
     pub fn expect_offense(&self, annotated: &str) {
         let (source, expected) = parse(annotated);
+        assert!(!expected.is_empty(), "{}: no `^^^ message` line; use expect_no_offenses", self.cop);
         let report = lint(source.as_bytes(), &self.file(), &self.load());
         let found = annotations(&report);
         let same = expected.len() == found.len() && expected.iter().zip(&found).all(|(e, f)| matches(e, f));
@@ -114,10 +116,18 @@ impl CopTest {
     #[track_caller]
     fn load(&self) -> Config {
         let yaml = format!("plugins:\n  - {}\n{}", self.plugin, self.yaml);
-        match Config::only(&yaml, "/project/.rubocop.yml".as_ref(), &self.cop) {
+        let config = match Config::only(&yaml, "/project/.rubocop.yml".as_ref(), &self.cop) {
             Ok(config) => config,
             Err(e) => panic!("{}: {e}", self.cop),
-        }
+        };
+        assert!(config.warnings().is_empty(), "{}: {}", self.cop, config.warnings().join("\n"));
+        assert!(
+            config.inspects(&self.cop, &self.file()),
+            "{} does not run on {}: see its Include, Exclude and target Ruby, and CopTest::path",
+            self.cop,
+            self.path.display()
+        );
+        config
     }
 }
 

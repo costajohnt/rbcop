@@ -54,6 +54,10 @@ RuboCop::CLI::Command::ExecuteRunner.prepend(Module.new do
     File.binwrite(path, @options[:stdin]) if @options[:stdin] && @options[:autocorrect]
   end
 end)
+# --except names cops a program linked into rbcop (RBCOP_REGISTERED), which only rbcop may have.
+RuboCop::OptionsValidator.singleton_class.prepend(Module.new do
+  def validate_cop_list(names) = super(names && (names - ENV.fetch('RBCOP_REGISTERED', '').split(',')))
+end)
 RuboCop::PendingCopsReporter.singleton_class.prepend(Module.new { def warn_if_needed(_config) = nil })
 # rbcop warns about bare directive names of the cops in its registry (RBCOP_REGISTRY: the ones it
 # implements, a plugin's lib/ classes, a `require:`d file's cop classes).

@@ -134,7 +134,7 @@ pub fn plugin_of(cop: &str) -> Option<&'static NativePlugin> {
 
 /// Cop names in a default.yml, in file order.
 pub(crate) fn plugin_cop_names(yml: &'static str) -> Vec<&'static str> {
-    static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^([A-Z]\w*(?:/\w+)+):").unwrap());
+    static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?m)^["']?([A-Z]\w*(?:/\w+)+)["']?:"#).unwrap());
     without_departments(RE.captures_iter(yml).map(|c| c.get(1).unwrap().as_str()).collect())
 }
 

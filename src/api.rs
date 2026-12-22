@@ -55,6 +55,17 @@ impl Config {
         Config::load(path, Some(yaml.into()), Some(cop.into()))
     }
 
+    /// Whether `cop` looks at `path` at all: its `Include` and `Exclude`, and the Ruby and Rails it is for.
+    pub(crate) fn inspects(&self, cop: &str, path: &Path) -> bool {
+        let cfg = &self.0.cfg;
+        crate::plugin::cops().iter().find(|r| r.name == cop).is_some_and(|r| {
+            let (min, max) = r.cop.ruby_range();
+            (min..=max).contains(&cfg.target_ruby)
+                && (r.cop.min_rails() == 0.0 || cfg.target_rails_version() >= r.cop.min_rails())
+                && cfg.relevant(cfg.cop(cop), &config::expand_path(path, &config::cwd()))
+        })
+    }
+
     /// What RuboCop would print while loading this config.
     pub fn warnings(&self) -> &[String] {
         &self.0.warnings
@@ -185,7 +196,7 @@ pub struct CopInfo {
 }
 
 /// Every cop rbcop implements, sorted by department then file name: the cops of RuboCop and of
-/// the plugins rbcop has built in.
+/// the plugins rbcop has built in, then those of [`register`](crate::register)ed plugins.
 pub fn cops() -> Vec<CopInfo> {
     crate::plugin::cops().iter().map(|r| CopInfo { name: r.name, supports_autocorrect: r.cop.correctable() }).collect()
 }

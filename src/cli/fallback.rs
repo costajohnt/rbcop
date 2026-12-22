@@ -354,6 +354,13 @@ pub fn run(
         .env("RBCOP_REGISTRY", rbcop::helpers::cop_registry::REGISTRY.join(","))
         .env("RBCOP_NATIVE_GEMS", rbcop::plugin::plugins().map(|p| p.gem).collect::<Vec<_>>().join(","))
         .stdin(Stdio::null());
+    // A registered plugin's gem need not have every cop its Rust has: RuboCop would refuse their
+    // names in --except and in the config, which rbcop has checked.
+    let registered = rbcop::plugin::registered_cops();
+    if !registered.is_empty() {
+        cmd.arg("--ignore-unrecognized-cops");
+        cmd.env("RBCOP_REGISTERED", registered.iter().map(|c| c.name).collect::<Vec<_>>().join(","));
+    }
     // The handshake's answer goes to the child's fd 3, so its stdin stays RuboCop's.
     #[cfg(not(unix))]
     let answer: Option<(std::io::PipeReader, std::io::PipeWriter)> = {
@@ -398,7 +405,7 @@ pub fn run(
         (rbcop::runner::display_suppressed(), "--display-suppressed"),
         (rbcop::helpers::lsp::enabled(), "--editor-mode"),
         (o.ignore_parent_exclusion, "--ignore-parent-exclusion"),
-        (o.ignore_unrecognized_cops, "--ignore-unrecognized-cops"),
+        (o.ignore_unrecognized_cops && registered.is_empty(), "--ignore-unrecognized-cops"),
         (o.safe, "--safe"),
         (o.all_cops == Some(true), "--enable-all-cops"),
         (o.all_cops == Some(false), "--disable-all-cops"),
