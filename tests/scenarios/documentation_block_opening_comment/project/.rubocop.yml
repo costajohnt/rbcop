@@ -1,0 +1,10 @@
+# A comment on the line that opens a block belongs to the block's call (parser's `send`, which ends
+# before `do`), not to the first statement in the block (#867).
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Style/DocumentationMethod:
+  Enabled: true
+Style/Documentation:
+  Enabled: true

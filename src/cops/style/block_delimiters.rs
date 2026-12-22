@@ -413,7 +413,7 @@ fn return_value_of_scope(src: &crate::source::Source, ancestors: &[Node], range:
         | kind::ARRAY_NODE
         | kind::RANGE_NODE => true,
         kind::RESCUE_MODIFIER_NODE => false,
-        // ponytail: `parent.children.last == node` approximated as "only closers follow in the parent",
+        // ponytail: `parent.children.last == node` approximated as "only closers and comments follow in the parent",
         // plus rubocop-ast's structural `==` against a statements list's last statement.
         _ => {
             if let Some(last) = p.as_statements_node().and_then(|s| s.body().last()) {
@@ -424,7 +424,14 @@ fn return_value_of_scope(src: &crate::source::Source, ancestors: &[Node], range:
             }
             // The bodies of heredocs opened in the node come after it in the source (#582).
             let after = helpers::heredoc::last_heredoc_end(node).map_or(range.1, |h| h.1.max(range.1));
-            let rest = src.slice(after.min(p.location().end_offset()), p.location().end_offset());
+            let end = p.location().end_offset();
+            let mut pos = after.min(end);
+            let mut rest = String::new();
+            for c in src.comments.iter().filter(|c| c.start >= after && c.end <= end) {
+                rest.push_str(src.slice(pos, c.start));
+                pos = c.end;
+            }
+            rest.push_str(src.slice(pos, end));
             rest.split(|c: char| c.is_whitespace() || matches!(c, ')' | ']' | '}' | ';'))
                 .all(|w| w.is_empty() || w == "end")
         }
