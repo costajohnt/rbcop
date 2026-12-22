@@ -207,6 +207,8 @@ fn a_half_ported_gem_runs_on_both_sides() {
     let gems = Command::new("ruby").args(["-e", "print Gem.path.join(':')"]).output().unwrap().stdout;
     let out = common::command(program())
         .env_remove("RBCOP_FALLBACK")
+        // RuboCop resolves its cache root in it.
+        .env("HOME", &dir)
         .env("GEM_PATH", format!("{}:{}", dir.join("gems").display(), String::from_utf8(gems).unwrap()))
         .args(["--cache", "false", "--format", "emacs", "test"])
         .current_dir(&dir)
