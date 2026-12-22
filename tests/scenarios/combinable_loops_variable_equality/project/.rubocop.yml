@@ -1,0 +1,7 @@
+# `for` loops are correctable when their variables are equal nodes, however they are written (#897).
+AllCops:
+  DisabledByDefault: true
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Style/CombinableLoops:
+  Enabled: true
