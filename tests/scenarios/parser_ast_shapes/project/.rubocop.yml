@@ -1,0 +1,16 @@
+# Code whose Prism tree differs from parser's: `not(x)` and nested sequences in parentheses (#870),
+# `in [a,]` (#873), `return()` (#874), `when a;` (#875), `a rescue b` alone in a block (#876),
+# `|a,|` (#877), `^(a)` (#879), empty symbols (#880).
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Layout/SpaceInsideArrayLiteralBrackets:
+  EnforcedStyle: space
+Layout/CaseIndentation:
+  EnforcedStyle: end
+Style/For:
+  EnforcedStyle: for
+Lint/SymbolConversion:
+  Enabled: true
+  EnforcedStyle: consistent

@@ -49,7 +49,12 @@ fn block_args(b: &BlockNode) -> Option<Option<R>> {
         None => Some(None),
         Some(p) => p.as_block_parameters_node().map(|bp| match bp.parameters() {
             None if bp.locals().iter().next().is_none() => None,
-            _ => Some(range(&p)),
+            // `|a,|` is the same `args` node as `|a|`: compare up to the comma or the closing `|`.
+            params => {
+                let tail = params.and_then(|n| n.rest()).filter(|r| r.as_implicit_rest_node().is_some());
+                let end = tail.map(|t| t.location()).or_else(|| bp.closing_loc());
+                Some((range(&p).0, end.map_or(range(&p).1, |l| l.start_offset())))
+            }
         }),
     }
 }
