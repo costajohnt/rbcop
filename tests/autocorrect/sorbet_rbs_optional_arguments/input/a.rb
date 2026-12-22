@@ -43,3 +43,14 @@ class A
   #: [T] (?T a) -> T
   def m(a = nil); end
 end
+
+class B
+  #: (::String a, ::Array[::Integer] b) -> ::T
+  def a(a, b); end
+
+  #: (^(::Integer) -> ::String a, ?::Foo::Bar? b) -> void
+  def b(a, b = nil); end
+
+  #: ::String?
+  attr_reader :c
+end

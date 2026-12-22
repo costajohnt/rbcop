@@ -11,10 +11,13 @@ a.rb:29:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rat
 a.rb:34:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
 a.rb:40:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
 a.rb:43:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:48:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:51:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:54:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
 
 --- a/a.rb
 +++ b/a.rb
-@@ -1,45 +1,42 @@
+@@ -1,56 +1,53 @@
  class A
 -  #: (?String? a) -> void
 +  sig { params(a: ::T.nilable(String)).void }
@@ -72,4 +75,18 @@ a.rb:43:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rat
 -  #: [T] (?T a) -> T
 +  sig { type_parameters(:T).params(a: ::T.type_parameter(:T)).returns(::T.type_parameter(:T)) }
    def m(a = nil); end
+ end
+ 
+ class B
+-  #: (::String a, ::Array[::Integer] b) -> ::T
++  sig { params(a: ::String, b: ::T::Array[::Integer]).returns(::T) }
+   def a(a, b); end
+ 
+-  #: (^(::Integer) -> ::String a, ?::Foo::Bar? b) -> void
++  sig { params(a: ::T.proc.params(arg0: ::Integer).returns(::String), b: ::T.nilable(::Foo::Bar)).void }
+   def b(a, b = nil); end
+ 
+-  #: ::String?
++  sig { returns(::T.nilable(::String)) }
+   attr_reader :c
  end

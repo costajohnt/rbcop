@@ -40,3 +40,14 @@ class A
   sig { type_parameters(:T).params(a: ::T.type_parameter(:T)).returns(::T.type_parameter(:T)) }
   def m(a = nil); end
 end
+
+class B
+  sig { params(a: ::String, b: ::T::Array[::Integer]).returns(::T) }
+  def a(a, b); end
+
+  sig { params(a: ::T.proc.params(arg0: ::Integer).returns(::String), b: ::T.nilable(::Foo::Bar)).void }
+  def b(a, b = nil); end
+
+  sig { returns(::T.nilable(::String)) }
+  attr_reader :c
+end

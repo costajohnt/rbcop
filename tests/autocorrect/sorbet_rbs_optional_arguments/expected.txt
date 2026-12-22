@@ -11,3 +11,6 @@ a.rb:29:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rat
 a.rb:34:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
 a.rb:40:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
 a.rb:43:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:48:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:51:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+a.rb:54:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.

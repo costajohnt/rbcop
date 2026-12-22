@@ -911,7 +911,9 @@ impl<'a> RbsParser<'a> {
             let f = self.function(true)?;
             return Ok(proc_of(f));
         }
-        if self.peek("{") || self.peek("\"") || self.peek("'") || self.peek(":") || self.peek("-") || self.peek("`") {
+        // `:sym`, not `::Name`
+        let symbol = self.peek(":") && !self.peek("::");
+        if symbol || self.peek("{") || self.peek("\"") || self.peek("'") || self.peek("-") || self.peek("`") {
             return Err(true);
         }
         if self.s.get(self.i).is_some_and(u8::is_ascii_digit) {
