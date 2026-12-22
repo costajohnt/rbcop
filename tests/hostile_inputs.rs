@@ -311,3 +311,59 @@ fn non_ascii_capital_stand_ins_stay_linear() {
     assert!(cpu < Duration::from_secs(10), "took {cpu:?} CPU");
     let _ = fs::remove_dir_all(&dir);
 }
+
+/// `-A` ends on a heredoc whose terminator follows a control character on its line, below 3.3
+/// (#851): RuboCop's correction replaces the terminator with the whole line, which doubles it on
+/// every pass, so it is withheld. The scenarios' files as well: they only lint there.
+#[test]
+fn autocorrect_ends_on_a_heredoc_terminator_after_a_control_character() {
+    let _serial = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    let dir = std::env::temp_dir().join(format!("rbcop-hostile-heredoc-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    fs::write(dir.join("Gemfile"), "").unwrap();
+    fs::write(dir.join(".rubocop.yml"), "AllCops:\n  TargetRubyVersion: 3.2\n").unwrap();
+    let mut names = Vec::new();
+    for (i, open) in ["<<~", "<<-"].iter().enumerate() {
+        for (j, control) in ['\0', '\x04', '\x1a'].iter().enumerate() {
+            let name = format!("t{i}{j}.rb");
+            let text = format!("x = {open}SQL\n  a\n {control} SQL\ny = 1\n");
+            fs::write(dir.join(&name), &text).unwrap();
+            names.push((name, text));
+        }
+    }
+    let run = |only: &[&str]| {
+        let out = common::command(env!("CARGO_BIN_EXE_rbcop"))
+            .args(["-A", "--cache", "false", "--format", "emacs"])
+            .args(only)
+            .current_dir(&dir)
+            .output()
+            .unwrap();
+        let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
+        assert_eq!(out.status.code(), Some(1), "{stderr}");
+        assert!(!stderr.contains("Infinite loop"), "{stderr}");
+        String::from_utf8_lossy(&out.stdout).into_owned()
+    };
+    let report = run(&["--only", "Layout/ClosingHeredocIndentation"]);
+    assert_eq!(report.matches(": [Correctable] Layout/ClosingHeredocIndentation: ").count(), names.len(), "{report}");
+    for (name, expected) in &names {
+        assert_eq!(&fs::read_to_string(dir.join(name)).unwrap(), expected, "{name}");
+    }
+    let scenarios = std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/scenarios"));
+    for scenario in [
+        "legacy_heredoc_nul_terminator",
+        "target_32_heredoc_nul_closing_indentation",
+        "target_32_heredoc_control_terminator",
+    ] {
+        for e in fs::read_dir(scenarios.join(scenario).join("project")).unwrap().flatten() {
+            if e.path().extension().is_some_and(|x| x == "rb") {
+                fs::copy(e.path(), dir.join(format!("{scenario}_{}", e.file_name().to_string_lossy()))).unwrap();
+            }
+        }
+    }
+    run(&[]);
+    for e in fs::read_dir(&dir).unwrap().flatten() {
+        assert!(e.metadata().unwrap().len() < 1024, "{:?} grew", e.file_name());
+    }
+    let _ = fs::remove_dir_all(&dir);
+}

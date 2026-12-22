@@ -345,8 +345,8 @@ impl Cx<'_, '_> {
     }
 
     /// An offense RuboCop corrects (so `[Correctable]`) whose correction rbcop deliberately withholds:
-    /// the text it would insert comes from string/symbol content that is not inert Ruby
-    /// (docs/known-gaps.md, "Deliberate differences"). The source is left untouched.
+    /// the text it would insert comes from string/symbol content that is not inert Ruby, or the
+    /// correction never ends (docs/known-gaps.md, "Deliberate differences"). The source is left untouched.
     pub fn add_withheld_fix(&mut self, start: usize, end: usize, message: impl Into<String>) {
         let message = message.into();
         if crate::runner::force_raised(self.cop, start, &message) || !self.fixes.seen.insert((start, end)) {
