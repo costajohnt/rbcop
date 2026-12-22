@@ -419,6 +419,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     report the file as unparseable and run no other cop on it, so the outcome is the same; only
     the Lint/Syntax message text or column differs. Differences in WHETHER code parses (rbcop
     accepting what the parser gem rejects, or the reverse) are bugs, not part of this gap.
+  - Two forms Ruby itself rejects, as Prism does, but the parser gem accepts, so rbcop alone reports
+    Lint/Syntax: a pattern key interpolating only a string, `in "#{ "a" }":` (#881), and a
+    singleton method on a float, rational, imaginary or backtick literal, `def (1.5).foo`.
   - Follow-up diagnostics after the first error in a file: recovery is modelled (including the
     lexer's cmdarg stack and in_kwarg flag left set by abandoned constructs, and racc's C core
     popping one state too many after a semantic action's yyerror), not the LALR tables, so some

@@ -1,0 +1,10 @@
+array.rb:1:6: F: Lint/Syntax: cannot define a singleton method for a literal (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+empty.rb:1:6: F: Lint/Syntax: cannot define a singleton method for a literal (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+legacy/empty.rb:1:6: F: Lint/Syntax: cannot define a singleton method for a literal (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+legacy/valid.rb:2:12: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+legacy/valid.rb:3:14: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+legacy/valid.rb:4:18: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+pair.rb:1:6: F: Lint/Syntax: cannot define a singleton method for a literal (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+valid.rb:2:12: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+valid.rb:3:14: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+valid.rb:4:18: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
