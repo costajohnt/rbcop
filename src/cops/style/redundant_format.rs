@@ -990,11 +990,25 @@ fn format_f(v: &V, flags: u8, width: usize, prec: usize) -> Option<String> {
         let body = if f.is_nan() { "NaN" } else { "Inf" };
         return Some(pad(body.to_string(), sign, flags, width, false));
     }
-    let mut body = format!("{:.prec$}", f.abs());
+    let mut body = format!("{:.prec$}", break_tie(f.abs(), prec));
     if prec == 0 && flags & FSHARP != 0 {
         body.push('.');
     }
     Some(pad(body, sign, flags, width, true))
+}
+
+/// `f`, moved off a tie at `prec` decimals the way Ruby's `%f` breaks it: half to even on the
+/// shortest digits (5.015 gives 5.02), where Rust rounds the exact value (5.01499...). Ruby does that
+/// too when no digit but zeros is kept (0.005).
+fn break_tie(f: f64, prec: usize) -> f64 {
+    let digits = f.to_string();
+    let Some((int, frac)) = digits.split_once('.') else { return f };
+    if frac.len() != prec + 1 || !frac.ends_with('5') || f < 10f64.powi(-(prec as i32)) {
+        return f;
+    }
+    let kept = if prec == 0 { int } else { &frac[..prec] };
+    let even = kept.bytes().last().is_some_and(|b| (b - b'0').is_multiple_of(2));
+    if even { f.next_down() } else { f.next_up() }
 }
 
 #[cfg(test)]
