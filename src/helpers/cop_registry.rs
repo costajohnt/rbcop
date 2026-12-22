@@ -397,6 +397,12 @@ pub fn has_unrunnable(disabled: &[&str]) -> bool {
     unknown || (foreign && REGISTRY.iter().any(|c| !disabled.contains(c) && is_unrunnable(c)))
 }
 
+/// Whether a registered cop of `dept` not in `disabled` is unrunnable (then a directive naming the
+/// department is never judged redundant). Matches names by prefix, as the directive check does.
+pub fn department_has_unrunnable(dept: &str, disabled: &[&str]) -> bool {
+    REGISTRY.iter().any(|c| c.starts_with(dept) && !disabled.contains(c) && is_unrunnable(c))
+}
+
 /// Documentation.builtin?: one of RuboCop's own cops.
 pub fn is_builtin(cop: &str) -> bool {
     REGISTRY.core.contains(&cop)

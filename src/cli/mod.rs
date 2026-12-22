@@ -1329,21 +1329,22 @@ fn peak_rss() -> u64 {
 /// project root and `tmp` must be real directories there, and the report is a new temporary file
 /// (O_NOFOLLOW) renamed over `name`, which replaces a planted symlink instead of following it.
 fn write_report(root: &Path, name: &str, text: &str, roots: &[PathBuf]) -> Result<PathBuf, String> {
+    use rbcop::config::ruby_path;
     use std::io::Write;
-    let root = fs::canonicalize(root).map_err(|e| format!("{}: {e}", root.display()))?;
+    let root = fs::canonicalize(root).map_err(|e| format!("{}: {e}", ruby_path(root)))?;
     if rbcop::autocorrect::outside_roots(&root, roots) {
-        return Err(format!("{} is outside the project", root.display()));
+        return Err(format!("{} is outside the project", ruby_path(&root)));
     }
     let tmp = root.join("tmp");
     match fs::symlink_metadata(&tmp) {
-        Ok(m) if m.file_type().is_symlink() => return Err(format!("{} is a symlink", tmp.display())),
-        Ok(m) if !m.is_dir() => return Err(format!("{} is not a directory", tmp.display())),
+        Ok(m) if m.file_type().is_symlink() => return Err(format!("{} is a symlink", ruby_path(&tmp))),
+        Ok(m) if !m.is_dir() => return Err(format!("{} is not a directory", ruby_path(&tmp))),
         Ok(_) => {}
-        Err(_) => fs::create_dir(&tmp).map_err(|e| format!("{}: {e}", tmp.display()))?,
+        Err(_) => fs::create_dir(&tmp).map_err(|e| format!("{}: {e}", ruby_path(&tmp)))?,
     }
     let path = tmp.join(name);
     if fs::symlink_metadata(&path).is_ok_and(|m| m.file_type().is_symlink()) {
-        return Err(format!("{} is a symlink", path.display()));
+        return Err(format!("{} is a symlink", ruby_path(&path)));
     }
     // ponytail: path-based checks; a `tmp` swapped for a symlink between the check and the open
     // is not caught (the -a writer walks directory descriptors for that).
@@ -1356,7 +1357,7 @@ fn write_report(root: &Path, name: &str, text: &str, roots: &[PathBuf]) -> Resul
         options.open(&part).and_then(|mut f| f.write_all(text.as_bytes())).and_then(|()| fs::rename(&part, &path));
     if let Err(e) = written {
         let _ = fs::remove_file(&part);
-        return Err(format!("{}: {e}", path.display()));
+        return Err(format!("{}: {e}", ruby_path(&path)));
     }
     Ok(path)
 }
@@ -2452,7 +2453,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                 Ok((_, Some((_, read)), _, _, _, _, _)) if stdin_text.is_none() && !cli.diff => {
                     match fs::canonicalize(path) {
                         Ok(real) if rbcop::autocorrect::outside_roots(&real, &write_roots) => {
-                            Some(format!("it resolves to {}, outside the project", real.display()))
+                            Some(format!("it resolves to {}, outside the project", rbcop::config::ruby_path(&real)))
                         }
                         Ok(real) if read.as_deref().is_some_and(|r| !rbcop::autocorrect::unchanged(&real, r)) => {
                             Some(CHANGED_SINCE_READ.to_string())

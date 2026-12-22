@@ -8,7 +8,7 @@
 use super::serve::{CallOptions, Json, Runtime};
 use rbcop::autocorrect;
 use rbcop::config::validator::smart_path;
-use rbcop::config::{RUBOCOP_VERSION, Resolved, Store, expand_path};
+use rbcop::config::{RUBOCOP_VERSION, Resolved, Store, expand_path, ruby_path};
 use rbcop::formatter::{Off, json};
 use std::io::{BufRead, Read, Write};
 use std::path::{Path, PathBuf};
@@ -528,7 +528,7 @@ impl Server {
             if !self.ruby_target(&real) {
                 return Err(ToolFail::Rubo(format!(
                     "{file} resolves to {}, not an existing file rbcop would inspect as Ruby; not written",
-                    real.display()
+                    ruby_path(&real)
                 )));
             }
         }
@@ -548,7 +548,7 @@ impl Server {
             if old != new && (old.starts_with("#!") || new.starts_with("#!")) {
                 return Err(ToolFail::Rubo(format!(
                     "{path} resolves to {}, and the corrected code changes its #! line; not written",
-                    real.display()
+                    ruby_path(&real)
                 )));
             }
             self.write_file(path, &corrected)?;
@@ -614,13 +614,16 @@ impl Server {
                 })
         });
         if let Some(r) = metadata {
-            return Err(ToolFail::Rubo(format!("{path} resolves to {}, inside version control metadata", r.display())));
+            return Err(ToolFail::Rubo(format!(
+                "{path} resolves to {}, inside version control metadata",
+                ruby_path(r)
+            )));
         }
         match real {
             Some(real) if !autocorrect::outside_roots(&real, &self.roots) => Ok(real),
             real => Err(ToolFail::Rubo(format!(
                 "{path} resolves to {}, outside the project",
-                real.map_or_else(|| path.to_string(), |r| r.display().to_string())
+                real.map_or_else(|| path.to_string(), |r| ruby_path(&r))
             ))),
         }
     }
@@ -698,15 +701,17 @@ impl Server {
             return Ok(());
         }
         let _synced = autocorrect::SyncWrittenDirs;
-        autocorrect::write_source(&real, content, None, &self.roots).map(drop).map_err(|e| match e.raw_os_error() {
-            Some(libc::EPERM) => ToolFail::Rubo(format!("Operation not permitted: {path}")),
-            Some(libc::EACCES) => ToolFail::Rubo(format!("Permission denied: {path}")),
-            Some(libc::ENOSPC) => ToolFail::Rubo(format!("No space left on device: {path}")),
-            Some(libc::EROFS) => ToolFail::Rubo(format!("Read-only file system: {path}")),
-            // write_source's refusal (a path that moved outside, a symlink below the root).
-            _ if e.kind() == std::io::ErrorKind::PermissionDenied => ToolFail::Rubo(e.to_string()),
-            _ => ToolFail::Other(errno(&e, path)),
-        })
+        autocorrect::write_source(&real, content, None, &self.roots).map(drop).map_err(
+            |e| match super::cache::os_errno(&e) {
+                Some(libc::EPERM) => ToolFail::Rubo(format!("Operation not permitted: {path}")),
+                Some(libc::EACCES) => ToolFail::Rubo(format!("Permission denied: {path}")),
+                Some(libc::ENOSPC) => ToolFail::Rubo(format!("No space left on device: {path}")),
+                Some(libc::EROFS) => ToolFail::Rubo(format!("Read-only file system: {path}")),
+                // write_source's refusal (a path that moved outside, a symlink below the root).
+                _ if e.kind() == std::io::ErrorKind::PermissionDenied => ToolFail::Rubo(e.to_string()),
+                _ => ToolFail::Other(errno(&e, path)),
+            },
+        )
     }
 }
 
@@ -762,7 +767,7 @@ fn shebang_interpreter(line: &str) -> Option<String> {
 fn refuse_evaluated(path: &str, real: &Path) -> ToolFail {
     ToolFail::Rubo(format!(
         "{path} resolves to {}, a configuration file rbcop would evaluate; not written",
-        real.display()
+        ruby_path(real)
     ))
 }
 
