@@ -1,6 +1,7 @@
 # Differential-fuzz runner: compare rbcop with RuboCop on a directory of variants (scripts/fuzz/mutate.rb).
-# usage: RUBOCOP=... RBENV_VERSION=4.0.6 rbenv exec ruby scripts/fuzz/run.rb <variant-dir> [--no-default] [--no-timing]
-# Two passes (rbcop-oracle format: range ends, scrubbed messages): config/all-cops.yml and --force-default-config.
+# usage: RUBOCOP=... RBENV_VERSION=4.0.6 rbenv exec ruby scripts/fuzz/run.rb <variant-dir> [--no-default] [--no-timing] [--config=<file>]
+# Two passes (rbcop-oracle format: range ends, scrubbed messages): config/all-cops.yml (or --config) and
+# --force-default-config.
 # Writes <dir>/{all,default}.diff ("<" only RuboCop, ">" only rbcop), <dir>/errors.txt (rbcop cop errors
 # RuboCop did not have, panics) and <dir>/slow.txt (files rbcop needed over 5 s for); prints buckets by cop.
 require 'open3'
@@ -12,8 +13,9 @@ RUBOCOP = Shellwords.split(ENV.fetch('RUBOCOP', 'rubocop'))
 
 dir = File.expand_path(ARGV[0] || abort('usage: run.rb <dir>'))
 root = File.expand_path('../..', __dir__)
-bin = File.join(root, 'target/release/rbcop')
-cfg = File.join(root, 'config/all-cops.yml')
+bin = File.join(ENV.fetch('CARGO_TARGET_DIR', File.join(root, 'target')), 'release/rbcop')
+cfg = ARGV.filter_map { _1[/\A--config=(.*)/, 1] }.last || File.join(root, 'config/all-cops.yml')
+cfg = File.expand_path(cfg)
 fmt = File.join(root, 'scripts/oracle_formatter.rb')
 File.write(File.join(dir, '.ruby-version'), "3.4\n") unless File.exist?(File.join(dir, '.ruby-version'))
 File.write(File.join(dir, 'Gemfile'), "source 'https://rubygems.org'\n") unless File.exist?(File.join(dir, 'Gemfile'))
