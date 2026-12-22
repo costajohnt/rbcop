@@ -988,6 +988,52 @@ fn required_code_reopening_a_builtin_cop_goes_to_rubocop() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// A directive naming a custom department is kept while an enabled cop of the department may have
+/// offenses there, also when the config turns another cop of it off (#905). With all of them off
+/// it is redundant (#813).
+#[test]
+fn custom_department_directive_is_kept_for_its_enabled_cops() {
+    let dir = project("department");
+    let cops = "module RuboCop\n  module Cop\n    module Acme\n      class NoSleep < Base\n        MSG = 'no sleep'\n\n        \
+                def on_send(node)\n          add_offense(node) if node.method?(:sleep)\n        end\n      end\n\n      \
+                class CommentLength < Base\n      end\n    end\n  end\nend\n";
+    fs::write(dir.join("acme.rb"), cops).unwrap();
+    let config = |on: bool| {
+        let yaml = format!(
+            "require:\n  - ./acme.rb\nAllCops:\n  DisabledByDefault: true\n  NewCops: disable\n  \
+             SuggestExtensions: false\n  TargetRubyVersion: 3.4\nAcme/NoSleep:\n  Enabled: {on}\n\
+             Lint/RedundantCopDisableDirective:\n  Enabled: true\n"
+        );
+        fs::write(dir.join(".rubocop.yml"), yaml).unwrap();
+    };
+    // The second disable of the block form starts where the first one's range ends.
+    let sources = [
+        "sleep 1 # rubocop:disable Acme\n",
+        "# rubocop:disable Acme\nsleep 1\n# rubocop:enable Acme\n",
+        "# rubocop:disable Acme/NoSleep\nsleep 1\n# rubocop:disable Acme\nsleep 2\n# rubocop:enable Acme\n",
+    ];
+    for source in sources {
+        config(true);
+        fs::write(dir.join("a.rb"), source).unwrap();
+        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        cmd.env("HOME", &dir).env("RBCOP_FALLBACK", "0").args(["-a", "-f", "e", "a.rb"]);
+        let out = cmd.current_dir(&dir).output().unwrap();
+        assert_eq!(text(&out.stdout), "", "{source}");
+        assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), source);
+        if have_rubocop() {
+            same(&dir, &[], &["-f", "e", "a.rb"]);
+            config(false);
+            same(&dir, &[], &["-f", "e", "a.rb"]);
+        }
+    }
+    config(false);
+    fs::write(dir.join("a.rb"), sources[0]).unwrap();
+    let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+    cmd.env("HOME", &dir).env("RBCOP_FALLBACK", "0").args(["-f", "e", "a.rb"]);
+    let out = text(&cmd.current_dir(&dir).output().unwrap().stdout);
+    assert!(out.contains("Unnecessary disabling of `Acme` department."), "{out}");
+}
+
 const NO_BAR: &str = "module CustomCops\n  class NoBar < RuboCop::Cop::Base\n    def on_send(node)\n      \
                       add_offense(node, message: 'bar') if node.method?(:bar)\n    end\n  end\nend\n";
 const BOTH: &str = "require:\n  - ./no_foo.rb\n  - ./no_bar.rb\nAllCops:\n  DisabledByDefault: true\n  \
