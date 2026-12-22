@@ -657,12 +657,11 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
 /// Windows: `write_source` by path. The file is canonicalized and checked against the roots as on
 /// Unix (no descriptor walk: Windows paths here are not raced through symlinks the way the Unix
 /// writer guards against), then, as there, the new content goes to an exclusively created
-/// temporary file beside it that is renamed over it (MoveFileEx replaces), so a failed write
-/// leaves the old file whole. In place when no temporary file can be made.
+/// temporary file beside it that replaces it, so a failed write leaves the old file whole. In
+/// place when the file has other hard links or cannot be replaced with its permissions kept.
 #[cfg(not(unix))]
 pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBuf]) -> std::io::Result<bool> {
     use std::io::{Seek, Write};
-    static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     let target = std::fs::canonicalize(path)?;
     if outside_roots(&target, roots) {
         let msg = format!(
@@ -672,36 +671,22 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
         );
         return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, msg));
     }
-    let (Some(parent), Some(name)) = (target.parent(), target.file_name()) else {
-        return Err(std::io::ErrorKind::InvalidInput.into());
-    };
     // Opened for writing as File.open(path, 'w') would be: a read-only file is refused, and the
-    // rename must not get round that.
-    let mut file = std::fs::OpenOptions::new().read(true).write(true).open(&target)?;
-    let meta = file.metadata()?;
+    // replacement must not get round that.
+    let open = || std::fs::OpenOptions::new().read(true).write(true).open(&target);
+    let mut file = open()?;
     if let Some(read) = read
         && !holds(&file, read)?
     {
         return Ok(false);
     }
-    let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
-    let tmp = parent.join(format!(".{}.rbcop-{}-{n}-{nanos:x}.tmp", name.to_string_lossy(), std::process::id()));
-    if let Ok(mut f) = std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
-        // No handle of rbcop's on the file the rename replaces.
+    if windows::links(&file).is_ok_and(|n| n == 1) {
+        // No handle of rbcop's on the file being replaced.
         drop(file);
-        let written = (|| {
-            f.write_all(new.as_bytes())?;
-            f.set_permissions(meta.permissions())?;
-            f.sync_all()?;
-            drop(f);
-            std::fs::rename(&tmp, &target)
-        })();
-        if written.is_err() {
-            let _ = std::fs::remove_file(&tmp);
+        if windows::replace(&target, new.as_bytes())?.is_none() {
+            return Ok(true);
         }
-        written?;
-        return Ok(true);
+        file = open()?;
     }
     // In place: the new content over the old before the file is cut to its length.
     file.seek(std::io::SeekFrom::Start(0))?;
@@ -720,7 +705,7 @@ pub fn unchanged(real: &Path, read: &[u8]) -> bool {
     }
 }
 
-/// Windows: `write_contained` by path, with the same root and symlink checks.
+/// Windows: `write_contained` by path, with the same root, symlink and hard link checks.
 #[cfg(not(unix))]
 pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: bool) -> std::io::Result<std::fs::File> {
     use std::io::Write;
@@ -741,15 +726,103 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
         return Err(refuse(format!("{} is a symbolic link", crate::config::ruby_path(path))));
     }
     let target = dir_path.join(path.file_name().unwrap());
-    if std::fs::metadata(&target).is_ok_and(|m| !m.is_file()) {
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).append(append);
+    let mut existing = match options.open(&target) {
+        Ok(f) => f,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            let mut f = options.create_new(true).open(&target)?;
+            f.write_all(content)?;
+            return Ok(f);
+        }
+        Err(e) => return Err(e),
+    };
+    if !existing.metadata()?.is_file() || windows::links(&existing)? != 1 {
         return Err(refuse(format!(
             "{} is not a regular file of its own (a link, or another user's)",
             crate::config::ruby_path(path)
         )));
     }
-    let mut f = std::fs::OpenOptions::new().write(true).create(true).append(append).truncate(!append).open(&target)?;
-    f.write_all(content)?;
-    Ok(f)
+    if append {
+        existing.write_all(content)?;
+        return Ok(existing);
+    }
+    drop(existing);
+    match windows::replace(&target, content)? {
+        None => options.open(&target),
+        Some(e) => Err(e),
+    }
+}
+
+/// Windows: what the two writers above need beyond std.
+#[cfg(not(unix))]
+mod windows {
+    use std::fs::{self, File, OpenOptions};
+    use std::io::{Error, Result, Write};
+    use std::os::windows::{ffi::OsStrExt, io::AsRawHandle};
+    use std::path::Path;
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        /// `info` is a BY_HANDLE_FILE_INFORMATION: 13 DWORDs, nNumberOfLinks the eleventh.
+        fn GetFileInformationByHandle(file: *mut std::ffi::c_void, info: *mut [u32; 13]) -> i32;
+        fn ReplaceFileW(
+            replaced: *const u16,
+            replacement: *const u16,
+            backup: *const u16,
+            flags: u32,
+            exclude: *mut std::ffi::c_void,
+            reserved: *mut std::ffi::c_void,
+        ) -> i32;
+    }
+
+    /// How many hard links the open file has.
+    pub fn links(file: &File) -> Result<u32> {
+        let mut info = [0u32; 13];
+        // SAFETY: an open handle, and a buffer the size and alignment of the struct.
+        if unsafe { GetFileInformationByHandle(file.as_raw_handle(), &mut info) } == 0 {
+            return Err(Error::last_os_error());
+        }
+        Ok(info[10])
+    }
+
+    /// Puts `content` in the existing file `target` (a canonical path) through a new file beside
+    /// it. ReplaceFileW, unlike a rename, keeps the old file's permissions, attributes and
+    /// alternate streams. Ok(Some(error)): the old file could not be replaced and is untouched.
+    /// Err: the content could not be written (the old file is untouched), or the old file is gone
+    /// and the content stays in the new one.
+    pub fn replace(target: &Path, content: &[u8]) -> Result<Option<Error>> {
+        static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let Some(name) = target.file_name() else { return Err(std::io::ErrorKind::InvalidInput.into()) };
+        let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
+        let tmp = format!(".{}.rbcop-{}-{n}-{nanos:x}.tmp", name.to_string_lossy(), std::process::id());
+        let tmp = target.with_file_name(tmp);
+        let mut f = match OpenOptions::new().write(true).create_new(true).open(&tmp) {
+            Ok(f) => f,
+            Err(e) => return Ok(Some(e)),
+        };
+        let written = f.write_all(content).and_then(|()| f.sync_all());
+        // No handle of rbcop's on either file.
+        drop(f);
+        if let Err(e) = written {
+            let _ = fs::remove_file(&tmp);
+            return Err(e);
+        }
+        let wide = |p: &Path| p.as_os_str().encode_wide().chain(Some(0)).collect::<Vec<u16>>();
+        let (to, from, null) = (wide(target), wide(&tmp), std::ptr::null_mut());
+        // SAFETY: two NUL-terminated strings alive for the call; the other pointers may be null.
+        if unsafe { ReplaceFileW(to.as_ptr(), from.as_ptr(), std::ptr::null(), 0, null, null) } != 0 {
+            return Ok(None);
+        }
+        let e = Error::last_os_error();
+        // ERROR_UNABLE_TO_MOVE_REPLACEMENT: the old file is removed, the new one not yet renamed.
+        if matches!(target.try_exists(), Ok(false)) {
+            return fs::rename(&tmp, target).map(|()| None);
+        }
+        let _ = fs::remove_file(&tmp);
+        Ok(Some(e))
+    }
 }
 
 /// `openat`, `renameat` and `unlinkat` relative to an open directory (also the result cache's).
@@ -965,6 +1038,49 @@ mod tests {
         ];
         assert_eq!(collate(by_cop, src.clone()).unwrap().rewrite(), "bcdef");
         assert!(collate(vec![("Layout/EmptyLines", fix(&src, |_| {}))], src).is_none());
+    }
+
+    /// Windows: a file keeps its own permissions and its other hard links, and no temporary file
+    /// stays behind, whichever writer replaces it.
+    #[test]
+    #[cfg(windows)]
+    fn windows_writers_keep_permissions_and_links() {
+        let dir = std::env::temp_dir().join(format!("rbcop write source {}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let roots = [std::fs::canonicalize(&dir).unwrap()];
+        let file = dir.join("x.rb");
+        std::fs::write(&file, "old\n").unwrap();
+        // An entry the directory does not give its files: Everyone (S-1-1-0) may read.
+        let icacls = |args: &[&str]| {
+            let out = std::process::Command::new("icacls").arg(&file).args(args).output().unwrap();
+            assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stdout));
+            String::from_utf8_lossy(&out.stdout).into_owned()
+        };
+        let before = icacls(&[]);
+        icacls(&["/grant", "*S-1-1-0:(R)"]);
+        let granted = icacls(&[]);
+        assert_ne!(before, granted);
+        assert!(write_source(&file, "new\n", Some(b"old\n"), &roots).unwrap());
+        assert_eq!(std::fs::read(&file).unwrap(), b"new\n");
+        assert_eq!(icacls(&[]), granted);
+        drop(write_contained(&file, b"todo\n", &roots, false).unwrap());
+        assert_eq!(std::fs::read(&file).unwrap(), b"todo\n");
+        assert_eq!(icacls(&[]), granted);
+        drop(write_contained(&file, b"more\n", &roots, true).unwrap());
+        assert_eq!(std::fs::read(&file).unwrap(), b"todo\nmore\n");
+        drop(write_contained(&dir.join("new.yml"), b"n\n", &roots, false).unwrap());
+        assert_eq!(std::fs::read(dir.join("new.yml")).unwrap(), b"n\n");
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 2, "temp file left behind");
+        // A hard-linked file is written in place: both names see the new, shorter content.
+        let link = dir.join("y.rb");
+        std::fs::hard_link(&file, &link).unwrap();
+        assert!(write_source(&file, "z\n", None, &roots).unwrap());
+        assert_eq!(std::fs::read(&link).unwrap(), b"z\n");
+        let err = write_contained(&file, b"no\n", &roots, false).unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
+        assert_eq!(std::fs::read(&link).unwrap(), b"z\n");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

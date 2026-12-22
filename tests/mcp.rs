@@ -135,8 +135,11 @@ fn mcp_tools_refuse_version_control_metadata() {
     ];
     let lines = mcp(&dir, &[], &requests);
     assert_eq!(lines.len(), requests.len(), "{lines:?}");
+    // The real path as Ruby spells it: on Windows forward slashes, without `\\\\?\\`.
+    let real = format!(" resolves to {}/", rbcop::config::ruby_path(&dir));
     for line in &lines {
         assert!(line.contains("\"isError\":true") && line.contains("inside version control metadata"), "{line}");
+        assert!(line.contains(&real), "{line}");
     }
     assert_eq!(std::fs::read_to_string(dir.join(".git/config")).unwrap(), "[core]\n");
     assert_eq!(std::fs::read_to_string(dir.join(".git/x.rb")).unwrap(), "puts( 1)\n");
@@ -167,8 +170,10 @@ fn mcp_tools_refuse_to_write_evaluated_config() {
     requests.push(tool_call(100, "inspection", r#"{"path":"spec/a.rb"}"#));
     let lines = mcp(&dir, &[], &requests);
     assert_eq!(lines.len(), requests.len(), "{lines:?}");
+    let real = format!(" resolves to {}/", rbcop::config::ruby_path(&dir));
     for line in &lines[..paths.len()] {
         assert!(line.contains("\"isError\":true") && line.contains("rbcop would evaluate"), "{line}");
+        assert!(line.contains(&real), "{line}");
     }
     for p in paths {
         assert!(!dir.join(p).exists(), "{p} was written");
