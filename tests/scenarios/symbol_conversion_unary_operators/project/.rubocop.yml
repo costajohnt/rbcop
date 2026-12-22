@@ -1,0 +1,11 @@
+# Symbol#inspect quotes `!@` and `~@` (`:!@` is the symbol `:!`), but not `+@` and `-@` (#866).
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Lint/SymbolConversion:
+  Enabled: true
+Style/StringHashKeys:
+  Enabled: true
+Style/ConcatArrayLiterals:
+  Enabled: true
