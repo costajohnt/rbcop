@@ -9,7 +9,7 @@
 #   ruby's path, see its header), check-cache.sh on mastodon (every formatter and -a/-A on a warm
 #   result cache against --cache false, with the project's own config) and check-autocorrect-all.sh
 #   (-A with every cop against live RuboCop) on the first 100 offending files of specs, rails and
-#   discourse
+#   discourse, and check-variants.sh (non-default cop options against live RuboCop)
 # usage: scripts/ci.sh   or   RBCOP_CORPUS=... RBCOP_ORACLE=... RUBOCOP=... scripts/ci.sh
 # Prints `ci: ok at <sha>` on success (`<sha>-dirty` with uncommitted changes, which that commit
 # does not hold); any failure exits non-zero. --locked: a stale Cargo.lock fails here, as it
@@ -30,6 +30,7 @@ if [ -n "${RBCOP_CORPUS:-}" ] && [ -n "${RBCOP_ORACLE:-}" ]; then
   # other corpora require gems the pinned gem home lacks, and specs takes over 40 minutes here.
   scripts/check-cache.sh "$RBCOP_CORPUS/mastodon"
   LIMIT=100 scripts/check-autocorrect-all.sh specs rails discourse
+  scripts/check-variants.sh
 else
   echo "ci: corpus tier skipped (set RBCOP_CORPUS and RBCOP_ORACLE to run it)"
 fi
