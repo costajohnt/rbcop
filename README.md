@@ -56,7 +56,7 @@ for offense in &report.offenses {
 let catalog = rbcop::cops(); // every implemented cop, and whether it can correct
 ```
 
-The API is on [docs.rs](https://docs.rs/rbcop). Any release before 1.0 may change it, so pin an exact version (`rbcop = "=0.4.0"`). A build that has another version of Prism cannot link rbcop.
+`report.warnings` holds what the command line prints as warnings for the file (a directive naming no department, a cop's own warning) and `report.errors` the failures; neither is an offense. The API is on [docs.rs](https://docs.rs/rbcop). Any release before 1.0 may change it, so pin an exact version (`rbcop = "=0.4.0"`). A build that has another version of Prism cannot link rbcop.
 
 ## Usage
 

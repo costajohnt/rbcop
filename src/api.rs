@@ -102,7 +102,8 @@ impl Config {
         });
         inspected.unwrap_or_else(|e| {
             let errors = vec![format!("rbcop: not inspecting {}: {e}", config::ruby_path(&path))];
-            (Report { offenses: Vec::new(), text: String::from_utf8_lossy(source).into_owned(), errors }, None)
+            let text = String::from_utf8_lossy(source).into_owned();
+            (Report { offenses: Vec::new(), text, errors, warnings: Vec::new() }, None)
         })
     }
 
@@ -119,15 +120,19 @@ impl Config {
                 }
             })
         });
-        let mut errors: Vec<String> =
-            runner::take_file_errors().into_iter().filter(|(_, warning)| !warning).map(|(e, _)| e).collect();
+        let (mut warnings, mut errors) = (Vec::new(), Vec::new());
+        for (message, warning) in runner::take_file_errors() {
+            if warning { warnings.push(message) } else { errors.push(message) }
+        }
+        warnings.extend(runner::take_file_warnings());
+        warnings.extend(file.warnings);
         errors.extend(looped);
         errors.extend(file.abort);
         let mut offenses = file.offenses;
         if mode.is_none() {
             offenses.sort_by(|a, b| (a.start, a.cop, &a.message).cmp(&(b.start, b.cop, &b.message)));
         }
-        (Report { offenses, text: file.text, errors }, corrected)
+        (Report { offenses, text: file.text, errors, warnings }, corrected)
     }
 }
 
@@ -188,6 +193,9 @@ pub struct Report {
     /// Failures while inspecting this file: a cop that stopped, corrections that loop, a thread
     /// that did not start.
     pub errors: Vec<String>,
+    /// What the command line prints as warnings for this file: a directive naming no department or
+    /// an unknown cop, a cop's own warning. They do not fail the run.
+    pub warnings: Vec<String>,
 }
 
 /// What [`autocorrect`] did to one file.
