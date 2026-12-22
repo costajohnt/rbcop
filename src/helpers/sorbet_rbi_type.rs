@@ -911,7 +911,9 @@ impl<'a> RbsParser<'a> {
             let f = self.function(true)?;
             return Ok(proc_of(f));
         }
-        if self.peek("{") || self.peek("\"") || self.peek("'") || self.peek(":") || self.peek("-") || self.peek("`") {
+        // `:sym`, not `::Name`
+        let symbol = self.peek(":") && !self.peek("::");
+        if symbol || self.peek("{") || self.peek("\"") || self.peek("'") || self.peek("-") || self.peek("`") {
             return Err(true);
         }
         if self.s.get(self.i).is_some_and(u8::is_ascii_digit) {
@@ -994,11 +996,19 @@ impl<'a> RbsParser<'a> {
         Ok(Type::Simple(name))
     }
 
+    /// At the `?` of an untyped function, `(?) -> T`, rather than of an optional argument, `(?T)`.
+    fn untyped_parameters(&mut self) -> bool {
+        let start = self.i;
+        let untyped = self.eat("?") && self.peek(")");
+        self.i = start;
+        untyped
+    }
+
     /// A parameter list `( ... )` (or none) and `-> type`; `proc` for `^`, no block allowed.
     fn function(&mut self, proc: bool) -> R<Function> {
         let mut f = Function::default();
         if self.eat("(") {
-            if self.eat("?") {
+            if self.untyped_parameters() {
                 return Err(true);
             }
             if !self.eat(")") {
@@ -1127,7 +1137,7 @@ fn parse_method_type(s: &str) -> R<MethodType> {
     p.vars = type_params.clone();
     let mut function = Function::default();
     if p.eat("(") {
-        if p.eat("?") {
+        if p.untyped_parameters() {
             return Err(true);
         }
         if !p.eat(")") {

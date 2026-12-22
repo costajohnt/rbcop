@@ -1,0 +1,10 @@
+# An RBS comment whose first argument is optional, `(?String a) -> void`, or whose types start with `::`
+# (#883).
+plugins:
+  - rubocop-sorbet
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+  NewCops: disable
+Sorbet/EnforceSignatures:
+  Enabled: true
