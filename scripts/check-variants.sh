@@ -1,7 +1,7 @@
 #!/bin/sh
 # Option gate: rbcop against live RuboCop with every cop on and non-default options
 # (scripts/fuzz/config.rb, variants 0 to 3), on the construct matrices (scripts/fuzz/matrix.rb).
-# usage: RUBOCOP=... scripts/check-variants.sh   (about 3 minutes on 4 cores)
+# usage: RUBOCOP=... scripts/check-variants.sh   (about 6 minutes on 4 cores)
 # env: VARIANTS (default "0 1 2 3"); OUT (scratch dir, default a temporary one, removed on success)
 # Exit 0 only if every variant matches. Differences are in $OUT/<k>/all.diff.
 set -eu
