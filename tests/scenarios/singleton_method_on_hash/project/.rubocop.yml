@@ -1,0 +1,5 @@
+# The parser gem's builder rejects a singleton method on a hash literal, which Ruby accepts (#882).
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false

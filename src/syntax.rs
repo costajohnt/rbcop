@@ -108,8 +108,8 @@ static LVAR_NAME: std::sync::LazyLock<regex::Regex> =
     std::sync::LazyLock::new(|| regex::Regex::new(r"\A[\p{Lowercase}_][\p{Alphabetic}\p{Nd}_]*\z").unwrap());
 
 /// The runner's checks before any cop, in one walk (#780): `None` when the tree is nested more than
-/// `runner::MAX_AST_DEPTH` levels deep (as `ast::deeper_than`), else the pattern variable errors
-/// and, with `regexps` (the text), `regexp_compile_errors`.
+/// `runner::MAX_AST_DEPTH` levels deep (as `ast::deeper_than`), else the errors the parser gem's
+/// builder adds (pattern variable names, a singleton method on a hash literal) and, with `regexps` (the text), `regexp_compile_errors`.
 ///
 /// Pattern variables: the parser gem builder's `check_lvar_name` (`in x`, `in {x:}`, `in [*x]`,
 /// `in a => x`): Ruby's `[[:lower:]]`/`[[:alnum:]]` reject names Prism accepts, such as one starting
@@ -196,6 +196,20 @@ pub fn pre_cop_checks(
                 let msg = format!("`{name}' is not allowed as a local variable name");
                 self.out.push((loc.start_offset(), loc.end_offset(), msg));
             }
+        }
+        fn visit_def_node(&mut self, n: &ruby_prism::DefNode<'pr>) {
+            // `def ({}).foo`: Prism checks the other literals itself.
+            let body = n.receiver().and_then(|r| r.as_parentheses_node()).and_then(|p| p.body());
+            if let Some(b) = body
+                && b.as_statements_node().map_or(b.as_hash_node().is_some(), |s| {
+                    s.body().len() == 1 && s.body().iter().all(|n| n.as_hash_node().is_some())
+                })
+            {
+                let loc = b.location();
+                let msg = "cannot define a singleton method for a literal".to_string();
+                self.out.push((loc.start_offset(), loc.end_offset(), msg));
+            }
+            ruby_prism::visit_def_node(self, n);
         }
         fn visit_regular_expression_node(&mut self, n: &ruby_prism::RegularExpressionNode<'pr>) {
             self.regexp(&n.as_node(), n.content_loc(), n.closing_loc());
