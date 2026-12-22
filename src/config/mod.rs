@@ -566,7 +566,7 @@ impl Resolved {
     }
 
     /// The config of `name`, the `i`th of the cop names this config was built from (as
-    /// `crate::cops::ALL` is in rbcop's run): no hashing for the runner's per-file scan of every
+    /// `crate::plugin::cops` is in rbcop's run): no hashing for the runner's per-file scan of every
     /// cop (#388).
     pub fn cop_at(&self, i: usize, name: &str) -> &CopConfig {
         match self.cop_list.get(i) {
@@ -1869,7 +1869,9 @@ impl Store {
                 // so the gem need not be installed. A `plugin_class_name` is looked up as for any
                 // gem (#556, #568).
                 // ponytail: with the gem not installed the name is not checked.
+                // Nor is a registered plugin's, which is no gem: looking it up would start Ruby.
                 if let Load::NamedPlugin(class) = &load
+                    && !native.plugin_class.is_empty()
                     && let Ok(Feature { dir: Some(dir), file, .. }) = self.feature(&name)
                     && let Some(problem) =
                         named_plugin_problem(&name, class, &self.constant_files(&name, dir.join("lib"), file))
@@ -2106,7 +2108,7 @@ impl Store {
         // dynamically built class name is not seen and still runs natively.
         for (name, (class, _)) in ruby_constant_kinds(&[file.to_path_buf()]) {
             let cop = name.strip_prefix("RuboCop::Cop::").map(|c| c.replace("::", "/"));
-            if let Some(cop) = cop.filter(|c| class && crate::cops::ALL.iter().any(|r| r.name == *c))
+            if let Some(cop) = cop.filter(|c| class && crate::plugin::cops().iter().any(|r| r.name == *c))
                 && !cops.iter().any(|(c, _)| *c == cop)
             {
                 cops.push((cop, false));
@@ -2755,7 +2757,7 @@ fn names_native_cop(path: &Path) -> bool {
     let Ok(text) = std::fs::read_to_string(path) else { return false };
     RE.captures_iter(&text).any(|c| {
         let name = c[1].replace("::", "/");
-        crate::cops::ALL.iter().any(|r| r.name == name)
+        crate::plugin::cops().iter().any(|r| r.name == name)
     })
 }
 

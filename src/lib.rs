@@ -11,6 +11,12 @@
 //! # Ok::<(), String>(())
 //! ```
 //!
+//! To lint with cops of your own, implement [`Cop`](cop::Cop), describe them in a [`Plugin`] and
+//! [`register`] it: for the calls above, or for a command line of your own with [`cli::main`].
+//! [docs/custom-cops.md] walks through one, and [`testing`] tests it.
+//!
+//! [docs/custom-cops.md]: https://github.com/costajohnt/rbcop/blob/master/docs/custom-cops.md
+//!
 //! Any release before 1.0 may change this API, so pin an exact version.
 //!
 //! What a host should know:
@@ -24,6 +30,9 @@
 //! - The build needs a C compiler and libclang. A build that has another version of Prism cannot
 //!   link rbcop.
 
+// The command line's modules (src/cli) name the crate as a program using it does.
+extern crate self as rbcop;
+
 mod api;
 #[doc(hidden)]
 pub mod ast;
@@ -31,9 +40,9 @@ pub mod ast;
 pub mod autocorrect;
 #[doc(hidden)]
 pub mod autogen;
+pub mod cli;
 #[doc(hidden)]
 pub mod config;
-#[doc(hidden)]
 pub mod cop;
 #[doc(hidden)]
 pub mod cops;
@@ -49,7 +58,7 @@ pub mod helpers;
 pub mod legacy_syntax;
 #[doc(hidden)]
 pub mod node_kind;
-#[doc(hidden)]
+mod plugin;
 pub mod prelude;
 #[doc(hidden)]
 pub mod project_index;
@@ -61,6 +70,7 @@ pub mod source;
 pub mod syntax;
 #[doc(hidden)]
 pub mod targets;
+pub mod testing;
 #[doc(hidden)]
 pub mod unified_diff;
 #[doc(hidden)]
@@ -68,11 +78,13 @@ pub mod yaml;
 
 pub use api::{Config, CopInfo, Fixed, Report, autocorrect, cops, lint};
 pub use autocorrect::Mode;
-pub use cop::{Offense, Severity};
+pub use cop::{Offense, Registered, Severity};
+pub use plugin::{Plugin, register};
+pub use ruby_prism;
 
 /// `--no-ruby` / `RBCOP_NO_RUBY=1` (#771): rbcop starts no `ruby`, `rubocop` or `bundle`. What
 /// needs Ruby fails with `refuse`'s error; the RuboCop fallback is skipped and reported instead
-/// (src/fallback.rs). Either wins over RBCOP_FALLBACK, `=1` included.
+/// (src/cli/fallback.rs). Either wins over RBCOP_FALLBACK, `=1` included.
 #[doc(hidden)]
 pub mod no_ruby {
     use std::sync::atomic::{AtomicBool, Ordering::Relaxed};

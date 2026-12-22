@@ -1,0 +1,155 @@
+# Your own cops, in Rust
+
+A project can link its own cops into rbcop and run them next to the built-in ones, in the same
+process. They need no RuboCop and no Ruby. (Cops left in Ruby still work: rbcop hands them to
+RuboCop, see [known-gaps.md](known-gaps.md).)
+
+You build your own binary: a crate that depends on rbcop, registers your plugin and calls rbcop's
+command line. There is no plugin file for the stock `rbcop` binary to load.
+
+## The crate
+
+```toml
+[package]
+name = "acme-rbcop"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+rbcop = "=0.5.0" # exact: see "What may change"
+
+# rbcop's own binary uses it on Linux; the system allocators slow the worker threads down.
+[target.'cfg(target_os = "linux")'.dependencies]
+mimalloc = { version = "0.1", default-features = false }
+
+[profile.release]
+lto = "thin"
+```
+
+```rust
+use rbcop::prelude::*;
+use rbcop::{Plugin, Registered};
+
+#[cfg(target_os = "linux")]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
+struct NoSleep;
+
+impl Cop for NoSleep {
+    fn kinds(&self) -> &'static [usize] {
+        &[kind::CALL_NODE]
+    }
+    fn restrict_on_send(&self) -> &'static [&'static str] {
+        &["sleep"]
+    }
+    fn on_node(&self, cx: &mut Cx, node: &Node) {
+        let (start, end) = send_range(&node.as_call_node().unwrap());
+        cx.add(start, end, "Do not sleep.");
+    }
+}
+
+const ACME: Plugin = Plugin {
+    name: "rubocop-acme",
+    version: env!("CARGO_PKG_VERSION"),
+    default_yml: include_str!("../default.yml"),
+    cops: &[Registered { name: "Acme/NoSleep", cop: &NoSleep }],
+};
+
+fn main() -> std::process::ExitCode {
+    if let Err(e) = rbcop::register(&[ACME]) {
+        eprintln!("{e}");
+        return 2.into();
+    }
+    rbcop::cli::main()
+}
+```
+
+`default.yml` is what a plugin gem has as `config/default.yml`: an entry for every cop, with its
+defaults.
+
+```yaml
+Acme/NoSleep:
+  Description: Tests must not sleep.
+  Enabled: true
+  Include:
+    - '**/test/**/*.rb'
+```
+
+A config turns the plugin on as it would the gem:
+
+```yaml
+plugins:
+  - rubocop-acme
+```
+
+From there the department is like any other plugin's: `# rubocop:disable Acme`, `--only`,
+`--show-cops`, `-a`, config validation and the result cache all know it. A config without the
+`plugins:` entry gets no custom cops.
+
+[examples/custom_cops.rs](../examples/custom_cops.rs) is a complete program, with a correction, a
+cop that reads comments, and tests. Cops shared by several projects, or helpers shared by several
+cops, are ordinary crates: `register` takes a list of plugins.
+
+## Writing a cop
+
+[porting-cops.md](porting-cops.md) is the guide rbcop's own cops follow: "Writing the cop",
+"Autocorrect", and how parser's nodes map to Prism's. There is no node pattern matcher: a
+`def_node_matcher` becomes a few checks on the node's fields.
+
+- `kinds` and `restrict_on_send` choose the nodes `on_node` gets.
+- `on_file` runs once per file, after them: comments are `cx.src.comments`.
+- `cx.cfg` has the cop's options, `cx.add` and `cx.add_fix` report.
+- A cop is shared by all threads. What it collects in one file goes in `cx.state::<T>()`.
+
+## Testing
+
+`rbcop::testing::CopTest` runs one cop as RuboCop's `expect_offense` does:
+
+```rust
+#[test]
+fn no_sleep() {
+    let cop = CopTest::new(&ACME, "Acme/NoSleep").path("test/a_test.rb");
+    cop.expect_offense("\
+sleep 1
+^^^^^^^ Do not sleep.
+");
+    cop.expect_no_offenses("wait 1\n");
+}
+```
+
+`path` places the source, which a cop with an `Include` needs. `config` sets options, `expect_correction` also checks what `-A` writes, and `[...]` at the end of
+a message matches the rest of it.
+
+## Moving from Ruby, a cop at a time
+
+- While the gem `rubocop-acme` still has cops you have not ported, keep their entries in
+  `default_yml`. RuboCop runs a cop that has an entry but no Rust, and rbcop runs the ported ones.
+  This needs a real gem, in the Gemfile with `path:` if it lives in the project. Its Ruby copy of a
+  ported cop can stay or go.
+- Remove a `require:` of the Ruby files once their cops are ported. While a config requires a Ruby
+  file that defines a cop, RuboCop runs that cop, whether or not you registered one of its name.
+- RuboCop reads the same config. As long as anything still needs it (another custom cop, a plugin
+  rbcop does not have), the gem named under `plugins:` must be installed. When nothing does, no
+  Ruby starts and the gem can go.
+
+## Limits
+
+- A plugin's departments are its own: `Style/Mine` and `Rails/Mine` are refused.
+- `--plugin rubocop-acme` on the command line hands the run to RuboCop, as for any plugin. Name the
+  plugin in the config.
+- Every plugin is registered in one call, before the first config loads.
+- A cop that panics is reported as a cop error for that file, so do not build with
+  `panic = "abort"`.
+- An editor or a pre-commit hook must run your binary, not `rbcop`.
+
+## What may change
+
+rbcop is before 1.0 and any minor release may break a cop crate, so pin an exact version.
+
+| Use | Expect |
+|---|---|
+| `register`, `Plugin`, `Registered`, `cli::main`, `testing` | Small, and meant to stay as they are |
+| `Cop`, the methods of `Cx`, `Corrector`, `prelude` | Changes only with a reason, listed in the release notes |
+| `ruby_prism` nodes | Change when rbcop moves to another Prism, which follows RuboCop. Use `rbcop::ruby_prism`, not a dependency of your own |
+| `helpers`, `directives` and every other hidden module | rbcop's internals: usable, but may change in any release |

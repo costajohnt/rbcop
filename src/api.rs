@@ -17,6 +17,8 @@ pub struct Config(Arc<Inner>);
 
 #[derive(Clone)]
 struct Inner {
+    /// The one cop to run, whether or not `cfg` enables it (`--only`).
+    only: Option<String>,
     /// Keep each offense's correction in `Offense::edits` ([`Config::record_edits`]).
     record_edits: bool,
     cfg: Arc<Resolved>,
@@ -36,7 +38,7 @@ impl Config {
     /// An invalid config, or one that needs Ruby (ERB, `inherit_gem`, a remote `inherit_from`, a
     /// plugin rbcop does not implement): the library never starts a process.
     pub fn from_yaml(yaml: &str, path: &Path) -> Result<Config, String> {
-        Config::load(path, Some(yaml.into()))
+        Config::load(path, Some(yaml.into()), None)
     }
 
     /// [`Config::from_yaml`] with the file at `path`.
@@ -45,7 +47,23 @@ impl Config {
     ///
     /// Those of [`Config::from_yaml`], or the file cannot be read.
     pub fn from_file(path: &Path) -> Result<Config, String> {
-        Config::load(path, None)
+        Config::load(path, None, None)
+    }
+
+    /// [`Config::from_yaml`], running `cop` alone.
+    pub(crate) fn only(yaml: &str, path: &Path, cop: &str) -> Result<Config, String> {
+        Config::load(path, Some(yaml.into()), Some(cop.into()))
+    }
+
+    /// Whether `cop` looks at `path` at all: its `Include` and `Exclude`, and the Ruby and Rails it is for.
+    pub(crate) fn inspects(&self, cop: &str, path: &Path) -> bool {
+        let cfg = &self.0.cfg;
+        crate::plugin::cops().iter().find(|r| r.name == cop).is_some_and(|r| {
+            let (min, max) = r.cop.ruby_range();
+            (min..=max).contains(&cfg.target_ruby)
+                && (r.cop.min_rails() == 0.0 || cfg.target_rails_version() >= r.cop.min_rails())
+                && cfg.relevant(cfg.cop(cop), &config::expand_path(path, &config::cwd()))
+        })
     }
 
     /// What RuboCop would print while loading this config.
@@ -66,7 +84,7 @@ impl Config {
     /// cop whose `Safe` or `SafeAutoCorrect` is false), None when no mode does (the cop has no
     /// correction, `AutoCorrect` turns it off, or rbcop does not implement it).
     pub fn autocorrect_mode(&self, cop: &str) -> Option<crate::Mode> {
-        let registered = crate::cops::ALL.iter().find(|r| r.name == cop)?;
+        let registered = crate::plugin::cops().iter().find(|r| r.name == cop)?;
         if !registered.cop.correctable() {
             return None;
         }
@@ -82,13 +100,13 @@ impl Config {
         self.0.cfg.file_to_exclude(&config::expand_path(path, &config::cwd()))
     }
 
-    fn load(path: &Path, text: Option<Arc<str>>) -> Result<Config, String> {
+    fn load(path: &Path, text: Option<Arc<str>>, only: Option<String>) -> Result<Config, String> {
         crate::no_ruby::set();
         let path = config::expand_path(path, &config::cwd());
         let loaded = Arc::new(Loaded::new());
-        let (cfg, warnings) = cop_registry::scoped(&loaded, || resolve(&path, text))
+        let (cfg, warnings) = cop_registry::scoped(&loaded, || resolve(&path, text, only.as_deref()))
             .map_err(|e| e.strip_prefix("Error: ").unwrap_or(&e).to_string())?;
-        Ok(Config(Arc::new(Inner { record_edits: false, cfg, loaded, warnings })))
+        Ok(Config(Arc::new(Inner { only, record_edits: false, cfg, loaded, warnings })))
     }
 
     /// The report, and under `mode` the corrected source: on a thread with the stack deep nesting
@@ -109,7 +127,10 @@ impl Config {
     fn run(&self, source: &[u8], path: &Path, mode: Option<crate::Mode>) -> (Report, Option<String>) {
         let cfg = &*self.0.cfg;
         let display = config::relative_path(path, &config::cwd());
-        let selected = |cop: &str| selected(cfg, cop);
+        let selected = |cop: &str| match self.0.only.as_deref() {
+            Some(only) => cop == only || cop == "Lint/Syntax",
+            None => selected(cfg, cop),
+        };
         let (file, corrected, looped) = crate::cop::with_recorded_edits(self.0.record_edits, || {
             cop_registry::scoped(&self.0.loaded, || match mode {
                 None => (runner::inspect_bytes(path, &display, source.to_vec(), cfg, &selected), None, None),
@@ -137,10 +158,15 @@ fn selected(cfg: &Resolved, cop: &str) -> bool {
 }
 
 /// The config at `path` and its warnings.
-fn resolve(path: &Path, text: Option<Arc<str>>) -> Result<(Arc<Resolved>, Vec<String>), String> {
-    let opts =
-        Options { config_file: Some(path.to_path_buf()), config_text: text, embedded: true, ..Options::default() };
-    let names = crate::cops::ALL.iter().map(|c| c.name).chain(["Lint/Syntax"]).collect();
+fn resolve(path: &Path, text: Option<Arc<str>>, only: Option<&str>) -> Result<(Arc<Resolved>, Vec<String>), String> {
+    let opts = Options {
+        config_file: Some(path.to_path_buf()),
+        config_text: text,
+        embedded: true,
+        only: only.into_iter().map(String::from).collect(),
+        ..Options::default()
+    };
+    let names = crate::plugin::cops().iter().map(|c| c.name).chain(["Lint/Syntax"]).collect();
     let mut store = Store::new(opts, names)?;
     // The command line goes on without the cops of a gem it may not look for.
     if let Some(refusal) = store.warnings.iter().find(|w| crate::no_ruby::refused(w)) {
@@ -170,9 +196,9 @@ pub struct CopInfo {
 }
 
 /// Every cop rbcop implements, sorted by department then file name: the cops of RuboCop and of
-/// the plugins rbcop has built in.
+/// the plugins rbcop has built in, then those of [`register`](crate::register)ed plugins.
 pub fn cops() -> Vec<CopInfo> {
-    crate::cops::ALL.iter().map(|r| CopInfo { name: r.name, supports_autocorrect: r.cop.correctable() }).collect()
+    crate::plugin::cops().iter().map(|r| CopInfo { name: r.name, supports_autocorrect: r.cop.correctable() }).collect()
 }
 
 /// What [`lint`] found in one file.

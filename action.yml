@@ -72,7 +72,7 @@ runs:
         sh "$GITHUB_ACTION_PATH/scripts/dist/install.sh" "$VERSION" "$RUNNER_TEMP/rbcop-bin"
         echo "$RUNNER_TEMP/rbcop-bin" >> "$GITHUB_PATH"
     # The result cache: entries live under <root>/rbcop_cache/<build>/<context>, where <build> digests
-    # the binary itself (src/cache.rs), so entries of another build are never read and the key
+    # the binary itself (src/cli/cache.rs), so entries of another build are never read and the key
     # only has to keep them apart to save space. A new key every commit, restored from the newest
     # entry with the same config: files left unchanged since then hit. MaxFilesInCache prunes the
     # oldest entries as usual (tar keeps their mtimes). Restore and save are separate steps so a

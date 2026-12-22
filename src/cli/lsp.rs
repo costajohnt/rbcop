@@ -2,7 +2,7 @@
 //! Requests are handled one at a time, in order (RuboCop's server is single-threaded); each
 //! response is written as RuboCop's `JSON.generate` writes it, `jsonrpc` last.
 
-use crate::serve::{Json, Runtime, uri_path};
+use super::serve::{Json, Runtime, uri_path};
 use rbcop::config::{Resolved, Store};
 use rbcop::formatter::json;
 use std::collections::HashMap;

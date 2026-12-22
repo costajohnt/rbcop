@@ -12,7 +12,8 @@ pub struct NativePlugin {
     pub gem: &'static str,
     /// The version in docs/plugins.md (what `-V` lists).
     pub version: &'static str,
-    /// Its `default_lint_roller_plugin` class.
+    /// Its `default_lint_roller_plugin` class; empty for one a host program registered
+    /// (crate::plugin), whose class name nothing checks.
     pub plugin_class: &'static str,
     /// The departments its cops live in.
     pub departments: &'static [&'static str],
@@ -122,18 +123,18 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
-    NATIVE_PLUGINS.iter().find(|p| p.gem == gem)
+    crate::plugin::plugins().find(|p| p.gem == gem)
 }
 
 /// The native plugin a cop belongs to, if any.
 pub fn plugin_of(cop: &str) -> Option<&'static NativePlugin> {
     let dept = department_of(cop);
-    NATIVE_PLUGINS.iter().find(|p| p.departments.contains(&dept))
+    crate::plugin::plugins().find(|p| p.departments.contains(&dept))
 }
 
 /// Cop names in a default.yml, in file order.
-fn cop_names(yml: &'static str) -> Vec<&'static str> {
-    static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^([A-Z]\w*(?:/\w+)+):").unwrap());
+pub(crate) fn plugin_cop_names(yml: &'static str) -> Vec<&'static str> {
+    static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?m)^["']?([A-Z]\w*(?:/\w+)+)["']?:"#).unwrap());
     without_departments(RE.captures_iter(yml).map(|c| c.get(1).unwrap().as_str()).collect())
 }
 
@@ -159,8 +160,15 @@ pub struct Registry {
     core: LazyLock<Vec<&'static str>>,
 }
 
+impl Registry {
+    /// RuboCop's own cops.
+    pub(crate) fn core(&self) -> &[&'static str] {
+        &self.core
+    }
+}
+
 pub static REGISTRY: Registry =
-    Registry { core: LazyLock::new(|| in_registry_order(cop_names(crate::config::DEFAULT_YML))) };
+    Registry { core: LazyLock::new(|| in_registry_order(plugin_cop_names(crate::config::DEFAULT_YML))) };
 
 /// What loading configs adds to the registry. RuboCop keeps it for the whole process, and so does
 /// the command line (`RUN`); the library keeps one per config (`scoped`), so that one project's
@@ -268,7 +276,7 @@ fn add_plugin(loaded: &Loaded, plugin: &'static NativePlugin) {
     reg.1.push(plugin.gem);
     let mut names = reg.0.unwrap_or_else(|| REGISTRY.core.as_slice()).to_vec();
     // A plugin's default.yml also configures some of RuboCop's cops: those are registered already.
-    let mut new: Vec<&'static str> = cop_names(plugin.default_yml).into_iter().filter(|n| !names.contains(n)).collect();
+    let mut new: Vec<&'static str> = plugin_cop_names(plugin.default_yml).into_iter().filter(|n| !names.contains(n)).collect();
     // A cop class the gem defines without a default.yml entry is registered all the same
     // (rubocop-sorbet's Sorbet/ValidGemVersionAnnotations); registry.tsv lists it.
     for n in crate::autocorrect::registry_cops() {
@@ -375,7 +383,7 @@ pub fn is_known(cop: &str) -> bool {
 /// unknowable, so a directive naming it is never judged redundant.
 pub fn is_unrunnable(cop: &str) -> bool {
     static IMPLEMENTED: LazyLock<HashSet<&'static str>> =
-        LazyLock::new(|| crate::cops::ALL.iter().map(|r| r.name).chain(["Lint/Syntax"]).collect());
+        LazyLock::new(|| crate::plugin::cops().iter().map(|r| r.name).chain(["Lint/Syntax"]).collect());
     is_known(cop) && (!IMPLEMENTED.contains(cop) || is_custom(cop))
 }
 

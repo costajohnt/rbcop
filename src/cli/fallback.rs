@@ -11,7 +11,7 @@ use std::process::{Command, Stdio};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
-const FORMATTER: &str = include_str!("fallback_formatter.rb");
+const FORMATTER: &str = include_str!("../fallback_formatter.rb");
 
 /// Loaded through RUBYOPT before RuboCop: the child reads no `.rubocop` arguments file (the prepend
 /// on the singleton class outlives RuboCop's own `def self.read_as_arguments`).
@@ -50,7 +50,7 @@ pub fn errored() -> bool {
     ERRORED.load(Relaxed)
 }
 
-/// The run comes from an editor or a server (`editor_context` in src/main.rs): no RuboCop unless
+/// The run comes from an editor or a server (`editor_context` in src/cli/mod.rs): no RuboCop unless
 /// RBCOP_FALLBACK=1.
 pub fn editor_context() {
     EDITOR.store(true, Relaxed);
@@ -360,11 +360,15 @@ pub fn run(
         .env_remove("RUBOCOP_OPTS")
         .env("RUBYOPT", rubyopt)
         .env("RBCOP_REGISTRY", rbcop::helpers::cop_registry::REGISTRY.join(","))
-        .env(
-            "RBCOP_NATIVE_GEMS",
-            rbcop::helpers::cop_registry::NATIVE_PLUGINS.iter().map(|p| p.gem).collect::<Vec<_>>().join(","),
-        )
+        .env("RBCOP_NATIVE_GEMS", rbcop::plugin::plugins().map(|p| p.gem).collect::<Vec<_>>().join(","))
         .stdin(Stdio::null());
+    // A registered plugin's gem need not have every cop its Rust has: RuboCop would refuse their
+    // names in --except and in the config, which rbcop has checked.
+    let registered = rbcop::plugin::registered_cops();
+    if !registered.is_empty() {
+        cmd.arg("--ignore-unrecognized-cops");
+        cmd.env("RBCOP_REGISTERED", registered.iter().map(|c| c.name).collect::<Vec<_>>().join(","));
+    }
     if let Some(paths) = rubylib {
         cmd.env("RUBYLIB", paths);
     }
@@ -412,7 +416,7 @@ pub fn run(
         (rbcop::runner::display_suppressed(), "--display-suppressed"),
         (rbcop::helpers::lsp::enabled(), "--editor-mode"),
         (o.ignore_parent_exclusion, "--ignore-parent-exclusion"),
-        (o.ignore_unrecognized_cops, "--ignore-unrecognized-cops"),
+        (o.ignore_unrecognized_cops && registered.is_empty(), "--ignore-unrecognized-cops"),
         (o.safe, "--safe"),
         (o.all_cops == Some(true), "--enable-all-cops"),
         (o.all_cops == Some(false), "--disable-all-cops"),

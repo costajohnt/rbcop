@@ -92,9 +92,9 @@ corpus (step 4) and targeted cases to catch. Commit the final `delta.tsv` and `d
   docs/cop-inventory.tsv`, run with the new release on the load path).
 - Mixins and correctors in `delta-lib.txt` (`lib/rubocop/cop/mixin/`, `cop/correctors/`, `cop/util.rb`)
   map to `src/helpers/`; grep every cop that uses the helper before changing it.
-- Runner, options, formatters, config loading, LSP and MCP map to `src/main.rs`, `src/runner*`,
-  `src/formatter*`, `src/config/`, `src/lsp.rs`, `src/mcp.rs`. New options go in the option table in
-  `src/main.rs`, and `rubocop -h` is re-recorded verbatim there.
+- Runner, options, formatters, config loading, LSP and MCP map to `src/cli/mod.rs`, `src/runner*`,
+  `src/formatter*`, `src/config/`, `src/cli/lsp.rs`, `src/cli/mcp.rs`. New options go in the option table in
+  `src/cli/mod.rs`, and `rubocop -h` is re-recorded verbatim there.
 - Regenerated tables: `src/autocorrect/registry.tsv` (`scripts/autocorrect_registry.rb`, registry
   order, `support_autocorrect?` and `autocorrect_incompatible_with`), `src/helpers/ruby_exceptions/{linux,darwin}.rs`
   (`scripts/dump-ruby-exceptions.rb`, run on each platform), `src/helpers/nil_methods.rs` and the display width table when

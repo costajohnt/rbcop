@@ -663,9 +663,9 @@ fn investigate(
     // Every file asks this of every cop: each cop's plugin is looked up once per run (#388).
     static PLUGINS: std::sync::LazyLock<Vec<Option<&'static crate::helpers::cop_registry::NativePlugin>>> =
         std::sync::LazyLock::new(|| {
-            crate::cops::ALL.iter().map(|r| crate::helpers::cop_registry::plugin_of(r.name)).collect()
+            crate::plugin::cops().iter().map(|r| crate::helpers::cop_registry::plugin_of(r.name)).collect()
         });
-    let active: Vec<Active> = crate::cops::ALL
+    let active: Vec<Active> = crate::plugin::cops()
         .iter()
         .enumerate()
         .filter(|&(i, r)| selected(r.name) && !only_redundant && cfg.team_has_plugin(PLUGINS[i]))
