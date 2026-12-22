@@ -630,6 +630,41 @@ fn fallback_output_matches_rubocop() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// A temp directory whose path has a space (a Windows user name) does not stop the fallback, and
+/// a RUBYLIB already set still reaches RuboCop (#847).
+#[test]
+fn fallback_runs_with_a_space_in_the_temp_path() {
+    if !have_rubocop() {
+        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        return;
+    }
+    let dir = project("tmp-space");
+    let tmp = dir.join("t m p");
+    fs::create_dir_all(&tmp).unwrap();
+    fs::create_dir_all(dir.join("lib")).unwrap();
+    fs::write(dir.join("lib/from_rubylib.rb"), "").unwrap();
+    fs::write(dir.join("no_foo.rb"), format!("require 'from_rubylib'\n{COP}")).unwrap();
+    // The child must not read this: the preloaded file is what stops it.
+    fs::write(dir.join(".rubocop"), "--format json\n").unwrap();
+    let run = |mut cmd: Command| {
+        for var in ["TMPDIR", "TMP", "TEMP"] {
+            cmd.env(var, &tmp);
+        }
+        cmd.env("HOME", &*dir).env("RUBYLIB", dir.join("lib")).args(["-f", "emacs", "a.rb"]);
+        cmd.current_dir(&dir).output().unwrap()
+    };
+    let mut ours = common::command(env!("CARGO_BIN_EXE_rbcop"));
+    ours.env("RBCOP_FALLBACK", "1");
+    let ours = run(ours);
+    let mut theirs = common::command("rubocop");
+    theirs.args(["--cache", "false"]);
+    let theirs = run(theirs);
+    assert_eq!(text(&ours.stdout), text(&theirs.stdout), "{}", text(&ours.stderr));
+    assert_eq!(ours.status.code(), Some(1), "{}", text(&ours.stderr));
+    assert!(text(&ours.stdout).contains("Custom/NoFoo"), "{}", text(&ours.stdout));
+    assert_eq!(fs::read_dir(&tmp).unwrap().count(), 0, "temporary directory left behind");
+}
+
 /// A plugin rbcop does not implement that defines no cops (rubocop-erb): rbcop honors its
 /// default.yml (its `AllCops: Include` brings in the .erb files, its Lint/Syntax Exclude applies),
 /// runs no cops on the files it brings in, names it on stderr, and under RBCOP_FALLBACK=1 hands

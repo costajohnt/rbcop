@@ -287,6 +287,7 @@ impl Cache {
     }
 
     fn store(&self, key: &str, out: &str, write: bool, warn: bool) {
+        use rbcop::config::ruby_path;
         use std::sync::atomic::Ordering::Relaxed;
         // Checked until a save finds the directory fine and opens it (about ten syscalls per file
         // before, #778), so every refused save still warns.
@@ -305,7 +306,7 @@ impl Cache {
             // A symbolic link anywhere in the cache directory's path can be a symlink attack.
             if let Some(link) = self.refused_symlink(&self.dir) {
                 if warn {
-                    eprintln!("Warning: {} is a symlink, which is not allowed.", rbcop::config::ruby_path(link));
+                    eprintln!("Warning: {} is a symlink, which is not allowed.", ruby_path(link));
                 }
                 return;
             }
@@ -327,14 +328,15 @@ impl Cache {
         // The directory was removed meanwhile (a parallel run's pruning): the next save makes it again.
         let gone = opened.as_ref().is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound);
         let written = match opened {
-            Err(e) => Err((e, format!("rb_sysopen - {}", tmp.display()))),
+            Err(e) => Err((e, format!("rb_sysopen - {}", ruby_path(&tmp)))),
             Ok(_) if !write => Ok(()),
-            Ok(mut f) => {
-                f.write_all(out.as_bytes()).map_err(|e| (e, format!("rb_sysopen - {}", tmp.display()))).and_then(|()| {
+            Ok(mut f) => f
+                .write_all(out.as_bytes())
+                .map_err(|e| (e, format!("rb_sysopen - {}", ruby_path(&tmp))))
+                .and_then(|()| {
                     dir::rename(dir, name.as_ref(), key.as_ref())
-                        .map_err(|e| (e, format!("rb_file_s_rename - ({}, {})", tmp.display(), dest.display())))
-                })
-            }
+                        .map_err(|e| (e, format!("rb_file_s_rename - ({}, {})", ruby_path(&tmp), ruby_path(&dest))))
+                }),
         };
         if !write || written.is_err() {
             let _ = dir::unlink(dir, name.as_ref());
@@ -463,9 +465,27 @@ fn unescape(s: &str) -> String {
     out
 }
 
+/// The errno of an operating system error. Windows: what Ruby makes of its error code
+/// (rb_w32_map_errno) for the ones rbcop words as Ruby does.
+pub fn os_errno(e: &std::io::Error) -> Option<i32> {
+    let code = e.raw_os_error()?;
+    if !cfg!(windows) {
+        return Some(code);
+    }
+    match code {
+        // ERROR_ACCESS_DENIED, ERROR_SHARING_VIOLATION, ERROR_LOCK_VIOLATION
+        5 | 32 | 33 => Some(libc::EACCES),
+        // ERROR_WRITE_PROTECT
+        19 => Some(libc::EROFS),
+        // ERROR_HANDLE_DISK_FULL, ERROR_DISK_FULL
+        39 | 112 => Some(libc::ENOSPC),
+        _ => None,
+    }
+}
+
 /// The strerror of the errors ResultCache rescues (EACCES, EPERM, EROFS).
 fn errno_message(e: &std::io::Error) -> Option<&'static str> {
-    match e.raw_os_error() {
+    match os_errno(e) {
         Some(libc::EACCES) => Some("Permission denied"),
         Some(libc::EPERM) => Some("Operation not permitted"),
         Some(libc::EROFS) => Some("Read-only file system"),
@@ -502,6 +522,18 @@ mod tests {
             assert!(!escaped.contains('\n') && !escaped.contains('\t'));
             assert_eq!(unescape(&escaped), m);
         }
+    }
+
+    /// Windows error codes are worded as the errno Ruby gives them; others are not worded at all.
+    #[test]
+    #[cfg(windows)]
+    fn windows_error_codes_have_ruby_messages() {
+        let message = |code| errno_message(&std::io::Error::from_raw_os_error(code));
+        assert_eq!([5, 32, 33].map(message), [Some("Permission denied"); 3]);
+        assert_eq!(message(19), Some("Read-only file system"));
+        assert_eq!([2, 13].map(message), [None; 2]);
+        assert_eq!(os_errno(&std::io::Error::from_raw_os_error(112)), Some(libc::ENOSPC));
+        assert_eq!(os_errno(&std::io::ErrorKind::PermissionDenied.into()), None);
     }
 
     #[test]

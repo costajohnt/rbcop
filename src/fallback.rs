@@ -304,10 +304,18 @@ pub fn run(
         Ok(path)
     };
     let fmt = write("formatter.rb", FORMATTER)?;
-    let pre = write("preload.rb", PRELOAD)?.display().to_string();
-    // RUBYOPT is split on whitespace, with no quoting.
+    let mut pre = write("preload.rb", PRELOAD)?.display().to_string();
+    // RUBYOPT is split on whitespace, with no quoting: a temp directory whose path has some (a
+    // Windows user name) goes to RUBYLIB, and the file is required by name from there.
+    let mut rubylib = None;
     if pre.contains(char::is_whitespace) {
-        return Err(format!("rbcop: RBCOP_FALLBACK: the temp directory's path has whitespace: {pre}"));
+        let lib = dir.0.join("lib");
+        pre = "rbcop_fallback_preload".into();
+        std::fs::create_dir(&lib).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", lib.display()))?;
+        write(&format!("lib/{pre}.rb"), PRELOAD)?;
+        let old = std::env::var_os("RUBYLIB").unwrap_or_default();
+        let paths = std::iter::once(lib).chain(std::env::split_paths(&old).filter(|p| !p.as_os_str().is_empty()));
+        rubylib = Some(std::env::join_paths(paths).map_err(|e| format!("rbcop: RBCOP_FALLBACK: RUBYLIB: {e}"))?);
     }
     let rubyopt = match std::env::var("RUBYOPT") {
         Ok(v) if !v.is_empty() => format!("-r{pre} {v}"),
@@ -357,6 +365,9 @@ pub fn run(
             rbcop::helpers::cop_registry::NATIVE_PLUGINS.iter().map(|p| p.gem).collect::<Vec<_>>().join(","),
         )
         .stdin(Stdio::null());
+    if let Some(paths) = rubylib {
+        cmd.env("RUBYLIB", paths);
+    }
     // The handshake's answer goes to the child's fd 3, so its stdin stays RuboCop's.
     #[cfg(not(unix))]
     let answer: Option<(std::io::PipeReader, std::io::PipeWriter)> = {
