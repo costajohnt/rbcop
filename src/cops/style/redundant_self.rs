@@ -444,11 +444,6 @@ impl<'pr> Visit<'pr> for Walker {
         }
     }
 
-    fn visit_rescue_node(&mut self, node: &ruby_prism::RescueNode<'pr>) {
-        self.check_target(node.reference());
-        ruby_prism::visit_rescue_node(self, node);
-    }
-
     fn visit_for_node(&mut self, node: &ruby_prism::ForNode<'pr>) {
         self.check_target(Some(node.index()));
         ruby_prism::visit_for_node(self, node);
@@ -531,6 +526,7 @@ impl<'pr> Visit<'pr> for Walker {
     }
 
     fn visit_rescue_node(&mut self, node: &ruby_prism::RescueNode<'pr>) {
+        self.check_target(node.reference());
         // Parser resbodies are siblings: this clause's frame ends before the next one.
         let (s, e) = loc(&node.as_node());
         self.push((s, e, kind::RESCUE_NODE), Fk::Other);
