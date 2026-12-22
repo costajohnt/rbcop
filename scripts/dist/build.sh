@@ -1,5 +1,6 @@
 #!/bin/sh
-# Build release archives dist/rbcop-<version>-<target>.tar.gz, each with a .sha256 file.
+# Build release archives dist/rbcop-<version>-<target>.tar.gz (.zip for Windows targets, holding
+# rbcop.exe), each with a .sha256 file.
 # usage: scripts/dist/build.sh [target...]
 #   Default targets: on macOS aarch64-apple-darwin and x86_64-apple-darwin; on Linux the four
 #   x86_64/aarch64 gnu/musl targets.
@@ -35,17 +36,26 @@ for target in "$@"; do
       fi
       ;;
     *-linux-musl) cargo zigbuild --release --locked --target "$target" ;;
+    # On a Windows runner (Git Bash): MSVC toolchain, 7-Zip from the runner image.
+    *-windows-msvc) cargo build --release --locked --target "$target" ;;
     *) cargo build --release --locked --target "$target" ;;
   esac
   name=rbcop-$version-$target
   stage=$(mktemp -d)
   mkdir -p "$stage/$name/licenses"
-  cp "target/$target/release/rbcop" LICENSE README.md "$stage/$name/"
+  case "$target" in *-windows-*) exe=rbcop.exe ext=zip ;; *) exe=rbcop ext=tar.gz ;; esac
+  cp "target/$target/release/$exe" LICENSE README.md "$stage/$name/"
   cp config/LICENSE "$stage/$name/licenses/rubocop-LICENSE"
   cp vendor/ruby-prism/LICENSE.md "$stage/$name/licenses/prism-LICENSE.md"
-  # No macOS extended attributes (com.apple.provenance) or ._ files in the archive.
-  COPYFILE_DISABLE=1 tar --no-xattrs -C "$stage" -czf "$out/$name.tar.gz" "$name"
+  if [ "$ext" = zip ]; then
+    dest=$(cd "$out" && pwd)/$name.zip
+    rm -f "$dest"
+    (cd "$stage" && 7z a -tzip "$dest" "$name" > /dev/null)
+  else
+    # No macOS extended attributes (com.apple.provenance) or ._ files in the archive.
+    COPYFILE_DISABLE=1 tar --no-xattrs -C "$stage" -czf "$out/$name.tar.gz" "$name"
+  fi
   rm -rf "$stage"
-  (cd "$out" && $sum "$name.tar.gz" > "$name.tar.gz.sha256")
-  echo "$out/$name.tar.gz"
+  (cd "$out" && $sum "$name.$ext" > "$name.$ext.sha256")
+  echo "$out/$name.$ext"
 done
