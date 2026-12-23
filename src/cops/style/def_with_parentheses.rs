@@ -21,8 +21,15 @@ impl Cop for DefWithParentheses {
         let after = cx.src.text.as_bytes().get(end).copied();
         if after != Some(b';') {
             let loc = node.location();
-            let single_line = cx.src.line_of(loc.start_offset()) == cx.src.line_of(loc.end_offset());
-            if (single_line && def.equal_loc().is_none()) || after == Some(b'=') {
+            let required = match def.equal_loc() {
+                None => cx.src.line_of(loc.start_offset()) == cx.src.line_of(loc.end_offset()),
+                // spaces_before_assignment?: `/\A(?:[ \t]|\\\n)+\z/`
+                Some(eq) => {
+                    let gap = cx.src.slice(end, eq.start_offset()).replace("\\\n", " ");
+                    gap.is_empty() || !gap.bytes().all(|c| matches!(c, b' ' | b'\t'))
+                }
+            };
+            if required {
                 return;
             }
         }

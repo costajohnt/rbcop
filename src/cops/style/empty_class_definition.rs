@@ -1,4 +1,5 @@
 use crate::prelude::*;
+use ruby_prism::Visit;
 
 pub const NAME: &str = "Style/EmptyClassDefinition";
 pub static COP: EmptyClassDefinition = EmptyClassDefinition;
@@ -38,6 +39,59 @@ fn childless(node: &Node) -> bool {
     }
 }
 
+/// `do_end_block_with_command_call?`: a `do...end` block on a command call, outside any nested
+/// statements.
+struct DoEndOnCommand(bool);
+
+impl DoEndOnCommand {
+    fn check(&mut self, block: Option<Node>, args: bool, closing: Option<ruby_prism::Location>) -> bool {
+        let Some(block) = block.and_then(|b| b.as_block_node()) else { return false };
+        self.0 |=
+            block.opening_loc().as_slice() == b"do" && args && closing.is_none_or(|l| l.as_slice() != b")");
+        true
+    }
+}
+
+impl<'pr> Visit<'pr> for DoEndOnCommand {
+    fn visit_call_node(&mut self, node: &ruby_prism::CallNode<'pr>) {
+        if !self.check(node.block(), node.arguments().is_some(), node.closing_loc()) {
+            return ruby_prism::visit_call_node(self, node);
+        }
+        // Only the block's send is searched, not its body.
+        if let Some(r) = node.receiver() {
+            self.visit(&r);
+        }
+        if let Some(a) = node.arguments() {
+            self.visit_arguments_node(&a);
+        }
+    }
+    fn visit_super_node(&mut self, node: &ruby_prism::SuperNode<'pr>) {
+        if !self.check(node.block(), node.arguments().is_some(), node.rparen_loc()) {
+            return ruby_prism::visit_super_node(self, node);
+        }
+        if let Some(a) = node.arguments() {
+            self.visit_arguments_node(&a);
+        }
+    }
+    fn visit_block_node(&mut self, _: &ruby_prism::BlockNode<'pr>) {}
+    fn visit_lambda_node(&mut self, _: &ruby_prism::LambdaNode<'pr>) {}
+    // STATEMENTS_TYPES
+    fn visit_parentheses_node(&mut self, _: &ruby_prism::ParenthesesNode<'pr>) {}
+    fn visit_embedded_statements_node(&mut self, _: &ruby_prism::EmbeddedStatementsNode<'pr>) {}
+    fn visit_begin_node(&mut self, _: &ruby_prism::BeginNode<'pr>) {}
+    fn visit_if_node(&mut self, _: &ruby_prism::IfNode<'pr>) {}
+    fn visit_unless_node(&mut self, _: &ruby_prism::UnlessNode<'pr>) {}
+    fn visit_case_node(&mut self, _: &ruby_prism::CaseNode<'pr>) {}
+    fn visit_case_match_node(&mut self, _: &ruby_prism::CaseMatchNode<'pr>) {}
+    fn visit_while_node(&mut self, _: &ruby_prism::WhileNode<'pr>) {}
+    fn visit_until_node(&mut self, _: &ruby_prism::UntilNode<'pr>) {}
+    fn visit_for_node(&mut self, _: &ruby_prism::ForNode<'pr>) {}
+    fn visit_def_node(&mut self, _: &ruby_prism::DefNode<'pr>) {}
+    fn visit_class_node(&mut self, _: &ruby_prism::ClassNode<'pr>) {}
+    fn visit_module_node(&mut self, _: &ruby_prism::ModuleNode<'pr>) {}
+    fn visit_singleton_class_node(&mut self, _: &ruby_prism::SingletonClassNode<'pr>) {}
+}
+
 impl Cop for EmptyClassDefinition {
     fn correctable(&self) -> bool {
         true
@@ -68,6 +122,11 @@ impl Cop for EmptyClassDefinition {
             if allowed(parent_src) {
                 return;
             }
+            let mut v = DoEndOnCommand(false);
+            v.visit(&parent);
+            if v.0 {
+                return;
+            }
             let replacement = format!("{} = Class.new({parent_src})", node_text(&class.constant_path()));
             let loc = node.location();
             let (s, e) = (loc.start_offset(), loc.end_offset());
@@ -78,30 +137,19 @@ impl Cop for EmptyClassDefinition {
         if style != "class_keyword" && style != "class_definition" {
             return;
         }
-        // `(casgn _ _ $(send (const _ :Class) :new _))`
+        // `(casgn _ _ $(send (const {nil? cbase} :Class) :new _))`
         let (value, name) = if let Some(w) = node.as_constant_write_node() {
-            (w.value(), String::from_utf8_lossy(w.name().as_slice()).into_owned())
+            (w.value(), text(&w.name_loc()))
         } else {
             let w = node.as_constant_path_write_node().unwrap();
-            let target = w.target();
-            let name = target.name().map(|n| String::from_utf8_lossy(n.as_slice()).into_owned()).unwrap_or_default();
-            let full = match target.parent() {
-                Some(ns) => format!("{}::{name}", node_text(&ns)),
-                // A cbase namespace's source is `::`.
-                None => format!("::::{name}"),
-            };
-            (w.value(), full)
+            (w.value(), node_text(&w.target().as_node()))
         };
         let Some(call) = value.as_call_node() else { return };
         if is_csend(&call) || call.block().is_some() || method_name(&call) != "new" {
             return;
         }
         let Some(recv) = call.receiver() else { return };
-        let is_class_const = recv.as_constant_read_node().is_some_and(|c| c.name().as_slice() == b"Class")
-            || recv
-                .as_constant_path_node()
-                .is_some_and(|c| c.name().is_some_and(|n| n.as_slice() == b"Class"));
-        if !is_class_const {
+        if !helpers::parser_parent::is_top_const(&recv, "Class") {
             return;
         }
         let args = call_args(&call);

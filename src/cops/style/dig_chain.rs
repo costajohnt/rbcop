@@ -1,3 +1,4 @@
+use crate::helpers::node_types::range;
 use crate::prelude::*;
 use ruby_prism::CallNode;
 use std::collections::HashSet;
@@ -62,8 +63,18 @@ impl Cop for DigChain {
         let end_line = helpers::comments_help::find_end_line(cx, node);
         let comments = helpers::comments_help::comments_in_lines(cx, cx.src.line_of(s), end_line);
         let src = cx.src;
+        // loses_heredoc?: a heredoc that ends inside the replaced lines but outside the arguments.
+        let loses_heredoc = src.line_of(begin) != src.line_of(e)
+            && src.root.as_ref().is_some_and(|r| {
+                crate::cops::style_file_write::heredocs(src, r).iter().any(|&(_, end)| {
+                    begin < end && end <= e && !arguments.iter().map(range).any(|(s, e)| s <= end && end <= e)
+                })
+            });
         let msg = format!("Use `{replacement}` instead of chaining.");
         cx.add_fix(begin, e, msg, |c| {
+            if loses_heredoc {
+                return;
+            }
             c.replace(begin, e, &replacement);
             for comment in comments.iter().rev() {
                 if comment.start >= e {

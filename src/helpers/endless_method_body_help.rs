@@ -1,27 +1,77 @@
-//! RuboCop's EndlessMethodBodyHelp mixin (1.92): whether a method body can become the body of an
-//! endless method definition without changing its meaning. Used by Style/SingleLineMethods; meant
-//! for Style/EndlessMethod and Style/AccessModifierDeclarations too.
+//! RuboCop's EndlessMethodBodyHelp and EndlessMethodRewriter mixins (1.93): whether a method body can
+//! become the body of an endless method definition without changing its meaning, and the pieces
+//! shared by the rewrites. Used by Style/SingleLineMethods, Style/EndlessMethod,
+//! Style/AmbiguousEndlessMethodDefinition and Style/AccessModifierDeclarations.
 
 use crate::prelude::*;
 use ruby_prism::Visit;
 
-/// `argument_receiving_call(def_node)`: the call whose arguments include the def.
-pub struct ArgumentCall {
-    /// `call.arguments.one?`
-    pub one_argument: bool,
-    /// `call.parenthesized?`
-    pub parenthesized: bool,
+/// `receiver(node)`: a def's receiver as written, up to the method name (`(foo).`), else "".
+pub fn receiver_source<'s>(src: &crate::source::Source<'s>, def: &ruby_prism::DefNode) -> &'s str {
+    if def.receiver().is_none() {
+        return "";
+    }
+    let source = src.slice(def.def_keyword_loc().end_offset(), def.name_loc().start_offset());
+    source.trim_start_matches(|c: char| c.is_ascii_whitespace() || c == '\x0b' || c == '\0')
 }
 
-/// The call (send/csend) the def whose Prism ancestors are `ancestors` is an argument of.
+/// How a node sits in its parser parent.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Place {
+    /// A statement: the root, or in a body or branch that is not a def's or a ternary's.
+    Statement,
+    /// The whole body of a def.
+    DefBody { endless: bool },
+    /// The value of an assignment (not of a multiple one).
+    Assigned,
+    Operand,
+}
+
+/// The place of the node whose Prism ancestors are `ancestors`.
+pub fn place(ancestors: &[Node]) -> Place {
+    let nth = |i: usize| ancestors.len().checked_sub(i).map(|i| &ancestors[i]);
+    let ternary = |n: Option<&Node>| n.is_some_and(helpers::parser_parent::is_ternary);
+    let Some(parent) = nth(1) else { return Place::Statement };
+    match parent {
+        Node::StatementsNode { .. } if parent.as_statements_node().unwrap().body().len() > 1 => Place::Statement,
+        Node::StatementsNode { .. } => match nth(2) {
+            Some(d @ Node::DefNode { .. }) => {
+                Place::DefBody { endless: d.as_def_node().unwrap().equal_loc().is_some() }
+            }
+            Some(Node::ElseNode { .. }) if ternary(nth(3)) => Place::Operand,
+            Some(Node::PreExecutionNode { .. } | Node::PostExecutionNode { .. }) => Place::Operand,
+            owner if ternary(owner) => Place::Operand,
+            _ => Place::Statement,
+        },
+        Node::ParenthesesNode { .. } | Node::EmbeddedStatementsNode { .. } | Node::RescueModifierNode { .. } => {
+            Place::Statement
+        }
+        Node::MultiWriteNode { .. } => Place::Operand,
+        _ if assignment_parts(parent).is_some() => Place::Assigned,
+        _ => Place::Operand,
+    }
+}
+
+/// A def that is not a plain statement: `argument_receiving_call(def_node)` and
+/// `command_position?(def_node)`.
+pub struct ArgumentCall {
+    /// `command_position?`: a command call can be the body here.
+    command_position: bool,
+    /// The call the def is an argument of: (`arguments.one?`, `parenthesized?`).
+    call: Option<(bool, bool)>,
+}
+
+/// The `ArgumentCall` of the def whose Prism ancestors are `ancestors`; None for a statement.
 pub fn argument_receiving_call(ancestors: &[Node]) -> Option<ArgumentCall> {
-    let n = ancestors.len();
-    ancestors.get(n.checked_sub(1)?)?.as_arguments_node()?;
-    let call = ancestors.get(n.checked_sub(2)?)?.as_call_node()?;
-    Some(ArgumentCall {
-        one_argument: send_args(&call).len() == 1,
-        parenthesized: call.closing_loc().is_some_and(|l| l.as_slice() == b")"),
-    })
+    let call = ancestors
+        .len()
+        .checked_sub(2)
+        .filter(|&i| ancestors[i + 1].as_arguments_node().is_some())
+        .and_then(|i| ancestors[i].as_call_node());
+    let command_position = matches!(place(ancestors), Place::Statement | Place::Assigned)
+        || call.as_ref().is_some_and(|c| c.equal_loc().is_some());
+    let call = call.map(|c| (send_args(&c).len() == 1, c.closing_loc().is_some_and(|l| l.as_slice() == b")")));
+    (!command_position || call.is_some()).then_some(ArgumentCall { command_position, call })
 }
 
 /// The parser arguments of a send / super / yield (block pass included).
@@ -43,8 +93,11 @@ fn arguments<'pr>(node: &Node<'pr>) -> Option<Vec<Node<'pr>>> {
 }
 
 /// `command_call?(node)`: a call, super or yield with arguments and no parentheses (a call with a
-/// block counts as its send node), not an operator method or setter.
+/// block counts as its send node), not an operator method or setter; or a `return` with a value.
 pub fn command_call(node: &Node) -> bool {
+    if let Some(r) = node.as_return_node() {
+        return r.arguments().is_some();
+    }
     let Some(args) = arguments(node) else { return false };
     let close = match node {
         Node::CallNode { .. } => node.as_call_node().unwrap().closing_loc(),
@@ -170,7 +223,7 @@ impl<'pr> Visit<'pr> for Walk {
 
 /// `endless_method_body?(body)` for the parser body of a def. `arg_call` is the def's
 /// `argument_receiving_call`; `parenthesized_body` is set when the caller parenthesizes the body
-/// (Style/SingleLineMethods' `command_body_in_argument?` override: `!require_parentheses?(body)`).
+/// (Style/SingleLineMethods' `command_body_outside_statement?` override: `!require_parentheses?(body)`).
 pub fn endless_method_body(body: &Node, arg_call: Option<&ArgumentCall>, target_ruby: f64, parenthesized_body: bool) -> bool {
     // `begin`, `kwbegin`, `rescue`, `ensure`, `masgn`
     if matches!(
@@ -201,15 +254,24 @@ pub fn endless_method_body(body: &Node, arg_call: Option<&ArgumentCall>, target_
     if value.as_ref().is_some_and(command_call) {
         return false;
     }
-    // command_body_in_argument? (`private def foo = bar baz` parses only on 4.0+, as the sole argument)
+    // endless_method_with_command_body?
+    if let Some(d) = body.as_def_node().filter(|d| d.equal_loc().is_some())
+        && let Some(inner) = d.body().and_then(|b| b.as_statements_node()).and_then(|s| s.body().first())
+        && command_call(&inner)
+    {
+        return false;
+    }
+    // command_body_outside_statement? (`private def foo = bar baz` parses only on 4.0+, as the sole argument)
     if !parenthesized_body
         && command_call(body)
-        && arg_call.is_some_and(|c| target_ruby < 4.0 || !c.one_argument)
+        && arg_call.is_some_and(|c| {
+            !c.command_position && c.call.is_none_or(|(one_argument, _)| target_ruby < 4.0 || !one_argument)
+        })
     {
         return false;
     }
     // do_end_block_body_in_command_argument?
-    if arg_call.is_some_and(|c| !c.parenthesized) && w.do_end_block {
+    if arg_call.and_then(|c| c.call).is_some_and(|(_, parenthesized)| !parenthesized) && w.do_end_block {
         return false;
     }
     // negated_command_call?: `!foo bar`

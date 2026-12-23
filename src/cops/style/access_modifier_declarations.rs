@@ -251,7 +251,12 @@ impl Cop for AccessModifierDeclarations {
             _ => (0, None),
         };
         let my_comments = helpers::comment_association::leading(src, me.0, after, after_line);
-        let lines_with_comments = |start: usize, end: usize, first_comment: Option<usize>| {
+        // remove_nodes: code sharing the node's lines keeps the lines and the comments.
+        let removed_range = |start: usize, end: usize, first_comment: Option<usize>| {
+            let (ls, le) = helpers::whole_lines::range_by_whole_lines(src.text, start, end, false);
+            if helpers::ruby_string::strip(src.slice(ls, le)) != src.slice(start, end) {
+                return (start, end);
+            }
             let s = first_comment.map_or(start, |c| c.min(start));
             helpers::whole_lines::range_by_whole_lines(src.text, s, end, true)
         };
@@ -283,7 +288,9 @@ impl Cop for AccessModifierDeclarations {
                     let (s, e) = span(a);
                     edits.push(Edit::InsertAfter(s, e, format!("\n\n{source}")));
                 } else if let Some(end) = class_end {
-                    edits.push(Edit::InsertBefore(end.start_offset(), end.end_offset(), format!("{name}\n\n{source}\n")));
+                    let newline = if src.begins_its_line(end.start_offset()) { "" } else { "\n" };
+                    let text = format!("{newline}{name}\n\n{source}\n");
+                    edits.push(Edit::InsertBefore(end.start_offset(), end.end_offset(), text));
                 } else {
                     edits.push(Edit::Replace(me.0, me.1, format!("{name}\n\n{source}")));
                     remove = false;
@@ -292,10 +299,10 @@ impl Cop for AccessModifierDeclarations {
                     for d in &defs {
                         let (s, e) = span(d);
                         let first = def_leading(src, &parent, d);
-                        let (rs, re) = lines_with_comments(s, e, first);
+                        let (rs, re) = removed_range(s, e, first);
                         edits.push(Edit::Remove(rs, re));
                     }
-                    let (rs, re) = lines_with_comments(me.0, me.1, my_comments.first().map(|c| c.start));
+                    let (rs, re) = removed_range(me.0, me.1, my_comments.first().map(|c| c.start));
                     edits.push(Edit::Remove(rs, re));
                 }
             }
@@ -312,7 +319,7 @@ impl Cop for AccessModifierDeclarations {
                     edits.push(Edit::Remove(me.0, first));
                 }
                 _ => {
-                    let (rs, re) = lines_with_comments(me.0, me.1, my_comments.first().map(|c| c.start));
+                    let (rs, re) = removed_range(me.0, me.1, my_comments.first().map(|c| c.start));
                     edits.push(Edit::Remove(rs, re));
                 }
             }
