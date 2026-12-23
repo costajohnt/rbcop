@@ -1,4 +1,5 @@
 use crate::prelude::*;
+use ruby_prism::Visit;
 
 pub const NAME: &str = "RSpec/ExampleWording";
 pub static COP: ExampleWording = ExampleWording;
@@ -59,34 +60,38 @@ fn substitute(word: &str, replacements: &Map) -> String {
     }
 }
 
-/// Whether remove_should_and_pluralize, which drops the first word of the literal's source and joins
-/// the rest with one space, would cut an escape (`\\` before whitespace) or drop one bracket of a pair
-/// in a `%(...)` literal: the string could then end early and its text become code.
-fn cuts_source(source: &str, open: &str) -> bool {
-    let space = |c: char| matches!(c, ' ' | '\t'..='\r');
-    let (left, right) = match open.chars().last() {
-        Some('(') => ('(', ')'),
-        Some('[') => ('[', ']'),
-        Some('{') => ('{', '}'),
-        Some('<') => ('<', '>'),
-        _ => ('\0', '\0'),
-    };
-    let (mut escaped, mut first_word, mut depth) = (false, true, 0);
-    for c in source.chars() {
-        if escaped {
-            if space(c) {
-                return true;
-            }
-            escaped = false;
-            continue;
-        }
-        escaped = c == '\\';
-        first_word &= !space(c);
-        if first_word {
-            depth += i32::from(c == left) - i32::from(c == right);
+/// A backslash before whitespace, or an escape that takes the character after it (`\c`, `\C-`, `\M-`).
+static SPLIT_ESCAPE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\\(?:[ \t-\r]|c|C-|M-)").unwrap());
+
+/// Whether remove_should_and_pluralize may turn a delimited literal's text into code: it drops the
+/// first word of the literal's `source` and joins the others with one space. Errs on the side of
+/// withholding.
+fn split_unsafe(node: &Node, source: &str) -> bool {
+    struct SpacedCode(bool);
+    impl<'pr> Visit<'pr> for SpacedCode {
+        fn visit_embedded_statements_node(&mut self, n: &ruby_prism::EmbeddedStatementsNode<'pr>) {
+            self.0 |= n.location().as_slice().iter().any(|b| matches!(b, b' ' | b'\t'..=b'\r'));
         }
     }
-    depth != 0
+    let mut code = SpacedCode(false);
+    code.visit(node);
+    // `%(should(a b) c)`: the dropped word holds one bracket of a pair
+    let opening = match node.as_interpolated_string_node() {
+        Some(i) => i.opening_loc(),
+        None => node.as_string_node().and_then(|s| s.opening_loc()),
+    };
+    let brackets = opening.map_or("", |o| match o.as_slice().last() {
+        Some(b'(') => "()",
+        Some(b'[') => "[]",
+        Some(b'{') => "{}",
+        Some(b'<') => "<>",
+        _ => "",
+    });
+    let first_word = source.split([' ', '\t', '\n', '\x0b', '\x0c', '\r']).find(|w| !w.is_empty()).unwrap_or("");
+    code.0
+        || SPLIT_ESCAPE.is_match(source)
+        || first_word.contains(|c| brackets.contains(c))
+        || !helpers::rspec::heredoc_ends(node).is_empty()
 }
 
 /// `preprocess(message)`: strip, squeeze spaces, downcase.
@@ -172,10 +177,10 @@ impl Cop for ExampleWording {
         // Deliberate difference: withheld where the text would not stay inside the literal.
         let inert = match delimited {
             None => helpers::rspec::docstring_inert(&desc),
-            Some((s, _)) => {
+            Some(_) => {
                 let splits = (SHOULD_PREFIX.is_match(&text) || WILL_PREFIX.is_match(&text))
                     && ![&*SHOULDNT_BE, &*SHOULDNT, &*WILL_NOT, &*WONT].iter().any(|re| re.is_match(&text));
-                !(splits && cuts_source(&text, cx.src.slice(ns, s)))
+                !(splits && split_unsafe(&desc, &text))
             }
         };
         if !inert {
@@ -183,23 +188,5 @@ impl Cop for ExampleWording {
             return;
         }
         cx.add_fix(ds, de, msg, |c| c.replace(ds, de, &replacement));
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn cuts_source() {
-        for (source, open, cut) in [
-            (r"should foo \ ", "\"", true),
-            ("should foo \\\n bar", "\"", true),
-            ("should \\\"q\\\" x", "\"", false),
-            (r"should a\\ b", "\"", false),
-            ("should(a b) c", "%(", true),
-            ("should(a) b", "%(", false),
-            ("should(a b) c", "\"", false),
-        ] {
-            assert_eq!(super::cuts_source(source, open), cut, "{open}{source}");
-        }
     }
 }

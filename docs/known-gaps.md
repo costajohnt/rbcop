@@ -263,10 +263,10 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   characters and (when it interpolates) no `#{`/`#@`/`#$`; a concatenation is made of plain quoted
   literals with one quote.
   RSpec/ExampleWording on one literal: it edits the literal's source (rubocop-rspec 3.11.0).
-  Withheld when it would drop the first word and join the others (`should ...`, `will ...`) and the
-  source has a backslash before whitespace (`\ `, a line continuation), or the first word of a
-  `%(...)`-style literal has unbalanced brackets: the string could end early. An interpolation is
-  edited as text, as RuboCop does (`"should #{foo bar}"` becomes `"#{foos bar}"`).
+  Where it drops the first word and joins the others with one space (`should ...`, `will ...`), the
+  correction is withheld when a `#{...}` contains whitespace, the literal contains a heredoc, the
+  source has a backslash before whitespace or a `\c`, `\C-` or `\M-` escape, or the first word of a
+  `%(...)`-style literal has one of its brackets. This also withholds some harmless corrections.
   RSpec/ExpectChange (block style): the attribute is a method name.
   RSpec/MetadataStyle (hash style): the symbol is a plain label.
   RSpec/ReceiveMessages: every merged key is a plain label (otherwise the whole group is withheld).
