@@ -1,0 +1,10 @@
+# Style/Not on a match with a regexp literal on the left (#899). RuboCop adds parentheses only for a
+# send, and parser has `match_with_lvasgn` there, so it writes `!/re/ =~ x`, which negates the regexp.
+# Deliberate difference (docs/known-gaps.md): rbcop reports the same offenses and writes
+# `!(/re/ =~ x)`; expected/ is rbcop's output and rubocop-output/ RuboCop's.
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+  DisabledByDefault: true
+Style/Not:
+  Enabled: true
