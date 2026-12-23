@@ -1,3 +1,5 @@
+use crate::helpers::node_types::range;
+use crate::helpers::removed_tokens::comment_or_heredoc;
 use crate::prelude::*;
 use ruby_prism::CallNode;
 
@@ -65,15 +67,24 @@ impl Cop for SingleArgumentDig {
             return;
         }
         let (start, end) = send_range(&call);
+        let (recv_end, (arg_start, arg_end)) = (range(&receiver).1, range(arg));
         let receiver = node_text(&receiver);
         let argument = node_text(arg);
         let original = &cx.src.text[start..end];
         let msg = format!("Use `{receiver}[{argument}]` instead of `{original}`.");
         let ignored = cx.state::<Vec<(usize, usize)>>().iter().any(|&(a, b)| a <= start && end <= b);
-        let replacement = format!("{receiver}[{argument}]");
+        let span = |l: ruby_prism::Location| (l.start_offset(), l.end_offset());
+        let parens = call.opening_loc().map(span).zip(call.closing_loc().map(span));
+        let opening = (recv_end, parens.map_or(arg_start, |(open, _)| open.1));
+        let keep = ignored || comment_or_heredoc(cx.src, opening);
         cx.add_fix(start, end, msg, |c| {
-            if !ignored {
-                c.replace(start, end, &replacement);
+            if keep {
+                return;
+            }
+            c.replace(opening.0, opening.1, "[");
+            match parens {
+                Some((_, close)) => c.replace(close.0, close.1, "]"),
+                None => c.insert_after(arg_start, arg_end, "]"),
             }
         });
         cx.state::<Vec<(usize, usize)>>().push((start, end));
