@@ -386,7 +386,7 @@ mod omit {
         {
             return;
         }
-        let args_parenthesized = args_parenthesized(d);
+        let args_parenthesized = args_parenthesized(cx.src, d);
         if args_parenthesized {
             return;
         }
@@ -625,7 +625,7 @@ mod omit {
     /// that is itself used where a command call needs parentheses.
     fn command_assignment_in_expression(ctx: &Ctx) -> bool {
         let value = match ctx.parent() {
-            Some(p) if ctx.is_block(p) || ctx.kind_of(p) == Some(kind::RESCUE_MODIFIER_NODE) => p,
+            Some(p) if p == P::OwnBlock || ctx.kind_of(p) == Some(kind::RESCUE_MODIFIER_NODE) => p,
             _ => P::Call,
         };
         let assignment = outermost_assignment(ctx, value);
@@ -639,7 +639,14 @@ mod omit {
             || ctx.parent_of(assignment).and_then(|p| ctx.kind_of(p)).is_some_and(|k| {
                 matches!(
                     k,
-                    kind::MULTI_WRITE_NODE | kind::RETURN_NODE | kind::NEXT_NODE | kind::BREAK_NODE | kind::DEFINED_NODE
+                    // call_in_match_pattern?
+                    kind::MATCH_PREDICATE_NODE
+                        | kind::MATCH_REQUIRED_NODE
+                        | kind::MULTI_WRITE_NODE
+                        | kind::RETURN_NODE
+                        | kind::NEXT_NODE
+                        | kind::BREAK_NODE
+                        | kind::DEFINED_NODE
                 )
             })
     }
@@ -729,7 +736,11 @@ fn require_parentheses(cx: &mut Cx, node: &Node, d: &Dispatch) {
     if allowed_method(cx.cfg, d.name) || matches_allowed_pattern(cx.cfg, d.name) {
         return;
     }
-    if OPERATOR_METHODS.contains(&d.name) || d.setter || ignored_macro(cx, node, d) {
+    if do_end_block_in_command_arguments(cx.ancestors, node)
+        || OPERATOR_METHODS.contains(&d.name)
+        || d.setter
+        || ignored_macro(cx, node, d)
+    {
         return;
     }
     if d.args.is_empty() || d.parenthesized {
@@ -738,7 +749,7 @@ fn require_parentheses(cx: &mut Cx, node: &Node, d: &Dispatch) {
     let Some(sel) = d.selector else { return };
     let src = cx.src.text.as_bytes();
     // args_begin: `selector.end.resize(1 or 2)`; one parenthesized argument keeps its `)`.
-    let args_parenthesized = args_parenthesized(d);
+    let args_parenthesized = args_parenthesized(cx.src, d);
     let begin_end = next_char_end(src, sel.1, if args_parenthesized { 2 } else { 1 });
     let (start, end) = d.range;
     cx.add_fix(start, end, "Use parentheses for method calls with arguments.", |c| {
@@ -752,7 +763,7 @@ fn require_parentheses(cx: &mut Cx, node: &Node, d: &Dispatch) {
 /// `args_parenthesized?`: the one argument is a parenthesized expression whose parentheses can
 /// double as the call's (1.92: not `(a and b)`, `(a if b)`, `(not a)`, `(a rescue b)`, `(a; b)`,
 /// a multiple assignment or a one-line pattern match).
-fn args_parenthesized(d: &Dispatch) -> bool {
+fn args_parenthesized(src: &crate::source::Source, d: &Dispatch) -> bool {
     let [arg] = d.args.as_slice() else { return false };
     let Some(p) = arg.as_parentheses_node().filter(|p| p.opening_loc().as_slice() == b"(") else { return false };
     let Some(body) = p.body() else { return false };
@@ -766,7 +777,81 @@ fn args_parenthesized(d: &Dispatch) -> bool {
         }
         None => body,
     };
+    // semicolon_around_grouped_expression?
+    let (outer, inner) = (p.location(), only.location());
+    let semicolon = |s: usize, e: usize| {
+        let tokens = src.tokens();
+        tokens[tokens.partition_point(|t| t.start < s)..]
+            .iter()
+            .take_while(|t| t.start < e)
+            .any(|t| t.kind == sys::PM_TOKEN_SEMICOLON)
+    };
     mergeable_parentheses(&only)
+        && !semicolon(outer.start_offset(), inner.start_offset())
+        && !semicolon(inner.end_offset(), outer.end_offset())
+}
+
+/// `do_end_block_in_command_arguments?`: parentheses would bind the call's `do` block to the call
+/// instead of the command it is an argument of.
+fn do_end_block_in_command_arguments(ancestors: &[Node], node: &Node) -> bool {
+    if helpers::node_types::literal_block(node).is_none_or(|b| b.opening_loc().as_slice() != b"do") {
+        return false;
+    }
+    let mut child = ancestors.len();
+    while let Some(i) = helpers::parser_parent::parser_parent_index(ancestors, child) {
+        let ancestor = &ancestors[i];
+        // The child is an argument, not the receiver or an assigned value.
+        let argument = ancestors
+            .get(i + 1)
+            .is_some_and(|n| matches!(n, Node::ArgumentsNode { .. } | Node::BlockArgumentNode { .. }));
+        child = i;
+        match ancestor {
+            Node::CallNode { .. } => {
+                let c = ancestor.as_call_node().unwrap();
+                let name = method_name(&c);
+                if argument && !OPERATOR_METHODS.contains(&name) && c.equal_loc().is_none() {
+                    return c.closing_loc().is_none_or(|l| l.as_slice() != b")");
+                }
+                if argument && name == "[]" {
+                    return false;
+                }
+                // index_argument? of `[]=`: any argument but the assigned value.
+                if argument && name == "[]=" {
+                    let value = send_args(&c).last().map(|v| v.location().start_offset());
+                    if value.is_none_or(|v| node.location().start_offset() < v) {
+                        return false;
+                    }
+                }
+                // The parser parent of a send with a literal block is that block.
+                if helpers::node_types::literal_block(ancestor).is_some() {
+                    return false;
+                }
+            }
+            Node::SuperNode { .. } => return ancestor.as_super_node().unwrap().rparen_loc().is_none(),
+            Node::YieldNode { .. } => return ancestor.as_yield_node().unwrap().rparen_loc().is_none(),
+            Node::IndexOperatorWriteNode { .. } | Node::IndexOrWriteNode { .. } | Node::IndexAndWriteNode { .. }
+                if argument =>
+            {
+                return false;
+            }
+            Node::BlockNode { .. }
+            | Node::LambdaNode { .. }
+            | Node::DefNode { .. }
+            | Node::ClassNode { .. }
+            | Node::ModuleNode { .. }
+            | Node::SingletonClassNode { .. }
+            | Node::BreakNode { .. }
+            | Node::NextNode { .. }
+            | Node::ReturnNode { .. }
+            | Node::ParenthesesNode { .. }
+            | Node::EmbeddedStatementsNode { .. }
+            | Node::HashNode { .. } => return false,
+            Node::BeginNode { .. } if ancestor.as_begin_node().unwrap().begin_keyword_loc().is_some() => return false,
+            Node::ArrayNode { .. } if ancestor.as_array_node().unwrap().opening_loc().is_some() => return false,
+            _ => {}
+        }
+    }
+    false
 }
 
 fn mergeable_parentheses(node: &Node) -> bool {
