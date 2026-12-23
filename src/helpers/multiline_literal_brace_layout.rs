@@ -3,6 +3,7 @@
 use crate::cop::Cx;
 use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
 use crate::node_kind as kind;
+use crate::source::Source;
 use ruby_prism::{Node, Visit};
 
 /// The cop's messages: SAME_LINE, NEW_LINE, ALWAYS_NEW_LINE, ALWAYS_SAME_LINE.
@@ -74,7 +75,7 @@ pub fn check(
         "symmetrical" if !opening_same && closing_same => msgs[1],
         _ => return,
     };
-    if heredoc_on_close_line() {
+    if heredoc_on_close_line() || heredoc_method_call_to_be_repositioned(cx, last) {
         return;
     }
     if closing_same {
@@ -82,14 +83,13 @@ pub fn check(
         return;
     }
     // MultilineLiteralBraceCorrector, closing brace on a later line.
-    let (_, after) = range_with_surrounding_space(src.text, last.location().start_offset(), last_end, right());
-    let end_range = if src.text.as_bytes().get(after) == Some(&b',') { after + 1 } else { last_end };
+    let end_range = end_with_trailing_comma(src, last);
     // new_line_needed_before_closing_brace?: the corrector does nothing.
     if src.comment_on_line(src.line_of(end_range)).is_some() && chained_or_argument {
         cx.add_fix(close.0, close.1, msg, |_| {});
         return;
     }
-    if nested_closing_bracket_moved_before_comment(cx, node, last) {
+    if nested_closing_bracket_moved_before_comment(cx, node, last, close.0) {
         cx.add_fix(close.0, close.1, msg, |_| {});
         return;
     }
@@ -98,7 +98,8 @@ pub fn check(
         Ok(chain) => chain,
     };
     let (brace_start, _) = range_with_surrounding_space(src.text, close.0, close.1, left());
-    let comment = src.comment_on_line(last_line).is_some();
+    let brace_start = brace_start.max(end_range);
+    let comment = comment_before_closing_brace(src, last, close.0);
     let node_line_end = {
         let l = src.line_of(node_range.1);
         let s = src.line_start(l);
@@ -118,14 +119,98 @@ pub fn check(
     });
 }
 
-/// MultilineLiteralBraceCorrector#nested_closing_bracket_moved_before_comment?: a comment on the
-/// line before the last element's last line, and a nested literal of the same kind whose closing
-/// bracket starts that last line. The correction is skipped when the comment is on its own line,
-/// or when the nested literal is neither chained nor an argument.
-fn nested_closing_bracket_moved_before_comment(cx: &Cx, node: &Node, last: &Node) -> bool {
-    let src = cx.src;
-    let last_line = src.line_of(last.location().end_offset());
-    let Some(comment) = last_line.checked_sub(1).and_then(|l| src.comment_on_line(l)) else { return false };
+/// heredoc_method_call_to_be_repositioned?: with Lint/HeredocMethodCallPosition enabled, the last
+/// element calls a method on a heredoc after its terminator, which that cop moves.
+fn heredoc_method_call_to_be_repositioned(cx: &Cx, last: &Node) -> bool {
+    struct Find(bool);
+    impl<'pr> Visit<'pr> for Find {
+        fn visit_call_node(&mut self, c: &ruby_prism::CallNode<'pr>) {
+            self.0 |= c
+                .receiver()
+                .and_then(|r| crate::helpers::heredoc::parts(&r))
+                .is_some_and(|(_, end, _)| end.1 < crate::ast::send_range(c).1);
+            ruby_prism::visit_call_node(self, c);
+        }
+    }
+    if !crate::helpers::alignment::cop_enabled(cx, "Lint/HeredocMethodCallPosition") {
+        return false;
+    }
+    let mut f = Find(false);
+    f.visit(last);
+    f.0
+}
+
+/// `last_element_range_with_trailing_comma(node).end`
+fn end_with_trailing_comma(src: &Source, last: &Node) -> usize {
+    let loc = last.location();
+    let (_, after) = range_with_surrounding_space(src.text, loc.start_offset(), loc.end_offset(), right());
+    if src.text.as_bytes().get(after) == Some(&b',') { after + 1 } else { loc.end_offset() }
+}
+
+/// comment_before_closing_brace?: a comment from the last element's last line up to the line
+/// before the closing brace.
+fn comment_before_closing_brace(src: &Source, last: &Node, close: usize) -> bool {
+    !src.comments_in_lines(src.line_of(last.location().end_offset()), src.line_of(close)).is_empty()
+}
+
+/// MultilineLiteralBraceCorrector#nested_closing_bracket_moved_before_comment?: a nested literal
+/// of the same kind has its closing bracket at the start of the last element's last line, and
+/// correcting that literal moves the bracket before a comment.
+fn nested_closing_bracket_moved_before_comment(cx: &Cx, node: &Node, last: &Node, close: usize) -> bool {
+    struct Find<'a, 'pr> {
+        src: &'a Source<'a>,
+        want: usize,
+        line: usize,
+        /// Where `node` closes: what comes later is its block, not a parser descendant.
+        close: usize,
+        stack: Vec<Node<'pr>>,
+        found: bool,
+    }
+    impl Find<'_, '_> {
+        fn to_move(&self, d: &Node) -> bool {
+            let (closing, elements) = match d {
+                Node::ArrayNode { .. } => {
+                    let a = d.as_array_node().unwrap();
+                    (a.closing_loc(), a.elements().iter().collect())
+                }
+                Node::HashNode { .. } => {
+                    let h = d.as_hash_node().unwrap();
+                    (Some(h.closing_loc()), h.elements().iter().collect())
+                }
+                _ => {
+                    let c = d.as_call_node().unwrap();
+                    // Parser gives `a[1]` no loc.end.
+                    (c.closing_loc().filter(|l| l.as_slice() == b")"), crate::ast::send_args(&c))
+                }
+            };
+            let (Some(closing), Some(last)) = (closing, elements.last()) else { return false };
+            let at = closing.start_offset();
+            let src = self.src;
+            if !matches!(closing.as_slice(), b"}" | b"]" | b")")
+                || at >= self.close
+                || src.line_of(at) != self.line
+                || !src.begins_its_line(at)
+            {
+                return false;
+            }
+            // A call owning a block has the block as its parser parent.
+            let owns_block = d.as_call_node().is_some_and(|c| c.block().is_some_and(|b| b.as_block_node().is_some()));
+            let new_line_needed = src.comment_on_line(src.line_of(end_with_trailing_comma(src, last))).is_some()
+                && !owns_block
+                && chained_or_argument(d, &self.stack);
+            !new_line_needed && comment_before_closing_brace(src, last, at)
+        }
+    }
+    impl<'pr> Visit<'pr> for Find<'_, 'pr> {
+        fn visit_branch_node_enter(&mut self, d: Node<'pr>) {
+            // An empty stack: `node` itself.
+            self.found = self.found || (!self.stack.is_empty() && kind::of(&d) == self.want && self.to_move(&d));
+            self.stack.push(d);
+        }
+        fn visit_branch_node_leave(&mut self) {
+            self.stack.pop();
+        }
+    }
     // same_kind_as_node?: `descendant.type == node.type`, or both calls.
     // ponytail: for a def's `args`, a nested `args` (a lambda's `->(x)` in a default value) is
     // not matched; port it if a corpus ever shows one.
@@ -133,55 +218,14 @@ fn nested_closing_bracket_moved_before_comment(cx: &Cx, node: &Node, last: &Node
         k @ (kind::ARRAY_NODE | kind::HASH_NODE | kind::CALL_NODE) => k,
         _ => return false,
     };
-    let container_is_send = node.as_call_node().is_some_and(|c| !crate::ast::is_csend(&c));
-    struct Find<'a, 'pr> {
-        src: &'a crate::source::Source<'a>,
-        want: usize,
-        last_line: usize,
-        container_is_send: bool,
-        stack: Vec<Node<'pr>>,
-        /// `nested.chained? || nested.argument?` of the first match.
-        found: Option<bool>,
-    }
-    impl<'pr> Visit<'pr> for Find<'_, 'pr> {
-        fn visit_branch_node_enter(&mut self, d: Node<'pr>) {
-            if self.found.is_none() && kind::of(&d) == self.want {
-                let close = match &d {
-                    Node::ArrayNode { .. } => d.as_array_node().unwrap().closing_loc(),
-                    Node::HashNode { .. } => Some(d.as_hash_node().unwrap().closing_loc()),
-                    _ => d.as_call_node().unwrap().closing_loc(),
-                };
-                let on_own_line = close.is_some_and(|c| {
-                    matches!(c.as_slice(), b"}" | b"]" | b")")
-                        && self.src.line_of(c.start_offset()) == self.last_line
-                        && self.src.begins_its_line(c.start_offset())
-                });
-                if on_own_line {
-                    // A call owning a block has the block as its parser parent.
-                    let owns_block = d.as_call_node().is_some_and(|c| c.block().is_some_and(|b| b.as_block_node().is_some()));
-                    self.found = Some(if owns_block {
-                        false
-                    } else if self.stack.is_empty() {
-                        self.container_is_send
-                    } else {
-                        chained_or_argument(&d, &self.stack)
-                    });
-                }
-            }
-            self.stack.push(d);
-        }
-        fn visit_branch_node_leave(&mut self) {
-            self.stack.pop();
-        }
-    }
-    let mut f = Find { src, want, last_line, container_is_send, stack: Vec::new(), found: None };
-    f.visit(last);
-    let Some(chained_or_argument) = f.found else { return false };
-    src.begins_its_line(comment.start) || !chained_or_argument
+    let line = cx.src.line_of(last.location().end_offset());
+    let mut f = Find { src: cx.src, want, line, close, stack: Vec::new(), found: false };
+    f.visit(node);
+    f.found
 }
 
 fn left() -> Surrounding {
-    Surrounding { side: Side::Left, ..Default::default() }
+    Surrounding { side: Side::Left, continuations: true, ..Default::default() }
 }
 
 fn right() -> Surrounding {

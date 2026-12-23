@@ -89,6 +89,23 @@ fn end_keyword(n: &Node) -> Option<usize> {
     }
 }
 
+/// CODE_THAT_CAN_START_A_LINE: nothing, a separator, a closing bracket, a comment or a `.method`.
+fn can_start_a_line(code: &str) -> bool {
+    let code = code.trim_start_matches(helpers::ruby_string::is_space);
+    let dot = code.strip_prefix('&').unwrap_or(code);
+    code.is_empty() || code.starts_with([',', ';', ')', ']', '}', '#']) || dot.starts_with('.') && !dot.starts_with("..")
+}
+
+/// exist_argument_between_heredoc_end_and_closing_parentheses?
+fn code_after_heredoc(src: &crate::source::Source, args: &[Node], close: Option<ruby_prism::Location>) -> bool {
+    let Some(close) = close.map(|l| l.start_offset()) else { return true };
+    // find_most_bottom_of_heredoc_end: heredocs anywhere inside the arguments; parser's
+    // heredoc_end stops before the terminator's newline.
+    let trimmed_end = |(s, e): (usize, usize)| s + src.slice(s, e).trim_end_matches(['\n', '\r']).len();
+    let heredoc_end = args.iter().filter_map(|a| helpers::heredoc::last_heredoc_end(a).map(trimmed_end)).max();
+    heredoc_end.is_some_and(|e| e < close && !helpers::ruby_string::strip(src.slice(e, close)).is_empty())
+}
+
 /// What the corrector needs of the outermost send.
 #[derive(Clone, Copy)]
 struct Outer {
@@ -130,9 +147,9 @@ impl Cop for HeredocArgumentClosingParenthesis {
                 if frame(a) == Frame::Transparent || a.as_statements_node().is_some() {
                     continue;
                 }
-                // Climbing out of a block or lambda body (never its send node: that is the
-                // block's Prism parent) stops the search.
-                if frame(a) == Frame::Block {
+                // Climbing out of a heredoc, or of a block or lambda body (never its send node:
+                // that is the block's Prism parent) stops the search.
+                if frame(a) == Frame::Block || is_heredoc(a) {
                     break;
                 }
                 if let Some(c) = a.as_call_node()
@@ -151,6 +168,12 @@ impl Cop for HeredocArgumentClosingParenthesis {
             return;
         }
         let close = oc.closing_loc().unwrap();
+        // code_after_closing_parenthesis_cannot_start_a_line?
+        let line = src.line_of(close.start_offset());
+        let line_end = src.line_start(line) + src.lines[line - 1].len();
+        if !can_start_a_line(src.slice(close.end_offset(), line_end)) {
+            return;
+        }
         // subsequent_closing_parentheses_in_same_line?
         let outer_args = send_args(&oc);
         if let Some(e) = outer_args.last().and_then(loc_end)
@@ -159,15 +182,7 @@ impl Cop for HeredocArgumentClosingParenthesis {
         {
             return;
         }
-        // exist_argument_between_heredoc_end_and_closing_parentheses?
-        let Some(node_close) = call.closing_loc() else { return };
-        // find_most_bottom_of_heredoc_end: heredocs anywhere inside the arguments; parser's
-        // heredoc_end stops before the terminator's newline.
-        let trimmed_end = |(s, e): (usize, usize)| s + src.slice(s, e).trim_end_matches(['\n', '\r']).len();
-        if let Some(heredoc_end) = args.iter().filter_map(|a| helpers::heredoc::last_heredoc_end(a).map(trimmed_end)).max()
-            && heredoc_end < node_close.start_offset()
-            && !helpers::ruby_string::strip(src.slice(heredoc_end, node_close.start_offset())).is_empty()
-        {
+        if code_after_heredoc(src, &args, call.closing_loc()) || code_after_heredoc(src, &outer_args, oc.closing_loc()) {
             return;
         }
 

@@ -23,6 +23,26 @@ fn key_length(pair: &ruby_prism::AssocNode) -> usize {
     text.chars().count()
 }
 
+/// `HashAlignmentStyles::SeparatorAlignment#checkable_layout?`: every pair starts a line of its own
+/// with its value on the key's line, all with one kind of separator.
+// ponytail: the same check as `Ctx::checkable` in hash_alignment.rs, which works on that cop's own
+// elements; share it when either changes.
+fn checkable_layout(src: &crate::source::Source, elements: &[Node], pairs: &[ruby_prism::AssocNode]) -> bool {
+    let lines = |n: &Node| (src.line_of(n.location().start_offset()), src.line_of(n.location().end_offset()));
+    let rocket = |p: &ruby_prism::AssocNode| p.operator_loc().is_some_and(|o| o.as_slice() == b"=>");
+    let on_same_line = pairs.windows(2).any(|w| {
+        let (a, b) = (lines(&w[0].as_node()), lines(&w[1].as_node()));
+        a.1 == b.0 || a.0 == b.1
+    });
+    // pair_after_kwsplat_on_same_line?
+    let after_same_line =
+        elements.windows(2).any(|w| w[1].as_assoc_node().is_some() && lines(&w[0]).1 == lines(&w[1]).0);
+    !on_same_line
+        && !after_same_line
+        && pairs.iter().all(|p| rocket(p) == rocket(&pairs[0]) && lines(&p.key()).1 == lines(&p.value()).0)
+        && pairs[0].value().as_implicit_node().is_none()
+}
+
 impl Cop for FirstHashElementIndentation {
     fn correctable(&self) -> bool {
         true
@@ -43,7 +63,8 @@ impl Cop for FirstHashElementIndentation {
         let n = cx.ancestors.len();
         let parent = n.checked_sub(1).map(|i| &cx.ancestors[i]);
         let grandparent = n.checked_sub(2).map(|i| &cx.ancestors[i]);
-        let pairs: Vec<_> = hash.elements().iter().filter_map(|e| e.as_assoc_node()).collect();
+        let elements: Vec<Node> = hash.elements().iter().collect();
+        let pairs: Vec<_> = elements.iter().filter_map(|e| e.as_assoc_node()).collect();
         let base = |cx: &Cx| indent_base(cx, WORDS.brace_style, left, !pairs.is_empty(), paren, parent, grandparent);
 
         if pairs.first().is_some_and(|p| src.line_of(p.location().start_offset()) == src.line_of(left)) {
@@ -54,7 +75,8 @@ impl Cop for FirstHashElementIndentation {
             let (start, end) = (first.location().start_offset(), first.location().end_offset());
             let rocket = first.operator_loc().is_some_and(|o| o.as_slice() == b"=>");
             let key = if rocket { "EnforcedHashRocketStyle" } else { "EnforcedColonStyle" };
-            let separator = cx.config.for_cop("Layout/HashAlignment").str(key) == Some("separator");
+            let separator = cx.config.for_cop("Layout/HashAlignment").str(key) == Some("separator")
+                && checkable_layout(src, &elements, &pairs);
             // Only single-line keys count, and a multiline first key gets no offset.
             let single_line = |p: &ruby_prism::AssocNode| {
                 let k = p.key().location();

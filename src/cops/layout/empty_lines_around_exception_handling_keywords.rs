@@ -1,3 +1,4 @@
+use crate::cops::layout_empty_lines_around_block_body::body_start_line;
 use crate::prelude::*;
 use ruby_prism::{BeginNode, Location};
 
@@ -65,10 +66,6 @@ fn single(body: Option<Node>) -> Option<Node> {
     }
 }
 
-fn is_itblock(cx: &Cx, block: &Option<Node>) -> bool {
-    cx.config.target_ruby >= 3.4 && block.as_ref().is_some_and(|p| p.as_it_parameters_node().is_some())
-}
-
 impl Cop for EmptyLinesAroundExceptionHandlingKeywords {
     fn correctable(&self) -> bool {
         true
@@ -80,26 +77,24 @@ impl Cop for EmptyLinesAroundExceptionHandlingKeywords {
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let loc = node.location();
-        // (body, start of the parser node, its `end`)
-        let (body, start, end) = match kind::of(node) {
+        // (body, start of the parser node, its `end`, a block's start line)
+        let (body, start, end, block_line) = match kind::of(node) {
             kind::DEF_NODE => {
                 let d = node.as_def_node().unwrap();
-                (single(d.body()), loc.start_offset(), d.end_keyword_loc().map(|l| l.start_offset()))
+                // An endless method is not checked.
+                let Some(end) = d.end_keyword_loc() else { return };
+                (single(d.body()), loc.start_offset(), end.start_offset(), None)
             }
             kind::BLOCK_NODE => {
                 let b = node.as_block_node().unwrap();
-                if is_itblock(cx, &b.parameters()) {
-                    return;
-                }
                 let start = cx.parent().map_or(loc.start_offset(), |p| p.location().start_offset());
-                (single(b.body()), start, Some(b.closing_loc().start_offset()))
+                let line = body_start_line(cx, b.opening_loc().start_offset(), b.parameters());
+                (single(b.body()), start, b.closing_loc().start_offset(), Some(line))
             }
             kind::LAMBDA_NODE => {
                 let l = node.as_lambda_node().unwrap();
-                if is_itblock(cx, &l.parameters()) {
-                    return;
-                }
-                (single(l.body()), loc.start_offset(), Some(l.closing_loc().start_offset()))
+                let line = body_start_line(cx, l.opening_loc().start_offset(), l.parameters());
+                (single(l.body()), loc.start_offset(), l.closing_loc().start_offset(), Some(line))
             }
             _ => {
                 let b = node.as_begin_node().unwrap();
@@ -118,30 +113,34 @@ impl Cop for EmptyLinesAroundExceptionHandlingKeywords {
                     None => None,
                 };
                 let Some(kw) = kw else { return };
-                let end = b.end_keyword_loc().map(|l| l.start_offset());
-                report(cx, kw, loc.start_offset(), end, false);
+                let Some(end) = b.end_keyword_loc() else { return };
+                report(cx, kw, loc.start_offset(), end.start_offset(), None);
                 return;
             }
         };
         let Some(kw) = body.as_ref().and_then(keywords) else { return };
-        report(cx, kw, start, end, matches!(kind::of(node), kind::BLOCK_NODE | kind::LAMBDA_NODE));
+        report(cx, kw, start, end, block_line);
     }
 }
 
-/// left_to_block_body_cop?: in a block, with Layout/EmptyLinesAroundBlockBody enforcing
-/// `empty_lines`, only blank lines follow the keyword up to the block's `end`.
-fn left_to_block_body_cop(cx: &Cx, keyword_line: usize, end_line: usize) -> bool {
+/// beginning_left_to_block_body_cop? and ending_left_to_block_body_cop?: with
+/// Layout/EmptyLinesAroundBlockBody enforcing `empty_lines`, only blank lines separate the keyword
+/// from the block's start line, and from its `end`.
+fn left_to_block_body_cop(cx: &Cx, keyword_line: usize, start_line: usize, end_line: usize) -> (bool, bool) {
     if helpers::alignment::enabled_cop_str(cx, "Layout/EmptyLinesAroundBlockBody", "EnforcedStyle").as_deref()
         != Some("empty_lines")
     {
-        return false;
+        return (false, false);
     }
     let blank = |l: usize| cx.src.lines[l - 1].trim_matches([' ', '\t', '\n', '\x0b', '\x0c', '\r', '\0']).is_empty();
-    (keyword_line + 1..=end_line).find(|&l| !blank(l)) == Some(end_line)
+    (
+        (start_line..keyword_line).rev().find(|&l| !blank(l)) == Some(start_line),
+        (keyword_line + 1..=end_line).find(|&l| !blank(l)) == Some(end_line),
+    )
 }
 
-/// `in_block`: the body's parser parent is a block (a lambda literal included).
-fn report(cx: &mut Cx, kw: Keywords, start: usize, end: Option<usize>, in_block: bool) {
+/// `block_line`: the start line of the block (a lambda literal included) that holds the body.
+fn report(cx: &mut Cx, kw: Keywords, start: usize, end: usize, block_line: Option<usize>) {
     let src = cx.src;
     let def_line = src.line_of(start);
     for (s, e) in kw.offsets {
@@ -149,17 +148,19 @@ fn report(cx: &mut Cx, kw: Keywords, start: usize, end: Option<usize>, in_block:
         if line == def_line {
             continue;
         }
-        // Endless def: `body.parent.loc.end` is nil and RuboCop crashes.
-        let Some(end) = end else { return };
         if src.line_of(kw.last_body) == src.line_of(end) {
             continue;
         }
         let keyword = src.slice(s, e);
         let after = format!("Extra empty line detected after the `{keyword}`.");
         let before = format!("Extra empty line detected before the `{keyword}`.");
-        if !(in_block && left_to_block_body_cop(cx, line, src.line_of(end))) {
+        let (beginning_left, ending_left) =
+            block_line.map_or((false, false), |start| left_to_block_body_cop(cx, line, start, src.line_of(end)));
+        if !ending_left {
             helpers::empty_lines_around_body::check_line(cx, "no_empty_lines", line as i64, &after, true);
         }
-        helpers::empty_lines_around_body::check_line(cx, "no_empty_lines", line as i64 - 2, &before, true);
+        if !beginning_left {
+            helpers::empty_lines_around_body::check_line(cx, "no_empty_lines", line as i64 - 2, &before, true);
+        }
     }
 }

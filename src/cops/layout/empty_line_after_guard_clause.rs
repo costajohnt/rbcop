@@ -205,10 +205,10 @@ impl Cop for EmptyLineAfterGuardClause {
             return;
         }
         // multiple_statements_on_line?
-        if src.line_of(start) == src.line_of(next.location().start_offset()) {
+        let end = node.location().end_offset();
+        if src.line_of(end) == src.line_of(next.location().start_offset()) {
             return;
         }
-        let end = node.location().end_offset();
         let last_line = src.line_of(end);
         let (keyword, end_kw) = match kind::of(node) {
             kind::IF_NODE => {
