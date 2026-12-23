@@ -75,8 +75,7 @@ impl Cop for HashFetchChain {
         if arguments.len() < 2 {
             return;
         }
-        // `selector.join(node.loc.end)`: RuboCop raises without parentheses.
-        let Some(end) = call.closing_loc().map(|l| l.end_offset()) else { return };
+        let end = range.1;
         let replacement = format!("dig({})", arguments.join(", "));
         let msg = format!("Use `{replacement}` instead.");
         cx.add_fix(sel, end, msg, |c| c.replace(sel, end, &replacement));
