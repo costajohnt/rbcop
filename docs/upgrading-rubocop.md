@@ -125,6 +125,8 @@ nothing records with the old release by accident. `scripts/rubocop.sh` also comp
 - Gate oracles: `scripts/oracle.sh` for the nine corpora, the corpus2 projects (default
   `config/all-cops.yml`, as the existing oracle3 set), each plugin oracle set
   (`CONFIG=config/all-cops-<plugin>.yml`, nine corpora plus the corpus2 projects),
+  with `ONLY` set to the cops `scripts/check-plugins.sh` compares (recording every cop again for
+  each plugin takes hours; Discourse's rspec set needs Rack 2.2.24, the version it locks),
   `oracle-rspec/mastodon-project.txt` (`CONFIG=$RBCOP_CORPUS/mastodon/.rubocop.yml`) and
   `scripts/check-cold.sh oracle` for the cold corpus, all into a NEW oracle root with the same
   layout as the old one. The CI host picks the root from the tree's `RUBOCOP_VERSION` (see
