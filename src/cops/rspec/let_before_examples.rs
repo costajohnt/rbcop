@@ -51,11 +51,7 @@ impl Cop for LetBeforeExamples {
                 continue;
             }
             let (s, e) = helpers::rspec::node_range(sibling);
-            let mv = if correct { helpers::rspec::MoveNode::new(cx.src, program, sibling, &stmts[first], false) } else { None };
-            // MoveNode raises (a `let` send without `loc.end`): the offense and the rest are lost.
-            if correct && mv.is_none() {
-                break;
-            }
+            let mv = correct.then(|| helpers::rspec::MoveNode::new(cx.src, program, sibling, &stmts[first], false));
             cx.add_fix(s, e, "Move `let` before the examples in the group.", |c| {
                 if let Some(mv) = &mv {
                     mv.apply(c);

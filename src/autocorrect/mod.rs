@@ -248,10 +248,11 @@ fn correct(
     // Runner#add_redundant_disables (skipped when the loop raised): Lint/RedundantCopDisableDirective
     // judges the final source against every offense found and not corrected
     // (`offenses.reject(&:corrected?)`, RuboCop 1.92.2), and when it removed directives the
-    // whole loop runs once more; both offense lists are kept (`offenses |= new_offenses`).
+    // whole loop runs again, then the check, until a source comes back (RuboCop 1.93.0).
     // (Nor when the file ends the run: Runner#check_for_redundant_disables? raised; nor when the
     // final source could not be transcoded: it has no comments.)
-    if let Ok(view) = pass.view.clone()
+    let mut seen_sources: HashSet<Arc<str>> = pass.view.iter().cloned().collect();
+    while let Ok(view) = pass.view.clone()
         && pass.error.is_none()
         && !runner::aborting()
     {
@@ -274,31 +275,33 @@ fn correct(
             o.source = Some(normalised.clone());
         }
         offenses.extend(found);
-        // Runner#file_offenses rejects the disabled offenses unless --display-suppressed.
-        if runner::display_suppressed() && corrector.is_none() {
-            offenses.extend(std::mem::take(&mut pass.disabled));
-        }
+        let mut again = false;
         if let Some(c) = corrector {
             // RuboCop 1.92.2: the loop reruns on the corrected source (kept in memory under
             // `--diff`) and finds what is left again, so only the corrected offenses are kept
             // from before (`offenses.select(&:corrected?) | new_offenses`); `--diff` shows one
             // diff, from the file as read to the source the last loop ended with.
             let rewritten: Arc<str> = Arc::from(c.rewrite());
-            let again =
-                inspection_loop(path, display, Some(rewritten.clone()), reread(&rewritten), cfg, selected, mode);
-            let last = again.written.clone().unwrap_or_else(|| rewritten.clone());
+            pass = inspection_loop(path, display, Some(rewritten.clone()), reread(&rewritten), cfg, selected, mode);
+            let last = pass.written.get_or_insert(rewritten).clone();
             diffs = vec![(original.clone(), last)];
             offenses.retain(|o| o.corrected);
-            offenses.extend(again.offenses);
-            if runner::display_suppressed() {
-                offenses.extend(again.disabled);
-            }
-            pass.written = again.written.or(Some(rewritten));
-            pass.view = again.view;
+            offenses.append(&mut pass.offenses);
             changed = true;
-            if let Some(e) = again.error {
-                runner::file_error(e);
+            again = match pass.error.take() {
+                Some(e) => {
+                    runner::file_error(e);
+                    false
+                }
+                None => pass.view.as_ref().is_ok_and(|v| seen_sources.insert(v.clone())),
+            };
+        }
+        if !again {
+            // Runner#file_offenses rejects the disabled offenses unless --display-suppressed.
+            if runner::display_suppressed() {
+                offenses.append(&mut pass.disabled);
             }
+            break;
         }
     }
     let written = pass.written.unwrap_or_else(|| original.clone());

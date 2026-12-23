@@ -258,15 +258,18 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - rubocop-rspec, rubocop-factory_bot and rubocop-capybara corrections that splice string or symbol
   content into new source are withheld by the same rule (offenses and `[Correctable]` unchanged).
   Corrections are applied only when:
-  RSpec/ExampleWording and RSpec/ExcessiveDocstringSpacing: the docstring text written back between
-  its delimiters has no backslash, none of the delimiter's characters and (when it interpolates) no
-  `#{`/`#@`/`#$`; a `'a' \ 'b'` concatenation is made of plain quoted literals with one quote.
+  RSpec/ExcessiveDocstringSpacing, and RSpec/ExampleWording on a `'a' \ 'b'` concatenation: the
+  docstring text written back between its delimiters has no backslash, none of the delimiter's
+  characters and (when it interpolates) no `#{`/`#@`/`#$`; a concatenation is made of plain quoted
+  literals with one quote.
+  RSpec/ExampleWording on one literal: the rewritten literal still parses as one string with the
+  same delimiters and the same interpolated code (rubocop-rspec 3.11.0 edits the literal's source),
+  and has as many line breaks as before (a heredoc opened earlier on the line keeps its body).
   RSpec/ExpectChange (block style): the attribute is a method name.
-  RSpec/MatchWithSimpleRegex: the text has no backslash, nor `#{`/`#@`/`#$` when it needs `"..."`.
   RSpec/MetadataStyle (hash style): the symbol is a plain label.
   RSpec/ReceiveMessages: every merged key is a plain label (otherwise the whole group is withheld).
-  RSpec/SharedExamples: the text is a plain symbol name (symbol style) or has no quote or backslash
-  (string style).
+  RSpec/MatchWithSimpleRegex and RSpec/SharedExamples: the literal they write (escaped since
+  rubocop-rspec 3.11.0) parses as one string and has as many line breaks as the one it replaces.
   RSpec/SingleArgumentMessageChain: the symbol key is a plain name.
   RSpec/VerifiedDoubleReference (constant style): the string is a constant name.
   FactoryBot/AssociationStyle (implicit style): the association name, keys and factory names are

@@ -50,7 +50,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
     },
     NativePlugin {
         gem: "rubocop-rspec",
-        version: "3.10.2",
+        version: "3.11.0",
         plugin_class: "RuboCop::RSpec::Plugin",
         departments: &["RSpec"],
         default_yml: include_str!("../../config/plugins/rubocop-rspec.yml"),
@@ -58,7 +58,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
     },
     NativePlugin {
         gem: "rubocop-rspec_rails",
-        version: "2.33.0",
+        version: "2.34.0",
         plugin_class: "RuboCop::RSpecRails::Plugin",
         departments: &["RSpecRails"],
         default_yml: include_str!("../../config/plugins/rubocop-rspec_rails.yml"),
@@ -181,6 +181,8 @@ pub struct Loaded {
     foreign_autocorrect: RwLock<Vec<String>>,
     open: RwLock<Open>,
     unqualified_cop_names: OnceLock<HashSet<&'static str>>,
+    /// The cops whose plugin's default.yml has joined the default configuration.
+    configured: RwLock<Option<HashSet<&'static str>>>,
 }
 
 impl Loaded {
@@ -191,6 +193,7 @@ impl Loaded {
             foreign_autocorrect: RwLock::new(Vec::new()),
             open: RwLock::new(Open { custom: false, foreign: false, constants: Vec::new() }),
             unqualified_cop_names: OnceLock::new(),
+            configured: RwLock::new(None),
         }
     }
 }
@@ -416,6 +419,18 @@ pub fn plugin_loaded(gem: &str) -> bool {
 /// The loaded native plugins, in load order.
 pub fn loaded_plugins() -> Vec<&'static NativePlugin> {
     loaded(|l| l.plugins.read().unwrap().1.iter().filter_map(|g| native_plugin(g)).collect())
+}
+
+/// Records that a native plugin's default.yml joined the default configuration.
+pub fn add_plugin_default(plugin: &'static NativePlugin) {
+    loaded(|l| l.configured.write().unwrap().get_or_insert_default().extend(plugin_cop_names(plugin.default_yml)));
+}
+
+/// Whether the default configuration got an entry for the cop from a native plugin's default.yml.
+/// None: a cop its gem defines without one (GraphQL/PrepareMethod), or a plugin whose entry names
+/// another plugin's class.
+pub fn in_plugin_default(cop: &str) -> bool {
+    loaded(|l| l.configured.read().unwrap().as_ref().is_some_and(|c| c.contains(cop)))
 }
 
 /// Whether a cop is registered: RuboCop's own always, a native plugin's once its gem is loaded.

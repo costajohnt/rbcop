@@ -661,6 +661,35 @@ pub fn check_target_ruby(hash: &Map, path: &Path, pwd: &Path) -> Result<(), Stri
     Err(format!("Error: {msg}\nSupported versions: {}", supported.join(", ")))
 }
 
+/// ConfigValidator#validate_parser_engine, which the runner calls before it parses a file, then what
+/// ProcessedSource raises for an engine it does not have (rbcop prints the message without the
+/// backtrace). rbcop always has the parser gem's grammar, so check_parser_gem never fails.
+pub fn check_parser_engine(cfg: &super::Resolved, pwd: &Path) -> Result<(), String> {
+    let all = cfg.all_cops();
+    let Some(engine) = all.str("ParserEngine") else { return Ok(()) };
+    match engine {
+        "default" | "parser_whitequark" => Ok(()),
+        "parser_prism" | "prism" if cfg.target_ruby < 3.3 => {
+            let path = cfg.loaded_path.as_deref().unwrap_or(Path::new(""));
+            let (version, source) = target_ruby::detect_source(all, &cfg.base_dir, &smart_path(path, pwd));
+            Err(format!(
+                "Error: The `{engine}` parser engine supports target Ruby versions 3.3 and above, but RuboCop found \
+                 Ruby version {} in {source}.",
+                float_to_s(version)
+            ))
+        }
+        "prism" if super::PRISM_VERSION.starts_with("1.") => Err(format!(
+            "The `prism` parser engine needs Prism 2.0 or later. The version of Prism in use is {}.",
+            super::PRISM_VERSION
+        )),
+        "parser_prism" | "prism" => Ok(()),
+        _ => Err(format!(
+            "The keyword argument `parser_engine` accepts `default`, `parser_whitequark`, `parser_prism`, or `prism`, \
+             but `{engine}` was passed."
+        )),
+    }
+}
+
 /// Team#validate_config: the `validate_config` of each cop the team mobilizes (`team` says which),
 /// in registry order; the first ValidationError wins. RuboCop 1.92.2 has four.
 pub fn cop_validate_config(cfg: &super::Resolved, team: impl Fn(&str) -> bool) -> Result<(), String> {

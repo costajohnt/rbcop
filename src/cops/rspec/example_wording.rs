@@ -95,7 +95,16 @@ impl Cop for ExampleWording {
         }
         let Some(message) = helpers::rspec::str_or_dstr_head(&desc) else { return };
         let (ns, ne) = helpers::rspec::node_range(&desc);
-        let (ds, de) = (ns + 1, ne - 1);
+        // docstring: between the delimiters of a delimited_string?, else without the outer characters
+        let delimiters = match &desc {
+            Node::StringNode { .. } => {
+                let s = desc.as_string_node().unwrap();
+                s.opening_loc().zip(s.closing_loc())
+            }
+            _ => desc.as_interpolated_string_node().and_then(|i| i.opening_loc().zip(i.closing_loc())),
+        };
+        let delimited = delimiters.filter(|_| !is_heredoc(&desc)).map(|(o, c)| (o.end_offset(), c.start_offset()));
+        let (ds, de) = delimited.unwrap_or((ns + 1, ne - 1));
         let msg = if SHOULD_PREFIX.is_match(&message) {
             "Do not use should when describing your tests."
         } else if WILL_PREFIX.is_match(&message) {
@@ -119,7 +128,10 @@ impl Cop for ExampleWording {
             cx.add_fix(ds, de, msg, |_| {});
             return;
         }
-        let text = helpers::rspec::dstr_value(&desc);
+        let text = match delimited {
+            Some((s, e)) => cx.src.slice(s, e).to_string(),
+            None => helpers::rspec::dstr_value(&desc),
+        };
         let replacement = if SHOULD_PREFIX.is_match(&text) || WILL_PREFIX.is_match(&text) {
             let ignores = matches!(cx.cfg.get("IgnoredWords"), None | Some(Value::Seq(_))).then(|| cx.cfg.strings("IgnoredWords"));
             let custom = cx.cfg.get("CustomTransform").and_then(Value::as_map).cloned().unwrap_or_default();
@@ -127,7 +139,12 @@ impl Cop for ExampleWording {
         } else {
             IT_PREFIX.replace(&text, "").into_owned()
         };
-        if !helpers::rspec::docstring_inert(&desc) {
+        // Deliberate difference: withheld unless the text stays inside the literal.
+        let inert = match delimited {
+            None => helpers::rspec::docstring_inert(&desc),
+            Some((s, e)) => helpers::rspec::same_string_literal(cx, &desc, cx.src.slice(ns, s), &replacement, cx.src.slice(e, ne)),
+        };
+        if !inert {
             cx.add_withheld_fix(ds, de, msg);
             return;
         }

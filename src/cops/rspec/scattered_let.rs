@@ -35,10 +35,16 @@ impl Cop for ScatteredLet {
                 continue;
             }
             let (s, e) = helpers::rspec::node_range(&stmts[i]);
-            let Some(mv) = helpers::rspec::MoveNode::new(cx.src, program, &stmts[i], &stmts[reference], true) else {
-                break;
-            };
-            cx.add_fix(s, e, "Group all let/let! blocks in the example group together.", |c| mv.apply(c));
+            let msg = "Group all let/let! blocks in the example group together.";
+            // let_bang_across_hook?
+            if method_name(&stmts[i].as_call_node().unwrap()) == "let!"
+                && stmts[reference + 1..i].iter().any(|n| helpers::rspec::hook(&l, n))
+            {
+                cx.add_fix(s, e, msg, |_| {});
+                continue;
+            }
+            let mv = helpers::rspec::MoveNode::new(cx.src, program, &stmts[i], &stmts[reference], true);
+            cx.add_fix(s, e, msg, |c| mv.apply(c));
         }
     }
 }

@@ -44,6 +44,17 @@ impl Cop for MatchWithSimpleRegex {
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         // (send nil? :match $regexp)
         let Some(call) = helpers::rspec::nil_send(node, "match") else { return };
+        let l = helpers::rspec::lang(cx);
+        if !cx.ancestors.iter().any(|a| helpers::rspec::example(&l, a)) {
+            return;
+        }
+        // include_matcher_argument?: ^(send nil? :include ...)
+        if helpers::parser_parent::parser_parent(cx.ancestors)
+            .and_then(|p| p.as_call_node())
+            .is_some_and(|p| p.receiver().is_none() && method_name(&p) == "include")
+        {
+            return;
+        }
         let [arg] = &send_args(&call)[..] else { return };
         let Some(re) = arg.as_regular_expression_node() else { return };
         // regopt children: any flag
@@ -52,14 +63,15 @@ impl Cop for MatchWithSimpleRegex {
             return;
         }
         let Some(string) = simple_string(text(&re.content_loc())) else { return };
-        // to_string_literal: single quotes unless the text has one
-        let double = string.contains('\'');
-        let literal = if double { format!("\"{}\"", string.replace('"', "\\\"")) } else { format!("'{string}'") };
+        // to_string_literal
+        let literal = if string.contains(['\'', '\\']) {
+            helpers::ruby_string::inspect(string.as_bytes())
+        } else {
+            format!("'{string}'")
+        };
         let msg = format!("Prefer using `include({literal})` when the regex is a simple string literal.");
         let (s, e) = send_range(&call);
-        // The text goes into a new literal unescaped: withheld unless inert there.
-        let inert = !string.contains('\\') && !(double && ["#{", "#@", "#$"].iter().any(|i| string.contains(i)));
-        if !inert {
+        if !helpers::rspec::is_quoted_string(cx, arg, &literal) {
             cx.add_withheld_fix(s, e, msg);
             return;
         }

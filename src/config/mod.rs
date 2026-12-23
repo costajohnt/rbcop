@@ -142,6 +142,8 @@ pub struct CopConfig {
     exclude: Patterns,
     /// Department params merged under the cop's (Config#for_badge).
     pub params: Map,
+    /// The merged config has an entry for the cop (Config#key?).
+    has_entry: bool,
 }
 
 /// Gives the cops of one config with equal Include (or Exclude) lists one shared list, so that
@@ -397,6 +399,14 @@ impl Resolved {
         }
     }
 
+    /// Config#missing_default_config_for?: the default configuration has an entry for the cop that
+    /// this config has not, so the cop comes from a plugin this config does not load: it is not
+    /// mobilized for the config's files.
+    pub fn missing_default_config_for(&self, cop: &str) -> bool {
+        !self.cops.get(cop).is_some_and(|&i| self.cop_list[i].1.has_entry)
+            && crate::helpers::cop_registry::in_plugin_default(cop)
+    }
+
     /// Fixes this config's team at the plugins loaded now (its first file is about to be inspected).
     pub fn mobilize_team(&self) {
         self.team_plugins
@@ -504,6 +514,18 @@ impl Resolved {
     pub fn gem_at_least(&self, gem: &str, min: &str) -> bool {
         let locked = self.gem_versions_in_target().and_then(|v| v.get(gem)).and_then(|v| gem_version(v));
         locked.is_some_and(|v| Some(v) >= gem_version(min))
+    }
+
+    /// Whether `AllCops: TargetRailsVersion`, else the locked `railties`, is a version `>= min`; true
+    /// with neither (RSpecRails/Timecop's rails_version).
+    pub fn rails_at_least_or_unknown(&self, min: &str) -> bool {
+        let version = match self.all_cops().get("TargetRailsVersion") {
+            None | Some(Value::Null | Value::Bool(false)) => {
+                self.gem_versions_in_target().and_then(|v| v.get("railties")).cloned()
+            }
+            Some(v) => v.as_string(),
+        };
+        version.is_none_or(|v| gem_version_at_least(&v, min))
     }
 
     /// TargetRailsVersion.resolve: `AllCops: TargetRailsVersion`, else the locked `railties`
@@ -730,7 +752,8 @@ impl Resolved {
 
     /// Config#enable_cop? + Registry#enabled?, then Config#for_badge (§4).
     fn build_cop(&self, name: &str, opts: &Options) -> CopConfig {
-        let mut cop = self.hash.map(name).cloned().unwrap_or_default();
+        let entry = self.hash.map(name);
+        let mut cop = entry.cloned().unwrap_or_default();
         let department = name.rsplit_once('/').map(|(d, _)| d);
         let dept_map = department.and_then(|d| self.hash.map(d)).cloned().unwrap_or_default();
         let mut effective = self.enable_cop(name);
@@ -766,6 +789,7 @@ impl Resolved {
             include: patterns(&params, "Include").map(Into::into),
             exclude: patterns(&params, "Exclude").map(Into::into),
             params,
+            has_entry: entry.is_some(),
         }
     }
 
@@ -1016,6 +1040,7 @@ impl Store {
         } else if let Some(path) = store.opts.config_file.clone() {
             let path = expand_path(&path, &store.cwd);
             let user = store.load_file(&path, true)?;
+            validator::check_target_ruby(&user, &path, &store.cwd)?;
             let merged = store.merge_with_default(user);
             let mut r = Resolved::new(merged, Some(&path), &store.opts, &store.cop_names);
             r.unregistered = store.unregistered(&r.hash);
@@ -2041,6 +2066,7 @@ impl Store {
                     let Value::Map(m) = parse_yaml_file(native.default_yml, &label)? else { continue };
                     let mut m = Arc::unwrap_or_clone(m);
                     make_excludes_absolute(&mut m, &self.cwd);
+                    crate::helpers::cop_registry::add_plugin_default(native);
                     m
                 }
                 Err((path, plugin_name)) => {
@@ -3135,6 +3161,17 @@ fn gem_version(s: &str) -> Option<Vec<u64>> {
     Some(out)
 }
 
+/// `Gem::Version.new(version) >= Gem::Version.new(min)` for a release `min`: a prerelease
+/// (`7.1.0.beta1`) sorts right below its release.
+fn gem_version_at_least(version: &str, min: &str) -> bool {
+    let numeric: Vec<&str> = version.split('.').take_while(|p| p.bytes().all(|b| b.is_ascii_digit())).collect();
+    let numeric = numeric.join(".");
+    match gem_version(&numeric).cmp(&gem_version(min)) {
+        std::cmp::Ordering::Equal => numeric == version,
+        order => order.is_gt(),
+    }
+}
+
 /// Ruby's String#to_f.
 fn ruby_to_f(s: &str) -> f64 {
     static RE: std::sync::LazyLock<regex::Regex> =
@@ -3214,6 +3251,11 @@ fn gem_versions_compare_like_rubygems() {
     assert_eq!(gem_version("N/A"), None);
     assert_eq!(gem_version("<<next>>"), None);
     assert_eq!(gem_version("1.x"), None);
+    for (version, at_least) in
+        [("7.0.8", false), ("7.1", true), ("7.1.0", true), ("7.1.0.beta1", false), ("7.2.0.rc1", true), ("8", true)]
+    {
+        assert_eq!(gem_version_at_least(version, "7.1"), at_least, "{version}");
+    }
 }
 
 /// Dir.pwd (no symlink resolution, like Ruby).

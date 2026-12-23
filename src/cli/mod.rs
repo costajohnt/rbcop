@@ -1630,8 +1630,11 @@ fn report_pending_cops(cfg: &Resolved, global: bool) {
 fn verbose_version(cfg: &Resolved) -> String {
     let target = cfg.target_ruby;
     let parser = if target >= 3.3 {
-        let engine = cfg.all_cops().str("ParserEngine").map(|e| format!(", {e}")).unwrap_or_default();
-        format!("Parser {PARSER_VERSION}, Prism {PRISM_VERSION}{engine}")
+        // ProcessedSource.default_parser_engine
+        let default = if PRISM_VERSION.starts_with("1.") { "parser_prism" } else { "prism" };
+        let all = cfg.all_cops();
+        let engine = all.str("ParserEngine").filter(|e| *e != "default").unwrap_or(default);
+        format!("Parser {PARSER_VERSION}, Prism {PRISM_VERSION}, {engine}")
     } else {
         format!("Parser {PARSER_VERSION}")
     };
@@ -1801,6 +1804,8 @@ fn build_project_index(
     let root = pwd_config.base_dir.clone();
     let mut all = targets::find(store, &[root], force_exclusion, only_recognized).unwrap_or_default();
     all.extend(targets.iter().cloned());
+    // RBS signatures declare methods and constants rather than define them.
+    all.retain(|p| p.extension().is_none_or(|e| e != "rbs"));
     let mut paths: Vec<String> = all.iter().map(|p| p.to_string_lossy().into_owned()).collect();
     if pwd_config.all_cops().truthy("ProjectIndexIncludesGems") {
         match rbcop::project_index::bundled_gem_source_files(store.cwd()) {
@@ -2002,7 +2007,8 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                 c.mobilize_team();
                 let valid = rbcop::config::validator::cop_validate_config(&c, |cop| {
                     badge_selected(cop, &c) && c.cop_enabled(cop)
-                });
+                })
+                .and_then(|()| rbcop::config::validator::check_parser_engine(&c, &cwd));
                 jobs.push((f.clone(), c));
                 if let Err(e) = valid {
                     team_error = Some((jobs.len() - 1, e));
@@ -2832,6 +2838,7 @@ fn parallel_by_default(cli: &Cli, pwd_config: &Resolved) -> Result<bool, String>
         "color",
         "config",
         "debug",
+        "display_cop_names",
         "display_style_guide",
         "display_time",
         "display_only_fail_level_offenses",
@@ -2841,6 +2848,7 @@ fn parallel_by_default(cli: &Cli, pwd_config: &Resolved) -> Result<bool, String>
         "extra_details",
         "fail_level",
         "fix_layout",
+        "force_exclusion",
         "format",
         "formatters",
         "ignore_disable_comments",
@@ -2850,6 +2858,7 @@ fn parallel_by_default(cli: &Cli, pwd_config: &Resolved) -> Result<bool, String>
         "only_guide_cops",
         "out",
         "preview",
+        "report_unused_todo_entries",
         "require",
         "safe",
         "autocorrect",
@@ -2928,8 +2937,8 @@ fn find_target_files(cli: &Cli, store: &mut Store, cwd: &Path) -> Result<(Vec<Pa
 }
 
 /// `--report-unused-todo-entries`: TodoAudit. Each `Exclude` entry of `.rubocop_todo.yml` whose
-/// file the cop no longer flags (inspected with the todo's exclusions taken out), or that is not a
-/// file, is listed on stderr, and the run fails.
+/// files (one path, or a glob's) the cop no longer flags (inspected with the todo's exclusions
+/// taken out), or that names no file, is listed on stderr, and the run fails.
 fn report_unused_todo_entries(
     store: &mut Store,
     cwd: &Path,
@@ -2967,16 +2976,13 @@ fn report_unused_todo_entries(
         }
     }
     let absolute = |p: &str| expand_path(Path::new(p), &dir);
-    let mut files: Vec<PathBuf> = Vec::new();
-    for (_, p) in &entries {
-        let f = absolute(p);
-        if !files.contains(&f) && f.is_file() {
-            files.push(f);
-        }
-    }
+    // offending_cops: the todo's cops that still flag a file, inspected on first use.
     let mut offending: std::collections::HashMap<PathBuf, std::collections::HashSet<&'static str>> = Default::default();
-    for file in files {
-        let config = store.for_file(&file)?;
+    let mut offends = |store: &mut Store, file: &Path, cop: &str| -> Result<bool, String> {
+        if let Some(cops) = offending.get(file) {
+            return Ok(cops.contains(cop));
+        }
+        let config = store.for_file(file)?;
         // audit_config: the todo exclusions removed for the audited cops.
         let mut hash = config.hash.clone();
         for (cop, _) in &entries {
@@ -2993,16 +2999,55 @@ fn report_unused_todo_entries(
             hash.insert(*cop, Value::Map(std::sync::Arc::new(new)));
         }
         let audited = config.with_hash(hash, names);
-        let bytes = fs::read(&file).map_err(|e| runner::io_error(&e, &file))?;
-        let display = rbcop::config::relative_path(&file, cwd);
-        let report = runner::inspect_bytes(&file, &display, bytes, &audited, &|cop| selected(cop, &audited));
+        let bytes = fs::read(file).map_err(|e| runner::io_error(&e, file))?;
+        let display = rbcop::config::relative_path(file, cwd);
+        // Lint/RedundantCopDisableDirective reports nothing without the runner's offenses_to_check.
+        let audits =
+            |cop: &str| cop != rbcop::cops::lint_redundant_cop_disable_directive::NAME && selected(cop, &audited);
+        let report = runner::inspect_bytes(file, &display, bytes, &audited, &audits);
         let _ = runner::take_file_errors();
         let _ = runner::take_file_warnings();
         let _ = rbcop::autogen::take_file();
-        offending.insert(file, report.offenses.iter().filter(|o| !o.disabled).map(|o| o.cop).collect());
+        let cops = offending.entry(file.to_path_buf()).or_default();
+        cops.extend(report.offenses.iter().filter(|o| !o.disabled).map(|o| o.cop));
+        Ok(cops.contains(cop))
+    };
+    // target_files: per directory a glob is scanned from
+    let mut targets_in: std::collections::HashMap<PathBuf, Vec<PathBuf>> = Default::default();
+    let mut unused: Vec<&(&'static str, String)> = Vec::new();
+    for entry in &entries {
+        let (cop, path) = entry;
+        // expand_path: the entry read as a path, then as a glob
+        let literal = absolute(path);
+        let mut needed = literal.is_file() && offends(store, &literal, cop)?;
+        if !needed && rbcop::config::glob::is_glob(path) {
+            // scan_root: the segments before the first glob, as written
+            let segments: Vec<&str> = path.split('/').take_while(|s| !rbcop::config::glob::is_glob(s)).collect();
+            let root = match segments.join("/") {
+                p if p.is_empty() && path.starts_with('/') => PathBuf::from("/"),
+                p if p.is_empty() => dir.clone(),
+                p => absolute(&p),
+            };
+            if !targets_in.contains_key(&root) {
+                let found = if root.is_dir() {
+                    targets::find(store, std::slice::from_ref(&root), false, false)?
+                } else {
+                    Vec::new()
+                };
+                targets_in.insert(root.clone(), found);
+            }
+            let pattern = rbcop::config::Pattern::Glob(rbcop::config::ruby_path(&literal));
+            for file in targets_in[&root].iter().filter(|f| **f != literal) {
+                if pattern.matches(&file.to_string_lossy()) && offends(store, file, cop)? {
+                    needed = true;
+                    break;
+                }
+            }
+        }
+        if !needed {
+            unused.push(entry);
+        }
     }
-    let unused: Vec<&(&'static str, String)> =
-        entries.iter().filter(|(cop, p)| !offending.get(&absolute(p)).is_some_and(|s| s.contains(cop))).collect();
     if unused.is_empty() {
         return Ok(0);
     }

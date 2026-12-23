@@ -130,7 +130,7 @@ impl Cop for ScatteredSetup {
                         let occ_call = occ.as_call_node().unwrap();
                         let body = helpers::rspec::block_body(&occ_call).map(|b| {
                             let (bs, _) = body_range(&b);
-                            let end = helpers::rspec::final_end_location(occ).map_or(bs, |r| r.0);
+                            let end = helpers::rspec::final_end_location(occ).0;
                             src.slice(bs, end.max(bs)).to_string()
                         });
                         let (os, oe) = helpers::rspec::node_range(occ);
