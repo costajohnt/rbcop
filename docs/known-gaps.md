@@ -263,12 +263,13 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   characters and (when it interpolates) no `#{`/`#@`/`#$`; a concatenation is made of plain quoted
   literals with one quote.
   RSpec/ExampleWording on one literal: the rewritten literal still parses as one string with the
-  same delimiters and the same interpolated code (rubocop-rspec 3.11.0 edits the literal's source).
+  same delimiters and the same interpolated code (rubocop-rspec 3.11.0 edits the literal's source),
+  and has as many line breaks as before (a heredoc opened earlier on the line keeps its body).
   RSpec/ExpectChange (block style): the attribute is a method name.
   RSpec/MetadataStyle (hash style): the symbol is a plain label.
   RSpec/ReceiveMessages: every merged key is a plain label (otherwise the whole group is withheld).
   RSpec/MatchWithSimpleRegex and RSpec/SharedExamples: the literal they write (escaped since
-  rubocop-rspec 3.11.0) parses as one string.
+  rubocop-rspec 3.11.0) parses as one string and has as many line breaks as the one it replaces.
   RSpec/SingleArgumentMessageChain: the symbol key is a plain name.
   RSpec/VerifiedDoubleReference (constant style): the string is a constant name.
   FactoryBot/AssociationStyle (implicit style): the association name, keys and factory names are

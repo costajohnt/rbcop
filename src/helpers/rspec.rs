@@ -563,10 +563,21 @@ fn embedded_code<'a>(node: &Node, text: &'a str) -> Vec<&'a str> {
     code.map(|(s, e)| &text[s..e]).collect()
 }
 
+/// Whether `new` has as many line breaks as the source of `original`: a heredoc opened earlier on
+/// the line starts its body at the next line break, which a replacement must not add or remove.
+pub fn same_line_breaks(original: &Node, new: &str) -> bool {
+    let count = |s: &str| s.bytes().filter(|&b| b == b'\n').count();
+    count(node_text(original)) == count(new)
+}
+
 /// Whether `open` + `content` + `close`, parsed alone, is one string literal with these delimiters
-/// and the interpolated code of `original`: text written back into it has not become code.
+/// and the interpolated code of `original`: text written back into it has not become code. Its line
+/// breaks are as many as those of `original` (same_line_breaks).
 pub fn same_string_literal(cx: &Cx, original: &Node, open: &str, content: &str, close: &str) -> bool {
     let literal = format!("{open}{content}{close}");
+    if !same_line_breaks(original, &literal) {
+        return false;
+    }
     let mut buf = Vec::new();
     let parsed = helpers::reparsed_equivalence::parse_clean(&literal, &mut buf, cx.src.version, cx.src.legacy());
     let Some(result) = parsed else { return false };
