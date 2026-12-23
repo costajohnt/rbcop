@@ -4,7 +4,7 @@
 # and stays there (docs/porting-cops.md).
 #
 # Some tests run the real RuboCop: the fallback, scenarios that `require` a plugin, the gate-script
-# checks. They get RuboCop 1.92.2 and the plugin pins of docs/plugins.md, each gem installed at an
+# checks. They get RuboCop 1.93.0 and the plugin pins of docs/plugins.md, each gem installed at an
 # exact version with --ignore-dependencies, so nothing resolves differently from run to run.
 #
 # Hardening, as in release.yml: actions pinned to commit SHAs, a read-only token, no credentials
@@ -26,14 +26,14 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: never
-  # rubocop 1.92.2 and its dependencies, then the plugin pins (docs/plugins.md) and theirs. The
+  # rubocop 1.93.0 and its dependencies, then the plugin pins (docs/plugins.md) and theirs. The
   # versions `-V` names must match src/config/mod.rs and docs/plugins.md (tests/core_review.rs).
   GEMS: >-
     ast:2.4.3 json:2.18.0 language_server-protocol:3.17.0.6 lint_roller:1.1.0 parallel:2.3.0
-    parser:3.3.12.0 prism:1.9.0 racc:1.8.1 rainbow:3.1.1 regexp_parser:2.13.1 rubocop-ast:1.50.0
-    ruby-progressbar:1.13.0 unicode-display_width:3.3.0 unicode-emoji:4.3.0 rubocop:1.92.2
-    rubocop-performance:1.27.0 rubocop-rails:2.38.0 rubocop-minitest:0.41.0 rubocop-rspec:3.10.2
-    rubocop-rspec_rails:2.33.0 rubocop-factory_bot:2.28.0 rubocop-capybara:3.1.0
+    parser:3.3.12.0 prism:1.9.0 racc:1.8.1 rainbow:3.1.1 regexp_parser:2.13.1 rubocop-ast:1.54.0
+    ruby-progressbar:1.13.0 unicode-display_width:3.3.0 unicode-emoji:4.3.0 rubocop:1.93.0
+    rubocop-performance:1.27.0 rubocop-rails:2.38.0 rubocop-minitest:0.41.0 rubocop-rspec:3.11.0
+    rubocop-rspec_rails:2.34.0 rubocop-factory_bot:2.28.0 rubocop-capybara:3.1.0
     rubocop-thread_safety:0.8.0 rubocop-sorbet:0.17.2 rubocop-packaging:0.6.0 rubocop-rake:0.7.1
     rubocop-graphql:1.9.0
     activesupport:8.1.4 base64:0.3.0 bigdecimal:4.0.1 concurrent-ruby:1.3.8 connection_pool:3.0.2
@@ -58,7 +58,7 @@ jobs:
           sudo apt-get install -y libclang-dev
           rustup toolchain install
           rustc --version
-      - name: RuboCop 1.92.2 and plugin pins
+      - name: RuboCop 1.93.0 and plugin pins
         run: |
           set -eu
           for g in $GEMS; do
@@ -127,7 +127,7 @@ jobs:
           cargo install --locked "cargo-deny@$CARGO_DENY_VERSION"
           cargo deny check advisories
 
-  # Every recorded fixture under tests/ re-records unchanged with RuboCop 1.92.2 (#728). Its own
+  # Every recorded fixture under tests/ re-records unchanged with RuboCop 1.93.0 (#728). Its own
   # job, beside the fast tier: it needs no Rust, and RuboCop runs take minutes. The recordings also
   # had mcp and rubydex (and their dependencies) on the gem path; they go into a gem home of their
   # own, as on the CI host (docs/history/rubocop-upgrades.md).
@@ -139,7 +139,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
-      - name: RuboCop 1.92.2, plugin pins, mcp and rubydex
+      - name: RuboCop 1.93.0, plugin pins, mcp and rubydex
         env:
           FIXTURE_GEMS: hana:1.3.7 simpleidn:0.3.0 json_schemer:2.5.0 mcp:0.25.0 rubydex:0.4.1
         run: |
@@ -153,5 +153,5 @@ jobs:
       # rubocop-graphql's conflict names come from Object.instance_methods on this Ruby.
       - name: rubocop-graphql conflict names match the port
         run: scripts/check-graphql-conflict-names.sh
-      - name: Fixtures match RuboCop 1.92.2
+      - name: Fixtures match RuboCop 1.93.0
         run: GEM_PATH="$RUNNER_TEMP/fixture-gems:$(gem env gempath)" scripts/check-fixtures.sh

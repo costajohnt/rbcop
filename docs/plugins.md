@@ -19,7 +19,7 @@ running the pinned plugin version below.
 | rubocop-rake | 0.7.1 | Rake | all 5 | |
 | rubocop-graphql | 1.9.0 | GraphQL | all 32 (docs/graphql-port-status.md) | #838 |
 
-Each version is the newest release that supports RuboCop 1.92.2 (rubocop-performance 1.27.0
+Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
 `rubocop >= 1.89.0, < 2.0`, released 2026-09-20;
 rubocop-minitest 0.41.0 requires `rubocop >= 1.89.0, < 2.0`, released 2026-10-02;
@@ -136,13 +136,13 @@ which patches RuboCop. rbcop does what that patch does (`src/directives.rs`), fr
 config/base.yml` alone loads no Ruby, and standard-custom and standard-performance do not touch
 directives. Without a `require:` of standard, `# standard:` comments are plain comments. The
 behaviour was recorded with standard built from standardrb/standard a7199b91 (1.57.0's lib with
-`rubocop ~> 1.92.0`, unreleased); the released 1.57.0 does not load in RuboCop 1.92.2
+`rubocop ~> 1.92.0`, unreleased); the released 1.57.0 does not load in RuboCop 1.93.0
 (docs/known-gaps.md). The scenarios (`tests/scenarios/standard_directives*`) carry a trimmed copy
 of the gem (docs/porting-cops.md).
 
 ## Porting a plugin
 
-1. Pin the version: the newest release whose gemspec accepts RuboCop 1.92.2. Install it with the
+1. Pin the version: the newest release whose gemspec accepts RuboCop 1.93.0. Install it with the
    rbenv Ruby on every machine that runs the oracle (same version on all) and add it to the table above.
 2. Vendor its `config/default.yml` as `config/plugins/<gem>.yml`, add an entry to `NATIVE_PLUGINS`,
    regenerate `src/autocorrect/registry.tsv`, and add `config/all-cops-<plugin>.yml` (oracle config)

@@ -1,5 +1,5 @@
 //! `# rubocop:...` directive comments (and standard's `# standard:...` once it is loaded), ported
-//! from RuboCop 1.92.2's DirectiveComment and CommentConfig (with its DisableNext and PushPop parts).
+//! from RuboCop 1.93.0's DirectiveComment and CommentConfig (with its DisableNext and PushPop parts).
 
 use crate::source::Source;
 use regex::Regex;

@@ -17,7 +17,7 @@ in a scratch gem home:
 
     S=~/scratch/rubocop-X.Y.Z; mkdir -p $S
     GEM_HOME=$S/gems gem install rubocop -v X.Y.Z --no-document --ignore-dependencies
-    GEM_HOME=$S/gems gem install rubocop-ast -v 1.50.0 --no-document --ignore-dependencies
+    GEM_HOME=$S/gems gem install rubocop-ast -v 1.54.0 --no-document --ignore-dependencies
     GEM_HOME=$S/gems gem install prism -v 1.9.0 --no-document --ignore-dependencies
     export NEW="env GEM_PATH=$S/gems:$(gem env gempath) rubocop _X.Y.Z_"
     $NEW -V
@@ -25,7 +25,7 @@ in a scratch gem home:
 Install every gem with `--ignore-dependencies` at an exact version, as `.github/workflows/ci.yml`
 does (its `GEMS` list is the current set): a plain `gem install rubocop` resolves the newest
 rubocop-ast its gemspec allows, and since rubocop-ast 1.51.0 accepts `prism >= 1.7`, that pulls in
-Prism 2.x, which rbcop does not parse with. `rubocop-ast 1.50.0` and `prism 1.9.0` stay pinned until
+Prism 2.x, which rbcop does not parse with. `rubocop-ast 1.54.0` and `prism 1.9.0` stay pinned until
 the Prism port below. `$NEW -V` must name the versions in `src/config/mod.rs`
 (`scripts/rubocop.sh` refuses any other).
 

@@ -1,4 +1,4 @@
-//! The `rubocop` command line: options, formatters and exit status as RuboCop 1.92.2 has them
+//! The `rubocop` command line: options, formatters and exit status as RuboCop 1.93.0 has them
 //! (lib/rubocop/cli.rb, options.rb, runner.rb, cli/command/*.rb).
 
 use rbcop::config::{
@@ -22,7 +22,7 @@ mod lsp;
 mod mcp;
 mod serve;
 
-/// `rubocop -h` (OptionParser#help for RuboCop 1.92.2's options), recorded verbatim.
+/// `rubocop -h` (OptionParser#help for RuboCop 1.93.0's options), recorded verbatim.
 const HELP: &str = include_str!("../help.txt");
 
 /// RuboCop's exit statuses.
@@ -36,7 +36,7 @@ enum Arg {
     Optional,
 }
 
-/// Every option RuboCop 1.92.2 defines: (long name, short, argument, what rbcop does with it).
+/// Every option RuboCop 1.93.0 defines: (long name, short, argument, what rbcop does with it).
 /// Long names with `[no-]` also accept `--no-NAME`.
 #[derive(Clone, Copy, PartialEq)]
 enum Use {
