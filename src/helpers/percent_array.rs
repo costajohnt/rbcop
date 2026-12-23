@@ -44,10 +44,7 @@ pub fn needs_escaping(s: &[u8]) -> bool {
 
 /// Util#to_string_literal.
 pub fn to_string_literal(s: &[u8]) -> String {
-    // Invalid UTF-8 falls to the single-quoted branch like Ruby (compatible_external_encoding_for?
-    // is false); RuboCop's message then shows the raw bytes as U+FFFD. Code written to a file must
-    // use `safe_string_literal` instead.
-    if needs_escaping(s) && std::str::from_utf8(s).is_ok() {
+    if needs_escaping(s) || std::str::from_utf8(s).is_err() {
         inspect(s)
     } else {
         let s = String::from_utf8_lossy(s);
@@ -55,11 +52,9 @@ pub fn to_string_literal(s: &[u8]) -> String {
     }
 }
 
-/// `to_string_literal` for code written back to a file. For an invalid-UTF-8 value RuboCop writes
-/// the raw bytes and then crashes re-parsing its own output; the escaped `inspect` form keeps the
-/// same value in a valid file instead of a lossy U+FFFD. Deliberate difference (docs/known-gaps.md).
+/// `to_string_literal`, which escapes invalid UTF-8 itself since RuboCop 1.93.
 pub fn safe_string_literal(s: &[u8]) -> String {
-    if std::str::from_utf8(s).is_err() { inspect(s) } else { to_string_literal(s) }
+    to_string_literal(s)
 }
 
 /// Util#trim_string_interpolation_escape_character: `\#{x}` -> `#{x}` (lazy up to the first `}`).

@@ -29,7 +29,7 @@ pub struct ProjectIndex {
     resolved: Mutex<HashMap<ResolveKey, Option<DeclarationId>>>,
     /// `Graph#method_references` names, `()` dropped (UnusedPrivateMethod#compute_referenced_names).
     method_references: RwLock<HashSet<String>>,
-    /// ProjectIndexHelp#project_index_signature: `path:mtime:size` of every indexed document.
+    /// ProjectIndexHelp#project_index_signature: `path:digest` of every indexed document.
     signature: RwLock<String>,
 }
 
@@ -56,18 +56,14 @@ pub fn install(paths: Vec<String>) {
         .values()
         .filter_map(|doc| {
             let path = doc.uri().strip_prefix("file://")?;
-            // Deliberate difference: RuboCop stats the URI less `file://`, undecoded, which names no
+            // Deliberate difference: RuboCop reads the URI less `file://`, undecoded, which names no
             // file for `a%20b.rb` (a space) or `/C:/a.rb` (Windows), so editing such a file never
-            // changed the signature. rbcop stats the decoded path.
-            let (mtime, size) = doc
+            // changed the signature. rbcop reads the decoded path.
+            let digest = doc
                 .file_path()
-                .and_then(|p| std::fs::metadata(p).ok())
-                .map(|m| {
-                    let t = m.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok());
-                    (t.map_or(0, |d| d.as_nanos()), m.len())
-                })
-                .unwrap_or((0, 0));
-            Some(format!("{path}:{mtime}:{size}"))
+                .and_then(|p| std::fs::read(p).ok())
+                .map_or(String::new(), |bytes| format!("{:032x}", xxhash_rust::xxh3::xxh3_128(&bytes)));
+            Some(format!("{path}:{digest}"))
         })
         .collect();
     lines.sort();
