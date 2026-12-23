@@ -1,4 +1,6 @@
 use crate::prelude::*;
+use helpers::parser_tokens;
+use ruby_prism_sys::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
 
 pub const NAME: &str = "Lint/LambdaWithoutLiteralBlock";
 pub static COP: LambdaWithoutLiteralBlock = LambdaWithoutLiteralBlock;
@@ -50,11 +52,21 @@ impl Cop for LambdaWithoutLiteralBlock {
         }
         let replacement = node_text(first).strip_prefix('&').unwrap_or(node_text(first)).to_string();
         let (start, end) = send_range(&call);
+        // unsafe_to_unwrap?: a comment or a heredoc body outside the argument would be lost.
+        let arg = helpers::node_types::range(first);
+        let unsafe_to_unwrap = cx.src.line_of(start) != cx.src.line_of(end)
+            && parser_tokens::within(&parser_tokens::translated_sorted(cx.src), start, end).iter().any(|t| {
+                matches!(t.kind, PM_TOKEN_COMMENT | PM_TOKEN_STRING_END) && !(arg.0 <= t.start && t.end <= arg.1)
+            });
         cx.add_fix(
             start,
             end,
             "lambda without a literal block is deprecated; use the proc without lambda instead.",
-            |c| c.replace(start, end, &replacement),
+            |c| {
+                if !unsafe_to_unwrap {
+                    c.replace(start, end, &replacement);
+                }
+            },
         );
     }
 }

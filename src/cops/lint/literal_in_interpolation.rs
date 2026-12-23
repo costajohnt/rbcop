@@ -33,33 +33,35 @@ fn basic_literal(node: &Node, target_ruby: f64) -> bool {
         )
 }
 
-/// `prints_as_self?`; Err where RuboCop crashes on a nil child (endless/beginless range).
-fn prints_as_self(node: Option<&Node>, target_ruby: f64) -> Result<bool, ()> {
-    let node = node.ok_or(())?;
+/// `prints_as_self?`
+fn prints_as_self(node: &Node, target_ruby: f64) -> bool {
     if basic_literal(node, target_ruby) {
         // Deliberate difference: an integer over MAX_INTEGER_WORDS gets no offense, since
         // `integer_to_s` is quadratic in its size (`"#{0xfff...}"` with 200k digits took 2.6 s).
-        return Ok(node.as_integer_node().is_none_or(|i| i.value().to_u32_digits().1.len() <= MAX_INTEGER_WORDS));
+        return node.as_integer_node().is_none_or(|i| i.value().to_u32_digits().1.len() <= MAX_INTEGER_WORDS);
     }
-    let children: Vec<Option<Node>> = match kind::of(node) {
-        kind::ARRAY_NODE => node.as_array_node().unwrap().elements().iter().map(Some).collect(),
-        kind::HASH_NODE => node.as_hash_node().unwrap().elements().iter().map(Some).collect(),
+    let children: Vec<Node> = match kind::of(node) {
+        kind::ARRAY_NODE => node.as_array_node().unwrap().elements().iter().collect(),
+        kind::HASH_NODE => node.as_hash_node().unwrap().elements().iter().collect(),
         kind::ASSOC_NODE => {
             let a = node.as_assoc_node().unwrap();
-            vec![Some(a.key()), Some(a.value())]
+            vec![a.key(), a.value()]
         }
         kind::RANGE_NODE => {
             let r = node.as_range_node().unwrap();
-            vec![r.left(), r.right()]
+            let ends: Vec<Node> = [r.left(), r.right()].into_iter().flatten().collect();
+            // numeric_open_range?
+            let numeric = |n: &Node| {
+                matches!(crate::helpers::literal_node::folded_kind(n), kind::INTEGER_NODE | kind::FLOAT_NODE)
+            };
+            if ends.len() < 2 && !ends.iter().all(numeric) {
+                return false;
+            }
+            ends
         }
-        _ => return Ok(false),
+        _ => return false,
     };
-    for child in children {
-        if !prints_as_self(child.as_ref(), target_ruby)? {
-            return Ok(false);
-        }
-    }
-    Ok(true)
+    children.iter().all(|child| prints_as_self(child, target_ruby))
 }
 
 /// `string.gsub(/[\\"]|#(?=[@{$])/, '\\\\\&')`
@@ -159,17 +161,19 @@ impl Values<'_> {
             }
             kind::ARRAY_NODE => {
                 let array = node.as_array_node().unwrap();
-                match (array.opening_loc(), array.closing_loc()) {
-                    (Some(o), Some(c)) if o.as_slice().starts_with(b"%") => {
-                        let contents = &self.text[o.end_offset()..c.start_offset()];
-                        let words: Vec<String> = contents
-                            .split([' ', '\t', '\n', '\x0b', '\x0c', '\r'])
-                            .filter(|w| !w.is_empty())
-                            .map(|w| ruby_string::inspect(w.as_bytes()))
+                match array.opening_loc() {
+                    Some(o) if o.as_slice().starts_with(b"%") => {
+                        let words: Vec<String> = array
+                            .elements()
+                            .iter()
+                            .map(|w| match w.as_symbol_node() {
+                                Some(s) => ruby_string::inspect(s.unescaped()),
+                                None => ruby_string::inspect(&unescaped(&w)),
+                            })
                             .collect();
-                        quote_escaped(&format!("[{}]", words.join(", ")))
+                        escape_string_content(&format!("[{}]", words.join(", ")))
                     }
-                    _ => self.source(node),
+                    _ => escape_string_content(node_text(node)),
                 }
             }
             kind::HASH_NODE => {
@@ -290,7 +294,7 @@ fn offending<'pr>(cx: &Cx, node: &Node<'pr>, parent: &Node) -> Option<Node<'pr>>
     if (parser_str(&last) && (no_begin || last.as_source_file_node().is_some())) || text == "__LINE__" {
         return None;
     }
-    if prints_as_self(Some(&last), cx.config.target_ruby) != Ok(true) {
+    if !prints_as_self(&last, cx.config.target_ruby) {
         return None;
     }
     // Special case for Layout/TrailingWhitespace: a blank string ending a heredoc line.
@@ -307,6 +311,47 @@ fn offending<'pr>(cx: &Cx, node: &Node<'pr>, parent: &Node) -> Option<Node<'pr>>
         return None;
     }
     Some(last)
+}
+
+type Delimiters<'pr> = (Option<ruby_prism::Location<'pr>>, Option<ruby_prism::Location<'pr>>);
+
+/// `loc.begin` and `loc.end` of an interpolated literal.
+fn delimiters<'pr>(parent: &Node<'pr>) -> Delimiters<'pr> {
+    if let Some(n) = parent.as_interpolated_string_node() {
+        (n.opening_loc(), n.closing_loc())
+    } else if let Some(n) = parent.as_interpolated_symbol_node() {
+        (n.opening_loc(), n.closing_loc())
+    } else if let Some(n) = parent.as_interpolated_regular_expression_node() {
+        (Some(n.opening_loc()), Some(n.closing_loc()))
+    } else if let Some(n) = parent.as_interpolated_match_last_line_node() {
+        (Some(n.opening_loc()), Some(n.closing_loc()))
+    } else if let Some(n) = parent.as_interpolated_x_string_node() {
+        (Some(n.opening_loc()), Some(n.closing_loc()))
+    } else {
+        (None, None)
+    }
+}
+
+/// `breaks_delimiters?`: the value would end the enclosing literal early. A heredoc has no delimiters.
+fn breaks_delimiters((begin, end): &Delimiters, regexp: bool, value: &str) -> bool {
+    let (Some(begin), Some(end)) = (begin.as_ref().map(text), end.as_ref().map(text)) else { return false };
+    let (Some(opening), Some(closing)) = (begin.chars().last(), end.chars().next()) else { return false };
+    if begin.starts_with("<<") {
+        return false;
+    }
+    if opening != closing {
+        // balanced?
+        let mut depth = 0;
+        for c in value.chars() {
+            depth += i32::from(c == opening) - i32::from(c == closing);
+            if depth < 0 {
+                return true;
+            }
+        }
+        return depth != 0;
+    }
+    let escaped = closing == '"' || (closing == '/' && regexp && begin == "/");
+    !escaped && value.contains(closing)
 }
 
 /// `unescaped_hash_sign?`: ends with a `#` that is not backslash-escaped.
@@ -342,12 +387,18 @@ fn correctable_value(cx: &Cx, node: &Node, last: &Node, parent: &Node) -> Option
     // %W and %I split the content into words before expansion treating each interpolation as a
     // word component, so interpolation should not be removed if the expanded value contains a space.
     let n = cx.ancestors.len();
-    let in_percent_array = matches!(kind::of(parent), kind::INTERPOLATED_STRING_NODE | kind::INTERPOLATED_SYMBOL_NODE)
-        && n >= 2
-        && cx.ancestors[n - 2]
-            .as_array_node()
-            .is_some_and(|a| a.opening_loc().is_some_and(|o| o.as_slice().starts_with(b"%")));
-    if in_percent_array && (value.is_empty() || value.contains([' ', '\t', '\n', '\x0b', '\x0c', '\r'])) {
+    let percent_array = matches!(kind::of(parent), kind::INTERPOLATED_STRING_NODE | kind::INTERPOLATED_SYMBOL_NODE)
+        .then(|| cx.ancestors[..n - 1].last().and_then(|a| a.as_array_node()))
+        .flatten()
+        .filter(|a| a.opening_loc().is_some_and(|o| o.as_slice().starts_with(b"%")));
+    if percent_array.is_some() && (value.is_empty() || value.contains([' ', '\t', '\n', '\x0b', '\x0c', '\r'])) {
+        return None;
+    }
+    let delimiters = match &percent_array {
+        Some(a) => (a.opening_loc(), a.closing_loc()),
+        None => delimiters(parent),
+    };
+    if breaks_delimiters(&delimiters, is_regexp(parent), &value) {
         return None;
     }
     Some(value)

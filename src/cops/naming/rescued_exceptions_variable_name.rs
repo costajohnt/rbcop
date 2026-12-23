@@ -80,7 +80,14 @@ impl Cop for RescuedExceptionsVariableName {
         }
         let edits = fix.edits;
         let msg = format!("Use `{preferred}` instead of `{offending}`.");
+        // A method called on the `begin` may read the variable, so nothing is renamed.
+        let called = kwbegin_index(cx.ancestors)
+            .and_then(|i| helpers::parser_parent::parser_parent_index(cx.ancestors, i))
+            .is_some_and(|i| cx.ancestors[i].as_call_node().is_some());
         cx.add_fix(loc.start_offset(), loc.end_offset(), msg, |c| {
+            if called {
+                return;
+            }
             c.replace(loc.start_offset(), loc.end_offset(), &preferred);
             for (s, e, omitted) in edits {
                 if omitted {
@@ -93,15 +100,29 @@ impl Cop for RescuedExceptionsVariableName {
     }
 }
 
-/// `node.parent.each_ancestor(:kwbegin).first.right_siblings`, for a kwbegin among 2+ statements.
-// ponytail: other parents (call arguments, ...) are treated as having no right siblings.
+/// `node.parent.each_ancestor(:kwbegin).first`
+fn kwbegin_index(ancestors: &[Node]) -> Option<usize> {
+    ancestors.iter().rposition(|a| a.as_begin_node().is_some_and(|b| b.begin_keyword_loc().is_some()))
+}
+
+/// The nodes among `node.parent.each_ancestor(:kwbegin).first.right_siblings`.
+// ponytail: parents not listed here (`return` arguments, conditions, ...) have no right siblings.
 fn kwbegin_right_siblings<'pr>(ancestors: &[Node<'pr>]) -> Option<Vec<Node<'pr>>> {
-    let i = ancestors.iter().rposition(|a| a.as_begin_node().is_some_and(|b| b.begin_keyword_loc().is_some()))?;
-    let start = ancestors[i].location().start_offset();
-    let stmts = ancestors.get(i.checked_sub(1)?)?.as_statements_node()?;
-    let body: Vec<Node> = stmts.body().iter().collect();
-    let idx = body.iter().position(|n| n.location().start_offset() == start)?;
-    Some(body.into_iter().skip(idx + 1).collect())
+    let i = kwbegin_index(ancestors)?;
+    let end = ancestors[i].location().end_offset();
+    let parent = ancestors.get(i.checked_sub(1)?)?;
+    let siblings: Vec<Node> = match parent {
+        Node::StatementsNode { .. } => parent.as_statements_node()?.body().iter().collect(),
+        Node::ArrayNode { .. } => parent.as_array_node()?.elements().iter().collect(),
+        Node::AndNode { .. } => vec![parent.as_and_node()?.right()],
+        Node::OrNode { .. } => vec![parent.as_or_node()?.right()],
+        Node::RescueModifierNode { .. } => vec![parent.as_rescue_modifier_node()?.rescue_expression()],
+        Node::AssocNode { .. } => vec![parent.as_assoc_node()?.value()],
+        // `begin ... end::Foo = value`
+        Node::ConstantPathNode { .. } => vec![ancestors.get(i.checked_sub(2)?)?.as_constant_path_write_node()?.value()],
+        _ => return None,
+    };
+    Some(siblings.into_iter().filter(|n| n.location().start_offset() >= end).collect())
 }
 
 struct LvarNamed<'a> {

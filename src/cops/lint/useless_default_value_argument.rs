@@ -30,12 +30,7 @@ impl Cop for UselessDefaultValueArgument {
         let matched = match method_name(&call) {
             "fetch" => call.receiver().is_some(),
             "new" => {
-                !is_csend(&call)
-                    && call.receiver().is_some_and(|r| match kind::of(&r) {
-                        kind::CONSTANT_READ_NODE => r.as_constant_read_node().unwrap().name().as_slice() == b"Array",
-                        kind::CONSTANT_PATH_NODE => r.as_constant_path_node().unwrap().name().is_some_and(|n| n.as_slice() == b"Array"),
-                        _ => false,
-                    })
+                !is_csend(&call) && call.receiver().is_some_and(|r| helpers::parser_parent::is_top_const(&r, "Array"))
             }
             _ => false,
         };

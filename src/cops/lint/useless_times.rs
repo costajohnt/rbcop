@@ -52,16 +52,71 @@ impl<'pr> Visit<'pr> for Orphans {
     }
 }
 
-/// `block_reassigns_arg?`: an `lvasgn` of the argument anywhere in the block.
-struct Reassigns<'a> {
+/// `writes_argument?` and `argument_references` over the block's body.
+struct ArgumentUse<'a> {
     name: &'a [u8],
+    /// Assigned, or declared again as a parameter.
     found: bool,
+    /// Reads of the argument.
+    reads: Vec<(usize, usize)>,
+    /// A read is not `replaceable_reference?`: a pin (`^i`), in `defined?`, or `{ i: }`.
+    fixed: bool,
 }
 
-impl<'pr> Visit<'pr> for Reassigns<'_> {
-    // Deliberate difference: RuboCop's `(lvasgn %)` misses `i = x` (an lvasgn with a value), so it
-    // inlines the body as `0 = x`, a syntax error. rbcop counts it and leaves the block
-    // (docs/known-gaps.md).
+impl<'pr> ArgumentUse<'_> {
+    fn declares(&mut self, name: Option<ruby_prism::ConstantId<'pr>>) {
+        self.found |= name.is_some_and(|n| n.as_slice() == self.name);
+    }
+
+    /// The reads that `visit` finds can't be replaced.
+    fn keep(&mut self, visit: impl FnOnce(&mut Self)) {
+        let before = self.reads.len();
+        visit(self);
+        self.fixed |= self.reads.len() > before;
+    }
+}
+
+impl<'pr> Visit<'pr> for ArgumentUse<'_> {
+    fn visit_local_variable_read_node(&mut self, node: &ruby_prism::LocalVariableReadNode<'pr>) {
+        if node.name().as_slice() == self.name {
+            self.reads.push(helpers::node_types::range(&node.as_node()));
+        }
+    }
+    fn visit_pinned_variable_node(&mut self, node: &ruby_prism::PinnedVariableNode<'pr>) {
+        self.keep(|v| ruby_prism::visit_pinned_variable_node(v, node));
+    }
+    fn visit_implicit_node(&mut self, node: &ruby_prism::ImplicitNode<'pr>) {
+        self.keep(|v| ruby_prism::visit_implicit_node(v, node));
+    }
+    fn visit_defined_node(&mut self, node: &ruby_prism::DefinedNode<'pr>) {
+        self.keep(|v| ruby_prism::visit_defined_node(v, node));
+    }
+    fn visit_required_parameter_node(&mut self, node: &ruby_prism::RequiredParameterNode<'pr>) {
+        self.declares(Some(node.name()));
+    }
+    fn visit_optional_parameter_node(&mut self, node: &ruby_prism::OptionalParameterNode<'pr>) {
+        self.declares(Some(node.name()));
+        ruby_prism::visit_optional_parameter_node(self, node);
+    }
+    fn visit_rest_parameter_node(&mut self, node: &ruby_prism::RestParameterNode<'pr>) {
+        self.declares(node.name());
+    }
+    fn visit_required_keyword_parameter_node(&mut self, node: &ruby_prism::RequiredKeywordParameterNode<'pr>) {
+        self.declares(Some(node.name()));
+    }
+    fn visit_optional_keyword_parameter_node(&mut self, node: &ruby_prism::OptionalKeywordParameterNode<'pr>) {
+        self.declares(Some(node.name()));
+        ruby_prism::visit_optional_keyword_parameter_node(self, node);
+    }
+    fn visit_keyword_rest_parameter_node(&mut self, node: &ruby_prism::KeywordRestParameterNode<'pr>) {
+        self.declares(node.name());
+    }
+    fn visit_block_parameter_node(&mut self, node: &ruby_prism::BlockParameterNode<'pr>) {
+        self.declares(node.name());
+    }
+    fn visit_block_local_variable_node(&mut self, node: &ruby_prism::BlockLocalVariableNode<'pr>) {
+        self.declares(Some(node.name()));
+    }
     fn visit_local_variable_write_node(&mut self, node: &ruby_prism::LocalVariableWriteNode<'pr>) {
         self.found |= node.name().as_slice() == self.name;
         ruby_prism::visit_local_variable_write_node(self, node);
@@ -153,14 +208,18 @@ impl Cop for UselessTimes {
             let block_type = block.as_ref().is_some_and(|b| b.parameters().is_none_or(|p| p.as_block_parameters_node().is_some()));
             let body_nil = block.as_ref().is_some_and(|b| b.body().is_none());
             if count < 1 || (block_type && body_nil) {
-                let (s, e) = helpers::whole_lines::range_by_whole_lines(src.text, start, end, true);
-                Fix::Remove(s, e)
+                // code_after?
+                let rest = src.text[end..].split('\n').next().unwrap_or("").trim_start_matches(helpers::ruby_string::is_space);
+                if rest.is_empty() || rest.starts_with('#') {
+                    let (s, e) = helpers::whole_lines::range_by_whole_lines(src.text, start, end, true);
+                    Fix::Remove(s, e)
+                } else {
+                    Fix::None
+                }
             } else if let Some(p) = &proc_name {
                 Fix::Replace(start, end, p.clone())
             } else if block_type {
-                // None: RuboCop's corrector raises and the offense is lost.
-                let Some(f) = self.block_fix(cx, block.as_ref().unwrap(), start, end) else { return };
-                f
+                self.block_fix(cx, block.as_ref().unwrap(), start, end).unwrap_or(Fix::None)
             } else {
                 Fix::None
             }
@@ -195,46 +254,46 @@ impl UselessTimes {
             .unwrap_or_default();
         let block_arg = (params.len() == 1).then(|| params[0].as_required_parameter_node()).flatten().map(|r| r.name());
         if params.len() > 1 {
-            return Some(Fix::None);
+            return None;
         }
-        let Some(body) = b.body() else { return Some(Fix::None) };
+        let body = b.body()?;
         let mut orphans = Orphans::default();
         orphans.visit(&body);
         if orphans.found || (params.len() == 1 && block_arg.is_none()) {
-            return Some(Fix::None);
+            return None;
         }
-        if let Some(name) = &block_arg {
-            let mut r = Reassigns { name: name.as_slice(), found: false };
-            r.visit(&b.as_node());
-            if r.found {
-                return Some(Fix::None);
-            }
+        // needs_enclosing_block?
+        let single = body.as_statements_node().filter(|s| s.body().len() == 1).and_then(|s| s.body().first());
+        let rescue = body.as_begin_node().is_some_and(|b| b.begin_keyword_loc().is_none())
+            || single.is_some_and(|n| n.as_rescue_modifier_node().is_some());
+        if rescue || helpers::heredoc::last_heredoc_end(&body).is_some() {
+            return None;
         }
         let (bs, be) = body_range(&body);
         let mut source = cx.src.text[bs..be].to_string();
         if let Some(name) = &block_arg {
-            let name = String::from_utf8_lossy(name.as_slice());
-            // Deliberate difference: a name too long for the regex size limit (~100k characters)
-            // leaves the offense uncorrected instead of failing the cop.
-            let Ok(re) = Regex::new(&format!(r"\b{}\b", regex::escape(&name))) else { return Some(Fix::None) };
-            source = re.replace_all(&source, "0").into_owned();
-        }
-        let (from, to) = (cx.src.column(start), cx.src.column(bs));
-        let lines: Vec<&str> = source.split('\n').collect();
-        let mut out: Vec<String> = Vec::new();
-        for (i, line) in lines.iter().enumerate() {
-            if i == 0 || line.is_empty() {
-                out.push(line.to_string());
-                continue;
-            }
-            let chars: Vec<char> = line.chars().collect();
-            if from > chars.len() {
-                // `line[range] = ''` raises IndexError.
+            let mut uses = ArgumentUse { name: name.as_slice(), found: false, reads: Vec::new(), fixed: false };
+            uses.visit(&body);
+            let in_defined = cx.ancestors.iter().any(|a| a.as_defined_node().is_some());
+            if uses.found || uses.fixed || (in_defined && !uses.reads.is_empty()) {
                 return None;
             }
-            let mut s: String = chars[..from].iter().collect();
-            s.extend(chars[to.clamp(from, chars.len())..].iter());
-            out.push(s);
+            uses.reads.sort_unstable();
+            for &(s, e) in uses.reads.iter().rev() {
+                source.replace_range(s - bs..e - bs, "0");
+            }
+        }
+        // fix_indentation
+        let (from, to) = (cx.src.column(start), cx.src.column(bs));
+        let begins_its_line = cx.src.begins_its_line(bs);
+        let mut out: Vec<String> = Vec::new();
+        for (i, line) in source.split('\n').enumerate() {
+            let blanks = line.len() - line.trim_start_matches([' ', '\t']).len();
+            let excess = match blanks.checked_sub(from) {
+                Some(n) if i > 0 && to > from && (begins_its_line || n >= to - from) => n.min(to - from),
+                _ => 0,
+            };
+            out.push(if excess > 0 { format!("{}{}", &line[..from], &line[from + excess..]) } else { line.to_string() });
         }
         // String#split drops trailing empty strings.
         while out.len() > 1 && out.last().is_some_and(|l| l.is_empty()) {
