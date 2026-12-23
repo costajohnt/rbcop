@@ -4,7 +4,8 @@ pub const NAME: &str = "RSpec/SharedExamples";
 pub static COP: SharedExamples = SharedExamples;
 pub struct SharedExamples;
 
-static SYMBOL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A:[\p{L}_][\p{L}\p{N}_]*[?!=]?\z").unwrap());
+/// plain_symbol?
+static PLAIN_SYMBOL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A[a-zA-Z_][a-zA-Z0-9_]*[!?]?\z").unwrap());
 
 impl Cop for SharedExamples {
     fn correctable(&self) -> bool {
@@ -35,14 +36,14 @@ impl Cop for SharedExamples {
                 return;
             }
             let value = String::from_utf8_lossy(arg.as_string_node().unwrap().unescaped()).into_owned();
-            let prefer = format!(":{}", value.to_lowercase().replace(' ', "_"));
+            let name = value.to_lowercase().replace(' ', "_");
+            let prefer = if PLAIN_SYMBOL.is_match(&name) {
+                format!(":{name}")
+            } else {
+                format!(":{}", helpers::ruby_string::inspect(name.as_bytes()))
+            };
             let current = helpers::ruby_string::inspect(value.as_bytes());
             let msg = format!("Prefer {prefer} over `{current}` to symbolize shared examples.");
-            // The text becomes a symbol literal as is: only a plain one is written.
-            if !SYMBOL.is_match(&prefer) {
-                cx.add_withheld_fix(s, e, msg);
-                return;
-            }
             cx.add_fix(s, e, msg, |c| c.replace(s, e, &prefer));
         } else {
             if !helpers::rspec::is_sym(cx, &arg) {
@@ -50,14 +51,14 @@ impl Cop for SharedExamples {
             }
             let sym = arg.as_symbol_node().unwrap();
             let value = String::from_utf8_lossy(sym.unescaped()).into_owned();
-            let prefer = format!("'{}'", value.replace('_', " "));
+            let title = value.replace('_', " ");
+            let prefer = if title.contains(['\'', '\\']) {
+                helpers::ruby_string::inspect(title.as_bytes())
+            } else {
+                format!("'{title}'")
+            };
             let current = helpers::ruby_string::symbol_inspect(sym.unescaped());
             let msg = format!("Prefer {prefer} over `{current}` to titleize shared examples.");
-            // The text goes into a new '...' literal unescaped.
-            if value.contains(['\'', '\\']) {
-                cx.add_withheld_fix(s, e, msg);
-                return;
-            }
             cx.add_fix(s, e, msg, |c| c.replace(s, e, &prefer));
         }
     }

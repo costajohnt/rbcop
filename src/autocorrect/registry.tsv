@@ -885,6 +885,7 @@ RSpec/EmptyLineAfterExample	1
 RSpec/EmptyLineAfterExampleGroup	1
 RSpec/EmptyLineAfterFinalLet	1
 RSpec/EmptyLineAfterHook	1
+RSpec/EmptyLineAfterSharedInclusion	1
 RSpec/EmptyLineAfterSubject	1
 RSpec/EmptyMetadata	1
 RSpec/EmptyOutput	1
@@ -980,6 +981,7 @@ RSpecRails/InferredSpecType	1
 RSpecRails/MinitestAssertions	1
 RSpecRails/NegationBeValid	1
 RSpecRails/ReceivePerformLater	0
+RSpecRails/Timecop	1
 RSpecRails/TravelAround	1
 FactoryBot/AssociationStyle	1
 FactoryBot/AttributeDefinedStatically	1

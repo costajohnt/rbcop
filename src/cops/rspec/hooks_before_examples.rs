@@ -43,7 +43,7 @@ impl Cop for HooksBeforeExamples {
             }
             let (s, e) = helpers::rspec::node_range(sibling);
             let name = method_name(&sibling.as_call_node().unwrap());
-            let Some(mv) = helpers::rspec::MoveNode::new(cx.src, program, sibling, &stmts[first], false) else { break };
+            let mv = helpers::rspec::MoveNode::new(cx.src, program, sibling, &stmts[first], false);
             cx.add_fix(s, e, format!("Move `{name}` above the examples in the group."), |c| mv.apply(c));
         }
     }

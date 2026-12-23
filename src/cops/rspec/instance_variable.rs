@@ -5,7 +5,8 @@ pub const NAME: &str = "RSpec/InstanceVariable";
 pub static COP: InstanceVariable = InstanceVariable;
 pub struct InstanceVariable;
 
-/// dynamic_class? `(block (send (const nil? :Class) :new ...) ...)` or custom_matcher?
+/// dynamic_class? `(block (send (const nil? :Class) :new ...) ...)`, reopened_class?
+/// `(block (send _ {:class_eval :module_eval} ...) ...)` or custom_matcher?
 /// `(block {(send nil? :matcher sym) (send (const (const nil? :RSpec) :Matchers) :define sym)} ...)`
 fn allowing_block(target: f64, call: &CallNode) -> bool {
     let sym = |n: &Node| n.as_symbol_node().is_some() && !is_parser_dsym(n, target);
@@ -15,6 +16,7 @@ fn allowing_block(target: f64, call: &CallNode) -> bool {
     let args = send_args(call);
     let name = method_name(call);
     match call.receiver() {
+        _ if matches!(name, "class_eval" | "module_eval") => true,
         Some(r) if name == "new" => r.as_constant_read_node().is_some_and(|c| c.name().as_slice() == b"Class"),
         Some(r) if name == "define" => {
             matches!(&args[..], [a] if sym(a))

@@ -208,7 +208,7 @@ RSpec/ChangeByZero:
 
 RSpec/ClassCheck:
   Description: Enforces consistent use of `be_a` or `be_kind_of`.
-  StyleGuide: "#is-a-vs-kind-of"
+  StyleGuide: https://rubystyle.guide#is-a-vs-kind-of
   Enabled: true
   VersionAdded: '2.13'
   EnforcedStyle: be_a
@@ -371,6 +371,12 @@ RSpec/EmptyLineAfterHook:
   StyleGuide: https://rspec.rubystyle.guide/#empty-line-after-let
   Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/EmptyLineAfterHook
   AllowConsecutiveOneLiners: true
+
+RSpec/EmptyLineAfterSharedInclusion:
+  Description: Checks for empty line after shared example inclusion.
+  Enabled: pending
+  VersionAdded: '3.11'
+  Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/EmptyLineAfterSharedInclusion
 
 RSpec/EmptyLineAfterSubject:
   Description: Checks if there is an empty line after subject block.
@@ -648,7 +654,9 @@ RSpec/MatchWithSimpleRegex:
   Description: Enforces the use of `include` matcher instead of `match` when the matcher
     is a simple string literal without regex-specific features.
   Enabled: pending
+  Safe: false
   VersionAdded: '3.10'
+  VersionChanged: "<<next>>"
   Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/MatchWithSimpleRegex
 
 RSpec/MessageChain:
