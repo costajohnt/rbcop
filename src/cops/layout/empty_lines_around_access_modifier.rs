@@ -18,6 +18,110 @@ fn blank(line: &str) -> bool {
     helpers::ruby_string::strip(line).is_empty()
 }
 
+#[derive(PartialEq, Clone, Copy)]
+enum Shape {
+    Begin,
+    KwBegin,
+    If,
+    Block,
+    Other,
+}
+
+/// The parser parent of a statement: its index in the Prism ancestors, its type, and the statements
+/// it holds (for a `begin`, its children).
+struct Parent {
+    index: usize,
+    shape: Shape,
+    children: Vec<(usize, usize)>,
+}
+
+/// The parser parent of `anc[i]` (of the visited node when `i == anc.len()`).
+fn parent_of(anc: &[Node], i: usize) -> Option<Parent> {
+    // A kwbegin with rescue/ensure holds one `rescue`/`ensure` node.
+    let kwbegin = |n: &Node| {
+        n.as_begin_node().is_some_and(|b| {
+            b.begin_keyword_loc().is_some() && b.rescue_clause().is_none() && b.ensure_clause().is_none()
+        })
+    };
+    let mut children = Vec::new();
+    for j in (0..i).rev() {
+        let shape = match kind::of(&anc[j]) {
+            kind::STATEMENTS_NODE => {
+                let stmts = anc[j].as_statements_node().unwrap();
+                children = stmts.body().iter().map(|n| helpers::node_types::range(&n)).collect();
+                // Parentheses and `begin` hold several statements themselves.
+                if children.len() < 2 || j > 0 && (anc[j - 1].as_parentheses_node().is_some() || kwbegin(&anc[j - 1])) {
+                    continue;
+                }
+                Shape::Begin
+            }
+            kind::ELSE_NODE | kind::PROGRAM_NODE => continue,
+            kind::PARENTHESES_NODE => Shape::Begin,
+            kind::BEGIN_NODE if kwbegin(&anc[j]) => Shape::KwBegin,
+            kind::IF_NODE | kind::UNLESS_NODE => Shape::If,
+            kind::BLOCK_NODE | kind::LAMBDA_NODE => Shape::Block,
+            _ => Shape::Other,
+        };
+        return Some(Parent { index: j, shape, children });
+    }
+    None
+}
+
+/// inside_block?
+fn inside_block(anc: &[Node], parent: Option<&Parent>) -> bool {
+    parent.is_some_and(|p| {
+        p.shape == Shape::Block
+            || p.shape == Shape::Begin && parent_of(anc, p.index).is_some_and(|g| g.shape == Shape::Block)
+    })
+}
+
+/// wraps_on_the_same_line?
+fn wraps_on_the_same_line(src: &crate::source::Source, anc: &[Node], parent: &Parent) -> bool {
+    let node = &anc[parent.index];
+    match parent.shape {
+        Shape::If => helpers::if_node::cond(node).is_some_and(|c| c.modifier() || c.ternary()),
+        // A `begin` without delimiters is a StatementsNode.
+        Shape::Begin | Shape::KwBegin => {
+            let (start, end) = helpers::node_types::range(node);
+            node.as_statements_node().is_none() && src.line_of(start) == src.line_of(end)
+        }
+        _ => false,
+    }
+}
+
+/// The right sibling of the visited node: the next statement, or the other branch of an `if`
+/// (parser keeps an `unless`'s `else` body before its main body).
+fn right_sibling<'pr>(anc: &[Node<'pr>], start: usize) -> Option<Node<'pr>> {
+    let one = |s: Option<ruby_prism::StatementsNode<'pr>>| {
+        let s = s?;
+        if s.body().len() == 1 { s.body().iter().next() } else { Some(s.as_node()) }
+    };
+    let n = anc.len();
+    let stmts = anc.last()?.as_statements_node()?;
+    if stmts.body().len() > 1 {
+        return stmts.body().iter().skip_while(|s| s.location().start_offset() != start).nth(1);
+    }
+    let parent = anc.get(n.checked_sub(2)?)?;
+    if parent.as_else_node().is_some() {
+        return one(anc.get(n.checked_sub(3)?)?.as_unless_node()?.statements());
+    }
+    let next = parent.as_if_node()?.subsequent()?;
+    match next.as_else_node() {
+        Some(e) => one(e.statements()),
+        None => Some(next),
+    }
+}
+
+/// `bare_access_modifier_declaration?`
+fn bare_declaration(node: &Node) -> bool {
+    node.as_call_node().is_some_and(|c| {
+        c.receiver().is_none()
+            && c.arguments().is_none()
+            && c.block().is_none()
+            && matches!(method_name(&c), "public" | "protected" | "private" | "module_function")
+    })
+}
+
 impl Cop for EmptyLinesAroundAccessModifier {
     fn correctable(&self) -> bool {
         true
@@ -71,27 +175,16 @@ impl EmptyLinesAroundAccessModifier {
     fn check(&self, cx: &mut Cx, node: &Node) {
         let call = node.as_call_node().unwrap();
         let name = method_name(&call);
-        if !matches!(name, "public" | "protected" | "private" | "module_function")
-            || call.arguments().is_some()
-            || call.block().is_some()
-        {
-            return;
-        }
-        if !helpers::macro_scope::is_macro(&call, cx.ancestors) {
+        if !bare_declaration(node) || !helpers::macro_scope::is_macro(&call, cx.ancestors) {
             return;
         }
         let src = cx.src;
         let loc = node.location();
         let first_line = src.line_of(loc.start_offset());
         let last_line = src.line_of(loc.end_offset());
-        // right_sibling: the next statement of a `begin` body
         let anc = cx.ancestors;
-        let stmts = anc.last().and_then(|p| p.as_statements_node()).map(|s| s.body().iter().collect::<Vec<_>>());
-        let multi = stmts.as_ref().filter(|s| s.len() > 1);
-        let index = multi.and_then(|s| s.iter().position(|n| n.location().start_offset() == loc.start_offset()));
-        if let (Some(s), Some(i)) = (multi, index)
-            && s.get(i + 1).is_some_and(|n| src.line_of(n.location().start_offset()) == first_line)
-        {
+        let sibling = right_sibling(anc, loc.start_offset());
+        if sibling.as_ref().is_some_and(|n| src.line_of(n.location().start_offset()) == first_line) {
             return;
         }
 
@@ -117,7 +210,16 @@ impl EmptyLinesAroundAccessModifier {
                 None => return,
             }
         };
-        let next_line_empty_and_exists = next_line_empty && last_line + 1 != lines.len();
+        // for_enabled_cop('Layout/EmptyLinesAroundBlockBody')['EnforcedStyle']
+        let block_style = helpers::alignment::enabled_cop_str(cx, "Layout/EmptyLinesAroundBlockBody", "EnforcedStyle");
+        let parent = parent_of(anc, anc.len());
+        // removable_blank_line_after?
+        let trailing_in_block =
+            sibling.is_none() && block_style.as_deref() == Some("empty_lines") && inside_block(anc, parent.as_ref());
+        let removable = !sibling.is_some_and(|s| bare_declaration(&s))
+            && !trailing_in_block
+            && lines.get(last_line).is_some_and(|l| blank(l))
+            && lines[last_line..].iter().any(|l| !blank(l));
 
         let style = cx.cfg.str("EnforcedStyle").unwrap_or("around");
         let modifier = name;
@@ -132,14 +234,8 @@ impl EmptyLinesAroundAccessModifier {
             }
             "only_before" => {
                 let special = matches!(name, "private" | "protected");
-                let ok = if special && lines.get(last_line).is_some_and(|l| *l == "end") {
-                    true
-                } else if special && next_line_empty_and_exists {
-                    false
-                } else {
-                    previous_line_empty
-                };
-                let msg = if next_line_empty {
+                let ok = !(special && removable) && previous_line_empty;
+                let msg = if removable {
                     format!("Remove a blank line after `{modifier}`.")
                 } else {
                     format!("Keep a blank line before `{modifier}`.")
@@ -153,27 +249,21 @@ impl EmptyLinesAroundAccessModifier {
         }
 
         // [Correctable] only if the corrector edits something.
-        let parent_block = |n: Option<&Node>| {
-            n.is_some_and(|p| {
-                let params = match kind::of(p) {
-                    kind::BLOCK_NODE => p.as_block_node().unwrap().parameters(),
-                    kind::LAMBDA_NODE => p.as_lambda_node().unwrap().parameters(),
-                    _ => return false,
-                };
-                params.is_none_or(|x| x.as_block_parameters_node().is_some())
-            })
-        };
-        let inside_block = anc.len() >= 2 && parent_block(anc.get(anc.len() - 2));
-        let blk = cx.config.for_cop("Layout/EmptyLinesAroundBlockBody");
-        let no_empty_lines = blk.truthy("Enabled") && blk.str("EnforcedStyle") == Some("no_empty_lines");
-        let strict = inside_block && no_empty_lines;
-        // `children.first != node` compares structurally: an identical modifier counts as the node.
-        let me = (loc.start_offset(), loc.end_offset());
-        let same = |n: &Node| helpers::node_equality::same(src, (n.location().start_offset(), n.location().end_offset()), me);
-        let is_first = multi.is_some_and(|s| same(&s[0]));
-        let is_last = multi.is_some_and(|s| same(&s[s.len() - 1]));
-        let insert_before = !previous_line_empty && (!strict || multi.is_none() || !is_first);
-        let insert_after = !strict || (multi.is_some() && !is_last);
+        // statement_of: the statement the modifier stands in with its one-line wrappers.
+        let mut statement = (loc.start_offset(), loc.end_offset());
+        let mut parent = parent;
+        while let Some(p) = parent.as_ref().filter(|p| wraps_on_the_same_line(src, anc, p)) {
+            let i = p.index;
+            statement = helpers::node_types::range(&anc[i]);
+            parent = parent_of(anc, i);
+        }
+        let strict = block_style.as_deref() == Some("no_empty_lines") && inside_block(anc, parent.as_ref());
+        // `children.first != statement` compares structurally: an identical modifier counts too.
+        // A block's children end with its body.
+        let same = |r: Option<&(usize, usize)>| r.is_some_and(|&r| helpers::node_equality::same(src, r, statement));
+        let begin = parent.as_ref().filter(|p| p.shape == Shape::Begin);
+        let insert_before = !previous_line_empty && (!strict || begin.is_none_or(|p| !same(p.children.first())));
+        let insert_after = !strict || begin.is_some_and(|p| !same(p.children.last()));
         let line = helpers::whole_lines::range_by_whole_lines(src.text, loc.start_offset(), loc.end_offset(), false);
         // next_empty_line_range: source_range(buffer, last_line + 1, 0), one character.
         let next = if last_line < src.line_count() { src.line_start(last_line + 1) } else { src.text.len() };
@@ -186,7 +276,7 @@ impl EmptyLinesAroundAccessModifier {
             if insert_after && around && !next_line_empty {
                 c.insert_after(line.0, line.1, "\n");
             }
-            if insert_after && !around && next_line_empty_and_exists {
+            if insert_after && !around && removable {
                 c.remove(next.0, next.1);
             }
         });

@@ -261,7 +261,7 @@ fn breakable_element(
 /// LineLength endless-method corrections, as (range, replacement): EndlessMethodRewriter#correct_to_multiline,
 /// or under Style/EndlessMethod `require_always` correct_endless_method_block_to_multiline, which
 /// only applies to a single-line braces block body.
-fn endless_rewrite(cx: &Cx, def: &ruby_prism::DefNode) -> Option<(usize, usize, String)> {
+fn endless_rewrite(cx: &Cx, def: &ruby_prism::DefNode, openers: &[(usize, usize)]) -> Option<(usize, usize, String)> {
     let style = cx.config.for_cop("Style/EndlessMethod");
     let require_always =
         style.truthy("Enabled") && style.str("EnforcedStyle") == Some("require_always");
@@ -271,6 +271,16 @@ fn endless_rewrite(cx: &Cx, def: &ruby_prism::DefNode) -> Option<(usize, usize, 
     let indent = |offset: usize| " ".repeat(column + offset);
     let body = def.body()?;
     if !require_always {
+        // heredoc_body_after_method?: the correction would separate a heredoc opened before the
+        // body, or on the last line, from its body.
+        let (first_line, last_line) = (src.line_of(loc.start_offset()), src.line_of(loc.end_offset()));
+        let body_start = crate::ast::body_range(&body).0;
+        let heredoc = openers.iter().any(|&(l, o)| {
+            (l == first_line && o < body_start) || (l == last_line && o < loc.end_offset())
+        });
+        if heredoc {
+            return None;
+        }
         let receiver = match (def.receiver(), def.operator_loc()) {
             (Some(r), Some(op)) => format!("{}{}", node_text(&r), text(&op)),
             _ => String::new(),
@@ -504,8 +514,11 @@ impl Cop for LineLength {
                 if def.equal_loc().is_some() && def.end_keyword_loc().is_none() {
                     // Endless method: tracked per line, last one wins.
                     let line = cx.src.line_of(node.location().start_offset()) - 1;
-                    let rewrite = endless_rewrite(cx, &def);
-                    cx.state::<Breakable>().endless.insert(line, rewrite);
+                    let openers = std::mem::take(&mut cx.state::<Breakable>().openers);
+                    let rewrite = endless_rewrite(cx, &def, &openers);
+                    let st = cx.state::<Breakable>();
+                    st.openers = openers;
+                    st.endless.insert(line, rewrite);
                     return;
                 }
                 let params = def_params(&def);

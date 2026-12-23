@@ -83,8 +83,11 @@ impl Cop for SpaceInsideArrayLiteralBrackets {
             let col = src.column(right.start);
             col == 0 || src.lines[line(&right) - 1].chars().take(col).all(helpers::ruby_string::is_space)
         };
-        // closing_bracket_kept_apart?: `]` on its own line, no `[[`, and `[` not on the line of
-        // `node.children.first`.
+        // closing_bracket_kept_apart?: `]` on its own line, and Layout/MultilineArrayBraceLayout
+        // keeps it there (`new_line`), or no `[[` and `[` not on the line of `node.children.first`.
+        let new_line_enforced = node.as_array_node().is_some()
+            && helpers::alignment::enabled_cop_str(cx, "Layout/MultilineArrayBraceLayout", "EnforcedStyle").as_deref()
+                == Some("new_line");
         let first_child = match node.as_array_node() {
             Some(a) => a.elements().iter().next(),
             None => {
@@ -93,8 +96,9 @@ impl Cop for SpaceInsideArrayLiteralBrackets {
             }
         };
         let kept_apart = end_has_own_line
-            && !multi_dimensional(&tokens, li, true)
-            && first_child.is_none_or(|f| src.line_of(f.location().start_offset()) != line(&left));
+            && (new_line_enforced
+                || !multi_dimensional(&tokens, li, true)
+                    && first_child.is_none_or(|f| src.line_of(f.location().start_offset()) != line(&left)));
 
         // The node's full correction (`autocorrect(corrector, node)`).
         let correct = |c: &mut Corrector| {
