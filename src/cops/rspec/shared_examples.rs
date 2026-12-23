@@ -44,6 +44,10 @@ impl Cop for SharedExamples {
             };
             let current = helpers::ruby_string::inspect(value.as_bytes());
             let msg = format!("Prefer {prefer} over `{current}` to symbolize shared examples.");
+            if !PLAIN_SYMBOL.is_match(&name) && !helpers::rspec::is_quoted_string(cx, &arg, &prefer[1..]) {
+                cx.add_withheld_fix(s, e, msg);
+                return;
+            }
             cx.add_fix(s, e, msg, |c| c.replace(s, e, &prefer));
         } else {
             if !helpers::rspec::is_sym(cx, &arg) {
@@ -59,6 +63,10 @@ impl Cop for SharedExamples {
             };
             let current = helpers::ruby_string::symbol_inspect(sym.unescaped());
             let msg = format!("Prefer {prefer} over `{current}` to titleize shared examples.");
+            if !helpers::rspec::is_quoted_string(cx, &arg, &prefer) {
+                cx.add_withheld_fix(s, e, msg);
+                return;
+            }
             cx.add_fix(s, e, msg, |c| c.replace(s, e, &prefer));
         }
     }

@@ -556,6 +556,46 @@ pub fn docstring_inert(node: &Node) -> bool {
     })
 }
 
+/// The source of the interpolated code (`#{...}`, `#@x`) of a string literal's parts, in order.
+fn embedded_code<'a>(node: &Node, text: &'a str) -> Vec<&'a str> {
+    let Some(i) = node.as_interpolated_string_node() else { return Vec::new() };
+    let code = i.parts().iter().filter(|p| p.as_string_node().is_none()).map(|p| node_range(&p));
+    code.map(|(s, e)| &text[s..e]).collect()
+}
+
+/// Whether `open` + `content` + `close`, parsed alone, is one string literal with these delimiters
+/// and the interpolated code of `original`: text written back into it has not become code.
+pub fn same_string_literal(cx: &Cx, original: &Node, open: &str, content: &str, close: &str) -> bool {
+    let literal = format!("{open}{content}{close}");
+    let mut buf = Vec::new();
+    let parsed = helpers::reparsed_equivalence::parse_clean(&literal, &mut buf, cx.src.version, cx.src.legacy());
+    let Some(result) = parsed else { return false };
+    let root = result.node();
+    let statements: Vec<Node> = root.as_program_node().unwrap().statements().body().iter().collect();
+    let [node] = &statements[..] else { return false };
+    let delimiters = match node {
+        Node::StringNode { .. } => {
+            let s = node.as_string_node().unwrap();
+            s.opening_loc().zip(s.closing_loc())
+        }
+        Node::InterpolatedStringNode { .. } => {
+            let s = node.as_interpolated_string_node().unwrap();
+            s.opening_loc().zip(s.closing_loc())
+        }
+        _ => None,
+    };
+    delimiters.is_some_and(|(o, c)| o.as_slice() == open.as_bytes() && c.as_slice() == close.as_bytes())
+        && node_range(node) == (0, literal.len())
+        && embedded_code(node, &literal) == embedded_code(original, cx.src.text)
+}
+
+/// `same_string_literal` for a literal written with one-character quotes from the text of `original`.
+pub fn is_quoted_string(cx: &Cx, original: &Node, literal: &str) -> bool {
+    let (open, rest) = literal.split_at(1);
+    let (content, close) = rest.split_at(rest.len() - 1);
+    same_string_literal(cx, original, open, content, close)
+}
+
 /// A parser `dstr` whose first child is a `str` or `dstr`, or has a `sym` in it
 /// (`(dstr ({str dstr `sym} ...) ...)`).
 pub fn dstr_first_is_str(node: &Node) -> bool {
