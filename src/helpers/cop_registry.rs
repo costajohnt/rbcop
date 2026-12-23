@@ -50,7 +50,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
     },
     NativePlugin {
         gem: "rubocop-rspec",
-        version: "3.10.2",
+        version: "3.11.0",
         plugin_class: "RuboCop::RSpec::Plugin",
         departments: &["RSpec"],
         default_yml: include_str!("../../config/plugins/rubocop-rspec.yml"),
@@ -58,7 +58,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
     },
     NativePlugin {
         gem: "rubocop-rspec_rails",
-        version: "2.33.0",
+        version: "2.34.0",
         plugin_class: "RuboCop::RSpecRails::Plugin",
         departments: &["RSpecRails"],
         default_yml: include_str!("../../config/plugins/rubocop-rspec_rails.yml"),
@@ -416,6 +416,15 @@ pub fn plugin_loaded(gem: &str) -> bool {
 /// The loaded native plugins, in load order.
 pub fn loaded_plugins() -> Vec<&'static NativePlugin> {
     loaded(|l| l.plugins.read().unwrap().1.iter().filter_map(|g| native_plugin(g)).collect())
+}
+
+/// Whether a native plugin's default.yml has an entry for the cop (GraphQL/PrepareMethod has none).
+pub fn in_plugin_default(cop: &str) -> bool {
+    static KEYS: LazyLock<HashSet<&'static str>> = LazyLock::new(|| {
+        let lines = crate::plugin::plugins().flat_map(|p| p.default_yml.lines());
+        lines.filter_map(|l| l.strip_suffix(':')).filter(|k| k.contains('/') && !k.starts_with([' ', '#'])).collect()
+    });
+    KEYS.contains(cop)
 }
 
 /// Whether a cop is registered: RuboCop's own always, a native plugin's once its gem is loaded.

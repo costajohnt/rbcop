@@ -31,10 +31,8 @@ pub fn detect_source(all_cops: &Map, base_dir: &Path, smart_path: &str) -> (f64,
         Some(Value::Str(s)) => return (to_f(s), config()),
         _ => {}
     }
-    // ponytail: the gemspec source only yields known versions, so its name (with the gemspec path)
-    // never reaches a message.
-    if let Some(v) = gemspec_version(base_dir) {
-        return (v, "`required_ruby_version` parameter".into());
+    if let Some((v, file)) = gemspec_version(base_dir) {
+        return (v, format!("`required_ruby_version` parameter (in {})", crate::config::ruby_path(&file)));
     }
     let file_sources: [(&str, &str); 3] = [
         (".ruby-version", r"\A(?:ruby-)?(\d+\.\d+)"),
@@ -83,7 +81,7 @@ fn lockfile_version(text: &str) -> Option<f64> {
 
 /// TargetRuby::GemspecFile: the only *.gemspec in the nearest directory that has exactly one, up to
 /// ConfigFinder.project_root (inclusive) or `/` when there is none; an unreadable directory has none.
-fn gemspec_version(base_dir: &Path) -> Option<f64> {
+fn gemspec_version(base_dir: &Path) -> Option<(f64, PathBuf)> {
     let stop = super::project_root(&super::cwd());
     let mut file = None;
     for dir in base_dir.ancestors() {
@@ -102,12 +100,14 @@ fn gemspec_version(base_dir: &Path) -> Option<f64> {
             break;
         }
     }
-    let text = std::fs::read(file?).ok()?;
+    let file = file?;
+    let text = std::fs::read(&file).ok()?;
     let requirements = required_ruby_version(&text)?;
     KNOWN_RUBIES
         .iter()
         .copied()
         .find(|v| requirements.iter().all(|r| r.satisfied_by(&[(*v as u64), ((v * 10.0).round() as u64) % 10, 99])))
+        .map(|v| (v, file))
 }
 
 /// Strings on the right of `x.required_ruby_version = ...` (str, [str...], Gem::Requirement.new(str...)).

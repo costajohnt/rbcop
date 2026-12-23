@@ -470,7 +470,7 @@ impl Formatter for Junit {
                 continue;
             }
             // Registry#enabled: --only names are enabled outright, others by config.
-            if !f.config.cop_enabled(cop) {
+            if !f.config.cop_enabled(cop) || f.config.missing_default_config_for(cop) {
                 continue;
             }
             let target: Vec<&Off> = f.offenses.iter().filter(|o| o.cop == cop).collect();
