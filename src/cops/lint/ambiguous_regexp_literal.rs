@@ -46,7 +46,6 @@ impl Cop for AmbiguousRegexpLiteral {
             method_name(c) == "=~" && !is_csend(c) && c.receiver().is_some_and(|r| is_regexp(&r))
         };
         let call = |(i, block): (usize, bool)| ancestors[i].as_call_node().filter(|c| !block && !match_with_lvasgn(c));
-        let is_send = |f: (usize, bool)| call(f).is_some_and(|c| !is_csend(&c));
         // rubocop-ast Node#receiver: a send's receiver, or a block's send's receiver.
         let receiver = |(i, block): (usize, bool)| -> Option<Node> {
             match kind::of(&ancestors[i]) {
@@ -57,7 +56,7 @@ impl Cop for AmbiguousRegexpLiteral {
             }
         };
         let first_argument_is_regexp =
-            |f: (usize, bool)| is_send(f) && send_args(&call(f).unwrap()).first().is_some_and(is_regexp);
+            |f: (usize, bool)| call(f).is_some_and(|c| send_args(&c).first().is_some_and(is_regexp));
         // part_of_hash_argument? (1.92): a pair, a pair's value, or a brace-less hash.
         let hash_part = |(i, block): (usize, bool)| {
             !block && matches!(kind::of(&ancestors[i]), kind::ASSOC_NODE | kind::KEYWORD_HASH_NODE)
@@ -66,7 +65,7 @@ impl Cop for AmbiguousRegexpLiteral {
         // find_offense_node
         while !first_argument_is_regexp(chain[at]) && at + 1 < chain.len() {
             let (node_i, parent_i) = (chain[at], chain[at + 1]);
-            let up = (is_send(parent_i) && receiver(node_i).is_some())
+            let up = (call(parent_i).is_some() && receiver(node_i).is_some())
                 || (at + 2 < chain.len()
                     && receiver(parent_i)
                         .and_then(|r| r.as_call_node().and_then(|c| c.receiver()))

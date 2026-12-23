@@ -69,9 +69,9 @@ impl Cop for DeprecatedClassMethods {
             "iterator?" => Some("block_given?"),
             _ => None,
         };
+        let attr_method = if args.get(1).is_some_and(|a| a.as_true_node().is_some()) { "attr_accessor" } else { "attr_reader" };
         let prefer = if name == "attr" {
-            let m = if node_text(&args[1]) == "true" { "attr_accessor" } else { "attr_reader" };
-            format!("{m} {}", node_text(&args[0]))
+            format!("{attr_method} {}", node_text(&args[0]))
         } else if dir_env_file {
             match preferred(name) {
                 Some(p) => format!("{}.{p}", node_text(recv.as_ref().unwrap())),
@@ -87,6 +87,9 @@ impl Cop for DeprecatedClassMethods {
             }
             if name == "freeze" {
                 c.replace(start, end, "ENV");
+            } else if name == "attr" {
+                c.replace(sel.start_offset(), sel.end_offset(), attr_method);
+                c.remove(args[0].location().end_offset(), args[1].location().end_offset());
             } else {
                 c.replace(range.0, range.1, &prefer);
             }

@@ -38,6 +38,13 @@ impl Cop for HashNewWithKeywordArgumentsAsDefault {
         }
         let l = arg.location();
         let (start, end) = (l.start_offset(), l.end_offset());
-        cx.add_fix(start, end, "Use a hash literal instead of keyword arguments.", |c| c.wrap(start, end, "{", "}"));
+        cx.add_fix(start, end, "Use a hash literal instead of keyword arguments.", |c| {
+            if call.closing_loc().is_some_and(|l| l.as_slice() == b")") {
+                c.wrap(start, end, "{", "}");
+            } else if let Some(sel) = call.message_loc() {
+                c.replace(sel.end_offset(), start, "({");
+                c.insert_after(start, end, "})");
+            }
+        });
     }
 }

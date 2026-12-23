@@ -33,7 +33,31 @@ impl Cop for RequireRelativeSelfPath {
             return;
         }
         let (start, end) = send_range(&call);
-        let (ws, we) = helpers::whole_lines::range_by_whole_lines(cx.src.text, start, end, true);
-        cx.add_fix(start, end, "Remove the `require_relative` that requires itself.", |c| c.remove(ws, we));
+        let has_block = call.block().is_some_and(|b| b.as_block_node().is_some());
+        let range = removal_range(cx, (start, end), has_block);
+        cx.add_fix(start, end, "Remove the `require_relative` that requires itself.", |c| {
+            if let Some((rs, re)) = range {
+                c.remove(rs, re);
+            }
+        });
     }
+}
+
+/// `removal_range`: None when the parent would not stay valid without the node.
+fn removal_range(cx: &Cx, (start, end): (usize, usize), has_block: bool) -> Option<(usize, usize)> {
+    use helpers::statement_position::{Owner, owner};
+    let range = helpers::range_help::range_for_statement_removal(cx.src, start, end);
+    let owner = owner(cx.ancestors).filter(|_| !has_block)?;
+    let sequence = matches!(owner, Owner::Begin { .. } | Owner::Kwbegin);
+    if owner == Owner::Root || (sequence && !helpers::value_used::value_used(cx.ancestors, start)) {
+        return Some(range);
+    }
+    let whole = range == helpers::whole_lines::range_by_whole_lines(cx.src.text, start, end, true);
+    let statement = match owner {
+        Owner::Begin { delimited } => !delimited,
+        Owner::Resbody(at) => cx.src.begins_its_line(at),
+        Owner::Ternary | Owner::EndlessDef | Owner::Other => false,
+        _ => true,
+    };
+    (whole && statement).then_some(range)
 }

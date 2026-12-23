@@ -150,19 +150,28 @@ fn check_extra_enables(cx: &mut Cx) {
             };
             let (s, e) = (c.start + at, c.start + at + name.len());
             let msg = format!("Unnecessary enabling of {}.", if name == "all" { "all cops" } else { &name });
-            let removal = if whole {
-                let end = with_reason_end(comment, &d) + c.start;
-                range_with_surrounding_space(
-                    src.text,
-                    c.start + d.start,
-                    end,
-                    Surrounding { side: Side::Right, ..Default::default() },
-                )
-            } else {
-                range_with_comma(comment, c.start, c.end, at, name.len())
-            };
-            cx.add_fix(s, e, msg, |corr| corr.remove(removal.0, removal.1));
+            let removal = range_with_comma(comment, c.start, c.end, at, name.len());
+            cx.add_fix(s, e, msg, |corr| {
+                if whole {
+                    remove_directive(corr, src, c, &d);
+                } else {
+                    corr.remove(removal.0, removal.1);
+                }
+            });
         }
+    }
+}
+
+/// remove_directive: with its reason; text after it stays a comment.
+fn remove_directive(corr: &mut Corrector, src: &crate::source::Source, c: &crate::source::Comment, d: &Directive) {
+    let (start, end) = (c.start + d.start, c.start + with_reason_end(src.slice(c.start, c.end), d));
+    let rest = src.slice(end, c.end).trim_start_matches(helpers::ruby_string::is_space);
+    if rest.is_empty() || rest.starts_with('#') {
+        let opts = Surrounding { side: Side::Right, ..Default::default() };
+        let (s, e) = range_with_surrounding_space(src.text, start, end, opts);
+        corr.remove(s, e);
+    } else {
+        corr.replace(start, end, "#");
     }
 }
 
@@ -218,14 +227,13 @@ fn check_orphan_pops(cx: &mut Cx) {
             depth += 1;
         } else if d.mode == "pop" {
             if depth == 0 {
-                found.push((c.start + d.start, c.start + d.end));
+                found.push((c, d));
             } else {
                 depth -= 1;
             }
         }
     }
-    for (s, e) in found {
-        let r = range_with_surrounding_space(src.text, s, e, Surrounding { side: Side::Right, ..Default::default() });
-        cx.add_fix(s, e, MSG_ORPHAN_POP, |corr| corr.remove(r.0, r.1));
+    for (c, d) in found {
+        cx.add_fix(c.start + d.start, c.start + d.end, MSG_ORPHAN_POP, |corr| remove_directive(corr, src, c, &d));
     }
 }

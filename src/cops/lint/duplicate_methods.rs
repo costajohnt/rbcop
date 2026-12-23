@@ -28,7 +28,8 @@ enum PT {
     Defs,
     Rescue,
     Ensure,
-    If,
+    /// `if`, `case` or `case_match`
+    Condition,
     Lvasgn,
     Ivasgn,
     Begin,
@@ -109,7 +110,7 @@ fn parser_ancestors(anc: &[Node], subject: &Node) -> Vec<PA> {
                     PT::Def
                 }
             }
-            kind::IF_NODE | kind::UNLESS_NODE => PT::If,
+            kind::IF_NODE | kind::UNLESS_NODE | kind::CASE_NODE | kind::CASE_MATCH_NODE => PT::Condition,
             kind::LOCAL_VARIABLE_WRITE_NODE => PT::Lvasgn,
             kind::INSTANCE_VARIABLE_WRITE_NODE => PT::Ivasgn,
             kind::PARENTHESES_NODE | kind::EMBEDDED_STATEMENTS_NODE => PT::Begin,
@@ -394,8 +395,8 @@ struct Ctx<'a, 'pr> {
 }
 
 impl<'pr> Ctx<'_, 'pr> {
-    fn inside_if(&self) -> bool {
-        self.pas.iter().any(|p| p.t == PT::If)
+    fn inside_condition(&self) -> bool {
+        self.pas.iter().any(|p| p.t == PT::Condition)
     }
 
     /// `anonymous_class_block`: index into `pas`.
@@ -558,7 +559,7 @@ fn str_or_sym_value(n: &Node) -> Option<String> {
 
 impl Cop for DuplicateMethods {
     fn kinds(&self) -> &'static [usize] {
-        &[kind::DEF_NODE, kind::ALIAS_METHOD_NODE, kind::CALL_NODE]
+        &[kind::DEF_NODE, kind::ALIAS_METHOD_NODE, kind::UNDEF_NODE, kind::CALL_NODE]
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
@@ -580,6 +581,8 @@ impl Cop for DuplicateMethods {
                     | b"def_instance_delegators"
                     | b"silence_redefinition_of_method"
                     | b"redefine_method"
+                    | b"remove_method"
+                    | b"undef_method"
             ) || (cx.config.all_cops().truthy("ActiveSupportExtensionsEnabled")
                 && std::str::from_utf8(m).is_ok_and(|m| cx.cfg.includes_or("DelegatingMethods", m, &["delegate"])));
             if !defines || call.receiver().is_some() || is_csend(&call) {
@@ -594,7 +597,7 @@ impl Cop for DuplicateMethods {
         let mut found: Vec<Found> = Vec::new();
         match kind::of(node) {
             kind::DEF_NODE => {
-                if ctx.inside_if() {
+                if ctx.inside_condition() {
                     return;
                 }
                 let def = node.as_def_node().unwrap();
@@ -622,10 +625,14 @@ impl Cop for DuplicateMethods {
                 if name == orig {
                     return track_intentional_redefinition(cx, &ctx, &name);
                 }
-                if ctx.inside_if() {
+                if ctx.inside_condition() {
                     return;
                 }
                 found.extend(ctx.found_instance_method(&name, src));
+            }
+            kind::UNDEF_NODE => {
+                let names = node.as_undef_node().unwrap().names();
+                return remove_methods(cx, &ctx, names.iter().filter_map(|n| sym_value(&n)).collect());
             }
             _ => {
                 let call = node.as_call_node().unwrap();
@@ -644,7 +651,7 @@ impl Cop for DuplicateMethods {
                         if name == orig {
                             return track_intentional_redefinition(cx, &ctx, &name);
                         }
-                        if ctx.inside_if() {
+                        if ctx.inside_condition() {
                             return;
                         }
                         found.extend(ctx.found_instance_method(&name, src));
@@ -676,13 +683,13 @@ impl Cop for DuplicateMethods {
                             _ => None,
                         };
                         let Some(name) = name else { return };
-                        if ctx.inside_if() {
+                        if ctx.inside_condition() {
                             return;
                         }
                         found.extend(ctx.found_instance_method(&name, src));
                     }
                     b"def_delegators" | b"def_instance_delegators" => {
-                        if args.len() < 2 || !args.iter().all(|a| str_or_sym_value(a).is_some()) || ctx.inside_if() {
+                        if args.len() < 2 || !args.iter().all(|a| str_or_sym_value(a).is_some()) || ctx.inside_condition() {
                             return;
                         }
                         for a in &args[1..] {
@@ -693,12 +700,16 @@ impl Cop for DuplicateMethods {
                         && std::str::from_utf8(m).is_ok_and(|m| cx.cfg.includes_or("DelegatingMethods", m, &["delegate"])) =>
                     {
                         let Some(names) = delegate_names(&args) else { return };
-                        if ctx.inside_if() {
+                        if ctx.inside_condition() {
                             return;
                         }
                         for name in names {
                             found.extend(ctx.found_instance_method(&name, src));
                         }
+                    }
+                    b"remove_method" | b"undef_method" => {
+                        let names: Option<Vec<String>> = args.iter().map(str_or_sym_value).collect();
+                        return remove_methods(cx, &ctx, names.unwrap_or_default());
                     }
                     // active_support_redefinition_marker: `(send nil? {...} ({sym str} $_) ...)`.
                     b"silence_redefinition_of_method" | b"redefine_method" => {
@@ -751,6 +762,15 @@ impl Cop for DuplicateMethods {
                 line_of(loc.start_offset())
             );
             cx.add(range.0, range.1, msg);
+        }
+    }
+}
+
+/// `removed_instance_method`: a method defined after its removal is not a duplicate.
+fn remove_methods(cx: &mut Cx, ctx: &Ctx, names: Vec<String>) {
+    for name in names {
+        if let Some(f) = ctx.found_instance_method(&name, cx.src) {
+            cx.state::<State>().definitions.remove(&f.key);
         }
     }
 }

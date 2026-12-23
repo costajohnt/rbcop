@@ -1,15 +1,15 @@
 use crate::helpers::nil_methods::nil_method;
 use crate::helpers::node_equality::same;
-use crate::helpers::node_types::range;
+use crate::helpers::node_types::{is_operator_method, range};
+use crate::helpers::parser_parent::{is_ternary, parser_parent_index};
+use crate::helpers::statement_position::{Owner, owner};
 use crate::prelude::*;
-use ruby_prism::CallNode;
 
 pub const NAME: &str = "Lint/SafeNavigationChain";
 pub static COP: SafeNavigationChain = SafeNavigationChain;
 pub struct SafeNavigationChain;
 
 const MSG: &str = "Do not chain ordinary method call after safe navigation operator.";
-const COMPARISON: [&str; 7] = ["==", "===", "!=", "<=", ">=", ">", "<"];
 
 /// `bad_method?` receiver capture: a csend (with or without a block), or `(csend)` in parentheses.
 fn safe_nav(recv: &Node) -> Option<(usize, usize)> {
@@ -124,17 +124,77 @@ impl Cop for SafeNavigationChain {
         let dot = call.call_operator_loc().map(|d| d.start_offset());
         let args: Vec<&str> = send_args(&call).iter().map(|a| node_text(a)).collect();
         // require_parentheses?
-        let in_collection =
-            parent.is_some_and(|p| p.as_array_node().is_some() || p.as_assoc_node().is_some()) && dot.is_none();
-        let wrap = in_collection
-            || (COMPARISON.contains(&name)
-                && parent.is_some_and(|p| {
-                    p.as_and_node().is_some_and(|a| a.operator_loc().as_slice() == b"&&")
-                        || p.as_or_node().is_some_and(|o| o.operator_loc().as_slice() == b"||")
-                        || p.as_call_node().is_some_and(|c: CallNode| COMPARISON.contains(&method_name(&c)))
-                }));
+        let wrap = dot.is_none() && !matches!(name, "[]" | "[]=") && !command_call_allowed(cx, own, parent);
         report(cx, nav, dot, name, &args, own, wrap, else_branch);
     }
+}
+
+/// `command_call_allowed?`: the send at `own`, turned into `a&.+ b`, needs no parentheses in `parent`.
+fn command_call_allowed(cx: &Cx, own: (usize, usize), parent: Option<&Node>) -> bool {
+    let Some(parent) = parent else { return true };
+    // argument_taking? / sole_argument?: (arguments, parenthesized), the block pass included.
+    let taking = match parent {
+        Node::CallNode { .. } => {
+            let c = parent.as_call_node().unwrap();
+            let paren = c.closing_loc().is_some_and(|l| l.as_slice() == b")");
+            let plain = c.equal_loc().is_none() && !is_operator_method(method_name(&c));
+            plain.then(|| (send_args(&c), paren, send_range(&c)))
+        }
+        Node::SuperNode { .. } => {
+            let s = parent.as_super_node().unwrap();
+            let mut args = argument_list(s.arguments());
+            args.extend(s.block().filter(|b| b.as_block_argument_node().is_some()));
+            let end = s.rparen_loc().map_or(range(parent).1, |r| r.end_offset());
+            Some((args, s.rparen_loc().is_some(), (range(parent).0, end)))
+        }
+        Node::YieldNode { .. } => {
+            let y = parent.as_yield_node().unwrap();
+            Some((argument_list(y.arguments()), y.rparen_loc().is_some(), range(parent)))
+        }
+        Node::ReturnNode { .. } => Some((argument_list(parent.as_return_node().unwrap().arguments()), false, range(parent))),
+        Node::BreakNode { .. } => Some((argument_list(parent.as_break_node().unwrap().arguments()), false, range(parent))),
+        Node::NextNode { .. } => Some((argument_list(parent.as_next_node().unwrap().arguments()), false, range(parent))),
+        _ => None,
+    };
+    if let Some((args, paren, (ps, pe))) = taking {
+        let sole = matches!(args.as_slice(), [arg] if range(arg) == own);
+        let rest = cx.src.text[own.1..].trim_start_matches(helpers::ruby_string::is_space);
+        return sole && !(paren && cx.src.line_of(ps) != cx.src.line_of(pe)) && !rest.starts_with(',');
+    }
+    // condition?
+    let is_node = |n: Option<Node>| n.is_some_and(|n| range(&n) == own);
+    let condition = match parent {
+        Node::AndNode { .. } => parent.as_and_node().unwrap().operator_loc().as_slice() == b"and",
+        Node::OrNode { .. } => parent.as_or_node().unwrap().operator_loc().as_slice() == b"or",
+        Node::IfNode { .. } | Node::UnlessNode { .. } => !is_ternary(parent) && condition(parent) == Some(own),
+        Node::WhileNode { .. } => is_node(Some(parent.as_while_node().unwrap().predicate())),
+        Node::UntilNode { .. } => is_node(Some(parent.as_until_node().unwrap().predicate())),
+        Node::CaseNode { .. } => is_node(parent.as_case_node().unwrap().predicate()),
+        Node::CaseMatchNode { .. } => is_node(parent.as_case_match_node().unwrap().predicate()),
+        _ => false,
+    };
+    condition || statement(cx.ancestors, own)
+}
+
+/// `statement?` of the node at `own`: a statement, or the value of an assignment that is one.
+fn statement(ancestors: &[Node], own: (usize, usize)) -> bool {
+    if let Some(owner) = owner(ancestors) {
+        return !matches!(owner, Owner::Ternary | Owner::For | Owner::EndlessDef | Owner::Other);
+    }
+    let Some(i) = parser_parent_index(ancestors, ancestors.len()) else { return false };
+    let parent = &ancestors[i];
+    if let Some(m) = parent.as_rescue_modifier_node() {
+        return range(&m.expression()) == own;
+    }
+    let value = match parent.as_call_node() {
+        Some(c) => c.equal_loc().and_then(|_| send_args(&c).pop()),
+        None => assignment_parts(parent).map(|(_, value)| value),
+    };
+    value.is_some_and(|v| range(&v) == own) && statement(&ancestors[..i], range(parent))
+}
+
+fn argument_list<'pr>(args: Option<ruby_prism::ArgumentsNode<'pr>>) -> Vec<Node<'pr>> {
+    args.map(|a| a.arguments().iter().collect()).unwrap_or_default()
 }
 
 /// The offense and its corrector, shared by plain sends and the sends inside op-assigns and

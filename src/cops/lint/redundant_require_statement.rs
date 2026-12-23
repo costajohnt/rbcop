@@ -59,6 +59,13 @@ impl Cop for RedundantRequireStatement {
         if !redundant_feature(s.unescaped(), cx.config.target_ruby) {
             return;
         }
+        // statement?: the call's value is not used by its parent.
+        use helpers::statement_position::{Owner, owner};
+        if call.block().is_some_and(|b| b.as_block_node().is_some())
+            || matches!(owner(cx.ancestors), None | Some(Owner::Ternary | Owner::EndlessDef | Owner::Other))
+        {
+            return;
+        }
         let (start, end) = send_range(&call);
         let src = cx.src;
         let modifier = modifier_parent(cx.ancestors);
@@ -67,7 +74,7 @@ impl Cop for RedundantRequireStatement {
                 use helpers::range_help::{range_with_surrounding_space, Side, Surrounding};
                 range_with_surrounding_space(src.text, start, end, Surrounding { side: Side::Right, ..Default::default() })
             }
-            None => helpers::whole_lines::range_by_whole_lines(src.text, start, end, true),
+            None => helpers::range_help::range_for_statement_removal(src, start, end),
         };
         cx.add_fix(start, end, "Remove unnecessary `require` statement.", |c| {
             if let Some((ps, pe)) = modifier {

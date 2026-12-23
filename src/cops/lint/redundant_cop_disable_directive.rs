@@ -20,12 +20,21 @@ impl Cop for RedundantCopDisableDirective {
 
 const MARKER: &str = "DEPARTMENT";
 
+/// The `--except` list (cop and department names): the cops it leaves out find no offenses in this
+/// run, but their directives are still needed in a full one.
+static EXCEPT: std::sync::RwLock<Vec<String>> = std::sync::RwLock::new(Vec::new());
+
+pub fn set_except(names: Vec<String>) {
+    *EXCEPT.write().unwrap_or_else(|e| e.into_inner()) = names;
+}
+
 struct Ctx<'a> {
     src: &'a crate::source::Source<'a>,
     code: &'a [bool],
     checked: &'a [Span],
     own: Vec<(i64, i64)>,
     config_disabled: &'a [&'static str],
+    except: Vec<String>,
 }
 
 impl Ctx<'_> {
@@ -47,11 +56,20 @@ impl Ctx<'_> {
     fn free(&self, r: &DirectiveRange, pick: impl Fn(&str) -> bool) -> bool {
         !self.checked.iter().any(|&(cop, first, last)| pick(cop) && first as i64 <= r.1 && last as i64 >= r.0)
     }
+    /// excluded_from_run?
+    fn excluded(&self, cop: &str) -> bool {
+        let name = badge(cop);
+        self.except.iter().any(|n| *n == name || name.rsplit_once('/').is_some_and(|(d, _)| d == n))
+    }
     fn redundant_cop(&self, cop: &str, r: &DirectiveRange) -> Option<String> {
         self.free(r, |c| c == cop).then(|| cop.to_string())
     }
     fn redundant_department(&self, cop: &str, r: &DirectiveRange) -> Option<String> {
         let dept = cop.split('/').next().unwrap_or("");
+        // department_partly_excluded_from_run?
+        if self.except.iter().any(|n| n.split('/').next() == Some(dept)) {
+            return None;
+        }
         // An enabled cop of the department that rbcop cannot run may have offenses there (#905).
         let redundant = self.free(r, |c| c.starts_with(dept))
             && !crate::helpers::cop_registry::department_has_unrunnable(dept, self.config_disabled);
@@ -78,9 +96,13 @@ fn registered(cop: &str) -> bool {
     REGISTRY.contains(&cop)
 }
 
-/// Registry#find_by_cop_name: Badge.parse camel-cases each part (`lint/self_assignment` finds
-/// Lint/SelfAssignment).
+/// Registry#find_by_cop_name (`lint/self_assignment` finds Lint/SelfAssignment).
 fn find_by_cop_name(cop: &str) -> Option<String> {
+    Some(badge(cop)).filter(|name| registered(name))
+}
+
+/// `Badge.parse(cop).to_s`: each part camel-cased.
+fn badge(cop: &str) -> String {
     let camel = |part: &str| -> String {
         if part == "rspec" {
             return "RSpec".into();
@@ -103,8 +125,7 @@ fn find_by_cop_name(cop: &str) -> Option<String> {
         }
         out
     };
-    let name = cop.split('/').map(camel).collect::<Vec<_>>().join("/");
-    registered(&name).then_some(name)
+    cop.split('/').map(camel).collect::<Vec<_>>().join("/")
 }
 
 /// Registry#enabled? (cop config, ignoring comment opt-ins).
@@ -200,7 +221,8 @@ pub fn check(cx: &mut Cx, checked: &[Span]) {
     let facts = cx.facts;
     let cc = &facts.comment_config;
     let own = cc.ranges.get(NAME).map_or(vec![(0, 0)], |rs| rs.iter().map(|&(a, b, _)| (a, b)).collect());
-    let ctx = Ctx { src, code: &facts.code_lines, checked, own, config_disabled: &facts.config_disabled };
+    let except = EXCEPT.read().unwrap_or_else(|e| e.into_inner()).clone();
+    let ctx = Ctx { src, code: &facts.code_lines, checked, own, config_disabled: &facts.config_disabled, except };
 
     // comment index -> redundant cop names (a Set, insertion ordered)
     let mut redundant: Vec<(usize, Vec<String>)> = Vec::new();
@@ -229,7 +251,7 @@ pub fn check(cx: &mut Cx, checked: &[Span]) {
         // implement, custom cops) may have offenses there, so its directives are never redundant.
         // One the config disables runs in neither, so it has none (#813).
         let unrunnable = crate::helpers::cop_registry::is_unrunnable(cop) && !facts.config_disabled.contains(&cop.as_str());
-        if pending_not_run(cx, cop) || disabled_by_preview(cx, cop) || unrunnable {
+        if pending_not_run(cx, cop) || disabled_by_preview(cx, cop) || unrunnable || ctx.excluded(cop) {
             continue;
         }
         // each_already_disabled
@@ -263,7 +285,7 @@ pub fn check(cx: &mut Cx, checked: &[Span]) {
             let found = if d.disabled_all() {
                 let next_follows = ranges.get(idx + 1).is_some_and(|n| r.1 == n.0);
                 let unknowable = crate::helpers::cop_registry::has_unrunnable(&facts.config_disabled);
-                (!next_follows && !unknowable && ctx.free(r, |_| true)).then(|| "all".to_string())
+                (ctx.except.is_empty() && !next_follows && !unknowable && ctx.free(r, |_| true)).then(|| "all".to_string())
             } else {
                 // line_range_through_repeated_disables: the range runs on through the ranges that
                 // follow it directly and are opened by another directive naming the cop itself.

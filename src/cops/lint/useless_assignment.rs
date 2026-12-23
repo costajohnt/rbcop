@@ -1,5 +1,6 @@
 use crate::prelude::*;
 use helpers::variable_force::{self as vf, ScopeRef, T, Tree};
+use ruby_prism::Visit;
 
 pub const NAME: &str = "Lint/UselessAssignment";
 pub static COP: UselessAssignment = UselessAssignment;
@@ -157,9 +158,198 @@ fn bracketed(program: &Node, range: (usize, usize)) -> bool {
     f.found.unwrap_or(true)
 }
 
+/// `operand_requires_parentheses?`: `x += value` becomes `x + value`.
+fn operand_requires_parentheses(node: &Node) -> bool {
+    if helpers::literal_node::basic_literal(node) {
+        return false;
+    }
+    let block = helpers::node_types::literal_block(node);
+    if block.as_ref().is_some_and(|b| b.closing_loc().as_slice() != b"}") {
+        return true;
+    }
+    match node {
+        Node::LambdaNode { .. } => node.as_lambda_node().unwrap().closing_loc().as_slice() != b"}",
+        Node::CallNode { .. } => {
+            let c = node.as_call_node().unwrap();
+            let name = method_name(&c);
+            if is_match_with_lvasgn(&c) || (name == "!" && c.message_loc().is_some_and(|m| m.as_slice() == b"not")) {
+                return true;
+            }
+            let assignment = name.ends_with('=') && !matches!(name, "==" | "===" | "!=" | "<=" | ">=");
+            !assignment
+                && !send_args(&c).is_empty()
+                && c.closing_loc().is_none_or(|l| l.as_slice() != b")")
+                && name != "[]"
+        }
+        Node::SuperNode { .. } => {
+            let s = node.as_super_node().unwrap();
+            s.rparen_loc().is_none() && (s.arguments().is_some() || s.block().is_some_and(|b| b.as_block_argument_node().is_some()))
+        }
+        Node::YieldNode { .. } => {
+            let y = node.as_yield_node().unwrap();
+            y.arguments().is_some() && y.rparen_loc().is_none()
+        }
+        _ if crate::ast::is_assignment(node) => matches!(
+            node,
+            Node::LocalVariableOperatorWriteNode { .. }
+                | Node::InstanceVariableOperatorWriteNode { .. }
+                | Node::ClassVariableOperatorWriteNode { .. }
+                | Node::GlobalVariableOperatorWriteNode { .. }
+                | Node::ConstantOperatorWriteNode { .. }
+                | Node::ConstantPathOperatorWriteNode { .. }
+                | Node::CallOperatorWriteNode { .. }
+                | Node::IndexOperatorWriteNode { .. }
+        ),
+        _ => !matches!(
+            node,
+            Node::LocalVariableReadNode { .. }
+                | Node::ItLocalVariableReadNode { .. }
+                | Node::InstanceVariableReadNode { .. }
+                | Node::ClassVariableReadNode { .. }
+                | Node::GlobalVariableReadNode { .. }
+                | Node::ConstantReadNode { .. }
+                | Node::ConstantPathNode { .. }
+                | Node::SourceEncodingNode { .. }
+                | Node::SelfNode { .. }
+                | Node::ParenthesesNode { .. }
+                | Node::BeginNode { .. }
+                | Node::ForwardingSuperNode { .. }
+                | Node::ArrayNode { .. }
+                | Node::HashNode { .. }
+                | Node::StringNode { .. }
+                | Node::InterpolatedStringNode { .. }
+                | Node::InterpolatedSymbolNode { .. }
+                | Node::XStringNode { .. }
+                | Node::InterpolatedXStringNode { .. }
+                | Node::RegularExpressionNode { .. }
+                | Node::InterpolatedRegularExpressionNode { .. }
+        ),
+    }
+}
+
+/// `parentheses_required?`: the value at `value` can't stand alone where the assignment starting at
+/// `start` was.
+fn parentheses_required(program: &Node, src: &crate::source::Source, start: usize, value: (usize, usize), rescue: bool) -> bool {
+    static KEYWORD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A(?:if|unless|while|until)\b").unwrap());
+    static AMBIGUOUS: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"\A(?:(?:if|unless|while|until)\b|\{|[/+-][ \t\r\n\f\v]|/=|\.\.)").unwrap());
+    let text = src.slice(value.0, value.1);
+    if !rescue && !AMBIGUOUS.is_match(text) {
+        return false;
+    }
+    let mut find = Position { start, stack: Vec::new(), found: None };
+    find.visit(program);
+    let Some((statement, command)) = find.found else { return false };
+    match command {
+        _ if rescue => !statement,
+        Some(true) => KEYWORD.is_match(text),
+        Some(false) => true,
+        None => false,
+    }
+}
+
+/// Where the local variable assignment starting at `start` sits: whether a modifier `rescue` fits
+/// there (`rescue_modifier_allowed?`), and whether it is the first argument of a command call
+/// (`first_command_argument?`; true for `return`, `break` and `next`).
+struct Position<'pr> {
+    start: usize,
+    stack: Vec<Node<'pr>>,
+    found: Option<(bool, Option<bool>)>,
+}
+
+impl<'pr> Position<'pr> {
+    fn check(&self) -> (bool, Option<bool>) {
+        use helpers::statement_position::{Owner, owner};
+        if let Some(owner) = owner(&self.stack) {
+            return (!matches!(owner, Owner::Rescue | Owner::Other), None);
+        }
+        let Some(i) = helpers::parser_parent::parser_parent_index(&self.stack, self.stack.len()) else {
+            return (true, None);
+        };
+        let parent = &self.stack[i];
+        let first = |a: Option<ruby_prism::ArgumentsNode>| {
+            a.and_then(|a| a.arguments().first()).is_some_and(|a| a.location().start_offset() == self.start)
+        };
+        let command = match parent {
+            Node::CallNode { .. } => {
+                let c = parent.as_call_node().unwrap();
+                let plain = c.closing_loc().is_none_or(|l| l.as_slice() != b")")
+                    && c.equal_loc().is_none()
+                    && !helpers::node_types::is_operator_method(method_name(&c));
+                (plain && first(c.arguments())).then_some(false)
+            }
+            Node::SuperNode { .. } => {
+                let s = parent.as_super_node().unwrap();
+                (s.rparen_loc().is_none() && first(s.arguments())).then_some(false)
+            }
+            Node::YieldNode { .. } => {
+                let y = parent.as_yield_node().unwrap();
+                (y.rparen_loc().is_none() && first(y.arguments())).then_some(false)
+            }
+            Node::ReturnNode { .. } => first(parent.as_return_node().unwrap().arguments()).then_some(true),
+            Node::BreakNode { .. } => first(parent.as_break_node().unwrap().arguments()).then_some(true),
+            Node::NextNode { .. } => first(parent.as_next_node().unwrap().arguments()).then_some(true),
+            _ => None,
+        };
+        let statement = match parent {
+            Node::RescueModifierNode { .. } => {
+                parent.as_rescue_modifier_node().unwrap().rescue_expression().location().start_offset() == self.start
+            }
+            Node::ForNode { .. }
+            | Node::WhenNode { .. }
+            | Node::ClassNode { .. }
+            | Node::SingletonClassNode { .. } => true,
+            _ => crate::ast::is_assignment(parent),
+        };
+        (statement, command)
+    }
+
+    fn branch(&mut self, node: Node<'pr>, walk: impl FnOnce(&mut Self)) {
+        // Reached through an untyped field, the enter hook has pushed it already.
+        let range = helpers::node_types::range;
+        let entered = self.stack.last().is_some_and(|top| kind::of(top) == kind::of(&node) && range(top) == range(&node));
+        if entered {
+            return walk(self);
+        }
+        self.stack.push(node);
+        walk(self);
+        self.stack.pop();
+    }
+}
+
+// Statements, arguments and clauses are typed fields, which the enter hook does not see.
+impl<'pr> Visit<'pr> for Position<'pr> {
+    fn visit_branch_node_enter(&mut self, node: Node<'pr>) {
+        if self.found.is_none() && node.as_local_variable_write_node().is_some() && node.location().start_offset() == self.start {
+            self.found = Some(self.check());
+        }
+        self.stack.push(node);
+    }
+    fn visit_branch_node_leave(&mut self) {
+        self.stack.pop();
+    }
+    fn visit_statements_node(&mut self, node: &ruby_prism::StatementsNode<'pr>) {
+        self.branch(node.as_node(), |s| ruby_prism::visit_statements_node(s, node));
+    }
+    fn visit_arguments_node(&mut self, node: &ruby_prism::ArgumentsNode<'pr>) {
+        self.branch(node.as_node(), |s| ruby_prism::visit_arguments_node(s, node));
+    }
+    fn visit_else_node(&mut self, node: &ruby_prism::ElseNode<'pr>) {
+        self.branch(node.as_node(), |s| ruby_prism::visit_else_node(s, node));
+    }
+    fn visit_rescue_node(&mut self, node: &ruby_prism::RescueNode<'pr>) {
+        self.branch(node.as_node(), |s| ruby_prism::visit_rescue_node(s, node));
+    }
+    fn visit_ensure_node(&mut self, node: &ruby_prism::EnsureNode<'pr>) {
+        self.branch(node.as_node(), |s| ruby_prism::visit_ensure_node(s, node));
+    }
+}
+
 enum Fix {
-    /// Replace `start..value` with `[` and insert `]` at `end`.
-    Bracket(usize, usize, usize),
+    /// Replace `start..value` with an opening and insert the closing delimiter at `end`.
+    Enclose(usize, usize, usize, [&'static str; 2]),
+    /// Remove `start..end` and put the value at the second range in parentheses.
+    RemoveAndWrap((usize, usize), (usize, usize)),
     None,
     Remove(usize, usize),
     Replace(usize, usize, String),
@@ -176,6 +366,7 @@ impl Cop for UselessAssignment {
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let tree = Tree::shared(&node.as_program_node().unwrap(), cx.src);
+        let cx_src = cx.src;
         let src = cx.src.text;
         let mut ignored: Vec<(usize, usize)> = Vec::new();
         let mut offenses: Vec<(usize, usize, String, Fix)> = Vec::new();
@@ -276,10 +467,14 @@ impl Cop for UselessAssignment {
                         Fix::Remove(from, ae)
                     } else if matches!(m, Some(Meta::Multiple | Meta::Rest | Meta::For)) {
                         Fix::Replace(as_, ae, "_".into())
-                    } else if let Some(Meta::Operator(_)) = m {
-                        match op_range {
-                            Some((_, oe)) => Fix::Remove(oe - 1, oe),
-                            None => Fix::None,
+                    } else if let Some(Meta::Operator(op)) = m {
+                        let value = tree.last_child(op).map(|v| tree.range(v));
+                        match (op_range, value) {
+                            (Some((_, oe)), Some(v)) if cx_src.node_at(v).is_some_and(operand_requires_parentheses) => {
+                                Fix::RemoveAndWrap((oe - 1, oe), v)
+                            }
+                            (Some((_, oe)), _) => Fix::Remove(oe - 1, oe),
+                            _ => Fix::None,
                         }
                     } else if tree.t(an) == T::MatchWithLvasgn {
                         let text = &src[rs..re];
@@ -288,7 +483,10 @@ impl Cop for UselessAssignment {
                         match tree.child(an, 0) {
                             // `x = 1, 2` cannot become `1, 2`, so the values become an array literal.
                             Some(expr) if tree.nodes[expr].kind == kind::ARRAY_NODE && !bracketed(node, tree.range(expr)) => {
-                                Fix::Bracket(rs, tree.nodes[expr].start, tree.nodes[expr].end)
+                                Fix::Enclose(rs, tree.nodes[expr].start, tree.nodes[expr].end, ["[", "]"])
+                            }
+                            Some(expr) if parentheses_required(node, cx_src, rs, tree.range(expr), tree.t(expr) == T::Rescue) => {
+                                Fix::Enclose(rs, tree.nodes[expr].start, tree.nodes[expr].end, ["(", ")"])
                             }
                             Some(expr) => Fix::Remove(rs, tree.nodes[expr].start),
                             None => Fix::None,
@@ -308,9 +506,13 @@ impl Cop for UselessAssignment {
         for (s, e, msg, fix) in offenses {
             cx.add_fix(s, e, msg, |c| match &fix {
                 Fix::None => {}
-                Fix::Bracket(s, v, e) => {
-                    c.replace(*s, *v, "[");
-                    c.insert_after(*e, *e, "]");
+                Fix::Enclose(s, v, e, [open, close]) => {
+                    c.replace(*s, *v, open);
+                    c.insert_after(*v, *e, close);
+                }
+                Fix::RemoveAndWrap((s, e), (vs, ve)) => {
+                    c.remove(*s, *e);
+                    c.wrap(*vs, *ve, "(", ")");
                 }
                 Fix::Remove(s, e) => c.remove(*s, *e),
                 Fix::Replace(s, e, t) => c.replace(*s, *e, t),
