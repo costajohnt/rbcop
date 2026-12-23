@@ -23,11 +23,14 @@ impl Cop for EmptyMethod {
             return;
         }
         let compact = cx.cfg.str("EnforcedStyle") != Some("expanded");
-        // compact?: an argument spanning several lines can't go on one line anyway.
-        let multiline_arg = def.parameters().map(|p| parameter_nodes(&p)).unwrap_or_default().iter().any(|a| {
-            cx.src.line_of(a.location().start_offset()) != cx.src.line_of(a.location().end_offset())
-        });
-        if (compact && (first == last || multiline_arg)) || (!compact && first != last) {
+        // compact?: a receiver or an argument spanning several lines can't go on one line anyway.
+        let multiline =
+            |a: &Node| cx.src.line_of(a.location().start_offset()) != cx.src.line_of(a.location().end_offset());
+        // parser drops the parens of `def (expr).foo`
+        let receiver = def.receiver().map(|r| r.as_parentheses_node().and_then(|p| p.body()).unwrap_or(r));
+        let multiline_part = receiver.as_ref().is_some_and(multiline)
+            || def.parameters().map(|p| parameter_nodes(&p)).unwrap_or_default().iter().any(multiline);
+        if (compact && (first == last || multiline_part)) || (!compact && first != last) {
             return;
         }
         if compact
@@ -36,14 +39,17 @@ impl Cop for EmptyMethod {
         {
             return;
         }
-        // parser drops the parens of `def (expr).foo`
-        let scope = def
-            .receiver()
+        let scope = receiver
             .map(|r| {
-                let text = node_text(&r);
-                format!("{}.", def.receiver().and_then(strip_parens).map_or(text, |n| node_text(&n)))
+                let before = cx.src.slice(def.def_keyword_loc().end_offset(), r.location().start_offset());
+                if before.contains('(') { format!("({}).", node_text(&r)) } else { format!("{}.", node_text(&r)) }
             })
             .unwrap_or_default();
+        // heredoc_before_end?: a heredoc opened on the def's line or in its arguments.
+        let line_start = cx.src.line_start(first);
+        let heredoc = cx.src.root.as_ref().is_some_and(|r| {
+            helpers::heredoc::heredoc_starts(r).into_iter().any(|h| (line_start..e).contains(&h))
+        });
         let args: Vec<&str> = def.parameters().map(|p| parameter_nodes(&p)).unwrap_or_default().iter().map(node_text).collect();
         let arguments = if args.is_empty() {
             String::new()
@@ -64,7 +70,7 @@ impl Cop for EmptyMethod {
             "Put the `end` of empty method definitions on the next line."
         };
         cx.add_fix(s, e, msg, |c| {
-            if !exceeds {
+            if !heredoc && !exceeds {
                 c.replace(s, e, &correction);
             }
         });

@@ -45,7 +45,8 @@ struct Send<'pr> {
     in_block: bool,
     args: Vec<(Arg<'pr>, Range)>,
     paren: Paren,
-    plain_send: bool,
+    /// parser `send` or `csend` (not `super` or `yield`)
+    call: bool,
     /// the send owns a literal `{}`/`do` block (`block_literal?`)
     block_literal: bool,
 }
@@ -119,14 +120,14 @@ impl<'pr> Sends<'pr> {
             })
             .collect();
         let skip = |b: bool| if b { Paren::Skip } else { Paren::Plan };
-        let (paren, plain_send) = match &node {
+        let (paren, call) = match &node {
             Node::CallNode { .. } => {
                 let c = node.as_call_node().unwrap();
                 // parentheses?: `loc.end` is `)`; operator_or_setter_call?
                 let p = c.closing_loc().is_some_and(|l| l.as_slice() == b")")
                     || c.is_attribute_write()
                     || (helpers::node_types::is_operator_method(method_name(&c)) && c.call_operator_loc().is_none());
-                (skip(p), !is_csend(&c))
+                (skip(p), true)
             }
             Node::SuperNode { .. } => (skip(node.as_super_node().unwrap().rparen_loc().is_some()), false),
             Node::YieldNode { .. } => (skip(node.as_yield_node().unwrap().rparen_loc().is_some()), false),
@@ -134,7 +135,7 @@ impl<'pr> Sends<'pr> {
             _ => (Paren::Skip, true),
         };
         let block_literal = matches!(node, Node::CallNode { .. } | Node::SuperNode { .. }) && block_like(&node);
-        self.found.push(Send { node, in_block, args, paren, plain_send, block_literal });
+        self.found.push(Send { node, in_block, args, paren, call, block_literal });
     }
 
     fn nest(&mut self, node: &Node, f: impl FnOnce(&mut Self)) {
@@ -253,7 +254,7 @@ fn classify(d: &DefInfo, s: &Send, refs: &HashSet<&[u8]>, ruby: f64, allow_only_
     if rest.is_none() && kwrest.is_none() && block.is_none() {
         return None;
     }
-    let send_all_anonymous = s.plain_send && {
+    let send_all_anonymous = s.call && {
         let n = s.args.len();
         n >= 3
             && matches!(s.args[n - 3].0, Arg::Splat(None))
@@ -337,7 +338,7 @@ impl Cop for ArgumentsForwarding {
         let restarg = args.iter().find(|a| a.as_rest_parameter_node().is_some());
         let kwrestarg = args.iter().find(|a| a.as_keyword_rest_parameter_node().is_some());
         let blockarg = args.iter().find(|a| a.as_block_parameter_node().is_some());
-        let all_anonymous = def.receiver().is_none() && args.len() >= 3 && {
+        let all_anonymous = args.len() >= 3 && {
             let n = args.len();
             args[n - 3].as_rest_parameter_node().is_some_and(|r| r.name().is_none())
                 && args[n - 2].as_keyword_rest_parameter_node().is_some_and(|r| r.name().is_none())
@@ -354,6 +355,10 @@ impl Cop for ArgumentsForwarding {
                 a.as_required_keyword_parameter_node().is_some() || a.as_optional_keyword_parameter_node().is_some()
             }),
         };
+
+        if d.rest.is_none() && d.kwrest.is_none() && d.block.is_none() {
+            return;
+        }
 
         let mut v = Sends { outer_block: cx.ancestors.iter().any(block_like), depth: 0, found: Vec::new() };
         // each_descendant: the def itself is not a send.

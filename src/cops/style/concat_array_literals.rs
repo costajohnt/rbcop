@@ -78,13 +78,17 @@ impl Cop for ConcatArrayLiterals {
                 _ => Fix::None,
             }
         } else {
-            // remove_brackets: an array that isn't the last argument loses everything between its
-            // last element and its `]`; a comment or a heredoc body there blocks the fix.
+            // remove_brackets: an array followed by a comma loses everything between its last element
+            // and its `]`; a comment or a heredoc body there blocks the fix.
+            let trailing_comma = arrays.last().and_then(|a| a.closing_loc()).zip(call.closing_loc()).is_some_and(|(b, p)| {
+                let rest = cx.src.slice(b.end_offset(), p.start_offset());
+                rest.trim_start_matches(|c: char| c.is_ascii_whitespace() || c == '\\').starts_with(',')
+            });
             let mut ranges = Vec::new();
             let mut movable = true;
             for (i, a) in arrays.iter().enumerate() {
                 let (Some(o), Some(c)) = (a.opening_loc(), a.closing_loc()) else { continue };
-                let close = if i + 1 == arrays.len() {
+                let close = if i + 1 == arrays.len() && !trailing_comma {
                     c.start_offset()
                 } else {
                     a.elements().last().map_or(c.start_offset(), |e| e.location().end_offset())
