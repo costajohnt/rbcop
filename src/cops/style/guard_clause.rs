@@ -231,20 +231,31 @@ fn branch_first<'pr>(s: &Option<StatementsNode<'pr>>) -> Option<Node<'pr>> {
 }
 
 impl GuardClause {
-    fn accepted_form(cx: &Cx, p: &If, ending: bool, parent_assignment: bool, endless_body: bool) -> bool {
+    fn accepted_form(cx: &Cx, p: &If, ending: bool, statement: bool) -> bool {
         if p.modifier() || p.ternary || p.elsif_conditional || assigned_lvar_used_in_if_branch(p) {
             return true;
         }
         let accepted_if = if ending { p.has_else() } else { !p.has_else() || p.elsif };
         let l = p.pred.location();
-        accepted_if || cx.src.line_of(l.start_offset()) != cx.src.line_of(l.end_offset()) || parent_assignment || endless_body
+        accepted_if || cx.src.line_of(l.start_offset()) != cx.src.line_of(l.end_offset()) || !statement
     }
 
     fn check_ending_body(cx: &mut Cx, stmts: &[Node], parent_is_if_with_cond: Option<&Node>, endless: bool) {
+        // A parenthesized body is a parser `begin` too.
+        let mut inner = None;
+        if let [only] = stmts
+            && let Some(p) = only.as_parentheses_node()
+        {
+            inner = Some(body_statements(p.body()).unwrap_or_default());
+        }
+        let (stmts, parent_is_if_with_cond, endless) = match &inner {
+            Some(inner) => (inner.as_slice(), None, false),
+            None => (stmts, parent_is_if_with_cond, endless),
+        };
         let Some(last) = stmts.last() else { return };
         let Some(p) = if_parts(last) else { return };
-        // endless_method_body?: the `if` is the whole body of an endless def.
-        if Self::accepted_form(cx, &p, true, false, endless && stmts.len() == 1) {
+        // statement?: not the whole body of an endless def.
+        if Self::accepted_form(cx, &p, true, !endless || stmts.len() > 1) {
             return;
         }
         let min = cx.cfg.positive_int("MinBodyLength", 1);
@@ -302,13 +313,20 @@ impl GuardClause {
         let (guard_branch, leave_range) =
             if guard == Some(false) { (&p.else_branch, if_range) } else { (&p.if_branch, else_range) };
         let heredoc = find_heredoc(branch_first(guard_branch));
+        // code_after_end_needs_conditional?
+        let code_after_end = heredoc.is_some()
+            && end_kw.is_some_and(|(_, e)| {
+                let rest = text[e..].split('\n').next().unwrap_or("");
+                let rest = rest.trim_start_matches(helpers::ruby_string::is_space);
+                !(rest.is_empty() || rest.starts_with(['#', ';', ')', ']', '}']))
+            });
         let remove_range = match guard {
             Some(true) => if_range,
             Some(false) => else_range,
             None => None,
         };
         cx.add_fix(ks, ke, msg, |c| {
-            if has_else && guard.is_none() {
+            if (has_else && guard.is_none()) || code_after_end {
                 return;
             }
             c.replace(ks, pred_end, &replacement);
@@ -328,7 +346,13 @@ impl GuardClause {
                 c.remove(s, e);
             };
             if let Some((h, leave)) = heredoc.map(|h| (h, leave_range)) {
-                whole(c, (es, ee));
+                // remove_end
+                let (ls, le) = range_by_whole_lines(text, es, ee, false);
+                if helpers::ruby_string::strip(&text[ls..le]) == &text[es..ee] {
+                    whole(c, (es, ee));
+                } else {
+                    c.remove(es, ee);
+                }
                 if !has_else {
                     return;
                 }
@@ -390,10 +414,9 @@ impl Cop for GuardClause {
                     return;
                 }
                 let p = if_parts(node).unwrap();
-                let parent = helpers::parser_parent::parser_parent(cx.ancestors);
-                let parent_assignment = parent.is_some_and(is_assignment);
-                let endless_body = parent.and_then(|n| n.as_def_node()).is_some_and(|d| d.equal_loc().is_some());
-                if Self::accepted_form(cx, &p, false, parent_assignment, endless_body) {
+                let start = node.location().start_offset();
+                let statement = helpers::statement_position::is_statement(cx.ancestors, start, true);
+                if Self::accepted_form(cx, &p, false, statement) {
                     return;
                 }
                 let (guard, kw, is_if) = if let Some(g) = guard_clause(&p.if_branch, cx.src) {
