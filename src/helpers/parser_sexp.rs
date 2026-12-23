@@ -1217,7 +1217,8 @@ fn print_tree(node: &Node, src: &Source, stale: bool, num: Numbers) -> Option<St
     // A StatementsNode is parser's `begin` of its statements (or its one statement).
     let s = match node.as_statements_node() {
         Some(st) => cv.body(Some(st.as_node()), 200)?,
-        None => cv.conv(node, 200)?,
+        // An assignment target (a `for` variable, #897) prints only as one.
+        None => cv.conv(node, 200).or_else(|| cv.target(node, 200))?,
     };
     let mut out = String::new();
     print(&s, 0, &mut out);
