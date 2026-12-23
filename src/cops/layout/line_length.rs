@@ -281,10 +281,7 @@ fn endless_rewrite(cx: &Cx, def: &ruby_prism::DefNode, openers: &[(usize, usize)
         if heredoc {
             return None;
         }
-        let receiver = match (def.receiver(), def.operator_loc()) {
-            (Some(r), Some(op)) => format!("{}{}", node_text(&r), text(&op)),
-            _ => String::new(),
-        };
+        let receiver = helpers::endless_method_body_help::receiver_source(src, def);
         let args = match (def.parameters(), def.lparen_loc(), def.rparen_loc()) {
             (Some(_), Some(l), Some(r)) => src.slice(l.start_offset(), r.end_offset()),
             _ => "",
