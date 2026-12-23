@@ -25,7 +25,10 @@ end
 
 RSpec.shared_examples 'foo bar baz'
 
-==> 001/001_spec.rb 315 <==
+==> 001/001_spec.rb 24 <==
+shared_examples 'a `b`'
+
+==> 002/002_spec.rb 315 <==
 it_behaves_like :foo_bar_baz
 it_should_behave_like :foo_bar_baz
 shared_examples :foo_bar_baz
@@ -39,7 +42,7 @@ end
 
 RSpec.shared_examples :foo_bar_baz
 
-==> 002/002_spec.rb 260 <==
+==> 003/003_spec.rb 260 <==
 it_behaves_like FooBarBaz
 it_should_behave_like FooBarBaz
 shared_examples FooBarBaz
@@ -51,6 +54,6 @@ shared_examples FooBarBaz, 'foo', 'bar', 'foo bar', 5 do |param|
   # ...
 end
 
-==> 003/003_spec.rb 10 <==
+==> 004/004_spec.rb 10 <==
 run_test!
 

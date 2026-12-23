@@ -46,19 +46,33 @@ aa {
   bb
   .cc }
 
-==> 009.rb 24 <==
+==> 009.rb 22 <==
+-> { foo \
+  if bar }
+
+==> 010.rb 32 <==
+foo do |bar| baz \
+  if bar
+end
+
+==> 011.rb 27 <==
+foo {
+  bar \
+    if baz }
+
+==> 012.rb 24 <==
 foo :bar \
 do
   baz
 end
 
-==> 010.rb 45 <==
+==> 013.rb 45 <==
 foo do |bar,
         baz|
   do_something
 end
 
-==> 011.rb 29 <==
+==> 014.rb 29 <==
 foo {
   |bar| do_something }
 

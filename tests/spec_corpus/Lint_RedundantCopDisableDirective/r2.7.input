@@ -10,128 +10,144 @@ Lint/RedundantCopDisableDirective:
 
 ==> 000.rb 0 <==
 
-==> 001.rb 26 <==
+==> 001.rb 43 <==
+# rubocop:disable Metrics/MethodLength
+foo
+
+==> 002.rb 42 <==
+# rubocop:disable Metrics/ClassLength
+foo
+
+==> 003.rb 30 <==
+# rubocop:disable Metrics
+foo
+
+==> 004.rb 26 <==
+# rubocop:disable all
+foo
+
+==> 005.rb 26 <==
 # rubocop:disable Metrics
 
-==> 002.rb 39 <==
+==> 006.rb 39 <==
 # rubocop:disable Metrics/MethodLength
 
-==> 003.rb 29 <==
+==> 007.rb 29 <==
 # rubocop:disable UnknownCop
 
-==> 004.rb 62 <==
+==> 008.rb 62 <==
 # rubocop:disable UnknownCop, Metrics/MethodLength
 def m; end
 
-==> 005.rb 60 <==
+==> 009.rb 60 <==
 # not very long comment # rubocop:disable Layout/LineLength
 
-==> 006.rb 73 <==
+==> 010.rb 73 <==
 # rubocop:disable Lint/RedundantCopDisableDirective, Metrics/ClassLength
 
-==> 007.rb 90 <==
+==> 011.rb 90 <==
 # rubocop:disable Lint/RedundantCopDisableDirective
 # rubocop:disable Metrics/ClassLength
 
-==> 008.rb 127 <==
+==> 012.rb 127 <==
 # rubocop:disable Lint/RedundantCopDisableDirective
 # rubocop:disable Metrics/ClassLength
 # rubocop:disable Metrics/ClassLength
-==> 009.rb 60 <==
+==> 013.rb 60 <==
 # rubocop:disable Metrics/MethodLength, Metrics/ClassLength
 
-==> 010.rb 99 <==
+==> 014.rb 99 <==
 # rubocop:disable Metrics/MethodLength, Metrics/ClassLength, Lint/Debugger, Lint/AmbiguousOperator
 
-==> 011.rb 60 <==
+==> 015.rb 60 <==
 # rubocop:disable Metrics/ClassLength, Metrics/MethodLength
 
-==> 012.rb 75 <==
+==> 016.rb 75 <==
 # rubocop:disable Lint/AmbiguousOperatorPrecedence, Lint/AmbiguousOperator
 
-==> 013.rb 78 <==
+==> 017.rb 78 <==
 puts 1
 # rubocop:disable MethodLength, ClassLength, Debugger
 #
 # offense here
 
-==> 014.rb 84 <==
+==> 018.rb 84 <==
 puts 1
 # rubocop:disable Metrics/MethodLength, Metrics/ClassLength
 #
 # offense here
 
-==> 015.rb 65 <==
+==> 019.rb 65 <==
 # rubocop:disable-next Metrics/MethodLength
 def foo
   puts 1
 end
 
-==> 016.rb 51 <==
+==> 020.rb 51 <==
 puts 1
 # rubocop:disable-next Metrics/MethodLength
 
-==> 017.rb 109 <==
+==> 021.rb 109 <==
 # rubocop:disable-next Metrics/MethodLength
 # rubocop:disable-next Metrics/MethodLength
 def foo
   puts 1
 end
 
-==> 018.rb 51 <==
+==> 022.rb 51 <==
 puts 1 # rubocop:disable-next Metrics/MethodLength
 
-==> 019.rb 44 <==
+==> 023.rb 44 <==
 puts 1
 # rubocop:next -Metrics/MethodLength
 
-==> 020.rb 44 <==
+==> 024.rb 44 <==
 puts 1 # rubocop:next -Metrics/MethodLength
 
-==> 021.rb 61 <==
+==> 025.rb 61 <==
 puts 1
 # rubocop:next -Metrics/MethodLength +Metrics/AbcSize
 
-==> 022.rb 50 <==
+==> 026.rb 50 <==
 puts 1
 # rubocop:enable-next Metrics/MethodLength
 
-==> 023.rb 58 <==
+==> 027.rb 58 <==
 # rubocop:next -Metrics/MethodLength
 def foo
   puts 1
 end
 
-==> 024.rb 29 <==
+==> 028.rb 29 <==
 # rubocop:disable Style/Void
 
-==> 025.rb 52 <==
+==> 029.rb 52 <==
 # rubocop:disable Metrics/MethodLenght, KlassLength
 
-==> 026.rb 38 <==
+==> 030.rb 38 <==
 # rubocop:disable lint/SelfAssignment
 
-==> 027.rb 38 <==
+==> 031.rb 38 <==
 # rubocop:disable Lint/selfAssignment
 
-==> 028.rb 24 <==
+==> 032.rb 24 <==
 # rubocop : disable all
 
-==> 029.rb 73 <==
+==> 033.rb 73 <==
 # rubocop:disable Lint/RedundantCopDisableDirective
 # rubocop:disable all
-==> 030.rb 85 <==
+==> 034.rb 85 <==
 def foo(a:, b:, c:,
         d:, e:, f:) # rubocop:disable Metrics/ParameterLists
 end
 
-==> 031.rb 100 <==
+==> 035.rb 100 <==
 def foo(a:, b:, c:,
         d:, e:, f:)
   do_something # rubocop:disable Metrics/ParameterLists
 end
 
-==> 032.rb 208 <==
+==> 036.rb 208 <==
 class One
   # rubocop:disable Style/ClassVars
   @@class_var = 1  # offense here
@@ -143,7 +159,7 @@ class Two
   # rubocop:enable Style/ClassVars
 end
 
-==> 033.rb 109 <==
+==> 037.rb 109 <==
 class One
   # rubocop:disable Style/ClassVars
   # rubocop:disable all
@@ -151,15 +167,15 @@ class One
   # offense here
 end
 
-==> 034.rb 41 <==
+==> 038.rb 41 <==
 # rubocop:disable Layout/IndentationStyle
-==> 035.rb 143 <==
+==> 039.rb 143 <==
 # rubocop:disable Layout/IndentationStyle
 # rubocop:disable Layout/IndentationStyle
 # 3, offense here
 # rubocop:enable Layout/IndentationStyle
 
-==> 036.rb 115 <==
+==> 040.rb 115 <==
 # 1
 # 2
 # 3, offense here
@@ -168,36 +184,36 @@ end
 #
 # rubocop:enable Layout/IndentationStyle
 
-==> 037.rb 23 <==
+==> 041.rb 23 <==
 # rubocop : disable all
-==> 038.rb 95 <==
+==> 042.rb 95 <==
 # rubocop:disable Metrics/MethodLength
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> 039.rb 96 <==
+==> 043.rb 96 <==
 # rubocop:disable Metrics/MethodLength
 
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> 040.rb 110 <==
+==> 044.rb 110 <==
 # rubocop:disable Metrics/MethodLength
 # @api private
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> 041.rb 96 <==
+==> 045.rb 96 <==
 
 # rubocop:disable Metrics/MethodLength
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> 042.rb 113 <==
+==> 046.rb 113 <==
 attr_reader :foo
 
 # rubocop:disable Metrics/MethodLength
@@ -205,7 +221,7 @@ def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> 043.rb 139 <==
+==> 047.rb 139 <==
 module Foo
   module Bar
     # rubocop:disable Metrics/ClassLength
@@ -215,7 +231,7 @@ module Foo
   end
 end
 
-==> 044.rb 102 <==
+==> 048.rb 102 <==
 module Foo
   module Bar
     class Baz         # rubocop:disable Metrics/ClassLength
@@ -223,7 +239,7 @@ module Foo
   end
 end
 
-==> 045.rb 88 <==
+==> 049.rb 88 <==
 def foo; end
 
 def bar # rubocop:disable Metrics/ClassLength
@@ -231,48 +247,48 @@ def bar # rubocop:disable Metrics/ClassLength
   end
 end
 
-==> 046.rb 51 <==
+==> 050.rb 51 <==
 # rubocop:disable Style
 def bar
   do_something
 end
 
-==> 047.rb 72 <==
+==> 051.rb 72 <==
 # rubocop:disable Style, Metrics/ClassLength
 def bar
   do_something
 end
 
-==> 048.rb 74 <==
+==> 052.rb 74 <==
 # rubocop:disable Metrics, Metrics/ClassLength
 def bar
   do_something
 end
 
-==> 049.rb 91 <==
+==> 053.rb 91 <==
 # rubocop:disable Metrics
 def bar
   do_something # rubocop:disable Metrics/ClassLength
 end
 
-==> 050.rb 82 <==
+==> 054.rb 82 <==
 # rubocop:disable Metrics
 # rubocop:disable Metrics/ClassLength
 # 3, offense here
 
-==> 051.rb 105 <==
+==> 055.rb 105 <==
 # rubocop:disable Metrics
 def bar
   do_something # rubocop:disable Metrics/ClassLength -- the reason
 end
 
-==> 052.rb 98 <==
+==> 056.rb 98 <==
 # rubocop:disable Metrics
 def bar
   do_something # rubocop:disable Metrics/ClassLength - note
 end
 
-==> 053.rb 127 <==
+==> 057.rb 127 <==
 # rubocop:disable Metrics
 class One
   # rubocop:disable Metrics
@@ -280,19 +296,19 @@ class One
 end
 # rubocop:enable Metrics
 
-==> 054.rb 83 <==
+==> 058.rb 83 <==
 # rubocop:disable Metrics
 class One
 @@class_var = 1  # rubocop:disable Metrics
 end
 
-==> 055.rb 86 <==
+==> 059.rb 86 <==
 # rubocop:disable Metrics
 def bar
   do_something # rubocop:disable Metrics - note
 end
 
-==> 056.rb 53 <==
+==> 060.rb 53 <==
 # rubocop:disable Metrics
 def bar
   do_something

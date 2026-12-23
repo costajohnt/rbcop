@@ -1,22 +1,26 @@
-==> offenses exit=1 832 <==
+==> offenses exit=1 1040 <==
 000.rb:2:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
 000.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
 003.rb:2:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
 003.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
-009.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
-009.rb:4:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
-010.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
-010.rb:4:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
+010.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
+011.rb:2:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
+012.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
+012.rb:4:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
+013.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
+013.rb:4:1: C: [Correctable] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
 
-==> autocorrect exit=0 816 <==
+==> autocorrect exit=0 1020 <==
 000.rb:2:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
 000.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
 003.rb:2:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
 003.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
-009.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
-009.rb:4:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
-010.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
-010.rb:4:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
+010.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
+011.rb:2:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
+012.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
+012.rb:4:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
+013.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body beginning.
+013.rb:4:1: C: [Corrected] Layout/EmptyLinesAroundBlockBody: Empty line missing at block body end.
 
 ==> corrected/000.rb 33 <==
 some_method {
@@ -32,7 +36,19 @@ some_method do
 
 end
 
-==> corrected/009.rb 26 <==
+==> corrected/010.rb 33 <==
+foo do |bar| baz \
+  if bar
+
+end
+
+==> corrected/011.rb 28 <==
+foo {
+
+  bar \
+    if baz }
+
+==> corrected/012.rb 26 <==
 foo :bar \
 do
 
@@ -40,7 +56,7 @@ do
 
 end
 
-==> corrected/010.rb 47 <==
+==> corrected/013.rb 47 <==
 foo do |bar,
         baz|
 

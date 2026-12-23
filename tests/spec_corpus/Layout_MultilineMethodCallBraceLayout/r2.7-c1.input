@@ -1,4 +1,4 @@
-==> .rubocop.yml 174 <==
+==> .rubocop.yml 224 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,53 +6,27 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/MultilineMethodCallBraceLayout:
-  EnforcedStyle: same_line
+  EnforcedStyle: symmetrical
+Lint/HeredocMethodCallPosition:
+  Enabled: true
 
-==> 000.rb 32 <==
-foo(a,
-{
-a: <<-EOM
-baz
-EOM
-}
+==> 000.rb 38 <==
+foo(<<~EOS
+  text
+EOS
+.do_something
 )
 
-
-==> 001.rb 23 <==
-foo(a,
-{
-foo: bar
-}
+==> 001.rb 39 <==
+foo(<<~EOS
+  text
+EOS
+&.do_something
 )
 
-
-==> 002.rb 20 <==
-foo(a, # a
-b # b
-)
-
-
-==> 003.rb 13 <==
-foo(
-a,
-b
-)
-
-
-==> 004.rb 20 <==
-foo(a, # a
-b, # b
-)
-
-==> 005.rb 36 <==
-foo(
-  {
-    bar: 1 # comment
-  }
-)
-
-==> 006.rb 18 <==
-foo&.bar(
-  baz
+==> 002.rb 42 <==
+foo(<<~EOS.do_something, arg
+  text
+EOS
 )
 

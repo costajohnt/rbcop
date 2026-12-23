@@ -1,4 +1,4 @@
-==> offenses exit=1 1313 <==
+==> offenses exit=1 2078 <==
 000/000_spec.rb:4:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
 001/001_spec.rb:4:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `let!` declarations.
 002/002_spec.rb:4:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
@@ -10,8 +10,15 @@
 011/011_spec.rb:4:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `it_behaves_like` declarations.
 012/012_spec.rb:6:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `it_behaves_like` declarations.
 013/013_spec.rb:5:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `it_behaves_like` declarations.
+016/016_spec.rb:3:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
+016/016_spec.rb:4:3: C: RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
+017/017_spec.rb:3:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `before` declarations.
+017/017_spec.rb:4:3: C: RSpec/LeadingSubject: Declare `subject` above any other `before` declarations.
+017/017_spec.rb:5:3: C: RSpec/LeadingSubject: Declare `subject` above any other `before` declarations.
+018/018_spec.rb:3:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
+018/018_spec.rb:5:3: C: [Correctable] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
 
-==> autocorrect exit=0 1291 <==
+==> autocorrect exit=0 2196 <==
 000/000_spec.rb:4:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
 001/001_spec.rb:4:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `let!` declarations.
 002/002_spec.rb:4:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
@@ -23,6 +30,14 @@
 011/011_spec.rb:4:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `it_behaves_like` declarations.
 012/012_spec.rb:6:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `it_behaves_like` declarations.
 013/013_spec.rb:5:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `it_behaves_like` declarations.
+016/016_spec.rb:3:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
+016/016_spec.rb:4:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
+017/017_spec.rb:3:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `before` declarations.
+017/017_spec.rb:4:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `before` declarations.
+017/017_spec.rb:5:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `before` declarations.
+018/018_spec.rb:3:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
+018/018_spec.rb:4:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
+018/018_spec.rb:5:3: C: [Corrected] RSpec/LeadingSubject: Declare `subject` above any other `let` declarations.
 
 ==> corrected/000/000_spec.rb 85 <==
 RSpec.describe User do
@@ -109,5 +124,28 @@ RSpec.describe User do
   subject { described_class.new }
   it_behaves_like 'a good citizen', &block
 
+end
+
+==> corrected/016/016_spec.rb 96 <==
+RSpec.describe User do
+  subject(:a) { first }
+  subject(:b) { second }
+  let(:foo) { bar }
+end
+
+==> corrected/017/017_spec.rb 121 <==
+RSpec.describe User do
+  subject(:a) { first }
+  subject(:b) { second }
+  subject(:c) { third }
+  before { prepare }
+end
+
+==> corrected/018/018_spec.rb 108 <==
+RSpec.describe User do
+  subject(:a) { first }
+  subject(:b) { second }
+  let(:x) { 1 }
+  let(:y) { 2 }
 end
 

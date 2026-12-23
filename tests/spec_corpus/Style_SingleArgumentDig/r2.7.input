@@ -35,6 +35,25 @@ data.dig(var1)[0].dig(var2)
 ==> 008.rb 24 <==
 data.dig(*[var1, var2])
 
-==> 009.rb 10 <==
+==> 009.rb 36 <==
+data.dig(
+  <<~KEY
+    name
+  KEY
+)
+
+==> 010.rb 44 <==
+lookup(<<~TEXT)
+  record
+TEXT
+  .dig(:name)
+
+==> 011.rb 45 <==
+data.dig(
+  # Select the public key.
+  key
+)
+
+==> 012.rb 10 <==
 dig(:key)
 

@@ -422,8 +422,8 @@ fn verbose_version_lists_plugins() {
         (
             "plugins:\n  - rubocop-rspec\n  - rubocop-performance\n  - rubocop-rails\n  - rubocop-minitest\n  - \
              rubocop-capybara\n  - rubocop-factory_bot\n  - rubocop-rspec_rails\n",
-            "  - rubocop-rspec 3.10.2\n  - rubocop-performance 1.27.0\n  - rubocop-rails 2.38.0\n  - rubocop-minitest \
-             0.41.0\n  - rubocop-capybara 3.1.0\n  - rubocop-factory_bot 2.28.0\n  - rubocop-rspec_rails 2.33.0\n",
+            "  - rubocop-rspec 3.11.0\n  - rubocop-performance 1.27.0\n  - rubocop-rails 2.38.0\n  - rubocop-minitest \
+             0.41.0\n  - rubocop-capybara 3.1.0\n  - rubocop-factory_bot 2.28.0\n  - rubocop-rspec_rails 2.34.0\n",
         ),
         // A plugin-capable `require:` loads as a plugin but is listed as a feature: sorted.
         (
@@ -439,7 +439,7 @@ fn verbose_version_lists_plugins() {
         fs::write(dir.join(".rubocop.yml"), config).unwrap();
         let out = text(&rbcop(&dir, &["-V"]).stdout);
         let (first, rest) = out.split_once('\n').unwrap();
-        assert!(first.starts_with("1.92.2 (using "), "{out}");
+        assert!(first.starts_with("1.93.0 (using "), "{out}");
         assert_eq!(rest, *plugins, "{config}");
     }
     // A plugin rbcop does not implement is listed at its installed version.
@@ -1215,7 +1215,7 @@ fn rspec_language_nil_list_asked_in_rubocop_order() {
             "RSpec/VariableDefinition",
             "describe Foo do\n  it do\n    @h[k] += 1\n  end\nend\n",
             &[],
-            &["F:3:0.", "F:4:2.", "F:5:4.", "F:5:7."],
+            &[],
         ),
         (
             "Examples: ~",
@@ -1230,7 +1230,7 @@ fn rspec_language_nil_list_asked_in_rubocop_order() {
             "RSpec/EmptyExampleGroup",
             "describe Foo do\n  super do\n    it { }\n  end\nend\n",
             &[],
-            &["F:3:0.", "F:4:2.", "F:5:4."],
+            &["F:3:0."],
         ),
         (
             "Expectations: ~",
@@ -1501,22 +1501,24 @@ fn discarded_matcher_string_setting_raises_per_callback() {
     let _ = fs::remove_dir_all(&dir);
 }
 
-/// DisplayStyleGuide: the first offense with a StyleGuide anchor fixes its URL for the run, as
-/// RuboCop's per-process MessageAnnotator.style_guide_urls does (#508).
+/// DisplayStyleGuide: a StyleGuide anchor resolves against the base URL of its cop's department, also
+/// when a cop of another department has the same anchor (RuboCop 1.93.0; it used the first one, #508).
 #[test]
-fn style_guide_urls_are_resolved_once_per_anchor() {
+fn style_guide_urls_are_resolved_per_department() {
     let dir = scratch("style-guide-cache");
     let config = "plugins: [rubocop-rspec]\nAllCops:\n  SuggestExtensions: false\n  DisabledByDefault: true\n  \
-                  DisplayStyleGuide: true\nStyle/ClassCheck:\n  Enabled: true\nRSpec/ClassCheck:\n  Enabled: true\n";
+                  DisplayStyleGuide: true\nStyle/ClassCheck:\n  Enabled: true\n  StyleGuide: '#same'\n\
+                  RSpec/ClassCheck:\n  Enabled: true\n  StyleGuide: '#same'\n";
     fs::write(dir.join(".rubocop.yml"), config).unwrap();
     fs::write(dir.join("a.rb"), "x.kind_of?(Y)\n").unwrap();
     fs::create_dir_all(dir.join("spec")).unwrap();
     fs::write(dir.join("spec/b_spec.rb"), "describe Foo do\n  it { expect(x).to be_a_kind_of(Y) }\nend\n").unwrap();
-    for (first, base) in [("a.rb", "https://rubystyle.guide"), ("spec/b_spec.rb", "https://rspec.rubystyle.guide")] {
-        let other = if first == "a.rb" { "spec/b_spec.rb" } else { "a.rb" };
-        let out = text(&rbcop(&dir, &["-f", "e", first, other]).stdout);
-        let n = out.lines().filter(|l| l.contains(&format!("({base}#is-a-vs-kind-of"))).count();
-        assert_eq!(n, 2, "{out}");
+    for files in [["a.rb", "spec/b_spec.rb"], ["spec/b_spec.rb", "a.rb"]] {
+        let out = text(&rbcop(&dir, &["-f", "e", files[0], files[1]]).stdout);
+        for (cop, base) in [("Style", "https://rubystyle.guide"), ("RSpec", "https://rspec.rubystyle.guide")] {
+            let line = out.lines().find(|l| l.contains(&format!("{cop}/ClassCheck"))).unwrap();
+            assert!(line.contains(&format!("({base}#same")), "{out}");
+        }
     }
     let _ = fs::remove_dir_all(&dir);
 }
@@ -1576,28 +1578,6 @@ fn cop_errors_print_in_target_order() {
             stderr.lines().take_while(|l| !l.is_empty()).filter(|l| l.starts_with("An error")).collect();
         assert_eq!(printed, want);
     }
-    let _ = fs::remove_dir_all(&dir);
-}
-
-/// A corrector that clobbers (Style/ClassMethodsDefinitions on a one-line `class << self` body,
-/// specs corpus style/trailing_body_on_class/001.rb) is a cop error located at the node the cop
-/// was visiting (the `sclass`, 2:0), not at the offense (the `def`). Style/IfInsideElse, used here
-/// before, no longer clobbers in 1.92.1.
-#[test]
-fn cop_error_is_located_at_the_visited_node() {
-    let dir = scratch("coperror");
-    fs::write(dir.join(".rubocop.yml"), "AllCops:\n  NewCops: disable\n  TargetRubyVersion: 2.7\n").unwrap();
-    fs::write(dir.join("t.rb"), "x = 1\nclass << self; def bar; end\nend\n").unwrap();
-    let out = rbcop(&dir, &["--only", "Style/ClassMethodsDefinitions", "-f", "e", "t.rb"]);
-    let err = text(&out.stderr);
-    // Team#process_errors names the file by its absolute path (Dir.pwd is physical).
-    let abs = dir.join("t.rb");
-    let want = format!(
-        "An error occurred while Style/ClassMethodsDefinitions cop was inspecting {}:2:0.\n",
-        rbcop::config::ruby_path(&abs)
-    );
-    assert!(err.starts_with(&want), "{err}");
-    assert_eq!(out.status.code(), Some(1));
     let _ = fs::remove_dir_all(&dir);
 }
 

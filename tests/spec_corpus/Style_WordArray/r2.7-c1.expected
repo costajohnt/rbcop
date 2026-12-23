@@ -1,4 +1,4 @@
-==> offenses exit=1 999 <==
+==> offenses exit=1 1416 <==
 004.rb:1:1: C: [Correctable] Style/WordArray: Use `['one', 'two', 'three']` for an array of words.
 005.rb:1:7: C: [Correctable] Style/WordArray: Use `['one@example.com', 'two@example.com']` for an array of words.
 006.rb:1:7: C: [Correctable] Style/WordArray: Use an array literal `[...]` for an array of words.
@@ -9,8 +9,12 @@
 011.rb:1:1: C: [Correctable] Style/WordArray: Use an array literal `[...]` for an array of words.
 012.rb:1:1: C: [Correctable] Style/WordArray: Use `['foo', 'bar', "#{foo}-bar"]` for an array of words.
 013.rb:1:1: C: [Correctable] Style/WordArray: Use `["#{foo}bar", 'baz']` for an array of words.
+014.rb:1:1: C: [Correctable] Style/WordArray: Use `["CFLAGS=#{ENV.fetch("CFLAGS", "")}", '-O2']` for an array of words.
+015.rb:1:1: C: [Correctable] Style/WordArray: Use `["#{@foo}", 'bar', "#{@baz}"]` for an array of words.
+016.rb:1:1: C: [Correctable] Style/WordArray: Use `["tab\there#{x}", 'y']` for an array of words.
+017.rb:1:1: C: [Correctable] Style/WordArray: Use `["foo\xFF", 'bar']` for an array of words.
 
-==> autocorrect exit=0 979 <==
+==> autocorrect exit=0 1388 <==
 004.rb:1:1: C: [Corrected] Style/WordArray: Use `['one', 'two', 'three']` for an array of words.
 005.rb:1:7: C: [Corrected] Style/WordArray: Use `['one@example.com', 'two@example.com']` for an array of words.
 006.rb:1:7: C: [Corrected] Style/WordArray: Use an array literal `[...]` for an array of words.
@@ -21,6 +25,10 @@
 011.rb:1:1: C: [Corrected] Style/WordArray: Use an array literal `[...]` for an array of words.
 012.rb:1:1: C: [Corrected] Style/WordArray: Use `['foo', 'bar', "#{foo}-bar"]` for an array of words.
 013.rb:1:1: C: [Corrected] Style/WordArray: Use `["#{foo}bar", 'baz']` for an array of words.
+014.rb:1:1: C: [Corrected] Style/WordArray: Use `["CFLAGS=#{ENV.fetch("CFLAGS", "")}", '-O2']` for an array of words.
+015.rb:1:1: C: [Corrected] Style/WordArray: Use `["#{@foo}", 'bar', "#{@baz}"]` for an array of words.
+016.rb:1:1: C: [Corrected] Style/WordArray: Use `["tab\there#{x}", 'y']` for an array of words.
+017.rb:1:1: C: [Corrected] Style/WordArray: Use `["foo\xFF", 'bar']` for an array of words.
 
 ==> corrected/004.rb 24 <==
 ['one', 'two', 'three']
@@ -57,4 +65,16 @@ FOO = [
 
 ==> corrected/013.rb 21 <==
 ["#{foo}bar", 'baz']
+
+==> corrected/014.rb 45 <==
+["CFLAGS=#{ENV.fetch("CFLAGS", "")}", '-O2']
+
+==> corrected/015.rb 30 <==
+["#{@foo}", 'bar', "#{@baz}"]
+
+==> corrected/016.rb 23 <==
+["tab\there#{x}", 'y']
+
+==> corrected/017.rb 19 <==
+["foo\xFF", 'bar']
 

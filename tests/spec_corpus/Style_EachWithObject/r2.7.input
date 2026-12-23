@@ -97,5 +97,35 @@ r = [1, 2, 3].reduce({}) do |memo, item|
   memo
 end
 
-==> 014.rb 28 <==
+==> 014.rb 81 <==
+[1, 2].reduce([]) do |acc, item|
+  next [] if item == 2
+
+  acc << item
+  acc
+end
+
+==> 015.rb 59 <==
+items&.inject([]) do
+  next unless _2
+
+  _1 << _2
+  _1
+end
+
+==> 016.rb 94 <==
+items.reduce([]) do |acc, item|
+  (item || (next [])).each { |entry| acc << entry }
+  acc
+end
+
+==> 017.rb 111 <==
+items.reduce([]) do |acc, item|
+  next acc unless item
+
+  item.each { |entry| next [] unless entry }
+  acc
+end
+
+==> 018.rb 28 <==
 array.reduce(0) { |a, e| a }

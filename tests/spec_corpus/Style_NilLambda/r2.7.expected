@@ -1,4 +1,4 @@
-==> offenses exit=1 2059 <==
+==> offenses exit=1 2459 <==
 000.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
 001.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
 002.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
@@ -9,19 +9,23 @@
 009.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
 010.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
 011.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
-014.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
-015.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-017.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-018.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-021.rb:1:6: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-022.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-023.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-025.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-026.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-029.rb:1:6: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
-030.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
+012.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
+015.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
+016.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
+017.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
+018.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
+019.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
+020.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty lambda instead of always returning nil.
+021.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
+024.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
+027.rb:1:6: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
+028.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
+029.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
+032.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
+035.rb:1:6: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
+036.rb:1:1: C: [Correctable] Style/NilLambda: Use an empty proc instead of always returning nil.
 
-==> autocorrect exit=0 2017 <==
+==> autocorrect exit=0 2409 <==
 000.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
 001.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
 002.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
@@ -32,17 +36,21 @@
 009.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
 010.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
 011.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
-014.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
-015.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-017.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-018.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-021.rb:1:6: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-022.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-023.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-025.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-026.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-029.rb:1:6: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
-030.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
+012.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
+015.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
+016.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
+017.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
+018.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
+019.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
+020.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty lambda instead of always returning nil.
+021.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
+024.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
+027.rb:1:6: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
+028.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
+029.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
+032.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
+035.rb:1:6: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
+036.rb:1:1: C: [Corrected] Style/NilLambda: Use an empty proc instead of always returning nil.
 
 ==> corrected/000.rb 14 <==
 lambda do
@@ -67,8 +75,8 @@ fn = lambda do |x|
 ==> corrected/007.rb 10 <==
 lambda {}
 
-==> corrected/008.rb 6 <==
--> {}
+==> corrected/008.rb 14 <==
+lambda do end
 
 ==> corrected/009.rb 6 <==
 -> {}
@@ -79,45 +87,60 @@ lambda {}
 ==> corrected/011.rb 6 <==
 -> {}
 
-==> corrected/014.rb 10 <==
+==> corrected/012.rb 6 <==
+-> {}
+
+==> corrected/015.rb 10 <==
+-> do end
+
+==> corrected/016.rb 10 <==
 -> do
 end
 
-==> corrected/015.rb 12 <==
-proc do
-end
-
-==> corrected/017.rb 12 <==
-proc do
+==> corrected/017.rb 10 <==
+-> do
 end
 
 ==> corrected/018.rb 12 <==
+-> do
+  end
+
+==> corrected/019.rb 7 <==
+-> {
+}
+
+==> corrected/020.rb 22 <==
+-> do
+  # comment
+end
+
+==> corrected/021.rb 12 <==
 proc do
 end
 
-==> corrected/021.rb 26 <==
+==> corrected/024.rb 12 <==
+proc do
+end
+
+==> corrected/027.rb 26 <==
 fn = proc do |x|
      end
 
-==> corrected/022.rb 8 <==
+==> corrected/028.rb 8 <==
 proc {}
 
-==> corrected/023.rb 16 <==
+==> corrected/029.rb 16 <==
 Proc.new do
 end
 
-==> corrected/025.rb 16 <==
+==> corrected/032.rb 16 <==
 Proc.new do
 end
 
-==> corrected/026.rb 16 <==
-Proc.new do
-end
-
-==> corrected/029.rb 30 <==
+==> corrected/035.rb 30 <==
 fn = Proc.new do |x|
      end
 
-==> corrected/030.rb 12 <==
+==> corrected/036.rb 12 <==
 Proc.new {}
 

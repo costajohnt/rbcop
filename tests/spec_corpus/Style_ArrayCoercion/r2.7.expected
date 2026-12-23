@@ -1,14 +1,19 @@
-==> offenses exit=1 196 <==
+==> offenses exit=1 300 <==
 000.rb:1:1: C: [Correctable] Style/ArrayCoercion: Use `Array(paths)` instead of `[*paths]`.
 001.rb:1:1: C: [Correctable] Style/ArrayCoercion: Use `Array(paths)` instead of explicit `Array` check.
+002.rb:1:1: C: [Correctable] Style/ArrayCoercion: Use `Array(paths)` instead of explicit `Array` check.
 
-==> autocorrect exit=0 192 <==
+==> autocorrect exit=0 294 <==
 000.rb:1:1: C: [Corrected] Style/ArrayCoercion: Use `Array(paths)` instead of `[*paths]`.
 001.rb:1:1: C: [Corrected] Style/ArrayCoercion: Use `Array(paths)` instead of explicit `Array` check.
+002.rb:1:1: C: [Corrected] Style/ArrayCoercion: Use `Array(paths)` instead of explicit `Array` check.
 
 ==> corrected/000.rb 48 <==
 Array(paths).each { |path| do_something(path) }
 
 ==> corrected/001.rb 21 <==
+paths = Array(paths)
+
+==> corrected/002.rb 21 <==
 paths = Array(paths)
 

@@ -1,8 +1,15 @@
-==> offenses exit=1 102 <==
+==> offenses exit=1 204 <==
 000.rb:1:1: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+001.rb:2:3: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
 
-==> autocorrect exit=0 100 <==
+==> autocorrect exit=0 200 <==
 000.rb:1:1: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+001.rb:2:3: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
 
 ==> corrected/000.rb 0 <==
+
+==> corrected/001.rb 26 <==
+class Foo
+  # comment
+end
 

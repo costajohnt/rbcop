@@ -1,38 +1,12 @@
-==> offenses exit=1 556 <==
-001.rb:4:2: C: [Correctable] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the line after the last argument.
-002.rb:2:2: C: [Correctable] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the line after the last argument.
-003.rb:3:2: C: [Correctable] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the line after the last argument.
-007.rb:2:6: C: [Correctable] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the line after the last argument.
+==> offenses exit=1 202 <==
+000.rb:5:1: C: [Correctable] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.
 
-==> autocorrect exit=0 548 <==
-001.rb:4:2: C: [Corrected] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the line after the last argument.
-002.rb:2:2: C: [Corrected] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the line after the last argument.
-003.rb:3:2: C: [Corrected] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the line after the last argument.
-007.rb:2:6: C: [Corrected] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the line after the last argument.
+==> autocorrect exit=0 200 <==
+000.rb:5:1: C: [Corrected] Layout/MultilineMethodCallBraceLayout: Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.
 
-==> corrected/001.rb 23 <==
-foo(a,
-{
-foo: bar
-}
-)
-
-
-==> corrected/002.rb 20 <==
-foo(a, # a
-b
-) # b
-
-
-==> corrected/003.rb 13 <==
-foo(
-a,
-b
-)
-
-
-==> corrected/007.rb 18 <==
-foo&.bar(
-  baz
-)
+==> corrected/000.rb 37 <==
+foo(<<~EOS
+  text
+EOS
+.do_something)
 

@@ -127,19 +127,105 @@ var ||= begin
   end
 end
 
-==> 015.rb 37 <==
+==> 015.rb 28 <==
+var ||= begin
+  foo bar
+end
+
+==> 016.rb 41 <==
+do_something var ||= begin
+  foo bar
+end
+
+==> 017.rb 44 <==
+do_something(x = var = begin
+  foo bar
+end)
+
+==> 018.rb 47 <==
+for x in y
+  var = begin
+    foo bar
+  end
+end
+
+==> 019.rb 42 <==
+case x
+when var = begin
+  foo bar
+end
+end
+
+==> 020.rb 59 <==
+def m(a = begin
+  foo bar
+end, b: begin
+  foo bar
+end)
+end
+
+==> 021.rb 48 <==
+if var = begin
+  foo bar do
+  end
+end
+  baz
+end
+
+==> 022.rb 37 <==
 var ||= begin
   foo if condition
 end
 
-==> 016.rb 47 <==
+==> 023.rb 53 <==
+var ||= begin
+  foo while bar &&
+            baz
+end
+
+==> 024.rb 47 <==
 var ||= begin
   if condition
     foo
   end
 end
 
-==> 017.rb 47 <==
+==> 025.rb 60 <==
+do_something(
+  var ||= begin
+    foo if condition
+  end,
+)
+
+==> 026.rb 35 <==
+var = begin
+  foo
+end if condition
+
+==> 027.rb 27 <==
+[
+  begin
+    foo
+  end,
+]
+
+==> 028.rb 57 <==
+do_something(
+  var ||= begin
+    foo # comment
+  end,
+)
+
+==> 029.rb 76 <==
+do_something(
+  var ||= begin
+    foo(<<~TEXT)
+      text
+    TEXT
+  end,
+)
+
+==> 030.rb 47 <==
 if condition
   begin
     foo
@@ -147,7 +233,7 @@ if condition
   end
 end
 
-==> 018.rb 51 <==
+==> 031.rb 51 <==
 unless condition
   begin
     foo
@@ -155,7 +241,7 @@ unless condition
   end
 end
 
-==> 019.rb 70 <==
+==> 032.rb 70 <==
 if condition
   foo
 elsif condition2
@@ -165,7 +251,7 @@ elsif condition2
   end
 end
 
-==> 020.rb 58 <==
+==> 033.rb 58 <==
 if condition
   foo
 else
@@ -175,37 +261,37 @@ else
   end
 end
 
-==> 021.rb 34 <==
+==> 034.rb 34 <==
 condition ? foo : begin
   bar
 end
 
-==> 022.rb 40 <==
+==> 035.rb 40 <==
 condition ? foo : begin
   bar
   baz
 end
 
-==> 023.rb 28 <==
+==> 036.rb 28 <==
 condition ? foo : begin
 end
 
-==> 024.rb 41 <==
+==> 037.rb 41 <==
 condition ? foo : begin
   bar if baz
 end
 
-==> 025.rb 38 <==
+==> 038.rb 38 <==
 condition ? foo : begin
   not bar
 end
 
-==> 026.rb 42 <==
+==> 039.rb 42 <==
 condition ? foo : begin
   bar and baz
 end
 
-==> 027.rb 68 <==
+==> 040.rb 68 <==
 case condition
   when foo
     begin
@@ -214,7 +300,7 @@ case condition
     end
 end
 
-==> 028.rb 84 <==
+==> 041.rb 84 <==
 case condition
   when foo
     bar
@@ -225,7 +311,7 @@ case condition
     end
 end
 
-==> 029.rb 66 <==
+==> 042.rb 66 <==
 case condition
   in foo
     begin
@@ -234,7 +320,7 @@ case condition
     end
 end
 
-==> 030.rb 82 <==
+==> 043.rb 82 <==
 case condition
   in foo
     bar
@@ -245,7 +331,7 @@ case condition
     end
 end
 
-==> 031.rb 50 <==
+==> 044.rb 50 <==
 while condition
   begin
     foo
@@ -253,7 +339,7 @@ while condition
   end
 end
 
-==> 032.rb 50 <==
+==> 045.rb 50 <==
 until condition
   begin
     foo
@@ -261,7 +347,7 @@ until condition
   end
 end
 
-==> 033.rb 78 <==
+==> 046.rb 78 <==
 if condition
   begin
     foo
@@ -271,7 +357,7 @@ if condition
   end
 end
 
-==> 034.rb 64 <==
+==> 047.rb 64 <==
 if condition
   begin
     foo
@@ -281,7 +367,32 @@ if condition
   end
 end
 
-==> 035.rb 104 <==
+==> 048.rb 48 <==
+if condition
+  begin
+  ensure
+    baz
+  end
+end
+
+==> 049.rb 59 <==
+case condition
+when foo
+  begin
+  ensure
+    baz
+  end
+end
+
+==> 050.rb 51 <==
+while condition
+  begin
+  ensure
+    baz
+  end
+end
+
+==> 051.rb 104 <==
 case condition
   when foo
     begin
@@ -292,7 +403,7 @@ case condition
     end
 end
 
-==> 036.rb 90 <==
+==> 052.rb 90 <==
 case condition
   when foo
     begin
@@ -303,7 +414,7 @@ case condition
     end
 end
 
-==> 037.rb 81 <==
+==> 053.rb 81 <==
 while condition
   begin
     foo
@@ -313,7 +424,7 @@ while condition
   end
 end
 
-==> 038.rb 67 <==
+==> 054.rb 67 <==
 while condition
   begin
     foo
@@ -323,7 +434,7 @@ while condition
   end
 end
 
-==> 039.rb 81 <==
+==> 055.rb 81 <==
 until condition
   begin
     foo
@@ -333,7 +444,7 @@ until condition
   end
 end
 
-==> 040.rb 67 <==
+==> 056.rb 67 <==
 until condition
   begin
     foo
@@ -343,33 +454,33 @@ until condition
   end
 end
 
-==> 041.rb 30 <==
+==> 057.rb 30 <==
 var ||= begin
   foo
   bar
 end
 
-==> 042.rb 18 <==
+==> 058.rb 18 <==
 var ||= begin
 end
 
-==> 043.rb 75 <==
+==> 059.rb 75 <==
 begin
   do_first_thing
   some_value = do_second_thing
 end while some_value
 
-==> 044.rb 75 <==
+==> 060.rb 75 <==
 begin
   do_first_thing
   some_value = do_second_thing
 end until some_value
 
-==> 045.rb 10 <==
+==> 061.rb 10 <==
 begin
 end
 
-==> 046.rb 47 <==
+==> 062.rb 47 <==
 var ||= begin
   foo
   bar
@@ -377,62 +488,98 @@ end.baz do
   qux
 end
 
-==> 047.rb 35 <==
+==> 063.rb 35 <==
 do_something begin
   foo
   bar
 end
 
-==> 048.rb 35 <==
+==> 064.rb 35 <==
 condition && begin
   foo
   bar
 end
 
-==> 049.rb 36 <==
+==> 065.rb 36 <==
 condition and begin
   foo
   bar
 end
 
-==> 050.rb 37 <==
+==> 066.rb 37 <==
 begin foo; bar; end unless condition
 
-==> 051.rb 38 <==
+==> 067.rb 38 <==
 begin
   foo; bar
 end unless condition
 
-==> 052.rb 31 <==
+==> 068.rb 31 <==
 begin foo end unless condition
 
-==> 053.rb 33 <==
+==> 069.rb 33 <==
 begin
   foo
 end unless condition
 
-==> 054.rb 46 <==
+==> 070.rb 38 <==
+"#{begin
+  foo
+end unless condition}"
+
+==> 071.rb 43 <==
+begin
+  foo
+end unless condition # comment
+
+==> 072.rb 62 <==
+begin
+  foo(<<~EOS)
+    text
+  EOS
+end if condition # comment
+
+==> 073.rb 49 <==
+begin
+  foo
+  # inner
+end if condition # comment
+
+==> 074.rb 57 <==
+begin
+  foo(<<~EOS)
+    text
+  EOS
+end if condition; bar
+
+==> 075.rb 44 <==
+"#{begin
+  foo
+  # inner
+end if condition}"
+
+==> 076.rb 46 <==
 foo if begin begin
   bar
 rescue
   nil
 end end
 
-==> 055.rb 43 <==
+==> 077.rb 43 <==
 unless condition
   begin
     foo
   end
 end
 
-==> 056.rb 50 <==
+==> 078.rb 50 <==
 @foo ||= begin
   @bar ||= begin
     baz
   end
 end
 
-==> 057.rb 144 <==
+==> 079.rb 144 <==
 var = do_something do
   begin
     do_something do
@@ -447,7 +594,7 @@ var = do_something do
   end
 end
 
-==> 058.rb 143 <==
+==> 080.rb 143 <==
 var = do_something do
   begin
     do_something do
@@ -462,43 +609,43 @@ var = do_something do
   end
 end
 
-==> 059.rb 26 <==
+==> 081.rb 26 <==
 var = begin
   a and b
 end
 
-==> 060.rb 25 <==
+==> 082.rb 25 <==
 var = begin
   a || b
 end
 
-==> 061.rb 37 <==
+==> 083.rb 37 <==
 var = begin
   i += 1 until i > 2
 end
 
-==> 062.rb 41 <==
+==> 084.rb 41 <==
 def foo
   return begin
     bar
   end
 end
 
-==> 063.rb 43 <==
+==> 085.rb 43 <==
 def foo
   return begin
     not a
   end
 end
 
-==> 064.rb 42 <==
+==> 086.rb 42 <==
 loop do
   next begin
     a or b
   end
 end
 
-==> 065.rb 43 <==
+==> 087.rb 43 <==
 loop do
   break begin
     a or b

@@ -2512,16 +2512,31 @@ fn required_files(lib: &Path, file: &Path, loaded: Option<&Path>) -> Vec<PathBuf
     seen
 }
 
-/// The files of `lib` a `require` of `file` loads (required_files), or every file of `lib` when
-/// there is no file or one of them `autoload`s (the autoloaded constants resolve too).
-// ponytail: any `autoload` line falls back to the whole lib/; follow its path if that matters.
+/// The files of `lib` a `require` of `file` loads (required_files) and those its `autoload`s name (the
+/// autoloaded constants resolve too), or every file of `lib` when there is no file or the path of an
+/// `autoload` is computed.
 fn reached_files(lib: &Path, file: Option<&Path>) -> Vec<PathBuf> {
+    static AUTOLOAD: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+        Regex::new(r##"^\s*autoload[\s(]+:\w+\s*,\s*['"](#\{__dir__\}/)?([^'"#]+)['"]"##).unwrap()
+    });
     let Some(file) = file else { return ruby_files(lib) };
-    let files = required_files(lib, file, None);
-    let autoloads = |f: &PathBuf| {
-        std::fs::read_to_string(f).is_ok_and(|t| t.lines().any(|l| l.trim_start().starts_with("autoload")))
-    };
-    if files.iter().any(autoloads) { ruby_files(lib) } else { files }
+    let mut files = required_files(lib, file, None);
+    let mut next = 0;
+    while let Some(f) = files.get(next).cloned() {
+        next += 1;
+        let Ok(text) = std::fs::read_to_string(&f) else { continue };
+        for line in text.lines().filter(|l| l.trim_start().starts_with("autoload")) {
+            let Some(m) = AUTOLOAD.captures(line) else { return ruby_files(lib) };
+            let dir = if m.get(1).is_some() { f.parent().unwrap() } else { lib };
+            let path = normalize(&dir.join(format!("{}.rb", m[2].trim_end_matches(".rb"))));
+            for reached in required_files(lib, &path, None) {
+                if !files.contains(&reached) {
+                    files.push(reached);
+                }
+            }
+        }
+    }
+    files
 }
 
 /// The config files (relative to the gem directory) that loading these files merges into

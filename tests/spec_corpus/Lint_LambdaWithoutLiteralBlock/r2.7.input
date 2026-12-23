@@ -16,15 +16,31 @@ lambda(&Proc.new { do_something })
 pr = Proc.new { do_something }
 lambda(&pr)
 
-==> 003.rb 24 <==
+==> 003.rb 53 <==
+dispatch(<<~TEXT, lambda(
+  hello
+TEXT
+  &callback))
+
+==> 004.rb 26 <==
+lambda(&callback # keep
+)
+
+==> 005.rb 34 <==
+lambda(&proc {
+  # keep
+  work
+})
+
+==> 006.rb 24 <==
 lambda { do_something }
 
-==> 004.rb 12 <==
+==> 007.rb 12 <==
 lambda.call
 
-==> 005.rb 23 <==
+==> 008.rb 23 <==
 lambda(&:do_something)
 
-==> 006.rb 18 <==
+==> 009.rb 18 <==
 lambda(&obj&.foo)
 

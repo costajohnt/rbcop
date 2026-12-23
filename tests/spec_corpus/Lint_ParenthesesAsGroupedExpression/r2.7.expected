@@ -1,24 +1,32 @@
-==> offenses exit=1 1048 <==
+==> offenses exit=1 1533 <==
 000.rb:1:7: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(x)` interpreted as grouped expression.
 001.rb:1:4: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(x)` interpreted as grouped expression.
 002.rb:1:9: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `((1..1).map { |i| i * 10 })` interpreted as grouped expression.
 004.rb:1:9: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `((1..1).map { _1 * 10 })` interpreted as grouped expression.
 023.rb:1:5: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(1..10)` interpreted as grouped expression.
 026.rb:1:8: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(x)` interpreted as grouped expression.
-038.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(x = foo('baz'))` interpreted as grouped expression.
-039.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(x = foo + bar)` interpreted as grouped expression.
-040.rb:1:7: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(foo && bar)` interpreted as grouped expression.
+033.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(foo { bar; baz })` interpreted as grouped expression.
+042.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(foo('baz') { })` interpreted as grouped expression.
+043.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(foo('baz') do end)` interpreted as grouped expression.
+050.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(x = [1, 2])` interpreted as grouped expression.
+052.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(x = foo('baz'))` interpreted as grouped expression.
+053.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(x = foo + bar)` interpreted as grouped expression.
+054.rb:1:7: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(foo && bar)` interpreted as grouped expression.
 
-==> autocorrect exit=0 1030 <==
+==> autocorrect exit=0 1507 <==
 000.rb:1:7: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(x)` interpreted as grouped expression.
 001.rb:1:4: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(x)` interpreted as grouped expression.
 002.rb:1:9: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `((1..1).map { |i| i * 10 })` interpreted as grouped expression.
 004.rb:1:9: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `((1..1).map { _1 * 10 })` interpreted as grouped expression.
 023.rb:1:5: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(1..10)` interpreted as grouped expression.
 026.rb:1:8: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(x)` interpreted as grouped expression.
-038.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(x = foo('baz'))` interpreted as grouped expression.
-039.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(x = foo + bar)` interpreted as grouped expression.
-040.rb:1:7: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(foo && bar)` interpreted as grouped expression.
+033.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(foo { bar; baz })` interpreted as grouped expression.
+042.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(foo('baz') { })` interpreted as grouped expression.
+043.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(foo('baz') do end)` interpreted as grouped expression.
+050.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(x = [1, 2])` interpreted as grouped expression.
+052.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(x = foo('baz'))` interpreted as grouped expression.
+053.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(x = foo + bar)` interpreted as grouped expression.
+054.rb:1:7: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `(foo && bar)` interpreted as grouped expression.
 
 ==> corrected/000.rb 10 <==
 a.func(x)
@@ -38,12 +46,24 @@ rand(1..10)
 ==> corrected/026.rb 11 <==
 a&.func(x)
 
-==> corrected/038.rb 33 <==
+==> corrected/033.rb 35 <==
+obj.do_something(foo { bar; baz })
+
+==> corrected/042.rb 33 <==
+obj.do_something(foo('baz') { })
+
+==> corrected/043.rb 36 <==
+obj.do_something(foo('baz') do end)
+
+==> corrected/050.rb 29 <==
+obj.do_something(x = [1, 2])
+
+==> corrected/052.rb 33 <==
 obj.do_something(x = foo('baz'))
 
-==> corrected/039.rb 32 <==
+==> corrected/053.rb 32 <==
 obj.do_something(x = foo + bar)
 
-==> corrected/040.rb 19 <==
+==> corrected/054.rb 19 <==
 false?(foo && bar)
 

@@ -571,15 +571,16 @@ pub fn heredoc_opened_on_lines(cx: &Cx, (start, end): (usize, usize)) -> bool {
     cx.src.tokens().iter().any(|t| opener(t) && (first..=last).contains(&cx.src.line_of(t.start)))
 }
 
-/// Whether replacing `replaced`, which holds `original`, with `new` stays on one line and moves no
-/// heredoc: a heredoc's body starts at the next line break, so neither may have one.
-pub fn on_one_line(cx: &Cx, original: &Node, replaced: (usize, usize), new: &str) -> bool {
-    !is_heredoc(original) && !cx.src.slice(replaced.0, replaced.1).contains('\n') && !new.contains('\n')
+/// Whether replacing `replaced`, which holds `original`, with `new` leaves every heredoc body in
+/// place: it starts at the line break after its opener, so where one is opened neither may span lines.
+pub fn keeps_heredocs(cx: &Cx, original: &Node, replaced: (usize, usize), new: &str) -> bool {
+    let one_line = !cx.src.slice(replaced.0, replaced.1).contains('\n') && !new.contains('\n');
+    !is_heredoc(original) && (one_line || !heredoc_opened_on_lines(cx, replaced))
 }
 
 /// Whether `open` + `content` + `close`, parsed alone, is one string literal with these delimiters
 /// and the interpolated code of `original`: text written back into it has not become code. See also
-/// `on_one_line`.
+/// `keeps_heredocs`.
 pub fn same_string_literal(cx: &Cx, original: &Node, open: &str, content: &str, close: &str) -> bool {
     let literal = format!("{open}{content}{close}");
     let mut buf = Vec::new();

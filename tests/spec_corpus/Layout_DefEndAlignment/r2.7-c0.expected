@@ -1,14 +1,16 @@
-==> offenses exit=1 416 <==
+==> offenses exit=1 518 <==
 000.rb:2:3: W: [Correctable] Layout/DefEndAlignment: `end` at 2, 2 is not aligned with `def` at 1, 0.
 001.rb:2:3: W: [Correctable] Layout/DefEndAlignment: `end` at 2, 2 is not aligned with `def` at 1, 0.
 007.rb:2:5: W: [Correctable] Layout/DefEndAlignment: `end` at 2, 4 is not aligned with `foo def` at 1, 0.
 008.rb:7:5: W: [Correctable] Layout/DefEndAlignment: `end` at 7, 4 is not aligned with `foo def` at 5, 0.
+012.rb:2:1: W: [Correctable] Layout/DefEndAlignment: `end` at 2, 0 is not aligned with `def` at 1, 9.
 
-==> autocorrect exit=0 408 <==
+==> autocorrect exit=0 508 <==
 000.rb:2:3: W: [Corrected] Layout/DefEndAlignment: `end` at 2, 2 is not aligned with `def` at 1, 0.
 001.rb:2:3: W: [Corrected] Layout/DefEndAlignment: `end` at 2, 2 is not aligned with `def` at 1, 0.
 007.rb:2:5: W: [Corrected] Layout/DefEndAlignment: `end` at 2, 4 is not aligned with `foo def` at 1, 0.
 008.rb:7:5: W: [Corrected] Layout/DefEndAlignment: `end` at 7, 4 is not aligned with `foo def` at 5, 0.
+012.rb:2:1: W: [Corrected] Layout/DefEndAlignment: `end` at 2, 0 is not aligned with `def` at 1, 9.
 
 ==> corrected/000.rb 13 <==
 def test
@@ -30,4 +32,8 @@ end
 foo def b
       b1
 end
+
+==> corrected/012.rb 31 <==
+foo(bar, def baz
+         end)
 

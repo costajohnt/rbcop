@@ -1,0 +1,17 @@
+==> .rubocop.yml 108 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.0
+
+==> 000.rb 120 <==
+def foo = if condition
+            do_z
+            do_x
+          else
+            do_z
+            do_y
+          end
+

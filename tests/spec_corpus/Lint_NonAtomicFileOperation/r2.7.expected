@@ -1,4 +1,4 @@
-==> offenses exit=1 5266 <==
+==> offenses exit=1 7010 <==
 000.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
 000.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
 001.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
@@ -31,26 +31,43 @@
 021.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exists?`.
 022.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exists?`.
 023.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-024.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
-024.rb:1:23: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-025.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
-025.rb:1:25: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `Dir.exist?`.
-026.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
-026.rb:1:17: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `Dir.exist?`.
-027.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
-027.rb:1:24: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+024.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+025.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+026.rb:1:14: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+027.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
+027.rb:1:23: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
 028.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
-028.rb:1:23: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+028.rb:1:25: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `Dir.exist?`.
 029.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
-029.rb:1:23: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-030.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-030.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
-031.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-031.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
-032.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-032.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+029.rb:1:17: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `Dir.exist?`.
+030.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+030.rb:1:24: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+031.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
+031.rb:1:23: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+032.rb:1:1: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.mkdir_p`.
+032.rb:1:23: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+033.rb:1:5: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+033.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+034.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+034.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+035.rb:1:5: W: Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+035.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+036.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+036.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+037.rb:1:5: W: Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+037.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+038.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+038.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+039.rb:1:5: W: Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+039.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+040.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+040.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+041.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+041.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+042.rb:1:1: W: [Correctable] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+042.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
 
-==> autocorrect exit=1 3287 <==
+==> autocorrect exit=1 4637 <==
 000.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
 001.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
 002.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
@@ -72,146 +89,168 @@
 021.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exists?`.
 022.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exists?`.
 023.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-024.rb:1:23: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-025.rb:1:25: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `Dir.exist?`.
-026.rb:1:17: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `Dir.exist?`.
-027.rb:1:24: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-028.rb:1:23: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-029.rb:1:23: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-030.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-031.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
-032.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+024.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+025.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+026.rb:1:14: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+027.rb:1:23: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+028.rb:1:25: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `Dir.exist?`.
+029.rb:1:17: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `Dir.exist?`.
+030.rb:1:24: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+031.rb:1:23: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+032.rb:1:23: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+033.rb:1:5: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+034.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+035.rb:1:5: W: Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+035.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+036.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+037.rb:1:5: W: Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+037.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+038.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+039.rb:1:5: W: Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+039.rb:2:3: W: Lint/NonAtomicFileOperation: Use atomic file operation method `FileUtils.rm_f`.
+040.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+041.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
+042.rb:1:1: W: [Corrected] Lint/NonAtomicFileOperation: Remove unnecessary existence check `FileTest.exist?`.
 
-==> corrected/000.rb 28 <==
+==> corrected/000.rb 27 <==
 
   FileUtils.mkdir_p(path)
 
-
-==> corrected/001.rb 29 <==
+==> corrected/001.rb 28 <==
 
   FileUtils.makedirs(path)
 
-
-==> corrected/002.rb 28 <==
+==> corrected/002.rb 27 <==
 
   FileUtils.mkdir_p(path)
 
-
-==> corrected/003.rb 27 <==
+==> corrected/003.rb 26 <==
 
   FileUtils.mkpath(path)
 
-
-==> corrected/004.rb 25 <==
-
-  FileUtils.rm_f(path)
-
-
-==> corrected/005.rb 25 <==
+==> corrected/004.rb 24 <==
 
   FileUtils.rm_f(path)
 
-
-==> corrected/006.rb 25 <==
-
-  FileUtils.rm_f(path)
-
-
-==> corrected/007.rb 25 <==
+==> corrected/005.rb 24 <==
 
   FileUtils.rm_f(path)
 
-
-==> corrected/008.rb 25 <==
-
-  FileUtils.rm_f(path)
-
-
-==> corrected/009.rb 25 <==
+==> corrected/006.rb 24 <==
 
   FileUtils.rm_f(path)
 
-
-==> corrected/010.rb 25 <==
+==> corrected/007.rb 24 <==
 
   FileUtils.rm_f(path)
 
+==> corrected/008.rb 24 <==
 
-==> corrected/011.rb 26 <==
+  FileUtils.rm_f(path)
+
+==> corrected/009.rb 24 <==
+
+  FileUtils.rm_f(path)
+
+==> corrected/010.rb 24 <==
+
+  FileUtils.rm_f(path)
+
+==> corrected/011.rb 25 <==
 
   FileUtils.rm_rf(path)
 
-
-==> corrected/012.rb 26 <==
-
-  FileUtils.rm_rf(path)
-
-
-==> corrected/013.rb 26 <==
+==> corrected/012.rb 25 <==
 
   FileUtils.rm_rf(path)
 
+==> corrected/013.rb 25 <==
 
-==> corrected/014.rb 25 <==
+  FileUtils.rm_rf(path)
+
+==> corrected/014.rb 24 <==
 
   FileUtils.rm_f(path)
 
-
-==> corrected/015.rb 26 <==
+==> corrected/015.rb 25 <==
 
   FileUtils.rm_rf(path)
 
-
-==> corrected/018.rb 42 <==
+==> corrected/018.rb 41 <==
 
   FileUtils.makedirs(path, force: true)
 
-
-==> corrected/021.rb 44 <==
+==> corrected/021.rb 43 <==
 
   FileUtils.makedirs(path, verbose: true)
 
-
-==> corrected/022.rb 29 <==
-
-  FileUtils.makedirs(path)
-
-
-==> corrected/023.rb 29 <==
+==> corrected/022.rb 28 <==
 
   FileUtils.makedirs(path)
 
+==> corrected/023.rb 28 <==
 
-==> corrected/024.rb 24 <==
+  FileUtils.makedirs(path)
+
+==> corrected/024.rb 26 <==
+ FileUtils.makedirs(path)
+
+==> corrected/025.rb 28 <==
+
+  FileUtils.makedirs(path)
+
+==> corrected/026.rb 45 <==
+do_something( FileUtils.makedirs(path), arg)
+
+==> corrected/027.rb 24 <==
 FileUtils.mkdir_p(path)
 
-==> corrected/025.rb 38 <==
+==> corrected/028.rb 38 <==
 FileUtils.mkdir_p(path, mode: 0o0755)
-
-==> corrected/026.rb 24 <==
-FileUtils.mkdir_p(path)
-
-==> corrected/027.rb 21 <==
-FileUtils.rm_f(path)
-
-==> corrected/028.rb 24 <==
-FileUtils.mkdir_p(path)
 
 ==> corrected/029.rb 24 <==
 FileUtils.mkdir_p(path)
 
-==> corrected/030.rb 25 <==
+==> corrected/030.rb 21 <==
+FileUtils.rm_f(path)
+
+==> corrected/031.rb 24 <==
+FileUtils.mkdir_p(path)
+
+==> corrected/032.rb 24 <==
+FileUtils.mkdir_p(path)
+
+==> corrected/033.rb 34 <==
+foo(
+  FileUtils.rm_f(path), bar)
+
+==> corrected/034.rb 35 <==
+
+  FileUtils.rm_f(path) # comment
+
+
+==> corrected/036.rb 49 <==
+
+  FileUtils.rm_f(path, <<~TEXT)
+    text
+  TEXT
+
+==> corrected/038.rb 69 <==
+
+  FileUtils.rm_f(path, <<~TEXT,
+    text
+  TEXT
+    verbose: false)
+
+==> corrected/040.rb 24 <==
 
   FileUtils.rm_f(path)
 
-
-==> corrected/031.rb 27 <==
-
-  ::FileUtils.rm_f(path)
-
-
-==> corrected/032.rb 27 <==
+==> corrected/041.rb 26 <==
 
   ::FileUtils.rm_f(path)
 
+==> corrected/042.rb 26 <==
+
+  ::FileUtils.rm_f(path)
 

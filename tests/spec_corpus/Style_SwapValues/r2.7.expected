@@ -1,4 +1,4 @@
-==> offenses exit=1 938 <==
+==> offenses exit=1 1251 <==
 000.rb:1:1: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `x, y = y, x`.
 001.rb:1:1: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `$x, $y = $y, $x`.
 002.rb:1:1: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `@x, @y = @y, @x`.
@@ -6,9 +6,12 @@
 004.rb:1:1: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `X, Y = Y, X`.
 005.rb:1:1: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `::X, Foo::Y = Foo::Y, ::X`.
 006.rb:1:1: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `@x, $y = $y, @x`.
-007.rb:1:1: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 3 and 4 with `x, y = y, x`.
+007.rb:1:10: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `x, y = y, x`.
+008.rb:2:3: C: [Correctable] Style/SwapValues: Replace this and assignments at lines 3 and 4 with `x, y = y, x`.
+009.rb:1:15: C: Style/SwapValues: Replace this and assignments at lines 4 and 5 with `x, y = y, x`.
+010.rb:1:1: C: Style/SwapValues: Replace this and assignments at lines 3 and 4 with `x, y = y, x`.
 
-==> autocorrect exit=0 922 <==
+==> autocorrect exit=1 1233 <==
 000.rb:1:1: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `x, y = y, x`.
 001.rb:1:1: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `$x, $y = $y, $x`.
 002.rb:1:1: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `@x, @y = @y, @x`.
@@ -16,7 +19,10 @@
 004.rb:1:1: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `X, Y = Y, X`.
 005.rb:1:1: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `::X, Foo::Y = Foo::Y, ::X`.
 006.rb:1:1: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `@x, $y = $y, @x`.
-007.rb:1:1: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 3 and 4 with `x, y = y, x`.
+007.rb:1:10: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 2 and 3 with `x, y = y, x`.
+008.rb:2:3: C: [Corrected] Style/SwapValues: Replace this and assignments at lines 3 and 4 with `x, y = y, x`.
+009.rb:1:15: C: Style/SwapValues: Replace this and assignments at lines 4 and 5 with `x, y = y, x`.
+010.rb:1:1: C: Style/SwapValues: Replace this and assignments at lines 3 and 4 with `x, y = y, x`.
 
 ==> corrected/000.rb 12 <==
 x, y = y, x
@@ -39,6 +45,11 @@ X, Y = Y, X
 ==> corrected/006.rb 16 <==
 @x, $y = $y, @x
 
-==> corrected/007.rb 12 <==
-x, y = y, x
+==> corrected/007.rb 30 <==
+prepare; x, y = y, x; publish
+
+==> corrected/008.rb 34 <==
+if ready
+  x, y = y, x # keep
+end
 

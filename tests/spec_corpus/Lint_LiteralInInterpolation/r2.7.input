@@ -464,751 +464,741 @@ AllCops:
 ==> 153.rb 45 <==
 "this is the #{%i[ s1   s2 ];%i[ s1   s2 ]}"
 
-==> 154.rb 30 <==
+==> 154.rb 26 <==
+"this is the #{%w["v1"]}"
+
+==> 155.rb 36 <==
+"this is the #{%w["v1"]} literally"
+
+==> 156.rb 40 <==
+"some #{%w["v1"]} with #{%w["v1"]} too"
+
+==> 157.rb 36 <==
+"this is #{%w["v1"]} with #{a} now"
+
+==> 158.rb 36 <==
+"this is #{a} with #{%w["v1"]} now"
+
+==> 159.rb 35 <==
+"this is the #{%w["v1"];%w["v1"]}"
+
+==> 160.rb 27 <==
+"this is the #{%w[#{v1}]}"
+
+==> 161.rb 37 <==
+"this is the #{%w[#{v1}]} literally"
+
+==> 162.rb 42 <==
+"some #{%w[#{v1}]} with #{%w[#{v1}]} too"
+
+==> 163.rb 37 <==
+"this is #{%w[#{v1}]} with #{a} now"
+
+==> 164.rb 37 <==
+"this is #{a} with #{%w[#{v1}]} now"
+
+==> 165.rb 37 <==
+"this is the #{%w[#{v1}];%w[#{v1}]}"
+
+==> 166.rb 26 <==
+"this is the #{%w[d\ e]}"
+
+==> 167.rb 36 <==
+"this is the #{%w[d\ e]} literally"
+
+==> 168.rb 40 <==
+"some #{%w[d\ e]} with #{%w[d\ e]} too"
+
+==> 169.rb 36 <==
+"this is #{%w[d\ e]} with #{a} now"
+
+==> 170.rb 36 <==
+"this is #{a} with #{%w[d\ e]} now"
+
+==> 171.rb 35 <==
+"this is the #{%w[d\ e];%w[d\ e]}"
+
+==> 172.rb 24 <==
+"this is the #{["\""]}"
+
+==> 173.rb 34 <==
+"this is the #{["\""]} literally"
+
+==> 174.rb 36 <==
+"some #{["\""]} with #{["\""]} too"
+
+==> 175.rb 34 <==
+"this is #{["\""]} with #{a} now"
+
+==> 176.rb 34 <==
+"this is #{a} with #{["\""]} now"
+
+==> 177.rb 31 <==
+"this is the #{["\""];["\""]}"
+
+==> 178.rb 28 <==
+"this is the #{["\#{v1}"]}"
+
+==> 179.rb 38 <==
+"this is the #{["\#{v1}"]} literally"
+
+==> 180.rb 44 <==
+"some #{["\#{v1}"]} with #{["\#{v1}"]} too"
+
+==> 181.rb 38 <==
+"this is #{["\#{v1}"]} with #{a} now"
+
+==> 182.rb 38 <==
+"this is #{a} with #{["\#{v1}"]} now"
+
+==> 183.rb 39 <==
+"this is the #{["\#{v1}"];["\#{v1}"]}"
+
+==> 184.rb 14 <==
+"#{%w[a\\b]}"
+
+==> 185.rb 14 <==
+"#{["a\\b"]}"
+
+==> 186.rb 30 <==
 "this is the #{{"a" => "b"}}"
 
-==> 155.rb 40 <==
+==> 187.rb 40 <==
 "this is the #{{"a" => "b"}} literally"
 
-==> 156.rb 48 <==
+==> 188.rb 48 <==
 "some #{{"a" => "b"}} with #{{"a" => "b"}} too"
 
-==> 157.rb 40 <==
+==> 189.rb 40 <==
 "this is #{{"a" => "b"}} with #{a} now"
 
-==> 158.rb 40 <==
+==> 190.rb 40 <==
 "this is #{a} with #{{"a" => "b"}} now"
 
-==> 159.rb 43 <==
+==> 191.rb 43 <==
 "this is the #{{"a" => "b"};{"a" => "b"}}"
 
-==> 160.rb 48 <==
+==> 192.rb 48 <==
 "this is the #{{ foo: 'bar', :fiz => "buzz" }}"
 
-==> 161.rb 58 <==
+==> 193.rb 58 <==
 "this is the #{{ foo: 'bar', :fiz => "buzz" }} literally"
 
-==> 162.rb 84 <==
+==> 194.rb 84 <==
 "some #{{ foo: 'bar', :fiz => "buzz" }} with #{{ foo: 'bar', :fiz => "buzz" }} too"
 
-==> 163.rb 58 <==
+==> 195.rb 58 <==
 "this is #{{ foo: 'bar', :fiz => "buzz" }} with #{a} now"
 
-==> 164.rb 58 <==
+==> 196.rb 58 <==
 "this is #{a} with #{{ foo: 'bar', :fiz => "buzz" }} now"
 
-==> 165.rb 79 <==
+==> 197.rb 79 <==
 "this is the #{{ foo: 'bar', :fiz => "buzz" };{ foo: 'bar', :fiz => "buzz" }}"
 
-==> 166.rb 42 <==
+==> 198.rb 42 <==
 "this is the #{{ foo: { fiz: 'buzz' } }}"
 
-==> 167.rb 52 <==
+==> 199.rb 52 <==
 "this is the #{{ foo: { fiz: 'buzz' } }} literally"
 
-==> 168.rb 72 <==
+==> 200.rb 72 <==
 "some #{{ foo: { fiz: 'buzz' } }} with #{{ foo: { fiz: 'buzz' } }} too"
 
-==> 169.rb 52 <==
+==> 201.rb 52 <==
 "this is #{{ foo: { fiz: 'buzz' } }} with #{a} now"
 
-==> 170.rb 52 <==
+==> 202.rb 52 <==
 "this is #{a} with #{{ foo: { fiz: 'buzz' } }} now"
 
-==> 171.rb 67 <==
+==> 203.rb 67 <==
 "this is the #{{ foo: { fiz: 'buzz' } };{ foo: { fiz: 'buzz' } }}"
 
-==> 172.rb 104 <==
+==> 204.rb 104 <==
 "this is the #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }}"
 
-==> 173.rb 114 <==
+==> 205.rb 114 <==
 "this is the #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} literally"
 
-==> 174.rb 196 <==
+==> 206.rb 196 <==
 "some #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} with #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} too"
 
-==> 175.rb 114 <==
+==> 207.rb 114 <==
 "this is #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} with #{a} now"
 
-==> 176.rb 114 <==
+==> 208.rb 114 <==
 "this is #{a} with #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} now"
 
-==> 177.rb 191 <==
+==> 209.rb 191 <==
 "this is the #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } };{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }}"
 
-==> 178.rb 61 <==
+==> 210.rb 61 <==
 "this is the #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }}"
 
-==> 179.rb 71 <==
+==> 211.rb 71 <==
 "this is the #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} literally"
 
-==> 180.rb 110 <==
+==> 212.rb 110 <==
 "some #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} with #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} too"
 
-==> 181.rb 71 <==
+==> 213.rb 71 <==
 "this is #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} with #{a} now"
 
-==> 182.rb 71 <==
+==> 214.rb 71 <==
 "this is #{a} with #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} now"
 
-==> 183.rb 105 <==
+==> 215.rb 105 <==
 "this is the #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } };{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }}"
 
-==> 184.rb 96 <==
+==> 216.rb 96 <==
 "this is the #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }}"
 
-==> 185.rb 106 <==
+==> 217.rb 106 <==
 "this is the #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }} literally"
 
-==> 186.rb 180 <==
+==> 218.rb 180 <==
 "some #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }} with #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }} too"
 
-==> 187.rb 106 <==
+==> 219.rb 106 <==
 "this is #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }} with #{a} now"
 
-==> 188.rb 106 <==
+==> 220.rb 106 <==
 "this is #{a} with #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }} now"
 
-==> 189.rb 175 <==
+==> 221.rb 175 <==
 "this is the #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } };{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }}"
 
-==> 190.rb 96 <==
+==> 222.rb 96 <==
 "this is the #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }}"
 
-==> 191.rb 106 <==
+==> 223.rb 106 <==
 "this is the #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }} literally"
 
-==> 192.rb 180 <==
+==> 224.rb 180 <==
 "some #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }} with #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }} too"
 
-==> 193.rb 106 <==
+==> 225.rb 106 <==
 "this is #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }} with #{a} now"
 
-==> 194.rb 106 <==
+==> 226.rb 106 <==
 "this is #{a} with #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }} now"
 
-==> 195.rb 175 <==
+==> 227.rb 175 <==
 "this is the #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } };{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }}"
 
-==> 196.rb 41 <==
+==> 228.rb 41 <==
 "this is the #{{ bool: { key: true } }}"
 
-==> 197.rb 51 <==
+==> 229.rb 51 <==
 "this is the #{{ bool: { key: true } }} literally"
 
-==> 198.rb 70 <==
+==> 230.rb 70 <==
 "some #{{ bool: { key: true } }} with #{{ bool: { key: true } }} too"
 
-==> 199.rb 51 <==
+==> 231.rb 51 <==
 "this is #{{ bool: { key: true } }} with #{a} now"
 
-==> 200.rb 51 <==
+==> 232.rb 51 <==
 "this is #{a} with #{{ bool: { key: true } }} now"
 
-==> 201.rb 65 <==
+==> 233.rb 65 <==
 "this is the #{{ bool: { key: true } };{ bool: { key: true } }}"
 
-==> 202.rb 42 <==
+==> 234.rb 42 <==
 "this is the #{{ bool: { key: false } }}"
 
-==> 203.rb 52 <==
+==> 235.rb 52 <==
 "this is the #{{ bool: { key: false } }} literally"
 
-==> 204.rb 72 <==
+==> 236.rb 72 <==
 "some #{{ bool: { key: false } }} with #{{ bool: { key: false } }} too"
 
-==> 205.rb 52 <==
+==> 237.rb 52 <==
 "this is #{{ bool: { key: false } }} with #{a} now"
 
-==> 206.rb 52 <==
+==> 238.rb 52 <==
 "this is #{a} with #{{ bool: { key: false } }} now"
 
-==> 207.rb 67 <==
+==> 239.rb 67 <==
 "this is the #{{ bool: { key: false } };{ bool: { key: false } }}"
 
-==> 208.rb 39 <==
+==> 240.rb 39 <==
 "this is the #{{ nil: { key: nil } }}"
 
-==> 209.rb 49 <==
+==> 241.rb 49 <==
 "this is the #{{ nil: { key: nil } }} literally"
 
-==> 210.rb 66 <==
+==> 242.rb 66 <==
 "some #{{ nil: { key: nil } }} with #{{ nil: { key: nil } }} too"
 
-==> 211.rb 49 <==
+==> 243.rb 49 <==
 "this is #{{ nil: { key: nil } }} with #{a} now"
 
-==> 212.rb 49 <==
+==> 244.rb 49 <==
 "this is #{a} with #{{ nil: { key: nil } }} now"
 
-==> 213.rb 61 <==
+==> 245.rb 61 <==
 "this is the #{{ nil: { key: nil } };{ nil: { key: nil } }}"
 
-==> 214.rb 46 <==
+==> 246.rb 46 <==
 "this is the #{{ symbol: { key: :symbol } }}"
 
-==> 215.rb 56 <==
+==> 247.rb 56 <==
 "this is the #{{ symbol: { key: :symbol } }} literally"
 
-==> 216.rb 80 <==
+==> 248.rb 80 <==
 "some #{{ symbol: { key: :symbol } }} with #{{ symbol: { key: :symbol } }} too"
 
-==> 217.rb 56 <==
+==> 249.rb 56 <==
 "this is #{{ symbol: { key: :symbol } }} with #{a} now"
 
-==> 218.rb 56 <==
+==> 250.rb 56 <==
 "this is #{a} with #{{ symbol: { key: :symbol } }} now"
 
-==> 219.rb 75 <==
+==> 251.rb 75 <==
 "this is the #{{ symbol: { key: :symbol } };{ symbol: { key: :symbol } }}"
 
-==> 220.rb 48 <==
+==> 252.rb 48 <==
 "this is the #{{ symbol: { key: :"symbol" } }}"
 
-==> 221.rb 58 <==
+==> 253.rb 58 <==
 "this is the #{{ symbol: { key: :"symbol" } }} literally"
 
-==> 222.rb 84 <==
+==> 254.rb 84 <==
 "some #{{ symbol: { key: :"symbol" } }} with #{{ symbol: { key: :"symbol" } }} too"
 
-==> 223.rb 58 <==
+==> 255.rb 58 <==
 "this is #{{ symbol: { key: :"symbol" } }} with #{a} now"
 
-==> 224.rb 58 <==
+==> 256.rb 58 <==
 "this is #{a} with #{{ symbol: { key: :"symbol" } }} now"
 
-==> 225.rb 79 <==
+==> 257.rb 79 <==
 "this is the #{{ symbol: { key: :"symbol" } };{ symbol: { key: :"symbol" } }}"
 
-==> 226.rb 37 <==
+==> 258.rb 37 <==
 "this is the #{{ :'foo-bar' => 1 }}"
 
-==> 227.rb 47 <==
+==> 259.rb 47 <==
 "this is the #{{ :'foo-bar' => 1 }} literally"
 
-==> 228.rb 62 <==
+==> 260.rb 62 <==
 "some #{{ :'foo-bar' => 1 }} with #{{ :'foo-bar' => 1 }} too"
 
-==> 229.rb 47 <==
+==> 261.rb 47 <==
 "this is #{{ :'foo-bar' => 1 }} with #{a} now"
 
-==> 230.rb 47 <==
+==> 262.rb 47 <==
 "this is #{a} with #{{ :'foo-bar' => 1 }} now"
 
-==> 231.rb 57 <==
+==> 263.rb 57 <==
 "this is the #{{ :'foo-bar' => 1 };{ :'foo-bar' => 1 }}"
 
-==> 232.rb 49 <==
+==> 264.rb 49 <==
 "this is the #{{ symbol: { key: :"foo-bar" } }}"
 
-==> 233.rb 59 <==
+==> 265.rb 59 <==
 "this is the #{{ symbol: { key: :"foo-bar" } }} literally"
 
-==> 234.rb 86 <==
+==> 266.rb 86 <==
 "some #{{ symbol: { key: :"foo-bar" } }} with #{{ symbol: { key: :"foo-bar" } }} too"
 
-==> 235.rb 59 <==
+==> 267.rb 59 <==
 "this is #{{ symbol: { key: :"foo-bar" } }} with #{a} now"
 
-==> 236.rb 59 <==
+==> 268.rb 59 <==
 "this is #{a} with #{{ symbol: { key: :"foo-bar" } }} now"
 
-==> 237.rb 81 <==
+==> 269.rb 81 <==
 "this is the #{{ symbol: { key: :"foo-bar" } };{ symbol: { key: :"foo-bar" } }}"
 
-==> 238.rb 78 <==
+==> 270.rb 78 <==
 "this is the #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }}"
 
-==> 239.rb 88 <==
+==> 271.rb 88 <==
 "this is the #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }} literally"
 
-==> 240.rb 144 <==
+==> 272.rb 144 <==
 "some #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }} with #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }} too"
 
-==> 241.rb 88 <==
+==> 273.rb 88 <==
 "this is #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }} with #{a} now"
 
-==> 242.rb 88 <==
+==> 274.rb 88 <==
 "this is #{a} with #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }} now"
 
-==> 243.rb 139 <==
+==> 275.rb 139 <==
 "this is the #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } };{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }}"
 
-==> 244.rb 78 <==
+==> 276.rb 78 <==
 "this is the #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }}"
 
-==> 245.rb 88 <==
+==> 277.rb 88 <==
 "this is the #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }} literally"
 
-==> 246.rb 144 <==
+==> 278.rb 144 <==
 "some #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }} with #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }} too"
 
-==> 247.rb 88 <==
+==> 279.rb 88 <==
 "this is #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }} with #{a} now"
 
-==> 248.rb 88 <==
+==> 280.rb 88 <==
 "this is #{a} with #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }} now"
 
-==> 249.rb 139 <==
+==> 281.rb 139 <==
 "this is the #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } };{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }}"
 
-==> 250.rb 90 <==
+==> 282.rb 90 <==
 "this is the #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }}"
 
-==> 251.rb 100 <==
+==> 283.rb 100 <==
 "this is the #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }} literally"
 
-==> 252.rb 168 <==
+==> 284.rb 168 <==
 "some #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }} with #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }} too"
 
-==> 253.rb 100 <==
+==> 285.rb 100 <==
 "this is #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }} with #{a} now"
 
-==> 254.rb 100 <==
+==> 286.rb 100 <==
 "this is #{a} with #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }} now"
 
-==> 255.rb 163 <==
+==> 287.rb 163 <==
 "this is the #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } };{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }}"
 
-==> 256.rb 86 <==
+==> 288.rb 86 <==
 "this is the #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }}"
 
-==> 257.rb 96 <==
+==> 289.rb 96 <==
 "this is the #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }} literally"
 
-==> 258.rb 160 <==
+==> 290.rb 160 <==
 "some #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }} with #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }} too"
 
-==> 259.rb 96 <==
+==> 291.rb 96 <==
 "this is #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }} with #{a} now"
 
-==> 260.rb 96 <==
+==> 292.rb 96 <==
 "this is #{a} with #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }} now"
 
-==> 261.rb 155 <==
+==> 293.rb 155 <==
 "this is the #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } };{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }}"
 
-==> 262.rb 42 <==
+==> 294.rb 42 <==
 "this is the #{{ range: { key: 1..2 } }}"
 
-==> 263.rb 52 <==
+==> 295.rb 52 <==
 "this is the #{{ range: { key: 1..2 } }} literally"
 
-==> 264.rb 72 <==
+==> 296.rb 72 <==
 "some #{{ range: { key: 1..2 } }} with #{{ range: { key: 1..2 } }} too"
 
-==> 265.rb 52 <==
+==> 297.rb 52 <==
 "this is #{{ range: { key: 1..2 } }} with #{a} now"
 
-==> 266.rb 52 <==
+==> 298.rb 52 <==
 "this is #{a} with #{{ range: { key: 1..2 } }} now"
 
-==> 267.rb 67 <==
+==> 299.rb 67 <==
 "this is the #{{ range: { key: 1..2 } };{ range: { key: 1..2 } }}"
 
-==> 268.rb 43 <==
+==> 300.rb 43 <==
 "this is the #{{ range: { key: 1...2 } }}"
 
-==> 269.rb 53 <==
+==> 301.rb 53 <==
 "this is the #{{ range: { key: 1...2 } }} literally"
 
-==> 270.rb 74 <==
+==> 302.rb 74 <==
 "some #{{ range: { key: 1...2 } }} with #{{ range: { key: 1...2 } }} too"
 
-==> 271.rb 53 <==
+==> 303.rb 53 <==
 "this is #{{ range: { key: 1...2 } }} with #{a} now"
 
-==> 272.rb 53 <==
+==> 304.rb 53 <==
 "this is #{a} with #{{ range: { key: 1...2 } }} now"
 
-==> 273.rb 69 <==
+==> 305.rb 69 <==
 "this is the #{{ range: { key: 1...2 } };{ range: { key: 1...2 } }}"
 
-==> 274.rb 42 <==
+==> 306.rb 42 <==
 "this is the #{{ array: { key: %w[] } }}"
 
-==> 275.rb 52 <==
+==> 307.rb 52 <==
 "this is the #{{ array: { key: %w[] } }} literally"
 
-==> 276.rb 72 <==
+==> 308.rb 72 <==
 "some #{{ array: { key: %w[] } }} with #{{ array: { key: %w[] } }} too"
 
-==> 277.rb 52 <==
+==> 309.rb 52 <==
 "this is #{{ array: { key: %w[] } }} with #{a} now"
 
-==> 278.rb 52 <==
+==> 310.rb 52 <==
 "this is #{a} with #{{ array: { key: %w[] } }} now"
 
-==> 279.rb 67 <==
+==> 311.rb 67 <==
 "this is the #{{ array: { key: %w[] } };{ array: { key: %w[] } }}"
 
-==> 280.rb 44 <==
+==> 312.rb 44 <==
 "this is the #{{ array: { key: %w[v1] } }}"
 
-==> 281.rb 54 <==
+==> 313.rb 54 <==
 "this is the #{{ array: { key: %w[v1] } }} literally"
 
-==> 282.rb 76 <==
+==> 314.rb 76 <==
 "some #{{ array: { key: %w[v1] } }} with #{{ array: { key: %w[v1] } }} too"
 
-==> 283.rb 54 <==
+==> 315.rb 54 <==
 "this is #{{ array: { key: %w[v1] } }} with #{a} now"
 
-==> 284.rb 54 <==
+==> 316.rb 54 <==
 "this is #{a} with #{{ array: { key: %w[v1] } }} now"
 
-==> 285.rb 71 <==
+==> 317.rb 71 <==
 "this is the #{{ array: { key: %w[v1] } };{ array: { key: %w[v1] } }}"
 
-==> 286.rb 47 <==
+==> 318.rb 47 <==
 "this is the #{{ array: { key: %w[v1 v2] } }}"
 
-==> 287.rb 57 <==
+==> 319.rb 57 <==
 "this is the #{{ array: { key: %w[v1 v2] } }} literally"
 
-==> 288.rb 82 <==
+==> 320.rb 82 <==
 "some #{{ array: { key: %w[v1 v2] } }} with #{{ array: { key: %w[v1 v2] } }} too"
 
-==> 289.rb 57 <==
+==> 321.rb 57 <==
 "this is #{{ array: { key: %w[v1 v2] } }} with #{a} now"
 
-==> 290.rb 57 <==
+==> 322.rb 57 <==
 "this is #{a} with #{{ array: { key: %w[v1 v2] } }} now"
 
-==> 291.rb 77 <==
+==> 323.rb 77 <==
 "this is the #{{ array: { key: %w[v1 v2] } };{ array: { key: %w[v1 v2] } }}"
 
-==> 292.rb 47 <==
+==> 324.rb 47 <==
 "this is the #{{ array: { key: %i[s1 s2] } }}"
 
-==> 293.rb 57 <==
+==> 325.rb 57 <==
 "this is the #{{ array: { key: %i[s1 s2] } }} literally"
 
-==> 294.rb 82 <==
+==> 326.rb 82 <==
 "some #{{ array: { key: %i[s1 s2] } }} with #{{ array: { key: %i[s1 s2] } }} too"
 
-==> 295.rb 57 <==
+==> 327.rb 57 <==
 "this is #{{ array: { key: %i[s1 s2] } }} with #{a} now"
 
-==> 296.rb 57 <==
+==> 328.rb 57 <==
 "this is #{a} with #{{ array: { key: %i[s1 s2] } }} now"
 
-==> 297.rb 77 <==
+==> 329.rb 77 <==
 "this is the #{{ array: { key: %i[s1 s2] } };{ array: { key: %i[s1 s2] } }}"
 
-==> 298.rb 47 <==
+==> 330.rb 47 <==
 "this is the #{{ array: { key: %I[s1 s2] } }}"
 
-==> 299.rb 57 <==
+==> 331.rb 57 <==
 "this is the #{{ array: { key: %I[s1 s2] } }} literally"
 
-==> 300.rb 82 <==
+==> 332.rb 82 <==
 "some #{{ array: { key: %I[s1 s2] } }} with #{{ array: { key: %I[s1 s2] } }} too"
 
-==> 301.rb 57 <==
+==> 333.rb 57 <==
 "this is #{{ array: { key: %I[s1 s2] } }} with #{a} now"
 
-==> 302.rb 57 <==
+==> 334.rb 57 <==
 "this is #{a} with #{{ array: { key: %I[s1 s2] } }} now"
 
-==> 303.rb 77 <==
+==> 335.rb 77 <==
 "this is the #{{ array: { key: %I[s1 s2] } };{ array: { key: %I[s1 s2] } }}"
 
-==> 304.rb 51 <==
+==> 336.rb 51 <==
 "this is the #{{ array: { key: %i[s1     s2] } }}"
 
-==> 305.rb 61 <==
+==> 337.rb 61 <==
 "this is the #{{ array: { key: %i[s1     s2] } }} literally"
 
-==> 306.rb 90 <==
+==> 338.rb 90 <==
 "some #{{ array: { key: %i[s1     s2] } }} with #{{ array: { key: %i[s1     s2] } }} too"
 
-==> 307.rb 61 <==
+==> 339.rb 61 <==
 "this is #{{ array: { key: %i[s1     s2] } }} with #{a} now"
 
-==> 308.rb 61 <==
+==> 340.rb 61 <==
 "this is #{a} with #{{ array: { key: %i[s1     s2] } }} now"
 
-==> 309.rb 85 <==
+==> 341.rb 85 <==
 "this is the #{{ array: { key: %i[s1     s2] } };{ array: { key: %i[s1     s2] } }}"
 
-==> 310.rb 51 <==
+==> 342.rb 51 <==
 "this is the #{{ array: { key: %i[ s1   s2 ] } }}"
 
-==> 311.rb 61 <==
+==> 343.rb 61 <==
 "this is the #{{ array: { key: %i[ s1   s2 ] } }} literally"
 
-==> 312.rb 90 <==
+==> 344.rb 90 <==
 "some #{{ array: { key: %i[ s1   s2 ] } }} with #{{ array: { key: %i[ s1   s2 ] } }} too"
 
-==> 313.rb 61 <==
+==> 345.rb 61 <==
 "this is #{{ array: { key: %i[ s1   s2 ] } }} with #{a} now"
 
-==> 314.rb 61 <==
+==> 346.rb 61 <==
 "this is #{a} with #{{ array: { key: %i[ s1   s2 ] } }} now"
 
-==> 315.rb 85 <==
+==> 347.rb 85 <==
 "this is the #{{ array: { key: %i[ s1   s2 ] } };{ array: { key: %i[ s1   s2 ] } }}"
 
-==> 316.rb 30 <==
+==> 348.rb 30 <==
 x = "#{ { foo: "\#{bar}" } }"
 
-==> 317.rb 30 <==
+==> 349.rb 30 <==
 x = "#{ { "\#{bar}" => 1 } }"
 
-==> 318.rb 28 <==
+==> 350.rb 28 <==
 x = "#{ { foo: "\\bar" } }"
 
-==> 319.rb 29 <==
+==> 351.rb 29 <==
 x = "#{ { foo: "\#@bar" } }"
 
-==> 320.rb 21 <==
+==> 352.rb 21 <==
 "this is the #{nil}"
 
-==> 321.rb 31 <==
+==> 353.rb 31 <==
 "this is the #{nil} literally"
 
-==> 322.rb 30 <==
+==> 354.rb 30 <==
 "some #{nil} with #{nil} too"
 
-==> 323.rb 31 <==
+==> 355.rb 31 <==
 "this is #{nil} with #{a} now"
 
-==> 324.rb 31 <==
+==> 356.rb 31 <==
 "this is #{a} with #{nil} now"
 
-==> 325.rb 25 <==
+==> 357.rb 25 <==
 "this is the #{nil;nil}"
 
-==> 326.rb 22 <==
+==> 358.rb 22 <==
 "this is the #{1..2}"
 
-==> 327.rb 32 <==
+==> 359.rb 32 <==
 "this is the #{1..2} literally"
 
-==> 328.rb 32 <==
+==> 360.rb 32 <==
 "some #{1..2} with #{1..2} too"
 
-==> 329.rb 32 <==
+==> 361.rb 32 <==
 "this is #{1..2} with #{a} now"
 
-==> 330.rb 32 <==
+==> 362.rb 32 <==
 "this is #{a} with #{1..2} now"
 
-==> 331.rb 27 <==
+==> 363.rb 27 <==
 "this is the #{1..2;1..2}"
 
-==> 332.rb 23 <==
+==> 364.rb 23 <==
 "this is the #{1...2}"
 
-==> 333.rb 33 <==
+==> 365.rb 33 <==
 "this is the #{1...2} literally"
 
-==> 334.rb 34 <==
+==> 366.rb 34 <==
 "some #{1...2} with #{1...2} too"
 
-==> 335.rb 33 <==
+==> 367.rb 33 <==
 "this is #{1...2} with #{a} now"
 
-==> 336.rb 33 <==
+==> 368.rb 33 <==
 "this is #{a} with #{1...2} now"
 
-==> 337.rb 29 <==
+==> 369.rb 29 <==
 "this is the #{1...2;1...2}"
 
-==> 338.rb 22 <==
-"this is the #{true}"
-
-==> 339.rb 32 <==
-"this is the #{true} literally"
-
-==> 340.rb 32 <==
-"some #{true} with #{true} too"
-
-==> 341.rb 32 <==
-"this is #{true} with #{a} now"
-
-==> 342.rb 32 <==
-"this is #{a} with #{true} now"
-
-==> 343.rb 27 <==
-"this is the #{true;true}"
-
-==> 344.rb 23 <==
-"this is the #{false}"
-
-==> 345.rb 33 <==
-"this is the #{false} literally"
-
-==> 346.rb 34 <==
-"some #{false} with #{false} too"
-
-==> 347.rb 33 <==
-"this is #{false} with #{a} now"
-
-==> 348.rb 33 <==
-"this is #{a} with #{false} now"
-
-==> 349.rb 29 <==
-"this is the #{false;false}"
-
-==> 350.rb 43 <==
-%W[#{"this interpolation"} is significant]
-
-==> 351.rb 25 <==
-%W[#{""} is significant]
-
-==> 352.rb 44 <==
-%W[#{:"this interpolation"} is significant]
-
-==> 353.rb 45 <==
-%W[#{["this interpolation"]} is significant]
-
-==> 354.rb 46 <==
-%W[#{[:"this interpolation"]} is significant]
-
-==> 355.rb 47 <==
-%W[this #{"interpolation"} is not significant]
-
-==> 356.rb 46 <==
-%W[this #{:interpolation} is not significant]
-
-==> 357.rb 49 <==
-%W[this #{["interpolation"]} is not significant]
-
-==> 358.rb 48 <==
-%W[this #{[:interpolation]} is not significant]
-
-==> 359.rb 43 <==
-%I[#{"this interpolation"} is significant]
-
-==> 360.rb 25 <==
-%I[#{""} is significant]
-
-==> 361.rb 44 <==
-%I[#{:"this interpolation"} is significant]
-
-==> 362.rb 45 <==
-%I[#{["this interpolation"]} is significant]
-
-==> 363.rb 46 <==
-%I[#{[:"this interpolation"]} is significant]
-
-==> 364.rb 47 <==
-%I[this #{"interpolation"} is not significant]
-
-==> 365.rb 46 <==
-%I[this #{:interpolation} is not significant]
-
-==> 366.rb 49 <==
-%I[this #{["interpolation"]} is not significant]
-
-==> 367.rb 48 <==
-%I[this #{[:interpolation]} is not significant]
-
-==> 368.rb 26 <==
-"this is #{"#{1}"} silly"
-
-==> 369.rb 31 <==
-%("this is #{__FILE__} silly")
-
-==> 370.rb 31 <==
-"this is the #{__FILE__} #{1}"
+==> 370.rb 21 <==
+"this is the #{..2}"
 
 ==> 371.rb 31 <==
-%("this is #{__LINE__} silly")
+"this is the #{..2} literally"
 
-==> 372.rb 31 <==
-"this is the #{__LINE__} #{1}"
+==> 372.rb 30 <==
+"some #{..2} with #{..2} too"
 
-==> 373.rb 30 <==
-%("this is #{__END__} silly")
+==> 373.rb 31 <==
+"this is #{..2} with #{a} now"
 
-==> 374.rb 30 <==
-"this is the #{__END__} #{1}"
+==> 374.rb 31 <==
+"this is #{a} with #{..2} now"
 
-==> 375.rb 35 <==
-%("this is #{__ENCODING__} silly")
+==> 375.rb 25 <==
+"this is the #{..2;..2}"
 
-==> 376.rb 35 <==
-"this is the #{__ENCODING__} #{1}"
+==> 376.rb 21 <==
+"this is the #{1..}"
 
-==> 377.rb 23 <==
-"this is the #{'foo'}"
+==> 377.rb 31 <==
+"this is the #{1..} literally"
 
-==> 378.rb 23 <==
-"this is the #{"foo"}"
+==> 378.rb 30 <==
+"some #{1..} with #{1..} too"
 
-==> 379.rb 23 <==
-"this is #{'"'} silly"
+==> 379.rb 31 <==
+"this is #{1..} with #{a} now"
 
-==> 380.rb 24 <==
-"this is #{"\""} silly"
+==> 380.rb 31 <==
+"this is #{a} with #{1..} now"
 
-==> 381.rb 27 <==
-"this is #{"\#{1}"} silly"
+==> 381.rb 25 <==
+"this is the #{1..;1..}"
 
-==> 382.rb 19 <==
-/^(#{'#'}{1,6})\s/
+==> 382.rb 24 <==
+"this is the #{1.5...}"
 
-==> 383.rb 13 <==
-"#{'#'}@foo"
+==> 383.rb 34 <==
+"this is the #{1.5...} literally"
 
-==> 384.rb 14 <==
-"##{'{'}foo}"
+==> 384.rb 36 <==
+"some #{1.5...} with #{1.5...} too"
 
-==> 385.rb 14 <==
-"##{''}{foo}"
+==> 385.rb 34 <==
+"this is #{1.5...} with #{a} now"
 
-==> 386.rb 14 <==
-"##{nil}@foo"
+==> 386.rb 34 <==
+"this is #{a} with #{1.5...} now"
 
-==> 387.rb 13 <==
-/##{nil}{2}/
+==> 387.rb 31 <==
+"this is the #{1.5...;1.5...}"
 
-==> 388.rb 15 <==
-"\##{''}{foo}"
+==> 388.rb 22 <==
+"this is the #{true}"
 
-==> 389.rb 19 <==
-"#{'#'}#{'{'}foo}"
+==> 389.rb 32 <==
+"this is the #{true} literally"
 
-==> 390.rb 19 <==
-"#{'#'}#{''}{foo}"
+==> 390.rb 32 <==
+"some #{true} with #{true} too"
 
-==> 391.rb 11 <==
-"#{1}#{2}"
+==> 391.rb 32 <==
+"this is #{true} with #{a} now"
 
-==> 392.rb 91 <==
-x = "ABC".gsub(/(A)(B)(C)/, "D#{'\2'}F")
-"this is #{'\n'} silly"
-"this is #{%q(\n)} silly"
+==> 392.rb 32 <==
+"this is #{a} with #{true} now"
 
-==> 393.rb 75 <==
-"this is #{"\n"} silly"
-"this is #{%(\n)} silly"
-"this is #{%Q(\n)} silly"
+==> 393.rb 27 <==
+"this is the #{true;true}"
 
-==> 394.rb 68 <==
-<<~HERE
-  Line with explicit space literal at the end. #{'  '}
-HERE
+==> 394.rb 23 <==
+"this is the #{false}"
 
-==> 395.rb 69 <==
-<<~HERE
-  Line with explicit space literal at the end. #{ ' ' }
-HERE
+==> 395.rb 33 <==
+"this is the #{false} literally"
 
-==> 396.rb 81 <==
-<<~HERE
-  Line with explicit ideographic space literal at the end. #{'　'}
-HERE
+==> 396.rb 34 <==
+"some #{false} with #{false} too"
 
-==> 397.rb 21 <==
-:"this is the #{42}"
+==> 397.rb 33 <==
+"this is #{false} with #{a} now"
 
-==> 398.rb 20 <==
-`this is the #{42}`
+==> 398.rb 33 <==
+"this is #{a} with #{false} now"
 
-==> 399.rb 20 <==
-/this is the #{42}/
+==> 399.rb 29 <==
+"this is the #{false;false}"
 

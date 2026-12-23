@@ -102,30 +102,72 @@ false? (foo rescue bar)
 ==> 031.rb 20 <==
 false? (foo if bar)
 
-==> 032.rb 37 <==
+==> 032.rb 20 <==
+obj.do_something ()
+
+==> 033.rb 36 <==
+obj.do_something (foo { bar; baz })
+
+==> 034.rb 37 <==
 obj.do_something (x = foo.bar 'baz')
 
-==> 033.rb 35 <==
+==> 035.rb 35 <==
 obj.do_something (x ||= foo 'baz')
 
-==> 034.rb 35 <==
+==> 036.rb 35 <==
 obj.do_something (x.y = foo 'baz')
 
-==> 035.rb 37 <==
+==> 037.rb 37 <==
 obj.do_something (x = y = foo 'baz')
 
-==> 036.rb 40 <==
+==> 038.rb 40 <==
 obj.do_something (x = foo 'baz' do end)
 
-==> 037.rb 30 <==
+==> 039.rb 36 <==
+obj.do_something (foo 'baz' do end)
+
+==> 040.rb 40 <==
+obj.do_something (foo 'baz' do end.bar)
+
+==> 041.rb 44 <==
+obj.do_something (x = foo 'baz' do end.bar)
+
+==> 042.rb 34 <==
+obj.do_something (foo('baz') { })
+
+==> 043.rb 37 <==
+obj.do_something (foo('baz') do end)
+
+==> 044.rb 31 <==
+obj.do_something (a, b = 1, 2)
+
+==> 045.rb 28 <==
+obj.do_something (*a = foo)
+
+==> 046.rb 28 <==
+obj.do_something (x = 1, 2)
+
+==> 047.rb 28 <==
+obj.do_something (x = *foo)
+
+==> 048.rb 30 <==
+obj.do_something (x.y = 1, 2)
+
+==> 049.rb 31 <==
+obj.do_something (x[0] = 1, 2)
+
+==> 050.rb 30 <==
+obj.do_something (x = [1, 2])
+
+==> 051.rb 30 <==
 obj.do_something (!foo 'baz')
 
-==> 038.rb 34 <==
+==> 052.rb 34 <==
 obj.do_something (x = foo('baz'))
 
-==> 039.rb 33 <==
+==> 053.rb 33 <==
 obj.do_something (x = foo + bar)
 
-==> 040.rb 20 <==
+==> 054.rb 20 <==
 false? (foo && bar)
 

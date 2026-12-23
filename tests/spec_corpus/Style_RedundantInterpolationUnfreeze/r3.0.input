@@ -27,63 +27,66 @@ String.new(
 "#{foo # comment
 } bar".dup
 
-==> 005.rb 35 <==
+==> 005.rb 27 <==
+::String.new("#{foo} bar")
+
+==> 006.rb 35 <==
 String.new("#{foo} bar") # comment
 
-==> 006.rb 16 <==
+==> 007.rb 16 <==
 "#{foo} bar".+@
 
-==> 007.rb 17 <==
+==> 008.rb 17 <==
 "#{foo} bar".dup
 
-==> 008.rb 36 <==
+==> 009.rb 36 <==
 foo(+<<~MSG)
   foo #{bar}
   baz
 MSG
 
-==> 009.rb 9 <==
+==> 010.rb 9 <==
 +"#$var"
 
-==> 010.rb 9 <==
+==> 011.rb 9 <==
 +"#@var"
 
-==> 011.rb 10 <==
+==> 012.rb 10 <==
 +"#@@var"
 
-==> 012.rb 39 <==
+==> 013.rb 39 <==
 foo(<<~MSG.dup)
   foo #{bar}
   baz
 MSG
 
-==> 013.rb 19 <==
+==> 014.rb 19 <==
 String.new("#{1}")
 
-==> 014.rb 43 <==
+==> 015.rb 43 <==
 +"#{String.new("#{foo}")} #{"#{bar}".dup}"
 
-==> 015.rb 38 <==
+==> 016.rb 38 <==
 foo(+<<~'MSG')
   foo #{bar}
   baz
 MSG
 
-==> 016.rb 10 <==
+==> 017.rb 10 <==
 "foo".dup
 
-==> 017.rb 10 <==
+==> 018.rb 10 <==
 local.dup
 
-==> 018.rb 22 <==
+==> 019.rb 22 <==
 "#{foo} bar".dup(baz)
 
-==> 019.rb 13 <==
+==> 020.rb 13 <==
 +'foo' 'bar'
 
-==> 020.rb 4 <==
+==> 021.rb 4 <==
 dup
 
-==> 021.rb 49 <==
+==> 022.rb 49 <==
 String.new("#{1}", encoding: Encoding::US_ASCII)
 

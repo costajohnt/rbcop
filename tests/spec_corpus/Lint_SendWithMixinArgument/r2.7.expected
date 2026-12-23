@@ -1,34 +1,48 @@
-==> offenses exit=1 1561 <==
+==> offenses exit=1 2334 <==
 000.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
 001.rb:2:3: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
 002.rb:2:8: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
 003.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `send(:prepend, Bar)`.
 004.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `extend Bar` instead of `send(:extend, Bar)`.
-005.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send('include', Bar)`.
-006.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `send('prepend', Bar)`.
-007.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `extend Bar` instead of `send('extend', Bar)`.
-008.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `public_send(:include, Bar)`.
-009.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `public_send(:prepend, Bar)`.
-010.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `extend Bar` instead of `__send__(:extend, Bar)`.
-011.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `__send__(:include, Bar)`.
-016.rb:1:8: W: [Correctable] Lint/SendWithMixinArgument: Use `include B::Bar` instead of `send(:include, B::Bar)`.
-017.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar, Baz` instead of `send(:include, Bar, Baz)`.
+005.rb:1:6: W: [Correctable] Lint/SendWithMixinArgument: Use `extend Bar` instead of `send(:extend, Bar)`.
+005.rb:2:9: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar, Qux` instead of `send(:include, Bar, Qux)`.
+006.rb:1:16: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+007.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+008.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+009.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+010.rb:1:12: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+011.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send('include', Bar)`.
+012.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `send('prepend', Bar)`.
+013.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `extend Bar` instead of `send('extend', Bar)`.
+014.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `public_send(:include, Bar)`.
+015.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `public_send(:prepend, Bar)`.
+016.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `extend Bar` instead of `__send__(:extend, Bar)`.
+017.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `__send__(:include, Bar)`.
+022.rb:1:8: W: [Correctable] Lint/SendWithMixinArgument: Use `include B::Bar` instead of `send(:include, B::Bar)`.
+023.rb:1:5: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar, Baz` instead of `send(:include, Bar, Baz)`.
 
-==> autocorrect exit=0 1533 <==
+==> autocorrect exit=0 2292 <==
 000.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
 001.rb:2:3: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
 002.rb:2:8: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
 003.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `send(:prepend, Bar)`.
 004.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `extend Bar` instead of `send(:extend, Bar)`.
-005.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send('include', Bar)`.
-006.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `send('prepend', Bar)`.
-007.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `extend Bar` instead of `send('extend', Bar)`.
-008.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `public_send(:include, Bar)`.
-009.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `public_send(:prepend, Bar)`.
-010.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `extend Bar` instead of `__send__(:extend, Bar)`.
-011.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `__send__(:include, Bar)`.
-016.rb:1:8: W: [Corrected] Lint/SendWithMixinArgument: Use `include B::Bar` instead of `send(:include, B::Bar)`.
-017.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar, Baz` instead of `send(:include, Bar, Baz)`.
+005.rb:1:6: W: [Corrected] Lint/SendWithMixinArgument: Use `extend Bar` instead of `send(:extend, Bar)`.
+005.rb:2:9: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar, Qux` instead of `send(:include, Bar, Qux)`.
+006.rb:1:16: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+007.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+008.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+009.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+010.rb:1:12: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+011.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send('include', Bar)`.
+012.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `send('prepend', Bar)`.
+013.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `extend Bar` instead of `send('extend', Bar)`.
+014.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `public_send(:include, Bar)`.
+015.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `prepend Bar` instead of `public_send(:prepend, Bar)`.
+016.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `extend Bar` instead of `__send__(:extend, Bar)`.
+017.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `__send__(:include, Bar)`.
+022.rb:1:8: W: [Corrected] Lint/SendWithMixinArgument: Use `include B::Bar` instead of `send(:include, B::Bar)`.
+023.rb:1:5: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar, Baz` instead of `send(:include, Bar, Baz)`.
 
 ==> corrected/000.rb 16 <==
 Foo.include Bar
@@ -49,30 +63,49 @@ Foo.prepend Bar
 ==> corrected/004.rb 15 <==
 Foo.extend Bar
 
-==> corrected/005.rb 16 <==
-Foo.include Bar
+==> corrected/005.rb 48 <==
+[Foo.extend(Bar)]
+baz(Foo.include(Bar, Qux), 1)
 
-==> corrected/006.rb 16 <==
-Foo.prepend Bar
+==> corrected/006.rb 34 <==
+x = cond ? Foo.include(Bar) : nil
 
-==> corrected/007.rb 15 <==
-Foo.extend Bar
+==> corrected/007.rb 24 <==
+Foo.include(Bar).tap {}
 
-==> corrected/008.rb 16 <==
-Foo.include Bar
+==> corrected/008.rb 20 <==
+Foo.include(Bar) {}
 
-==> corrected/009.rb 16 <==
-Foo.prepend Bar
+==> corrected/009.rb 24 <==
+Foo.include Bar if cond
 
-==> corrected/010.rb 15 <==
-Foo.extend Bar
+==> corrected/010.rb 24 <==
+bar if Foo.include(Bar)
 
 ==> corrected/011.rb 16 <==
 Foo.include Bar
 
-==> corrected/016.rb 22 <==
+==> corrected/012.rb 16 <==
+Foo.prepend Bar
+
+==> corrected/013.rb 15 <==
+Foo.extend Bar
+
+==> corrected/014.rb 16 <==
+Foo.include Bar
+
+==> corrected/015.rb 16 <==
+Foo.prepend Bar
+
+==> corrected/016.rb 15 <==
+Foo.extend Bar
+
+==> corrected/017.rb 16 <==
+Foo.include Bar
+
+==> corrected/022.rb 22 <==
 A::Foo.include B::Bar
 
-==> corrected/017.rb 21 <==
+==> corrected/023.rb 21 <==
 Foo.include Bar, Baz
 

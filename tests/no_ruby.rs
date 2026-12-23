@@ -26,7 +26,7 @@ fn project(name: &str, config: &str) -> PathBuf {
         fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
     }
     fs::write(dir.join("Gemfile"), "").unwrap();
-    fs::write(dir.join("Gemfile.lock"), "GEM\n  specs:\n    rubocop (1.92.2)\n").unwrap();
+    fs::write(dir.join("Gemfile.lock"), "GEM\n  specs:\n    rubocop (1.93.0)\n").unwrap();
     fs::write(dir.join("no_foo.rb"), COP).unwrap();
     fs::write(dir.join(".rubocop.yml"), config).unwrap();
     fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1\n").unwrap();

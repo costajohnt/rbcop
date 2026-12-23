@@ -1,4 +1,4 @@
-==> offenses exit=1 1806 <==
+==> offenses exit=1 2294 <==
 000.rb:3:23: C: [Correctable] Naming/RescuedExceptionsVariableName: Use `e` instead of `exc`.
 001.rb:3:23: C: [Correctable] Naming/RescuedExceptionsVariableName: Use `_e` instead of `_exc`.
 002.rb:3:23: C: [Correctable] Naming/RescuedExceptionsVariableName: Use `e` instead of `exc`.
@@ -18,8 +18,14 @@
 027.rb:5:26: C: [Correctable] Naming/RescuedExceptionsVariableName: Use `e` instead of `exc`.
 028.rb:2:25: C: [Correctable] Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
 029.rb:3:25: C: [Correctable] Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+030.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+031.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+032.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+033.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+034.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+035.rb:3:25: C: [Correctable] Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
 
-==> autocorrect exit=0 1768 <==
+==> autocorrect exit=1 2254 <==
 000.rb:3:23: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `exc`.
 001.rb:3:23: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `_e` instead of `_exc`.
 002.rb:3:23: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `exc`.
@@ -39,6 +45,12 @@
 027.rb:5:26: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `exc`.
 028.rb:2:25: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
 029.rb:3:25: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+030.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+031.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+032.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+033.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+034.rb:3:25: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
+035.rb:3:25: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `e1`.
 
 ==> corrected/000.rb 63 <==
 begin
@@ -170,4 +182,10 @@ begin
 rescue StandardError => e
 end
 foo(e)
+
+==> corrected/035.rb 57 <==
+begin
+  something
+rescue StandardError => e
+end::Foo = e
 

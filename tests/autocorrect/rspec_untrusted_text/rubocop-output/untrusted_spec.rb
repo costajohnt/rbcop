@@ -22,8 +22,8 @@ RSpec.describe User do
     expect { run }.to change { User.count }
     expect { run }.to change { User.count; system('x') }
     expect(name).to include('abc')
-    expect(name).to include('a\b')
-    expect(name).to include("it's #{x}")
+    expect(name).to include("a\\b")
+    expect(name).to include("it's \#{x}")
   end
 
   it 'stubs' do
@@ -35,7 +35,7 @@ RSpec.describe User do
   end
 
   it_behaves_like 'plain'
-  it_behaves_like 'it's'
+  it_behaves_like "it's"
 
   it 'doubles' do
     instance_double(Foo)

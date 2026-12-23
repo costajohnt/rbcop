@@ -51,14 +51,40 @@ describe MyClass do
   end
 end
 
-==> 006/source_code.rb 36 <==
+==> 006/006_spec.rb 196 <==
+describe MyMailer do
+  let(:mailer_class) { Class.new(ApplicationMailer) }
+
+  before do
+    mailer_class.class_eval do
+      def welcome
+        mail(from: @signature)
+      end
+    end
+  end
+end
+
+==> 007/007_spec.rb 167 <==
+describe MyConcern do
+  let(:concern) { Module.new }
+
+  before do
+    concern.module_eval do
+      def call
+        @context.fetch(:value)
+      end
+    end
+  end
+end
+
+==> 008/source_code.rb 36 <==
 feature do
   @foo = bar
 
   @foo
 end
 
-==> 007/007_spec.rb 230 <==
+==> 009/009_spec.rb 230 <==
 describe MyClass do
   matcher :have_color do
     match do |object|
@@ -72,7 +98,7 @@ describe MyClass do
   end
 end
 
-==> 008/008_spec.rb 206 <==
+==> 010/010_spec.rb 206 <==
 describe MyClass do
   matcher :have_color do
     match do |object|
@@ -84,7 +110,7 @@ describe MyClass do
   it { expect(color: 1).to @matcher }
 end
 
-==> 009/009_spec.rb 229 <==
+==> 011/011_spec.rb 229 <==
 describe MyClass do
   RSpec::Matchers.define :be_bigger_than do |first|
     match do |actual|

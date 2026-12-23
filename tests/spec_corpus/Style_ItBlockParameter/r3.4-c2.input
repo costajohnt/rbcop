@@ -65,40 +65,43 @@ block { |arg| other { _1 + arg } }
 ==> 014.rb 34 <==
 block { |arg| do_something(arg) }
 
-==> 015.rb 41 <==
+==> 015.rb 48 <==
+block { |arg| do_something(arg:, key: {arg:}) }
+
+==> 016.rb 41 <==
 block do |arg|
   foo(arg)
   bar(arg)
 end
 
-==> 016.rb 27 <==
+==> 017.rb 27 <==
 block { do_something(it) }
 
-==> 017.rb 31 <==
+==> 018.rb 31 <==
 block { do_something(_1, _2) }
 
-==> 018.rb 27 <==
+==> 019.rb 27 <==
 block { do_something(_2) }
 
-==> 019.rb 44 <==
+==> 020.rb 44 <==
 block { |foo, bar| do_something(foo, bar) }
 
-==> 020.rb 17 <==
+==> 021.rb 17 <==
 block do |_|
 end
 
-==> 021.rb 44 <==
+==> 022.rb 44 <==
 block { |arg| arg = arg.do_something; arg }
 
-==> 022.rb 30 <==
+==> 023.rb 30 <==
 block { |arg| arg += 1; arg }
 
-==> 023.rb 42 <==
+==> 024.rb 42 <==
 block { |arg| /(?<arg>foo)/ =~ arg; arg }
 
-==> 024.rb 39 <==
+==> 025.rb 39 <==
 block { |arg| arg => {key: arg}; arg }
 
-==> 025.rb 48 <==
+==> 026.rb 48 <==
 block { |arg| other = arg.do_something; other }
 

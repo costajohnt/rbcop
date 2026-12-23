@@ -6,8 +6,7 @@ RSpec.describe User do
      " now" do
   end
 
-  it 'should\
- be continued' do
+  it 'is continued' do
   end
 
   it 'has space' do
@@ -23,8 +22,8 @@ RSpec.describe User do
     expect { run }.to change { User.count }
     expect { run }.to change(User, :"count; system('x')")
     expect(name).to include('abc')
-    expect(name).to match(/a\\b/)
-    expect(name).to match(/it's \#{x}/)
+    expect(name).to include("a\\b")
+    expect(name).to include("it's \#{x}")
   end
 
   it 'stubs' do
@@ -37,7 +36,7 @@ RSpec.describe User do
   end
 
   it_behaves_like 'plain'
-  it_behaves_like :"it's"
+  it_behaves_like "it's"
 
   it 'doubles' do
     instance_double(Foo)

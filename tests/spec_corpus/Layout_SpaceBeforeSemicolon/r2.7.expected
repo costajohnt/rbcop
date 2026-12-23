@@ -1,12 +1,16 @@
-==> offenses exit=1 264 <==
+==> offenses exit=1 440 <==
 000.rb:1:6: C: [Correctable] Layout/SpaceBeforeSemicolon: Space found before semicolon.
 002.rb:1:6: C: [Correctable] Layout/SpaceBeforeSemicolon: Space found before semicolon.
-007.rb:1:7: C: [Correctable] Layout/SpaceBeforeSemicolon: Space found before semicolon.
+007.rb:1:2: C: [Correctable] Layout/SpaceBeforeSemicolon: Space found before semicolon.
+008.rb:1:2: C: [Correctable] Layout/SpaceBeforeSemicolon: Space found before semicolon.
+009.rb:1:7: C: [Correctable] Layout/SpaceBeforeSemicolon: Space found before semicolon.
 
-==> autocorrect exit=0 258 <==
+==> autocorrect exit=0 430 <==
 000.rb:1:6: C: [Corrected] Layout/SpaceBeforeSemicolon: Space found before semicolon.
 002.rb:1:6: C: [Corrected] Layout/SpaceBeforeSemicolon: Space found before semicolon.
-007.rb:1:7: C: [Corrected] Layout/SpaceBeforeSemicolon: Space found before semicolon.
+007.rb:1:2: C: [Corrected] Layout/SpaceBeforeSemicolon: Space found before semicolon.
+008.rb:1:2: C: [Corrected] Layout/SpaceBeforeSemicolon: Space found before semicolon.
+009.rb:1:7: C: [Corrected] Layout/SpaceBeforeSemicolon: Space found before semicolon.
 
 ==> corrected/000.rb 13 <==
 x = 1; y = 2
@@ -14,7 +18,12 @@ x = 1; y = 2
 ==> corrected/002.rb 13 <==
 x = 1; y = 2
 
-==> corrected/007.rb 25 <==
+==> corrected/007.rb 4 <==
+(; )
+==> corrected/008.rb 5 <==
+(; )
+
+==> corrected/009.rb 25 <==
 <<~STR; x = 1
   text
 STR

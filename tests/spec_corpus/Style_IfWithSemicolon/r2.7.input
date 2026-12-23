@@ -30,132 +30,161 @@ x = if !foo a; run else dont end
 ==> 005.rb 36 <==
 if cond; !foo a else !bar.baz b end
 
-==> 006.rb 34 <==
+==> 006.rb 131 <==
+if cond; x = foo a else @y ||= bar b end
+if cond; x += foo a else Y = z = bar b end
+if cond; obj.x = foo a else obj[k] = bar b end
+
+==> 007.rb 56 <==
+if cond; x = foo a do end else y = bar a rescue nil end
+
+==> 008.rb 68 <==
+if cond; x = 1, 2 else y = *a end
+if cond; obj.x = 1, *a else y end
+
+==> 009.rb 39 <==
+if cond; x = foo(a) else y ||= bar end
+
+==> 010.rb 131 <==
+if cond; x = a || b else y = a ? b : c end
+if cond; x = a == b else y = a rescue b end
+if cond; x = defined? a else y = [1, 2] end
+
+==> 011.rb 34 <==
 if !foo(a); !bar[b] else dont end
 
-==> 007.rb 96 <==
+==> 012.rb 96 <==
 if cond; begin foo end while bar else baz end
 x = if cond; foo else begin bar end until baz end
 
-==> 008.rb 65 <==
+==> 013.rb 65 <==
 x = if cond; foo else bar end.baz
 x = !if cond; foo else bar end
 
-==> 009.rb 73 <==
+==> 014.rb 73 <==
 x = if cond; foo else bar end || baz
 x = foo + if cond; bar else baz end
 
-==> 010.rb 97 <==
+==> 015.rb 97 <==
 foo(if cond; bar else baz end)
 foo[if cond; bar else baz end]
 x = not(if cond; bar else baz end)
 
-==> 011.rb 23 <==
+==> 016.rb 23 <==
 if cond; else dont end
 
-==> 012.rb 17 <==
+==> 017.rb 17 <==
 if cond; run end
 
-==> 013.rb 30 <==
+==> 018.rb 30 <==
 if cond;do_something(arg) end
 
-==> 014.rb 15 <==
+==> 019.rb 15 <==
 if cond;[] end
 
-==> 015.rb 29 <==
+==> 020.rb 29 <==
 if cond;do_something arg end
 
-==> 016.rb 34 <==
+==> 021.rb 34 <==
 if cond;obj&.do_something arg end
 
-==> 017.rb 41 <==
+==> 022.rb 41 <==
 if cond;foo foo_arg else bar bar_arg end
 
-==> 018.rb 51 <==
+==> 023.rb 51 <==
 if cond;foo obj&.foo_arg else bar obj&.bar_arg end
 
-==> 019.rb 31 <==
+==> 024.rb 31 <==
 if cond;do_something - arg end
 
-==> 020.rb 31 <==
+==> 025.rb 31 <==
 if cond; foo[key] else bar end
 
-==> 021.rb 39 <==
+==> 026.rb 39 <==
 if cond; foo[key] = value else bar end
 
-==> 022.rb 36 <==
+==> 027.rb 38 <==
+if cond; foo.bar = value else baz end
+
+==> 028.rb 39 <==
+if cond; baz else foo&.bar = value end
+
+==> 029.rb 49 <==
+if cond; foo.bar = value rescue nil else baz end
+
+==> 030.rb 36 <==
 if cond; foo else bar'arg'; baz end
 
-==> 023.rb 41 <==
+==> 031.rb 41 <==
 class Hash
 end if RUBY_VERSION < "1.8.7"
 
-==> 024.rb 26 <==
+==> 032.rb 26 <==
 if cond; elsif cond2; end
 
-==> 025.rb 35 <==
+==> 033.rb 35 <==
 if cond; run elsif cond2; run2 end
 
-==> 026.rb 63 <==
+==> 034.rb 63 <==
 if cond; run elsif cond2; run2 elsif cond3; run3 else dont end
 
-==> 027.rb 45 <==
+==> 035.rb 45 <==
 if cond; run elsif cond2; run2 else dont end
 
-==> 028.rb 38 <==
+==> 036.rb 38 <==
 if cond; run
   if cond; run
   end
 end
 
-==> 029.rb 44 <==
+==> 037.rb 44 <==
 if foo?; bar { if qux?; quux else end } end
 
-==> 030.rb 53 <==
+==> 038.rb 53 <==
 if foo?; bar else baz { if qux?; quux else end } end
 
-==> 031.rb 42 <==
+==> 039.rb 42 <==
 if foo?; bar { if _1; quux else end } end
 
-==> 032.rb 51 <==
+==> 040.rb 51 <==
 if foo?; bar else baz { if _1; quux else end } end
 
-==> 033.rb 37 <==
+==> 041.rb 37 <==
 if foo; bar, baz = qux else quux end
 
-==> 034.rb 37 <==
+==> 042.rb 37 <==
 if foo; bar else baz, qux = quux end
 
-==> 035.rb 26 <==
+==> 043.rb 26 <==
 if cond; return value end
 
-==> 036.rb 35 <==
+==> 044.rb 35 <==
 if cond; run else return value end
 
-==> 037.rb 39 <==
+==> 045.rb 39 <==
 unless cond; run else return value end
 
-==> 038.rb 20 <==
+==> 046.rb 20 <==
 if cond; return end
 
-==> 039.rb 47 <==
+==> 047.rb 47 <==
 if cond1; foo + if cond2; bar
   else
   end
 end
 
-==> 040.rb 21 <==
+==> 048.rb 21 <==
 unless cond; run end
 
-==> 041.rb 31 <==
+==> 049.rb 31 <==
 unless cond; run else dont end
 
-==> 042.rb 27 <==
+==> 050.rb 27 <==
 unless cond; else dont end
 
-==> 043.rb 34 <==
+==> 051.rb 34 <==
 unless cond; do_something arg end
 
-==> 044.rb 40 <==
+==> 052.rb 40 <==
 unless cond; foo else bar'arg'; baz end
 

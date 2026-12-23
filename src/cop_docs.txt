@@ -6507,6 +6507,8 @@ S Example: EnforcedStyle: compact
 L   # The `compact` style normally requires a space inside
 L   # array brackets, with the exception that successive left
 L   # or right brackets are collapsed together in nested arrays.
+L   # A right bracket on its own line is left there when
+L   # `Layout/MultilineArrayBraceLayout` enforces the `new_line` style.
 L 
 L   # bad
 L   array = [a, b, c, d]
@@ -8150,6 +8152,13 @@ L   end
 L 
 L   # good
 L   alias_method :foo, :foo
+L   def foo
+L     1
+L   end
+L 
+L   # good - `undef`, `undef_method`, and `remove_method` remove the earlier definition
+L   attr_reader :foo
+L   undef foo
 L   def foo
 L     1
 L   end
@@ -17305,6 +17314,43 @@ L
 L   after { do_something }
 L 
 L   it { does_something }
+C RSpec/EmptyLineAfterSharedInclusion
+S Details
+L Checks for empty line after shared example inclusion.
+S Example
+L   # bad
+L   RSpec.describe User do
+L     include_context 'with_authentication'
+L     it { does_something }
+L   end
+L 
+L   # bad
+L   RSpec.describe User do
+L     it_behaves_like 'a sortable'
+L     it { does_something }
+L   end
+L 
+L   # good
+L   RSpec.describe User do
+L     include_context 'with_authentication'
+L 
+L     it { does_something }
+L   end
+L 
+L   # good
+L   RSpec.describe User do
+L     it_behaves_like 'a sortable'
+L 
+L     it { does_something }
+L   end
+L 
+L   # good - multiple shared example inclusions grouped together
+L   RSpec.describe User do
+L     include_context 'with_authentication'
+L     include_context 'with_authorization'
+L 
+L     it { does_something }
+L   end
 C RSpec/EmptyLineAfterSubject
 S Details
 L Checks if there is an empty line after subject block.
@@ -18315,6 +18361,21 @@ L
 L When `match` is used with a regex that contains only literal characters
 L (no anchors, character classes, quantifiers, alternations, or
 L metacharacters), it's clearer to use the `include` matcher instead.
+S Safety
+L   This cop is unsafe because `match` and `include` behave differently
+L   for values that are not strings. `match` uses `Regexp#===`, which
+L   also matches symbols, while `include` requires the actual value to
+L   respond to `include?`. For collections, `include` checks for an
+L   element (or a key, for hashes) instead of matching a pattern.
+L 
+L   [source,ruby]
+L   ----
+L   expect(:foobar).to match(/foo/)     # passes
+L   expect(:foobar).to include('foo')   # fails
+L 
+L   expect(['foo']).to match(/foo/)     # fails
+L   expect(['foo']).to include('foo')   # passes
+L   ----
 S Example
 L   # bad
 L   expect('foobar').to match(/foo/)
@@ -19341,6 +19402,10 @@ S Details
 L Checks for let scattered across the example group.
 L 
 L Group lets together
+L 
+L Autocorrection does not move a `let!` above a hook, because `let!`
+L runs as a `before` hook and moving it would change the order in which
+L the setup runs.
 S Example
 L   # bad
 L   describe Foo do
@@ -19561,6 +19626,7 @@ L   # good
 L   my_class_spec.rb         # describe MyClass
 L   my_class_method_spec.rb  # describe MyClass, '#method'
 L   my_class/method_spec.rb  # describe MyClass, '#method'
+L   my_class/_partial_spec.rb # describe MyClass
 S Example: `CustomTransform: {RuboCop=>rubocop, RSpec=>rspec}` (default)
 L   # good
 L   rubocop_spec.rb          # describe RuboCop
@@ -19898,9 +19964,20 @@ L   moved or `file_fixture_path` configured before replacing the path.
 S Example
 L   # bad
 L   Rails.root.join('spec', 'fixtures', 'files', 'example.pdf')
+L   Rails.root.join('spec/fixtures/files', 'example.pdf')
+L   Rails.root.join("spec/fixtures/files/#{name}.pdf")
+L   Rails.root.join('spec/fixtures/files/' + name)
+L   Rails.root.join('spec', 'fixtures') / 'files' / 'example.pdf'
+L   Rails.root / 'spec' / 'fixtures' / 'files' / 'example.pdf'
+L   File.join(Rails.root, 'spec', 'fixtures', 'files', 'example.pdf')
+L   "#{Rails.root}/spec/fixtures/files/example.pdf"
 L 
 L   # good
 L   file_fixture('example.pdf')
+L   file_fixture("#{name}.pdf")
+L 
+L   # good - configuring `file_fixture_path` itself
+L   config.file_fixture_path = Rails.root.join('spec/fixtures/files')
 C RSpecRails/HaveHttpStatus
 S Details
 L Checks that tests use `have_http_status` instead of equality matchers.
@@ -20113,6 +20190,127 @@ L   expect { do_something }
 L     .to have_enqueued_job(MyJob)
 L     .on_queue('mailers')
 L     .at(Date.tomorrow.noon)
+C RSpecRails/Timecop
+S Details
+L Enforces use of ActiveSupport TimeHelpers instead of Timecop.
+L 
+L ### Migration
+L 
+L `Timecop.freeze` should be replaced with `freeze_time` when used
+L without arguments. Where a `duration` has been passed to `freeze`, it
+L should be replaced with `travel`. Likewise, where a `time` has been
+L passed to `freeze`, it should be replaced with `travel_to`.
+L 
+L `travel` accepts an `ActiveSupport::Duration`, and is a shorthand for
+L `travel_to(Time.now + duration)`, so it already leaves the clock
+L frozen, exactly as `Timecop.freeze(duration)` does. Neither call is
+L offered as an autocorrection, because a duration and a time are
+L indistinguishable in the source while needing different replacements.
+L 
+L `Timecop.scale` should be replaced by explicitly calling `travel` or
+L `travel_to` with the expected `durations` or `times`, respectively,
+L rather than relying on allowing time to continue to flow.
+L 
+L `Timecop.return` should be replaced with `travel_back`, with or
+L without a block.
+L 
+L `Timecop.travel` should be replaced by `travel` or `travel_to` when
+L passed a `duration` or `time`, respectively. As with `Timecop.scale`,
+L rather than relying on time continuing to flow, it should be travelled
+L to explicitly.
+L 
+L ### Rails version
+L 
+L The cop only runs on Rails 7.1 and newer, where every replacement it
+L suggests exists. The version is taken from `TargetRailsVersion`, then
+L from the `railties` entry of the lock file, and Rails 7.1 is assumed
+L when neither is available.
+S Safety
+L   The autocorrection is unsafe because `TimeHelpers` are not included
+L   by default, and must be manually included by updating `rails_helper`
+L   accordingly:
+L 
+L   ```ruby
+L   RSpec.configure do |config|
+L     config.include ActiveSupport::Testing::TimeHelpers
+L   end
+L   ```
+S Safety
+L   Also, the autocorrection is unsafe because `TimeHelpers` round down
+L   time to a whole second. Use the `with_usec: true` wherever a test
+L   depends on the fractional part of a second.
+S Safety
+L   Also, the autocorrection is unsafe for nested `Timecop` calls.
+S Example
+L   # bad
+L   Timecop.freeze
+L   Timecop.freeze(duration)
+L   Timecop.freeze(time)
+L 
+L   # good
+L   freeze_time
+L   travel(duration)
+L   travel_to(time)
+L 
+L   # bad
+L   Timecop.freeze { expect(neo).to be_caught }
+L   Timecop.freeze(duration) { expect(miller_vacation).to last_years }
+L   Timecop.freeze(time) { expect(top).to spin_forever }
+L 
+L   # good
+L   freeze_time { expect(hand).to stop_bullets }
+L   travel(duration) { expect(cooper).to grow_corn_again }
+L   travel_to(time) { expect(us).to need_to_go_deeper }
+L 
+L   # bad
+L   Timecop.travel(duration)
+L   Timecop.travel(time)
+L 
+L   # good
+L   travel(duration)
+L   travel_to(time)
+L 
+L   # bad
+L   Timecop.return
+L   Timecop.return { expect(melissa).to be_erased }
+L 
+L   # good
+L   travel_back
+L   travel_back { expect(melissa).to be_alive }
+L 
+L   # bad
+L   Timecop.scale(factor)
+L   Timecop.scale(factor) { expect(marty).to see_diplodocus }
+L 
+L   # good
+L   travel(duration)
+L   travel_to(time)
+L   travel(duration) { expect(mccomb).to have_vanished }
+L   travel_to(time) { expect(marty).to see_a_hoverboard }
+S Example: `SpecTypes` configuration
+L   # `TimeHelpers` would leak a frozen clock into subsequent examples,
+L   #  so the cop only inspects those example groups that include the
+L   # `RSpec::Rails::RailsExampleGroup`, which runs the `after_teardown`.
+L 
+L   # Configure the cop to inspect custom types:
+L 
+L   # .rubocop.yml
+L   # RSpecRails/Timecop:
+L   #   SpecTypes:
+L   #     - service
+L 
+L   # spec/rails_helper.rb
+L   RSpec.configure do |config|
+L     config.include RSpec::Rails::RailsExampleGroup, type: :service
+L   end
+L 
+L   # bad
+L   RSpec.describe 'TerminationService', type: :service do
+L     it 'travels to the past' do
+L       Timecop.travel("1984-05-12")
+L       expect(t800).to seek_sarah
+L     end
+L   end
 C RSpecRails/TravelAround
 S Details
 L Checks for time travel helpers in `around` hooks.
@@ -29589,6 +29787,10 @@ L   hash[key]
 L 
 L   # good
 L   hash.fetch(key)
+L 
+L   # good - `Array[]` and `Hash[]` are constructors
+L   Array[element]
+L   Hash[pairs]
 S Example: AllowedReceivers: ['Rails.cache']
 L   # good
 L   Rails.cache.fetch(name, options) { block }
@@ -32142,10 +32344,8 @@ S Details
 L Checks for lambdas and procs that always return nil,
 L which can be replaced with an empty lambda or proc instead.
 L 
-L NOTE: A `proc` that returns nil via an explicit `return` is allowed,
-L because in a `proc` `return` exits the enclosing method, so removing it
-L would change behavior. A lambda is still reported, since there `return`
-L only exits the lambda itself.
+L In a non-lambda proc, `return` and `break` are non-local exits.
+L They cannot be removed even when their argument is `nil`.
 S Example
 L   # bad
 L   -> { nil }
@@ -32155,10 +32355,6 @@ L     next nil
 L   end
 L 
 L   proc { nil }
-L 
-L   Proc.new do
-L     break nil
-L   end
 L 
 L   # good
 L   -> {}
@@ -32171,6 +32367,7 @@ L
 L   proc {}
 L 
 L   Proc.new { nil if x }
+L   proc { break nil }
 C Style/NonNilCheck
 S Details
 L Checks for non-nil checks, which are usually redundant.
@@ -32542,7 +32739,10 @@ C Style/OperatorMethodCall
 S Details
 L Checks for redundant dot before operator method call.
 L The target operator methods are `|`, `^`, `&`, ``<=>``, `==`, `===`, `=~`, `>`, `>=`, `<`,
-L ``<=``, `<<`, `>>`, `+`, `-`, `*`, `/`, `%`, `**`, `~`, `!`, `!=`, and `!~`.
+L ``<=``, `<<`, `>>`, `+`, `-`, `*`, `/`, `%`, `**`, `!=`, and `!~`.
+L 
+L `!` and `~` are not targeted because they have no binary operator form,
+L so `foo.! bar` cannot be written as `foo ! bar`, which means `foo(!bar)`.
 S Example
 L   # bad
 L   foo.+ bar
@@ -35333,6 +35533,10 @@ L NOTE: When concatenation between two strings is broken over multiple
 L lines, this cop does not register an offense; instead,
 L `Style/LineEndConcatenation` will pick up the offense if enabled.
 L 
+L This cop does not register an offense for concatenation with a heredoc
+L either, because interpolating the heredoc into a string literal would not
+L make the code easier to read.
+L 
 L Two modes are supported:
 L 1. `aggressive` style checks and corrects all occurrences of `+` where
 L either the left or right side of `+` is a string literal.
@@ -35356,6 +35560,11 @@ L
 L   # accepted, line-end concatenation
 L   name = 'First' +
 L     'Last'
+L 
+L   # accepted, concatenation with a heredoc
+L   'Hello' + <<~TEXT
+L     world
+L   TEXT
 S Example: Mode: conservative
 L   # bad
 L   'Hello' + user.name

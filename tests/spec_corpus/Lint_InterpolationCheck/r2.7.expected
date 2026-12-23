@@ -1,4 +1,4 @@
-==> offenses exit=1 1395 <==
+==> offenses exit=1 1551 <==
 000.rb:1:1: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 001.rb:1:1: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 002.rb:1:1: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
@@ -7,9 +7,10 @@
 005.rb:2:3: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 006.rb:2:3: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 008.rb:1:1: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
-019.rb:1:7: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
+014.rb:2:12: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
+021.rb:1:7: W: [Correctable] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 
-==> autocorrect exit=0 1377 <==
+==> autocorrect exit=0 1531 <==
 000.rb:1:1: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 001.rb:1:1: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 002.rb:1:1: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
@@ -18,7 +19,8 @@
 005.rb:2:3: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 006.rb:2:3: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 008.rb:1:1: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
-019.rb:1:7: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
+014.rb:2:12: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
+021.rb:1:7: W: [Corrected] Lint/InterpolationCheck: Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.
 
 ==> corrected/000.rb 13 <==
 "foo #{bar}"
@@ -49,7 +51,12 @@
 %{foo "#{bar}"} \
   'x'
 
-==> corrected/019.rb 55 <==
+==> corrected/014.rb 46 <==
+def foo
+  layout { "A #{yield.upcase}!" }
+end
+
+==> corrected/021.rb 55 <==
 foo = "something with #{interpolation}
 spanning lines"
 

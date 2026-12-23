@@ -428,41 +428,186 @@ else
   do_z
 end
 
-==> 039.rb 32 <==
+==> 039.rb 79 <==
+foo(if condition
+      do_x
+      do_z
+    else
+      do_y
+      do_z
+    end)
+
+==> 040.rb 58 <==
+[if condition
+   do_z
+   do_x
+ else
+   do_z
+   do_y
+ end]
+
+==> 041.rb 124 <==
+foo(x = case condition
+        when 1
+          do_z
+          do_x
+        else
+          do_z
+          do_y
+        end)
+
+==> 042.rb 73 <==
+"#{if condition
+     do_x
+     do_z
+   else
+     do_y
+     do_z
+   end}"
+
+==> 043.rb 135 <==
+foo = 1 if (if condition
+              do_z
+              do_x
+            else
+              do_z
+              do_y
+            end)
+
+==> 044.rb 61 <==
+if condition
+  do_x
+  do_z
+else
+  do_y
+  do_z
+end rescue nil
+
+==> 045.rb 87 <==
+begin
+  foo
+rescue
+  if condition
+    do_x
+    do_z
+  else
+    do_y
+    do_z
+  end
+end
+
+==> 046.rb 75 <==
+foo do
+  if condition
+    do_z
+    do_x
+  else
+    do_z
+    do_y
+  end
+end
+
+==> 047.rb 32 <==
 if condition
   ()
 else
   ()
 end
 
-==> 040.rb 33 <==
+==> 048.rb 33 <==
 if condition
   ()
 else
   foo
 end
 
-==> 041.rb 33 <==
+==> 049.rb 33 <==
 if condition
   foo
 else
   ()
 end
 
-==> 042.rb 10 <==
+==> 050.rb 10 <==
 x ? y : y
 
-==> 043.rb 32 <==
+==> 051.rb 32 <==
 x = if foo
   bar
 else
   bar
 end
 
-==> 044.rb 20 <==
+==> 052.rb 20 <==
 x = foo ? bar : bar
 
-==> 045.rb 62 <==
+==> 053.rb 87 <==
+x = case foo
+    when 1
+      bar
+      return
+    else
+      baz
+      return
+    end
+
+==> 054.rb 97 <==
+x ||= case foo
+      in 1
+        bar
+        next
+      else
+        baz
+        next
+      end
+
+==> 055.rb 88 <==
+x = if foo
+      bar
+      return if qux
+    else
+      baz
+      return if qux
+    end
+
+==> 056.rb 52 <==
+(case foo
+when bar
+  return
+else
+  return
+end).to_s
+
+==> 057.rb 72 <==
+begin
+  case foo
+  when bar
+    return
+  else
+    return
+  end
+end.to_s
+
+==> 058.rb 71 <==
+begin
+  case foo
+  when bar
+    return
+  else
+    return
+  end
+end
+qux
+
+==> 059.rb 95 <==
+x = case foo
+    when bar
+      items.each { next }
+    else
+      items.each { next }
+    end
+
+==> 060.rb 62 <==
 x = case something
 when :a
   bar
@@ -472,7 +617,7 @@ else
   bar
 end
 
-==> 046.rb 58 <==
+==> 061.rb 58 <==
 x = case something
 in :a
   bar
@@ -482,7 +627,7 @@ else
   bar
 end
 
-==> 047.rb 52 <==
+==> 062.rb 52 <==
 x = if foo
   bar
   do_x(1)
@@ -491,7 +636,7 @@ else
   do_x(2)
 end
 
-==> 048.rb 92 <==
+==> 063.rb 92 <==
 x = case something
 when :a
   bar
@@ -504,7 +649,7 @@ else
   do_x(3)
 end
 
-==> 049.rb 88 <==
+==> 064.rb 88 <==
 x = case something
 in :a
   bar
@@ -517,14 +662,14 @@ else
   do_x(3)
 end
 
-==> 050.rb 68 <==
+==> 065.rb 68 <==
 def fixed_point(value)
   if value then value
   else value
   end
 end
 
-==> 051.rb 72 <==
+==> 066.rb 72 <==
 def fixed_point(value)
   if value then value
   else
@@ -532,7 +677,7 @@ def fixed_point(value)
   end
 end
 
-==> 052.rb 72 <==
+==> 067.rb 72 <==
 def fixed_point(value)
   if value then
     value

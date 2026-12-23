@@ -1,25 +1,27 @@
-==> offenses exit=1 829 <==
+==> offenses exit=1 921 <==
 000.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 001.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-006.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-007.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 008.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 009.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 010.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-014.rb:1:11: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-015.rb:1:5: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+011.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+012.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+013.rb:1:1: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+017.rb:1:11: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+018.rb:1:5: C: [Correctable] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 
-==> autocorrect exit=0 901 <==
+==> autocorrect exit=0 991 <==
 000.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 001.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-006.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-007.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 008.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 009.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-009.rb:1:9: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 010.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-014.rb:1:11: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
-015.rb:1:5: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+011.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+012.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+012.rb:1:9: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+013.rb:1:1: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+017.rb:1:11: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
+018.rb:1:5: C: [Corrected] Style/HashLookupMethod: Use `Hash#fetch` instead of `Hash#[]`.
 
 ==> corrected/000.rb 16 <==
 hash.fetch(key)
@@ -27,24 +29,27 @@ hash.fetch(key)
 ==> corrected/001.rb 28 <==
 some_method.hash.fetch(key)
 
-==> corrected/006.rb 31 <==
+==> corrected/008.rb 22 <==
+Foo::Array.fetch(key)
+
+==> corrected/009.rb 31 <==
 result.fetch(:foo).fetch(:bar)
 
-==> corrected/007.rb 17 <==
+==> corrected/010.rb 17 <==
 hash&.fetch(key)
 
-==> corrected/008.rb 16 <==
+==> corrected/011.rb 16 <==
 hash.fetch(key)
 
-==> corrected/009.rb 21 <==
+==> corrected/012.rb 21 <==
 a.fetch(b.fetch(:y))
 
-==> corrected/010.rb 22 <==
+==> corrected/013.rb 22 <==
 a.fetch(:x).fetch(:y)
 
-==> corrected/014.rb 22 <==
+==> corrected/017.rb 22 <==
 a[:x] ||= b.fetch(:y)
 
-==> corrected/015.rb 16 <==
+==> corrected/018.rb 16 <==
 x = a.fetch(:y)
 

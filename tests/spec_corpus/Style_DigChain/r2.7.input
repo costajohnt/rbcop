@@ -61,22 +61,37 @@ x.dig(:foo)
  .dig(:bar)
  .dig(:baz)
 
-==> 017.rb 72 <==
+==> 017.rb 37 <==
+x.dig(<<~KEY)
+  name
+KEY
+  .dig(:id)
+
+==> 018.rb 34 <==
+x.dig(<<~KEY).dig(:id)
+  name
+KEY
+
+==> 019.rb 72 <==
 x.dig(:foo) # comment 1
  .dig(:bar) # comment 2
  .dig(:baz) # comment 3
 
-==> 018.rb 36 <==
+==> 020.rb 33 <==
+x.dig(:foo) # comment
+ .dig :bar
+
+==> 021.rb 36 <==
 def m
   foo.dig(:a).dig(:b) # c
 end
 
-==> 019.rb 40 <==
+==> 022.rb 40 <==
 def foo(...)
   x.dig(:foo).dig(...)
 end
 
-==> 020.rb 62 <==
+==> 023.rb 62 <==
 def foo(...)
   x.dig(...).dig(:foo)
   x.dig(...).dig(...)

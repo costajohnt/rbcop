@@ -23,6 +23,12 @@ x.==(nil)
 ==> 004.rb 11 <==
 x.===(nil)
 
-==> 005.rb 10 <==
+==> 005.rb 36 <==
+lookup(<<~TEXT) ==
+  key
+TEXT
+  nil
+
+==> 006.rb 10 <==
 !x == nil
 

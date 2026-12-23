@@ -1,0 +1,9 @@
+==> offenses exit=1 64 <==
+000.rb:1:1: C: [Correctable] Style/FileWrite: Use `File.write`.
+
+==> autocorrect exit=0 62 <==
+000.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
+
+==> corrected/000.rb 30 <==
+File.write(filename, content)
+

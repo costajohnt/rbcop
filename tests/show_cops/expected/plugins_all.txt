@@ -1,4 +1,4 @@
-# Available cops (867) + config for <project>: 
+# Available cops (868) + config for <project>: 
 # Department 'Bundler' (7):
 Bundler/DuplicatedGem:
   Description: Checks for duplicate gem entries in Gemfile.
@@ -3375,7 +3375,7 @@ Packaging/RequireRelativeHardcodingLib:
   VersionAdded: '0.2'
   VersionChanged: '0.5'
 
-# Department 'RSpec' (115):
+# Department 'RSpec' (116):
 # Supports --autocorrect
 RSpec/AlignLeftLetBrace:
   Description: Checks that left braces for adjacent single line lets are aligned.
@@ -3473,7 +3473,7 @@ RSpec/ChangeByZero:
 # Supports --autocorrect
 RSpec/ClassCheck:
   Description: Enforces consistent use of `be_a` or `be_kind_of`.
-  StyleGuide: "#is-a-vs-kind-of"
+  StyleGuide: https://rubystyle.guide#is-a-vs-kind-of
   Enabled: true
   VersionAdded: '2.13'
   EnforcedStyle: be_a
@@ -3647,6 +3647,13 @@ RSpec/EmptyLineAfterHook:
   StyleGuide: https://rspec.rubystyle.guide/#empty-line-after-let
   Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/EmptyLineAfterHook
   AllowConsecutiveOneLiners: true
+
+# Supports --autocorrect
+RSpec/EmptyLineAfterSharedInclusion:
+  Description: Checks for empty line after shared example inclusion.
+  Enabled: pending
+  VersionAdded: '3.11'
+  Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/EmptyLineAfterSharedInclusion
 
 # Supports --autocorrect
 RSpec/EmptyLineAfterSubject:
@@ -3946,7 +3953,9 @@ RSpec/MatchWithSimpleRegex:
   Description: Enforces the use of `include` matcher instead of `match` when the matcher
     is a simple string literal without regex-specific features.
   Enabled: pending
+  Safe: false
   VersionAdded: '3.10'
+  VersionChanged: "<<next>>"
   Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/MatchWithSimpleRegex
 
 RSpec/MessageChain:

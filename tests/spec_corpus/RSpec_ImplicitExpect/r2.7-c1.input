@@ -23,3 +23,10 @@ it { is_expected.not_to be_truthy }
 it { should be_truthy }
 ==> 004/004_spec.rb 27 <==
 it { should_not be_truthy }
+==> 005/005_spec.rb 28 <==
+is_expected
+  .to be_truthy
+
+==> 006/006_spec.rb 27 <==
+is_expected . to be_truthy
+

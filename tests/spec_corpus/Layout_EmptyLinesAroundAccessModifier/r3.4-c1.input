@@ -1,0 +1,36 @@
+==> .rubocop.yml 237 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Layout/EmptyLinesAroundAccessModifier:
+  EnforcedStyle: around
+Layout/EmptyLinesAroundBlockBody:
+  EnforcedStyle: no_empty_lines
+
+==> 000.rb 33 <==
+Module.new do
+  it
+  private
+end
+
+==> 001.rb 35 <==
+Module.new do
+  it
+  protected
+end
+
+==> 002.rb 32 <==
+Module.new do
+  it
+  public
+end
+
+==> 003.rb 41 <==
+Module.new do
+  it
+  module_function
+end
+

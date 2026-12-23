@@ -1,177 +1,194 @@
-==> offenses exit=1 6496 <==
-001.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-002.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-003.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `UnknownCop` (unknown cop).
-004.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`, `UnknownCop` (unknown cop).
-005.rb:1:25: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/LineLength`.
-009.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
-010.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/AmbiguousOperator`, `Lint/Debugger`, `Metrics/ClassLength`, `Metrics/MethodLength`.
-011.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
-012.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/AmbiguousOperator`, `Lint/AmbiguousOperatorPrecedence`.
-013.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/Debugger`, `Metrics/ClassLength`, `Metrics/MethodLength`.
-014.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
-015.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-016.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-017.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-017.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-018.rb:1:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-019.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-020.rb:1:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-021.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/AbcSize`, `Metrics/MethodLength`.
-022.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary enabling of `Metrics/MethodLength`.
-024.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/Void` (did you mean `Lint/Void`?).
-025.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `KlassLength` (unknown cop), `Metrics/MethodLenght` (did you mean `Metrics/MethodLength`?).
-030.rb:2:21: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ParameterLists`.
-031.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ParameterLists`.
-032.rb:2:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
-032.rb:7:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
-033.rb:2:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
-034.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
-035.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
-035.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
-036.rb:5:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
-038.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-039.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-040.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-041.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-042.rb:3:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-043.rb:3:5: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-044.rb:3:23: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-045.rb:3:9: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-046.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style` department.
-047.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style` department, `Metrics/ClassLength`.
-048.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department, `Metrics/ClassLength`.
-049.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-049.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-050.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-050.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-051.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-051.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-052.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-052.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+==> offenses exit=1 6832 <==
+001.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+002.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+003.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+005.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+006.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+007.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `UnknownCop` (unknown cop).
+008.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`, `UnknownCop` (unknown cop).
+009.rb:1:25: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/LineLength`.
+013.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
+014.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/AmbiguousOperator`, `Lint/Debugger`, `Metrics/ClassLength`, `Metrics/MethodLength`.
+015.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
+016.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/AmbiguousOperator`, `Lint/AmbiguousOperatorPrecedence`.
+017.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/Debugger`, `Metrics/ClassLength`, `Metrics/MethodLength`.
+018.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
+019.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+020.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+021.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+021.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+022.rb:1:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+023.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+024.rb:1:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+025.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/AbcSize`, `Metrics/MethodLength`.
+026.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary enabling of `Metrics/MethodLength`.
+028.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/Void` (did you mean `Lint/Void`?).
+029.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `KlassLength` (unknown cop), `Metrics/MethodLenght` (did you mean `Metrics/MethodLength`?).
+034.rb:2:21: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ParameterLists`.
+035.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ParameterLists`.
+036.rb:2:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
+036.rb:7:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
+037.rb:2:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
+038.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
+039.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
+039.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
+040.rb:5:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
+042.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+043.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+044.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+045.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+046.rb:3:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+047.rb:3:5: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+048.rb:3:23: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+049.rb:3:9: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+050.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style` department.
+051.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style` department, `Metrics/ClassLength`.
+052.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department, `Metrics/ClassLength`.
 053.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-053.rb:3:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-054.rb:3:18: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-055.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+053.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+054.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+054.rb:2:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+055.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+055.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
 056.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+056.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+057.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+057.rb:3:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+058.rb:3:18: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+059.rb:3:16: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+060.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
 
-==> autocorrect exit=1 6398 <==
-001.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-002.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-003.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `UnknownCop` (unknown cop).
-004.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`, `UnknownCop` (unknown cop).
-005.rb:1:25: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/LineLength`.
-009.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
-010.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/AmbiguousOperator`, `Lint/Debugger`, `Metrics/ClassLength`, `Metrics/MethodLength`.
-011.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
-012.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/AmbiguousOperator`, `Lint/AmbiguousOperatorPrecedence`.
-013.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/Debugger`, `Metrics/ClassLength`, `Metrics/MethodLength`.
-014.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
-015.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-016.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-017.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-017.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-018.rb:1:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-019.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-020.rb:1:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-021.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/AbcSize`, `Metrics/MethodLength`.
-022.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary enabling of `Metrics/MethodLength`.
-024.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/Void` (did you mean `Lint/Void`?).
-025.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `KlassLength` (unknown cop), `Metrics/MethodLenght` (did you mean `Metrics/MethodLength`?).
-030.rb:2:21: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ParameterLists`.
-031.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ParameterLists`.
-032.rb:2:3: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
-032.rb:7:3: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
-033.rb:2:3: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
-034.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
-035.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
-035.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
-036.rb:5:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
-038.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-039.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-040.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-041.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-042.rb:3:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
-043.rb:3:5: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-044.rb:3:23: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-045.rb:3:9: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-046.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style` department.
-047.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style` department, `Metrics/ClassLength`.
-048.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department, `Metrics/ClassLength`.
-049.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-049.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-050.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-050.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-051.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-051.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
-052.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-052.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+==> autocorrect exit=1 6946 <==
+001.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+002.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+003.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+005.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+006.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+007.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `UnknownCop` (unknown cop).
+008.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`, `UnknownCop` (unknown cop).
+009.rb:1:25: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/LineLength`.
+013.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
+014.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/AmbiguousOperator`, `Lint/Debugger`, `Metrics/ClassLength`, `Metrics/MethodLength`.
+015.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
+016.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/AmbiguousOperator`, `Lint/AmbiguousOperatorPrecedence`.
+017.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/Debugger`, `Metrics/ClassLength`, `Metrics/MethodLength`.
+018.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`, `Metrics/MethodLength`.
+019.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+020.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+021.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+021.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+022.rb:1:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+023.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+024.rb:1:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+025.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/AbcSize`, `Metrics/MethodLength`.
+026.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary enabling of `Metrics/MethodLength`.
+028.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/Void` (did you mean `Lint/Void`?).
+029.rb:1:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `KlassLength` (unknown cop), `Metrics/MethodLenght` (did you mean `Metrics/MethodLength`?).
+034.rb:2:21: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ParameterLists`.
+035.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ParameterLists`.
+036.rb:2:3: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
+036.rb:7:3: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
+037.rb:2:3: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/ClassVars`.
+038.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
+039.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
+039.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
+040.rb:5:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Layout/IndentationStyle`.
+042.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+043.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+044.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+045.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+046.rb:3:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+047.rb:3:5: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+048.rb:3:23: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+049.rb:3:9: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+050.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style` department.
+051.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style` department, `Metrics/ClassLength`.
+052.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department, `Metrics/ClassLength`.
 053.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-053.rb:3:3: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-054.rb:3:18: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
-055.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+053.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+054.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+054.rb:2:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+055.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+055.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
 056.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+056.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/ClassLength`.
+057.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+057.rb:3:3: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+058.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+058.rb:3:18: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+059.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+059.rb:3:16: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+060.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
 
-==> corrected/001.rb 0 <==
+==> corrected/001.rb 4 <==
+foo
 
-==> corrected/002.rb 0 <==
+==> corrected/002.rb 4 <==
+foo
 
-==> corrected/005.rb 24 <==
+==> corrected/003.rb 4 <==
+foo
+
+==> corrected/005.rb 0 <==
+
+==> corrected/006.rb 0 <==
+
+==> corrected/009.rb 24 <==
 # not very long comment
 
-==> corrected/009.rb 0 <==
+==> corrected/013.rb 0 <==
 
-==> corrected/010.rb 0 <==
+==> corrected/014.rb 0 <==
 
-==> corrected/011.rb 0 <==
+==> corrected/015.rb 0 <==
 
-==> corrected/012.rb 0 <==
+==> corrected/016.rb 0 <==
 
-==> corrected/013.rb 24 <==
+==> corrected/017.rb 24 <==
 puts 1
 #
 # offense here
 
-==> corrected/014.rb 24 <==
+==> corrected/018.rb 24 <==
 puts 1
 #
 # offense here
 
-==> corrected/015.rb 21 <==
+==> corrected/019.rb 21 <==
 def foo
   puts 1
 end
 
-==> corrected/016.rb 7 <==
+==> corrected/020.rb 7 <==
 puts 1
 
-==> corrected/017.rb 22 <==
+==> corrected/021.rb 22 <==
 
 def foo
   puts 1
 end
 
-==> corrected/019.rb 7 <==
+==> corrected/023.rb 7 <==
 puts 1
 
-==> corrected/021.rb 7 <==
+==> corrected/025.rb 7 <==
 puts 1
 
-==> corrected/022.rb 7 <==
+==> corrected/026.rb 7 <==
 puts 1
 
-==> corrected/030.rb 44 <==
+==> corrected/034.rb 44 <==
 def foo(a:, b:, c:,
         d:, e:, f:)
 end
 
-==> corrected/031.rb 59 <==
+==> corrected/035.rb 59 <==
 def foo(a:, b:, c:,
         d:, e:, f:)
   do_something
 end
 
-==> corrected/032.rb 136 <==
+==> corrected/036.rb 136 <==
 class One
   @@class_var = 1  # offense here
 end
@@ -181,21 +198,21 @@ class Two
   # rubocop:enable Style/ClassVars
 end
 
-==> corrected/033.rb 73 <==
+==> corrected/037.rb 73 <==
 class One
   # rubocop:disable all
   @@class_var = 1
   # offense here
 end
 
-==> corrected/034.rb 0 <==
+==> corrected/038.rb 0 <==
 
-==> corrected/035.rb 60 <==
+==> corrected/039.rb 60 <==
 
 # 3, offense here
 # rubocop:enable Layout/IndentationStyle
 
-==> corrected/036.rb 73 <==
+==> corrected/040.rb 73 <==
 # 1
 # 2
 # 3, offense here
@@ -203,36 +220,36 @@ end
 #
 # rubocop:enable Layout/IndentationStyle
 
-==> corrected/038.rb 56 <==
+==> corrected/042.rb 56 <==
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> corrected/039.rb 56 <==
+==> corrected/043.rb 56 <==
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> corrected/040.rb 71 <==
+==> corrected/044.rb 71 <==
 # @api private
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> corrected/041.rb 57 <==
+==> corrected/045.rb 57 <==
 
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> corrected/042.rb 74 <==
+==> corrected/046.rb 74 <==
 attr_reader :foo
 
 def my_method
 end
 # rubocop:enable Metrics/MethodLength
 
-==> corrected/043.rb 97 <==
+==> corrected/047.rb 97 <==
 module Foo
   module Bar
     class Baz
@@ -241,7 +258,7 @@ module Foo
   end
 end
 
-==> corrected/044.rb 56 <==
+==> corrected/048.rb 56 <==
 module Foo
   module Bar
     class Baz
@@ -249,7 +266,7 @@ module Foo
   end
 end
 
-==> corrected/045.rb 50 <==
+==> corrected/049.rb 50 <==
 def foo; end
 
 def bar
@@ -257,59 +274,57 @@ def bar
   end
 end
 
-==> corrected/046.rb 27 <==
+==> corrected/050.rb 27 <==
 def bar
   do_something
 end
-
-==> corrected/047.rb 27 <==
-def bar
-  do_something
-end
-
-==> corrected/048.rb 27 <==
-def bar
-  do_something
-end
-
-==> corrected/049.rb 27 <==
-def bar
-  do_something
-end
-
-==> corrected/050.rb 19 <==
-
-# 3, offense here
 
 ==> corrected/051.rb 27 <==
 def bar
   do_something
 end
 
-==> corrected/052.rb 36 <==
+==> corrected/052.rb 27 <==
+def bar
+  do_something
+end
+
+==> corrected/053.rb 27 <==
+def bar
+  do_something
+end
+
+==> corrected/054.rb 19 <==
+
+# 3, offense here
+
+==> corrected/055.rb 27 <==
+def bar
+  do_something
+end
+
+==> corrected/056.rb 36 <==
 def bar
   do_something # - note
 end
 
-==> corrected/053.rb 73 <==
+==> corrected/057.rb 73 <==
 class One
   @@class_var = 1  # offense here
 end
 # rubocop:enable Metrics
 
-==> corrected/054.rb 56 <==
-# rubocop:disable Metrics
+==> corrected/058.rb 30 <==
 class One
 @@class_var = 1
 end
 
-==> corrected/055.rb 62 <==
-# rubocop:disable Metrics
+==> corrected/059.rb 36 <==
 def bar
   do_something # - note
 end
 
-==> corrected/056.rb 27 <==
+==> corrected/060.rb 27 <==
 def bar
   do_something
 end

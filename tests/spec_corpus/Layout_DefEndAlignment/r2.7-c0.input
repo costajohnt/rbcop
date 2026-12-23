@@ -65,3 +65,7 @@ include Module.new {
 foo \
   def test; end
 
+==> 012.rb 22 <==
+foo(bar, def baz
+end)
+

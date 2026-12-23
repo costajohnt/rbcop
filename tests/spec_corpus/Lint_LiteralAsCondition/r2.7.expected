@@ -1,4 +1,4 @@
-==> offenses exit=1 16949 <==
+==> offenses exit=1 18027 <==
 000.rb:1:4: W: [Correctable] Lint/LiteralAsCondition: Literal `1` appeared as a condition.
 001.rb:1:4: W: [Correctable] Lint/LiteralAsCondition: Literal `1` appeared as a condition.
 004.rb:3:7: W: [Correctable] Lint/LiteralAsCondition: Literal `1` appeared as a condition.
@@ -177,19 +177,31 @@
 242.rb:3:11: W: [Correctable] Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
 243.rb:2:6: W: [Correctable] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
 244.rb:1:8: W: [Correctable] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
-245.rb:4:11: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
-246.rb:4:11: W: Lint/LiteralAsCondition: Literal `true` appeared as a condition.
-247.rb:3:11: W: [Correctable] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
-248.rb:2:8: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-249.rb:2:8: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
-250.rb:1:18: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
-251.rb:1:16: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-252.rb:2:11: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-253.rb:3:10: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-254.rb:3:10: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-255.rb:1:4: W: [Correctable] Lint/LiteralAsCondition: Literal `42` appeared as a condition.
+245.rb:1:11: W: [Correctable] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+246.rb:1:4: W: [Correctable] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+247.rb:1:11: W: [Correctable] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+248.rb:1:11: W: [Correctable] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+249.rb:4:11: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
+250.rb:4:11: W: Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+251.rb:3:11: W: [Correctable] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+252.rb:1:4: W: [Correctable] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+252.rb:3:7: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
+253.rb:1:4: W: [Correctable] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+253.rb:4:18: W: Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+254.rb:1:4: W: [Correctable] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+254.rb:4:9: W: Lint/LiteralAsCondition: Literal `1` appeared as a condition.
+255.rb:1:7: W: [Correctable] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+255.rb:2:10: W: Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+256.rb:2:8: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+257.rb:2:8: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
+258.rb:1:18: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
+259.rb:1:16: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+260.rb:2:11: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+261.rb:3:10: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+262.rb:3:10: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+263.rb:1:4: W: [Correctable] Lint/LiteralAsCondition: Literal `42` appeared as a condition.
 
-==> autocorrect exit=1 16757 <==
+==> autocorrect exit=1 17774 <==
 000.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `1` appeared as a condition.
 001.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `1` appeared as a condition.
 004.rb:3:7: W: [Corrected] Lint/LiteralAsCondition: Literal `1` appeared as a condition.
@@ -368,17 +380,28 @@
 242.rb:3:11: W: [Corrected] Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
 243.rb:2:6: W: [Corrected] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
 244.rb:1:8: W: [Corrected] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
-245.rb:4:11: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
-246.rb:4:11: W: Lint/LiteralAsCondition: Literal `true` appeared as a condition.
-247.rb:3:11: W: [Corrected] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
-248.rb:2:8: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-249.rb:2:8: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
-250.rb:1:18: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
-251.rb:1:16: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-252.rb:2:11: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-253.rb:3:10: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-254.rb:3:10: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
-255.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `42` appeared as a condition.
+245.rb:1:11: W: [Corrected] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+246.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+247.rb:1:11: W: [Corrected] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+248.rb:1:11: W: [Corrected] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+249.rb:4:11: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
+250.rb:4:11: W: Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+251.rb:3:11: W: [Corrected] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+252.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+252.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
+253.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+253.rb:1:16: W: [Corrected] Lint/LiteralAsCondition: Literal `true` appeared as a condition.
+254.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+254.rb:1:7: W: [Corrected] Lint/LiteralAsCondition: Literal `1` appeared as a condition.
+255.rb:1:7: W: [Corrected] Lint/LiteralAsCondition: Literal `false` appeared as a condition.
+256.rb:2:8: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+257.rb:2:8: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
+258.rb:1:18: W: Lint/LiteralAsCondition: Literal `nil` appeared as a condition.
+259.rb:1:16: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+260.rb:2:11: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+261.rb:3:10: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+262.rb:3:10: W: Lint/LiteralAsCondition: Literal `123` appeared as a condition.
+263.rb:1:4: W: [Corrected] Lint/LiteralAsCondition: Literal `42` appeared as a condition.
 
 ==> corrected/000.rb 4 <==
 top
@@ -927,9 +950,37 @@ foo.bar =
 ==> corrected/244.rb 8 <==
 x = nil
 
-==> corrected/247.rb 35 <==
+==> corrected/245.rb 17 <==
+cond ? nil : bar
+
+==> corrected/246.rb 15 <==
+nil while cond
+
+==> corrected/247.rb 14 <==
+foo(nil, bar)
+
+==> corrected/248.rb 8 <==
+x = nil
+
+==> corrected/251.rb 35 <==
 items.each { |item| next if item }
 
+==> corrected/252.rb 17 <==
+if bar
+  baz
+end
+
+==> corrected/253.rb 20 <==
+bar if baz && (qux)
+
+==> corrected/254.rb 25 <==
+while true
+    bar
+  end
+
 ==> corrected/255.rb 1 <==
+
+
+==> corrected/263.rb 1 <==
 
 

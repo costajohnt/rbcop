@@ -138,27 +138,33 @@ module A
 	end
 end
 
-==> 014.rb 25 <==
+==> 014.rb 33 <==
+module A
+      class B
+  end
+end
+
+==> 015.rb 25 <==
 module M
 class C
 end
 end
 
-==> 015.rb 41 <==
+==> 016.rb 41 <==
 module M
 class C
 def foo; 1; end
 end
 end
 
-==> 016.rb 47 <==
+==> 017.rb 47 <==
 module M
   class C
   def foo; 1; end
   end
 end
 
-==> 017.rb 52 <==
+==> 018.rb 52 <==
 module A
 	module B
 		module C
@@ -167,7 +173,7 @@ module A
 	end
 end
 
-==> 018.rb 49 <==
+==> 019.rb 49 <==
 module A
 	module B
 	module C
@@ -176,7 +182,7 @@ module A
 	end
 end
 
-==> 019.rb 50 <==
+==> 020.rb 50 <==
 module A
 	module B
 	module C
@@ -185,22 +191,22 @@ module A
 	end
 end
 
-==> 020.rb 41 <==
+==> 021.rb 41 <==
 class FooClass
   class BarClass; end
 end
 
-==> 021.rb 32 <==
+==> 022.rb 32 <==
 module A
   class C < D; end
 end
 
-==> 022.rb 31 <==
+==> 023.rb 31 <==
 module A
   class C; x; end
 end
 
-==> 023.rb 66 <==
+==> 024.rb 66 <==
 class A < B
   class C
     class D; end
@@ -210,7 +216,7 @@ class A < B
   end
 end
 
-==> 024.rb 92 <==
+==> 025.rb 92 <==
 class A < B
   class F
     class C
@@ -222,7 +228,7 @@ class A < B
   end
 end
 
-==> 025.rb 69 <==
+==> 026.rb 69 <==
 class A < B
   class C
     class D;    end

@@ -1,4 +1,4 @@
-==> offenses exit=1 2500 <==
+==> offenses exit=1 2871 <==
 000.rb:1:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
 001.rb:1:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
 002.rb:1:1: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
@@ -15,12 +15,15 @@
 013.rb:2:9: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use single-line instead.
 014.rb:1:10: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use single-line instead.
 015.rb:1:10: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
-017.rb:2:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
-018.rb:1:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
-018.rb:5:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
-018.rb:9:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+019.rb:1:8: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use single-line instead.
+022.rb:4:3: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use single-line instead.
+023.rb:1:1: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+024.rb:2:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+025.rb:1:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+025.rb:5:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+025.rb:9:5: C: [Correctable] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
 
-==> autocorrect exit=0 2474 <==
+==> autocorrect exit=0 2839 <==
 000.rb:1:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
 001.rb:1:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
 002.rb:1:1: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
@@ -37,10 +40,13 @@
 013.rb:2:9: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use single-line instead.
 014.rb:1:10: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use single-line instead.
 015.rb:1:10: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
-017.rb:2:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
-018.rb:1:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
-018.rb:5:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
-018.rb:9:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+019.rb:1:8: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use single-line instead.
+022.rb:4:3: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use single-line instead.
+023.rb:1:1: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+024.rb:2:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+025.rb:1:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+025.rb:5:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
+025.rb:9:5: C: [Corrected] Style/MultilineTernaryOperator: Avoid multi-line ternary operators, use `if` or `unless` instead.
 
 ==> corrected/000.rb 29 <==
 a = if cond
@@ -137,7 +143,29 @@ else
   bar
 end)
 
-==> corrected/017.rb 65 <==
+==> corrected/019.rb 47 <==
+return cond ? foo(<<~EOS) : baz
+    text
+  EOS
+
+==> corrected/022.rb 43 <==
+foo(<<~EOS,
+  text
+EOS
+  cond ? bar : baz)
+
+==> corrected/023.rb 61 <==
+if cond
+  foo(
+  <<~EOS, bar
+    text
+  EOS
+)
+else
+  baz
+end
+
+==> corrected/024.rb 65 <==
 # comment a
 a = if cond
   b
@@ -146,7 +174,7 @@ else
 end # comment b
 # comment c
 
-==> corrected/018.rb 133 <==
+==> corrected/025.rb 133 <==
 # comment a
 # comment b
 a = if cond

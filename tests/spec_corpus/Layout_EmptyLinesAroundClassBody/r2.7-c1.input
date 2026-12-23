@@ -41,3 +41,8 @@ end
 ==> 005.rb 17 <==
 class << self
 end
+==> 006.rb 51 <==
+class SomeClass; do_something \
+  if condition
+end
+

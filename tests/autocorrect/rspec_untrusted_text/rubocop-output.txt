@@ -1,3 +1,9 @@
+control_space_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+control_space_spec.rb:1:24: F: Lint/Syntax: unterminated string meets end of file (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+escaped_last_space_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+escaped_last_space_spec.rb:1:5: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+escaped_last_space_spec.rb:1:22: F: Lint/Syntax: unterminated string meets end of file (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+escaped_quotes_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
 factories.rb:1:19: F: Lint/Syntax: expected a block beginning with `do` to end with `end` (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 factories.rb:2:17: F: Lint/Syntax: expected a block beginning with `do` to end with `end` (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 factories.rb:3:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
@@ -7,6 +13,30 @@ factories.rb:6:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style
 factories.rb:7:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
 factories.rb:7:13: F: Lint/Syntax: unterminated string meets end of file (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 factories.rb:9:4: F: Lint/Syntax: unexpected end-of-input, assuming it is closing the parent top level context (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+interpolated_command_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+interpolated_comment_spec.rb:1:4: F: Lint/Syntax: unterminated string; expected a closing delimiter for the interpolated string (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+interpolated_comment_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+interpolated_comment_spec.rb:1:32: F: Lint/Syntax: unexpected end-of-input, assuming it is closing the parent top level context (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+interpolation_in_first_word_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+interpolation_in_first_word_spec.rb:1:6: F: Lint/Syntax: unexpected constant, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+line_break_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+match_beside_heredoc_spec.rb:1:8: F: Lint/Syntax: expected a block beginning with `do` to end with `end` (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+match_beside_heredoc_spec.rb:2:10: F: Lint/Syntax: unterminated heredoc; can't find string "X" anywhere before EOF (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+match_beside_heredoc_spec.rb:2:13: C: [Corrected] RSpec/MatchWithSimpleRegex: Prefer using `include('foo')` when the regex is a simple string literal.
+match_beside_heredoc_spec.rb:3:4: F: Lint/Syntax: unexpected end-of-input, assuming it is closing the parent top level context (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+multiline_match_spec.rb:2:16: C: [Corrected] RSpec/MatchWithSimpleRegex: Prefer using `include('foo')` when the regex is a simple string literal.
+nested_parens_spec.rb:1:6: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+nested_parens_spec.rb:1:8: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+nested_parens_spec.rb:1:11: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+nested_parens_spec.rb:1:13: F: Lint/Syntax: unexpected token do (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+nested_parens_spec.rb:1:18: F: Lint/Syntax: unexpected 'end', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+plain_interpolation_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+space_delimited_spec.rb:1:6: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
+space_delimited_spec.rb:1:12: F: Lint/Syntax: unexpected local variable or method; expected a `)` to close the arguments (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+space_delimited_spec.rb:1:16: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+space_delimited_spec.rb:1:18: F: Lint/Syntax: unexpected token do (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+space_delimited_spec.rb:1:23: F: Lint/Syntax: unexpected 'end', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+spacing_beside_heredoc_spec.rb:1:5: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 untrusted_spec.rb:2:7: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
 untrusted_spec.rb:9:7: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
 untrusted_spec.rb:13:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
@@ -19,8 +49,8 @@ untrusted_spec.rb:19:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for 
 untrusted_spec.rb:23:23: C: [Corrected] RSpec/ExpectChange: Prefer `change { User.count }`.
 untrusted_spec.rb:24:23: C: [Corrected] RSpec/ExpectChange: Prefer `change { User.count; system('x') }`.
 untrusted_spec.rb:25:21: C: [Corrected] RSpec/MatchWithSimpleRegex: Prefer using `include('abc')` when the regex is a simple string literal.
-untrusted_spec.rb:26:21: C: [Corrected] RSpec/MatchWithSimpleRegex: Prefer using `include('a\b')` when the regex is a simple string literal.
-untrusted_spec.rb:27:21: C: [Corrected] RSpec/MatchWithSimpleRegex: Prefer using `include("it's #{x}")` when the regex is a simple string literal.
+untrusted_spec.rb:26:21: C: [Corrected] RSpec/MatchWithSimpleRegex: Prefer using `include("a\\b")` when the regex is a simple string literal.
+untrusted_spec.rb:27:21: C: [Corrected] RSpec/MatchWithSimpleRegex: Prefer using `include("it's \#{x}")` when the regex is a simple string literal.
 untrusted_spec.rb:31:5: C: [Corrected] RSpec/ReceiveMessages: Use `receive_messages` instead of multiple stubs on lines [32].
 untrusted_spec.rb:32:5: C: [Corrected] RSpec/ReceiveMessages: Use `receive_messages` instead of multiple stubs on lines [31].
 untrusted_spec.rb:33:5: C: [Corrected] RSpec/ReceiveMessages: Use `receive_messages` instead of multiple stubs on lines [34].
@@ -28,28 +58,27 @@ untrusted_spec.rb:34:5: C: [Corrected] RSpec/ReceiveMessages: Use `receive_messa
 untrusted_spec.rb:35:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 untrusted_spec.rb:36:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 untrusted_spec.rb:37:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
-untrusted_spec.rb:38:23: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-untrusted_spec.rb:40:7: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:40:19: C: [Corrected] RSpec/SharedExamples: Prefer 'plain' over `:plain` to titleize shared examples.
-untrusted_spec.rb:41:19: C: [Corrected] RSpec/SharedExamples: Prefer 'it's' over `:"it's"` to titleize shared examples.
-untrusted_spec.rb:43:34: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:41:19: C: [Corrected] RSpec/SharedExamples: Prefer "it's" over `:"it's"` to titleize shared examples.
+untrusted_spec.rb:43:24: F: Lint/Syntax: unexpected ';'; expected a `)` to close the arguments (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:43:37: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:45:21: C: [Corrected] RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
-untrusted_spec.rb:46:7: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:46:21: C: [Corrected] RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
-untrusted_spec.rb:48:32: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:22: F: Lint/Syntax: unexpected ';'; expected a `)` to close the arguments (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:24: F: Lint/Syntax: unexpected write target (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:37: F: Lint/Syntax: unexpected write target (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:38: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:40: F: Lint/Syntax: unexpected '{', expecting '}' or a key in the hash literal (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:41: F: Lint/Syntax: expected a `=>` between the hash key and value (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:42: F: Lint/Syntax: unexpected '|'; expected a value in the hash literal (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:54: F: Lint/Syntax: unexpected '}', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:50:5: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
 untrusted_spec.rb:51:5: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
-untrusted_spec.rb:51:7: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-untrusted_spec.rb:52:17: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-untrusted_spec.rb:53:15: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:55:5: C: [Corrected] Capybara/SpecificFinders: Prefer `find_by_id` over `find`.
-untrusted_spec.rb:55:18: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:57:5: C: [Corrected] Capybara/SpecificFinders: Prefer `find_by_id` over `find`.
-untrusted_spec.rb:57:18: F: Lint/Syntax: unexpected local variable or method, expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-untrusted_spec.rb:57:19: F: Lint/Syntax: unexpected token \ (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:58:12: C: [Corrected] Capybara/RedundantWithinFind: Redundant `within find_by_id(...)` call detected.
 untrusted_spec.rb:60:12: C: [Corrected] Capybara/RedundantWithinFind: Redundant `within find_by_id(...)` call detected.
 untrusted_spec.rb:62:12: C: [Corrected] Capybara/RedundantWithinFind: Redundant `within find_by_id(...)` call detected.
-untrusted_spec.rb:64:3: F: Lint/Syntax: unexpected token end (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:64:5: C: [Corrected] Capybara/RSpec/CurrentPathExpectation: Do not set an RSpec expectation on `current_path` in Capybara feature specs - instead, use the `have_current_path` matcher on `page`
 untrusted_spec.rb:65:1: F: Lint/Syntax: unexpected token end (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+wording_beside_heredoc_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.

@@ -1,18 +1,48 @@
-==> offenses exit=1 384 <==
+==> offenses exit=1 1263 <==
 001.rb:2:1: C: [Correctable] Style/FileWrite: Use `File.write`.
 003.rb:1:1: C: [Correctable] Style/FileWrite: Use `File.write`.
 004.rb:1:1: C: [Correctable] Style/FileWrite: Use `File.write`.
 005.rb:1:1: C: [Correctable] Style/FileWrite: Use `File.write`.
 006.rb:1:1: C: [Correctable] Style/FileWrite: Use `File.write`.
 007.rb:1:1: C: [Correctable] Style/FileWrite: Use `File.write`.
+008.rb:1:1: C: [Correctable] Style/FileWrite: Use `File.write`.
+009.rb:1:5: C: [Correctable] Style/FileWrite: Use `File.write`.
+010.rb:1:1: C: [Correctable] Style/FileWrite: Use `File.write`.
+011.rb:1:5: C: Style/FileWrite: Use `File.write`.
+011.rb:5:6: C: [Correctable] Style/FileWrite: Use `File.write`.
+012.rb:1:5: C: Style/FileWrite: Use `File.write`.
+012.rb:5:6: C: [Correctable] Style/FileWrite: Use `File.write`.
+013.rb:1:1: C: Style/FileWrite: Use `File.write`.
+013.rb:2:12: C: [Correctable] Style/FileWrite: Use `File.write`.
+014.rb:1:5: C: [Correctable] Style/FileWrite: Use `File.write`.
+015.rb:1:5: C: [Correctable] Style/FileWrite: Use `File.write`.
+016.rb:1:5: C: Style/FileWrite: Use `File.write`.
+017.rb:2:3: C: [Correctable] Style/FileWrite: Use `File.write`.
+018.rb:1:10: C: Style/FileWrite: Use `File.write`.
+019.rb:1:11: C: Style/FileWrite: Use `File.write`.
 
-==> autocorrect exit=0 372 <==
+==> autocorrect exit=1 1269 <==
 001.rb:2:1: C: [Corrected] Style/FileWrite: Use `File.write`.
 003.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
 004.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
 005.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
 006.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
 007.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
+008.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
+009.rb:1:5: C: [Corrected] Style/FileWrite: Use `File.write`.
+010.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
+011.rb:1:5: C: [Corrected] Style/FileWrite: Use `File.write`.
+011.rb:5:6: C: [Corrected] Style/FileWrite: Use `File.write`.
+012.rb:1:5: C: [Corrected] Style/FileWrite: Use `File.write`.
+012.rb:5:6: C: [Corrected] Style/FileWrite: Use `File.write`.
+013.rb:1:1: C: [Corrected] Style/FileWrite: Use `File.write`.
+013.rb:2:12: C: [Corrected] Style/FileWrite: Use `File.write`.
+014.rb:1:5: C: [Corrected] Style/FileWrite: Use `File.write`.
+015.rb:1:5: C: [Corrected] Style/FileWrite: Use `File.write`.
+016.rb:1:5: C: Style/FileWrite: Use `File.write`.
+017.rb:2:3: C: [Corrected] Style/FileWrite: Use `File.write`.
+018.rb:1:10: C: Style/FileWrite: Use `File.write`.
+019.rb:1:11: C: Style/FileWrite: Use `File.write`.
 
 ==> corrected/001.rb 48 <==
 content = 'hello'
@@ -44,4 +74,56 @@ EOS
 File.write(<<~PATH.strip, content)
   path/to/file
 PATH
+
+==> corrected/008.rb 30 <==
+File.write(filename, content)
+
+==> corrected/009.rb 70 <==
+foo(File.write(filename, <<~EOS), bar) if condition
+    content
+  EOS
+
+==> corrected/010.rb 72 <==
+File.write(<<~PATH, content); foo(<<~EOS)
+  path/to/file
+PATH
+  bar
+EOS
+
+==> corrected/011.rb 66 <==
+foo(File.write(a, <<~X), File.write(b, <<~Y))
+    x
+  X
+    y
+  Y
+
+==> corrected/012.rb 59 <==
+foo(File.write(a, <<~X), File.write(b, content))
+    x
+  X
+
+==> corrected/013.rb 56 <==
+File.write(a, (File.write(b, <<~X)).to_s)
+      x
+    X
+
+==> corrected/014.rb 67 <==
+foo(File.write(filename, <<~EOS +
+    content
+  EOS
+    bar), baz)
+
+==> corrected/015.rb 95 <==
+foo(File.write(filename, <<~OUTER), bar)
+    content #{<<~INNER}
+      inner
+    INNER
+  OUTER
+
+==> corrected/017.rb 68 <==
+x = "a #{
+  File.write(filename, <<~EOS)
+      content
+    EOS
+} b"
 

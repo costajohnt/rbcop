@@ -10,17 +10,33 @@ AllCops:
 require 'enumerator'
 require 'uri'
 
-==> 001.rb 48 <==
+==> 001.rb 40 <==
+"#{require 'enumerator'
+require 'uri'}"
+
+==> 002.rb 36 <==
+require 'uri'; require 'enumerator'
+
+==> 003.rb 25 <==
+x = require 'enumerator'
+
+==> 004.rb 35 <==
+do_something(require 'enumerator')
+
+==> 005.rb 38 <==
+require 'enumerator' and do_something
+
+==> 006.rb 48 <==
 require 'enumerator' if condition
 require 'uri'
 
-==> 002.rb 54 <==
+==> 007.rb 54 <==
 if condition
   require 'enumerator'
 end
 require 'uri'
 
-==> 003.rb 114 <==
+==> 008.rb 114 <==
 require 'enumerator'
 require 'rational'
 require 'complex'

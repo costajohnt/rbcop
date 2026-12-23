@@ -30,51 +30,55 @@ Dir
   .each do |file|
   end
 
-==> 005.rb 60 <==
+==> 005.rb 57 <==
+Dir.glob(pattern) # comment
+  .sort.each { |file| file }
+
+==> 006.rb 60 <==
 Dir.glob(pattern). # comment
   sort.
   each { |file| file }
 
-==> 006.rb 50 <==
+==> 007.rb 50 <==
 Dir.glob(pattern).
   sort.
   each do |file|
   end
 
-==> 007.rb 50 <==
+==> 008.rb 50 <==
 Dir['./lib/**/*.rb'].sort.each(&method(:require))
 
-==> 008.rb 67 <==
+==> 009.rb 67 <==
 Dir.glob(Rails.root.join('test', '*.rb'), sort: false).each do
 end
 
-==> 009.rb 64 <==
+==> 010.rb 64 <==
 Dir.glob('./b/*.txt', './a/*.txt').sort.each(&method(:require))
 
-==> 010.rb 45 <==
+==> 011.rb 45 <==
 Dir.glob(*path).sort.each(&method(:require))
 
-==> 011.rb 59 <==
+==> 012.rb 59 <==
 Dir['./b/*.txt', './a/*.txt'].sort.each(&method(:require))
 
-==> 012.rb 40 <==
+==> 013.rb 40 <==
 Dir[*path].sort.each(&method(:require))
 
-==> 013.rb 31 <==
+==> 014.rb 31 <==
 Dir.glob('./lib/**/*.rb').sort
 
-==> 014.rb 24 <==
+==> 015.rb 24 <==
 sort { |a, b| a <=> b }
 
-==> 015.rb 74 <==
+==> 016.rb 74 <==
 Dir.glob('./lib/**/*.rb').sort { |a, b| b <=> a }.each(&method(:require))
 
-==> 016.rb 69 <==
+==> 017.rb 69 <==
 Dir.glob('./lib/**/*.rb').sort { _2 <=> _1 }.each(&method(:require))
 
-==> 017.rb 68 <==
+==> 018.rb 68 <==
 Dir.glob('./lib/**/*.rb').sort(&comparator).each(&method(:require))
 
-==> 018.rb 16 <==
+==> 019.rb 16 <==
 collection.sort
 

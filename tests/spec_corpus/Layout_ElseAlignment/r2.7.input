@@ -95,34 +95,41 @@ foo.bar = if baz
           end
 
 ==> 013.rb 87 <==
+foo&.bar = if baz
+             derp1
+           else
+             derp2
+           end
+
+==> 014.rb 87 <==
 foo[bar] = if baz
              derp1
            else
              derp2
            end
 
-==> 014.rb 52 <==
+==> 015.rb 52 <==
 var = if a
         0
       else
         1
       end
 
-==> 015.rb 30 <==
+==> 016.rb 30 <==
 var = if a
   0
 else b
   1
 end
 
-==> 016.rb 31 <==
+==> 017.rb 31 <==
 var = if a
   0
 elsif b
   1
 end
 
-==> 017.rb 57 <==
+==> 018.rb 57 <==
 var = case condition
       when a
         0
@@ -130,7 +137,7 @@ else
   1
 end
 
-==> 018.rb 50 <==
+==> 019.rb 50 <==
 var = case expr
       in a
         0
@@ -138,12 +145,12 @@ else
   1
 end
 
-==> 019.rb 31 <==
+==> 020.rb 31 <==
 var = if a
         0
       end
 
-==> 020.rb 38 <==
+==> 021.rb 38 <==
 var =
   if a
     0
@@ -151,40 +158,40 @@ var =
     1
   end
 
-==> 021.rb 34 <==
+==> 022.rb 34 <==
 var = while a
         b
       end
 
-==> 022.rb 34 <==
+==> 023.rb 34 <==
 var = until a
         b
       end
 
-==> 023.rb 44 <==
+==> 024.rb 44 <==
 if a
   a rescue nil
 else
   a rescue nil
 end
 
-==> 024.rb 40 <==
+==> 025.rb 40 <==
 unless cond
    func1
  else
    func2
 end
 
-==> 025.rb 18 <==
+==> 026.rb 18 <==
 unless a
 else
 end
 
-==> 026.rb 13 <==
+==> 027.rb 13 <==
 unless a
 end
 
-==> 027.rb 43 <==
+==> 028.rb 43 <==
 case a
 when b
   c
@@ -194,7 +201,7 @@ when d
   f
 end
 
-==> 028.rb 42 <==
+==> 029.rb 42 <==
 case a
 when b
   c
@@ -204,7 +211,7 @@ else
   f
 end
 
-==> 029.rb 92 <==
+==> 030.rb 92 <==
 case superclass
 when /\A(#{NAMESPACEMATCH})(?:\s|\Z)/
   $1
@@ -212,7 +219,7 @@ when "self"
   namespace.path
 end
 
-==> 030.rb 66 <==
+==> 031.rb 66 <==
 case 0
 in 0
   foo
@@ -224,7 +231,7 @@ in Integer
   qux
 end
 
-==> 031.rb 65 <==
+==> 032.rb 65 <==
 case 0
 in 0
   foo
@@ -236,7 +243,7 @@ else
   qux
 end
 
-==> 032.rb 59 <==
+==> 033.rb 59 <==
 case 0
 in 0
   foo
@@ -247,13 +254,13 @@ in Integer
 else
 end
 
-==> 033.rb 22 <==
+==> 034.rb 22 <==
 case 0
 in a
   p a
 end
 
-==> 034.rb 149 <==
+==> 035.rb 149 <==
 case code_type
   when 'ruby', 'sql', 'plain'
     code_type
@@ -265,15 +272,15 @@ case code_type
     'plain'
 end
 
-==> 035.rb 13 <==
+==> 036.rb 13 <==
 def test
 end
 
-==> 036.rb 18 <==
+==> 037.rb 18 <==
 def self.test
 end
 
-==> 037.rb 73 <==
+==> 038.rb 73 <==
 private def test
   something
 rescue
@@ -282,7 +289,7 @@ else
   something_else
 end
 
-==> 038.rb 121 <==
+==> 039.rb 121 <==
 private def test
           something
         rescue
@@ -291,7 +298,7 @@ private def test
           something_else
         end
 
-==> 039.rb 343 <==
+==> 040.rb 343 <==
 def my_func
   puts 'do something outside block'
   begin
@@ -307,7 +314,7 @@ else
   end
 end
 
-==> 040.rb 152 <==
+==> 041.rb 152 <==
 begin
   raise StandardError.new('Fail') if rand(2).odd?
 rescue StandardError => error
@@ -316,7 +323,7 @@ else
   $stdout.puts 'Lucky you!'
 end
 
-==> 041.rb 115 <==
+==> 042.rb 115 <==
 def my_func(string)
   puts string
 rescue => e
@@ -327,7 +334,7 @@ ensure
   puts 'I love methods that print'
 end
 
-==> 042.rb 117 <==
+==> 043.rb 117 <==
 def my_func(string)
   puts string
 rescue => e
@@ -338,7 +345,7 @@ ensure
   puts 'I love methods that print'
 end
 
-==> 043.rb 156 <==
+==> 044.rb 156 <==
 def my_func
   puts 'do something error prone'
 rescue SomeException
@@ -349,7 +356,7 @@ else
   puts 'normal handling'
 end
 
-==> 044.rb 158 <==
+==> 045.rb 158 <==
 def my_func
   puts 'do something error prone'
 rescue SomeException
@@ -360,25 +367,25 @@ rescue
   puts 'normal handling'
 end
 
-==> 045.rb 127 <==
+==> 046.rb 127 <==
 class MyClass
   puts 'do something error prone'
 rescue SomeException
   puts 'error handling'
 else
-  puts 'normal handling'
-end
-
-==> 046.rb 129 <==
-class MyClass
-  puts 'do something error prone'
-rescue SomeException
-  puts 'error handling'
-  else
   puts 'normal handling'
 end
 
 ==> 047.rb 129 <==
+class MyClass
+  puts 'do something error prone'
+rescue SomeException
+  puts 'error handling'
+  else
+  puts 'normal handling'
+end
+
+==> 048.rb 129 <==
 module MyModule
   puts 'do something error prone'
 rescue SomeException
@@ -387,7 +394,7 @@ else
   puts 'normal handling'
 end
 
-==> 048.rb 131 <==
+==> 049.rb 131 <==
 module MyModule
   puts 'do something error prone'
 rescue SomeException
@@ -396,7 +403,7 @@ rescue SomeException
   puts 'normal handling'
 end
 
-==> 049.rb 151 <==
+==> 050.rb 151 <==
 class << self
   puts 'do something error prone'
 rescue SomeException
@@ -407,7 +414,7 @@ ensure
   puts 'cleanup'
 end
 
-==> 050.rb 153 <==
+==> 051.rb 153 <==
 class << self
   puts 'do something error prone'
 rescue SomeException
@@ -418,7 +425,7 @@ ensure
   puts 'cleanup'
 end
 
-==> 051.rb 167 <==
+==> 052.rb 167 <==
 array_like.each do |n|
   puts 'do something error prone'
 rescue SomeException
@@ -429,7 +436,7 @@ else
   puts 'normal handling'
 end
 
-==> 052.rb 168 <==
+==> 053.rb 168 <==
 array_like.each do
   _1
   puts 'do something error prone'
@@ -441,7 +448,7 @@ else
   puts 'normal handling'
 end
 
-==> 053.rb 176 <==
+==> 054.rb 176 <==
 result = array_like.each do |n|
   puts 'do something error prone'
 rescue SomeException
@@ -452,7 +459,7 @@ else
   puts 'normal handling'
 end
 
-==> 054.rb 142 <==
+==> 055.rb 142 <==
 foo << array_like.map do |n|
   puts 'do something error prone'
 rescue SomeException
@@ -461,7 +468,7 @@ else
   puts 'normal handling'
 end
 
-==> 055.rb 140 <==
+==> 056.rb 140 <==
 foo(array_like.map do |n|
   puts 'do something error prone'
 rescue SomeException
@@ -470,7 +477,7 @@ else
   puts 'normal handling'
 end)
 
-==> 056.rb 151 <==
+==> 057.rb 151 <==
 result = foo << array_like.map do |n|
   puts 'do something error prone'
 rescue SomeException
@@ -479,7 +486,7 @@ else
   puts 'normal handling'
 end
 
-==> 057.rb 144 <==
+==> 058.rb 144 <==
 foo << array_like.map do |n|
   puts 'do something error prone'
 rescue SomeException
@@ -488,7 +495,7 @@ rescue SomeException
   puts 'normal handling'
 end
 
-==> 058.rb 169 <==
+==> 059.rb 169 <==
 array_like.each do |n|
   puts 'do something error prone'
 rescue SomeException

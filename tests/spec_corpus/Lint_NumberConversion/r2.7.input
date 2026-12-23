@@ -44,51 +44,66 @@ foo&.bar.to_i
 string_value = '10'
 string_value.to_i
 
-==> 011.rb 37 <==
+==> 011.rb 35 <==
+lookup(<<~TEXT)
+  key
+TEXT
+  .to_i
+
+==> 012.rb 21 <==
+value.to_i( # keep
+)
+
+==> 013.rb 32 <==
+lookup(<<~TEXT).to_i
+  key
+TEXT
+
+==> 014.rb 37 <==
 params = { id: 10 }
 params[:id].to_i
 
-==> 012.rb 28 <==
+==> 015.rb 28 <==
 args = [1,2,3]
 args[0].to_i
 
-==> 013.rb 20 <==
+==> 016.rb 20 <==
 params[:field].to_i
 
-==> 014.rb 12 <==
+==> 017.rb 12 <==
 Integer(10)
 
-==> 015.rb 12 <==
+==> 018.rb 12 <==
 Float('10')
 
-==> 016.rb 14 <==
+==> 019.rb 14 <==
 Complex('10')
 
-==> 017.rb 5 <==
+==> 020.rb 5 <==
 to_i
 
-==> 018.rb 50 <==
+==> 021.rb 50 <==
 delegate :to_f, to: :description, allow_nil: true
 
-==> 019.rb 43 <==
+==> 022.rb 43 <==
 "1,2,3,foo,5,6,7,8".split(',').map(&:to_i)
 
-==> 020.rb 44 <==
+==> 023.rb 44 <==
 "1,2,3,foo,5,6,7,8".split(',')&.map(&:to_i)
 
-==> 021.rb 42 <==
+==> 024.rb 42 <==
 "1,2,3,foo,5,6,7,8".split(',').map &:to_i
 
-==> 022.rb 17 <==
+==> 025.rb 17 <==
 "foo".try(:to_f)
 
-==> 023.rb 18 <==
+==> 026.rb 18 <==
 "foo"&.try(:to_f)
 
-==> 024.rb 14 <==
+==> 027.rb 14 <==
 var.to_i.to_f
 
-==> 025.rb 49 <==
+==> 028.rb 49 <==
 case foo.to_f
 when 0.0
   bar
@@ -96,22 +111,22 @@ else
   baz
 end.to_i
 
-==> 026.rb 35 <==
+==> 029.rb 35 <==
 values.map(&:to_f).inject(:+).to_f
 
-==> 027.rb 22 <==
+==> 030.rb 22 <==
 Integer(var, 10).to_f
 
-==> 028.rb 16 <==
+==> 031.rb 16 <==
 Float(var).to_i
 
-==> 029.rb 18 <==
+==> 032.rb 18 <==
 Complex(var).to_f
 
-==> 030.rb 33 <==
+==> 033.rb 33 <==
 method_name == :to_i
 hash[:to_f]
 
-==> 031.rb 18 <==
+==> 034.rb 18 <==
 "foo".send(:to_c)
 

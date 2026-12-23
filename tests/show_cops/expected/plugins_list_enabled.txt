@@ -365,6 +365,7 @@ RSpec/EmptyLineAfterExample
 RSpec/EmptyLineAfterExampleGroup
 RSpec/EmptyLineAfterFinalLet
 RSpec/EmptyLineAfterHook
+RSpec/EmptyLineAfterSharedInclusion
 RSpec/EmptyLineAfterSubject
 RSpec/EmptyMetadata
 RSpec/EmptyOutput

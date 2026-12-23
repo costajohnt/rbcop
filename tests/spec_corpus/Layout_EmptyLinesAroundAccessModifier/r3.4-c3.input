@@ -1,0 +1,120 @@
+==> .rubocop.yml 239 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Layout/EmptyLinesAroundAccessModifier:
+  EnforcedStyle: only_before
+Layout/EmptyLinesAroundBlockBody:
+  EnforcedStyle: empty_lines
+
+==> 000.rb 38 <==
+block do
+
+  something
+
+  private
+
+end
+
+==> 001.rb 31 <==
+block do
+
+  _1
+
+  private
+
+end
+
+==> 002.rb 31 <==
+block do
+
+  it
+
+  private
+
+end
+
+==> 003.rb 40 <==
+block do
+
+  something
+
+  protected
+
+end
+
+==> 004.rb 33 <==
+block do
+
+  _1
+
+  protected
+
+end
+
+==> 005.rb 33 <==
+block do
+
+  it
+
+  protected
+
+end
+
+==> 006.rb 37 <==
+block do
+
+  something
+
+  public
+
+end
+
+==> 007.rb 30 <==
+block do
+
+  _1
+
+  public
+
+end
+
+==> 008.rb 30 <==
+block do
+
+  it
+
+  public
+
+end
+
+==> 009.rb 46 <==
+block do
+
+  something
+
+  module_function
+
+end
+
+==> 010.rb 39 <==
+block do
+
+  _1
+
+  module_function
+
+end
+
+==> 011.rb 39 <==
+block do
+
+  it
+
+  module_function
+
+end
+

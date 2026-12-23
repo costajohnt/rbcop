@@ -1,4 +1,4 @@
-==> offenses exit=1 6514 <==
+==> offenses exit=1 6820 <==
 024.rb:2:1: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
 025.rb:2:4: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 3) spaces for indenting an expression spanning multiple lines.
 025.rb:4:4: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 3) spaces for indenting an expression spanning multiple lines.
@@ -19,40 +19,43 @@
 040.rb:3:37: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 34) spaces for indenting an expression spanning multiple lines.
 041.rb:4:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
 042.rb:3:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
-050.rb:2:15: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.baz` with `.foo` on line 1.
-051.rb:2:18: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `baz` with `value.foo.bar.` on line 1.
-052.rb:3:8: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.baz` with `.bar` on line 2.
-059.rb:2:25: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.joins` with `.select` on line 1.
-065.rb:5:9: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.baz` on line 4.
-078.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.b` with `.a` on line 1.
-078.rb:3:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.c` with `.a` on line 1.
-079.rb:3:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.d` with `.c` on line 2.
-085.rb:3:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 1) spaces for indenting an expression spanning multiple lines.
-089.rb:2:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
-092.rb:3:4: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `multiple_lines` with `here_is_a_string.` on line 1.
-093.rb:2:1: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.b` with `a` on line 1.
-094.rb:2:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
-095.rb:2:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
-099.rb:3:13: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.baz` with `.bar` on line 2.
-110.rb:3:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.each` with `.foo` on line 2.
-115.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
-116.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
-117.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
-118.rb:2:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `d` with `b.c.` on line 1.
-121.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.a` with `Foo` on line 1.
-122.rb:4:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.veeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeery_long_method_name` with `VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName` on line 3.
-123.rb:4:17: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.veeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeery_long_method_name` with `VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName` on line 3.
-124.rb:3:15: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `each_pair` with `refusal_advice_params.fetch(:actions).` on line 2.
-125.rb:9:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.merge` with `.reverse_merge` on line 8.
-125.rb:10:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.tap` with `.reverse_merge` on line 8.
-126.rb:5:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.parse` with `JSON` on line 4.
-126.rb:6:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.tap` with `JSON` on line 4.
-126.rb:7:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.to_json` with `JSON` on line 4.
-127.rb:3:4: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 3) spaces for indenting an expression spanning multiple lines.
-128.rb:6:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.uniq` with `.flatten` on line 5.
-130.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.first` with `.keys` on line 1.
+044.rb:3:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.baz` with `.(` on line 2.
+045.rb:3:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.baz` with `.(` on line 2.
+046.rb:4:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.(` on line 3.
+053.rb:2:15: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.baz` with `.foo` on line 1.
+054.rb:2:18: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `baz` with `value.foo.bar.` on line 1.
+055.rb:3:8: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.baz` with `.bar` on line 2.
+062.rb:2:25: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.joins` with `.select` on line 1.
+068.rb:5:9: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.baz` on line 4.
+081.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.b` with `.a` on line 1.
+081.rb:3:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.c` with `.a` on line 1.
+082.rb:3:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.d` with `.c` on line 2.
+088.rb:3:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 1) spaces for indenting an expression spanning multiple lines.
+092.rb:2:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
+095.rb:3:4: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `multiple_lines` with `here_is_a_string.` on line 1.
+096.rb:2:1: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.b` with `a` on line 1.
+097.rb:2:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
+098.rb:2:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
+102.rb:3:13: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.baz` with `.bar` on line 2.
+113.rb:3:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.each` with `.foo` on line 2.
+118.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
+119.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
+120.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
+121.rb:2:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `d` with `b.c.` on line 1.
+124.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.a` with `Foo` on line 1.
+125.rb:4:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.veeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeery_long_method_name` with `VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName` on line 3.
+126.rb:4:17: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.veeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeery_long_method_name` with `VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName` on line 3.
+127.rb:3:15: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `each_pair` with `refusal_advice_params.fetch(:actions).` on line 2.
+128.rb:9:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.merge` with `.reverse_merge` on line 8.
+128.rb:10:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.tap` with `.reverse_merge` on line 8.
+129.rb:5:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.parse` with `JSON` on line 4.
+129.rb:6:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.tap` with `JSON` on line 4.
+129.rb:7:7: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.to_json` with `JSON` on line 4.
+130.rb:3:4: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 3) spaces for indenting an expression spanning multiple lines.
+131.rb:6:5: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.uniq` with `.flatten` on line 5.
+133.rb:2:3: C: [Correctable] Layout/MultilineMethodCallIndentation: Align `.first` with `.keys` on line 1.
 
-==> autocorrect exit=0 6519 <==
+==> autocorrect exit=0 6819 <==
 024.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
 025.rb:2:4: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 3) spaces for indenting an expression spanning multiple lines.
 025.rb:4:4: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 3) spaces for indenting an expression spanning multiple lines.
@@ -73,39 +76,42 @@
 040.rb:3:37: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 34) spaces for indenting an expression spanning multiple lines.
 041.rb:4:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
 042.rb:3:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
-050.rb:2:15: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.baz` with `.foo` on line 1.
-051.rb:2:18: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `baz` with `value.foo.bar.` on line 1.
-052.rb:3:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.baz` with `.bar` on line 2.
-059.rb:2:25: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.joins` with `.select` on line 1.
-065.rb:5:9: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.baz` on line 4.
-078.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.b` with `.a` on line 1.
-078.rb:3:2: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.c` with `.a` on line 1.
-079.rb:3:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.c` on line 2.
-085.rb:3:2: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 1) spaces for indenting an expression spanning multiple lines.
-089.rb:2:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
-092.rb:3:4: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `multiple_lines` with `here_is_a_string.` on line 1.
-093.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.b` with `a` on line 1.
-094.rb:2:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
-095.rb:2:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
-099.rb:3:13: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.baz` with `.bar` on line 2.
-110.rb:3:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.each` with `.foo` on line 2.
-115.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
-116.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
-117.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
-118.rb:2:2: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `d` with `b.c.` on line 1.
-121.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.a` with `Foo` on line 1.
-122.rb:4:2: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.veeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeery_long_method_name` with `VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName` on line 3.
-123.rb:4:17: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.veeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeery_long_method_name` with `VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName` on line 3.
-124.rb:3:15: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `each_pair` with `refusal_advice_params.fetch(:actions).` on line 2.
-125.rb:9:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.merge` with `.reverse_merge` on line 8.
-125.rb:10:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.tap` with `.reverse_merge` on line 8.
-126.rb:5:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.parse` with `JSON` on line 4.
-126.rb:6:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.tap` with `JSON` on line 4.
-126.rb:7:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.to_json` with `JSON` on line 4.
-127.rb:3:4: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 3) spaces for indenting an expression spanning multiple lines.
-128.rb:6:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.uniq` with `.flatten` on line 5.
-128.rb:7:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.delete_if` with `.uniq` on line 6.
-130.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.first` with `.keys` on line 1.
+044.rb:3:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.baz` with `.(` on line 2.
+045.rb:3:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.baz` with `.(` on line 2.
+046.rb:4:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.(` on line 3.
+053.rb:2:15: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.baz` with `.foo` on line 1.
+054.rb:2:18: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `baz` with `value.foo.bar.` on line 1.
+055.rb:3:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.baz` with `.bar` on line 2.
+062.rb:2:25: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.joins` with `.select` on line 1.
+068.rb:5:9: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.baz` on line 4.
+081.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.b` with `.a` on line 1.
+081.rb:3:2: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.c` with `.a` on line 1.
+082.rb:3:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.c` on line 2.
+088.rb:3:2: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 1) spaces for indenting an expression spanning multiple lines.
+092.rb:2:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
+095.rb:3:4: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `multiple_lines` with `here_is_a_string.` on line 1.
+096.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.b` with `a` on line 1.
+097.rb:2:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
+098.rb:2:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `b` with `a.` on line 1.
+102.rb:3:13: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.baz` with `.bar` on line 2.
+113.rb:3:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.each` with `.foo` on line 2.
+118.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
+119.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
+120.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `.bar` on line 1.
+121.rb:2:2: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `d` with `b.c.` on line 1.
+124.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.a` with `Foo` on line 1.
+125.rb:4:2: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.veeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeery_long_method_name` with `VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName` on line 3.
+126.rb:4:17: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.veeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeery_long_method_name` with `VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName` on line 3.
+127.rb:3:15: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `each_pair` with `refusal_advice_params.fetch(:actions).` on line 2.
+128.rb:9:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.merge` with `.reverse_merge` on line 8.
+128.rb:10:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.tap` with `.reverse_merge` on line 8.
+129.rb:5:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.parse` with `JSON` on line 4.
+129.rb:6:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.tap` with `JSON` on line 4.
+129.rb:7:7: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.to_json` with `JSON` on line 4.
+130.rb:3:4: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 3) spaces for indenting an expression spanning multiple lines.
+131.rb:6:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.uniq` with `.flatten` on line 5.
+131.rb:7:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.delete_if` with `.uniq` on line 6.
+133.rb:2:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.first` with `.keys` on line 1.
 
 ==> corrected/024.rb 7 <==
 a.
@@ -204,25 +210,44 @@ def foo
     .nil?
 end
 
-==> corrected/050.rb 49 <==
+==> corrected/044.rb 36 <==
+{
+  key: foo.(bar)
+          .baz
+}
+
+==> corrected/045.rb 34 <==
+{
+  key: {}.(bar)
+         .baz
+}
+
+==> corrected/046.rb 44 <==
+{
+  key: foo.bar do
+  end.(baz)
+     .qux
+}
+
+==> corrected/053.rb 49 <==
 method(key: value.foo.bar
                  .baz)
 
-==> corrected/051.rb 44 <==
+==> corrected/054.rb 44 <==
 method(key: value.foo.bar.
             baz)
 
-==> corrected/052.rb 34 <==
+==> corrected/055.rb 34 <==
 {
   key: Foo.bar
           .baz
 }
 
-==> corrected/059.rb 61 <==
+==> corrected/062.rb 61 <==
 Foo.where(id: Bar.select(:id)
                  .joins(:bar))
 
-==> corrected/065.rb 52 <==
+==> corrected/068.rb 52 <==
 {
   key: Foo.bar do |x|
     x
@@ -230,85 +255,85 @@ Foo.where(id: Bar.select(:id)
      .qux
 }
 
-==> corrected/078.rb 21 <==
+==> corrected/081.rb 21 <==
 User.a
     .b
     .c
 
-==> corrected/079.rb 21 <==
+==> corrected/082.rb 21 <==
 a do
   b.c
    .d
 end
 
-==> corrected/085.rb 12 <==
+==> corrected/088.rb 12 <==
 a
   .b
   .c
 
-==> corrected/089.rb 27 <==
+==> corrected/092.rb 27 <==
 if a.
    b
   something
 end
 
-==> corrected/092.rb 93 <==
+==> corrected/095.rb 93 <==
 flash[:error] = here_is_a_string.
                 that_spans.
                 multiple_lines
 
-==> corrected/093.rb 35 <==
+==> corrected/096.rb 35 <==
 unless a
        .b
   something
 end
 
-==> corrected/094.rb 33 <==
+==> corrected/097.rb 33 <==
 while a.
       b
   something
 end
 
-==> corrected/095.rb 33 <==
+==> corrected/098.rb 33 <==
 until a.
       b
   something
 end
 
-==> corrected/099.rb 36 <==
+==> corrected/102.rb 36 <==
 do_something.foo do
 end.bar
    .baz
 
-==> corrected/110.rb 70 <==
+==> corrected/113.rb 70 <==
 obj
   .foo { _1.a }.bar { _1.b }
   .each do |x|
   do_something(x)
 end
 
-==> corrected/115.rb 43 <==
+==> corrected/118.rb 43 <==
 (0..foo).bar { baz }
         .qux { quux }
 
-==> corrected/116.rb 34 <==
+==> corrected/119.rb 34 <==
 (0..foo).bar { baz }
         .qux
 
-==> corrected/117.rb 35 <==
+==> corrected/120.rb 35 <==
 (0..foo).bar
         .qux { quux }
 
-==> corrected/118.rb 15 <==
+==> corrected/121.rb 15 <==
 a = b.c.
     d
 
-==> corrected/121.rb 31 <==
+==> corrected/124.rb 31 <==
 bar = Foo
       .a
       .b(c)
 
-==> corrected/122.rb 144 <==
+==> corrected/125.rb 144 <==
 def foo
   bar(
     key: VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName
@@ -316,7 +341,7 @@ def foo
   )
 end
 
-==> corrected/123.rb 144 <==
+==> corrected/126.rb 144 <==
 def foo
   bar(
     key: VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName
@@ -324,7 +349,7 @@ def foo
   )
 end
 
-==> corrected/124.rb 221 <==
+==> corrected/127.rb 221 <==
 parsed_params = refusal_advice_params.merge(
   actions: refusal_advice_params.fetch(:actions).
            each_pair do |_, suggestions|
@@ -332,7 +357,7 @@ parsed_params = refusal_advice_params.merge(
            end
 ).to_h
 
-==> corrected/125.rb 432 <==
+==> corrected/128.rb 432 <==
 def payload
   {
     type: 'action',
@@ -349,7 +374,7 @@ def payload
   }.deep_symbolize_keys
 end
 
-==> corrected/126.rb 176 <==
+==> corrected/129.rb 176 <==
 add_to_git_repo(
   initial_repo,
   "about.json" =>
@@ -359,12 +384,12 @@ add_to_git_repo(
     .to_json,
 )
 
-==> corrected/127.rb 20 <==
+==> corrected/130.rb 20 <==
 (a +
  b).foo
   .bar
 
-==> corrected/128.rb 155 <==
+==> corrected/131.rb 155 <==
 def targets_for(path)
   fullpath = fullpath_for(path)
   [
@@ -374,7 +399,7 @@ def targets_for(path)
    .delete_if { |entry| dot_directory?(entry) }
 end
 
-==> corrected/130.rb 41 <==
+==> corrected/133.rb 41 <==
 { a: 1, b: 2 }.keys
               .first
 

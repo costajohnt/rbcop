@@ -1,4 +1,4 @@
-==> offenses exit=1 6813 <==
+==> offenses exit=1 7130 <==
 000.rb:2:3: W: [Correctable] Layout/EndAlignment: `end` at 2, 2 is not aligned with `class` at 1, 0.
 001.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `module` at 1, 0.
 002.rb:2:3: W: [Correctable] Layout/EndAlignment: `end` at 2, 2 is not aligned with `class` at 1, 0.
@@ -16,56 +16,59 @@
 023.rb:2:1: W: [Correctable] Layout/EndAlignment: `end` at 2, 0 is not aligned with `until` at 1, 8.
 024.rb:2:1: W: [Correctable] Layout/EndAlignment: `end` at 2, 0 is not aligned with `case` at 1, 8.
 025.rb:3:1: W: [Correctable] Layout/EndAlignment: `end` at 3, 0 is not aligned with `case` at 1, 8.
-034.rb:5:12: W: [Correctable] Layout/EndAlignment: `end` at 5, 11 is not aligned with `variable + if` at 1, 0.
-035.rb:5:12: W: [Correctable] Layout/EndAlignment: `end` at 5, 11 is not aligned with `variable - if` at 1, 0.
-036.rb:3:13: W: [Correctable] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable + (if` at 1, 0.
-037.rb:3:13: W: [Correctable] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable + ((if` at 1, 0.
-038.rb:3:13: W: [Correctable] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable = (if` at 1, 0.
-039.rb:4:3: W: [Correctable] Layout/EndAlignment: `end` at 4, 2 is not aligned with `case` at 1, 20.
-040.rb:3:1: W: [Correctable] Layout/EndAlignment: `end` at 3, 0 is not aligned with `foo(if` at 1, 11.
-041.rb:3:11: W: [Correctable] Layout/EndAlignment: `end` at 3, 10 is not aligned with `foo(bar, (if` at 1, 0.
-042.rb:3:11: W: [Correctable] Layout/EndAlignment: `end` at 3, 10 is not aligned with `foo(bar, (if` at 1, 0.
-043.rb:3:18: W: [Correctable] Layout/EndAlignment: `end` at 3, 17 is not aligned with `bar.baz(qux, if` at 1, 4.
-044.rb:7:1: W: [Correctable] Layout/EndAlignment: `end` at 7, 0 is not aligned with `case` at 2, 2.
-047.rb:3:14: W: [Correctable] Layout/EndAlignment: `end` at 3, 13 is not aligned with `do_something case` at 1, 0.
+035.rb:3:12: W: [Correctable] Layout/EndAlignment: `end` at 3, 11 is not aligned with `obj&.foo = if` at 1, 0.
+036.rb:3:10: W: [Correctable] Layout/EndAlignment: `end` at 3, 9 is not aligned with `obj&.foo(if` at 1, 0.
+037.rb:5:12: W: [Correctable] Layout/EndAlignment: `end` at 5, 11 is not aligned with `variable + if` at 1, 0.
+038.rb:5:12: W: [Correctable] Layout/EndAlignment: `end` at 5, 11 is not aligned with `variable - if` at 1, 0.
+039.rb:3:13: W: [Correctable] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable + (if` at 1, 0.
+040.rb:3:13: W: [Correctable] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable + ((if` at 1, 0.
+041.rb:3:13: W: [Correctable] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable = (if` at 1, 0.
+042.rb:3:5: W: [Correctable] Layout/EndAlignment: `end` at 3, 4 is not aligned with `if` at 1, 6.
+043.rb:4:3: W: [Correctable] Layout/EndAlignment: `end` at 4, 2 is not aligned with `case` at 1, 20.
+044.rb:3:1: W: [Correctable] Layout/EndAlignment: `end` at 3, 0 is not aligned with `foo(if` at 1, 11.
+045.rb:3:11: W: [Correctable] Layout/EndAlignment: `end` at 3, 10 is not aligned with `foo(bar, (if` at 1, 0.
+046.rb:3:11: W: [Correctable] Layout/EndAlignment: `end` at 3, 10 is not aligned with `foo(bar, (if` at 1, 0.
+047.rb:3:18: W: [Correctable] Layout/EndAlignment: `end` at 3, 17 is not aligned with `bar.baz(qux, if` at 1, 4.
 048.rb:7:1: W: [Correctable] Layout/EndAlignment: `end` at 7, 0 is not aligned with `case` at 2, 2.
-050.rb:2:6: W: [Correctable] Layout/EndAlignment: `end` at 2, 5 is not aligned with `test case` at 1, 0.
-052.rb:2:6: W: [Correctable] Layout/EndAlignment: `end` at 2, 5 is not aligned with `test case` at 1, 0.
-067.rb:3:7: W: [Correctable] Layout/EndAlignment: `end` at 3, 6 is not aligned with `var = if` at 1, 0.
-069.rb:3:7: W: [Correctable] Layout/EndAlignment: `end` at 3, 6 is not aligned with `var = if` at 1, 0.
-070.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = if` at 1, 0.
-071.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = unless` at 1, 0.
-072.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = while` at 1, 0.
-073.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = until` at 1, 0.
-074.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << if` at 1, 0.
-075.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << unless` at 1, 0.
-076.rb:2:10: W: [Correctable] Layout/EndAlignment: `end` at 2, 9 is not aligned with `var[x] = while` at 1, 0.
-077.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << until` at 1, 0.
-078.rb:3:1: W: [Correctable] Layout/EndAlignment: `end` at 3, 0 is not aligned with `if` at 2, 2.
-079.rb:3:2: W: [Correctable] Layout/EndAlignment: `end` at 3, 1 is not aligned with `unless` at 2, 2.
-080.rb:4:4: W: [Correctable] Layout/EndAlignment: `end` at 4, 3 is not aligned with `while` at 3, 2.
-081.rb:4:5: W: [Correctable] Layout/EndAlignment: `end` at 4, 4 is not aligned with `until` at 2, 2.
-082.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = until` at 1, 0.
-093.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = case` at 1, 0.
-094.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `@var = if` at 1, 0.
-095.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `@@var = if` at 1, 0.
-096.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `$var = if` at 1, 0.
-097.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `CNST = if` at 1, 0.
-098.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `a, b = if` at 1, 0.
-099.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `var ||= if` at 1, 0.
-100.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `var &&= if` at 1, 0.
-101.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var += if` at 1, 0.
-102.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `h[k] = if` at 1, 0.
-103.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << case` at 1, 0.
-104.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `@var << if` at 1, 0.
-105.rb:2:10: W: [Correctable] Layout/EndAlignment: `end` at 2, 9 is not aligned with `@@var << if` at 1, 0.
-106.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `$var << if` at 1, 0.
-107.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `CNST << if` at 1, 0.
-108.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `h[k] << if` at 1, 0.
-109.rb:2:10: W: [Correctable] Layout/EndAlignment: `end` at 2, 9 is not aligned with `h.k = if` at 1, 0.
-110.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = case` at 1, 0.
+051.rb:3:14: W: [Correctable] Layout/EndAlignment: `end` at 3, 13 is not aligned with `do_something case` at 1, 0.
+052.rb:7:1: W: [Correctable] Layout/EndAlignment: `end` at 7, 0 is not aligned with `case` at 2, 2.
+054.rb:2:6: W: [Correctable] Layout/EndAlignment: `end` at 2, 5 is not aligned with `test case` at 1, 0.
+056.rb:2:6: W: [Correctable] Layout/EndAlignment: `end` at 2, 5 is not aligned with `test case` at 1, 0.
+071.rb:3:7: W: [Correctable] Layout/EndAlignment: `end` at 3, 6 is not aligned with `var = if` at 1, 0.
+073.rb:3:7: W: [Correctable] Layout/EndAlignment: `end` at 3, 6 is not aligned with `var = if` at 1, 0.
+074.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = if` at 1, 0.
+075.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = unless` at 1, 0.
+076.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = while` at 1, 0.
+077.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = until` at 1, 0.
+078.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << if` at 1, 0.
+079.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << unless` at 1, 0.
+080.rb:2:10: W: [Correctable] Layout/EndAlignment: `end` at 2, 9 is not aligned with `var[x] = while` at 1, 0.
+081.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << until` at 1, 0.
+082.rb:3:1: W: [Correctable] Layout/EndAlignment: `end` at 3, 0 is not aligned with `if` at 2, 2.
+083.rb:3:2: W: [Correctable] Layout/EndAlignment: `end` at 3, 1 is not aligned with `unless` at 2, 2.
+084.rb:4:4: W: [Correctable] Layout/EndAlignment: `end` at 4, 3 is not aligned with `while` at 3, 2.
+085.rb:4:5: W: [Correctable] Layout/EndAlignment: `end` at 4, 4 is not aligned with `until` at 2, 2.
+086.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = until` at 1, 0.
+097.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = case` at 1, 0.
+098.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `@var = if` at 1, 0.
+099.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `@@var = if` at 1, 0.
+100.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `$var = if` at 1, 0.
+101.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `CNST = if` at 1, 0.
+102.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `a, b = if` at 1, 0.
+103.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `var ||= if` at 1, 0.
+104.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `var &&= if` at 1, 0.
+105.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var += if` at 1, 0.
+106.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `h[k] = if` at 1, 0.
+107.rb:2:8: W: [Correctable] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << case` at 1, 0.
+108.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `@var << if` at 1, 0.
+109.rb:2:10: W: [Correctable] Layout/EndAlignment: `end` at 2, 9 is not aligned with `@@var << if` at 1, 0.
+110.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `$var << if` at 1, 0.
+111.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `CNST << if` at 1, 0.
+112.rb:2:9: W: [Correctable] Layout/EndAlignment: `end` at 2, 8 is not aligned with `h[k] << if` at 1, 0.
+113.rb:2:10: W: [Correctable] Layout/EndAlignment: `end` at 2, 9 is not aligned with `h.k = if` at 1, 0.
+114.rb:2:7: W: [Correctable] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = case` at 1, 0.
 
-==> autocorrect exit=0 6683 <==
+==> autocorrect exit=0 6994 <==
 000.rb:2:3: W: [Corrected] Layout/EndAlignment: `end` at 2, 2 is not aligned with `class` at 1, 0.
 001.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `module` at 1, 0.
 002.rb:2:3: W: [Corrected] Layout/EndAlignment: `end` at 2, 2 is not aligned with `class` at 1, 0.
@@ -83,54 +86,57 @@
 023.rb:2:1: W: [Corrected] Layout/EndAlignment: `end` at 2, 0 is not aligned with `until` at 1, 8.
 024.rb:2:1: W: [Corrected] Layout/EndAlignment: `end` at 2, 0 is not aligned with `case` at 1, 8.
 025.rb:3:1: W: [Corrected] Layout/EndAlignment: `end` at 3, 0 is not aligned with `case` at 1, 8.
-034.rb:5:12: W: [Corrected] Layout/EndAlignment: `end` at 5, 11 is not aligned with `variable + if` at 1, 0.
-035.rb:5:12: W: [Corrected] Layout/EndAlignment: `end` at 5, 11 is not aligned with `variable - if` at 1, 0.
-036.rb:3:13: W: [Corrected] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable + (if` at 1, 0.
-037.rb:3:13: W: [Corrected] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable + ((if` at 1, 0.
-038.rb:3:13: W: [Corrected] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable = (if` at 1, 0.
-039.rb:4:3: W: [Corrected] Layout/EndAlignment: `end` at 4, 2 is not aligned with `case` at 1, 20.
-040.rb:3:1: W: [Corrected] Layout/EndAlignment: `end` at 3, 0 is not aligned with `foo(if` at 1, 11.
-041.rb:3:11: W: [Corrected] Layout/EndAlignment: `end` at 3, 10 is not aligned with `foo(bar, (if` at 1, 0.
-042.rb:3:11: W: [Corrected] Layout/EndAlignment: `end` at 3, 10 is not aligned with `foo(bar, (if` at 1, 0.
-043.rb:3:18: W: [Corrected] Layout/EndAlignment: `end` at 3, 17 is not aligned with `bar.baz(qux, if` at 1, 4.
-044.rb:7:1: W: [Corrected] Layout/EndAlignment: `end` at 7, 0 is not aligned with `case` at 2, 2.
-047.rb:3:14: W: [Corrected] Layout/EndAlignment: `end` at 3, 13 is not aligned with `do_something case` at 1, 0.
+035.rb:3:12: W: [Corrected] Layout/EndAlignment: `end` at 3, 11 is not aligned with `obj&.foo = if` at 1, 0.
+036.rb:3:10: W: [Corrected] Layout/EndAlignment: `end` at 3, 9 is not aligned with `obj&.foo(if` at 1, 0.
+037.rb:5:12: W: [Corrected] Layout/EndAlignment: `end` at 5, 11 is not aligned with `variable + if` at 1, 0.
+038.rb:5:12: W: [Corrected] Layout/EndAlignment: `end` at 5, 11 is not aligned with `variable - if` at 1, 0.
+039.rb:3:13: W: [Corrected] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable + (if` at 1, 0.
+040.rb:3:13: W: [Corrected] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable + ((if` at 1, 0.
+041.rb:3:13: W: [Corrected] Layout/EndAlignment: `end` at 3, 12 is not aligned with `variable = (if` at 1, 0.
+042.rb:3:5: W: [Corrected] Layout/EndAlignment: `end` at 3, 4 is not aligned with `if` at 1, 6.
+043.rb:4:3: W: [Corrected] Layout/EndAlignment: `end` at 4, 2 is not aligned with `case` at 1, 20.
+044.rb:3:1: W: [Corrected] Layout/EndAlignment: `end` at 3, 0 is not aligned with `foo(if` at 1, 11.
+045.rb:3:11: W: [Corrected] Layout/EndAlignment: `end` at 3, 10 is not aligned with `foo(bar, (if` at 1, 0.
+046.rb:3:11: W: [Corrected] Layout/EndAlignment: `end` at 3, 10 is not aligned with `foo(bar, (if` at 1, 0.
+047.rb:3:18: W: [Corrected] Layout/EndAlignment: `end` at 3, 17 is not aligned with `bar.baz(qux, if` at 1, 4.
 048.rb:7:1: W: [Corrected] Layout/EndAlignment: `end` at 7, 0 is not aligned with `case` at 2, 2.
-050.rb:2:6: W: [Corrected] Layout/EndAlignment: `end` at 2, 5 is not aligned with `test case` at 1, 0.
-052.rb:2:6: W: [Corrected] Layout/EndAlignment: `end` at 2, 5 is not aligned with `test case` at 1, 0.
-067.rb:3:7: W: [Corrected] Layout/EndAlignment: `end` at 3, 6 is not aligned with `var = if` at 1, 0.
-069.rb:3:7: W: [Corrected] Layout/EndAlignment: `end` at 3, 6 is not aligned with `var = if` at 1, 0.
-070.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = if` at 1, 0.
-071.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = unless` at 1, 0.
-072.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = while` at 1, 0.
-073.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = until` at 1, 0.
-074.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << if` at 1, 0.
-075.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << unless` at 1, 0.
-076.rb:2:10: W: [Corrected] Layout/EndAlignment: `end` at 2, 9 is not aligned with `var[x] = while` at 1, 0.
-077.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << until` at 1, 0.
-078.rb:3:1: W: [Corrected] Layout/EndAlignment: `end` at 3, 0 is not aligned with `if` at 2, 2.
-079.rb:3:2: W: [Corrected] Layout/EndAlignment: `end` at 3, 1 is not aligned with `unless` at 2, 2.
-080.rb:4:4: W: [Corrected] Layout/EndAlignment: `end` at 4, 3 is not aligned with `while` at 3, 2.
-081.rb:4:5: W: [Corrected] Layout/EndAlignment: `end` at 4, 4 is not aligned with `until` at 2, 2.
-082.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = until` at 1, 0.
-093.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = case` at 1, 0.
-094.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `@var = if` at 1, 0.
-095.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `@@var = if` at 1, 0.
-096.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `$var = if` at 1, 0.
-097.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `CNST = if` at 1, 0.
-098.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `a, b = if` at 1, 0.
-099.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `var ||= if` at 1, 0.
-100.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `var &&= if` at 1, 0.
-101.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var += if` at 1, 0.
-102.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `h[k] = if` at 1, 0.
-103.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << case` at 1, 0.
-104.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `@var << if` at 1, 0.
-105.rb:2:10: W: [Corrected] Layout/EndAlignment: `end` at 2, 9 is not aligned with `@@var << if` at 1, 0.
-106.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `$var << if` at 1, 0.
-107.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `CNST << if` at 1, 0.
-108.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `h[k] << if` at 1, 0.
-109.rb:2:10: W: [Corrected] Layout/EndAlignment: `end` at 2, 9 is not aligned with `h.k = if` at 1, 0.
-110.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = case` at 1, 0.
+051.rb:3:14: W: [Corrected] Layout/EndAlignment: `end` at 3, 13 is not aligned with `do_something case` at 1, 0.
+052.rb:7:1: W: [Corrected] Layout/EndAlignment: `end` at 7, 0 is not aligned with `case` at 2, 2.
+054.rb:2:6: W: [Corrected] Layout/EndAlignment: `end` at 2, 5 is not aligned with `test case` at 1, 0.
+056.rb:2:6: W: [Corrected] Layout/EndAlignment: `end` at 2, 5 is not aligned with `test case` at 1, 0.
+071.rb:3:7: W: [Corrected] Layout/EndAlignment: `end` at 3, 6 is not aligned with `var = if` at 1, 0.
+073.rb:3:7: W: [Corrected] Layout/EndAlignment: `end` at 3, 6 is not aligned with `var = if` at 1, 0.
+074.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = if` at 1, 0.
+075.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = unless` at 1, 0.
+076.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = while` at 1, 0.
+077.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = until` at 1, 0.
+078.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << if` at 1, 0.
+079.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << unless` at 1, 0.
+080.rb:2:10: W: [Corrected] Layout/EndAlignment: `end` at 2, 9 is not aligned with `var[x] = while` at 1, 0.
+081.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << until` at 1, 0.
+082.rb:3:1: W: [Corrected] Layout/EndAlignment: `end` at 3, 0 is not aligned with `if` at 2, 2.
+083.rb:3:2: W: [Corrected] Layout/EndAlignment: `end` at 3, 1 is not aligned with `unless` at 2, 2.
+084.rb:4:4: W: [Corrected] Layout/EndAlignment: `end` at 4, 3 is not aligned with `while` at 3, 2.
+085.rb:4:5: W: [Corrected] Layout/EndAlignment: `end` at 4, 4 is not aligned with `until` at 2, 2.
+086.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = until` at 1, 0.
+097.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = case` at 1, 0.
+098.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `@var = if` at 1, 0.
+099.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `@@var = if` at 1, 0.
+100.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `$var = if` at 1, 0.
+101.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `CNST = if` at 1, 0.
+102.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `a, b = if` at 1, 0.
+103.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `var ||= if` at 1, 0.
+104.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `var &&= if` at 1, 0.
+105.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var += if` at 1, 0.
+106.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `h[k] = if` at 1, 0.
+107.rb:2:8: W: [Corrected] Layout/EndAlignment: `end` at 2, 7 is not aligned with `var << case` at 1, 0.
+108.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `@var << if` at 1, 0.
+109.rb:2:10: W: [Corrected] Layout/EndAlignment: `end` at 2, 9 is not aligned with `@@var << if` at 1, 0.
+110.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `$var << if` at 1, 0.
+111.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `CNST << if` at 1, 0.
+112.rb:2:9: W: [Corrected] Layout/EndAlignment: `end` at 2, 8 is not aligned with `h[k] << if` at 1, 0.
+113.rb:2:10: W: [Corrected] Layout/EndAlignment: `end` at 2, 9 is not aligned with `h.k = if` at 1, 0.
+114.rb:2:7: W: [Corrected] Layout/EndAlignment: `end` at 2, 6 is not aligned with `var = case` at 1, 0.
 
 ==> corrected/000.rb 15 <==
 class Test
@@ -201,62 +207,77 @@ puts 1; case a
         in b
         end
 
-==> corrected/034.rb 78 <==
+==> corrected/035.rb 39 <==
+obj&.foo = if bar
+             baz
+end
+
+==> corrected/036.rb 36 <==
+obj&.foo(if bar
+           baz
+end)
+
+==> corrected/037.rb 78 <==
 variable + if condition
              foo
            else
              bar
 end
 
-==> corrected/035.rb 78 <==
+==> corrected/038.rb 78 <==
 variable - if condition
              foo
            else
              bar
 end
 
-==> corrected/036.rb 42 <==
+==> corrected/039.rb 42 <==
 variable + (if bar
               baz
 end)
 
-==> corrected/037.rb 44 <==
+==> corrected/040.rb 44 <==
 variable + ((if bar
               baz
 end))
 
-==> corrected/038.rb 50 <==
+==> corrected/041.rb 50 <==
 variable = (if bar
               baz
 end) + other
 
-==> corrected/039.rb 102 <==
+==> corrected/042.rb 54 <==
+foo([(if bar
+        baz
+      end)].compact + other)
+
+==> corrected/043.rb 102 <==
 variable = other || case a
                     when b
                       c
                     end
 
-==> corrected/040.rb 44 <==
+==> corrected/044.rb 44 <==
 variable = foo(if bar
   baz
            end)
 
-==> corrected/041.rb 39 <==
+==> corrected/045.rb 39 <==
 foo(bar, (if baz
             qux
 end))
 
-==> corrected/042.rb 44 <==
+==> corrected/046.rb 44 <==
 foo(bar, (if baz
             qux
 end).to_s)
 
-==> corrected/043.rb 59 <==
+==> corrected/047.rb 59 <==
 foo bar.baz(qux, if quux
                    corge
     end)
 
-==> corrected/044.rb 72 <==
+==> corrected/048.rb 72 <==
 format(
   case condition
   when foo
@@ -266,12 +287,12 @@ format(
   end, qux
 )
 
-==> corrected/047.rb 67 <==
+==> corrected/051.rb 67 <==
 do_something case condition
              when expr
 end.method_call
 
-==> corrected/048.rb 68 <==
+==> corrected/052.rb 68 <==
 format(
   case pattern
   in foo
@@ -281,151 +302,151 @@ format(
   end, qux
 )
 
-==> corrected/050.rb 23 <==
+==> corrected/054.rb 23 <==
 test case a when b
 end
 
-==> corrected/052.rb 22 <==
+==> corrected/056.rb 22 <==
 test case a; in b
 end
 
-==> corrected/067.rb 36 <==
+==> corrected/071.rb 36 <==
 var = if test
         foo
 end || ""
 
-==> corrected/069.rb 36 <==
+==> corrected/073.rb 36 <==
 var = if test
         foo
 end && ""
 
-==> corrected/070.rb 18 <==
+==> corrected/074.rb 18 <==
 var = if test
 end
 
-==> corrected/071.rb 22 <==
+==> corrected/075.rb 22 <==
 var = unless test
 end
 
-==> corrected/072.rb 21 <==
+==> corrected/076.rb 21 <==
 var = while test
 end
 
-==> corrected/073.rb 21 <==
+==> corrected/077.rb 21 <==
 var = until test
 end
 
-==> corrected/074.rb 19 <==
+==> corrected/078.rb 19 <==
 var << if test
 end
 
-==> corrected/075.rb 23 <==
+==> corrected/079.rb 23 <==
 var << unless test
 end
 
-==> corrected/076.rb 24 <==
+==> corrected/080.rb 24 <==
 var[x] = while test
 end
 
-==> corrected/077.rb 22 <==
+==> corrected/081.rb 22 <==
 var << until test
 end
 
-==> corrected/078.rb 22 <==
+==> corrected/082.rb 22 <==
 var =
   if test
   end
 
-==> corrected/079.rb 26 <==
+==> corrected/083.rb 26 <==
 var =
   unless test
   end
 
-==> corrected/080.rb 37 <==
+==> corrected/084.rb 37 <==
 var =
   # comment
   while test
   end
 
-==> corrected/081.rb 42 <==
+==> corrected/085.rb 42 <==
 var =
   until test
     do_something
   end
 
-==> corrected/082.rb 23 <==
+==> corrected/086.rb 23 <==
 var = until test
 end.j
 
-==> corrected/093.rb 24 <==
+==> corrected/097.rb 24 <==
 var = case a when b
 end
 
-==> corrected/094.rb 19 <==
+==> corrected/098.rb 19 <==
 @var = if test
 end
 
-==> corrected/095.rb 20 <==
+==> corrected/099.rb 20 <==
 @@var = if test
 end
 
-==> corrected/096.rb 19 <==
+==> corrected/100.rb 19 <==
 $var = if test
 end
 
-==> corrected/097.rb 19 <==
+==> corrected/101.rb 19 <==
 CNST = if test
 end
 
-==> corrected/098.rb 19 <==
+==> corrected/102.rb 19 <==
 a, b = if test
 end
 
-==> corrected/099.rb 20 <==
+==> corrected/103.rb 20 <==
 var ||= if test
 end
 
-==> corrected/100.rb 20 <==
+==> corrected/104.rb 20 <==
 var &&= if test
 end
 
-==> corrected/101.rb 19 <==
+==> corrected/105.rb 19 <==
 var += if test
 end
 
-==> corrected/102.rb 19 <==
+==> corrected/106.rb 19 <==
 h[k] = if test
 end
 
-==> corrected/103.rb 25 <==
+==> corrected/107.rb 25 <==
 var << case a when b
 end
 
-==> corrected/104.rb 20 <==
+==> corrected/108.rb 20 <==
 @var << if test
 end
 
-==> corrected/105.rb 21 <==
+==> corrected/109.rb 21 <==
 @@var << if test
 end
 
-==> corrected/106.rb 20 <==
+==> corrected/110.rb 20 <==
 $var << if test
 end
 
-==> corrected/107.rb 20 <==
+==> corrected/111.rb 20 <==
 CNST << if test
 end
 
-==> corrected/108.rb 20 <==
+==> corrected/112.rb 20 <==
 h[k] << if test
 end
 
-==> corrected/109.rb 18 <==
+==> corrected/113.rb 18 <==
 h.k = if test
 end
 
-==> corrected/110.rb 23 <==
+==> corrected/114.rb 23 <==
 var = case a; in b
 end
 
