@@ -52,8 +52,12 @@ impl Cop for LeadingSubject {
         let Some(offender) = preceding.iter().find(|s| offending(&l, s)) else { return };
         let name = method_name(&offender.as_call_node().unwrap()).to_string();
         // move_target: the first offender after the last other subject
-        let after_subject = preceding.iter().rposition(|s| helpers::rspec::subject(&l, s)).map_or(0, |i| i + 1);
-        let target = preceding[after_subject..].iter().find(|s| offending(&l, s));
+        let mut target = None;
+        for s in preceding.iter().rev().take_while(|s| !helpers::rspec::subject(&l, s)) {
+            if offending(&l, s) {
+                target = Some(s);
+            }
+        }
         let mv = target.map(|t| helpers::rspec::MoveNode::new(cx.src, &cx.ancestors[0], node, t, false));
         let (s, e) = key;
         cx.add_fix(s, e, format!("Declare `subject` above any other `{name}` declarations."), |c| {
