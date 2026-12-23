@@ -135,9 +135,7 @@ impl Cop for ParenthesesAroundCondition {
             return;
         }
         let src: &str = cx.src.text;
-        if let Some(second) = children.get(1)
-            && src[first.location().end_offset()..second.location().start_offset()].contains(';')
-        {
+        if children.len() > 1 {
             return;
         }
         if modifier_op(first) || first.as_multi_write_node().is_some() || command_call_assignment(first) {

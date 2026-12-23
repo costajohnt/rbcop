@@ -1,5 +1,6 @@
 use crate::prelude::*;
 use ruby_prism::{BlockParametersNode, Location};
+use std::cell::Cell;
 
 pub const NAME: &str = "Style/Lambda";
 pub static COP: Lambda = Lambda;
@@ -117,7 +118,8 @@ impl Cop for Lambda {
                 }
                 (arg_str, block.opening_loc().end_offset(), closing)
             });
-            cx.add_fix(s, e, msg, |c| {
+            let args_range = params.as_ref().filter(|bp| !args_empty(bp)).map(|bp| span(&bp.location()));
+            report(cx, (s, e), msg, args_range, |c| {
                 c.replace(s, e, "->");
                 if let Some((arg_str, rs, re)) = &args {
                     c.insert_after(s, e, arg_str);
@@ -161,7 +163,7 @@ impl Cop for Lambda {
         let arg_str = bp.as_ref().map(|b| lambda_arg_string(b, true)).unwrap_or_default();
         let bytes = src.text.as_bytes();
         let separating_space = bytes.get(open.0 + 2).is_some_and(|&c| helpers::parser_tokens::is_ruby_space(c));
-        cx.add_fix(sel.0, sel.1, msg, |c| {
+        report(cx, sel, msg, args_loc.filter(|_| !empty), |c| {
             // remove_unparenthesized_whitespace
             if let (false, false, Some((as_, ae))) = (empty, parenthesized, args_loc) {
                 c.remove_preceding(as_, ae, as_ - sel.1);
@@ -192,6 +194,24 @@ impl Cop for Lambda {
             }
         });
     }
+}
+
+/// Adds the offense; the correction is skipped inside the arguments of a lambda corrected before,
+/// whose own arguments (`args`) are then ignored.
+fn report(cx: &mut Cx, at: (usize, usize), msg: String, args: Option<(usize, usize)>, fix: impl FnOnce(&mut Corrector)) {
+    let ignored = cx.state::<Vec<(usize, usize)>>().iter().any(|&(s, e)| s <= at.0 && at.1 <= e);
+    let ran = Cell::new(false);
+    let fix = |c: &mut Corrector| {
+        if !ignored {
+            fix(c);
+            ran.set(true);
+        }
+    };
+    cx.add_fix_then(at.0, at.1, msg, fix, |cx| {
+        if ran.get() {
+            cx.state::<Vec<(usize, usize)>>().extend(args);
+        }
+    });
 }
 
 fn modifier(style: &str, multiline: bool) -> &'static str {

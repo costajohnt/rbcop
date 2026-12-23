@@ -2,7 +2,7 @@ use crate::helpers::node_types::range;
 use crate::prelude::*;
 use helpers::node_equality::same;
 use helpers::parser_parent::parser_parent_index;
-use helpers::whole_lines::range_by_whole_lines;
+use helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
 use crate::source::Source;
 
 pub const NAME: &str = "Style/PartitionInsteadOfDoubleSelect";
@@ -308,16 +308,17 @@ impl Cop for PartitionInsteadOfDoubleSelect {
                 };
                 build_partition_call(src, partition).map(|call| {
                     let replacement = format!("{select_var}, {reject_var} = {call}");
-                    let lines = range_by_whole_lines(src.text, crange.0, crange.1, true);
-                    (range(sibling_container), replacement, lines)
+                    let left = Surrounding { side: Side::Left, ..Default::default() };
+                    let removed = range_with_surrounding_space(src.text, crange.0, crange.1, left);
+                    (range(sibling_container), replacement, removed)
                 })
             }
             _ => None,
         };
         cx.add_fix(crange.0, crange.1, msg, |c| {
-            if let Some((sib, replacement, lines)) = &fix {
+            if let Some((sib, replacement, removed)) = &fix {
                 c.replace(sib.0, sib.1, replacement);
-                c.remove(lines.0, lines.1);
+                c.remove(removed.0, removed.1);
             }
         });
     }
