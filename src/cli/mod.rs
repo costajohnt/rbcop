@@ -3001,7 +3001,10 @@ fn report_unused_todo_entries(
         let audited = config.with_hash(hash, names);
         let bytes = fs::read(file).map_err(|e| runner::io_error(&e, file))?;
         let display = rbcop::config::relative_path(file, cwd);
-        let report = runner::inspect_bytes(file, &display, bytes, &audited, &|cop| selected(cop, &audited));
+        // Lint/RedundantCopDisableDirective reports nothing without the runner's offenses_to_check.
+        let audits =
+            |cop: &str| cop != rbcop::cops::lint_redundant_cop_disable_directive::NAME && selected(cop, &audited);
+        let report = runner::inspect_bytes(file, &display, bytes, &audited, &audits);
         let _ = runner::take_file_errors();
         let _ = runner::take_file_warnings();
         let _ = rbcop::autogen::take_file();

@@ -181,6 +181,8 @@ pub struct Loaded {
     foreign_autocorrect: RwLock<Vec<String>>,
     open: RwLock<Open>,
     unqualified_cop_names: OnceLock<HashSet<&'static str>>,
+    /// The cops whose plugin's default.yml has joined the default configuration.
+    configured: RwLock<Option<HashSet<&'static str>>>,
 }
 
 impl Loaded {
@@ -191,6 +193,7 @@ impl Loaded {
             foreign_autocorrect: RwLock::new(Vec::new()),
             open: RwLock::new(Open { custom: false, foreign: false, constants: Vec::new() }),
             unqualified_cop_names: OnceLock::new(),
+            configured: RwLock::new(None),
         }
     }
 }
@@ -418,13 +421,16 @@ pub fn loaded_plugins() -> Vec<&'static NativePlugin> {
     loaded(|l| l.plugins.read().unwrap().1.iter().filter_map(|g| native_plugin(g)).collect())
 }
 
-/// Whether a native plugin's default.yml has an entry for the cop (GraphQL/PrepareMethod has none).
+/// Records that a native plugin's default.yml joined the default configuration.
+pub fn add_plugin_default(plugin: &'static NativePlugin) {
+    loaded(|l| l.configured.write().unwrap().get_or_insert_default().extend(plugin_cop_names(plugin.default_yml)));
+}
+
+/// Whether the default configuration got an entry for the cop from a native plugin's default.yml.
+/// None: a cop its gem defines without one (GraphQL/PrepareMethod), or a plugin whose entry names
+/// another plugin's class.
 pub fn in_plugin_default(cop: &str) -> bool {
-    static KEYS: LazyLock<HashSet<&'static str>> = LazyLock::new(|| {
-        let lines = crate::plugin::plugins().flat_map(|p| p.default_yml.lines());
-        lines.filter_map(|l| l.strip_suffix(':')).filter(|k| k.contains('/') && !k.starts_with([' ', '#'])).collect()
-    });
-    KEYS.contains(cop)
+    loaded(|l| l.configured.read().unwrap().as_ref().is_some_and(|c| c.contains(cop)))
 }
 
 /// Whether a cop is registered: RuboCop's own always, a native plugin's once its gem is loaded.

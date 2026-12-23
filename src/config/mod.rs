@@ -2066,6 +2066,7 @@ impl Store {
                     let Value::Map(m) = parse_yaml_file(native.default_yml, &label)? else { continue };
                     let mut m = Arc::unwrap_or_clone(m);
                     make_excludes_absolute(&mut m, &self.cwd);
+                    crate::helpers::cop_registry::add_plugin_default(native);
                     m
                 }
                 Err((path, plugin_name)) => {
