@@ -259,7 +259,7 @@ struct Position<'pr> {
 
 impl<'pr> Position<'pr> {
     fn check(&self) -> (bool, Option<bool>) {
-        use helpers::statement_position::{Owner, owner};
+        use helpers::statement_owner::{Owner, owner};
         if let Some(owner) = owner(&self.stack) {
             return (!matches!(owner, Owner::Rescue | Owner::Other), None);
         }

@@ -2,7 +2,7 @@ use crate::helpers::nil_methods::nil_method;
 use crate::helpers::node_equality::same;
 use crate::helpers::node_types::{is_operator_method, range};
 use crate::helpers::parser_parent::{is_ternary, parser_parent_index};
-use crate::helpers::statement_position::{Owner, owner};
+use crate::helpers::statement_owner::{Owner, owner};
 use crate::prelude::*;
 
 pub const NAME: &str = "Lint/SafeNavigationChain";

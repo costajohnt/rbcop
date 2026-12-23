@@ -260,7 +260,7 @@ fn replace_node(cx: &mut Cx, offense: &Node, node: (usize, usize), replacement: 
 
 /// `removable?`: removing the visited node leaves a valid program.
 fn removable(cx: &Cx, node: &Node) -> bool {
-    use helpers::statement_position::{Owner, owner};
+    use helpers::statement_owner::{Owner, owner};
     if helpers::value_used::value_used(cx.ancestors, node.location().start_offset()) {
         return false;
     }

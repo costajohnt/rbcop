@@ -49,7 +49,7 @@ impl Cop for SendWithMixinArgument {
         let s = call.message_loc().unwrap().start_offset();
         let e = send_range(&call).1;
         let msg = format!("Use `{method} {names}` instead of `{}`.", cx.src.slice(s, e));
-        use helpers::statement_position::{Owner, owner};
+        use helpers::statement_owner::{Owner, owner};
         let statement = matches!(
             owner(cx.ancestors),
             Some(Owner::Root | Owner::Begin { .. } | Owner::Kwbegin | Owner::Class | Owner::Def | Owner::Block | Owner::If)

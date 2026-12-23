@@ -45,7 +45,7 @@ impl Cop for RequireRelativeSelfPath {
 
 /// `removal_range`: None when the parent would not stay valid without the node.
 fn removal_range(cx: &Cx, (start, end): (usize, usize), has_block: bool) -> Option<(usize, usize)> {
-    use helpers::statement_position::{Owner, owner};
+    use helpers::statement_owner::{Owner, owner};
     let range = helpers::range_help::range_for_statement_removal(cx.src, start, end);
     let owner = owner(cx.ancestors).filter(|_| !has_block)?;
     let sequence = matches!(owner, Owner::Begin { .. } | Owner::Kwbegin);

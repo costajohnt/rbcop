@@ -60,7 +60,7 @@ impl Cop for RedundantRequireStatement {
             return;
         }
         // statement?: the call's value is not used by its parent.
-        use helpers::statement_position::{Owner, owner};
+        use helpers::statement_owner::{Owner, owner};
         if call.block().is_some_and(|b| b.as_block_node().is_some())
             || matches!(owner(cx.ancestors), None | Some(Owner::Ternary | Owner::EndlessDef | Owner::Other))
         {
