@@ -21,9 +21,9 @@ Layout/ArrayAlignment	1
 Layout/AssignmentIndentation	1
 Layout/BeginEndAlignment	1
 Layout/BlockAlignment	1
-Layout/BlockEndNewline	1
+Layout/BlockEndNewline	1	Lint/AmbiguousBlockAssociation	Style/MethodCallWithArgsParentheses	Style/NestedParenthesizedCalls	Style/TrailingCommaInArguments	Style/TrailingCommaInArrayLiteral	Style/TrailingCommaInHashLiteral
 Layout/CaseIndentation	1
-Layout/ClassStructure	1	Layout/EmptyLines	Layout/EmptyLinesAroundAccessModifier	Layout/EmptyLinesAroundClassBody
+Layout/ClassStructure	1	Layout/EmptyLines	Layout/EmptyLinesAroundAccessModifier	Layout/EmptyLinesAroundClassBody	Style/AccessModifierDeclarations	Style/BisectedAttrAccessor	Style/RedundantInitialize
 Layout/ClosingHeredocIndentation	1
 Layout/ClosingParenthesisIndentation	1
 Layout/CommentIndentation	1
@@ -49,7 +49,7 @@ Layout/EmptyLinesAroundModuleBody	1
 Layout/EmptyLines	1
 Layout/EndAlignment	1
 Layout/EndOfLine	0
-Layout/ExtraSpacing	1	Layout/RedundantLineBreak	Style/SelfAssignment	RSpec/AlignLeftLetBrace	RSpec/AlignRightLetBrace
+Layout/ExtraSpacing	1	Layout/RedundantLineBreak	Style/SelfAssignment
 Layout/FirstArgumentIndentation	1	Layout/ArgumentAlignment	Layout/HashAlignment
 Layout/FirstArrayElementIndentation	1
 Layout/FirstArrayElementLineBreak	1
@@ -59,7 +59,7 @@ Layout/FirstMethodArgumentLineBreak	1	Style/MethodCallWithArgsParentheses
 Layout/FirstMethodParameterLineBreak	1	Style/MethodDefParentheses
 Layout/FirstParameterIndentation	1
 Layout/HashAlignment	1
-Layout/HeredocArgumentClosingParenthesis	1	Layout/MultilineMethodCallBraceLayout	Style/TrailingCommaInArguments
+Layout/HeredocArgumentClosingParenthesis	1	Layout/MultilineMethodCallBraceLayout	Style/RaiseArgs	Style/TrailingCommaInArguments
 Layout/HeredocIndentation	1
 Layout/IndentationConsistency	1
 Layout/IndentationStyle	1
@@ -71,22 +71,22 @@ Layout/LineContinuationLeadingSpace	1	Style/StringLiterals
 Layout/LineContinuationSpacing	1
 Layout/LineEndStringConcatenationIndentation	1
 Layout/LineLength	1	Style/MethodCallWithArgsParentheses	Style/MethodDefParentheses
-Layout/MultilineArrayBraceLayout	1	Layout/MultilineHashBraceLayout	Layout/MultilineMethodCallBraceLayout	Style/ConcatArrayLiterals
+Layout/MultilineArrayBraceLayout	1	Layout/MultilineHashBraceLayout	Layout/MultilineMethodCallBraceLayout	Style/ConcatArrayLiterals	Style/MethodCallWithArgsParentheses
 Layout/MultilineArrayLineBreaks	1
 Layout/MultilineAssignmentLayout	1
 Layout/MultilineBlockLayout	1	Style/HashEachMethods	Style/ItBlockParameter	Style/Lambda
-Layout/MultilineHashBraceLayout	1	Layout/MultilineMethodCallBraceLayout	Style/HashAsLastArrayItem	Style/RedundantDoubleSplatHashBraces
+Layout/MultilineHashBraceLayout	1	Layout/MultilineMethodCallBraceLayout	Style/HashAsLastArrayItem	Style/RedundantDoubleSplatHashBraces	Style/MethodCallWithArgsParentheses
 Layout/MultilineHashKeyLineBreaks	1
 Layout/MultilineMethodArgumentLineBreaks	1
 Layout/MultilineMethodCallBraceLayout	1	Style/MethodCallWithArgsParentheses
 Layout/MultilineMethodCallIndentation	1
-Layout/MultilineMethodDefinitionBraceLayout	1	Style/MultilineMethodSignature
+Layout/MultilineMethodDefinitionBraceLayout	1	Style/MethodDefParentheses	Style/MultilineMethodSignature
 Layout/MultilineMethodParameterLineBreaks	1
 Layout/MultilineOperationIndentation	1
 Layout/ParameterAlignment	1
 Layout/RedundantLineBreak	1
 Layout/RescueEnsureAlignment	1
-Layout/SingleLineBlockChain	1	Style/FloatDivision	Style/MapToHash	Style/MapToSet	Style/NilComparison	Style/RedundantSort
+Layout/SingleLineBlockChain	1	Style/CollectionQuerying	Style/FloatDivision	Style/HashTransformKeys	Style/HashTransformValues	Style/MapToHash	Style/MapToSet	Style/NilComparison	Style/RedundantFilterChain	Style/RedundantSort
 Layout/SpaceAfterColon	1
 Layout/SpaceAfterComma	1
 Layout/SpaceAfterMethodName	1
@@ -116,9 +116,9 @@ Layout/SpaceInsideStringInterpolation	1
 Layout/TrailingEmptyLines	1
 Layout/TrailingWhitespace	1
 Lint/AmbiguousAssignment	0
-Lint/AmbiguousBlockAssociation	1
+Lint/AmbiguousBlockAssociation	1	Style/AndOr
 Lint/AmbiguousOperator	1	Naming/BlockForwarding	Style/ArgumentsForwarding
-Lint/AmbiguousOperatorPrecedence	1
+Lint/AmbiguousOperatorPrecedence	1	Style/LineEndConcatenation
 Lint/AmbiguousRange	1
 Lint/AmbiguousRegexpLiteral	1
 Lint/ArgumentMismatch	0
@@ -170,7 +170,7 @@ Lint/FloatComparison	0
 Lint/FloatOutOfRange	0
 Lint/FormatParameterMismatch	0
 Lint/HashCompareByIdentity	0
-Lint/HashNewWithKeywordArgumentsAsDefault	1
+Lint/HashNewWithKeywordArgumentsAsDefault	1	Style/MethodCallWithArgsParentheses
 Lint/HeredocMethodCallPosition	1	Style/MethodCallWithArgsParentheses
 Lint/IdentityComparison	1
 Lint/ImplicitStringConcatenation	1
@@ -182,7 +182,7 @@ Lint/ItWithoutArgumentsInBlock	0
 Lint/LambdaWithoutLiteralBlock	1
 Lint/LiteralAsCondition	1
 Lint/LiteralAssignmentInCondition	0
-Lint/LiteralInInterpolation	1
+Lint/LiteralInInterpolation	1	Style/PercentLiteralDelimiters	Style/RegexpLiteral
 Lint/Loop	1
 Lint/MisplacedMagicComment	1
 Lint/MissingCopEnableDirective	0
@@ -195,23 +195,23 @@ Lint/NestedMethodDefinition	0
 Lint/NestedPercentLiteral	0
 Lint/NextWithoutAccumulator	0
 Lint/NoReturnInBeginEndBlocks	0
-Lint/NonAtomicFileOperation	1
+Lint/NonAtomicFileOperation	1	Style/MethodCallWithArgsParentheses
 Lint/NonDeterministicRequireOrder	1
 Lint/NonLocalExitFromIterator	0
-Lint/NumberConversion	1
+Lint/NumberConversion	1	Style/MethodCallWithArgsParentheses	Style/NestedParenthesizedCalls
 Lint/NumberedParameterAssignment	0
 Lint/NumericOperationWithConstantResult	1
 Lint/OrAssignmentToConstant	1
 Lint/OrderedMagicComments	1
 Lint/OutOfRangeRegexpRef	0
-Lint/ParenthesesAsGroupedExpression	1
+Lint/ParenthesesAsGroupedExpression	1	Style/RedundantParentheses
 Lint/PercentStringArray	1
 Lint/PercentSymbolArray	1
 Lint/RaiseException	1
 Lint/RandOne	0
 Lint/RedundantCopDisableDirective	1
 Lint/RedundantCopEnableDirective	1
-Lint/RedundantDirGlobSort	1
+Lint/RedundantDirGlobSort	1	Layout/DotPosition
 Lint/RedundantRegexpQuantifiers	1
 Lint/RedundantRequireStatement	1
 Lint/RedundantSafeNavigation	1
@@ -246,8 +246,8 @@ Lint/Syntax	0
 Lint/ToEnumArguments	0
 Lint/ToJSON	1
 Lint/TopLevelReturnWithArgument	1
-Lint/TrailingCommaInAttributeDeclaration	1
-Lint/TripleQuotes	1
+Lint/TrailingCommaInAttributeDeclaration	1	Style/MethodCallWithArgsParentheses
+Lint/TripleQuotes	1	Lint/ImplicitStringConcatenation
 Lint/UnderscorePrefixedVariableName	0
 Lint/UnescapedBracketInRegexp	1
 Lint/UnexpectedBlockArity	0
@@ -262,7 +262,7 @@ Lint/UnusedPrivateMethod	0
 Lint/UriEscapeUnescape	0
 Lint/UriRegexp	1
 Lint/UselessAccessModifier	1
-Lint/UselessAssignment	1
+Lint/UselessAssignment	1	Style/MethodCallWithArgsParentheses	Style/RescueModifier
 Lint/UselessConstantScoping	0
 Lint/UselessDefaultValueArgument	1
 Lint/UselessDefined	0
@@ -288,7 +288,7 @@ Metrics/PerceivedComplexity	0
 Migration/DepartmentName	1
 Naming/AccessorMethodName	0
 Naming/AsciiIdentifiers	0
-Naming/BlockForwarding	1	Lint/AmbiguousOperator	Style/ArgumentsForwarding	Style/EndlessMethod	Style/ExplicitBlockArgument	Style/MethodDefParentheses	Performance/BlockGivenWithExplicitBlock
+Naming/BlockForwarding	1	Style/ArgumentsForwarding	Style/EndlessMethod	Style/ExplicitBlockArgument	Style/MethodDefParentheses	Performance/BlockGivenWithExplicitBlock
 Naming/BlockParameterName	0
 Naming/ClassAndModuleCamelCase	0
 Naming/ConstantName	0
@@ -317,7 +317,7 @@ Style/AccessorGrouping	1
 Style/Alias	1
 Style/AmbiguousEndlessMethodDefinition	1
 Style/AndOr	1	Style/MethodCallWithArgsParentheses	Style/ReturnNil	Style/ReturnNilInPredicateMethodDefinition
-Style/ArgumentsForwarding	1	Naming/BlockForwarding	Style/EndlessMethod	Style/MethodDefParentheses
+Style/ArgumentsForwarding	1	Style/EndlessMethod	Style/MethodDefParentheses
 Style/ArrayCoercion	1
 Style/ArrayFirstLast	1
 Style/ArrayIntersect	1
@@ -331,7 +331,7 @@ Style/BeginBlock	0
 Style/BisectedAttrAccessor	1
 Style/BitwisePredicate	1
 Style/BlockComments	1
-Style/BlockDelimiters	1	Layout/SpaceBeforeBlockBraces	Style/MethodCallWithArgsParentheses	Style/RedundantBegin
+Style/BlockDelimiters	1	Style/MethodCallWithArgsParentheses	Style/RedundantBegin	Style/RescueStandardError
 Style/CaseEquality	1
 Style/CaseLikeIf	1	Style/IfInsideElse
 Style/CharacterLiteral	1
@@ -347,7 +347,7 @@ Style/CollectionQuerying	1
 Style/ColonMethodCall	1	Style/RedundantSelf
 Style/ColonMethodDefinition	1
 Style/CombinableDefined	1
-Style/CombinableLoops	1	Layout/BlockEndNewline	Layout/RedundantLineBreak
+Style/CombinableLoops	1	Layout/BlockEndNewline	Layout/RedundantLineBreak	Style/ItBlockParameter	Style/SymbolProc
 Style/CommandLiteral	1
 Style/CommentAnnotation	1
 Style/CommentedKeyword	1
@@ -357,7 +357,7 @@ Style/ConcatArrayLiterals	1	Style/MethodCallWithArgsParentheses	Style/TrailingCo
 Style/ConditionalAssignment	1	Style/MethodCallWithArgsParentheses
 Style/ConstantVisibility	0
 Style/Copyright	1
-Style/DataInheritance	1
+Style/DataInheritance	1	Style/MethodCallWithArgsParentheses
 Style/DateTime	1
 Style/DefWithParentheses	1
 Style/DigChain	1
@@ -377,10 +377,10 @@ Style/EmptyClassDefinition	1
 Style/EmptyElse	1
 Style/EmptyHeredoc	1
 Style/EmptyLambdaParameter	1
-Style/EmptyLiteral	1
+Style/EmptyLiteral	1	Style/MethodCallWithArgsParentheses
 Style/EmptyMethod	1
 Style/EmptyStringInsideInterpolation	1
-Style/EndlessMethod	1	Style/GuardClause	Style/IfUnlessModifier	Style/MethodCallWithArgsParentheses	Style/MethodDefParentheses	Style/RaiseArgs	Style/WhileUntilModifier
+Style/EndlessMethod	1	Lint/LiteralAsCondition	Lint/UselessTimes	Style/GuardClause	Style/IdenticalConditionalBranches	Style/IfUnlessModifier	Style/MethodCallWithArgsParentheses	Style/MethodDefParentheses	Style/RaiseArgs	Style/WhileUntilModifier
 Style/Encoding	1
 Style/EndBlock	1
 Style/EnvHome	1
@@ -388,7 +388,7 @@ Style/EvalWithLocation	1
 Style/EvenOdd	1
 Style/ExactRegexpMatch	1
 Style/ExpandPathArguments	1
-Style/ExplicitBlockArgument	1	Lint/UnusedMethodArgument	Style/LambdaCall	Style/TrailingCommaInArguments
+Style/ExplicitBlockArgument	1	Style/LambdaCall	Style/MethodCallWithArgsParentheses	Style/NestedParenthesizedCalls	Style/TrailingCommaInArguments
 Style/ExponentialNotation	0
 Style/FetchEnvVar	1
 Style/FileEmpty	1
@@ -398,7 +398,7 @@ Style/FileRead	1
 Style/FileTouch	1
 Style/FileWrite	1
 Style/FloatDivision	1
-Style/For	1	Style/RedundantBegin	Style/ItBlockParameter
+Style/For	1	Style/BlockDelimiters	Style/RedundantBegin	Style/ItBlockParameter
 Style/FormatString	1
 Style/FormatStringToken	1
 Style/FrozenStringLiteralComment	1
@@ -413,13 +413,13 @@ Style/HashFetchChain	1
 Style/HashLikeCase	0
 Style/HashLookupMethod	1
 Style/HashSlice	1
-Style/HashSyntax	1	Style/MethodCallWithArgsParentheses	Style/SuperWithArgsParentheses
+Style/HashSyntax	1	Style/MethodCallWithArgsParentheses	Style/RedundantReturn	Style/SuperWithArgsParentheses
 Style/HashTransformKeys	1
 Style/HashTransformValues	1
 Style/IdenticalConditionalBranches	1
 Style/IfInsideElse	1
-Style/IfUnlessModifier	1	Style/Next	Style/SoleNestedConditional
-Style/IfUnlessModifierOfIfUnless	1	Style/SoleNestedConditional
+Style/IfUnlessModifier	1	Style/MethodCallWithArgsParentheses	Style/Next	Style/SoleNestedConditional
+Style/IfUnlessModifierOfIfUnless	1	Style/MethodCallWithArgsParentheses	Style/SoleNestedConditional
 Style/IfWithBooleanLiteralBranches	1
 Style/IfWithSemicolon	1
 Style/ImplicitRuntimeError	0
@@ -438,21 +438,21 @@ Style/Lambda	1	Style/SymbolProc
 Style/LambdaCall	1
 Style/LineEndConcatenation	1	Style/RedundantInterpolation
 Style/MagicCommentFormat	1
-Style/MapIntoArray	1
+Style/MapIntoArray	1	Style/TrailingCommaInArguments
 Style/MapJoin	1
-Style/MapToHash	1	Layout/SingleLineBlockChain
+Style/MapToHash	1
 Style/MapToSet	1
 Style/MethodCallWithoutArgsParentheses	1
-Style/MethodCallWithArgsParentheses	1	Layout/HeredocArgumentClosingParenthesis	Style/NestedParenthesizedCalls	Style/RedundantParentheses	Style/RescueModifier	Style/TernaryParentheses	Style/TrailingCommaInArguments	Rails/EagerEvaluationLogMessage
+Style/MethodCallWithArgsParentheses	1	Layout/HeredocArgumentClosingParenthesis	Style/NestedParenthesizedCalls	Style/ParenthesesAroundCondition	Style/RedundantParentheses	Style/RescueModifier	Style/TernaryParentheses	Style/TrailingCommaInArguments	Rails/EagerEvaluationLogMessage
 Style/MinMaxComparison	1
 Style/ModuleMemberExistenceCheck	1
 Style/MultilineInPatternThen	1
 Style/NumberedParameters	0
 Style/OneClassPerFile	0
 Style/OpenStructUse	0
-Style/OperatorMethodCall	1
+Style/OperatorMethodCall	1	Style/TrailingCommaInArguments
 Style/PartitionInsteadOfDoubleSelect	1
-Style/RedundantArrayConstructor	1
+Style/RedundantArrayConstructor	1	Style/TrailingCommaInArguments
 Style/RedundantArrayFlatten	1
 Style/RedundantAssignment	1
 Style/RedundantConstantBase	1
@@ -465,7 +465,7 @@ Style/RedundantFilterChain	1
 Style/RedundantFormat	1
 Style/RedundantHeredocDelimiterQuotes	1
 Style/RedundantInitialize	1
-Style/RedundantInterpolationUnfreeze	1	Layout/MultilineMethodCallBraceLayout
+Style/RedundantInterpolationUnfreeze	1	Layout/MultilineMethodCallBraceLayout	Style/TrailingCommaInArguments
 Style/RedundantLineContinuation	1
 Style/RedundantMinMaxBy	1
 Style/RedundantRegexpArgument	1
@@ -481,7 +481,7 @@ Style/SoleNestedConditional	1	Style/NegatedIf	Style/NegatedUnless
 Style/StaticClass	1
 Style/MapCompactWithConditionalBlock	1
 Style/MethodCalledOnDoEndBlock	0
-Style/MethodDefParentheses	1	Style/ArgumentsForwarding
+Style/MethodDefParentheses	1
 Style/MinMax	1
 Style/MissingElse	1
 Style/MissingRespondToMissing	0
@@ -504,7 +504,7 @@ Style/NegatedWhile	1
 Style/NegativeArrayIndex	1
 Style/NestedFileDirname	1
 Style/NestedModifier	1
-Style/NestedParenthesizedCalls	1	Style/MethodCallWithArgsParentheses
+Style/NestedParenthesizedCalls	1
 Style/NestedTernaryOperator	1
 Style/Next	1	Style/SafeNavigation
 Style/NilComparison	1
@@ -530,27 +530,27 @@ Style/PredicateWithKind	1
 Style/PreferredHashMethods	1
 Style/Proc	1
 Style/QuotedSymbols	1
-Style/RaiseArgs	1
+Style/RaiseArgs	1	Style/TrailingCommaInArguments
 Style/RandomWithOffset	1
 Style/RedundantArgument	1
-Style/RedundantBegin	1	Style/BlockDelimiters
+Style/RedundantBegin	1	Style/TrailingCommaInArguments	Style/TrailingCommaInArrayLiteral	Style/TrailingCommaInHashLiteral
 Style/RedundantCapitalW	1
 Style/RedundantCondition	1
 Style/RedundantConditional	1
 Style/RedundantException	1
 Style/RedundantFreeze	1
-Style/RedundantInterpolation	1	Style/LineEndConcatenation
+Style/RedundantInterpolation	1	Style/MethodCallWithArgsParentheses
 Style/RedundantParentheses	1
-Style/RedundantPercentQ	1
+Style/RedundantPercentQ	1	Style/RedundantStringEscape
 Style/RedundantRegexpCharacterClass	1
 Style/RedundantRegexpEscape	1	Style/RegexpLiteral
 Style/RedundantReturn	1
-Style/RedundantSelf	1	Style/ColonMethodCall	Layout/DotPosition	Rails/SafeNavigation
-Style/RedundantSort	1
+Style/RedundantSelf	1	Layout/DotPosition	Rails/SafeNavigation
+Style/RedundantSort	1	Style/TrailingCommaInArguments	Style/TrailingCommaInArrayLiteral	Style/TrailingCommaInHashLiteral
 Style/RedundantSortBy	1
 Style/RedundantStringEscape	1
 Style/RegexpLiteral	1
-Style/RescueModifier	1	Style/MethodCallWithArgsParentheses
+Style/RescueModifier	1
 Style/RescueStandardError	1
 Style/ReturnNil	1
 Style/ReturnNilInPredicateMethodDefinition	1
@@ -559,8 +559,8 @@ Style/Sample	1
 Style/SelectByKind	1
 Style/SelectByRange	1
 Style/SelectByRegexp	1
-Style/SelfAssignment	1	Layout/SpaceAroundOperators
-Style/Semicolon	1	Style/SingleLineMethods
+Style/SelfAssignment	1
+Style/Semicolon	1	Style/MethodCallWithArgsParentheses	Style/SingleLineMethods	Style/SuperWithArgsParentheses
 Style/Send	0
 Style/SendWithLiteralMethodName	1	Layout/MultilineMethodArgumentLineBreaks
 Style/SignalException	1
@@ -584,7 +584,7 @@ Style/SuperWithArgsParentheses	1
 Style/SwapValues	1
 Style/SymbolArray	1
 Style/SymbolLiteral	1
-Style/SymbolProc	1	Layout/SpaceBeforeBlockBraces	Style/TrailingCommaInArguments
+Style/SymbolProc	1	Style/TrailingCommaInArguments
 Style/TallyMethod	1
 Style/TernaryParentheses	1
 Style/TimeNow	1
@@ -592,7 +592,7 @@ Style/TopLevelMethodDefinition	0
 Style/TrailingBodyOnClass	1
 Style/TrailingBodyOnMethodDefinition	1
 Style/TrailingBodyOnModule	1
-Style/TrailingCommaInArguments	1	Layout/HeredocArgumentClosingParenthesis	Rails/LinkToBlank	Capybara/RSpec/CurrentPathExpectation	Capybara/RSpec/CurrentUrlExpectation
+Style/TrailingCommaInArguments	1	Rails/LinkToBlank	Capybara/RSpec/CurrentPathExpectation	Capybara/RSpec/CurrentUrlExpectation
 Style/TrailingCommaInArrayLiteral	1
 Style/TrailingCommaInBlockArgs	1
 Style/TrailingCommaInHashLiteral	1
