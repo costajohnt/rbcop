@@ -62,31 +62,6 @@ pub fn safe_string_literal(s: &[u8]) -> String {
     if std::str::from_utf8(s).is_err() { inspect(s) } else { to_string_literal(s) }
 }
 
-/// Util#trim_string_interpolation_escape_character: `\#{x}` -> `#{x}` (lazy up to the first `}`).
-pub fn trim_string_interpolation_escape_character(s: &str) -> String {
-    let mut out = String::new();
-    let mut rest = s;
-    while let Some(i) = rest.find("\\#{") {
-        let after = &rest[i + 3..];
-        // `.` does not match a newline.
-        match after.find('}').filter(|&j| !after[..j].contains('\n')) {
-            Some(j) => {
-                out.push_str(&rest[..i]);
-                out.push_str("#{");
-                out.push_str(&after[..j]);
-                out.push('}');
-                rest = &after[j + 1..];
-            }
-            None => {
-                out.push_str(&rest[..i + 1]);
-                rest = &rest[i + 1..];
-            }
-        }
-    }
-    out.push_str(rest);
-    out
-}
-
 /// PercentArray#invalid_percent_array_context?: an argument of an unparenthesized call that
 /// has a literal block (`foo %i[a b] { }`).
 pub fn invalid_percent_array_context(ancestors: &[Node]) -> bool {
