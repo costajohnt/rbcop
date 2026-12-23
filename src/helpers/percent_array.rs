@@ -126,14 +126,21 @@ pub fn bracketed_message(code: &str, what: &str) -> String {
     format!("Use {prefer} for an array of {what}.")
 }
 
+/// PercentArray#element_begin: Prism starts `#@foo#{x}` in `%I[]` at its last interpolation.
+fn element_begin(element: &Node) -> usize {
+    let start = range(element).0;
+    let first_part = element.as_interpolated_symbol_node().and_then(|s| s.parts().iter().next());
+    first_part.map_or(start, |p| start.min(range(&p).0))
+}
+
 /// PercentArray#build_bracketed_array_with_appropriate_whitespace.
 pub fn bracketed_with_whitespace(src: &Source, node: &ArrayNode, elements: &[String]) -> String {
     let els: Vec<Node> = node.elements().iter().collect();
     let text = src.text;
     let open_end = node.opening_loc().map_or(0, |l| l.end_offset());
     let close_start = node.closing_loc().map_or(0, |l| l.start_offset());
-    let leading = &text[open_end..range(&els[0]).0];
-    let between = if els.len() >= 2 { &text[range(&els[0]).1..range(&els[1]).0] } else { " " };
+    let leading = &text[open_end..element_begin(&els[0])];
+    let between = if els.len() >= 2 { &text[range(&els[0]).1..element_begin(&els[1])] } else { " " };
     let trailing = &text[range(els.last().unwrap()).1..close_start];
     format!("[{leading}{}{trailing}]", elements.join(&format!(",{between}")))
 }
