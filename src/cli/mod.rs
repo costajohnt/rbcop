@@ -1933,6 +1933,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
             matches!(n.as_str(), "Lint/RedundantCopDisableDirective" | "RedundantCopDisableDirective" | "Lint")
         }),
     );
+    rbcop::cops::lint_redundant_cop_disable_directive::set_except(cli.except.clone());
     store.set_only(cli.opts.only.clone());
     pwd_config = store.for_dir(&cwd)?;
 

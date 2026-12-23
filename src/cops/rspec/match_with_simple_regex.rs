@@ -71,7 +71,7 @@ impl Cop for MatchWithSimpleRegex {
         };
         let msg = format!("Prefer using `include({literal})` when the regex is a simple string literal.");
         let (s, e) = send_range(&call);
-        if !helpers::rspec::is_quoted_string(cx, arg, &literal) {
+        if !helpers::rspec::on_one_line(cx, arg, (s, e), &literal) || !helpers::rspec::is_quoted_string(cx, arg, &literal) {
             cx.add_withheld_fix(s, e, msg);
             return;
         }
