@@ -1,5 +1,5 @@
+use crate::helpers::endless_method_body_help as endless_help;
 use crate::prelude::*;
-use ruby_prism::Visit;
 
 pub const NAME: &str = "Style/EndlessMethod";
 pub static COP: EndlessMethod = EndlessMethod;
@@ -10,25 +10,23 @@ const MSG_MULTI_LINE: &str = "Avoid endless method definitions with multiple lin
 const MSG_REQUIRE_SINGLE: &str = "Use endless method definitions for single line methods.";
 const MSG_REQUIRE_ALWAYS: &str = "Use endless method definitions.";
 
-/// `each_descendant(:any_str).any?(&:heredoc?)`.
-#[derive(Default)]
-struct StrHeredoc(bool);
+/// `use_heredoc?`
+fn use_heredoc(def: &ruby_prism::DefNode) -> bool {
+    def.body().is_some_and(|b| helpers::heredoc::first_heredoc_end(&b).is_some())
+}
 
-impl<'pr> Visit<'pr> for StrHeredoc {
-    fn visit_string_node(&mut self, node: &ruby_prism::StringNode<'pr>) {
-        self.0 |= is_heredoc(&node.as_node());
-    }
-    fn visit_x_string_node(&mut self, node: &ruby_prism::XStringNode<'pr>) {
-        self.0 |= is_heredoc(&node.as_node());
-    }
-    fn visit_interpolated_string_node(&mut self, node: &ruby_prism::InterpolatedStringNode<'pr>) {
-        self.0 |= is_heredoc(&node.as_node());
-        ruby_prism::visit_interpolated_string_node(self, node);
-    }
-    fn visit_interpolated_x_string_node(&mut self, node: &ruby_prism::InterpolatedXStringNode<'pr>) {
-        self.0 |= is_heredoc(&node.as_node());
-        ruby_prism::visit_interpolated_x_string_node(self, node);
-    }
+/// `nested_in_multiline_correction?`: an enclosing endless def is rewritten by the same style.
+fn nested_in_multiline_correction(cx: &Cx, style: &str) -> bool {
+    cx.ancestors.iter().filter_map(|a| a.as_def_node()).any(|d| {
+        let (s, e) = helpers::node_types::range(&d.as_node());
+        d.equal_loc().is_some()
+            && match style {
+                "disallow" => true,
+                "allow_single_line" | "require_single_line" => cx.src.line_of(s) != cx.src.line_of(e),
+                _ => false,
+            }
+            && !use_heredoc(&d)
+    })
 }
 
 /// The parser body of a def: one statement, else the StatementsNode / BeginNode, and whether it
@@ -95,15 +93,8 @@ impl Cop for EndlessMethod {
             return;
         }
         let body = parser_body(&def);
-        if let Some((b, _)) = &body {
-            if is_heredoc(b) {
-                return;
-            }
-            let mut v = StrHeredoc::default();
-            v.visit(b);
-            if v.0 {
-                return;
-            }
+        if use_heredoc(&def) {
+            return;
         }
         let src = cx.src;
         let (start, end) = (node.location().start_offset(), node.location().end_offset());
@@ -112,10 +103,7 @@ impl Cop for EndlessMethod {
         let style = cx.cfg.str("EnforcedStyle").unwrap_or("");
 
         // Pieces of `def <receiver><name><arguments>`.
-        let receiver = def.receiver().map_or(String::new(), |r| {
-            let r = strip_parens(r).or_else(|| def.receiver()).unwrap();
-            format!("{}{}", node_text(&r), def.operator_loc().map_or("", |o| text(&o)))
-        });
+        let receiver = endless_help::receiver_source(src, &def);
         let has_args = def.parameters().is_some();
         let args_range = def.parameters().map(|p| match (def.lparen_loc(), def.rparen_loc()) {
             (Some(l), Some(r)) => (l.start_offset(), r.end_offset()),
@@ -145,13 +133,10 @@ impl Cop for EndlessMethod {
             " ".repeat(column + width),
             " ".repeat(column)
         );
-        // endless_parent?
-        let endless_parent = helpers::parser_parent::parser_parent(cx.ancestors)
-            .and_then(|p| p.as_def_node())
-            .is_some_and(|p| p.equal_loc().is_some());
-        let to_multiline = |cx: &mut Cx, msg: &str, guard: bool| {
+        let nested = nested_in_multiline_correction(cx, style);
+        let to_multiline = |cx: &mut Cx, msg: &str| {
             cx.add_fix(start, end, msg, |c| {
-                if !guard {
+                if !nested {
                     c.replace(start, end, &multiline_fix);
                 }
             });
@@ -170,9 +155,9 @@ impl Cop for EndlessMethod {
                     && dropped.iter().any(|&(a, z)| a <= c.start && c.end <= z)
             });
             !comment
-                && helpers::endless_method_body_help::endless_method_body(
+                && endless_help::endless_method_body(
                     b,
-                    helpers::endless_method_body_help::argument_receiving_call(cx.ancestors).as_ref(),
+                    endless_help::argument_receiving_call(cx.ancestors).as_ref(),
                     cx.config.target_ruby,
                     false,
                 )
@@ -199,6 +184,9 @@ impl Cop for EndlessMethod {
             let name_end = def.name_loc().end_offset();
             let first_arg = def.parameters().map(|p| p.location().start_offset()).filter(|_| unparenthesized);
             cx.add_fix(start, end, msg, |c| {
+                if nested {
+                    return;
+                }
                 match first_arg {
                     Some(a) => {
                         c.replace(name_end, a, "(");
@@ -213,17 +201,17 @@ impl Cop for EndlessMethod {
         match style {
             "allow_single_line" | "allow_always" => {
                 if endless && multiline && style != "allow_always" {
-                    to_multiline(cx, MSG_MULTI_LINE, endless_parent);
+                    to_multiline(cx, MSG_MULTI_LINE);
                 }
             }
             "disallow" => {
                 if endless {
-                    to_multiline(cx, MSG, endless_parent);
+                    to_multiline(cx, MSG);
                 }
             }
             "require_single_line" => {
                 if endless && multiline {
-                    to_multiline(cx, MSG_MULTI_LINE, false);
+                    to_multiline(cx, MSG_MULTI_LINE);
                 } else if !endless && can_be_endless && !too_long() && !ambiguous && !replacement.contains('\n') {
                     to_endless(cx, MSG_REQUIRE_SINGLE);
                 }
