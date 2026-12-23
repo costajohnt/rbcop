@@ -2,7 +2,7 @@ use crate::helpers::node_types::range as span;
 use crate::prelude::*;
 use crate::source::Source;
 use helpers::node_types::is_assignment;
-use helpers::range_help::{Surrounding, range_with_surrounding_space};
+use helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
 use helpers::whole_lines::range_by_whole_lines;
 use ruby_prism::Visit;
 use std::cell::Cell;
@@ -258,10 +258,16 @@ fn autocorrect(src: &Source, node: &If, branch: &If) -> Vec<Edit> {
     edits.push(Edit::Replace(bcs, bce, chainable_condition(text, branch)));
     let (es, ee) = node.end.unwrap();
     let branch_end = branch.end.unwrap();
+    // redundant_end_range
     let end_range = if src.line_of(es) == src.line_of(branch_end.0) {
-        (es, ee)
+        (branch_end.0, es)
     } else {
-        range_by_whole_lines(text, es, ee, true)
+        let right = Surrounding { side: Side::Right, ..no_newlines };
+        [(es, ee), branch_end]
+            .into_iter()
+            .map(|(s, e)| range_by_whole_lines(text, s, e, true))
+            .find(|&(s, e)| helpers::ruby_string::strip(&text[s..e]) == "end")
+            .unwrap_or_else(|| range_with_surrounding_space(text, branch_end.0, branch_end.1, right))
     };
     edits.push(Edit::Remove(end_range.0, end_range.1));
     // correct_for_comment: leading comments of the inner conditional above its condition line.

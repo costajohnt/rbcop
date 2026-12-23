@@ -105,6 +105,10 @@ impl Cop for SpecialGlobalVars {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
+        // `alias $ARGV $*` names the variables, it does not read them.
+        if cx.parent().is_some_and(|p| p.as_alias_global_variable_node().is_some()) {
+            return;
+        }
         let g = node_text(node);
         let style = match cx.cfg.str("EnforcedStyle") {
             Some("use_perl_names") => Style::Perl,
