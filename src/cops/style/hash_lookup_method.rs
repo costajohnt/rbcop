@@ -1,5 +1,6 @@
 use crate::prelude::*;
 use helpers::allowed_receivers::allowed_receiver;
+use helpers::parser_parent::is_top_const;
 
 pub const NAME: &str = "Style/HashLookupMethod";
 pub static COP: HashLookupMethod = HashLookupMethod;
@@ -67,7 +68,11 @@ impl Cop for HashLookupMethod {
             && !csend
             && !forwarded_or_splatted(&args[0])
             && receiver.as_ref().is_some_and(|r| !exempt_from_brackets(cx, r, dot));
-        let fetch = fetch_style && name == "[]" && args.len() == 1;
+        // `Array[]` and `Hash[]` are constructors.
+        let fetch = fetch_style
+            && name == "[]"
+            && args.len() == 1
+            && !receiver.as_ref().is_some_and(|r| is_top_const(r, "Array") || is_top_const(r, "Hash"));
         if !brackets && !fetch {
             return;
         }
@@ -95,7 +100,7 @@ fn exempt_from_brackets(cx: &Cx, receiver: &Node, dot: Option<(usize, usize)>) -
     let Some(dot) = dot else { return false };
     let (first, last) = (cx.src.line_of(receiver.location().end_offset()), cx.src.line_of(dot.1));
     helpers::comments_help::contains_comments(cx, first, last + 1)
-        || (helpers::parser_parent::is_top_const(receiver, "ENV") && cx.config.cop_enabled("Style/FetchEnvVar"))
+        || (is_top_const(receiver, "ENV") && cx.config.cop_enabled("Style/FetchEnvVar"))
 }
 
 /// forwarded_or_splatted?: `...`, `*`/`*args`, `&`/`&blk`, or an unbraced hash with `**`/`**opts`.

@@ -81,13 +81,12 @@ fn hash_receiver(node: &Node) -> bool {
     }
     let name = method_name(&call);
     if call.block().is_some_and(|b| b.as_block_node().is_some()) {
-        return plain_block(&call).is_some()
-            && match name {
-                "group_by" | "to_h" | "tally" | "transform_keys" | "transform_keys!" | "transform_values"
-                | "transform_values!" => call.arguments().is_none(),
-                "each_with_object" => matches!(call_args(&call).as_slice(), [h] if empty_hash(h)),
-                _ => false,
-            };
+        return match name {
+            "group_by" | "to_h" | "tally" | "transform_keys" | "transform_keys!" | "transform_values"
+            | "transform_values!" => call.arguments().is_none(),
+            "each_with_object" => matches!(call_args(&call).as_slice(), [h] if empty_hash(h)),
+            _ => false,
+        };
     }
     matches!(name, "to_h" | "to_hash" | "merge" | "merge!" | "update" | "invert" | "except" | "tally")
 }
@@ -260,10 +259,7 @@ pub fn check(cx: &mut Cx, node: &Node, keys: bool) {
     if method_name(&call) == "[]"
         && !is_csend(&call)
         && call.block().is_none()
-        && call.receiver().is_some_and(|r| {
-            r.as_constant_read_node().is_some_and(|c| c.name().as_slice() == b"Hash")
-                || r.as_constant_path_node().is_some_and(|c| c.name().is_some_and(|n| n.as_slice() == b"Hash"))
-        })
+        && call.receiver().is_some_and(|r| crate::helpers::parser_parent::is_top_const(&r, "Hash"))
         && let [arg] = call_args(&call).as_slice()
         && let Some(map) = arg.as_call_node()
         && let Some(block) = plain_block(&map)

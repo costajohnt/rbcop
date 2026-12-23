@@ -296,9 +296,12 @@ impl Cop for HashSyntax {
         })();
 
         let shorthand_offense = |cx: &mut Cx, p: &Pair, msg: &str, replacement: String| {
-            let range = p.range;
+            let (range, omitted) = (p.range, p.omitted);
             cx.add_fix(p.value.0, p.value.1, msg, |c| {
                 c.replace(range.0, range.1, &replacement);
+                if omitted {
+                    return;
+                }
                 let Some((hash_last, sel_end, first_arg, last_arg, last_pair)) = parens else { return };
                 if !hash_last {
                     c.replace(range.0, range.1, &replacement);
