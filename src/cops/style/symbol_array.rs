@@ -31,6 +31,26 @@ fn symbol_without_quote(s: &str) -> bool {
         || REDEFINABLE_OPERATORS.contains(&s)
 }
 
+/// PercentArray#build_interpolated_string_literal over the parts of a `%I` or `%W` element: only the
+/// text around the interpolations is escaped.
+pub fn interpolated_string_literal(parts: &ruby_prism::NodeList) -> String {
+    let contents: String = parts
+        .iter()
+        .map(|p| {
+            if let Some(s) = p.as_string_node() {
+                let i = helpers::ruby_string::inspect(s.unescaped());
+                i[1..i.len() - 1].to_string()
+            } else if let Some(v) = p.as_embedded_variable_node() {
+                // The braces keep the text that follows out of the variable name.
+                format!("#{{{}}}", node_text(&v.variable()))
+            } else {
+                node_text(&p).to_string()
+            }
+        })
+        .collect();
+    format!("\"{contents}\"")
+}
+
 /// `content = *sym` joined: a sym's value, or a dsym's parts' sources.
 fn content(node: &Node) -> String {
     if let Some(s) = node.as_symbol_node() {
@@ -105,9 +125,8 @@ impl Cop for SymbolArray {
                 .elements()
                 .iter()
                 .map(|c| {
-                    if c.as_interpolated_symbol_node().is_some() {
-                        let lit = pa::to_string_literal(node_text(&c).as_bytes());
-                        format!(":{}", pa::trim_string_interpolation_escape_character(&lit))
+                    if let Some(d) = c.as_interpolated_symbol_node() {
+                        format!(":{}", interpolated_string_literal(&d.parts()))
                     } else {
                         let v = c.as_symbol_node().map(|s| s.unescaped().to_vec()).unwrap_or_default();
                         let s = String::from_utf8_lossy(&v);

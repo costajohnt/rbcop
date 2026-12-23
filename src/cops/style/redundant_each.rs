@@ -1,4 +1,5 @@
 use crate::helpers::node_types::range;
+use crate::helpers::parser_tokens::{translated_sorted, within};
 use crate::prelude::*;
 use helpers::parser_parent::parser_parent;
 
@@ -35,8 +36,8 @@ impl Cop for RedundantEach {
         let anc = cx.ancestors;
         let parent = parser_parent(anc);
         let node_range = send_range(&call);
-        // (selector, method name) of the redundant node
-        let mut redundant: Option<((usize, usize), &str)> = None;
+        // (selector, method name, end) of the redundant node
+        let mut redundant: Option<((usize, usize), &str, usize)> = None;
         if name == "each" {
             let parent_is_block = has_block_node(&call)
                 || parent.is_some_and(|p| matches!(kind::of(p), kind::BLOCK_NODE | kind::LAMBDA_NODE));
@@ -56,7 +57,7 @@ impl Cop for RedundantEach {
                         return None;
                     }
                     let sel = a.message_loc()?;
-                    Some(((sel.start_offset(), sel.end_offset()), m))
+                    Some(((sel.start_offset(), sel.end_offset()), m, send_range(&a).1))
                 });
             }
         }
@@ -71,15 +72,19 @@ impl Cop for RedundantEach {
                 return;
             }
             let Some(sel) = prev.message_loc() else { return };
-            redundant = Some(((sel.start_offset(), sel.end_offset()), m));
+            redundant = Some(((sel.start_offset(), sel.end_offset()), m, send_range(&prev).1));
         }
-        let Some((red_sel, red_name)) = redundant else { return };
+        let Some((red_sel, red_name, red_end)) = redundant else { return };
         let Some(sel) = call.message_loc() else { return };
         let (ss, se) = (sel.start_offset(), sel.end_offset());
         let (start, end) = if name != "each" {
             (ss, se)
-        } else if let Some(p) = parent.and_then(|p| p.as_call_node()).filter(|_| !has_block_node(&call)) {
-            let Some(d) = p.call_operator_loc() else { return };
+        } else if let Some(d) = parent
+            .and_then(|p| p.as_call_node())
+            // receiver_of_dot_call?
+            .filter(|p| !has_block_node(&call) && p.receiver().is_some_and(|r| range(&r) == node_range))
+            .and_then(|p| p.call_operator_loc())
+        {
             (ss.min(d.start_offset()), se.max(d.end_offset()))
         } else {
             let Some(d) = call.call_operator_loc() else { return };
@@ -90,9 +95,23 @@ impl Cop for RedundantEach {
             "each_with_index" => "Use `with_index` to remove redundant `each`.",
             _ => "Use `with_object` to remove redundant `each`.",
         };
+        // remove_redundant_each: nothing but `()` between the selector and the dot, and no comment
+        // before an `each` that starts its line.
+        let removed = (name == "each")
+            .then(|| {
+                let tokens = translated_sorted(src);
+                let tokens = within(&tokens, start, end);
+                let between = tokens.get(1..tokens.len().saturating_sub(1)).unwrap_or_default();
+                let kinds: Vec<_> = between.iter().map(|t| t.kind).collect();
+                (kinds.is_empty() || kinds == [sys::PM_TOKEN_PARENTHESIS_LEFT, sys::PM_TOKEN_PARENTHESIS_RIGHT])
+                    .then_some(start.min(red_end))
+                    .filter(|&s| helpers::ruby_string::strip(src.slice(s, start)).is_empty())
+            })
+            .flatten();
         cx.add_fix(start, end, msg, |c| match name {
             "each" => {
-                c.remove(start, end);
+                let Some(from) = removed else { return };
+                c.remove(from, end);
                 match red_name {
                     "each_with_index" => c.replace(red_sel.0, red_sel.1, "each.with_index"),
                     "each_with_object" => c.replace(red_sel.0, red_sel.1, "each.with_object"),

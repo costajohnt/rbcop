@@ -1,5 +1,9 @@
-use crate::helpers::parser_parent::is_top_const;
+use crate::helpers::endless_method_body_help::{Place, place};
+use crate::helpers::node_types::range;
+use crate::helpers::parser_parent::{is_ternary, is_top_const, parser_parent};
+use crate::helpers::parser_tokens::is_ruby_space;
 use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
+use crate::helpers::ruby_string::strip;
 use crate::helpers::whole_lines::range_by_whole_lines;
 use crate::prelude::*;
 use ruby_prism::Visit;
@@ -80,39 +84,96 @@ impl Cop for StructInheritance {
         let (ps, pe) = (pl.start_offset(), pl.end_offset());
         let loc = node.location();
         let class_end = class.end_keyword_loc();
+        let class_last = class_end.end_offset();
+        let left_operand = left_operand(cx.ancestors, loc.start_offset());
         enum Parent {
-            Remove(usize, usize),
-            Replace(usize, usize, String),
+            /// The opening brace's replacement, and the block's `end`.
+            Block(Option<(usize, usize, &'static str)>, (usize, usize)),
+            /// The empty body's `end`, and whether the arguments get parentheses.
+            Remove((usize, usize), bool),
             InsertAfter,
         }
         let fix = if let Some(b) = &block {
-            let close = b.as_block_node().unwrap().closing_loc();
+            let b = b.as_block_node().unwrap();
+            let (open, close) = (b.opening_loc(), b.closing_loc());
+            let braces = text(&open) == "{";
             let o = Surrounding { newlines: false, ..Default::default() };
-            let (s, e) = range_with_surrounding_space(src, close.start_offset(), close.end_offset(), o);
-            Parent::Remove(s, e)
-        } else if class.body().is_none() {
-            if cx.src.line_of(loc.start_offset()) == cx.src.line_of(loc.end_offset()) {
-                Parent::Remove(pe, loc.end_offset())
-            } else {
-                let (s, e) = range_by_whole_lines(src, class_end.start_offset(), class_end.end_offset(), true);
-                Parent::Remove(s, e)
-            }
-        } else if call.opening_loc().is_none() && call.arguments().is_some() {
-            let args: Vec<&str> = send_args(&call).iter().map(node_text).collect();
-            let sel_end = call.message_loc().map_or(pe, |m| m.end_offset());
-            Parent::Replace(sel_end, pe, format!("({}) do", args.join(", ")))
+            let end = range_with_surrounding_space(src, close.start_offset(), close.end_offset(), o);
+            // replace_opening_brace_with_do
+            let (os, oe) = range_with_surrounding_space(src, open.start_offset(), open.end_offset(), right);
+            let content_follows = oe != close.start_offset() && !src[oe..].starts_with('\n');
+            let brace = if content_follows { (os, oe, "do ") } else { (os, open.end_offset(), "do") };
+            Parent::Block(braces.then_some(brace), end)
         } else {
-            Parent::InsertAfter
+            // range_for_empty_class_body
+            let whole = range_by_whole_lines(src, class_end.start_offset(), class_last, true);
+            let bare_end = src[pe..class_end.start_offset()].bytes().all(|c| c == b';' || is_ruby_space(c));
+            let range = if class.body().is_some() {
+                None
+            } else if bare_end {
+                Some((pe, class_last))
+            } else {
+                // end_line_kept?
+                (!left_operand && strip(&src[whole.0..whole.1]) == "end").then_some(whole)
+            };
+            let statement = !matches!(place(cx.ancestors), Place::Operand | Place::DefBody { endless: true });
+            range.map_or(Parent::InsertAfter, |r| Parent::Remove(r, !statement))
+        };
+        // parenthesize_arguments: from the selector to the first argument, and the last one.
+        let args = send_args(&call);
+        let parens = match (call.opening_loc(), call.message_loc(), args.first(), args.last()) {
+            (None, Some(sel), Some(first), Some(last)) => Some(((sel.end_offset(), range(first).0), range(last))),
+            _ => None,
         };
         let msg = "Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.";
         cx.add_fix(ps, pe, msg, |c| {
             c.remove(kw_range.0, kw_range.1);
             c.replace(op.start_offset(), op.end_offset(), "=");
+            let parenthesize = |c: &mut Corrector| {
+                if let Some((open, last)) = parens {
+                    c.replace(open.0, open.1, "(");
+                    c.insert_after(last.0, last.1, ")");
+                }
+            };
             match &fix {
-                Parent::Remove(s, e) => c.remove(*s, *e),
-                Parent::Replace(s, e, t) => c.replace(*s, *e, t),
-                Parent::InsertAfter => c.insert_after(ps, pe, " do"),
+                Parent::Block(open, (s, e)) => {
+                    if let Some((os, oe, text)) = open {
+                        c.replace(*os, *oe, text);
+                    }
+                    c.remove(*s, *e);
+                }
+                Parent::Remove((s, e), args) => {
+                    c.remove(*s, *e);
+                    if *args {
+                        parenthesize(c);
+                    }
+                }
+                Parent::InsertAfter => {
+                    parenthesize(c);
+                    c.insert_after(ps, pe, " do");
+                }
+            }
+            if left_operand {
+                c.insert_before(kw_range.0, kw_range.1, "(");
+                c.insert_after(class_last, class_last, ")");
             }
         });
     }
+}
+
+/// `left_operand?` for the class starting at `start`: what follows it would become part of the
+/// assigned value.
+fn left_operand(ancestors: &[Node], start: usize) -> bool {
+    let Some(p) = parser_parent(ancestors) else { return false };
+    let first = match p {
+        Node::CallNode { .. } => p.as_call_node().unwrap().receiver(),
+        Node::IfNode { .. } if is_ternary(p) => Some(p.as_if_node().unwrap().predicate()),
+        Node::AndNode { .. } => Some(p.as_and_node().unwrap().left()),
+        Node::OrNode { .. } => Some(p.as_or_node().unwrap().left()),
+        Node::RangeNode { .. } => p.as_range_node().unwrap().left(),
+        Node::MatchRequiredNode { .. } => Some(p.as_match_required_node().unwrap().value()),
+        Node::MatchPredicateNode { .. } => Some(p.as_match_predicate_node().unwrap().value()),
+        _ => None,
+    };
+    first.is_some_and(|n| n.as_class_node().is_some() && n.location().start_offset() == start)
 }

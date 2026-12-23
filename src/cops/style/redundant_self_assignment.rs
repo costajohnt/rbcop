@@ -1,4 +1,5 @@
 use crate::helpers::node_types::range;
+use crate::helpers::parser_tokens::{translated_sorted, within};
 use crate::prelude::*;
 
 pub const NAME: &str = "Style/RedundantSelfAssignment";
@@ -57,9 +58,7 @@ impl Cop for RedundantSelfAssignment {
             return;
         }
         let msg = format!("Redundant self assignment detected. Method `{method}` modifies its receiver in place.");
-        let (start, end) = range(node);
-        let rhs_src = node_text(&value).to_string();
-        cx.add_fix(op.start_offset(), op.end_offset(), msg, |c| c.replace(start, end, &rhs_src));
+        remove_prefix(cx, &op, msg, (range(node).0, range(&value).0));
     }
 }
 
@@ -97,7 +96,23 @@ fn on_send(cx: &mut Cx, call: &ruby_prism::CallNode) {
         "Redundant self assignment detected. Method `{}` modifies its receiver in place.",
         method_name(&inner)
     );
-    let start = call.location().start_offset();
-    let arg_start = arg.location().start_offset();
-    cx.add_fix(op.start_offset(), op.end_offset(), msg, |c| c.remove(start, arg_start));
+    remove_prefix(cx, &op, msg, (call.location().start_offset(), range(arg).0));
+}
+
+/// Reports `op` and removes everything before the right side, unless that would drop a comment or
+/// a heredoc (`unsafe_prefix?`).
+fn remove_prefix(cx: &mut Cx, op: &ruby_prism::Location, msg: String, (start, end): (usize, usize)) {
+    let src = cx.src;
+    let single_line = src.line_of(start) == src.line_of(end);
+    let keep = (!single_line || src.slice(start, end).contains("<<"))
+        && within(&translated_sorted(src), start, end).iter().any(|t| match t.kind {
+            sys::PM_TOKEN_STRING_BEGIN => src.slice(t.start, t.end).starts_with("<<"),
+            sys::PM_TOKEN_STRING_END | sys::PM_TOKEN_COMMENT => true,
+            _ => false,
+        });
+    cx.add_fix(op.start_offset(), op.end_offset(), msg, |c| {
+        if !keep {
+            c.remove(start, end);
+        }
+    });
 }

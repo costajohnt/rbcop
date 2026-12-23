@@ -1,3 +1,5 @@
+use crate::helpers::node_types::range;
+use crate::helpers::removed_tokens::comment_or_heredoc;
 use crate::prelude::*;
 
 pub const NAME: &str = "Style/RedundantArrayConstructor";
@@ -25,24 +27,24 @@ impl Cop for RedundantArrayConstructor {
         let ((start, end), replacement) = match method_name(&call) {
             "new" if array_receiver && single_array() => {
                 let sel = call.message_loc().unwrap();
-                ((send_start, sel.end_offset()), args[0].location())
+                ((send_start, sel.end_offset()), range(&args[0]))
             }
             "Array" if call.receiver().is_none() && single_array() => {
                 let Some(sel) = call.message_loc() else { return };
-                ((sel.start_offset(), sel.end_offset()), args[0].location())
+                ((sel.start_offset(), sel.end_offset()), range(&args[0]))
             }
             "[]" if array_receiver => {
                 let (Some(recv), Some(open)) = (call.receiver(), call.opening_loc()) else { return };
-                let r = recv.location();
-                let text = &cx.src.text[open.start_offset()..send_end];
-                let text = text.to_string();
-                return cx.add_fix(r.start_offset(), r.end_offset(), "Remove the redundant `Array` constructor.", |c| {
-                    c.replace(send_start, send_end, &text)
-                });
+                (range(&recv), (open.start_offset(), send_end))
             }
             _ => return,
         };
-        let text = text(&replacement).to_string();
-        cx.add_fix(start, end, "Remove the redundant `Array` constructor.", |c| c.replace(send_start, send_end, &text));
+        let removed = [(send_start, replacement.0), (replacement.1, send_end)];
+        let unsafe_removal = removed.iter().any(|&r| comment_or_heredoc(cx.src, r));
+        cx.add_fix(start, end, "Remove the redundant `Array` constructor.", |c| {
+            for (s, e) in removed.into_iter().filter(|_| !unsafe_removal) {
+                c.remove(s, e);
+            }
+        });
     }
 }
