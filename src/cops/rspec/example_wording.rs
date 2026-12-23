@@ -141,7 +141,7 @@ impl Cop for ExampleWording {
         };
         // Deliberate difference: withheld unless the text stays inside the literal.
         let inert = match delimited {
-            None => helpers::rspec::docstring_inert(&desc),
+            None => helpers::rspec::docstring_inert(&desc) && !helpers::rspec::heredoc_opened_on_lines(cx, (ns, ne)),
             Some((s, e)) => {
                 helpers::rspec::on_one_line(cx, &desc, (ns, ne), &replacement)
                     && helpers::rspec::same_string_literal(cx, &desc, cx.src.slice(ns, s), &replacement, cx.src.slice(e, ne))

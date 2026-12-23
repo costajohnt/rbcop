@@ -141,13 +141,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - Style/RedundantFormat evaluates `format` at lint time; a width, precision or result over 10,000
   bytes (`format('%999999999d', 1)`) gets no offense instead of building a huge string
   (`MAX_FORMAT_OUTPUT` in `src/cops/style/redundant_format.rs`).
-- Lint/UselessTimes does not correct a block that assigns its argument with a value (`1.times do |i|
-  i = i * 2 ... end`). RuboCop's `block_reassigns_arg?` matches only a valueless `(lvasgn :i)`
-  (masgn target, op-assign), so it inlines the body with `\bi\b` replaced by `0` and writes
-  `0 = 0 * 2`, a syntax error that its next -A iteration reports as Lint/Syntax and stops on. rbcop
-  treats `i = ...` as a reassignment and reports the offense without `[Correctable]`. Also reached
-  through other cops: Style/ParallelAssignment turning `i, j = i * 2, i * 3` into `i = i * 2`
-  (corpus `specs/lint/useless_times/023.rb`, skipped by the autocorrect gates).
 - A file whose AST is nested more than 1,000 levels deep (`runner::MAX_AST_DEPTH`; the deepest
   corpus file is 46) is not inspected: rbcop prints `rbcop: <file>: nested more than 1000 levels
   deep, not inspected.` and counts it as an error (exit 1). RuboCop dies with SystemStackError on
@@ -171,8 +164,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   per pattern and file (32 call budgets, about 2 s): past that the pattern answers no match in that file
   without searching, even where a search would have been cheap. Onigmo finishes such patterns
   (`(a|aa)+(?=c)` on a long run of `a`) and may find a match at a position rbcop gave up on.
-- Lint/UselessTimes leaves the offense uncorrected when the block argument's name is too long for
-  the regex size limit (about 100k characters) instead of failing the cop.
 - `-a/-A` writes a corrected file through a temporary file in the same directory renamed over it
   (`autocorrect::write_source`), so a crash or a full disk never leaves it truncated; RuboCop
   truncates and writes in place. The file is synced, and each directory written in is synced once at
@@ -261,7 +252,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   RSpec/ExcessiveDocstringSpacing, and RSpec/ExampleWording on a `'a' \ 'b'` concatenation: the
   docstring text written back between its delimiters has no backslash, none of the delimiter's
   characters and (when it interpolates) no `#{`/`#@`/`#$`; a concatenation is made of plain quoted
-  literals with one quote.
+  literals with one quote; no heredoc is opened on its lines.
   RSpec/ExampleWording on one literal: the rewritten literal still parses as one string with the
   same delimiters and the same interpolated code (rubocop-rspec 3.11.0 edits the literal's source),
   and neither it nor the original has a line break (a heredoc opened earlier on the line keeps its
@@ -625,8 +616,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   EmptyLineAfterMagicComment's `source_range(buffer, line, 0)`) is one byte for RuboCop and the
   whole character for rbcop.
 - RuboCop's formatters abort the whole run (`invalid byte sequence in UTF-8` from `String#tr`)
-  when an offense message quotes invalid UTF-8 (from a non-UTF-8 source, or a value such as
-  `%W(a\255)`'s in Style/WordArray's message); rbcop reports the file and goes on.
+  when an offense message quotes invalid UTF-8 (from a non-UTF-8 source); rbcop reports the file and
+  goes on.
 - A unary minus separated from a numeric literal (`- 0.09e3`, `-\n1`) is one negative literal for
   RuboCop (the translation layer's `numeric_negate`, its range starting at the `-`) and a `-@` call
   on the literal for rbcop's cops: ranges and sources of numeric-literal cops differ there
@@ -668,9 +659,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   location: rbcop picks that cop by the earliest force event (a declaration for
   Lint/ShadowingOuterLocalVariable, leaving the innermost scope around the offense for the others,
   then team order), which can pick another cop when the flagged variable belongs to an outer scope.
-- Deliberate: Style/WordArray correcting a `%W[...]` whose value is invalid UTF-8 (`%W[\xff]`)
-  writes the escaped form (`["\xFF"]`); RuboCop writes the raw bytes and then crashes re-parsing
-  its own output. The offense message matches RuboCop.
 - Lint-time cost audit (done; `tests/hostile_inputs.rs` runs the generated inputs). What remains
   is size-driven, not value-driven, and shared with RuboCop's algorithms:
   - Prism is quadratic on long `a && a && ...` chains (100k operands: 16 s, Ruby's Prism 21 s)
@@ -809,11 +797,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     its stack: about 1000 mappings, 1400 sequences). Deliberate (#591): RuboCop dies there with an
     uncaught SystemStackError (exit 1); rbcop prints the message and exits 2.
   - The Ruby backtrace RuboCop prints after the message is not reproduced.
-- `DisplayStyleGuide`: the style guide URL is resolved once per run for each `StyleGuide` value,
-  as RuboCop's per-process MessageAnnotator cache does, so the first offense with an anchor fixes
-  its base URL for cops of other departments (#508). rbcop fills the cache in report order (files,
-  then each file's sorted offenses); RuboCop fills it as offenses are added, so a disabled offense
-  or one from a correcting pass can fill it first there.
 - Rails/HttpStatus, Rails/UnusedRenderContent and RSpecRails/HttpStatus read
   `Rack::Utils::SYMBOL_TO_STATUS_CODE` from the Rack RuboCop has loaded, whose names and codes
   differ across releases (Rack 3.1 renamed `:unprocessable_entity` to `:unprocessable_content`).

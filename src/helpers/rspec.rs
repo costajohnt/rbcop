@@ -563,6 +563,14 @@ fn embedded_code<'a>(node: &Node, text: &'a str) -> Vec<&'a str> {
     code.map(|(s, e)| &text[s..e]).collect()
 }
 
+/// Whether a heredoc is opened on a line of `range`: its body starts at a line break that replacing
+/// a literal of several lines (`'a' \` / `'b'`) may remove or add.
+pub fn heredoc_opened_on_lines(cx: &Cx, (start, end): (usize, usize)) -> bool {
+    let (first, last) = (cx.src.line_of(start), cx.src.line_of(end));
+    let opener = |t: &crate::source::Token| t.kind == ruby_prism_sys::PM_TOKEN_HEREDOC_START;
+    cx.src.tokens().iter().any(|t| opener(t) && (first..=last).contains(&cx.src.line_of(t.start)))
+}
+
 /// Whether replacing `replaced`, which holds `original`, with `new` stays on one line and moves no
 /// heredoc: a heredoc's body starts at the next line break, so neither may have one.
 pub fn on_one_line(cx: &Cx, original: &Node, replaced: (usize, usize), new: &str) -> bool {
