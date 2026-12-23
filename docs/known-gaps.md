@@ -258,15 +258,20 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - rubocop-rspec, rubocop-factory_bot and rubocop-capybara corrections that splice string or symbol
   content into new source are withheld by the same rule (offenses and `[Correctable]` unchanged).
   Corrections are applied only when:
-  RSpec/ExampleWording and RSpec/ExcessiveDocstringSpacing: the docstring text written back between
-  its delimiters has no backslash, none of the delimiter's characters and (when it interpolates) no
-  `#{`/`#@`/`#$`; a `'a' \ 'b'` concatenation is made of plain quoted literals with one quote.
+  RSpec/ExcessiveDocstringSpacing, and RSpec/ExampleWording on a `'a' \ 'b'` concatenation: the
+  docstring text written back between its delimiters has no backslash, none of the delimiter's
+  characters and (when it interpolates) no `#{`/`#@`/`#$`; a concatenation is made of plain quoted
+  literals with one quote.
+  RSpec/ExampleWording on one literal: it edits the literal's source (rubocop-rspec 3.11.0).
+  Withheld when it would drop the first word and join the others (`should ...`, `will ...`) and the
+  source has a backslash before whitespace (`\ `, a line continuation), or the first word of a
+  `%(...)`-style literal has unbalanced brackets: the string could end early. An interpolation is
+  edited as text, as RuboCop does (`"should #{foo bar}"` becomes `"#{foos bar}"`).
   RSpec/ExpectChange (block style): the attribute is a method name.
-  RSpec/MatchWithSimpleRegex: the text has no backslash, nor `#{`/`#@`/`#$` when it needs `"..."`.
   RSpec/MetadataStyle (hash style): the symbol is a plain label.
   RSpec/ReceiveMessages: every merged key is a plain label (otherwise the whole group is withheld).
-  RSpec/SharedExamples: the text is a plain symbol name (symbol style) or has no quote or backslash
-  (string style).
+  RSpec/MatchWithSimpleRegex and RSpec/SharedExamples withhold nothing: since rubocop-rspec 3.11.0
+  they write other text escaped (`String#inspect`).
   RSpec/SingleArgumentMessageChain: the symbol key is a plain name.
   RSpec/VerifiedDoubleReference (constant style): the string is a constant name.
   FactoryBot/AssociationStyle (implicit style): the association name, keys and factory names are

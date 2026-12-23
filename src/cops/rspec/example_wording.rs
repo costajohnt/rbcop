@@ -59,6 +59,36 @@ fn substitute(word: &str, replacements: &Map) -> String {
     }
 }
 
+/// Whether remove_should_and_pluralize, which drops the first word of the literal's source and joins
+/// the rest with one space, would cut an escape (`\\` before whitespace) or drop one bracket of a pair
+/// in a `%(...)` literal: the string could then end early and its text become code.
+fn cuts_source(source: &str, open: &str) -> bool {
+    let space = |c: char| matches!(c, ' ' | '\t'..='\r');
+    let (left, right) = match open.chars().last() {
+        Some('(') => ('(', ')'),
+        Some('[') => ('[', ']'),
+        Some('{') => ('{', '}'),
+        Some('<') => ('<', '>'),
+        _ => ('\0', '\0'),
+    };
+    let (mut escaped, mut first_word, mut depth) = (false, true, 0);
+    for c in source.chars() {
+        if escaped {
+            if space(c) {
+                return true;
+            }
+            escaped = false;
+            continue;
+        }
+        escaped = c == '\\';
+        first_word &= !space(c);
+        if first_word {
+            depth += i32::from(c == left) - i32::from(c == right);
+        }
+    }
+    depth != 0
+}
+
 /// `preprocess(message)`: strip, squeeze spaces, downcase.
 fn preprocess(s: &str) -> String {
     let t = helpers::ruby_string::strip(s);
@@ -139,10 +169,37 @@ impl Cop for ExampleWording {
         } else {
             IT_PREFIX.replace(&text, "").into_owned()
         };
-        if delimited.is_none() && !helpers::rspec::docstring_inert(&desc) {
+        // Deliberate difference: withheld where the text would not stay inside the literal.
+        let inert = match delimited {
+            None => helpers::rspec::docstring_inert(&desc),
+            Some((s, _)) => {
+                let splits = (SHOULD_PREFIX.is_match(&text) || WILL_PREFIX.is_match(&text))
+                    && ![&*SHOULDNT_BE, &*SHOULDNT, &*WILL_NOT, &*WONT].iter().any(|re| re.is_match(&text));
+                !(splits && cuts_source(&text, cx.src.slice(ns, s)))
+            }
+        };
+        if !inert {
             cx.add_withheld_fix(ds, de, msg);
             return;
         }
         cx.add_fix(ds, de, msg, |c| c.replace(ds, de, &replacement));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn cuts_source() {
+        for (source, open, cut) in [
+            (r"should foo \ ", "\"", true),
+            ("should foo \\\n bar", "\"", true),
+            ("should \\\"q\\\" x", "\"", false),
+            (r"should a\\ b", "\"", false),
+            ("should(a b) c", "%(", true),
+            ("should(a) b", "%(", false),
+            ("should(a b) c", "\"", false),
+        ] {
+            assert_eq!(super::cuts_source(source, open), cut, "{open}{source}");
+        }
     }
 }
