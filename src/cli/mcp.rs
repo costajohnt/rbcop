@@ -502,7 +502,8 @@ impl Server {
         entry.corrected = Some(changed);
         if changed {
             if request.dry_run {
-                entry.diff = Some(rbcop::unified_diff::unified_diff(&entry.path, &source, &corrected));
+                entry.diff =
+                    Some(rbcop::unified_diff::unified_diff(&entry.path, &source, &autocorrect::as_written(&corrected)));
             } else {
                 self.write_file(file, &corrected)?;
             }
@@ -697,7 +698,7 @@ impl Server {
         if runs_code_when_loaded(&real) {
             return Err(refuse_evaluated(path, &real));
         }
-        if real.is_file() && std::fs::read(&real).is_ok_and(|b| b == content.as_bytes()) {
+        if real.is_file() && std::fs::read(&real).is_ok_and(|b| b == autocorrect::as_written(content).as_bytes()) {
             return Ok(());
         }
         let _synced = autocorrect::SyncWrittenDirs;

@@ -214,12 +214,19 @@ pub struct Corrected {
 /// RuboCop keeps each corrected source as UTF-8 and parses it again, so Parser::Source::Buffer
 /// transcodes it from the encoding a magic comment (still or newly) on its first line names once
 /// more: mojibake for non-ASCII text, or a transcoding error.
-fn reread(written: &Arc<str>) -> Result<Arc<str>, String> {
+fn reread(corrected: &Arc<str>) -> Result<Arc<str>, String> {
+    let written = as_written(corrected);
     match crate::source::reencode(written.as_bytes().to_vec()) {
         crate::source::Reencoded::Text(text) => Ok(Arc::from(text)),
         crate::source::Reencoded::Error(_, message) => Err(message),
-        crate::source::Reencoded::AsIs(_) => Ok(written.clone()),
+        crate::source::Reencoded::AsIs(_) => Ok(Arc::from(written)),
     }
+}
+
+/// Util.emulate_write_read_cycle: a corrected source as `write_source` leaves it on disk. Ruby
+/// writes files in text mode, which on Windows ends each line with CRLF.
+pub fn as_written(corrected: &str) -> std::borrow::Cow<'_, str> {
+    if cfg!(windows) { corrected.replace("\r\n", "\n").replace('\n', "\r\n").into() } else { corrected.into() }
 }
 
 /// Runner#do_inspection_loop: inspect and correct until nothing changes. The report holds the
@@ -241,7 +248,7 @@ fn correct(
     // Runner#finalize_corrections: each loop's result against the source it started from.
     let mut diffs = Vec::new();
     if pass.changed {
-        diffs.push((original.clone(), pass.written.clone().unwrap()));
+        diffs.push((original.clone(), Arc::from(as_written(pass.written.as_ref().unwrap()))));
     }
     let mut changed = pass.changed;
     let mut offenses = std::mem::take(&mut pass.offenses);
@@ -283,7 +290,7 @@ fn correct(
             // diff, from the file as read to the source the last loop ended with.
             let rewritten: Arc<str> = Arc::from(c.rewrite());
             pass = inspection_loop(path, display, Some(rewritten.clone()), reread(&rewritten), cfg, selected, mode);
-            let last = pass.written.get_or_insert(rewritten).clone();
+            let last = Arc::from(as_written(pass.written.get_or_insert(rewritten)));
             diffs = vec![(original.clone(), last)];
             offenses.retain(|o| o.corrected);
             offenses.append(&mut pass.offenses);
@@ -681,9 +688,11 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
 /// writer guards against), then, as there, the new content goes to an exclusively created
 /// temporary file beside it that replaces it, so a failed write leaves the old file whole. In
 /// place when the file has other hard links or cannot be replaced with its permissions kept.
+/// Lines end with CRLF (`as_written`).
 #[cfg(not(unix))]
 pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBuf]) -> std::io::Result<bool> {
     use std::io::{Seek, Write};
+    let new = as_written(new);
     let target = std::fs::canonicalize(path)?;
     if outside_roots(&target, roots) {
         let msg = format!(
@@ -1091,7 +1100,7 @@ mod tests {
         let granted = icacls(&[]);
         assert_ne!(before, granted);
         assert!(write_source(&file, "new\n", Some(b"old\n"), &roots).unwrap());
-        assert_eq!(std::fs::read(&file).unwrap(), b"new\n");
+        assert_eq!(std::fs::read(&file).unwrap(), b"new\r\n");
         assert_eq!(icacls(&[]), granted);
         drop(write_contained(&file, b"todo\n", &roots, false).unwrap());
         assert_eq!(std::fs::read(&file).unwrap(), b"todo\n");
@@ -1105,10 +1114,10 @@ mod tests {
         let link = dir.join("y.rb");
         std::fs::hard_link(&file, &link).unwrap();
         assert!(write_source(&file, "z\n", None, &roots).unwrap());
-        assert_eq!(std::fs::read(&link).unwrap(), b"z\n");
+        assert_eq!(std::fs::read(&link).unwrap(), b"z\r\n");
         let err = write_contained(&file, b"no\n", &roots, false).unwrap_err();
         assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
-        assert_eq!(std::fs::read(&link).unwrap(), b"z\n");
+        assert_eq!(std::fs::read(&link).unwrap(), b"z\r\n");
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

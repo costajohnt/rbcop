@@ -29,7 +29,7 @@ fn rbcop(dir: &Path, args: &[&str]) -> Output {
 
 const SPACING: &[&str] = &["--only", "Layout/ExtraSpacing,Layout/SpaceAroundOperators", "-f", "s"];
 
-/// A CRLF file reports the columns of its LF form, and -a writes LF line endings, as RuboCop does.
+/// A CRLF file reports the columns of its LF form, and -a writes the platform's line endings, as RuboCop does.
 #[test]
 fn crlf_source_offsets_and_autocorrect() {
     let dir = scratch("crlf");
@@ -42,7 +42,27 @@ fn crlf_source_offsets_and_autocorrect() {
     args.extend(SPACING);
     let out = rbcop(&dir, &args);
     assert_eq!(out.status.code(), Some(0), "{}", String::from_utf8_lossy(&out.stderr));
-    assert_eq!(fs::read_to_string(dir.join("lib/m.rb")).unwrap(), "x = 1\ny = 2\n");
+    assert_eq!(
+        fs::read_to_string(dir.join("lib/m.rb")).unwrap(),
+        if cfg!(windows) { "x = 1\r\ny = 2\r\n" } else { "x = 1\ny = 2\n" }
+    );
+    let _ = fs::remove_dir_all(&dir);
+}
+
+/// Layout/EndOfLine's `native` style is CRLF on Windows and LF elsewhere.
+#[test]
+fn native_end_of_line_follows_the_platform() {
+    let dir = scratch("native");
+    fs::write(dir.join("lib/lf.rb"), "x = 1\n").unwrap();
+    fs::write(dir.join("lib/crlf.rb"), "x = 1\r\n").unwrap();
+    let out = rbcop(&dir, &["--only", "Layout/EndOfLine", "-f", "e"]);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let (file, message) = if cfg!(windows) { ("lf.rb", "missing") } else { ("crlf.rb", "detected") };
+    assert_eq!(stdout.lines().count(), 1, "{stdout}");
+    assert!(
+        stdout.contains(&format!("lib/{file}:1:1: C: Layout/EndOfLine: Carriage return character {message}.")),
+        "{stdout}"
+    );
     let _ = fs::remove_dir_all(&dir);
 }
 

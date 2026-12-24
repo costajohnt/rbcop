@@ -48,11 +48,12 @@ fn config_scenarios_match_rubocop() {
     let mut names: Vec<_> = std::fs::read_dir(&root).unwrap().flatten().map(|e| e.path()).collect();
     names.sort();
     for dir in names {
-        // These need RuboCop, a plugin or Bundler's gems installed; the Windows job installs no gems.
+        // These need a plugin or Bundler's gems installed; the Windows job installs few gems.
         const GEMS: &[&str] = &[
             "plugin_class_name_not_required",
             "plugin_internal_affairs",
             "project_index_gems",
+            "project_index_gems_missing",
             "require_namespace_feature",
             "require_rubocop_gem",
         ];
@@ -77,6 +78,11 @@ fn config_scenarios_match_rubocop() {
         let prefix = format!("{}/", rbcop::config::ruby_path(&project));
         let mut actual: Vec<String> =
             String::from_utf8(out.stdout).unwrap().lines().map(|l| l.replace(&prefix, "")).collect();
+        // Recorded on Linux, where Layout/EndOfLine's `native` style wants the fixtures' LF.
+        let line_endings = |l: &str| cfg!(windows) && cop_of(l) == Some("Layout/EndOfLine");
+        let printed = actual.len();
+        actual.retain(|l| !line_endings(l));
+        let dropped = actual.len() != printed;
         actual.sort();
         let recorded = std::fs::read_to_string(dir.join("expected.txt")).unwrap();
         let mut expected: Vec<String> = recorded
@@ -84,7 +90,7 @@ fn config_scenarios_match_rubocop() {
             // Lint/Syntax is not in --show-cops output but rbcop always reports it.
             .filter(|l| cop_of(l).is_some_and(|c| c == "Lint/Syntax" || cops.contains(c)))
             // RuboCop skips Lint/ScriptPermission on Windows, and so does rbcop.
-            .filter(|l| !(cfg!(windows) && cop_of(l) == Some("Lint/ScriptPermission")))
+            .filter(|l| !(cfg!(windows) && cop_of(l) == Some("Lint/ScriptPermission")) && !line_endings(l))
             .map(String::from)
             .collect();
         expected.sort();
@@ -108,7 +114,7 @@ fn config_scenarios_match_rubocop() {
         // status is RuboCop's exit status; scripts/scenarios.sh always records it. When the filter
         // above dropped offenses (cops rbcop does not run, e.g. a required Ruby cop with the fallback
         // off), RuboCop's status counts them, so only the file's presence is checked.
-        let filtered = expected.len() != recorded.lines().count();
+        let filtered = dropped || expected.len() != recorded.lines().count();
         match std::fs::read_to_string(dir.join("status")) {
             Ok(_) if filtered => {}
             Ok(status) if status.trim().parse::<i32>().ok() == out.status.code() => {}

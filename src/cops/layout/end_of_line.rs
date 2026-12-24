@@ -6,8 +6,12 @@ pub struct EndOfLine;
 
 impl Cop for EndOfLine {
     fn on_file(&self, cx: &mut Cx) {
-        // `native` follows the platform; rbcop never runs on Windows.
-        let crlf = cx.cfg.str("EnforcedStyle") == Some("crlf");
+        let crlf = match cx.cfg.str("EnforcedStyle") {
+            Some("crlf") => true,
+            Some("lf") => false,
+            // `native`
+            _ => cfg!(windows),
+        };
         let last_line = helpers::parser_tokens::last_token_line(cx.src).unwrap_or(cx.src.lines.len());
         for (index, line) in cx.src.raw_text.split_inclusive('\n').enumerate() {
             if index >= last_line {
