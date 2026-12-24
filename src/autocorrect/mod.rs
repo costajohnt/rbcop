@@ -214,8 +214,9 @@ pub struct Corrected {
 /// RuboCop keeps each corrected source as UTF-8 and parses it again, so Parser::Source::Buffer
 /// transcodes it from the encoding a magic comment (still or newly) on its first line names once
 /// more: mojibake for non-ASCII text, or a transcoding error.
-fn reread(corrected: &Arc<str>) -> Result<Arc<str>, String> {
-    let written = as_written(corrected);
+/// `on_disk`: it is read back from the file, not kept in memory as --stdin and --lsp do.
+fn reread(corrected: &Arc<str>, on_disk: bool) -> Result<Arc<str>, String> {
+    let written = if on_disk { as_written(corrected) } else { (**corrected).into() };
     match crate::source::reencode(written.as_bytes().to_vec()) {
         crate::source::Reencoded::Text(text) => Ok(Arc::from(text)),
         crate::source::Reencoded::Error(_, message) => Err(message),
@@ -237,6 +238,7 @@ pub fn as_written(corrected: &str) -> std::borrow::Cow<'_, str> {
 /// offenses corrected in earlier iterations (each with the source it was found in) plus all
 /// offenses of the last iteration, deduplicated and sorted like RuboCop's. `original` is the source
 /// as parsed; `written` the file as read (another text when transcoded), None when not UTF-8.
+#[allow(clippy::too_many_arguments)]
 fn correct(
     path: &Path,
     display: &str,
@@ -245,10 +247,11 @@ fn correct(
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Corrected {
     crate::directives::take_warnings();
     runner::take_abort();
-    let mut pass = inspection_loop(path, display, written, Ok(original.clone()), cfg, selected, mode);
+    let mut pass = inspection_loop(path, display, written, Ok(original.clone()), cfg, selected, mode, on_disk);
     // Runner#finalize_corrections: each loop's result against the source it started from.
     let mut diffs = Vec::new();
     if pass.changed {
@@ -293,7 +296,16 @@ fn correct(
             // from before (`offenses.select(&:corrected?) | new_offenses`); `--diff` shows one
             // diff, from the file as read to the source the last loop ended with.
             let rewritten: Arc<str> = Arc::from(c.rewrite());
-            pass = inspection_loop(path, display, Some(rewritten.clone()), reread(&rewritten), cfg, selected, mode);
+            pass = inspection_loop(
+                path,
+                display,
+                Some(rewritten.clone()),
+                reread(&rewritten, on_disk),
+                cfg,
+                selected,
+                mode,
+                on_disk,
+            );
             let last = Arc::from(as_written(pass.written.get_or_insert(rewritten)));
             diffs = vec![(original.clone(), last)];
             offenses.retain(|o| o.corrected);
@@ -351,6 +363,7 @@ struct Pass {
 /// Layout/EndOfLine) and the normalised text the corrections apply to, so a CRLF a correction
 /// produced (`a\r` + inserted `\n`) disappears only if a later pass corrects. `written` is the
 /// first source as written (None: bytes no corrected source equals), `view` as parsed.
+#[allow(clippy::too_many_arguments)]
 fn inspection_loop(
     path: &Path,
     display: &str,
@@ -359,6 +372,7 @@ fn inspection_loop(
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Pass {
     // check_for_infinite_loop compares checksums of the sources as written.
     let mut seen: Vec<Option<Arc<str>>> = Vec::new();
@@ -413,7 +427,7 @@ fn inspection_loop(
                     changed = false;
                     break;
                 }
-                view = reread(&w);
+                view = reread(&w, on_disk);
                 written = Some(w);
                 changed = true;
             }
@@ -434,7 +448,7 @@ pub fn correct_file(
     mode: Mode,
 ) -> Result<Corrected, String> {
     let bytes = std::fs::read(path).map_err(|e| runner::io_error(&e, path))?;
-    let mut c = correct_bytes(path, display, bytes.clone(), cfg, selected, mode);
+    let mut c = correct_bytes(path, display, bytes.clone(), cfg, selected, mode, true);
     if c.source.is_some() {
         c.read = Some(bytes);
     }
@@ -452,11 +466,11 @@ pub fn correct_text(
     mode: Mode,
 ) -> Corrected {
     let text: Arc<str> = Arc::from(text);
-    correct(path, display, text.clone(), Some(text), cfg, selected, mode)
+    correct(path, display, text.clone(), Some(text), cfg, selected, mode, false)
 }
 
 /// `correct` for a source as read (a file or stdin), transcoded as `runner::inspect_bytes` does.
-/// The corrected source is UTF-8 whatever the encoding, as RuboCop writes it.
+/// `on_disk`: see `reread`. The corrected source is UTF-8 whatever the encoding, as RuboCop writes it.
 pub fn correct_bytes(
     path: &Path,
     display: &str,
@@ -464,6 +478,7 @@ pub fn correct_bytes(
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Corrected {
     let inspected = |bytes: Vec<u8>| Corrected {
         report: runner::inspect_bytes(path, display, bytes, cfg, selected),
@@ -474,12 +489,12 @@ pub fn correct_bytes(
     match crate::source::reencode(bytes.clone()) {
         crate::source::Reencoded::Text(text) => {
             let written = String::from_utf8(bytes).ok().map(Arc::from);
-            correct(path, display, Arc::from(text), written, cfg, selected, mode)
+            correct(path, display, Arc::from(text), written, cfg, selected, mode, on_disk)
         }
         crate::source::Reencoded::AsIs(_) => match String::from_utf8(bytes) {
             Ok(text) => {
                 let text: Arc<str> = Arc::from(text);
-                correct(path, display, text.clone(), Some(text), cfg, selected, mode)
+                correct(path, display, text.clone(), Some(text), cfg, selected, mode, on_disk)
             }
             // ponytail: never rewrite a source that is not valid UTF-8 and has no table; it is only inspected.
             Err(e) => inspected(e.into_bytes()),

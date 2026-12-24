@@ -1422,6 +1422,7 @@ fn cached_fallback_offenses_follow_loaded_file_contents() {
 
 /// #805 review N4: a warm run with every file cached reports every file's cached offenses, as
 /// RuboCop's does (even when something neither cache sees has changed).
+#[cfg(unix)] // no result cache for the fallback on Windows
 #[test]
 fn warm_runs_use_every_cached_file() {
     if !have_rubocop() {
@@ -1550,6 +1551,7 @@ fn required_code_reading_stdin_goes_on() {
 
 /// #805 review R3: what a fallback cop's constructor prints comes as often as from RuboCop, warm
 /// too (RuboCop builds the cops' standby team for its cache key even when every file is cached).
+#[cfg(unix)] // no result cache for the fallback on Windows
 #[test]
 fn cop_constructor_output_matches_rubocop() {
     if !have_rubocop() {
