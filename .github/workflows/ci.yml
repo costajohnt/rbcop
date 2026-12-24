@@ -167,3 +167,28 @@ jobs:
         run: scripts/check-graphql-conflict-names.sh
       - name: Fixtures match RuboCop 1.93.0
         run: GEM_PATH="$RUNNER_TEMP/fixture-gems:$(gem env gempath)" scripts/check-fixtures.sh
+
+  # TEMPORARY, removed before merge: release.yml's windows job, which cannot be dispatched yet.
+  windows-archive-check:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          rustup toolchain install
+          rustup target add x86_64-pc-windows-msvc
+      - shell: bash
+        env:
+          LIBCLANG_PATH: C:\Program Files\LLVM\bin
+          WINDOWS_TARGETS: x86_64-pc-windows-msvc
+        run: |
+          sh scripts/dist/build.sh $WINDOWS_TARGETS
+          for t in $WINDOWS_TARGETS; do
+            7z x -ounpacked dist/rbcop-*-"$t".zip
+            unpacked/rbcop-*-"$t"/rbcop.exe -v
+          done
+          find unpacked -type f; cat dist/*.sha256; (cd dist && sha256sum -c -- *.sha256)
