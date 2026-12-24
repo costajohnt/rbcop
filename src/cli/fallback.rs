@@ -351,10 +351,11 @@ pub fn run(
     // back) and removed with it. RUBOCOP_CACHE_ROOT wins over the config's CacheRootDirectory;
     // resolved, as ResultCache#symlink_protection_triggered? warns about a symlink in it (macOS's
     // /var).
-    if c.parallel && c.stdin.is_none() && files.len() > 1 {
+    // Not on Windows, whose Ruby cannot fork.
+    if c.parallel && c.stdin.is_none() && files.len() > 1 && !cfg!(windows) {
         let root = std::fs::canonicalize(&dir.0).unwrap_or_else(|_| dir.0.clone());
         args.push("--parallel".into());
-        cmd.env("RUBOCOP_CACHE_ROOT", rbcop::config::without_verbatim(root).join("cache"));
+        cmd.env("RUBOCOP_CACHE_ROOT", root.join("cache"));
     } else {
         args.extend(["--cache", "false"].map(Into::into));
     }
@@ -543,7 +544,8 @@ pub fn run(
     // 0: no offenses, 1: offenses; anything else is RuboCop failing (its stderr was passed through).
     // The formatter's last line tells a run from a wrapper failing with 1 (an rbenv shim with the
     // project's Ruby missing, `bundle exec` outside an installed bundle).
-    let report = String::from_utf8_lossy(&report);
+    // Ruby on Windows ends lines with CRLF.
+    let report = String::from_utf8_lossy(&report).replace("\r\n", "\n");
     let body = report.strip_suffix("rbcop-fallback-done\n");
     let (true, Some(body)) = (matches!(status.code(), Some(0 | 1)), body) else {
         return Err(format!(
