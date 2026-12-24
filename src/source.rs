@@ -181,6 +181,12 @@ impl<'a> Source<'a> {
         &self.text[start..end]
     }
 
+    /// The end of the one-character range at `start` (`source_range(buffer, line, 0)`, `resize(1)`):
+    /// a byte in a binary source, so it may fall inside a UTF-8 character. Not one to slice or edit at.
+    pub fn char_end(&self, start: usize) -> usize {
+        start + self.text[start..].chars().next().filter(|_| !self.binary).map_or(1, char::len_utf8)
+    }
+
     /// Prism lexer tokens in source order (rubocop-ast's `sorted_tokens`), computed on first use
     /// (below 3.3 only cops that need tokens pay for a second parse; from 3.3 the runner's parse
     /// supplies them, `set_lex_tokens`).

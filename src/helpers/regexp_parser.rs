@@ -174,6 +174,9 @@ impl<'a> Scanner<'a> {
                         }
                     }
                 }
+                // The gem's scanner has no rule for a raw NUL here (#922); escapes, sets and
+                // comments take one.
+                0 => return None,
                 _ => self.bump(),
             }
         }
@@ -882,6 +885,12 @@ mod tests {
         assert!(parse("a)", false).is_none());
         assert!(parse("[a", false).is_none());
         assert!(parse(r"(x)\2", false).is_none());
+        for raises in ["a\0", "(a\0)", "a|\0", "a \0", "a.\0+"] {
+            assert!(parse(raises, true).is_none(), "{raises:?}");
+        }
+        for parses in ["[a\0]", "a\\\0", "(?#\0)a", "a # \0\nb", "a\x01"] {
+            assert!(parse(parses, true).is_some(), "{parses:?}");
+        }
         let x = parse("a # \\.\n\\.", true).unwrap();
         assert_eq!(x.escapes.len(), 1);
         let r = parse("[a-z][[:alpha:]][a&&b]", false).unwrap();
