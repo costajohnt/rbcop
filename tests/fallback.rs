@@ -79,11 +79,12 @@ fn rubocop(dir: &Path, args: &[&str]) -> Output {
     common::command("rubocop").env("HOME", dir).args(args).current_dir(dir).output().unwrap()
 }
 
+/// RBCOP_REQUIRE_RUBOCOP (the Windows CI job): fail rather than skip when RuboCop does not run.
 fn have_rubocop() -> bool {
-    Command::new("rubocop")
-        .arg("-v")
-        .output()
-        .is_ok_and(|o| o.stdout == format!("{}\n", rbcop::config::RUBOCOP_VERSION).as_bytes())
+    let out = common::command("rubocop").env("HOME", std::env::temp_dir()).arg("-v").output();
+    let found = out.as_ref().is_ok_and(|o| text(&o.stdout).trim_end() == rbcop::config::RUBOCOP_VERSION);
+    assert!(found || std::env::var_os("RBCOP_REQUIRE_RUBOCOP").is_none(), "rubocop -v: {out:?}");
+    found
 }
 
 fn text(b: &[u8]) -> String {

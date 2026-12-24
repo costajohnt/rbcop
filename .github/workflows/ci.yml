@@ -73,7 +73,8 @@ jobs:
 
   # Windows (#770): build and cargo test on x86_64-pc-windows-msvc. Git's autocrlf is off so the
   # recorded fixtures keep their LF endings, as on the other platforms; CRLF sources are covered by
-  # their own fixtures. No RuboCop here: the tests that run it skip without it.
+  # their own fixtures. RuboCop is here for the fallback (tests/fallback.rs), without the plugin
+  # gems: sorbet-static has no Windows build, and the plugins' cops are covered on Linux.
   windows:
     runs-on: windows-2025
     timeout-minutes: 60
@@ -82,6 +83,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      - name: RuboCop 1.93.0
+        shell: bash
+        run: |
+          set -eu
+          # GEMS up to rubocop itself.
+          for g in ${GEMS%% rubocop-performance:*}; do
+            gem install --no-document --ignore-dependencies "${g%%:*}" -v "${g#*:}"
+          done
+          rubocop --version
       - name: Toolchain
         shell: bash
         run: |
@@ -92,6 +103,7 @@ jobs:
         shell: bash
         env:
           LIBCLANG_PATH: C:\Program Files\LLVM\bin
+          RBCOP_REQUIRE_RUBOCOP: 1
         run: |
           cargo build --release --locked
           cargo test --release --locked --no-fail-fast
