@@ -5,14 +5,15 @@ use crate::prelude::*;
 
 /// (named, numbered) capture group counts of a Prism regexp literal; None when parser would call
 /// it `interpolation?` (a `#{}` part; `#@ivar` parts stay in the source as written).
-/// A regexp with the `s` or `e` option has no `parsed_tree`, so no captures (#815).
+/// A regexp with the `s` or `e` option (#815) or a raw NUL (#922) has no `parsed_tree`, so no
+/// captures.
 pub fn regexp_captures(node: &Node) -> Option<(usize, usize)> {
     use crate::helpers::regexp_parser::encoding_option;
     if let Some(r) = node.as_regular_expression_node() {
         if encoding_option(r.closing_loc().as_slice()) {
             return Some((0, 0));
         }
-        return Some(count_captures(text(&r.content_loc()).as_bytes(), r.is_extended()));
+        return Some(tree_captures(text(&r.content_loc()).as_bytes(), r.is_extended()));
     }
     let r = node.as_interpolated_regular_expression_node()?;
     if r.parts().iter().any(|p| p.as_embedded_statements_node().is_some()) {
@@ -25,13 +26,20 @@ pub fn regexp_captures(node: &Node) -> Option<(usize, usize)> {
     let src = r.location();
     let base = src.start_offset();
     let all = src.as_slice();
-    Some(count_captures(&all[open - base..close - base], r.is_extended()))
+    Some(tree_captures(&all[open - base..close - base], r.is_extended()))
+}
+
+fn tree_captures(s: &[u8], extended: bool) -> (usize, usize) {
+    match scan(s, extended) {
+        (_, _, true) => (0, 0),
+        (named, numbered, false) => (named.len(), numbered),
+    }
 }
 
 /// Count `(...)` capture groups in regexp source: plain groups are numbered, `(?<n>` / `(?'n'`
 /// named; escapes, character classes, `(?#...)` and (with /x) `#` comments are skipped.
 pub fn count_captures(s: &[u8], extended: bool) -> (usize, usize) {
-    let (named, numbered) = scan(s, extended);
+    let (named, numbered, _) = scan(s, extended);
     (named.len(), numbered)
 }
 
@@ -49,9 +57,10 @@ pub fn capture_names(node: &Node) -> Vec<String> {
     names
 }
 
-/// (named group names, numbered group count).
-fn scan(s: &[u8], extended: bool) -> (Vec<&[u8]>, usize) {
-    let (mut named, mut numbered) = (Vec::new(), 0);
+/// (named group names, numbered group count, whether regexp_parser raises on a raw NUL: one outside
+/// escapes, classes and comments, as in `regexp_parser::parse`). Ruby's own regexps accept it.
+fn scan(s: &[u8], extended: bool) -> (Vec<&[u8]>, usize, bool) {
+    let (mut named, mut numbered, mut nul) = (Vec::new(), 0, false);
     let mut i = 0;
     while i < s.len() {
         match s[i] {
@@ -81,10 +90,13 @@ fn scan(s: &[u8], extended: bool) -> (Vec<&[u8]>, usize) {
                 }
                 i += 1;
             }
-            _ => i += 1,
+            c => {
+                nul |= c == 0;
+                i += 1;
+            }
         }
     }
-    (named, numbered)
+    (named, numbered, nul)
 }
 
 /// The group name starting at `s[from]`, up to `close`.
@@ -115,7 +127,7 @@ fn skip_class(s: &[u8], mut i: usize) -> usize {
 
 #[cfg(test)]
 mod tests {
-    use super::count_captures;
+    use super::{count_captures, tree_captures};
 
     #[test]
     fn captures() {
@@ -123,5 +135,8 @@ mod tests {
         assert_eq!(count_captures(b"(?'a'x)(?<=y)(?<!z)(?#(c)(d)", false), (1, 1));
         assert_eq!(count_captures(b"a # (x)\n(y)", true), (0, 1));
         assert_eq!(count_captures(b"[[:alpha:](]()", false), (0, 1));
+        assert_eq!(count_captures(b"(?<a>x)\0", false), (1, 0));
+        assert_eq!(tree_captures(b"(?<a>x)\0", false), (0, 0));
+        assert_eq!(tree_captures(b"(x)[\0]\\\0(?#\0)", false), (0, 1));
     }
 }
