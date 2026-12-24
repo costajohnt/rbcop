@@ -87,8 +87,10 @@ fn have_rubocop() -> bool {
     found
 }
 
+/// Ruby on Windows ends the lines it prints with CRLF, rbcop with LF.
 fn text(b: &[u8]) -> String {
-    String::from_utf8_lossy(b).into_owned()
+    let text = String::from_utf8_lossy(b);
+    if cfg!(windows) { text.replace("\r\n", "\n") } else { text.into_owned() }
 }
 
 #[test]

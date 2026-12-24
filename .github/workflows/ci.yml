@@ -73,8 +73,8 @@ jobs:
 
   # Windows (#770): build and cargo test on x86_64-pc-windows-msvc. Git's autocrlf is off so the
   # recorded fixtures keep their LF endings, as on the other platforms; CRLF sources are covered by
-  # their own fixtures. RuboCop is here for the fallback (tests/fallback.rs), without the plugin
-  # gems: sorbet-static has no Windows build, and the plugins' cops are covered on Linux.
+  # their own fixtures. RuboCop is here for the fallback (tests/fallback.rs), without most
+  # plugin gems: sorbet-static has no Windows build, and the plugins' cops are covered on Linux.
   windows:
     runs-on: windows-2025
     timeout-minutes: 60
@@ -88,8 +88,8 @@ jobs:
         shell: bash
         run: |
           set -eu
-          # GEMS up to rubocop itself.
-          for g in ${GEMS%% rubocop-performance:*}; do
+          # GEMS up to rubocop itself, and the one plugin tests/fallback.rs needs.
+          for g in ${GEMS%% rubocop-performance:*} $(printf '%s\n' $GEMS | grep '^rubocop-rspec:'); do
             gem install --no-document --ignore-dependencies "${g%%:*}" -v "${g#*:}"
           done
           rubocop --version
