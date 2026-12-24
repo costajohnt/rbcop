@@ -56,7 +56,7 @@ for offense in &report.offenses {
 let catalog = rbcop::cops(); // every implemented cop, and whether it can correct
 ```
 
-The API is on [docs.rs](https://docs.rs/rbcop). Any release before 1.0 may change it, so pin an exact version (`rbcop = "=0.6.0"`). A build that has another version of Prism cannot link rbcop.
+The API is on [docs.rs](https://docs.rs/rbcop). Any release before 1.0 may change it, so pin an exact version (`rbcop = "=0.7.0"`). A build that has another version of Prism cannot link rbcop.
 
 A program can also add its own cops, to these calls or to a command line of its own: see [docs/custom-cops.md](docs/custom-cops.md).
 
