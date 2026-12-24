@@ -176,13 +176,14 @@ pub fn check_line(cx: &mut Cx, style: &str, line: i64, msg: &str, want_empty: bo
     if start >= cx.src.text.len() {
         return;
     }
+    let end = cx.src.char_end(start);
     if style == "empty_lines" {
         // EmptyLineCorrector (1.92.2): `replace(range.begin.adjust(begin_pos: -1), "\n\n")`, the
         // line break before the line becomes two.
         let nl = start.saturating_sub(1);
-        cx.add_fix(start, start + 1, msg, |c| c.replace(nl, start, "\n\n"));
+        cx.add_fix(start, end, msg, |c| c.replace(nl, start, "\n\n"));
     } else {
-        cx.add_fix(start, start + 1, msg, |c| c.remove(start, start + 1));
+        cx.add_fix(start, end, msg, |c| c.remove(start, start + 1));
     }
 }
 
@@ -229,5 +230,5 @@ fn check_deferred(cx: &mut Cx, body: &[Node]) {
     }
     let start = src.line_start(line_no);
     let msg = format!("Empty line missing before first {ty} definition");
-    cx.add_fix(start, start + 1, msg, |c| c.insert_before(start, start, "\n"));
+    cx.add_fix(start, src.char_end(start), msg, |c| c.insert_before(start, start, "\n"));
 }

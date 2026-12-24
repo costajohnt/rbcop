@@ -67,12 +67,13 @@ impl Cop for SpaceInsideParens {
                 if ignored {
                     return;
                 }
-                let (s, e) = if left(t1) {
-                    (t2.start, t2.start + text[t2.start..].chars().next().map_or(0, char::len_utf8))
+                let s = t2.start;
+                let (shown, e) = if left(t1) {
+                    (src.char_end(s), s + text[s..].chars().next().map_or(0, char::len_utf8))
                 } else {
-                    (t2.start, t2.end)
+                    (t2.end, t2.end)
                 };
-                cx.add_fix(s, e, MSG_SPACE, |c| c.insert_before(s, e, " "));
+                cx.add_fix(s, shown, MSG_SPACE, |c| c.insert_before(s, e, " "));
             };
             if style == "space" || !(left(t1) && left(t2)) && !(right(t1) && right(t2)) {
                 missing(cx);

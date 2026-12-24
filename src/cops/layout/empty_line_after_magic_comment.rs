@@ -37,10 +37,8 @@ impl Cop for EmptyLineAfterMagicComment {
             "Expected at least {expected} empty {} after magic comments; found {actual}.",
             if expected == 1 { "line" } else { "lines" }
         );
-        // source_range(buffer, line, 0): one character, a byte in a binary source.
-        let len = src.text[start..].chars().next().map_or(0, char::len_utf8);
-        let shown = if src.binary { len.min(1) } else { len };
         let insert = "\n".repeat((expected - actual as i64) as usize);
-        cx.add_fix(start, start + shown, msg, |c| c.insert_before(start, start + len, &insert));
+        let len = src.text[start..].chars().next().map_or(0, char::len_utf8);
+        cx.add_fix(start, src.char_end(start), msg, |c| c.insert_before(start, start + len, &insert));
     }
 }

@@ -617,18 +617,28 @@ fn stdin_autocorrect_echoes_original_bytes() {
     let _ = fs::remove_dir_all(&dir);
 }
 
-/// #923: in a binary source a one-character range is one byte, also on a multibyte character. JSON as
-/// RuboCop 1.93.0 prints it; with -A the character stays whole.
+/// #923: a one-character range on a multibyte character is that character, and one byte in a binary
+/// source. JSON as RuboCop 1.93.0 prints it; -A inserts before the whole character.
 #[test]
-fn one_character_range_in_a_binary_source_is_a_byte() {
-    let dir = scratch("binary-range");
+fn one_character_ranges_on_multibyte_characters() {
+    let dir = scratch("one-character");
+    let styles = "Layout/EmptyLinesAroundClassBody:\n  EnforcedStyle: empty_lines\nLayout/SpaceInsideParens:\n  EnforcedStyle: space\n";
+    fs::write(dir.join(".rubocop.yml"), styles).unwrap();
+    let cases = [
+        ("Layout/EmptyLineAfterMagicComment", "é = 1\n", 2, 1, "\né = 1\n"),
+        ("Layout/EmptyLinesAroundClassBody", "class A\né\n\nend\n", 3, 1, "class A\n\né\n\nend\n"),
+        ("Layout/SpaceInsideParens", "a(é )\n", 2, 3, "a( é )\n"),
+    ];
     for encoding in ["ascii-8bit", "utf-8"] {
-        fs::write(dir.join("a.rb"), format!("# encoding: {encoding}\né = 1\n")).unwrap();
-        let args = ["--only", "Layout/EmptyLineAfterMagicComment", "-f", "j", "a.rb"];
-        let out = text(&rbcop(&dir, &args).stdout);
-        assert!(out.contains(r#""last_line":2,"last_column":1,"length":1,"#), "{encoding}: {out}");
-        rbcop(&dir, &["-A", "--only", "Layout/EmptyLineAfterMagicComment", "a.rb"]);
-        assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), format!("# encoding: {encoding}\n\né = 1\n"));
+        for (cop, body, line, column, corrected) in cases {
+            fs::write(dir.join("a.rb"), format!("# encoding: {encoding}\n{body}")).unwrap();
+            let out = text(&rbcop(&dir, &["--only", cop, "-f", "j", "a.rb"]).stdout);
+            let want = format!(r#""last_line":{line},"last_column":{column},"length":1,"#);
+            assert!(out.contains(&want), "{encoding}: {out}");
+            rbcop(&dir, &["-A", "--only", cop, "a.rb"]);
+            let now = fs::read_to_string(dir.join("a.rb")).unwrap();
+            assert_eq!(now, format!("# encoding: {encoding}\n{corrected}"), "{cop}");
+        }
     }
     let _ = fs::remove_dir_all(&dir);
 }
