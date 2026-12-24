@@ -110,17 +110,17 @@ Limits of the fallback:
 
 | Corpus | Offenses (RuboCop = rbcop) | Differences |
 |---|---:|---:|
-| specs (RuboCop's spec examples) | 78,225 | 0 |
-| rails | 371,067 | 0 |
-| discourse | 904,224 | 0 |
+| specs (RuboCop's spec examples) | 78,210 | 0 |
+| rails | 371,066 | 0 |
+| discourse | 904,223 | 0 |
 | rubocop-src | 34,217 | 0 |
 | jekyll | 15,205 | 0 |
-| chef | 170,319 | 0 |
+| chef | 170,322 | 0 |
 | fastlane | 118,997 | 0 |
 | brew | 257,246 | 0 |
 | mastodon | 73,881 | 0 |
 
-Counts are from the gate run on 2026-11-19 at commit 831eea1 against RuboCop 1.92.2.
+Counts are from the gate run on 2026-12-24 at commit 22b9e265 against RuboCop 1.93.0.
 
 `scripts/check-cold.sh` covers cops that rarely fire on those corpora, using RuboCop's own spec examples with their config variants: 1,443 offenses, 0 differences, and `-A` output identical to a live `rubocop -A` run. `scripts/check-autocorrect.sh` and `scripts/check-autocorrect-all.sh` compare `-a`/`-A` output with RuboCop on corpus files. Files skipped by the gates are listed in `scripts/check-skip.txt`, `scripts/cold-skip.txt` and `scripts/autocorrect-skip.txt`, with the reasons in docs/known-gaps.md.
 
