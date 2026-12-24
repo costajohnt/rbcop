@@ -617,6 +617,22 @@ fn stdin_autocorrect_echoes_original_bytes() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// #923: in a binary source a one-character range is one byte, also on a multibyte character. JSON as
+/// RuboCop 1.93.0 prints it; with -A the character stays whole.
+#[test]
+fn one_character_range_in_a_binary_source_is_a_byte() {
+    let dir = scratch("binary-range");
+    for encoding in ["ascii-8bit", "utf-8"] {
+        fs::write(dir.join("a.rb"), format!("# encoding: {encoding}\né = 1\n")).unwrap();
+        let args = ["--only", "Layout/EmptyLineAfterMagicComment", "-f", "j", "a.rb"];
+        let out = text(&rbcop(&dir, &args).stdout);
+        assert!(out.contains(r#""last_line":2,"last_column":1,"length":1,"#), "{encoding}: {out}");
+        rbcop(&dir, &["-A", "--only", "Layout/EmptyLineAfterMagicComment", "a.rb"]);
+        assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), format!("# encoding: {encoding}\n\né = 1\n"));
+    }
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// --editor-mode (RuboCop::LSP.enabled?): the Metrics cops report a definition's head, Lint/Syntax
 /// has no parser line, and `AutoCorrect: contextual` cops do not correct. The clang output (ranges
 /// as carets) was recorded with RuboCop 1.91 in tests/scenarios/editor_mode.

@@ -191,13 +191,14 @@ impl<'a> Positions<'a> {
         if self.binary { to - from } else { before(to) - before(from) }
     }
 
-    /// (line, column, line start, offset clamped to a char boundary).
+    /// (line, column, line start, offset clamped to a char boundary, but in a binary source, where
+    /// a character is a byte). The offset is for `count` only: it may not be one to slice at.
     fn pos(&self, off: usize) -> (usize, usize, usize, usize) {
         // Parser keeps counting columns past the end of the source (Layout/EndOfLine ranges
         // reach beyond the CRLF-normalised text), so an overflow carries into the column.
         let overflow = off.saturating_sub(self.text.len());
         let mut off = off.min(self.text.len());
-        while !self.text.is_char_boundary(off) {
+        while !self.binary && !self.text.is_char_boundary(off) {
             off -= 1;
         }
         let line = self.starts.partition_point(|&s| s <= off);
