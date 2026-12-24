@@ -97,7 +97,7 @@ files are never replaced (their checksums are committed before the tag). From th
 0.1.4 on:
 
 - A patch release (0.Y.Z) fixes bugs only. A parity fix can change output toward what RuboCop
-  1.92.2 prints for the same input; nothing else about options, configuration or platforms changes.
+  1.93.0 prints for the same input; nothing else about options, configuration or platforms changes.
 - A minor release (0.Y.0) may change the RuboCop target version, options, configuration handling,
   supported platforms or the glibc floor; its notes say which.
 
