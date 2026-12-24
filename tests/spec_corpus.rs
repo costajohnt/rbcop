@@ -74,21 +74,15 @@ fn run(dir: &Path, cop: &str, autocorrect: bool) -> (String, String) {
     (stdout, status)
 }
 
-/// Windows: `-A` writes CRLF, the recordings have LF.
-fn lf(b: &[u8]) -> Vec<u8> {
-    if cfg!(windows) { String::from_utf8_lossy(b).replace("\r\n", "\n").into_bytes() } else { b.to_vec() }
-}
-
 /// Every mismatch in one variant (`Dept_Cop/variant`), empty if it matches.
 fn check(root: &Path, variant: &str, work: &Path) -> Vec<String> {
     let cop = variant.split('/').next().unwrap().replace('_', "/");
     let input = sections(&root.join(format!("{variant}.input")));
     let expected = sections(&root.join(format!("{variant}.expected")));
     // Windows refuses these characters in file names: such a variant cannot be set up there. And
-    // RuboCop skips Lint/ScriptPermission on Windows, as rbcop does, and Layout/EndOfLine's
-    // `native` style was recorded on Linux.
+    // RuboCop skips Lint/ScriptPermission on Windows, as rbcop does.
     if cfg!(windows)
-        && (["Lint/ScriptPermission", "Layout/EndOfLine"].contains(&cop.as_str())
+        && (cop == "Lint/ScriptPermission"
             || input.iter().any(|(name, _)| name.contains(['<', '>', ':', '"', '|', '?', '*'])))
     {
         return Vec::new();
@@ -115,7 +109,7 @@ fn check(root: &Path, variant: &str, work: &Path) -> Vec<String> {
     for (name, original) in &input[1..] {
         let want =
             expected.iter().find(|(n, _)| n.strip_prefix("corrected/") == Some(name)).map_or(original, |(_, b)| b);
-        compare(&format!("-A rewrite of {name}"), &lf(want), &lf(&fs::read(work.join(name)).unwrap()));
+        compare(&format!("-A rewrite of {name}"), want, &fs::read(work.join(name)).unwrap());
     }
     fails
 }

@@ -20,6 +20,7 @@ fn scratch(name: &str) -> PathBuf {
 
 fn rbcop(dir: &Path, args: &[&str]) -> Output {
     common::command(env!("CARGO_BIN_EXE_rbcop"))
+        .env_remove("RBCOP_TEST_LF")
         .args(["--cache", "false"])
         .args(args)
         .current_dir(dir)

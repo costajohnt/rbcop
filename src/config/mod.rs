@@ -3286,6 +3286,14 @@ pub fn cwd() -> PathBuf {
     CWD.get_or_init(|| without_verbatim(long_path(std::env::current_dir().unwrap_or_default()))).clone()
 }
 
+/// Lines end with CRLF where rbcop runs (`Platform.windows?`). The tests pin LF, which their
+/// recordings have, with RBCOP_TEST_LF.
+pub fn native_crlf() -> bool {
+    static CRLF: std::sync::LazyLock<bool> =
+        std::sync::LazyLock::new(|| cfg!(windows) && std::env::var_os("RBCOP_TEST_LF").is_none());
+    *CRLF
+}
+
 /// Windows: `p` with 8.3 short names expanded (GetLongPathNameW); drive mappings, junctions and
 /// symlinks are left alone. `p` itself when that fails.
 #[cfg(windows)]

@@ -10,7 +10,7 @@ impl Cop for EndOfLine {
             Some("crlf") => true,
             Some("lf") => false,
             // `native`
-            _ => cfg!(windows),
+            _ => crate::config::native_crlf(),
         };
         let last_line = helpers::parser_tokens::last_token_line(cx.src).unwrap_or(cx.src.lines.len());
         for (index, line) in cx.src.raw_text.split_inclusive('\n').enumerate() {

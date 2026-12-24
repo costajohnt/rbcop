@@ -226,7 +226,7 @@ fn reread(corrected: &Arc<str>) -> Result<Arc<str>, String> {
 /// Util.emulate_write_read_cycle: a corrected source as `write_source` leaves it on disk. Ruby
 /// writes files in text mode, which on Windows ends each line with CRLF.
 pub fn as_written(corrected: &str) -> std::borrow::Cow<'_, str> {
-    if cfg!(windows) { corrected.replace("\r\n", "\n").replace('\n', "\r\n").into() } else { corrected.into() }
+    if crate::config::native_crlf() { corrected.replace("\r\n", "\n").replace('\n', "\r\n").into() } else { corrected.into() }
 }
 
 /// Runner#do_inspection_loop: inspect and correct until nothing changes. The report holds the

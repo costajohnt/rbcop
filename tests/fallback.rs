@@ -65,8 +65,15 @@ fn project(name: &str) -> Project {
     Project(dir)
 }
 
+/// With the platform's own line endings: RuboCop runs live here.
+fn command(program: &str) -> Command {
+    let mut cmd = common::command(program);
+    cmd.env_remove("RBCOP_TEST_LF");
+    cmd
+}
+
 fn rbcop(dir: &Path, fallback: bool, args: &[&str]) -> Output {
-    let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+    let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
     // RuboCop needs an existing HOME (CacheConfig.root_dir); the project has no user config.
     cmd.env("HOME", dir);
     if fallback {
@@ -76,12 +83,12 @@ fn rbcop(dir: &Path, fallback: bool, args: &[&str]) -> Output {
 }
 
 fn rubocop(dir: &Path, args: &[&str]) -> Output {
-    common::command("rubocop").env("HOME", dir).args(args).current_dir(dir).output().unwrap()
+    command("rubocop").env("HOME", dir).args(args).current_dir(dir).output().unwrap()
 }
 
 /// RBCOP_REQUIRE_RUBOCOP (the Windows CI job): fail rather than skip when RuboCop does not run.
 fn have_rubocop() -> bool {
-    let out = common::command("rubocop").env("HOME", std::env::temp_dir()).arg("-v").output();
+    let out = command("rubocop").env("HOME", std::env::temp_dir()).arg("-v").output();
     let found = out.as_ref().is_ok_and(|o| text(&o.stdout).trim_end() == rbcop::config::RUBOCOP_VERSION);
     assert!(found || std::env::var_os("RBCOP_REQUIRE_RUBOCOP").is_none(), "rubocop -v: {out:?}");
     found
@@ -131,7 +138,7 @@ fn required_ruby_code_is_named_on_stderr() {
     )
     .unwrap();
     let run = |args: &[&str]| {
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         cmd.env("GEM_PATH", &gems).args(args).current_dir(&dir).output().unwrap()
     };
     let out = run(&["-f", "e", "a.rb"]);
@@ -197,7 +204,7 @@ fn required_feature_path_registers_its_gems_cops() {
     fs::write(dir.join(".rubocop.yml"), "require:\n  - rubocop/fake_tools\nAllCops:\n  NewCops: enable\n").unwrap();
     fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1 # rubocop:disable FakeTools/Nope\n").unwrap();
     let run = |args: &[&str]| {
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         cmd.env("GEM_PATH", &gems).args(args).current_dir(&dir).output().unwrap()
     };
     let out = run(&["-f", "e", "a.rb"]);
@@ -272,7 +279,7 @@ fn plain_require_loads_what_the_feature_requires() {
         .unwrap();
     let run = |config: &str| {
         fs::write(dir.join(".rubocop.yml"), format!("{config}AllCops:\n  NewCops: enable\n")).unwrap();
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         cmd.env("GEM_PATH", &gems).args(["-f", "e", "a.rb"]).current_dir(&dir).output().unwrap()
     };
     let out = run("require:\n  - rubocop/fake_ns\n");
@@ -439,9 +446,9 @@ fn same_cached(dir: &Path, env: &[(&str, &str)], args: &[&str]) {
 }
 
 fn same_with(dir: &Path, env: &[(&str, &str)], args: &[&str], cache: bool) {
-    let mut ours = common::command(env!("CARGO_BIN_EXE_rbcop"));
+    let mut ours = command(env!("CARGO_BIN_EXE_rbcop"));
     ours.env("HOME", dir).env("RBCOP_FALLBACK", "1");
-    let mut theirs = common::command("rubocop");
+    let mut theirs = command("rubocop");
     theirs.env("HOME", dir);
     if !cache {
         theirs.args(["--cache", "false"]);
@@ -581,7 +588,7 @@ fn plugin_cops_come_from_lib_classes() {
     fs::write(dir.join(".rubocop.yml"), "plugins:\n  - rubocop-fake\nAllCops:\n  NewCops: enable\n").unwrap();
     fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1 # rubocop:disable Fake/Phantom\n").unwrap();
     let run = |args: &[&str]| {
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         cmd.env("GEM_PATH", &gems).args(args).current_dir(&dir).output().unwrap()
     };
     let out = run(&["-f", "e", "a.rb"]);
@@ -659,10 +666,10 @@ fn fallback_runs_with_a_space_in_the_temp_path() {
         cmd.env("HOME", &*dir).env("RUBYLIB", dir.join("lib")).args(["-f", "emacs", "a.rb"]);
         cmd.current_dir(&dir).output().unwrap()
     };
-    let mut ours = common::command(env!("CARGO_BIN_EXE_rbcop"));
+    let mut ours = command(env!("CARGO_BIN_EXE_rbcop"));
     ours.env("RBCOP_FALLBACK", "1");
     let ours = run(ours);
-    let mut theirs = common::command("rubocop");
+    let mut theirs = command("rubocop");
     theirs.args(["--cache", "false"]);
     let theirs = run(theirs);
     assert_eq!(text(&ours.stdout), text(&theirs.stdout), "{}", text(&ours.stderr));
@@ -722,7 +729,7 @@ fn copless_plugin_files_go_to_rubocop() {
     .unwrap();
     Command::new("chmod").arg("755").arg(&child).status().unwrap();
     let run = |fallback: bool| {
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         cmd.env("GEM_PATH", &gems).env("RBCOP_RUBOCOP", &child);
         if fallback {
             cmd.env("RBCOP_FALLBACK", "1");
@@ -789,7 +796,7 @@ fn fallback_is_the_default() {
     let bin = dir.join("bin");
     fs::create_dir_all(&bin).unwrap();
     let run = |env: &[(&str, &str)], args: &[&str]| {
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         cmd.env_remove("RBCOP_FALLBACK").env("HOME", &dir).env("PATH", &bin);
         for (k, v) in env {
             cmd.env(k, v);
@@ -856,7 +863,7 @@ fn fallback_is_the_default() {
     ] {
         lsp.extend(format!("Content-Length: {}\r\n\r\n{m}", m.len()).into_bytes());
     }
-    let mut child = common::command(env!("CARGO_BIN_EXE_rbcop"))
+    let mut child = command(env!("CARGO_BIN_EXE_rbcop"))
         .env_remove("RBCOP_FALLBACK")
         .env("HOME", &dir)
         .env("PATH", &bin)
@@ -876,7 +883,7 @@ fn fallback_is_the_default() {
     let mcp = "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"rubocop_inspection\",\
                \"arguments\":{\"path\":\"a.rb\"}}}\n{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":\
                {\"name\":\"rubocop_autocorrection\",\"arguments\":{\"source_code\":\"foo(1)\\n\",\"safety\":true}}}\n";
-    let mut child = common::command(env!("CARGO_BIN_EXE_rbcop"))
+    let mut child = command(env!("CARGO_BIN_EXE_rbcop"))
         .env_remove("RBCOP_FALLBACK")
         .env("HOME", &dir)
         .env("PATH", &bin)
@@ -942,7 +949,7 @@ fn default_fallback_matches_rubocop() {
     )
     .unwrap();
     let check = |args: &[&str]| {
-        let mut ours = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut ours = command(env!("CARGO_BIN_EXE_rbcop"));
         ours.env_remove("RBCOP_FALLBACK").env("HOME", &dir);
         let ours = ours.args(args).current_dir(&dir).output().unwrap();
         let theirs = rubocop(&dir, args);
@@ -1010,7 +1017,7 @@ fn required_code_reopening_a_builtin_cop_goes_to_rubocop() {
     ];
     for form in &forms {
         fs::write(dir.join("quiet_cop.rb"), form).unwrap();
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         let out =
             cmd.env("HOME", &dir).env("RBCOP_FALLBACK", "0").args(["-f", "e"]).current_dir(&dir).output().unwrap();
         assert_eq!(text(&out.stdout), "", "{form}");
@@ -1056,7 +1063,7 @@ fn custom_department_directive_is_kept_for_its_enabled_cops() {
     for source in sources {
         config(true);
         fs::write(dir.join("a.rb"), source).unwrap();
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         cmd.env("HOME", &dir).env("RBCOP_FALLBACK", "0").args(["-a", "-f", "e", "a.rb"]);
         let out = cmd.current_dir(&dir).output().unwrap();
         assert_eq!(text(&out.stdout), "", "{source}");
@@ -1069,7 +1076,7 @@ fn custom_department_directive_is_kept_for_its_enabled_cops() {
     }
     config(false);
     fs::write(dir.join("a.rb"), sources[0]).unwrap();
-    let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+    let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
     cmd.env("HOME", &dir).env("RBCOP_FALLBACK", "0").args(["-f", "e", "a.rb"]);
     let out = text(&cmd.current_dir(&dir).output().unwrap().stdout);
     assert!(out.contains("Unnecessary disabling of `Acme` department."), "{out}");
@@ -1137,7 +1144,7 @@ fn fallback_results_are_cached() {
     Command::new("chmod").arg("755").arg(&rc).status().unwrap();
     let run = || {
         let _ = fs::remove_file(dir.join("log"));
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         let out = cmd
             .env("HOME", &dir)
             .env("RBCOP_FALLBACK", "1")
@@ -1362,14 +1369,14 @@ fn fallback_corrections_are_reported() {
     };
     let (ours, theirs) = (setup("correct-ours"), setup("correct-theirs"));
     let args = ["-f", "s", "-a", "a.rb", "b.rb"];
-    let o = common::command(env!("CARGO_BIN_EXE_rbcop"))
+    let o = command(env!("CARGO_BIN_EXE_rbcop"))
         .env("HOME", &ours)
         .env("RBCOP_FALLBACK", "1")
         .args(args)
         .current_dir(&ours)
         .output()
         .unwrap();
-    let t = common::command("rubocop").env("HOME", &theirs).args(args).current_dir(&theirs).output().unwrap();
+    let t = command("rubocop").env("HOME", &theirs).args(args).current_dir(&theirs).output().unwrap();
     assert_eq!(text(&o.stdout), text(&t.stdout));
     assert_eq!(o.status.code(), t.status.code());
     for f in ["a.rb", "b.rb"] {
@@ -1516,7 +1523,7 @@ fn required_code_reading_stdin_goes_on() {
     fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nfoo\n").unwrap();
     for _ in 0..2 {
         // A child that hangs fails the test instead of hanging it.
-        let mut child = common::command(env!("CARGO_BIN_EXE_rbcop"))
+        let mut child = command(env!("CARGO_BIN_EXE_rbcop"))
             .env("HOME", &dir)
             .env("RBCOP_FALLBACK", "1")
             .args(["-f", "e", "a.rb"])
@@ -1716,15 +1723,15 @@ fn stdin_runs_fallback_cops() {
         &["-a", "-F", "-f", "e", "--stdin", "a.rb"],
         &["-a", "--stderr", "-f", "e", "--stdin", "a.rb"],
     ] {
-        let mut ours = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut ours = command(env!("CARGO_BIN_EXE_rbcop"));
         ours.env("RBCOP_FALLBACK", "1");
         let ours = run(ours, args);
-        let theirs = run(common::command("rubocop"), args);
+        let theirs = run(command("rubocop"), args);
         assert_eq!(text(&ours.stdout), text(&theirs.stdout), "{args:?}");
         assert_eq!(text(&ours.stderr), text(&theirs.stderr), "{args:?}");
         assert_eq!(ours.status.code(), theirs.status.code(), "{args:?}");
     }
-    assert!(text(&run(common::command("rubocop"), &["--stdin", "a.rb"]).stdout).contains("Custom/NoFoo"));
+    assert!(text(&run(command("rubocop"), &["--stdin", "a.rb"]).stdout).contains("Custom/NoFoo"));
     // The file itself is never written.
     assert_eq!(fs::read(dir.join("a.rb")).unwrap(), src);
 }
@@ -1832,7 +1839,7 @@ fn parallel_child_cache_is_removed_on_failure() {
     fs::write(&rc, "#!/bin/sh\nprintf '%s|%s\\n' \"$RUBOCOP_CACHE_ROOT\" \"$*\" > \"${0%/*}/log\"\nexit 2\n").unwrap();
     Command::new("chmod").arg("755").arg(&rc).status().unwrap();
     let run = |args: &[&str]| -> (String, String) {
-        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
         let out = cmd
             .env("HOME", &dir)
             .env("RBCOP_FALLBACK", "1")
