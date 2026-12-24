@@ -127,7 +127,8 @@ nothing records with the old release by accident. `scripts/rubocop.sh` also comp
   (`CONFIG=config/all-cops-<plugin>.yml`, nine corpora plus the corpus2 projects),
   with `ONLY` set to the cops `scripts/check-plugins.sh` compares (recording every cop again for
   each plugin takes hours; `--only` does not reach nested departments, so name `Capybara/RSpec`
-  beside `Capybara`; Discourse's rspec set needs Rack 2.2.24, the version it locks),
+  beside `Capybara`; add `Layout/LineLength`, so that a set without offenses is not empty, which
+  `scripts/check-cops.sh` rejects; Discourse's rspec set needs Rack 2.2.24, the version it locks),
   `oracle-rspec/mastodon-project.txt` (`CONFIG=$RBCOP_CORPUS/mastodon/.rubocop.yml`) and
   `scripts/check-cold.sh oracle` for the cold corpus, all into a NEW oracle root with the same
   layout as the old one. The CI host picks the root from the tree's `RUBOCOP_VERSION` (see
