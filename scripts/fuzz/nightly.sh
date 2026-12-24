@@ -15,6 +15,8 @@ rm -rf "$base"
 mkdir -p "$base"
 . "$here/../rubocop.sh"
 export RUBOCOP="$rubocop_cmd"
+# RuboCop never stands in for rbcop here.
+export RBCOP_FALLBACK=0
 
 fail() {
   echo "fuzz: FAILED seed $seed, see $base"
