@@ -387,7 +387,74 @@ class A
   attr_writer :something
 end
 
-==> 041/example.rb 137 <==
+==> 041.rb 112 <==
+class A
+  def some_method
+    implement 1
+  end
+  undef some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 042.rb 121 <==
+class A
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 043.rb 120 <==
+class A
+  def some_method
+    implement 1
+  end
+  undef_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 044.rb 118 <==
+class A
+  attr_accessor :something
+  undef something=
+  def something=(value)
+    @something = value.to_sym
+  end
+end
+
+==> 045/example.rb 161 <==
+class A
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+  def some_method
+    implement 3
+  end
+end
+
+==> 046/example.rb 120 <==
+class A
+  def some_method
+    implement 1
+  end
+  remove_method :any_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 047/example.rb 137 <==
 class A
   def foo
     def some_method
@@ -402,7 +469,7 @@ class A
   end
 end
 
-==> 042/example.rb 147 <==
+==> 048/example.rb 147 <==
 class A
   def self.foo
     def some_method
@@ -417,7 +484,7 @@ class A
   end
 end
 
-==> 043.rb 137 <==
+==> 049.rb 137 <==
 class A
   def foo
     def some_method
@@ -432,7 +499,7 @@ class A
   end
 end
 
-==> 044.rb 147 <==
+==> 050.rb 147 <==
 class A
   def self.foo
     def some_method
@@ -447,7 +514,7 @@ class A
   end
 end
 
-==> 045.rb 159 <==
+==> 051.rb 159 <==
 class A
   dsl_like('foo') do
     def some_method
@@ -462,7 +529,7 @@ class A
   end
 end
 
-==> 046/example.rb 86 <==
+==> 052/example.rb 86 <==
 class A
   def some_method
     implement 1
@@ -470,7 +537,7 @@ class A
   delegate :some_method, to: :foo
 end
 
-==> 047/example.rb 87 <==
+==> 053/example.rb 87 <==
 class A
   def some_method
     implement 1
@@ -478,7 +545,7 @@ class A
   delegate 'some_method', to: :foo
 end
 
-==> 048/example.rb 87 <==
+==> 054/example.rb 87 <==
 class A
   def some_method
     implement 1
@@ -486,7 +553,7 @@ class A
   delegate :some_method, to: 'foo'
 end
 
-==> 049/example.rb 96 <==
+==> 055/example.rb 96 <==
 class A
   def some_method
     implement 1
@@ -494,7 +561,7 @@ class A
   delegate :method, to: :foo, prefix: :some
 end
 
-==> 050/example.rb 97 <==
+==> 056/example.rb 97 <==
 class A
   def some_method
     implement 1
@@ -502,7 +569,7 @@ class A
   delegate :method, to: :foo, prefix: 'some'
 end
 
-==> 051/example.rb 96 <==
+==> 057/example.rb 96 <==
 class A
   def some_method
     implement 1
@@ -510,7 +577,15 @@ class A
   delegate :method, to: :some, prefix: true
 end
 
-==> 052/example.rb 101 <==
+==> 058/example.rb 119 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 059/example.rb 101 <==
 class A
   def some_method
     implement 1
@@ -518,7 +593,7 @@ class A
   delegate :other_method, :some_method, to: :foo
 end
 
-==> 053/example.rb 97 <==
+==> 060/example.rb 97 <==
 class A
   def some_method
     implement 1
@@ -526,7 +601,7 @@ class A
   delegate :method, prefix: false, to: :some
 end
 
-==> 054/example.rb 139 <==
+==> 061/example.rb 139 <==
 class A
   def some_method
     implement 1
@@ -537,7 +612,7 @@ class A
   end
 end
 
-==> 055/example.rb 107 <==
+==> 062/example.rb 107 <==
 class A
   def some_method
     implement 1
@@ -546,7 +621,7 @@ class A
   delegate :method, prefix: some_condition, to: :some
 end
 
-==> 056/example.rb 87 <==
+==> 063/example.rb 87 <==
 class A
   def some_method
     implement 1
@@ -554,7 +629,7 @@ class A
   delegate :other_method, to: :foo
 end
 
-==> 057/example.rb 105 <==
+==> 064/example.rb 105 <==
 class A
   def some_method
     implement 1
@@ -565,7 +640,7 @@ class A
   end
 end
 
-==> 058/example.rb 88 <==
+==> 065/example.rb 88 <==
 class A
   def some_method
     implement 1
@@ -574,7 +649,7 @@ class A
   delegate :some_method, **options
 end
 
-==> 059/example.rb 77 <==
+==> 066/example.rb 77 <==
 class A
   def some_method
     implement 1
@@ -583,7 +658,7 @@ class A
   delegate :some_method
 end
 
-==> 060/example.rb 91 <==
+==> 067/example.rb 91 <==
 class A
   def some_method
     implement 1
@@ -592,7 +667,7 @@ class A
   delegate :some_method, prefix: true
 end
 
-==> 061/example.rb 85 <==
+==> 068/example.rb 85 <==
 class A
   def some_method
     implement 1
@@ -601,7 +676,7 @@ class A
   expose :some_method, to: :foo
 end
 
-==> 062/example.rb 84 <==
+==> 069/example.rb 84 <==
 class A
   def some_method
     implement 1
@@ -609,28 +684,28 @@ class A
   expose :some_method, to: :foo
 end
 
-==> 063.rb 55 <==
+==> 070.rb 55 <==
 class A
   def_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 064.rb 57 <==
+==> 071.rb 57 <==
 class A
   def_delegator 'foo', 'bar'
 
   def bar; end
 end
 
-==> 065.rb 64 <==
+==> 072.rb 64 <==
 class A
   def_instance_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 066.rb 77 <==
+==> 073.rb 77 <==
 class A
   def_delegator :foo, :bar, :baz
 
@@ -639,42 +714,42 @@ class A
   def baz; end
 end
 
-==> 067.rb 63 <==
+==> 074.rb 63 <==
 class A
   def_delegator :foo, :bar if baz?
 
   def bar; end
 end
 
-==> 068.rb 62 <==
+==> 075.rb 62 <==
 class A
   def_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 069.rb 65 <==
+==> 076.rb 65 <==
 class A
   def_delegators 'foo', 'bar', 'baz'
 
   def bar; end
 end
 
-==> 070.rb 71 <==
+==> 077.rb 71 <==
 class A
   def_instance_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 071.rb 70 <==
+==> 078.rb 70 <==
 class A
   def_delegators :foo, :bar, :baz if qux?
 
   def bar; end
 end
 
-==> 072.rb 93 <==
+==> 079.rb 93 <==
 module A
   def some_method
     implement 1
@@ -684,7 +759,7 @@ module A
   end
 end
 
-==> 073.rb 92 <==
+==> 080.rb 92 <==
 module A
   def some_method
     implement 1
@@ -694,7 +769,7 @@ module A
   end
 end
 
-==> 074/dups.rb 103 <==
+==> 081/dups.rb 103 <==
 module A
   def self.some_method
     implement 1
@@ -704,7 +779,7 @@ module A
   end
 end
 
-==> 075.rb 102 <==
+==> 082.rb 102 <==
 module A
   def self.some_method
     implement 1
@@ -714,7 +789,7 @@ module A
   end
 end
 
-==> 076.rb 98 <==
+==> 083.rb 98 <==
 module A
   def some_method
     implement 1
@@ -724,7 +799,7 @@ module A
   end
 end
 
-==> 077.rb 109 <==
+==> 084.rb 109 <==
 module A
   private def some_method
     implement 1
@@ -734,7 +809,7 @@ module A
   end
 end
 
-==> 078.rb 119 <==
+==> 085.rb 119 <==
 module A
   private def self.some_method
     implement 1
@@ -744,7 +819,7 @@ module A
   end
 end
 
-==> 079.rb 108 <==
+==> 086.rb 108 <==
 module A
   private def some_method
     implement 1
@@ -754,7 +829,7 @@ module A
   end
 end
 
-==> 080.rb 113 <==
+==> 087.rb 113 <==
 module A
   protected def some_method
     implement 1
@@ -764,7 +839,7 @@ module A
   end
 end
 
-==> 081/dups.rb 171 <==
+==> 088/dups.rb 171 <==
 module A
   def some_method
     implement 1
@@ -780,7 +855,7 @@ module A
   end
 end
 
-==> 082/dups.rb 106 <==
+==> 089/dups.rb 106 <==
 module A
   def some_method
     implement 1
@@ -792,7 +867,7 @@ module A
   end
 end
 
-==> 083/test.rb 116 <==
+==> 090/test.rb 116 <==
 module A
   def self.some_method
     implement 1
@@ -804,21 +879,21 @@ module A
   end
 end
 
-==> 084/first.rb 53 <==
+==> 091/first.rb 53 <==
 module A
   def some_method
     implement 1
   end
 end
 
-==> 085/second.rb 53 <==
+==> 092/second.rb 53 <==
 module A
   def some_method
     implement 2
   end
 end
 
-==> 086/test.rb 127 <==
+==> 093/test.rb 127 <==
 module A
   class << self
     def some_method
@@ -830,7 +905,7 @@ module A
   end
 end
 
-==> 087/test.rb 180 <==
+==> 094/test.rb 180 <==
 module B
   module A
     def some_method
@@ -846,7 +921,7 @@ module B
   end
 end
 
-==> 088/test.rb 127 <==
+==> 095/test.rb 127 <==
 module A
   class << blah
     def some_method
@@ -858,7 +933,7 @@ module A
   end
 end
 
-==> 089/example.rb 84 <==
+==> 096/example.rb 84 <==
 module A
   def some_method
     implement 1
@@ -866,7 +941,7 @@ module A
   alias some_method any_method
 end
 
-==> 090/example.rb 85 <==
+==> 097/example.rb 85 <==
 module A
   alias some_method some_method
   def some_method
@@ -874,7 +949,7 @@ module A
   end
 end
 
-==> 091.rb 84 <==
+==> 098.rb 84 <==
 module A
   def some_method
     implement 1
@@ -882,7 +957,7 @@ module A
   alias any_method some_method
 end
 
-==> 092/example.rb 94 <==
+==> 099/example.rb 94 <==
 module A
   def some_method
     implement 1
@@ -890,7 +965,7 @@ module A
   alias_method :some_method, :any_method
 end
 
-==> 093/example.rb 95 <==
+==> 100/example.rb 95 <==
 module A
   alias_method :some_method, :some_method
   def some_method
@@ -898,7 +973,7 @@ module A
   end
 end
 
-==> 094/example.rb 92 <==
+==> 101/example.rb 92 <==
 module A
   alias_method :some_method, unknown()
   def some_method
@@ -906,7 +981,7 @@ module A
   end
 end
 
-==> 095.rb 94 <==
+==> 102.rb 94 <==
 module A
   def some_method
     implement 1
@@ -914,26 +989,26 @@ module A
   alias_method :any_method, :some_method
 end
 
-==> 096.rb 31 <==
+==> 103.rb 31 <==
 module A
   alias $foo $bar
 end
 
-==> 097/example.rb 60 <==
+==> 104/example.rb 60 <==
 module A
   def something
   end
   attr_reader :something
 end
 
-==> 098/example.rb 68 <==
+==> 105/example.rb 68 <==
 module A
   def something=(right)
   end
   attr_writer :something
 end
 
-==> 099/example.rb 93 <==
+==> 106/example.rb 93 <==
 module A
   attr_accessor :something
 
@@ -943,14 +1018,14 @@ module A
   end
 end
 
-==> 100/example.rb 53 <==
+==> 107/example.rb 53 <==
 module A
   def something
   end
   attr :something
 end
 
-==> 101/example.rb 90 <==
+==> 108/example.rb 90 <==
 module A
   attr :something, true
 
@@ -960,21 +1035,88 @@ module A
   end
 end
 
-==> 102.rb 68 <==
+==> 109.rb 68 <==
 module A
   def something=(right)
   end
   attr_reader :something
 end
 
-==> 103.rb 60 <==
+==> 110.rb 60 <==
 module A
   def something
   end
   attr_writer :something
 end
 
-==> 104/example.rb 138 <==
+==> 111.rb 113 <==
+module A
+  def some_method
+    implement 1
+  end
+  undef some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 112.rb 122 <==
+module A
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 113.rb 121 <==
+module A
+  def some_method
+    implement 1
+  end
+  undef_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 114.rb 119 <==
+module A
+  attr_accessor :something
+  undef something=
+  def something=(value)
+    @something = value.to_sym
+  end
+end
+
+==> 115/example.rb 162 <==
+module A
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+  def some_method
+    implement 3
+  end
+end
+
+==> 116/example.rb 121 <==
+module A
+  def some_method
+    implement 1
+  end
+  remove_method :any_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 117/example.rb 138 <==
 module A
   def foo
     def some_method
@@ -989,7 +1131,7 @@ module A
   end
 end
 
-==> 105/example.rb 148 <==
+==> 118/example.rb 148 <==
 module A
   def self.foo
     def some_method
@@ -1004,7 +1146,7 @@ module A
   end
 end
 
-==> 106.rb 138 <==
+==> 119.rb 138 <==
 module A
   def foo
     def some_method
@@ -1019,7 +1161,7 @@ module A
   end
 end
 
-==> 107.rb 148 <==
+==> 120.rb 148 <==
 module A
   def self.foo
     def some_method
@@ -1034,7 +1176,7 @@ module A
   end
 end
 
-==> 108.rb 160 <==
+==> 121.rb 160 <==
 module A
   dsl_like('foo') do
     def some_method
@@ -1049,7 +1191,7 @@ module A
   end
 end
 
-==> 109/example.rb 87 <==
+==> 122/example.rb 87 <==
 module A
   def some_method
     implement 1
@@ -1057,7 +1199,7 @@ module A
   delegate :some_method, to: :foo
 end
 
-==> 110/example.rb 88 <==
+==> 123/example.rb 88 <==
 module A
   def some_method
     implement 1
@@ -1065,7 +1207,7 @@ module A
   delegate 'some_method', to: :foo
 end
 
-==> 111/example.rb 88 <==
+==> 124/example.rb 88 <==
 module A
   def some_method
     implement 1
@@ -1073,7 +1215,7 @@ module A
   delegate :some_method, to: 'foo'
 end
 
-==> 112/example.rb 97 <==
+==> 125/example.rb 97 <==
 module A
   def some_method
     implement 1
@@ -1081,7 +1223,7 @@ module A
   delegate :method, to: :foo, prefix: :some
 end
 
-==> 113/example.rb 98 <==
+==> 126/example.rb 98 <==
 module A
   def some_method
     implement 1
@@ -1089,7 +1231,7 @@ module A
   delegate :method, to: :foo, prefix: 'some'
 end
 
-==> 114/example.rb 97 <==
+==> 127/example.rb 97 <==
 module A
   def some_method
     implement 1
@@ -1097,7 +1239,15 @@ module A
   delegate :method, to: :some, prefix: true
 end
 
-==> 115/example.rb 102 <==
+==> 128/example.rb 120 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 129/example.rb 102 <==
 module A
   def some_method
     implement 1
@@ -1105,7 +1255,7 @@ module A
   delegate :other_method, :some_method, to: :foo
 end
 
-==> 116/example.rb 98 <==
+==> 130/example.rb 98 <==
 module A
   def some_method
     implement 1
@@ -1113,7 +1263,7 @@ module A
   delegate :method, prefix: false, to: :some
 end
 
-==> 117/example.rb 140 <==
+==> 131/example.rb 140 <==
 module A
   def some_method
     implement 1
@@ -1124,7 +1274,7 @@ module A
   end
 end
 
-==> 118/example.rb 108 <==
+==> 132/example.rb 108 <==
 module A
   def some_method
     implement 1
@@ -1133,7 +1283,7 @@ module A
   delegate :method, prefix: some_condition, to: :some
 end
 
-==> 119/example.rb 88 <==
+==> 133/example.rb 88 <==
 module A
   def some_method
     implement 1
@@ -1141,7 +1291,7 @@ module A
   delegate :other_method, to: :foo
 end
 
-==> 120/example.rb 106 <==
+==> 134/example.rb 106 <==
 module A
   def some_method
     implement 1
@@ -1152,7 +1302,7 @@ module A
   end
 end
 
-==> 121/example.rb 89 <==
+==> 135/example.rb 89 <==
 module A
   def some_method
     implement 1
@@ -1161,7 +1311,7 @@ module A
   delegate :some_method, **options
 end
 
-==> 122/example.rb 78 <==
+==> 136/example.rb 78 <==
 module A
   def some_method
     implement 1
@@ -1170,7 +1320,7 @@ module A
   delegate :some_method
 end
 
-==> 123/example.rb 92 <==
+==> 137/example.rb 92 <==
 module A
   def some_method
     implement 1
@@ -1179,7 +1329,7 @@ module A
   delegate :some_method, prefix: true
 end
 
-==> 124/example.rb 86 <==
+==> 138/example.rb 86 <==
 module A
   def some_method
     implement 1
@@ -1188,7 +1338,7 @@ module A
   expose :some_method, to: :foo
 end
 
-==> 125/example.rb 85 <==
+==> 139/example.rb 85 <==
 module A
   def some_method
     implement 1
@@ -1196,28 +1346,28 @@ module A
   expose :some_method, to: :foo
 end
 
-==> 126.rb 56 <==
+==> 140.rb 56 <==
 module A
   def_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 127.rb 58 <==
+==> 141.rb 58 <==
 module A
   def_delegator 'foo', 'bar'
 
   def bar; end
 end
 
-==> 128.rb 65 <==
+==> 142.rb 65 <==
 module A
   def_instance_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 129.rb 78 <==
+==> 143.rb 78 <==
 module A
   def_delegator :foo, :bar, :baz
 
@@ -1226,42 +1376,42 @@ module A
   def baz; end
 end
 
-==> 130.rb 64 <==
+==> 144.rb 64 <==
 module A
   def_delegator :foo, :bar if baz?
 
   def bar; end
 end
 
-==> 131.rb 63 <==
+==> 145.rb 63 <==
 module A
   def_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 132.rb 66 <==
+==> 146.rb 66 <==
 module A
   def_delegators 'foo', 'bar', 'baz'
 
   def bar; end
 end
 
-==> 133.rb 72 <==
+==> 147.rb 72 <==
 module A
   def_instance_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 134.rb 71 <==
+==> 148.rb 71 <==
 module A
   def_delegators :foo, :bar, :baz if qux?
 
   def bar; end
 end
 
-==> 135.rb 101 <==
+==> 149.rb 101 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1271,7 +1421,7 @@ A = Class.new do
   end
 end
 
-==> 136.rb 100 <==
+==> 150.rb 100 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1281,7 +1431,7 @@ A = Class.new do
   end
 end
 
-==> 137/dups.rb 111 <==
+==> 151/dups.rb 111 <==
 A = Class.new do
   def self.some_method
     implement 1
@@ -1291,7 +1441,7 @@ A = Class.new do
   end
 end
 
-==> 138.rb 110 <==
+==> 152.rb 110 <==
 A = Class.new do
   def self.some_method
     implement 1
@@ -1301,7 +1451,7 @@ A = Class.new do
   end
 end
 
-==> 139.rb 106 <==
+==> 153.rb 106 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1311,7 +1461,7 @@ A = Class.new do
   end
 end
 
-==> 140.rb 117 <==
+==> 154.rb 117 <==
 A = Class.new do
   private def some_method
     implement 1
@@ -1321,7 +1471,7 @@ A = Class.new do
   end
 end
 
-==> 141.rb 127 <==
+==> 155.rb 127 <==
 A = Class.new do
   private def self.some_method
     implement 1
@@ -1331,7 +1481,7 @@ A = Class.new do
   end
 end
 
-==> 142.rb 116 <==
+==> 156.rb 116 <==
 A = Class.new do
   private def some_method
     implement 1
@@ -1341,7 +1491,7 @@ A = Class.new do
   end
 end
 
-==> 143.rb 121 <==
+==> 157.rb 121 <==
 A = Class.new do
   protected def some_method
     implement 1
@@ -1351,7 +1501,7 @@ A = Class.new do
   end
 end
 
-==> 144/dups.rb 179 <==
+==> 158/dups.rb 179 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1367,7 +1517,7 @@ A = Class.new do
   end
 end
 
-==> 145/dups.rb 122 <==
+==> 159/dups.rb 122 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1379,7 +1529,7 @@ A = Class.new do
   end
 end
 
-==> 146/test.rb 132 <==
+==> 160/test.rb 132 <==
 A = Class.new do
   def self.some_method
     implement 1
@@ -1391,21 +1541,21 @@ A = Class.new do
   end
 end
 
-==> 147/first.rb 61 <==
+==> 161/first.rb 61 <==
 A = Class.new do
   def some_method
     implement 1
   end
 end
 
-==> 148/second.rb 61 <==
+==> 162/second.rb 61 <==
 A = Class.new do
   def some_method
     implement 2
   end
 end
 
-==> 149/test.rb 135 <==
+==> 163/test.rb 135 <==
 A = Class.new do
   class << self
     def some_method
@@ -1417,7 +1567,7 @@ A = Class.new do
   end
 end
 
-==> 150/test.rb 188 <==
+==> 164/test.rb 188 <==
 module B
   A = Class.new do
     def some_method
@@ -1433,7 +1583,7 @@ module B
   end
 end
 
-==> 151/test.rb 135 <==
+==> 165/test.rb 135 <==
 A = Class.new do
   class << blah
     def some_method
@@ -1445,7 +1595,7 @@ A = Class.new do
   end
 end
 
-==> 152/example.rb 92 <==
+==> 166/example.rb 92 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1453,7 +1603,7 @@ A = Class.new do
   alias some_method any_method
 end
 
-==> 153/example.rb 93 <==
+==> 167/example.rb 93 <==
 A = Class.new do
   alias some_method some_method
   def some_method
@@ -1461,7 +1611,7 @@ A = Class.new do
   end
 end
 
-==> 154.rb 92 <==
+==> 168.rb 92 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1469,7 +1619,7 @@ A = Class.new do
   alias any_method some_method
 end
 
-==> 155/example.rb 102 <==
+==> 169/example.rb 102 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1477,7 +1627,7 @@ A = Class.new do
   alias_method :some_method, :any_method
 end
 
-==> 156/example.rb 103 <==
+==> 170/example.rb 103 <==
 A = Class.new do
   alias_method :some_method, :some_method
   def some_method
@@ -1485,7 +1635,7 @@ A = Class.new do
   end
 end
 
-==> 157/example.rb 100 <==
+==> 171/example.rb 100 <==
 A = Class.new do
   alias_method :some_method, unknown()
   def some_method
@@ -1493,7 +1643,7 @@ A = Class.new do
   end
 end
 
-==> 158.rb 102 <==
+==> 172.rb 102 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1501,26 +1651,26 @@ A = Class.new do
   alias_method :any_method, :some_method
 end
 
-==> 159.rb 39 <==
+==> 173.rb 39 <==
 A = Class.new do
   alias $foo $bar
 end
 
-==> 160/example.rb 68 <==
+==> 174/example.rb 68 <==
 A = Class.new do
   def something
   end
   attr_reader :something
 end
 
-==> 161/example.rb 76 <==
+==> 175/example.rb 76 <==
 A = Class.new do
   def something=(right)
   end
   attr_writer :something
 end
 
-==> 162/example.rb 101 <==
+==> 176/example.rb 101 <==
 A = Class.new do
   attr_accessor :something
 
@@ -1530,14 +1680,14 @@ A = Class.new do
   end
 end
 
-==> 163/example.rb 61 <==
+==> 177/example.rb 61 <==
 A = Class.new do
   def something
   end
   attr :something
 end
 
-==> 164/example.rb 98 <==
+==> 178/example.rb 98 <==
 A = Class.new do
   attr :something, true
 
@@ -1547,21 +1697,88 @@ A = Class.new do
   end
 end
 
-==> 165.rb 76 <==
+==> 179.rb 76 <==
 A = Class.new do
   def something=(right)
   end
   attr_reader :something
 end
 
-==> 166.rb 68 <==
+==> 180.rb 68 <==
 A = Class.new do
   def something
   end
   attr_writer :something
 end
 
-==> 167/example.rb 146 <==
+==> 181.rb 121 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  undef some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 182.rb 130 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 183.rb 129 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  undef_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 184.rb 127 <==
+A = Class.new do
+  attr_accessor :something
+  undef something=
+  def something=(value)
+    @something = value.to_sym
+  end
+end
+
+==> 185/example.rb 170 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+  def some_method
+    implement 3
+  end
+end
+
+==> 186/example.rb 129 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  remove_method :any_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 187/example.rb 146 <==
 A = Class.new do
   def foo
     def some_method
@@ -1576,7 +1793,7 @@ A = Class.new do
   end
 end
 
-==> 168/example.rb 156 <==
+==> 188/example.rb 156 <==
 A = Class.new do
   def self.foo
     def some_method
@@ -1591,7 +1808,7 @@ A = Class.new do
   end
 end
 
-==> 169.rb 146 <==
+==> 189.rb 146 <==
 A = Class.new do
   def foo
     def some_method
@@ -1606,7 +1823,7 @@ A = Class.new do
   end
 end
 
-==> 170.rb 156 <==
+==> 190.rb 156 <==
 A = Class.new do
   def self.foo
     def some_method
@@ -1621,7 +1838,7 @@ A = Class.new do
   end
 end
 
-==> 171.rb 168 <==
+==> 191.rb 168 <==
 A = Class.new do
   dsl_like('foo') do
     def some_method
@@ -1636,7 +1853,7 @@ A = Class.new do
   end
 end
 
-==> 172/example.rb 95 <==
+==> 192/example.rb 95 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1644,7 +1861,7 @@ A = Class.new do
   delegate :some_method, to: :foo
 end
 
-==> 173/example.rb 96 <==
+==> 193/example.rb 96 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1652,7 +1869,7 @@ A = Class.new do
   delegate 'some_method', to: :foo
 end
 
-==> 174/example.rb 96 <==
+==> 194/example.rb 96 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1660,7 +1877,7 @@ A = Class.new do
   delegate :some_method, to: 'foo'
 end
 
-==> 175/example.rb 105 <==
+==> 195/example.rb 105 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1668,7 +1885,7 @@ A = Class.new do
   delegate :method, to: :foo, prefix: :some
 end
 
-==> 176/example.rb 106 <==
+==> 196/example.rb 106 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1676,7 +1893,7 @@ A = Class.new do
   delegate :method, to: :foo, prefix: 'some'
 end
 
-==> 177/example.rb 105 <==
+==> 197/example.rb 105 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1684,7 +1901,15 @@ A = Class.new do
   delegate :method, to: :some, prefix: true
 end
 
-==> 178/example.rb 110 <==
+==> 198/example.rb 128 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 199/example.rb 110 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1692,7 +1917,7 @@ A = Class.new do
   delegate :other_method, :some_method, to: :foo
 end
 
-==> 179/example.rb 106 <==
+==> 200/example.rb 106 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1700,7 +1925,7 @@ A = Class.new do
   delegate :method, prefix: false, to: :some
 end
 
-==> 180/example.rb 148 <==
+==> 201/example.rb 148 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1711,7 +1936,7 @@ A = Class.new do
   end
 end
 
-==> 181/example.rb 116 <==
+==> 202/example.rb 116 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1720,7 +1945,7 @@ A = Class.new do
   delegate :method, prefix: some_condition, to: :some
 end
 
-==> 182/example.rb 96 <==
+==> 203/example.rb 96 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1728,7 +1953,7 @@ A = Class.new do
   delegate :other_method, to: :foo
 end
 
-==> 183/example.rb 114 <==
+==> 204/example.rb 114 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1739,7 +1964,7 @@ A = Class.new do
   end
 end
 
-==> 184/example.rb 97 <==
+==> 205/example.rb 97 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1748,7 +1973,7 @@ A = Class.new do
   delegate :some_method, **options
 end
 
-==> 185/example.rb 86 <==
+==> 206/example.rb 86 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1757,7 +1982,7 @@ A = Class.new do
   delegate :some_method
 end
 
-==> 186/example.rb 100 <==
+==> 207/example.rb 100 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1766,7 +1991,7 @@ A = Class.new do
   delegate :some_method, prefix: true
 end
 
-==> 187/example.rb 94 <==
+==> 208/example.rb 94 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1775,7 +2000,7 @@ A = Class.new do
   expose :some_method, to: :foo
 end
 
-==> 188/example.rb 93 <==
+==> 209/example.rb 93 <==
 A = Class.new do
   def some_method
     implement 1
@@ -1783,28 +2008,28 @@ A = Class.new do
   expose :some_method, to: :foo
 end
 
-==> 189.rb 64 <==
+==> 210.rb 64 <==
 A = Class.new do
   def_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 190.rb 66 <==
+==> 211.rb 66 <==
 A = Class.new do
   def_delegator 'foo', 'bar'
 
   def bar; end
 end
 
-==> 191.rb 73 <==
+==> 212.rb 73 <==
 A = Class.new do
   def_instance_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 192.rb 86 <==
+==> 213.rb 86 <==
 A = Class.new do
   def_delegator :foo, :bar, :baz
 
@@ -1813,42 +2038,42 @@ A = Class.new do
   def baz; end
 end
 
-==> 193.rb 72 <==
+==> 214.rb 72 <==
 A = Class.new do
   def_delegator :foo, :bar if baz?
 
   def bar; end
 end
 
-==> 194.rb 71 <==
+==> 215.rb 71 <==
 A = Class.new do
   def_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 195.rb 74 <==
+==> 216.rb 74 <==
 A = Class.new do
   def_delegators 'foo', 'bar', 'baz'
 
   def bar; end
 end
 
-==> 196.rb 80 <==
+==> 217.rb 80 <==
 A = Class.new do
   def_instance_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 197.rb 79 <==
+==> 218.rb 79 <==
 A = Class.new do
   def_delegators :foo, :bar, :baz if qux?
 
   def bar; end
 end
 
-==> 198.rb 102 <==
+==> 219.rb 102 <==
 A = Module.new do
   def some_method
     implement 1
@@ -1858,7 +2083,7 @@ A = Module.new do
   end
 end
 
-==> 199.rb 101 <==
+==> 220.rb 101 <==
 A = Module.new do
   def some_method
     implement 1
@@ -1868,7 +2093,7 @@ A = Module.new do
   end
 end
 
-==> 200/dups.rb 112 <==
+==> 221/dups.rb 112 <==
 A = Module.new do
   def self.some_method
     implement 1
@@ -1878,7 +2103,7 @@ A = Module.new do
   end
 end
 
-==> 201.rb 111 <==
+==> 222.rb 111 <==
 A = Module.new do
   def self.some_method
     implement 1
@@ -1888,7 +2113,7 @@ A = Module.new do
   end
 end
 
-==> 202.rb 107 <==
+==> 223.rb 107 <==
 A = Module.new do
   def some_method
     implement 1
@@ -1898,7 +2123,7 @@ A = Module.new do
   end
 end
 
-==> 203.rb 118 <==
+==> 224.rb 118 <==
 A = Module.new do
   private def some_method
     implement 1
@@ -1908,7 +2133,7 @@ A = Module.new do
   end
 end
 
-==> 204.rb 128 <==
+==> 225.rb 128 <==
 A = Module.new do
   private def self.some_method
     implement 1
@@ -1918,7 +2143,7 @@ A = Module.new do
   end
 end
 
-==> 205.rb 117 <==
+==> 226.rb 117 <==
 A = Module.new do
   private def some_method
     implement 1
@@ -1928,7 +2153,7 @@ A = Module.new do
   end
 end
 
-==> 206.rb 122 <==
+==> 227.rb 122 <==
 A = Module.new do
   protected def some_method
     implement 1
@@ -1938,7 +2163,7 @@ A = Module.new do
   end
 end
 
-==> 207/dups.rb 180 <==
+==> 228/dups.rb 180 <==
 A = Module.new do
   def some_method
     implement 1
@@ -1954,7 +2179,7 @@ A = Module.new do
   end
 end
 
-==> 208/dups.rb 124 <==
+==> 229/dups.rb 124 <==
 A = Module.new do
   def some_method
     implement 1
@@ -1966,7 +2191,7 @@ A = Module.new do
   end
 end
 
-==> 209/test.rb 134 <==
+==> 230/test.rb 134 <==
 A = Module.new do
   def self.some_method
     implement 1
@@ -1978,21 +2203,21 @@ A = Module.new do
   end
 end
 
-==> 210/first.rb 62 <==
+==> 231/first.rb 62 <==
 A = Module.new do
   def some_method
     implement 1
   end
 end
 
-==> 211/second.rb 62 <==
+==> 232/second.rb 62 <==
 A = Module.new do
   def some_method
     implement 2
   end
 end
 
-==> 212/test.rb 136 <==
+==> 233/test.rb 136 <==
 A = Module.new do
   class << self
     def some_method
@@ -2004,7 +2229,7 @@ A = Module.new do
   end
 end
 
-==> 213/test.rb 189 <==
+==> 234/test.rb 189 <==
 module B
   A = Module.new do
     def some_method
@@ -2020,7 +2245,7 @@ module B
   end
 end
 
-==> 214/test.rb 136 <==
+==> 235/test.rb 136 <==
 A = Module.new do
   class << blah
     def some_method
@@ -2032,7 +2257,7 @@ A = Module.new do
   end
 end
 
-==> 215/example.rb 93 <==
+==> 236/example.rb 93 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2040,7 +2265,7 @@ A = Module.new do
   alias some_method any_method
 end
 
-==> 216/example.rb 94 <==
+==> 237/example.rb 94 <==
 A = Module.new do
   alias some_method some_method
   def some_method
@@ -2048,7 +2273,7 @@ A = Module.new do
   end
 end
 
-==> 217.rb 93 <==
+==> 238.rb 93 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2056,7 +2281,7 @@ A = Module.new do
   alias any_method some_method
 end
 
-==> 218/example.rb 103 <==
+==> 239/example.rb 103 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2064,7 +2289,7 @@ A = Module.new do
   alias_method :some_method, :any_method
 end
 
-==> 219/example.rb 104 <==
+==> 240/example.rb 104 <==
 A = Module.new do
   alias_method :some_method, :some_method
   def some_method
@@ -2072,7 +2297,7 @@ A = Module.new do
   end
 end
 
-==> 220/example.rb 101 <==
+==> 241/example.rb 101 <==
 A = Module.new do
   alias_method :some_method, unknown()
   def some_method
@@ -2080,7 +2305,7 @@ A = Module.new do
   end
 end
 
-==> 221.rb 103 <==
+==> 242.rb 103 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2088,26 +2313,26 @@ A = Module.new do
   alias_method :any_method, :some_method
 end
 
-==> 222.rb 40 <==
+==> 243.rb 40 <==
 A = Module.new do
   alias $foo $bar
 end
 
-==> 223/example.rb 69 <==
+==> 244/example.rb 69 <==
 A = Module.new do
   def something
   end
   attr_reader :something
 end
 
-==> 224/example.rb 77 <==
+==> 245/example.rb 77 <==
 A = Module.new do
   def something=(right)
   end
   attr_writer :something
 end
 
-==> 225/example.rb 102 <==
+==> 246/example.rb 102 <==
 A = Module.new do
   attr_accessor :something
 
@@ -2117,14 +2342,14 @@ A = Module.new do
   end
 end
 
-==> 226/example.rb 62 <==
+==> 247/example.rb 62 <==
 A = Module.new do
   def something
   end
   attr :something
 end
 
-==> 227/example.rb 99 <==
+==> 248/example.rb 99 <==
 A = Module.new do
   attr :something, true
 
@@ -2134,21 +2359,88 @@ A = Module.new do
   end
 end
 
-==> 228.rb 77 <==
+==> 249.rb 77 <==
 A = Module.new do
   def something=(right)
   end
   attr_reader :something
 end
 
-==> 229.rb 69 <==
+==> 250.rb 69 <==
 A = Module.new do
   def something
   end
   attr_writer :something
 end
 
-==> 230/example.rb 147 <==
+==> 251.rb 122 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  undef some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 252.rb 131 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 253.rb 130 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  undef_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 254.rb 128 <==
+A = Module.new do
+  attr_accessor :something
+  undef something=
+  def something=(value)
+    @something = value.to_sym
+  end
+end
+
+==> 255/example.rb 171 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+  def some_method
+    implement 3
+  end
+end
+
+==> 256/example.rb 130 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  remove_method :any_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 257/example.rb 147 <==
 A = Module.new do
   def foo
     def some_method
@@ -2163,7 +2455,7 @@ A = Module.new do
   end
 end
 
-==> 231/example.rb 157 <==
+==> 258/example.rb 157 <==
 A = Module.new do
   def self.foo
     def some_method
@@ -2178,7 +2470,7 @@ A = Module.new do
   end
 end
 
-==> 232.rb 147 <==
+==> 259.rb 147 <==
 A = Module.new do
   def foo
     def some_method
@@ -2193,7 +2485,7 @@ A = Module.new do
   end
 end
 
-==> 233.rb 157 <==
+==> 260.rb 157 <==
 A = Module.new do
   def self.foo
     def some_method
@@ -2208,7 +2500,7 @@ A = Module.new do
   end
 end
 
-==> 234.rb 169 <==
+==> 261.rb 169 <==
 A = Module.new do
   dsl_like('foo') do
     def some_method
@@ -2223,7 +2515,7 @@ A = Module.new do
   end
 end
 
-==> 235/example.rb 96 <==
+==> 262/example.rb 96 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2231,7 +2523,7 @@ A = Module.new do
   delegate :some_method, to: :foo
 end
 
-==> 236/example.rb 97 <==
+==> 263/example.rb 97 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2239,7 +2531,7 @@ A = Module.new do
   delegate 'some_method', to: :foo
 end
 
-==> 237/example.rb 97 <==
+==> 264/example.rb 97 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2247,7 +2539,7 @@ A = Module.new do
   delegate :some_method, to: 'foo'
 end
 
-==> 238/example.rb 106 <==
+==> 265/example.rb 106 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2255,7 +2547,7 @@ A = Module.new do
   delegate :method, to: :foo, prefix: :some
 end
 
-==> 239/example.rb 107 <==
+==> 266/example.rb 107 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2263,7 +2555,7 @@ A = Module.new do
   delegate :method, to: :foo, prefix: 'some'
 end
 
-==> 240/example.rb 106 <==
+==> 267/example.rb 106 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2271,7 +2563,15 @@ A = Module.new do
   delegate :method, to: :some, prefix: true
 end
 
-==> 241/example.rb 111 <==
+==> 268/example.rb 129 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 269/example.rb 111 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2279,7 +2579,7 @@ A = Module.new do
   delegate :other_method, :some_method, to: :foo
 end
 
-==> 242/example.rb 107 <==
+==> 270/example.rb 107 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2287,7 +2587,7 @@ A = Module.new do
   delegate :method, prefix: false, to: :some
 end
 
-==> 243/example.rb 149 <==
+==> 271/example.rb 149 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2298,7 +2598,7 @@ A = Module.new do
   end
 end
 
-==> 244/example.rb 117 <==
+==> 272/example.rb 117 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2307,7 +2607,7 @@ A = Module.new do
   delegate :method, prefix: some_condition, to: :some
 end
 
-==> 245/example.rb 97 <==
+==> 273/example.rb 97 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2315,7 +2615,7 @@ A = Module.new do
   delegate :other_method, to: :foo
 end
 
-==> 246/example.rb 115 <==
+==> 274/example.rb 115 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2326,7 +2626,7 @@ A = Module.new do
   end
 end
 
-==> 247/example.rb 98 <==
+==> 275/example.rb 98 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2335,7 +2635,7 @@ A = Module.new do
   delegate :some_method, **options
 end
 
-==> 248/example.rb 87 <==
+==> 276/example.rb 87 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2344,7 +2644,7 @@ A = Module.new do
   delegate :some_method
 end
 
-==> 249/example.rb 101 <==
+==> 277/example.rb 101 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2353,7 +2653,7 @@ A = Module.new do
   delegate :some_method, prefix: true
 end
 
-==> 250/example.rb 95 <==
+==> 278/example.rb 95 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2362,7 +2662,7 @@ A = Module.new do
   expose :some_method, to: :foo
 end
 
-==> 251/example.rb 94 <==
+==> 279/example.rb 94 <==
 A = Module.new do
   def some_method
     implement 1
@@ -2370,28 +2670,28 @@ A = Module.new do
   expose :some_method, to: :foo
 end
 
-==> 252.rb 65 <==
+==> 280.rb 65 <==
 A = Module.new do
   def_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 253.rb 67 <==
+==> 281.rb 67 <==
 A = Module.new do
   def_delegator 'foo', 'bar'
 
   def bar; end
 end
 
-==> 254.rb 74 <==
+==> 282.rb 74 <==
 A = Module.new do
   def_instance_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 255.rb 87 <==
+==> 283.rb 87 <==
 A = Module.new do
   def_delegator :foo, :bar, :baz
 
@@ -2400,42 +2700,42 @@ A = Module.new do
   def baz; end
 end
 
-==> 256.rb 73 <==
+==> 284.rb 73 <==
 A = Module.new do
   def_delegator :foo, :bar if baz?
 
   def bar; end
 end
 
-==> 257.rb 72 <==
+==> 285.rb 72 <==
 A = Module.new do
   def_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 258.rb 75 <==
+==> 286.rb 75 <==
 A = Module.new do
   def_delegators 'foo', 'bar', 'baz'
 
   def bar; end
 end
 
-==> 259.rb 81 <==
+==> 287.rb 81 <==
 A = Module.new do
   def_instance_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 260.rb 80 <==
+==> 288.rb 80 <==
 A = Module.new do
   def_delegators :foo, :bar, :baz if qux?
 
   def bar; end
 end
 
-==> 261.rb 100 <==
+==> 289.rb 100 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2445,7 +2745,7 @@ A.class_eval do
   end
 end
 
-==> 262.rb 99 <==
+==> 290.rb 99 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2455,7 +2755,7 @@ A.class_eval do
   end
 end
 
-==> 263/dups.rb 110 <==
+==> 291/dups.rb 110 <==
 A.class_eval do
   def self.some_method
     implement 1
@@ -2465,7 +2765,7 @@ A.class_eval do
   end
 end
 
-==> 264.rb 109 <==
+==> 292.rb 109 <==
 A.class_eval do
   def self.some_method
     implement 1
@@ -2475,7 +2775,7 @@ A.class_eval do
   end
 end
 
-==> 265.rb 105 <==
+==> 293.rb 105 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2485,7 +2785,7 @@ A.class_eval do
   end
 end
 
-==> 266.rb 116 <==
+==> 294.rb 116 <==
 A.class_eval do
   private def some_method
     implement 1
@@ -2495,7 +2795,7 @@ A.class_eval do
   end
 end
 
-==> 267.rb 126 <==
+==> 295.rb 126 <==
 A.class_eval do
   private def self.some_method
     implement 1
@@ -2505,7 +2805,7 @@ A.class_eval do
   end
 end
 
-==> 268.rb 115 <==
+==> 296.rb 115 <==
 A.class_eval do
   private def some_method
     implement 1
@@ -2515,7 +2815,7 @@ A.class_eval do
   end
 end
 
-==> 269.rb 120 <==
+==> 297.rb 120 <==
 A.class_eval do
   protected def some_method
     implement 1
@@ -2525,7 +2825,7 @@ A.class_eval do
   end
 end
 
-==> 270/dups.rb 178 <==
+==> 298/dups.rb 178 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2541,7 +2841,7 @@ A.class_eval do
   end
 end
 
-==> 271/dups.rb 120 <==
+==> 299/dups.rb 120 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2553,7 +2853,7 @@ A.class_eval do
   end
 end
 
-==> 272/test.rb 130 <==
+==> 300/test.rb 130 <==
 A.class_eval do
   def self.some_method
     implement 1
@@ -2565,21 +2865,21 @@ A.class_eval do
   end
 end
 
-==> 273/first.rb 60 <==
+==> 301/first.rb 60 <==
 A.class_eval do
   def some_method
     implement 1
   end
 end
 
-==> 274/second.rb 60 <==
+==> 302/second.rb 60 <==
 A.class_eval do
   def some_method
     implement 2
   end
 end
 
-==> 275/test.rb 134 <==
+==> 303/test.rb 134 <==
 A.class_eval do
   class << self
     def some_method
@@ -2591,7 +2891,7 @@ A.class_eval do
   end
 end
 
-==> 276/test.rb 187 <==
+==> 304/test.rb 187 <==
 module B
   A.class_eval do
     def some_method
@@ -2607,7 +2907,7 @@ module B
   end
 end
 
-==> 277/test.rb 134 <==
+==> 305/test.rb 134 <==
 A.class_eval do
   class << blah
     def some_method
@@ -2619,7 +2919,7 @@ A.class_eval do
   end
 end
 
-==> 278/example.rb 91 <==
+==> 306/example.rb 91 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2627,7 +2927,7 @@ A.class_eval do
   alias some_method any_method
 end
 
-==> 279/example.rb 92 <==
+==> 307/example.rb 92 <==
 A.class_eval do
   alias some_method some_method
   def some_method
@@ -2635,7 +2935,7 @@ A.class_eval do
   end
 end
 
-==> 280.rb 91 <==
+==> 308.rb 91 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2643,7 +2943,7 @@ A.class_eval do
   alias any_method some_method
 end
 
-==> 281/example.rb 101 <==
+==> 309/example.rb 101 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2651,7 +2951,7 @@ A.class_eval do
   alias_method :some_method, :any_method
 end
 
-==> 282/example.rb 102 <==
+==> 310/example.rb 102 <==
 A.class_eval do
   alias_method :some_method, :some_method
   def some_method
@@ -2659,7 +2959,7 @@ A.class_eval do
   end
 end
 
-==> 283/example.rb 99 <==
+==> 311/example.rb 99 <==
 A.class_eval do
   alias_method :some_method, unknown()
   def some_method
@@ -2667,7 +2967,7 @@ A.class_eval do
   end
 end
 
-==> 284.rb 101 <==
+==> 312.rb 101 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2675,26 +2975,26 @@ A.class_eval do
   alias_method :any_method, :some_method
 end
 
-==> 285.rb 38 <==
+==> 313.rb 38 <==
 A.class_eval do
   alias $foo $bar
 end
 
-==> 286/example.rb 67 <==
+==> 314/example.rb 67 <==
 A.class_eval do
   def something
   end
   attr_reader :something
 end
 
-==> 287/example.rb 75 <==
+==> 315/example.rb 75 <==
 A.class_eval do
   def something=(right)
   end
   attr_writer :something
 end
 
-==> 288/example.rb 100 <==
+==> 316/example.rb 100 <==
 A.class_eval do
   attr_accessor :something
 
@@ -2704,14 +3004,14 @@ A.class_eval do
   end
 end
 
-==> 289/example.rb 60 <==
+==> 317/example.rb 60 <==
 A.class_eval do
   def something
   end
   attr :something
 end
 
-==> 290/example.rb 97 <==
+==> 318/example.rb 97 <==
 A.class_eval do
   attr :something, true
 
@@ -2721,21 +3021,88 @@ A.class_eval do
   end
 end
 
-==> 291.rb 75 <==
+==> 319.rb 75 <==
 A.class_eval do
   def something=(right)
   end
   attr_reader :something
 end
 
-==> 292.rb 67 <==
+==> 320.rb 67 <==
 A.class_eval do
   def something
   end
   attr_writer :something
 end
 
-==> 293/example.rb 145 <==
+==> 321.rb 120 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  undef some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 322.rb 129 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 323.rb 128 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  undef_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 324.rb 126 <==
+A.class_eval do
+  attr_accessor :something
+  undef something=
+  def something=(value)
+    @something = value.to_sym
+  end
+end
+
+==> 325/example.rb 169 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+  def some_method
+    implement 3
+  end
+end
+
+==> 326/example.rb 128 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  remove_method :any_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 327/example.rb 145 <==
 A.class_eval do
   def foo
     def some_method
@@ -2750,7 +3117,7 @@ A.class_eval do
   end
 end
 
-==> 294/example.rb 155 <==
+==> 328/example.rb 155 <==
 A.class_eval do
   def self.foo
     def some_method
@@ -2765,7 +3132,7 @@ A.class_eval do
   end
 end
 
-==> 295.rb 145 <==
+==> 329.rb 145 <==
 A.class_eval do
   def foo
     def some_method
@@ -2780,7 +3147,7 @@ A.class_eval do
   end
 end
 
-==> 296.rb 155 <==
+==> 330.rb 155 <==
 A.class_eval do
   def self.foo
     def some_method
@@ -2795,7 +3162,7 @@ A.class_eval do
   end
 end
 
-==> 297.rb 167 <==
+==> 331.rb 167 <==
 A.class_eval do
   dsl_like('foo') do
     def some_method
@@ -2810,7 +3177,7 @@ A.class_eval do
   end
 end
 
-==> 298/example.rb 94 <==
+==> 332/example.rb 94 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2818,7 +3185,7 @@ A.class_eval do
   delegate :some_method, to: :foo
 end
 
-==> 299/example.rb 95 <==
+==> 333/example.rb 95 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2826,7 +3193,7 @@ A.class_eval do
   delegate 'some_method', to: :foo
 end
 
-==> 300/example.rb 95 <==
+==> 334/example.rb 95 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2834,7 +3201,7 @@ A.class_eval do
   delegate :some_method, to: 'foo'
 end
 
-==> 301/example.rb 104 <==
+==> 335/example.rb 104 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2842,7 +3209,7 @@ A.class_eval do
   delegate :method, to: :foo, prefix: :some
 end
 
-==> 302/example.rb 105 <==
+==> 336/example.rb 105 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2850,7 +3217,7 @@ A.class_eval do
   delegate :method, to: :foo, prefix: 'some'
 end
 
-==> 303/example.rb 104 <==
+==> 337/example.rb 104 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2858,7 +3225,15 @@ A.class_eval do
   delegate :method, to: :some, prefix: true
 end
 
-==> 304/example.rb 109 <==
+==> 338/example.rb 127 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 339/example.rb 109 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2866,7 +3241,7 @@ A.class_eval do
   delegate :other_method, :some_method, to: :foo
 end
 
-==> 305/example.rb 105 <==
+==> 340/example.rb 105 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2874,7 +3249,7 @@ A.class_eval do
   delegate :method, prefix: false, to: :some
 end
 
-==> 306/example.rb 147 <==
+==> 341/example.rb 147 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2885,7 +3260,7 @@ A.class_eval do
   end
 end
 
-==> 307/example.rb 115 <==
+==> 342/example.rb 115 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2894,7 +3269,7 @@ A.class_eval do
   delegate :method, prefix: some_condition, to: :some
 end
 
-==> 308/example.rb 95 <==
+==> 343/example.rb 95 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2902,7 +3277,7 @@ A.class_eval do
   delegate :other_method, to: :foo
 end
 
-==> 309/example.rb 113 <==
+==> 344/example.rb 113 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2913,7 +3288,7 @@ A.class_eval do
   end
 end
 
-==> 310/example.rb 96 <==
+==> 345/example.rb 96 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2922,7 +3297,7 @@ A.class_eval do
   delegate :some_method, **options
 end
 
-==> 311/example.rb 85 <==
+==> 346/example.rb 85 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2931,7 +3306,7 @@ A.class_eval do
   delegate :some_method
 end
 
-==> 312/example.rb 99 <==
+==> 347/example.rb 99 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2940,7 +3315,7 @@ A.class_eval do
   delegate :some_method, prefix: true
 end
 
-==> 313/example.rb 93 <==
+==> 348/example.rb 93 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2949,7 +3324,7 @@ A.class_eval do
   expose :some_method, to: :foo
 end
 
-==> 314/example.rb 92 <==
+==> 349/example.rb 92 <==
 A.class_eval do
   def some_method
     implement 1
@@ -2957,28 +3332,28 @@ A.class_eval do
   expose :some_method, to: :foo
 end
 
-==> 315.rb 63 <==
+==> 350.rb 63 <==
 A.class_eval do
   def_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 316.rb 65 <==
+==> 351.rb 65 <==
 A.class_eval do
   def_delegator 'foo', 'bar'
 
   def bar; end
 end
 
-==> 317.rb 72 <==
+==> 352.rb 72 <==
 A.class_eval do
   def_instance_delegator :foo, :bar
 
   def bar; end
 end
 
-==> 318.rb 85 <==
+==> 353.rb 85 <==
 A.class_eval do
   def_delegator :foo, :bar, :baz
 
@@ -2987,42 +3362,42 @@ A.class_eval do
   def baz; end
 end
 
-==> 319.rb 71 <==
+==> 354.rb 71 <==
 A.class_eval do
   def_delegator :foo, :bar if baz?
 
   def bar; end
 end
 
-==> 320.rb 70 <==
+==> 355.rb 70 <==
 A.class_eval do
   def_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 321.rb 73 <==
+==> 356.rb 73 <==
 A.class_eval do
   def_delegators 'foo', 'bar', 'baz'
 
   def bar; end
 end
 
-==> 322.rb 79 <==
+==> 357.rb 79 <==
 A.class_eval do
   def_instance_delegators :foo, :bar, :baz
 
   def bar; end
 end
 
-==> 323.rb 78 <==
+==> 358.rb 78 <==
 A.class_eval do
   def_delegators :foo, :bar, :baz if qux?
 
   def bar; end
 end
 
-==> 324.rb 97 <==
+==> 359.rb 97 <==
 Class.new do
   def some_method
     implement 1
@@ -3032,7 +3407,7 @@ Class.new do
   end
 end
 
-==> 325.rb 96 <==
+==> 360.rb 96 <==
 Class.new do
   def some_method
     implement 1
@@ -3042,7 +3417,7 @@ Class.new do
   end
 end
 
-==> 326/dups.rb 107 <==
+==> 361/dups.rb 107 <==
 Class.new do
   def self.some_method
     implement 1
@@ -3052,7 +3427,7 @@ Class.new do
   end
 end
 
-==> 327.rb 106 <==
+==> 362.rb 106 <==
 Class.new do
   def self.some_method
     implement 1
@@ -3062,7 +3437,7 @@ Class.new do
   end
 end
 
-==> 328.rb 102 <==
+==> 363.rb 102 <==
 Class.new do
   def some_method
     implement 1
@@ -3072,7 +3447,7 @@ Class.new do
   end
 end
 
-==> 329.rb 113 <==
+==> 364.rb 113 <==
 Class.new do
   private def some_method
     implement 1
@@ -3082,7 +3457,7 @@ Class.new do
   end
 end
 
-==> 330.rb 123 <==
+==> 365.rb 123 <==
 Class.new do
   private def self.some_method
     implement 1
@@ -3092,7 +3467,7 @@ Class.new do
   end
 end
 
-==> 331.rb 112 <==
+==> 366.rb 112 <==
 Class.new do
   private def some_method
     implement 1
@@ -3102,7 +3477,7 @@ Class.new do
   end
 end
 
-==> 332.rb 117 <==
+==> 367.rb 117 <==
 Class.new do
   protected def some_method
     implement 1
@@ -3112,7 +3487,7 @@ Class.new do
   end
 end
 
-==> 333/dups.rb 175 <==
+==> 368/dups.rb 175 <==
 Class.new do
   def some_method
     implement 1
@@ -3128,7 +3503,7 @@ Class.new do
   end
 end
 
-==> 334/dups.rb 114 <==
+==> 369/dups.rb 114 <==
 Class.new do
   def some_method
     implement 1
@@ -3140,7 +3515,7 @@ Class.new do
   end
 end
 
-==> 335/test.rb 124 <==
+==> 370/test.rb 124 <==
 Class.new do
   def self.some_method
     implement 1
@@ -3152,21 +3527,21 @@ Class.new do
   end
 end
 
-==> 336/first.rb 57 <==
+==> 371/first.rb 57 <==
 Class.new do
   def some_method
     implement 1
   end
 end
 
-==> 337/second.rb 57 <==
+==> 372/second.rb 57 <==
 Class.new do
   def some_method
     implement 2
   end
 end
 
-==> 338/test.rb 131 <==
+==> 373/test.rb 131 <==
 Class.new do
   class << self
     def some_method
@@ -3178,7 +3553,7 @@ Class.new do
   end
 end
 
-==> 339/test.rb 184 <==
+==> 374/test.rb 184 <==
 module B
   Class.new do
     def some_method
@@ -3194,7 +3569,7 @@ module B
   end
 end
 
-==> 340/test.rb 131 <==
+==> 375/test.rb 131 <==
 Class.new do
   class << blah
     def some_method
@@ -3206,7 +3581,7 @@ Class.new do
   end
 end
 
-==> 341/example.rb 88 <==
+==> 376/example.rb 88 <==
 Class.new do
   def some_method
     implement 1
@@ -3214,7 +3589,7 @@ Class.new do
   alias some_method any_method
 end
 
-==> 342/example.rb 89 <==
+==> 377/example.rb 89 <==
 Class.new do
   alias some_method some_method
   def some_method
@@ -3222,7 +3597,7 @@ Class.new do
   end
 end
 
-==> 343.rb 88 <==
+==> 378.rb 88 <==
 Class.new do
   def some_method
     implement 1
@@ -3230,7 +3605,7 @@ Class.new do
   alias any_method some_method
 end
 
-==> 344/example.rb 98 <==
+==> 379/example.rb 98 <==
 Class.new do
   def some_method
     implement 1
@@ -3238,7 +3613,7 @@ Class.new do
   alias_method :some_method, :any_method
 end
 
-==> 345/example.rb 99 <==
+==> 380/example.rb 99 <==
 Class.new do
   alias_method :some_method, :some_method
   def some_method
@@ -3246,7 +3621,7 @@ Class.new do
   end
 end
 
-==> 346/example.rb 96 <==
+==> 381/example.rb 96 <==
 Class.new do
   alias_method :some_method, unknown()
   def some_method
@@ -3254,7 +3629,7 @@ Class.new do
   end
 end
 
-==> 347.rb 98 <==
+==> 382.rb 98 <==
 Class.new do
   def some_method
     implement 1
@@ -3262,26 +3637,26 @@ Class.new do
   alias_method :any_method, :some_method
 end
 
-==> 348.rb 35 <==
+==> 383.rb 35 <==
 Class.new do
   alias $foo $bar
 end
 
-==> 349/example.rb 64 <==
+==> 384/example.rb 64 <==
 Class.new do
   def something
   end
   attr_reader :something
 end
 
-==> 350/example.rb 72 <==
+==> 385/example.rb 72 <==
 Class.new do
   def something=(right)
   end
   attr_writer :something
 end
 
-==> 351/example.rb 97 <==
+==> 386/example.rb 97 <==
 Class.new do
   attr_accessor :something
 
@@ -3291,14 +3666,14 @@ Class.new do
   end
 end
 
-==> 352/example.rb 57 <==
+==> 387/example.rb 57 <==
 Class.new do
   def something
   end
   attr :something
 end
 
-==> 353/example.rb 94 <==
+==> 388/example.rb 94 <==
 Class.new do
   attr :something, true
 
@@ -3308,21 +3683,88 @@ Class.new do
   end
 end
 
-==> 354.rb 72 <==
+==> 389.rb 72 <==
 Class.new do
   def something=(right)
   end
   attr_reader :something
 end
 
-==> 355.rb 64 <==
+==> 390.rb 64 <==
 Class.new do
   def something
   end
   attr_writer :something
 end
 
-==> 356/example.rb 142 <==
+==> 391.rb 117 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  undef some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 392.rb 126 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 393.rb 125 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  undef_method :some_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 394.rb 123 <==
+Class.new do
+  attr_accessor :something
+  undef something=
+  def something=(value)
+    @something = value.to_sym
+  end
+end
+
+==> 395/example.rb 166 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  remove_method :some_method
+  def some_method
+    implement 2
+  end
+  def some_method
+    implement 3
+  end
+end
+
+==> 396/example.rb 125 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  remove_method :any_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 397/example.rb 142 <==
 Class.new do
   def foo
     def some_method
@@ -3337,7 +3779,7 @@ Class.new do
   end
 end
 
-==> 357/example.rb 152 <==
+==> 398/example.rb 152 <==
 Class.new do
   def self.foo
     def some_method
@@ -3352,7 +3794,7 @@ Class.new do
   end
 end
 
-==> 358.rb 142 <==
+==> 399.rb 142 <==
 Class.new do
   def foo
     def some_method
@@ -3364,385 +3806,6 @@ Class.new do
     def some_method
       implement 2
     end
-  end
-end
-
-==> 359.rb 152 <==
-Class.new do
-  def self.foo
-    def some_method
-      implement 1
-    end
-  end
-
-  def self.bar
-    def some_method
-      implement 2
-    end
-  end
-end
-
-==> 360.rb 164 <==
-Class.new do
-  dsl_like('foo') do
-    def some_method
-      implement 1
-    end
-  end
-
-  dsl_like('bar') do
-    def some_method
-      implement 2
-    end
-  end
-end
-
-==> 361/example.rb 91 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate :some_method, to: :foo
-end
-
-==> 362/example.rb 92 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate 'some_method', to: :foo
-end
-
-==> 363/example.rb 92 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate :some_method, to: 'foo'
-end
-
-==> 364/example.rb 101 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate :method, to: :foo, prefix: :some
-end
-
-==> 365/example.rb 102 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate :method, to: :foo, prefix: 'some'
-end
-
-==> 366/example.rb 101 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate :method, to: :some, prefix: true
-end
-
-==> 367/example.rb 106 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate :other_method, :some_method, to: :foo
-end
-
-==> 368/example.rb 102 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate :method, prefix: false, to: :some
-end
-
-==> 369/example.rb 144 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-
-  %w[any none some].each do |type|
-    delegate :method, prefix: true, to: type
-  end
-end
-
-==> 370/example.rb 112 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-
-  delegate :method, prefix: some_condition, to: :some
-end
-
-==> 371/example.rb 92 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  delegate :other_method, to: :foo
-end
-
-==> 372/example.rb 110 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-
-  if cond
-    delegate :some_method, to: :foo
-  end
-end
-
-==> 373/example.rb 93 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-
-  delegate :some_method, **options
-end
-
-==> 374/example.rb 82 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-
-  delegate :some_method
-end
-
-==> 375/example.rb 96 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-
-  delegate :some_method, prefix: true
-end
-
-==> 376/example.rb 90 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-
-  expose :some_method, to: :foo
-end
-
-==> 377/example.rb 89 <==
-Class.new do
-  def some_method
-    implement 1
-  end
-  expose :some_method, to: :foo
-end
-
-==> 378.rb 60 <==
-Class.new do
-  def_delegator :foo, :bar
-
-  def bar; end
-end
-
-==> 379.rb 62 <==
-Class.new do
-  def_delegator 'foo', 'bar'
-
-  def bar; end
-end
-
-==> 380.rb 69 <==
-Class.new do
-  def_instance_delegator :foo, :bar
-
-  def bar; end
-end
-
-==> 381.rb 82 <==
-Class.new do
-  def_delegator :foo, :bar, :baz
-
-  def bar; end
-
-  def baz; end
-end
-
-==> 382.rb 68 <==
-Class.new do
-  def_delegator :foo, :bar if baz?
-
-  def bar; end
-end
-
-==> 383.rb 67 <==
-Class.new do
-  def_delegators :foo, :bar, :baz
-
-  def bar; end
-end
-
-==> 384.rb 70 <==
-Class.new do
-  def_delegators 'foo', 'bar', 'baz'
-
-  def bar; end
-end
-
-==> 385.rb 76 <==
-Class.new do
-  def_instance_delegators :foo, :bar, :baz
-
-  def bar; end
-end
-
-==> 386.rb 75 <==
-Class.new do
-  def_delegators :foo, :bar, :baz if qux?
-
-  def bar; end
-end
-
-==> 387.rb 98 <==
-Module.new do
-  def some_method
-    implement 1
-  end
-  def some_method
-    implement 2
-  end
-end
-
-==> 388.rb 97 <==
-Module.new do
-  def some_method
-    implement 1
-  end
-  def any_method
-    implement 2
-  end
-end
-
-==> 389/dups.rb 108 <==
-Module.new do
-  def self.some_method
-    implement 1
-  end
-  def self.some_method
-    implement 2
-  end
-end
-
-==> 390.rb 107 <==
-Module.new do
-  def self.some_method
-    implement 1
-  end
-  def self.any_method
-    implement 2
-  end
-end
-
-==> 391.rb 103 <==
-Module.new do
-  def some_method
-    implement 1
-  end
-  def self.some_method
-    implement 2
-  end
-end
-
-==> 392.rb 114 <==
-Module.new do
-  private def some_method
-    implement 1
-  end
-  private def some_method
-    implement 2
-  end
-end
-
-==> 393.rb 124 <==
-Module.new do
-  private def self.some_method
-    implement 1
-  end
-  private def self.some_method
-    implement 2
-  end
-end
-
-==> 394.rb 113 <==
-Module.new do
-  private def some_method
-    implement 1
-  end
-  private def any_method
-    implement 2
-  end
-end
-
-==> 395.rb 118 <==
-Module.new do
-  protected def some_method
-    implement 1
-  end
-  protected def some_method
-    implement 2
-  end
-end
-
-==> 396/dups.rb 176 <==
-Module.new do
-  def some_method
-    implement 1
-  end
-  def some_method
-    implement 2
-  end
-  def any_method
-    implement 1
-  end
-  def any_method
-    implement 2
-  end
-end
-
-==> 397/dups.rb 116 <==
-Module.new do
-  def some_method
-    implement 1
-  end
-end
-Module.new do
-  def some_method
-    implement 2
-  end
-end
-
-==> 398/test.rb 126 <==
-Module.new do
-  def self.some_method
-    implement 1
-  end
-end
-Module.new do
-  def self.some_method
-    implement 2
-  end
-end
-
-==> 399/first.rb 58 <==
-Module.new do
-  def some_method
-    implement 1
   end
 end
 

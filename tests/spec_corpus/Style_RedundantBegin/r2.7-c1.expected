@@ -1,10 +1,11 @@
 ==> offenses exit=1 85 <==
-002.rb:1:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+000.rb:1:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
 
 ==> autocorrect exit=0 83 <==
-002.rb:1:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+000.rb:1:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
 
-==> corrected/002.rb 28 <==
-var ||= (foo if condition)
+==> corrected/000.rb 44 <==
+var ||= (foo while bar &&
+            baz)
 
 

@@ -1,0 +1,13 @@
+==> .rubocop.yml 157 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.0
+Style/RedundantInitialize:
+  AllowComments: true
+
+==> 000.rb 29 <==
+def initialize(a, b) = super
+

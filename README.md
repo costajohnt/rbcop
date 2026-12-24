@@ -2,13 +2,13 @@
 
 <p align="center"><img src="docs/rbcop.jpg" alt="rbcop logo: a rust-colored shield with a ruby" width="480"></p>
 
-Drop-in replacement for RuboCop 1.92.2. Same config, same command line, same output, [2.4x to 25x faster](#speed) than `rubocop --parallel` in CI (20x to 25x when rbcop implements every enabled cop).
+Drop-in replacement for RuboCop 1.93.0. Same config, same command line, same output, [2.4x to 25x faster](#speed) than `rubocop --parallel` in CI (20x to 25x when rbcop implements every enabled cop).
 
 `gem "rbcop", require: false`, then `bundle exec rbcop`.
 
-A reimplementation of [RuboCop](https://github.com/rubocop/rubocop) 1.92.2 in Rust, built on [Prism](https://github.com/ruby/prism) (`ruby-prism` crate).
+A reimplementation of [RuboCop](https://github.com/rubocop/rubocop) 1.93.0 in Rust, built on [Prism](https://github.com/ruby/prism) (`ruby-prism` crate).
 
-The target is byte-identical output: same offenses, ranges, messages, `[Correctable]` flags, autocorrections, formatter output and exit status as RuboCop 1.92.2 for the same files and configuration. All 613 cops in RuboCop's `config/default.yml` are implemented. rubocop-performance, rubocop-rails, rubocop-minitest, rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara, rubocop-thread_safety, rubocop-sorbet, rubocop-packaging, rubocop-rake and rubocop-graphql run natively ([docs/plugins.md](docs/plugins.md)). Other plugins (rubocop-i18n and so on) and custom cops do not; rbcop hands them to RuboCop when one is installed, and otherwise says which cops it skips (see [Plugins and custom cops](#plugins-and-custom-cops)).
+The target is byte-identical output: same offenses, ranges, messages, `[Correctable]` flags, autocorrections, formatter output and exit status as RuboCop 1.93.0 for the same files and configuration. All 613 cops in RuboCop's `config/default.yml` are implemented. rubocop-performance, rubocop-rails, rubocop-minitest, rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara, rubocop-thread_safety, rubocop-sorbet, rubocop-packaging, rubocop-rake and rubocop-graphql run natively ([docs/plugins.md](docs/plugins.md)). Other plugins (rubocop-i18n and so on) and custom cops do not; rbcop hands them to RuboCop when one is installed, and otherwise says which cops it skips (see [Plugins and custom cops](#plugins-and-custom-cops)).
 
 ## Install
 
@@ -62,7 +62,7 @@ A program can also add its own cops, to these calls or to a command line of its 
 
 ## Usage
 
-The command line is RuboCop's. Options, `.rubocop.yml` lookup and inheritance, `RUBOCOP_OPTS`, `.rubocop` argument files, inline `# rubocop:disable` / `enable` / `todo` comments, output and exit status follow RuboCop 1.92.2.
+The command line is RuboCop's. Options, `.rubocop.yml` lookup and inheritance, `RUBOCOP_OPTS`, `.rubocop` argument files, inline `# rubocop:disable` / `enable` / `todo` comments, output and exit status follow RuboCop 1.93.0.
 
 ```sh
 rbcop [options] [paths...]
@@ -143,7 +143,7 @@ rbcop with a warm result cache (an unchanged tree, as RuboCop's cache serves it)
 
 ```sh
 scripts/ci.sh   # cargo fmt --check, clippy -D warnings, cargo build and cargo test (all --release --locked)
-RBCOP_CORPUS=<corpus dir> RBCOP_ORACLE=<oracle dir> RUBOCOP=<rubocop 1.92.2> scripts/ci.sh
+RBCOP_CORPUS=<corpus dir> RBCOP_ORACLE=<oracle dir> RUBOCOP=<rubocop 1.93.0> scripts/ci.sh
                 # the above plus check-cops.sh all, check-cold.sh and check-plugins.sh
 ```
 

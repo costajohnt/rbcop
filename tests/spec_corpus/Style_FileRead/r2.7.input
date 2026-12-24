@@ -28,3 +28,9 @@ File.open(filename) do |f|
   f.read
 end
 
+==> 006.rb 32 <==
+File.open(filename) { _1.read }
+
+==> 007.rb 32 <==
+File.open(filename) { _2.read }
+

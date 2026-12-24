@@ -68,192 +68,211 @@ bar % baz or qux << quux
 ==> 017.rb 18 <==
 foo and bar.+ baz
 
-==> 018.rb 23 <==
+==> 018.rb 19 <==
+foo and bar.+(baz)
+
+==> 019.rb 30 <==
+foo and bar.<< baz do
+  x
+end
+
+==> 020.rb 37 <==
+foo and bar.+ baz do |x|
+  x
+end.qux
+
+==> 021.rb 19 <==
+foo and bar.[] baz
+
+==> 022.rb 19 <==
+foo and bar&.+ baz
+
+==> 023.rb 23 <==
 x = a + b and return x
 
-==> 019.rb 21 <==
+==> 024.rb 21 <==
 x = a + b if a and b
 
-==> 020.rb 25 <==
+==> 025.rb 25 <==
 x = a + b unless a and b
 
-==> 021.rb 24 <==
+==> 026.rb 24 <==
 x = a + b while a and b
 
-==> 022.rb 24 <==
+==> 027.rb 24 <==
 x = a + b until a and b
 
-==> 023.rb 15 <==
+==> 028.rb 15 <==
 method a and b
 
-==> 024.rb 17 <==
+==> 029.rb 17 <==
 method a,b and b
 
-==> 025.rb 19 <==
+==> 030.rb 19 <==
 obj.method a and b
 
-==> 026.rb 21 <==
+==> 031.rb 21 <==
 obj.method a,b and b
 
-==> 027.rb 19 <==
+==> 032.rb 19 <==
 method(a, b) and b
 
-==> 028.rb 17 <==
+==> 033.rb 17 <==
 b and method a,b
 
-==> 029.rb 22 <==
+==> 034.rb 22 <==
 x = a + b or return x
 
-==> 030.rb 20 <==
+==> 035.rb 20 <==
 x = a + b if a or b
 
-==> 031.rb 24 <==
+==> 036.rb 24 <==
 x = a + b unless a or b
 
-==> 032.rb 23 <==
+==> 037.rb 23 <==
 x = a + b while a or b
 
-==> 033.rb 23 <==
+==> 038.rb 23 <==
 x = a + b until a or b
 
-==> 034.rb 14 <==
+==> 039.rb 14 <==
 method a or b
 
-==> 035.rb 16 <==
+==> 040.rb 16 <==
 method a,b or b
 
-==> 036.rb 18 <==
+==> 041.rb 18 <==
 obj.method a or b
 
-==> 037.rb 20 <==
+==> 042.rb 20 <==
 obj.method a,b or b
 
-==> 038.rb 18 <==
+==> 043.rb 18 <==
 method(a, b) or b
 
-==> 039.rb 16 <==
+==> 044.rb 16 <==
 b or method a,b
 
-==> 040.rb 15 <==
+==> 045.rb 15 <==
 foo and return
 
-==> 041.rb 17 <==
+==> 046.rb 17 <==
 foo and return x
 
-==> 042.rb 31 <==
+==> 047.rb 31 <==
 foo and bar baz do |x|
   x
 end
 
-==> 043.rb 28 <==
+==> 048.rb 28 <==
 foo and bar baz do
   _1
 end
 
-==> 044.rb 35 <==
+==> 049.rb 35 <==
 foo and bar baz do |x|
   x
 end.qux
 
-==> 045.rb 40 <==
+==> 050.rb 40 <==
 foo and bar baz do |x|
   x
 end.qux quux
 
-==> 046.rb 36 <==
+==> 051.rb 36 <==
 foo and !bar.baz qux do |x|
   x
 end
 
-==> 047.rb 32 <==
+==> 052.rb 32 <==
 foo and !bar baz do |x|
   x
 end
 
-==> 048.rb 60 <==
+==> 053.rb 60 <==
 items.each do |item|
   foo and next 1
   bar and break 2
 end
 
-==> 049.rb 28 <==
+==> 054.rb 28 <==
 def m
   foo and yield 1
 end
 
-==> 050.rb 30 <==
+==> 055.rb 30 <==
 def m
   foo and super baz
 end
 
-==> 051.rb 30 <==
+==> 056.rb 30 <==
 def m
   super baz and foo
 end
 
-==> 052.rb 49 <==
+==> 057.rb 49 <==
 def m
   foo and super baz do |x|
     x
   end
 end
 
-==> 053.rb 31 <==
+==> 058.rb 31 <==
 def m
   foo and !super baz
 end
 
-==> 054.rb 26 <==
+==> 059.rb 26 <==
 def m
   foo and super
 end
 
-==> 055.rb 22 <==
+==> 060.rb 22 <==
 x and !obj.method arg
 
-==> 056.rb 22 <==
+==> 061.rb 22 <==
 x and obj&.method arg
 
-==> 057.rb 23 <==
+==> 062.rb 23 <==
 x and !obj&.method arg
 
-==> 058.rb 22 <==
+==> 063.rb 22 <==
 !obj.method arg and x
 
-==> 059.rb 23 <==
+==> 064.rb 23 <==
 obj.method = arg and x
 
-==> 060.rb 22 <==
+==> 065.rb 22 <==
 obj.method= arg and x
 
-==> 061.rb 24 <==
+==> 066.rb 24 <==
 false or 3.is_a?Integer
 
-==> 062.rb 25 <==
+==> 067.rb 25 <==
 false and 3.is_a?Integer
 
-==> 063.rb 35 <==
+==> 068.rb 35 <==
 '1'.is_a?Integer or 1.is_a?Integer
 
-==> 064.rb 36 <==
+==> 069.rb 36 <==
 '1'.is_a?Integer and 1.is_a?Integer
 
-==> 065.rb 36 <==
+==> 070.rb 36 <==
 '1'.is_a?Integer or 1.is_a? Integer
 
-==> 066.rb 37 <==
+==> 071.rb 37 <==
 '1'.is_a?Integer and 1.is_a? Integer
 
-==> 067.rb 14 <==
+==> 072.rb 14 <==
 x and not arg
 
-==> 068.rb 14 <==
+==> 073.rb 14 <==
 not arg and x
 
-==> 069.rb 19 <==
+==> 074.rb 19 <==
 !var or var.empty?
 
-==> 070.rb 37 <==
+==> 075.rb 37 <==
 def x
 end
 
@@ -261,27 +280,27 @@ def y
   a = b and a.c
 end
 
-==> 071.rb 19 <==
+==> 076.rb 19 <==
 foo == bar and baz
 
-==> 072.rb 19 <==
+==> 077.rb 19 <==
 foo or bar and baz
 
-==> 073.rb 18 <==
+==> 078.rb 18 <==
 foo or bar && baz
 
-==> 074.rb 19 <==
+==> 079.rb 19 <==
 foo and bar or baz
 
-==> 075.rb 19 <==
+==> 080.rb 19 <==
 foo and bar || baz
 
-==> 076.rb 28 <==
+==> 081.rb 28 <==
 (def y
   a = b and a.c
 end)
 
-==> 077.rb 113 <==
+==> 082.rb 113 <==
 APP_ROOT = Pathname.new File.expand_path('../../', __FILE__)
 system('bundle check') or system!('bundle install')
 

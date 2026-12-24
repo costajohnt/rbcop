@@ -18,43 +18,46 @@ Style/HashSyntax:
 ==> 001.rb 17 <==
 {foo:, bar: bar}
 
-==> 002.rb 17 <==
+==> 002.rb 44 <==
+foo bar:, baz: qux, quux: quux if condition
+
+==> 003.rb 17 <==
 {foo:, bar: baz}
 
-==> 003.rb 44 <==
+==> 004.rb 44 <==
 def do_something(if:)
   {if:, bar: baz}
 end
 
-==> 004.rb 21 <==
+==> 005.rb 21 <==
 {foo: bar, bar: foo}
 
-==> 005.rb 21 <==
+==> 006.rb 21 <==
 {foo: baz, bar: bar}
 
-==> 006.rb 21 <==
+==> 007.rb 21 <==
 {foo: foo, bar: bar}
 
-==> 007.rb 26 <==
+==> 008.rb 26 <==
 if foo bar: bar
   baz
 end
 
-==> 008.rb 30 <==
+==> 009.rb 30 <==
 unless foo bar: bar
   baz
 end
 
-==> 009.rb 29 <==
+==> 010.rb 29 <==
 while foo bar: bar
   baz
 end
 
-==> 010.rb 29 <==
+==> 011.rb 29 <==
 until foo bar: bar
   baz
 end
 
-==> 011.rb 20 <==
+==> 012.rb 20 <==
 baz if foo bar: bar
 

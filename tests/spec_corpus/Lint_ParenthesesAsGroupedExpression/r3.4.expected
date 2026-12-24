@@ -1,9 +1,19 @@
-==> offenses exit=1 128 <==
+==> offenses exit=1 355 <==
 000.rb:1:9: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `((1..1).map { it * 10 })` interpreted as grouped expression.
+003.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `((foo; bar))` interpreted as grouped expression.
+007.rb:1:17: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `((;))` interpreted as grouped expression.
 
-==> autocorrect exit=0 126 <==
+==> autocorrect exit=0 349 <==
 000.rb:1:9: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `((1..1).map { it * 10 })` interpreted as grouped expression.
+003.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `((foo; bar))` interpreted as grouped expression.
+007.rb:1:17: W: [Corrected] Lint/ParenthesesAsGroupedExpression: `((;))` interpreted as grouped expression.
 
 ==> corrected/000.rb 33 <==
 a.concat((1..1).map { it * 10 })
+
+==> corrected/003.rb 29 <==
+obj.do_something((foo; bar))
+
+==> corrected/007.rb 22 <==
+obj.do_something((;))
 

@@ -15,7 +15,7 @@ impl Cop for VariableDefinition {
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let l = helpers::rspec::lang(cx);
-        if !helpers::rspec::on_send(cx.ancestors, node) || !helpers::rspec::inside_example_group(&l, cx.ancestors, node) {
+        if !helpers::rspec::on_send(cx.ancestors, node) {
             return;
         }
         // an op-assign's or a target's send has a receiver: never a let or subject
@@ -23,6 +23,9 @@ impl Cop for VariableDefinition {
             return;
         }
         let Some(variable) = helpers::rspec::variable_definition(cx, &l, node) else { return };
+        if !helpers::rspec::inside_example_group(&l, cx.ancestors, node) {
+            return;
+        }
         let symbols = cx.cfg.str("EnforcedStyle") == Some("symbols");
         let strings = cx.cfg.str("EnforcedStyle") == Some("strings");
         let is_sym = variable.as_symbol_node().is_some() || variable.as_interpolated_symbol_node().is_some();

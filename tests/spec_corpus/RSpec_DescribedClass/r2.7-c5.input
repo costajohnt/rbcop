@@ -49,3 +49,10 @@ end
 describe(Foo) { include described_class }
 describe(Bar) { include described_class }
 
+==> 006/006_spec.rb 76 <==
+describe Foo do
+  describe Bar do
+    subject { described_class }
+  end
+end
+

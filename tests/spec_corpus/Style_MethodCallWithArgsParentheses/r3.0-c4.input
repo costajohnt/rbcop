@@ -31,3 +31,11 @@ execute(query) in {elapsed:, sql_count:}
 ==> 006.rb 41 <==
 execute(query) => {elapsed:, sql_count:}
 
+==> 007.rb 63 <==
+x = foo(bar) in baz
+x ||= foo(bar) in baz
+x += foo(bar) => baz
+
+==> 008.rb 28 <==
+x = foo { bar(baz) } in qux
+

@@ -50,29 +50,41 @@ foo = "bar '#{baz}' qux"
 ==> 012.rb 10 <==
 "\#{msg}"
 
-==> 013.rb 13 <==
+==> 013.rb 72 <==
+class FooTest
+  it 'x' do
+    layout { 'A #{yield.upcase}!' }
+  end
+end
+
+==> 014.rb 46 <==
+def foo
+  layout { 'A #{yield.upcase}!' }
+end
+
+==> 015.rb 13 <==
 foo = "\xff"
 
-==> 014.rb 49 <==
+==> 016.rb 49 <==
 foo = "alpha #{variable} beta \#{gamma}\" delta"
 
-==> 015.rb 15 <==
+==> 017.rb 15 <==
 %w("#{a}-foo")
 
-==> 016.rb 20 <==
+==> 018.rb 20 <==
 '#{%<expression>s}'
 
-==> 017.rb 51 <==
+==> 019.rb 51 <==
 'Text `A("#{%<base>s}/%<path>s")` and `B` with C.'
 
-==> 018.rb 15 <==
+==> 020.rb 15 <==
 'a "b" } #{c}'
 
-==> 019.rb 55 <==
+==> 021.rb 55 <==
 foo = 'something with #{interpolation}
 spanning lines'
 
-==> 020.rb 53 <==
+==> 022.rb 53 <==
 foo = <<~TEXT
   something with #{interpolation}
 TEXT

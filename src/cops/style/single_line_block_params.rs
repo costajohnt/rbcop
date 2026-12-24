@@ -69,7 +69,7 @@ impl Cop for SingleLineBlockParams {
             .chain(params.posts().iter())
             .map(|p| std::str::from_utf8(p.as_required_parameter_node().map_or(&[][..], |r| r.name().as_slice())).unwrap_or(""))
             .collect();
-        if names.is_empty() {
+        if names.is_empty() || names.len() > target.len() {
             return;
         }
         // args_match?
@@ -79,17 +79,15 @@ impl Cop for SingleLineBlockParams {
             return;
         }
         // build_preferred_arguments_map (a Hash: duplicate keys keep their first position).
-        // Values are nil past the configured names (`"_#{nil}"` is `"_"`).
-        let mut map: Vec<(String, Option<String>)> = Vec::new();
-        for (i, current) in names.iter().enumerate() {
-            let pref = target.get(i).cloned();
-            let pref = if current.starts_with('_') { Some(format!("_{}", pref.unwrap_or_default())) } else { pref };
+        let mut map: Vec<(String, String)> = Vec::new();
+        for (current, pref) in names.iter().zip(&target) {
+            let pref = if current.starts_with('_') { format!("_{pref}") } else { pref.clone() };
             match map.iter_mut().find(|(k, _)| k == current) {
                 Some(entry) => entry.1 = pref,
                 None => map.push((current.to_string(), pref)),
             }
         }
-        let joined = map.iter().map(|(_, v)| v.as_deref().unwrap_or("")).collect::<Vec<_>>().join(", ");
+        let joined = map.iter().map(|(_, v)| v.as_str()).collect::<Vec<_>>().join(", ");
         let msg = format!("Name `{method}` block params `|{joined}|`.");
         let loc = bp.location();
         let (start, end) = (loc.start_offset(), loc.end_offset());
@@ -98,7 +96,7 @@ impl Cop for SingleLineBlockParams {
         cx.add_fix(start, end, msg, |c| {
             c.replace(start, end, &format!("|{joined}|"));
             for (s, e, name) in &lvars.0 {
-                if let Some((_, Some(v))) = map.iter().find(|(k, _)| k == name) {
+                if let Some((_, v)) = map.iter().find(|(k, _)| k == name) {
                     c.replace(*s, *e, v);
                 }
             }

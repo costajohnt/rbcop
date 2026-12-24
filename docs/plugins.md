@@ -9,8 +9,8 @@ running the pinned plugin version below.
 | rubocop-performance | 1.27.0 | Performance | all 52 | #283 |
 | rubocop-rails | 2.38.0 | Rails | all 138 | #284 |
 | rubocop-minitest | 0.41.0 | Minitest | all 55 | #286 |
-| rubocop-rspec | 3.10.2 | RSpec | all 115 | #285 |
-| rubocop-rspec_rails | 2.33.0 | RSpecRails | all 10 | #285 |
+| rubocop-rspec | 3.11.0 | RSpec | all 116 | #285 |
+| rubocop-rspec_rails | 2.34.0 | RSpecRails | all 11 | #285 |
 | rubocop-factory_bot | 2.28.0 | FactoryBot | all 11 | #285 |
 | rubocop-capybara | 3.1.0 | Capybara, Capybara/RSpec | all 25 | #285, #673 |
 | rubocop-thread_safety | 0.8.0 | ThreadSafety | all 10 | #755 |
@@ -19,12 +19,12 @@ running the pinned plugin version below.
 | rubocop-rake | 0.7.1 | Rake | all 5 | |
 | rubocop-graphql | 1.9.0 | GraphQL | all 32 (docs/graphql-port-status.md) | #838 |
 
-Each version is the newest release that supports RuboCop 1.92.2 (rubocop-performance 1.27.0
+Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
 `rubocop >= 1.89.0, < 2.0`, released 2026-09-20;
 rubocop-minitest 0.41.0 requires `rubocop >= 1.89.0, < 2.0`, released 2026-10-02;
-rubocop-rspec 3.10.2 requires `rubocop ~> 1.86, >= 1.86.2`; rubocop-rspec_rails 2.33.0 requires
-`rubocop ~> 1.89` and `rubocop-rspec ~> 3.5`, released 2026-10-07; rubocop-factory_bot 2.28.0
+rubocop-rspec 3.11.0 requires `rubocop ~> 1.92`, released 2026-11-27; rubocop-rspec_rails 2.34.0 requires
+`rubocop ~> 1.89` and `rubocop-rspec ~> 3.5`, released 2026-12-22; rubocop-factory_bot 2.28.0
 requires `rubocop ~> 1.72, >= 1.72.1`; rubocop-capybara 3.1.0 requires `rubocop ~> 1.89`, released
 2026-10-16; rubocop-thread_safety 0.8.0 requires `rubocop ~> 1.89`, released 2026-09-14;
 rubocop-sorbet 0.17.2 declares no rubocop dependency and refuses to load below `rubocop >= 1.75.2`,
@@ -46,8 +46,9 @@ installed; a different installed version is ignored.
   loaded (`cop_registry::is_registered`), as RuboCop's registry only holds them then. The runner
   goes by each config's team (`Resolved::team_has`): Runner caches a config's cops when its first
   file is inspected, so a plugin that only a later config loads (`plugins:` in a subdirectory's
-  `.rubocop.yml`) adds no cops to the configs whose files came before, while a config mobilized
-  after it runs the plugin's cops, enabled by default where that config has no entry for them.
+  `.rubocop.yml`) adds no cops to the configs whose files came before. A config mobilized after it
+  runs only the plugin cops it has an entry for (`Resolved::missing_default_config_for`, RuboCop
+  1.93.0), and the junit formatter lists only those.
 - `REGISTRY` (directives, the validator, `--only`, `--list-enabled-cops-for`, `--show-docs-url`)
   holds RuboCop's cops, then each loaded plugin's. Plugins rbcop does not implement still add the
   cop classes their gem's `lib/` defines (`register_foreign`, `ruby_cops` in `src/config/mod.rs`),
@@ -135,13 +136,13 @@ which patches RuboCop. rbcop does what that patch does (`src/directives.rs`), fr
 config/base.yml` alone loads no Ruby, and standard-custom and standard-performance do not touch
 directives. Without a `require:` of standard, `# standard:` comments are plain comments. The
 behaviour was recorded with standard built from standardrb/standard a7199b91 (1.57.0's lib with
-`rubocop ~> 1.92.0`, unreleased); the released 1.57.0 does not load in RuboCop 1.92.2
+`rubocop ~> 1.92.0`, unreleased); the released 1.57.0 does not load in RuboCop 1.93.0
 (docs/known-gaps.md). The scenarios (`tests/scenarios/standard_directives*`) carry a trimmed copy
 of the gem (docs/porting-cops.md).
 
 ## Porting a plugin
 
-1. Pin the version: the newest release whose gemspec accepts RuboCop 1.92.2. Install it with the
+1. Pin the version: the newest release whose gemspec accepts RuboCop 1.93.0. Install it with the
    rbenv Ruby on every machine that runs the oracle (same version on all) and add it to the table above.
 2. Vendor its `config/default.yml` as `config/plugins/<gem>.yml`, add an entry to `NATIVE_PLUGINS`,
    regenerate `src/autocorrect/registry.tsv`, and add `config/all-cops-<plugin>.yml` (oracle config)

@@ -1,4 +1,4 @@
-==> offenses exit=1 2765 <==
+==> offenses exit=1 2993 <==
 000.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(item)` instead of `concat([item])`.
 001.rb:1:6: C: [Correctable] Style/ConcatArrayLiterals: Use `push(item)` instead of `concat([item])`.
 002.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([foo, bar])`.
@@ -6,25 +6,27 @@
 004.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar, baz)` instead of `concat([foo, bar], [baz])`.
 005.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo ], [   bar ])`.
 006.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo, ], [   bar, ])`.
-007.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [   foo,   bar, ]`.
-008.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo,   bar ]`.
-009.rb:1:6: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo], [   bar ]`.
-010.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo], [bar]`.
-011.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([foo,], [bar])`.
-012.rb:1:5: C: Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo # comment ], [   bar ])`.
-013.rb:1:5: C: Style/ConcatArrayLiterals: Use `push(<<~TEXT, bar)` instead of `concat([   <<~TEXT     foo   TEXT ], [   bar ])`.
-014.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(:item)` instead of `concat(%i[item])`.
-015.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%I[item #{foo}])`.
-016.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%W[item #{foo}])`.
-017.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push("item")` instead of `concat(%w[item])`.
-018.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%W[#{foo}])`.
-024.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(b)` instead of `concat([], [b])`.
-025.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(a, b)` instead of `concat([a], [], [b])`.
-026.rb:1:5: C: Style/ConcatArrayLiterals: Use `push('b')` instead of `concat([ # keep me ], [   'b' # and me ])`.
-027.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(b)` instead of `concat([], [b])`.
-028.rb:1:5: C: Style/ConcatArrayLiterals: Use `push("a", b)` instead of `concat(%w[a], [   b # comment ])`.
+007.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo ], [   bar ],)`.
+008.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo)` instead of `concat([   foo, ], )`.
+009.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [   foo,   bar, ]`.
+010.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo,   bar ]`.
+011.rb:1:6: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo], [   bar ]`.
+012.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo], [bar]`.
+013.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([foo,], [bar])`.
+014.rb:1:5: C: Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo # comment ], [   bar ])`.
+015.rb:1:5: C: Style/ConcatArrayLiterals: Use `push(<<~TEXT, bar)` instead of `concat([   <<~TEXT     foo   TEXT ], [   bar ])`.
+016.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(:item)` instead of `concat(%i[item])`.
+017.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%I[item #{foo}])`.
+018.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%W[item #{foo}])`.
+019.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push("item")` instead of `concat(%w[item])`.
+020.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%W[#{foo}])`.
+026.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(b)` instead of `concat([], [b])`.
+027.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(a, b)` instead of `concat([a], [], [b])`.
+028.rb:1:5: C: Style/ConcatArrayLiterals: Use `push('b')` instead of `concat([ # keep me ], [   'b' # and me ])`.
+029.rb:1:5: C: [Correctable] Style/ConcatArrayLiterals: Use `push(b)` instead of `concat([], [b])`.
+030.rb:1:5: C: Style/ConcatArrayLiterals: Use `push("a", b)` instead of `concat(%w[a], [   b # comment ])`.
 
-==> autocorrect exit=1 2731 <==
+==> autocorrect exit=1 2955 <==
 000.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(item)` instead of `concat([item])`.
 001.rb:1:6: C: [Corrected] Style/ConcatArrayLiterals: Use `push(item)` instead of `concat([item])`.
 002.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([foo, bar])`.
@@ -32,23 +34,25 @@
 004.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar, baz)` instead of `concat([foo, bar], [baz])`.
 005.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo ], [   bar ])`.
 006.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo, ], [   bar, ])`.
-007.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [   foo,   bar, ]`.
-008.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo,   bar ]`.
-009.rb:1:6: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo], [   bar ]`.
-010.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo], [bar]`.
-011.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([foo,], [bar])`.
-012.rb:1:5: C: Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo # comment ], [   bar ])`.
-013.rb:1:5: C: Style/ConcatArrayLiterals: Use `push(<<~TEXT, bar)` instead of `concat([   <<~TEXT     foo   TEXT ], [   bar ])`.
-014.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(:item)` instead of `concat(%i[item])`.
-015.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%I[item #{foo}])`.
-016.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%W[item #{foo}])`.
-017.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push("item")` instead of `concat(%w[item])`.
-018.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%W[#{foo}])`.
-024.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(b)` instead of `concat([], [b])`.
-025.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(a, b)` instead of `concat([a], [], [b])`.
-026.rb:1:5: C: Style/ConcatArrayLiterals: Use `push('b')` instead of `concat([ # keep me ], [   'b' # and me ])`.
-027.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(b)` instead of `concat([], [b])`.
-028.rb:1:5: C: Style/ConcatArrayLiterals: Use `push("a", b)` instead of `concat(%w[a], [   b # comment ])`.
+007.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo ], [   bar ],)`.
+008.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo)` instead of `concat([   foo, ], )`.
+009.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [   foo,   bar, ]`.
+010.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo,   bar ]`.
+011.rb:1:6: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo], [   bar ]`.
+012.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat [foo], [bar]`.
+013.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([foo,], [bar])`.
+014.rb:1:5: C: Style/ConcatArrayLiterals: Use `push(foo, bar)` instead of `concat([   foo # comment ], [   bar ])`.
+015.rb:1:5: C: Style/ConcatArrayLiterals: Use `push(<<~TEXT, bar)` instead of `concat([   <<~TEXT     foo   TEXT ], [   bar ])`.
+016.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(:item)` instead of `concat(%i[item])`.
+017.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%I[item #{foo}])`.
+018.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%W[item #{foo}])`.
+019.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push("item")` instead of `concat(%w[item])`.
+020.rb:1:5: C: Style/ConcatArrayLiterals: Use `push` with elements as arguments without array brackets instead of `concat(%W[#{foo}])`.
+026.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(b)` instead of `concat([], [b])`.
+027.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(a, b)` instead of `concat([a], [], [b])`.
+028.rb:1:5: C: Style/ConcatArrayLiterals: Use `push('b')` instead of `concat([ # keep me ], [   'b' # and me ])`.
+029.rb:1:5: C: [Corrected] Style/ConcatArrayLiterals: Use `push(b)` instead of `concat([], [b])`.
+030.rb:1:5: C: Style/ConcatArrayLiterals: Use `push("a", b)` instead of `concat(%w[a], [   b # comment ])`.
 
 ==> corrected/000.rb 15 <==
 arr.push(item)
@@ -82,38 +86,48 @@ arr.push(
 
 ==> corrected/007.rb 26 <==
 arr.push(
+  foo, 
+  bar,)
+
+==> corrected/008.rb 19 <==
+arr.push(
+  foo,
+)
+
+==> corrected/009.rb 26 <==
+arr.push(
   foo,
   bar,
 )
 
-==> corrected/008.rb 29 <==
+==> corrected/010.rb 29 <==
 arr.push(foo,
   bar
 ) if baz
 
-==> corrected/009.rb 24 <==
+==> corrected/011.rb 24 <==
 arr&.push(foo, 
   bar
 )
 
-==> corrected/010.rb 18 <==
+==> corrected/012.rb 18 <==
 arr.push foo, bar
 
-==> corrected/011.rb 19 <==
+==> corrected/013.rb 19 <==
 arr.push(foo, bar)
 
-==> corrected/014.rb 16 <==
+==> corrected/016.rb 16 <==
 arr.push(:item)
 
-==> corrected/017.rb 17 <==
+==> corrected/019.rb 17 <==
 arr.push("item")
 
-==> corrected/024.rb 12 <==
+==> corrected/026.rb 12 <==
 arr.push(b)
 
-==> corrected/025.rb 15 <==
+==> corrected/027.rb 15 <==
 arr.push(a, b)
 
-==> corrected/027.rb 22 <==
+==> corrected/029.rb 22 <==
 arr.push(b) # comment
 

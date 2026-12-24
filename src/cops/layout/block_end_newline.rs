@@ -1,4 +1,5 @@
 use crate::prelude::*;
+use ruby_prism::{BlockNode, LambdaNode, Location, Visit};
 
 pub const NAME: &str = "Layout/BlockEndNewline";
 pub static COP: BlockEndNewline = BlockEndNewline;
@@ -25,6 +26,53 @@ fn last_heredoc_end(body: Option<&Node>) -> Option<(usize, usize)> {
         node = call.receiver();
     }
     None
+}
+
+/// heredoc_argument_after_block_end
+fn heredoc_after(body: Option<&Node>, end: usize) -> Option<(usize, usize)> {
+    last_heredoc_end(body).filter(|h| h.0 > end)
+}
+
+/// overlaps_inner_heredoc_correction?: another block under `owner` (this block's call or the
+/// lambda) closes on the line of `end` and is itself corrected around a heredoc.
+fn overlaps_inner_heredoc_correction(src: &crate::source::Source, owner: &Node, end: usize) -> bool {
+    struct Find<'a> {
+        src: &'a crate::source::Source<'a>,
+        end: usize,
+        found: bool,
+    }
+    impl Find<'_> {
+        fn check(&mut self, body: Option<Node>, opening: Location, closing: Location) {
+            let (src, at) = (self.src, closing.start_offset());
+            self.found |= at != self.end
+                && src.line_of(at) == src.line_of(self.end)
+                && src.line_of(opening.start_offset()) != src.line_of(at)
+                && !helpers::alignment::begins_its_line(src, at)
+                && heredoc_after(body.as_ref(), at).is_some();
+        }
+    }
+    impl<'pr> Visit<'pr> for Find<'_> {
+        fn visit_block_node(&mut self, b: &BlockNode<'pr>) {
+            self.check(b.body(), b.opening_loc(), b.closing_loc());
+            ruby_prism::visit_block_node(self, b);
+        }
+        fn visit_lambda_node(&mut self, l: &LambdaNode<'pr>) {
+            self.check(l.body(), l.opening_loc(), l.closing_loc());
+            ruby_prism::visit_lambda_node(self, l);
+        }
+    }
+    let mut f = Find { src, end, found: false };
+    f.visit(owner);
+    f.found
+}
+
+/// code_end_pos: the end of the code on the line of `end`, before any comment.
+fn code_end(src: &crate::source::Source, start: usize, end: usize) -> usize {
+    let line = src.line_of(end);
+    match src.comment_on_line(line) {
+        Some(c) => start + helpers::ruby_string::rstrip(src.slice(start, c.start)).len(),
+        None => src.line_start(line) + src.lines[line - 1].len(),
+    }
 }
 
 impl Cop for BlockEndNewline {
@@ -62,15 +110,18 @@ impl Cop for BlockEndNewline {
         let line = src.line_of(end);
         let column = src.column(end) + 1;
         let close_end = closing.end_offset();
-        let replacement = format!("\n{}", src.slice(last_end, close_end).trim_start());
-        let heredoc = last_heredoc_end(body.as_ref());
+        let heredoc = heredoc_after(body.as_ref(), end);
+        let owner = if kind::of(node) == kind::BLOCK_NODE { cx.parent() } else { None }.unwrap_or(node);
+        let overlaps = overlaps_inner_heredoc_correction(src, owner, end);
         let msg = format!("Expression at {line}, {column} should be on its own line.");
         cx.add_fix(end, close_end, msg, |c| match heredoc {
+            _ if overlaps => {}
             Some((hs, he)) => {
-                c.remove(last_end, close_end);
-                c.insert_after(hs, he, &replacement);
+                let code_end = code_end(src, last_end, close_end);
+                c.remove(last_end, code_end);
+                c.insert_after(hs, he, &format!("\n{}", helpers::ruby_string::strip(src.slice(last_end, code_end))));
             }
-            None => c.replace(last_end, close_end, &replacement),
+            None => c.replace(last_end, close_end, &format!("\n{}", src.slice(last_end, close_end).trim_start())),
         });
     }
 }

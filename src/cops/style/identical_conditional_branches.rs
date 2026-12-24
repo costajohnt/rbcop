@@ -1,4 +1,5 @@
 use crate::helpers::node_types::range;
+use crate::helpers::statement_position::is_statement;
 use crate::prelude::*;
 use std::cell::Cell;
 
@@ -291,10 +292,21 @@ impl Cop for IdenticalConditionalBranches {
         };
 
         let assignment_parent = parent.as_ref().is_some_and(|(p, _, _)| is_assignment_node(p));
+        // hoistable?: the conditional, or the assignment it is the value of, is a statement.
+        let anc = cx.ancestors;
+        keep_correction &= match &parent {
+            Some((_, s, _)) if assignment_parent => is_statement(&anc[..parents[0].0], *s, false),
+            _ => is_statement(anc, node_range.0, false),
+        };
+        let value_position = assignment_parent
+            || (explicit_begin_parent(anc) && helpers::value_used::value_used(anc, node_range.0));
         let check_expressions = |cx: &mut Cx, exprs: &[Option<&Node>], after: bool| {
             if exprs.iter().any(|e| e.is_none()) {
                 return;
             }
+            // void_value_position?: a jump cannot become the value of the assignment or `begin`.
+            let keep_correction =
+                keep_correction && !(after && value_position && exprs.iter().flatten().any(|e| contains_jump(e)));
             // `inserted_expression` is local to each check_expressions call.
             let inserted = Cell::new(false);
             for e in exprs.iter().flatten() {
@@ -375,6 +387,59 @@ impl Cop for IdenticalConditionalBranches {
         }
         check_expressions(cx, &heads, false);
     }
+}
+
+/// `explicit_begin?(node.parent)`: a `begin..end` without clauses, parentheses or `#{}`.
+fn explicit_begin_parent(ancestors: &[Node]) -> bool {
+    let Some(p) = helpers::parser_parent::parser_parent_index(ancestors, ancestors.len()) else { return false };
+    // Parser has no node for the statement list itself.
+    let p = if p > 0 && ancestors[p].as_statements_node().is_some() { p - 1 } else { p };
+    match &ancestors[p] {
+        Node::ParenthesesNode { .. } | Node::EmbeddedStatementsNode { .. } => true,
+        Node::BeginNode { .. } => {
+            let b = ancestors[p].as_begin_node().unwrap();
+            b.begin_keyword_loc().is_some() && b.rescue_clause().is_none() && b.ensure_clause().is_none()
+        }
+        _ => false,
+    }
+}
+
+/// `jump?`: a `return`/`break`/`next`/`redo`/`retry` outside inner blocks and defs.
+fn contains_jump(node: &Node) -> bool {
+    struct Jump(bool);
+    impl<'pr> ruby_prism::Visit<'pr> for Jump {
+        fn visit_return_node(&mut self, _: &ruby_prism::ReturnNode<'pr>) {
+            self.0 = true;
+        }
+        fn visit_break_node(&mut self, _: &ruby_prism::BreakNode<'pr>) {
+            self.0 = true;
+        }
+        fn visit_next_node(&mut self, _: &ruby_prism::NextNode<'pr>) {
+            self.0 = true;
+        }
+        fn visit_redo_node(&mut self, _: &ruby_prism::RedoNode<'pr>) {
+            self.0 = true;
+        }
+        fn visit_retry_node(&mut self, _: &ruby_prism::RetryNode<'pr>) {
+            self.0 = true;
+        }
+        fn visit_def_node(&mut self, _: &ruby_prism::DefNode<'pr>) {}
+        fn visit_lambda_node(&mut self, _: &ruby_prism::LambdaNode<'pr>) {}
+        fn visit_call_node(&mut self, n: &ruby_prism::CallNode<'pr>) {
+            if helpers::node_types::literal_block(&n.as_node()).is_none() {
+                ruby_prism::visit_call_node(self, n);
+            }
+        }
+        fn visit_super_node(&mut self, n: &ruby_prism::SuperNode<'pr>) {
+            if helpers::node_types::literal_block(&n.as_node()).is_none() {
+                ruby_prism::visit_super_node(self, n);
+            }
+        }
+        fn visit_forwarding_super_node(&mut self, _: &ruby_prism::ForwardingSuperNode<'pr>) {}
+    }
+    let mut v = Jump(false);
+    ruby_prism::Visit::visit(&mut v, node);
+    v.0
 }
 
 fn is_assignment_node(node: &Node) -> bool {

@@ -30,3 +30,6 @@ end
 Gem::Specification.new do |spec|
 end
 
+==> 005.gemspec 13 <==
+RUBY_VERSION
+

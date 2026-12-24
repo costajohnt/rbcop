@@ -15,24 +15,44 @@ Hash.new(capacity: 42, key: :value)
 ==> 002.rb 24 <==
 ::Hash.new(key: :value)
 
-==> 003.rb 25 <==
-Hash.new(:key => :value)
+==> 003.rb 21 <==
+Hash.new key: :value
 
-==> 004.rb 25 <==
-Hash.new(key => 'value')
+==> 004.rb 23 <==
+::Hash.new key: :value
 
 ==> 005.rb 24 <==
+Hash.new foo: 1, bar: 2
+
+==> 006.rb 58 <==
+Hash.new key: :value do |hash, key|
+  hash[key] = key
+end
+
+==> 007.rb 36 <==
+(Hash.new key: :value).do_something
+
+==> 008.rb 34 <==
+do_something Hash.new key: :value
+
+==> 009.rb 25 <==
+Hash.new(:key => :value)
+
+==> 010.rb 25 <==
+Hash.new(key => 'value')
+
+==> 011.rb 24 <==
 Hash.new({key: :value})
 
-==> 006.rb 23 <==
+==> 012.rb 23 <==
 Hash.new(capacity: 42)
 
-==> 007.rb 9 <==
+==> 013.rb 9 <==
 Hash.new
 
-==> 008.rb 21 <==
+==> 014.rb 21 <==
 Foo.new(key: :value)
 
-==> 009.rb 13 <==
+==> 015.rb 13 <==
 Hash.new(42)
 

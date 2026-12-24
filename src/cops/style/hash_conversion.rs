@@ -91,7 +91,9 @@ impl Cop for HashConversion {
         if let [first] = args.as_slice() {
             match first {
                 Node::HashNode { .. } | Node::KeywordHashNode { .. } => {
-                    let replacement = format!("{{{}}}", node_text(first));
+                    let source = node_text(first);
+                    let replacement =
+                        if first.as_hash_node().is_some() { source.to_string() } else { format!("{{{source}}}") };
                     let paren = parent;
                     // add_parentheses raises where the plan is None (no selector).
                     if matches!(paren, Some(None)) {

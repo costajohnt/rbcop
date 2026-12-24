@@ -64,7 +64,31 @@ module SomeObject
   def do_something; end
 end
 
-==> 007.rb 68 <==
+==> 007.rb 71 <==
+module SomeObject
+
+  private if condition
+  def do_something; end
+
+end
+
+==> 008.rb 74 <==
+module SomeObject
+  private unless condition
+  def do_something; end
+
+end
+
+==> 009.rb 80 <==
+module SomeObject
+  if condition
+    private
+  end
+  def do_something; end
+
+end
+
+==> 010.rb 68 <==
 module SomeObject
   include Something
 
@@ -72,13 +96,13 @@ module SomeObject
 
 end
 
-==> 008.rb 66 <==
+==> 011.rb 66 <==
 module SomeObject
   include Something
   def do_something; end
 end
 
-==> 009.rb 68 <==
+==> 012.rb 68 <==
 module SomeObject
 
   include Something
@@ -86,7 +110,12 @@ module SomeObject
 
 end
 
-==> 010.rb 80 <==
+==> 013.rb 65 <==
+module SomeObject
+  do_something; def do_something_else; end
+end
+
+==> 014.rb 80 <==
 module SomeObject
 
   include Something
@@ -95,7 +124,55 @@ module SomeObject
 
 end
 
-==> 011.rb 97 <==
+==> 015.rb 65 <==
+module SomeObject; do_something
+  def do_something_else; end
+end
+
+==> 016.rb 67 <==
+module SomeObject; do_something
+
+  def do_something_else; end
+
+end
+
+==> 017.rb 79 <==
+module SomeObject; do_something
+
+  # Comment
+  def do_something_else; end
+
+end
+
+==> 018.rb 58 <==
+module SomeObject; do_something
+
+  do_something_else
+
+end
+
+==> 019.rb 79 <==
+module SomeObject; do_something; def do_something_else; end
+  do_something
+end
+
+==> 020.rb 81 <==
+module SomeObject; do_something; def do_something_else; end
+
+  do_something
+
+end
+
+==> 021.rb 36 <==
+module SomeObject; do_something
+end
+
+==> 022.rb 37 <==
+module SomeObject; do_something
+
+end
+
+==> 023.rb 97 <==
 module Parent
   module SomeObject
     include Something
@@ -106,7 +183,7 @@ module Parent
   end
 end
 
-==> 012.rb 95 <==
+==> 024.rb 95 <==
 module Parent
   module SomeObject
     include Something
@@ -115,7 +192,7 @@ module Parent
   end
 end
 
-==> 013.rb 100 <==
+==> 025.rb 100 <==
 module Parent
 
   module SomeObject
@@ -129,7 +206,7 @@ module Parent
 
 end
 
-==> 014.rb 106 <==
+==> 026.rb 106 <==
 module Parent
   module SomeObject
     URL = %q(http://example.com)
@@ -138,7 +215,7 @@ module Parent
   end
 end
 
-==> 015.rb 90 <==
+==> 027.rb 90 <==
 module Parent
 
   module Mom
@@ -153,7 +230,7 @@ module Parent
 
 end
 
-==> 016.rb 116 <==
+==> 028.rb 116 <==
 module Parent
   module SomeObject
     URL = %q(http://example.com)
@@ -161,7 +238,7 @@ module Parent
   end
 end
 
-==> 017.rb 101 <==
+==> 029.rb 101 <==
 module Parent
   URL = %q(http://example.com)
   module SomeObject
@@ -169,12 +246,12 @@ module Parent
   end
 end
 
-==> 018.rb 23 <==
+==> 030.rb 23 <==
 module SomeObject
 
 end
 
-==> 019.rb 22 <==
+==> 031.rb 22 <==
 module SomeObject
 end
 

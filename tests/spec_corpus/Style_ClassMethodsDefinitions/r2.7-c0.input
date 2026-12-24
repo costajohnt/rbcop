@@ -195,3 +195,23 @@ class A
     def b; end; end
 end
 
+==> 019.rb 46 <==
+class A
+  class << self; def b; end
+  end
+end
+
+==> 020.rb 54 <==
+class A
+  class << self
+    foo; def b; end
+  end
+end
+
+==> 021.rb 50 <==
+class A
+  class << self
+    ;def b; end
+  end
+end
+

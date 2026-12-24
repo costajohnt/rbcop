@@ -1,4 +1,4 @@
-==> offenses exit=1 1696 <==
+==> offenses exit=1 1878 <==
 000.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%q` only for strings that contain both single quotes and double quotes.
 001.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%q` only for strings that contain both single quotes and double quotes.
 002.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%q` only for strings that contain both single quotes and double quotes.
@@ -8,10 +8,11 @@
 011.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
 012.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
 013.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
-019.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
-020.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
+014.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
+021.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
+022.rb:1:1: C: [Correctable] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
 
-==> autocorrect exit=0 1674 <==
+==> autocorrect exit=0 1854 <==
 000.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%q` only for strings that contain both single quotes and double quotes.
 001.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%q` only for strings that contain both single quotes and double quotes.
 002.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%q` only for strings that contain both single quotes and double quotes.
@@ -21,8 +22,9 @@
 011.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
 012.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
 013.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
-019.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
-020.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
+014.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
+021.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
+022.rb:1:1: C: [Corrected] Style/RedundantPercentQ: Use `%Q` only for strings that contain both single quotes and double quotes, or for dynamic strings that contain double quotes.
 
 ==> corrected/000.rb 7 <==
 "'hi'"
@@ -52,11 +54,14 @@
 ==> corrected/013.rb 9 <==
 "hi#{4}"
 
-==> corrected/019.rb 28 <==
+==> corrected/014.rb 9 <==
+"\"hi\""
+
+==> corrected/021.rb 28 <==
 "foo bar baz" \
   'boogers'
 
-==> corrected/020.rb 35 <==
+==> corrected/022.rb 35 <==
 '
   Quoth the Raven "Nevermore."
 '

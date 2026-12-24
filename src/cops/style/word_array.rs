@@ -1,4 +1,5 @@
 use crate::config::value::{RubyRegex, ruby_regex};
+use crate::cops::style_symbol_array::interpolated_string_literal;
 use crate::helpers::percent_array as pa;
 use crate::prelude::*;
 use std::collections::HashMap;
@@ -81,9 +82,11 @@ impl Cop for WordArray {
                     .iter()
                     .map(|w| match str_content(w) {
                         Some(v) => literal(&v),
-                        None => pa::trim_string_interpolation_escape_character(&pa::to_string_literal(
-                            node_text(w).as_bytes(),
-                        )),
+                        None => match (w.as_interpolated_string_node(), w.as_string_node()) {
+                            (Some(d), _) => interpolated_string_literal(&d.parts()),
+                            // A word with an escaped newline is a parser `dstr` of plain text.
+                            (_, s) => helpers::ruby_string::inspect(&s.map(|s| s.unescaped().to_vec()).unwrap_or_default()),
+                        },
                     })
                     .collect();
                 if words.is_empty() { "[]".to_string() } else { pa::bracketed_with_whitespace(cx.src, &array, &words) }

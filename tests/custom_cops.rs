@@ -177,8 +177,12 @@ fn a_cop_not_ported_goes_to_rubocop() {
 #[test]
 fn a_half_ported_gem_runs_on_both_sides() {
     use std::process::Command;
-    if !Command::new("rubocop").arg("-v").output().is_ok_and(|o| o.stdout == b"1.92.2\n") {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+    if !Command::new("rubocop")
+        .arg("-v")
+        .output()
+        .is_ok_and(|o| o.stdout == format!("{}\n", rbcop::config::RUBOCOP_VERSION).as_bytes())
+    {
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let ruby = "require 'lint_roller'\nmodule Acme\n  class Plugin < LintRoller::Plugin\n    def about = \

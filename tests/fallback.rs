@@ -1,5 +1,5 @@
 //! Cops rbcop cannot run: the stderr notice, and RBCOP_FALLBACK=1 (src/cli/fallback.rs) compared with
-//! a live RuboCop 1.92.2 when one is on PATH.
+//! a live RuboCop 1.93.0 when one is on PATH.
 
 mod common;
 
@@ -80,7 +80,10 @@ fn rubocop(dir: &Path, args: &[&str]) -> Output {
 }
 
 fn have_rubocop() -> bool {
-    Command::new("rubocop").arg("-v").output().is_ok_and(|o| o.stdout == b"1.92.2\n")
+    Command::new("rubocop")
+        .arg("-v")
+        .output()
+        .is_ok_and(|o| o.stdout == format!("{}\n", rbcop::config::RUBOCOP_VERSION).as_bytes())
 }
 
 fn text(b: &[u8]) -> String {
@@ -458,7 +461,7 @@ fn same_with(dir: &Path, env: &[(&str, &str)], args: &[&str], cache: bool) {
 #[test]
 fn fallback_forwards_the_command_line() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("flags");
@@ -492,7 +495,7 @@ fn fallback_forwards_the_command_line() {
 #[test]
 fn fallback_prints_config_warnings_once() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     // #416: a config warning, and the missing-department warnings for directive names (of a cop
@@ -514,7 +517,7 @@ fn fallback_prints_config_warnings_once() {
 #[test]
 fn fallback_fail_fast_autocorrect_stops_correcting() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     // -A -F: an uncorrectable offense in a.rb stops the run, so the fallback corrects no b.rb.
@@ -599,7 +602,7 @@ fn plugin_cops_come_from_lib_classes() {
 #[test]
 fn fallback_output_matches_rubocop() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("report");
@@ -635,7 +638,7 @@ fn fallback_output_matches_rubocop() {
 #[test]
 fn fallback_runs_with_a_space_in_the_temp_path() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("tmp-space");
@@ -751,7 +754,7 @@ fn copless_plugin_files_go_to_rubocop() {
 #[test]
 fn fallback_autocorrect_matches_rubocop() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let ours = project("ac-ours");
@@ -808,7 +811,7 @@ fn fallback_is_the_default() {
         assert_eq!(text(&out.stderr), format!("rbcop: {refusal}\n"), "{args:?}");
     }
     // A bundle that locks rubocop, and a stand-in `bundle` that records how it was run.
-    fs::write(dir.join("Gemfile.lock"), "GEM\n  specs:\n    rubocop (1.92.2)\n").unwrap();
+    fs::write(dir.join("Gemfile.lock"), "GEM\n  specs:\n    rubocop (1.93.0)\n").unwrap();
     // What a cop prints itself passes through to stdout.
     fs::write(
         bin.join("bundle"),
@@ -925,7 +928,7 @@ fn fallback_is_the_default() {
 #[test]
 fn default_fallback_matches_rubocop() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("default-live");
@@ -961,7 +964,7 @@ fn default_fallback_matches_rubocop() {
 #[test]
 fn required_code_warnings_reach_stderr() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("warn");
@@ -1080,7 +1083,7 @@ const BOTH: &str = "require:\n  - ./no_foo.rb\n  - ./no_bar.rb\nAllCops:\n  Disa
 #[test]
 fn fallback_file_selection_matches_rubocop() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("files");
@@ -1176,7 +1179,7 @@ const REQUIRE_ONLY: &str = "AllCops:\n  NewCops: disable\n  SuggestExtensions: f
 #[test]
 fn unread_cop_classes_get_every_file() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("unread");
@@ -1204,7 +1207,7 @@ fn unread_cop_classes_get_every_file() {
 #[test]
 fn cached_fallback_offenses_follow_loaded_files() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("loaded");
@@ -1233,7 +1236,7 @@ fn cached_fallback_offenses_follow_loaded_files() {
 #[test]
 fn external_dependencies_are_not_cached() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("external");
@@ -1260,7 +1263,7 @@ fn external_dependencies_are_not_cached() {
 #[test]
 fn required_code_output_comes_every_run() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("loud");
@@ -1282,7 +1285,7 @@ fn required_code_output_comes_every_run() {
 #[test]
 fn required_code_stderr_comes_without_files() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("stderr");
@@ -1307,7 +1310,7 @@ fn required_code_stderr_comes_without_files() {
 #[test]
 fn child_output_comes_once() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("once");
@@ -1334,7 +1337,7 @@ fn child_output_comes_once() {
 #[test]
 fn fallback_corrections_are_reported() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let cops = "module CustomCops\n  class NoBar < RuboCop::Cop::Base\n    extend RuboCop::Cop::AutoCorrector\n    \
@@ -1378,7 +1381,7 @@ fn fallback_corrections_are_reported() {
 #[test]
 fn cached_fallback_offenses_follow_loaded_file_contents() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("contents");
@@ -1410,7 +1413,7 @@ fn cached_fallback_offenses_follow_loaded_file_contents() {
 #[test]
 fn warm_runs_use_every_cached_file() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("allcached");
@@ -1437,7 +1440,7 @@ fn warm_runs_use_every_cached_file() {
 #[test]
 fn cop_errors_are_not_cached() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("errors");
@@ -1470,7 +1473,7 @@ const NO_FOO_CUSTOM: &str = "module RuboCop\n  module Cop\n    module Custom\n  
 #[test]
 fn directives_in_any_mode_opt_fallback_cops_in() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("next");
@@ -1497,7 +1500,7 @@ fn directives_in_any_mode_opt_fallback_cops_in() {
 #[test]
 fn required_code_reading_stdin_goes_on() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("stdin");
@@ -1538,7 +1541,7 @@ fn required_code_reading_stdin_goes_on() {
 #[test]
 fn cop_constructor_output_matches_rubocop() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("init");
@@ -1567,7 +1570,7 @@ fn cop_constructor_output_matches_rubocop() {
 #[test]
 fn relevance_uses_constructed_cops() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("constructed");
@@ -1606,7 +1609,7 @@ fn relevance_uses_constructed_cops() {
 #[test]
 fn relevance_is_asked_of_fresh_cops_per_file() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("fresh");
@@ -1644,7 +1647,7 @@ fn relevance_is_asked_of_fresh_cops_per_file() {
 #[test]
 fn required_class_new_replaces_a_native_cop() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("classnew");
@@ -1682,7 +1685,7 @@ fn required_class_new_replaces_a_native_cop() {
 #[test]
 fn stdin_runs_fallback_cops() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("stdin-cops");
@@ -1729,7 +1732,7 @@ fn stdin_runs_fallback_cops() {
 #[test]
 fn prepended_native_cop_runs_in_rubocop() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("prepend");
@@ -1763,7 +1766,7 @@ fn prepended_native_cop_runs_in_rubocop() {
 #[test]
 fn child_inspects_in_parallel_workers() {
     if !have_rubocop() {
-        eprintln!("skipped: RuboCop 1.92.2 is not on PATH");
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
     let dir = project("parallel");

@@ -112,7 +112,8 @@ impl Run<'_, '_> {
         let entries = by_column.get(&column).map_or(&[][..], |v| &v[..]);
         if lines.len() > 1 {
             let distinct: HashSet<_> = spacings.iter().collect();
-            distinct.len() > 1 || {
+            let padded: HashSet<_> = entries.iter().map(|(_, s)| s).filter(|s| **s > 0).collect();
+            distinct.len() > 1 || padded.len() > 1 || {
                 let line_set: HashSet<usize> = lines.iter().copied().collect();
                 by_column.iter().any(|(&c, entries)| {
                     c != column

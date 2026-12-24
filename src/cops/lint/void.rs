@@ -275,7 +275,23 @@ fn check_void_op(cx: &mut Cx, node: &Node, inside_each_block: bool) {
         return;
     }
     let args = send_args(&call);
-    if !unary && call.call_operator_loc().is_some() && args.is_empty() {
+    // operation?
+    let operation = match args.as_slice() {
+        [] => unary || call.call_operator_loc().is_none(),
+        [arg] => {
+            let trailing_comma = cx.src.slice(arg.location().end_offset(), send_range(&call).1).contains(',');
+            !trailing_comma
+                && !matches!(
+                    arg,
+                    Node::KeywordHashNode { .. }
+                        | Node::SplatNode { .. }
+                        | Node::BlockArgumentNode { .. }
+                        | Node::ForwardingArgumentsNode { .. }
+                )
+        }
+        _ => false,
+    };
+    if !operation {
         return;
     }
     if inside_each_block {
@@ -462,7 +478,18 @@ fn check_literal(cx: &mut Cx, ctx: &Ctx, node: &Node) {
         return;
     }
     let msg = format!("Literal `{}` used in void context.", node_text(node));
-    report(cx, ctx, node, msg, true);
+    // `node.each_descendant(:begin).any?`: what the interpolation calls would go too.
+    let mut interpolation = Interpolation(false);
+    ruby_prism::Visit::visit(&mut interpolation, node);
+    report(cx, ctx, node, msg, !interpolation.0);
+}
+
+struct Interpolation(bool);
+
+impl<'pr> ruby_prism::Visit<'pr> for Interpolation {
+    fn visit_embedded_statements_node(&mut self, _: &ruby_prism::EmbeddedStatementsNode<'pr>) {
+        self.0 = true;
+    }
 }
 
 fn entirely_literal(node: &Node) -> bool {

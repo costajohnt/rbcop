@@ -141,7 +141,7 @@ impl PredicateMatcher {
             (false, false) => "be_falsey",
         };
         let src = cx.src;
-        let actual_end = actual.location().end_offset();
+        let (astart, actual_end) = helpers::rspec::node_range(actual);
         let sel = call.message_loc().unwrap();
         let (ss, se) = (sel.start_offset(), sel.end_offset());
         // predicate_matcher_block?: `expect(x).to be_foo do ... end` (the block belongs to `to`)
@@ -157,15 +157,14 @@ impl PredicateMatcher {
             let (ms, me) = helpers::rspec::node_range(&matcher.as_node());
             let (as_, ae) = arguments_with_whitespace(&matcher);
             let block = block_with_whitespace(&call);
-            let insert = format!(".{predicate}{}{}", src.slice(as_, ae), block.map_or("", |(bs, be)| src.slice(bs, be)));
+            let moved = format!("{}.{predicate}{}{}", src.slice(astart, actual_end), src.slice(as_, ae), block.map_or("", |(bs, be)| src.slice(bs, be)));
             let (s, e) = helpers::rspec::node_range(node);
-            let astart = actual.location().start_offset();
             cx.add_fix(s, e, msg, |c| {
                 c.replace(ms, me, replacement_matcher);
                 if let Some((bs, be)) = block {
                     c.remove(bs, be);
                 }
-                c.insert_after(astart, actual_end, &insert);
+                c.replace(astart, actual_end, &moved);
                 c.replace(ss, se, "to");
             });
             // ignore_node(node.children.first): the `to` send gets no offense of its own
@@ -198,14 +197,13 @@ impl PredicateMatcher {
         let (ms, me) = send_range(&matcher);
         let (as_, ae) = arguments_with_whitespace(&matcher);
         let block = block_with_whitespace(&matcher);
-        let insert = format!(".{predicate}{}{}", src.slice(as_, ae), block.map_or("", |(bs, be)| src.slice(bs, be)));
-        let astart = actual.location().start_offset();
+        let moved = format!("{}.{predicate}{}{}", src.slice(astart, actual_end), src.slice(as_, ae), block.map_or("", |(bs, be)| src.slice(bs, be)));
         cx.add_fix(s, e, msg, |c| {
             c.replace(ms, me, replacement_matcher);
             if let Some((bs, be)) = block {
                 c.remove(bs, be);
             }
-            c.insert_after(astart, actual_end, &insert);
+            c.replace(astart, actual_end, &moved);
             c.replace(ss, se, "to");
         });
     }

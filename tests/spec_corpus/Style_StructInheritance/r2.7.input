@@ -32,60 +32,172 @@ end
 ==> 005.rb 56 <==
 class Person < Struct.new(:first_name, :last_name); end
 
-==> 006.rb 64 <==
+==> 006.rb 59 <==
+class Person < Struct.new(:first_name, :last_name) { }
+end
+
+==> 007.rb 78 <==
+class Person < Struct.new(:first_name, :last_name) { include Comparable }
+end
+
+==> 008.rb 76 <==
+class Person < Struct.new(:first_name, :last_name) {include Comparable}
+end
+
+==> 009.rb 80 <==
+class Person < Struct.new(:first_name, :last_name) {
+  include Comparable
+}
+end
+
+==> 010.rb 64 <==
 class Person < ::Struct.new(:first_name, :last_name) do end
 end
 
-==> 007.rb 72 <==
+==> 011.rb 72 <==
 # comment
 class Person < Struct.new(:first_name, :last_name) do end
 end
 
-==> 008.rb 96 <==
+==> 012.rb 96 <==
 module MyModule
   class Person < Struct.new(:first_name, :last_name)
     def foo; end
   end
 end
 
-==> 009.rb 71 <==
+==> 013.rb 71 <==
 class Person < Struct.new(:first_name, :last_name)
   MAX_AGE = 120
 end
 
-==> 010.rb 94 <==
+==> 014.rb 94 <==
 class Person < Struct.new(:first_name, :last_name)
   if something
     MAX_AGE = 120
   end
 end
 
-==> 011.rb 90 <==
+==> 015.rb 90 <==
 class Person < Struct.new(:first_name, :last_name)
   class Error < StandardError; end
 end
 
-==> 012.rb 77 <==
+==> 016.rb 77 <==
 class Person < Struct.new(:first_name, :last_name)
   module Helpers; end
 end
 
-==> 013.rb 17 <==
+==> 017.rb 17 <==
 class Person
 end
 
-==> 014.rb 41 <==
+==> 018.rb 41 <==
 class Person < DelegateClass(Animal)
 end
 
-==> 015.rb 44 <==
+==> 019.rb 44 <==
 Person = Struct.new(:first_name, :last_name)
-==> 016.rb 46 <==
+==> 020.rb 46 <==
 Person = ::Struct.new(:first_name, :last_name)
-==> 017.rb 75 <==
+==> 021.rb 75 <==
 Person = Struct.new(:first_name, :last_name) do
   def age
     42
   end
 end
+
+==> 022.rb 65 <==
+foo(class Person < Struct.new(:first_name, :last_name)
+end, bar)
+
+==> 023.rb 64 <==
+foo(class Person < Struct.new :first_name, :last_name
+end, bar)
+
+==> 024.rb 65 <==
+class Person < Struct.new(:first_name, :last_name) # comment
+end
+
+==> 025.rb 75 <==
+foo(class Person < Struct.new(:first_name, :last_name) # comment
+end, bar)
+
+==> 026.rb 67 <==
+foo(class Person < Struct.new(<<~NAME)
+  first_name
+NAME
+end, bar)
+
+==> 027.rb 54 <==
+class Person < Struct.new :first_name, :last_name
+end
+
+==> 028.rb 80 <==
+foo(class Person < Struct.new :first_name, # comment
+      :last_name
+end, bar)
+
+==> 029.rb 65 <==
+foo(
+  class Person < Struct.new :first_name, :last_name
+  end
+)
+
+==> 030.rb 63 <==
+{ key: class Person < Struct.new :first_name, :last_name
+end
+}
+
+==> 031.rb 69 <==
+foo do
+  class Person < Struct.new :first_name, :last_name
+  end
+end
+
+==> 032.rb 73 <==
+module Foo
+  class Person < Struct.new :first_name, :last_name
+  end
+end
+
+==> 033.rb 80 <==
+case foo
+when bar
+  class Person < Struct.new :first_name, :last_name
+  end
+end
+
+==> 034.rb 81 <==
+begin
+  foo
+rescue
+  class Person < Struct.new :first_name, :last_name
+  end
+end
+
+==> 035.rb 64 <==
+class Person < Struct.new :first_name, :last_name
+end while foo
+
+==> 036.rb 67 <==
+if class Person < Struct.new :first_name, :last_name
+end
+  foo
+end
+
+==> 037.rb 50 <==
+class Person < Struct.new(:first_name)
+end && foo
+
+==> 038.rb 72 <==
+class Person < Struct.new(:first_name)
+  def age
+  end
+end.do_something
+
+==> 039.rb 69 <==
+class Person < Struct.new(:first_name) # comment
+end
+  .do_something
 

@@ -88,13 +88,57 @@ defined?(cond ?
 
 ==> 016.rb 16 <==
 a = cond ? b : c
-==> 017.rb 55 <==
+==> 017.rb 48 <==
+cond ? foo(
+  <<~EOS, bar) : baz
+    text
+  EOS
+
+==> 018.rb 38 <==
+cond ? foo(<<~EOS) :
+  text
+EOS
+  bar
+
+==> 019.rb 49 <==
+return cond ?
+  foo(<<~EOS) : baz
+    text
+  EOS
+
+==> 020.rb 44 <==
+return foo(<<~EOS) ?
+  text
+EOS
+  bar : baz
+
+==> 021.rb 43 <==
+foo(<<~EOS, cond ?
+  text
+EOS
+  bar : baz)
+
+==> 022.rb 45 <==
+foo(<<~EOS,
+  text
+EOS
+  cond ?
+  bar : baz)
+
+==> 023.rb 49 <==
+cond ? foo(
+  <<~EOS, bar
+    text
+  EOS
+) : baz
+
+==> 024.rb 55 <==
 # comment a
 a = cond ?
   b : c # comment b
 # comment c
 
-==> 018.rb 107 <==
+==> 025.rb 107 <==
 a = cond ? # comment a
   # comment b
   b : c

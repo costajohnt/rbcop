@@ -172,8 +172,8 @@ impl Cop for ElseAlignment {
                 check_alignment(cx, lspan(i.in_loc()), lspan(e.else_keyword_loc()));
             }
             _ => {
-                // CheckAssignment (on_*asgn, on_send).
-                let Some(rhs) = extract_rhs(node, false).and_then(first_part_of_call_chain) else { return };
+                // CheckAssignment (on_*asgn, on_send, on_csend).
+                let Some(rhs) = extract_rhs(node, true).and_then(first_part_of_call_chain) else { return };
                 if !matches!(kind::of(&rhs), kind::IF_NODE | kind::UNLESS_NODE) {
                     return;
                 }

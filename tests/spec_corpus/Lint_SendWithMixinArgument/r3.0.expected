@@ -1,0 +1,9 @@
+==> offenses exit=1 110 <==
+000.rb:1:21: W: [Correctable] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+
+==> autocorrect exit=0 108 <==
+000.rb:1:21: W: [Corrected] Lint/SendWithMixinArgument: Use `include Bar` instead of `send(:include, Bar)`.
+
+==> corrected/000.rb 33 <==
+private def e = Foo.include(Bar)
+

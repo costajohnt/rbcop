@@ -38,36 +38,49 @@ arr.concat([
   bar,
 ])
 
-==> 007.rb 29 <==
+==> 007.rb 34 <==
+arr.concat([
+  foo
+], [
+  bar
+],)
+
+==> 008.rb 25 <==
+arr.concat([
+  foo,
+],
+)
+
+==> 009.rb 29 <==
 arr.concat [
   foo,
   bar,
 ]
 
-==> 008.rb 32 <==
+==> 010.rb 32 <==
 arr.concat [foo,
   bar
 ] if baz
 
-==> 009.rb 29 <==
+==> 011.rb 29 <==
 arr&.concat [foo], [
   bar
 ]
 
-==> 010.rb 24 <==
+==> 012.rb 24 <==
 arr.concat [foo], [bar]
 
-==> 011.rb 26 <==
+==> 013.rb 26 <==
 arr.concat([foo,], [bar])
 
-==> 012.rb 43 <==
+==> 014.rb 43 <==
 arr.concat([
   foo # comment
 ], [
   bar
 ])
 
-==> 013.rb 52 <==
+==> 015.rb 52 <==
 arr.concat([
   <<~TEXT
     foo
@@ -76,52 +89,52 @@ arr.concat([
   bar
 ])
 
-==> 014.rb 21 <==
+==> 016.rb 21 <==
 arr.concat(%i[item])
 
-==> 015.rb 28 <==
+==> 017.rb 28 <==
 arr.concat(%I[item #{foo}])
 
-==> 016.rb 28 <==
+==> 018.rb 28 <==
 arr.concat(%W[item #{foo}])
 
-==> 017.rb 21 <==
+==> 019.rb 21 <==
 arr.concat(%w[item])
 
-==> 018.rb 23 <==
+==> 020.rb 23 <==
 arr.concat(%W[#{foo}])
 
-==> 019.rb 18 <==
+==> 021.rb 18 <==
 arr.concat(items)
 
-==> 020.rb 28 <==
+==> 022.rb 28 <==
 arr.concat([foo, bar], baz)
 
-==> 021.rb 11 <==
+==> 023.rb 11 <==
 arr.concat
 
-==> 022.rb 15 <==
+==> 024.rb 15 <==
 arr.push(item)
 
-==> 023.rb 12 <==
+==> 025.rb 12 <==
 arr << item
 
-==> 024.rb 20 <==
+==> 026.rb 20 <==
 arr.concat([], [b])
 
-==> 025.rb 25 <==
+==> 027.rb 25 <==
 arr.concat([a], [], [b])
 
-==> 026.rb 46 <==
+==> 028.rb 46 <==
 arr.concat([ # keep me
 ], [
   'b' # and me
 ])
 
-==> 027.rb 30 <==
+==> 029.rb 30 <==
 arr.concat([], [b]) # comment
 
-==> 028.rb 37 <==
+==> 030.rb 37 <==
 arr.concat(%w[a], [
   b # comment
 ])

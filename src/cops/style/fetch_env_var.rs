@@ -1,5 +1,5 @@
 use crate::helpers::node_equality::{same, same_hash};
-use crate::helpers::parser_parent::{parser_parent, parser_parent_index};
+use crate::helpers::parser_parent::{is_top_const, parser_parent, parser_parent_index};
 use crate::prelude::*;
 use helpers::select_by::plain_send;
 use crate::source::Source;
@@ -107,9 +107,7 @@ impl Cop for FetchEnvVar {
         if method_name(&call) != "[]" || is_csend(&call) {
             return;
         }
-        if !call.receiver().is_some_and(|r| r.as_constant_read_node().is_some_and(|c| c.name().as_slice() == b"ENV")) {
-            return;
-        }
+        let Some(env) = call.receiver().filter(|r| is_top_const(r, "ENV")) else { return };
         let args = send_args(&call);
         let [name_node] = args.as_slice() else { return };
         let src = cx.src;
@@ -186,11 +184,9 @@ impl Cop for FetchEnvVar {
 
         let key = node_text(name_node);
         let default_to_nil = cx.cfg.bool("DefaultToNil").unwrap_or(true);
-        let (msg, replacement) = if default_to_nil {
-            (format!("Use `ENV.fetch({key}, nil)` instead of `ENV[{key}]`."), format!("ENV.fetch({key}, nil)"))
-        } else {
-            (format!("Use `ENV.fetch({key})` instead of `ENV[{key}]`."), format!("ENV.fetch({key})"))
-        };
+        let default = if default_to_nil { ", nil" } else { "" };
+        let msg = format!("Use `ENV.fetch({key}{default})` instead of `ENV[{key}]`.");
+        let replacement = format!("{}.fetch({key}{default})", node_text(&env));
         cx.add_fix(start, end, msg, |c| c.replace(start, end, &replacement));
     }
 }

@@ -52,14 +52,20 @@ end
 ==> 012.rb 25 <==
 puts line.grep /pattern/
 
-==> 013.rb 12 <==
+==> 013.rb 33 <==
+foo(obj&.do_something /pattern/)
+
+==> 014.rb 39 <==
+obj&.do_something /pattern/.match(foo)
+
+==> 015.rb 12 <==
 p(/pattern/)
-==> 014.rb 38 <==
+==> 016.rb 38 <==
 assert(/some pattern/ =~ some_string)
 
-==> 015.rb 38 <==
+==> 017.rb 38 <==
 assert(/some pattern/) =~ some_string
 
-==> 016.rb 37 <==
+==> 018.rb 37 <==
 assert /some pattern/ =~ some_string
 

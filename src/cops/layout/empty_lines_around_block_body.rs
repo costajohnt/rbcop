@@ -5,7 +5,7 @@ pub static COP: EmptyLinesAroundBlockBody = EmptyLinesAroundBlockBody;
 pub struct EmptyLinesAroundBlockBody;
 
 /// body_start_line: the `{`/`do` line, or the last line of non-empty block arguments if later.
-fn body_start_line(cx: &Cx, opening: usize, params: Option<Node>) -> usize {
+pub fn body_start_line(cx: &Cx, opening: usize, params: Option<Node>) -> usize {
     let begin = cx.src.line_of(opening);
     // `arguments?`: numbered/`it` parameters and an empty `||` are no arguments.
     let args_end = params.and_then(|p| {

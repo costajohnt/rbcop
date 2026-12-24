@@ -1,10 +1,15 @@
 use crate::prelude::*;
 use helpers::endless_method_body_help as endless_help;
 use helpers::line_break_corrector::{break_line_before, move_comment};
+use std::cell::Cell;
 
 pub const NAME: &str = "Style/SingleLineMethods";
 pub static COP: SingleLineMethods = SingleLineMethods;
 pub struct SingleLineMethods;
+
+/// Defs rewritten as endless (`ignore_node`).
+#[derive(Default)]
+struct Rewritten(Vec<(usize, usize)>);
 
 const COMPARISON: &[&str] = &["==", "===", "!=", "<=", ">=", ">", "<"];
 const ARITHMETIC: &[&str] = &["+", "-", "*", "/", "%", "**"];
@@ -84,9 +89,16 @@ impl Cop for SingleLineMethods {
                 None => vec![body_range(b)],
             },
         };
-        cx.add_fix(start, end, "Avoid single-line method definitions.", |c| {
+        // part_of_ignored_node?: inside a def already rewritten as endless.
+        let ignored = cx.state::<Rewritten>().0.iter().any(|&(s, e)| s <= start && end <= e);
+        let endless_done = Cell::new(false);
+        let fix = |c: &mut Corrector| {
+            if ignored {
+                return;
+            }
             if let Some(r) = &replacement {
                 c.replace(start, end, r);
+                endless_done.set(true);
                 return;
             }
             for &p in &parts {
@@ -96,6 +108,11 @@ impl Cop for SingleLineMethods {
                 break_line_before(c, e, keyword_col, width, 0);
             }
             move_comment(c, src, (start, end), keyword_col);
+        };
+        cx.add_fix_then(start, end, "Avoid single-line method definitions.", fix, |cx| {
+            if endless_done.get() {
+                cx.state::<Rewritten>().0.push((start, end));
+            }
         });
     }
 }
@@ -155,7 +172,7 @@ fn captures_following_code(src: &crate::source::Source, ancestors: &[Node], def_
 
 /// SingleLineMethods#correct_to_endless replacement.
 fn endless_source(src: &crate::source::Source, n: &ruby_prism::DefNode, body: &Node, name: &str) -> String {
-    let receiver = n.receiver().map(|r| format!("{}.", node_text(&r))).unwrap_or_default();
+    let receiver = endless_help::receiver_source(src, n);
     // parser `args` source: includes the parentheses when there are any.
     let arguments = match (n.parameters(), n.lparen_loc(), n.rparen_loc()) {
         (Some(_), Some(l), Some(r)) => src.slice(l.start_offset(), r.end_offset()).to_string(),

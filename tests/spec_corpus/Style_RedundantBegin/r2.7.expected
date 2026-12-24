@@ -1,4 +1,4 @@
-==> offenses exit=1 3235 <==
+==> offenses exit=1 4516 <==
 000.rb:1:11: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
 001.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
 002.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
@@ -9,36 +9,51 @@
 013.rb:2:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
 014.rb:1:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
 015.rb:1:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-016.rb:1:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-017.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-018.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-019.rb:4:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-020.rb:4:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-021.rb:1:19: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-027.rb:3:5: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-028.rb:5:5: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-029.rb:3:5: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-030.rb:5:5: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+016.rb:1:22: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+017.rb:1:24: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+018.rb:2:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+019.rb:2:12: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+020.rb:1:11: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+020.rb:3:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+021.rb:1:10: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+022.rb:1:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+024.rb:1:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+025.rb:2:11: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+026.rb:1:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+027.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+030.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
 031.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-032.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-052.rb:1:1: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-053.rb:1:1: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-054.rb:1:8: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-055.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-056.rb:2:12: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-057.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-057.rb:4:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-058.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-058.rb:4:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-059.rb:1:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-060.rb:1:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-061.rb:1:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-062.rb:2:10: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-063.rb:2:10: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-064.rb:2:8: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
-065.rb:2:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+032.rb:4:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+033.rb:4:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+034.rb:1:19: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+040.rb:3:5: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+041.rb:5:5: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+042.rb:3:5: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+043.rb:5:5: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+044.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+045.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+068.rb:1:1: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+069.rb:1:1: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+070.rb:1:4: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+071.rb:1:1: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+072.rb:1:1: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+073.rb:1:1: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+076.rb:1:8: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+077.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+078.rb:2:12: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+079.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+079.rb:4:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+080.rb:2:3: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+080.rb:4:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+081.rb:1:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+082.rb:1:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+083.rb:1:7: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+084.rb:2:10: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+085.rb:2:10: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+086.rb:2:8: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+087.rb:2:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
 
-==> autocorrect exit=0 3243 <==
+==> autocorrect exit=0 4494 <==
 000.rb:1:11: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
 001.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
 002.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
@@ -49,35 +64,50 @@
 013.rb:2:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
 014.rb:1:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
 015.rb:1:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-016.rb:1:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-017.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-018.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-019.rb:4:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-020.rb:4:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-021.rb:1:19: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-027.rb:3:5: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-028.rb:5:5: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-029.rb:3:5: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-030.rb:5:5: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+016.rb:1:22: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+017.rb:1:24: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+018.rb:2:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+019.rb:2:12: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+020.rb:1:11: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+020.rb:3:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+021.rb:1:10: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+022.rb:1:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+024.rb:1:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+025.rb:2:11: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+026.rb:1:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+027.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+030.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
 031.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-032.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-052.rb:1:1: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-053.rb:1:1: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-054.rb:1:8: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-055.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-056.rb:1:10: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-056.rb:2:12: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-057.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-057.rb:4:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-058.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-058.rb:4:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-059.rb:1:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-060.rb:1:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-061.rb:1:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-062.rb:2:10: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-063.rb:2:10: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-064.rb:2:8: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
-065.rb:2:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+032.rb:4:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+033.rb:4:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+034.rb:1:19: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+040.rb:3:5: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+041.rb:5:5: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+042.rb:3:5: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+043.rb:5:5: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+044.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+045.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+068.rb:1:1: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+069.rb:1:1: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+070.rb:1:4: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+071.rb:1:1: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+072.rb:1:1: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+073.rb:1:1: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+076.rb:1:8: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+077.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+078.rb:1:10: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+078.rb:2:12: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+079.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+079.rb:4:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+080.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+080.rb:4:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+081.rb:1:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+082.rb:1:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+083.rb:1:7: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+084.rb:2:10: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+085.rb:2:10: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+086.rb:2:8: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+087.rb:2:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
 
 ==> corrected/000.rb 34 <==
 def func; ; x; y; rescue; z ; end
@@ -149,17 +179,65 @@ var ||= foo do |arg|
   end
 
 
-==> corrected/015.rb 28 <==
+==> corrected/015.rb 17 <==
+var ||= foo bar
+
+
+==> corrected/016.rb 32 <==
+do_something var ||= (foo bar)
+
+
+==> corrected/017.rb 34 <==
+do_something(x = var = (foo bar))
+
+==> corrected/018.rb 34 <==
+for x in y
+  var = foo bar
+  
+end
+
+==> corrected/019.rb 33 <==
+case x
+when var = (foo bar)
+
+end
+
+==> corrected/020.rb 39 <==
+def m(a = (foo bar), b: (foo bar))
+end
+
+==> corrected/021.rb 39 <==
+if var = (foo bar do
+  end)
+
+  baz
+end
+
+==> corrected/022.rb 28 <==
 var ||= (foo if condition)
 
 
-==> corrected/016.rb 36 <==
+==> corrected/024.rb 36 <==
 var ||= if condition
     foo
   end
 
 
-==> corrected/017.rb 39 <==
+==> corrected/025.rb 46 <==
+do_something(
+  var ||= (foo if condition),
+)
+
+==> corrected/026.rb 23 <==
+var = foo if condition
+
+==> corrected/027.rb 16 <==
+[
+  
+    foo,
+]
+
+==> corrected/030.rb 39 <==
 if condition
   
     foo
@@ -167,7 +245,7 @@ if condition
   
 end
 
-==> corrected/018.rb 43 <==
+==> corrected/031.rb 43 <==
 unless condition
   
     foo
@@ -175,7 +253,7 @@ unless condition
   
 end
 
-==> corrected/019.rb 62 <==
+==> corrected/032.rb 62 <==
 if condition
   foo
 elsif condition2
@@ -185,7 +263,7 @@ elsif condition2
   
 end
 
-==> corrected/020.rb 50 <==
+==> corrected/033.rb 50 <==
 if condition
   foo
 else
@@ -195,12 +273,12 @@ else
   
 end
 
-==> corrected/021.rb 26 <==
+==> corrected/034.rb 26 <==
 condition ? foo : 
   bar
 
 
-==> corrected/027.rb 60 <==
+==> corrected/040.rb 60 <==
 case condition
   when foo
     
@@ -209,7 +287,7 @@ case condition
     
 end
 
-==> corrected/028.rb 76 <==
+==> corrected/041.rb 76 <==
 case condition
   when foo
     bar
@@ -220,7 +298,7 @@ case condition
     
 end
 
-==> corrected/029.rb 58 <==
+==> corrected/042.rb 58 <==
 case condition
   in foo
     
@@ -229,7 +307,7 @@ case condition
     
 end
 
-==> corrected/030.rb 74 <==
+==> corrected/043.rb 74 <==
 case condition
   in foo
     bar
@@ -240,7 +318,7 @@ case condition
     
 end
 
-==> corrected/031.rb 42 <==
+==> corrected/044.rb 42 <==
 while condition
   
     foo
@@ -248,7 +326,7 @@ while condition
   
 end
 
-==> corrected/032.rb 42 <==
+==> corrected/045.rb 42 <==
 until condition
   
     foo
@@ -256,33 +334,54 @@ until condition
   
 end
 
-==> corrected/052.rb 23 <==
+==> corrected/068.rb 23 <==
  foo  unless condition
 
-==> corrected/053.rb 24 <==
+==> corrected/069.rb 24 <==
 
   foo unless condition
 
-==> corrected/054.rb 38 <==
+==> corrected/070.rb 29 <==
+"#{
+  foo unless condition}"
+
+==> corrected/071.rb 34 <==
+
+  foo unless condition # comment
+
+==> corrected/072.rb 53 <==
+
+  foo(<<~EOS) if condition
+    text
+  EOS
+# comment
+
+==> corrected/073.rb 40 <==
+
+  foo if condition
+  # inner
+# comment
+
+==> corrected/076.rb 38 <==
 foo if  begin
   bar
 rescue
   nil
 end 
 
-==> corrected/055.rb 35 <==
+==> corrected/077.rb 35 <==
 unless condition
   
     foo
   
 end
 
-==> corrected/056.rb 26 <==
+==> corrected/078.rb 26 <==
 @foo ||= @bar ||= baz
   
 
 
-==> corrected/057.rb 128 <==
+==> corrected/079.rb 128 <==
 var = do_something do
   
     do_something do
@@ -297,7 +396,7 @@ var = do_something do
   
 end
 
-==> corrected/058.rb 127 <==
+==> corrected/080.rb 127 <==
 var = do_something do
   
     do_something do
@@ -312,37 +411,37 @@ var = do_something do
   
 end
 
-==> corrected/059.rb 17 <==
+==> corrected/081.rb 17 <==
 var = (a and b)
 
 
-==> corrected/060.rb 14 <==
+==> corrected/082.rb 14 <==
 var = a || b
 
 
-==> corrected/061.rb 28 <==
+==> corrected/083.rb 28 <==
 var = (i += 1 until i > 2)
 
 
-==> corrected/062.rb 28 <==
+==> corrected/084.rb 28 <==
 def foo
   return bar
   
 end
 
-==> corrected/063.rb 32 <==
+==> corrected/085.rb 32 <==
 def foo
   return (not a)
   
 end
 
-==> corrected/064.rb 31 <==
+==> corrected/086.rb 31 <==
 loop do
   next (a or b)
   
 end
 
-==> corrected/065.rb 32 <==
+==> corrected/087.rb 32 <==
 loop do
   break (a or b)
   

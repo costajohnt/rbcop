@@ -1,24 +1,26 @@
-==> offenses exit=1 734 <==
+==> offenses exit=1 815 <==
 000.rb:1:43: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 001.rb:1:45: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 002.rb:1:22: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 003.rb:3:4: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 004.rb:3:4: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
-005.rb:2:3: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
+005.rb:2:4: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 006.rb:2:3: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
-007.rb:1:22: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
-013.rb:1:27: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
+007.rb:2:3: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
+008.rb:1:22: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
+014.rb:1:27: W: [Correctable] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 
-==> autocorrect exit=0 716 <==
+==> autocorrect exit=0 795 <==
 000.rb:1:43: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 001.rb:1:45: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 002.rb:1:22: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 003.rb:3:4: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 004.rb:3:4: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
-005.rb:2:3: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
+005.rb:2:4: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 006.rb:2:3: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
-007.rb:1:22: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
-013.rb:1:27: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
+007.rb:2:3: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
+008.rb:1:22: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
+014.rb:1:27: W: [Corrected] Lint/RedundantDirGlobSort: Remove redundant `sort`.
 
 ==> corrected/000.rb 66 <==
 Dir.glob(Rails.root.join('test', '*.rb')).each(&method(:require))
@@ -42,19 +44,23 @@ Dir
   .each do |file|
   end
 
-==> corrected/005.rb 55 <==
+==> corrected/005.rb 52 <==
+Dir.glob(pattern) # comment
+  .each { |file| file }
+
+==> corrected/006.rb 55 <==
 Dir.glob(pattern) # comment
   .
   each { |file| file }
 
-==> corrected/006.rb 42 <==
+==> corrected/007.rb 42 <==
 Dir.glob(pattern).
   each do |file|
   end
 
-==> corrected/007.rb 45 <==
+==> corrected/008.rb 45 <==
 Dir['./lib/**/*.rb'].each(&method(:require))
 
-==> corrected/013.rb 26 <==
+==> corrected/014.rb 26 <==
 Dir.glob('./lib/**/*.rb')
 

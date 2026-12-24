@@ -1,0 +1,14 @@
+==> .rubocop.yml 108 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000.rb 49 <==
+x.group_by { _1.type }.to_h {|k, v| [k, foo(v)]}
+
+==> 001.rb 44 <==
+My::Hash[x.to_h.map { |k, v| [k, foo(v)] }]
+

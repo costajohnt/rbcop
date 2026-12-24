@@ -1,0 +1,9 @@
+==> offenses exit=1 97 <==
+000.rb:1:1: C: [Correctable] Style/HashTransformKeys: Prefer `transform_keys` over `to_h {...}`.
+
+==> autocorrect exit=0 95 <==
+000.rb:1:1: C: [Corrected] Style/HashTransformKeys: Prefer `transform_keys` over `to_h {...}`.
+
+==> corrected/000.rb 51 <==
+x.group_by { it.type }.transform_keys {|k| foo(k)}
+

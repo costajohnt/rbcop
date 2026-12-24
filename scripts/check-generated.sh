@@ -16,7 +16,7 @@
 # Not checked: the other platform's ruby_exceptions table; src/helpers/nil_methods.rs is written by hand.
 # usage: scripts/check-generated.sh
 # env: RUBOCOP as for every RuboCop script, and a `ruby` that loads the same pinned gems (on the CI
-#   host GEM_HOME=GEM_PATH=~/rubocop-1.92.2/gems, RBENV_VERSION=4.0.6, as ci-run.sh exports).
+#   host GEM_HOME=GEM_PATH=~/rubocop-1.93.0/gems, RBENV_VERSION=4.0.6, as ci-run.sh exports).
 set -eu
 . "$(dirname "$0")/rubocop.sh"
 root=$(cd "$(dirname "$0")/.." && pwd)

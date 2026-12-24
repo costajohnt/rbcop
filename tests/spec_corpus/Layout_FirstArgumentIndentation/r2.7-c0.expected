@@ -1,4 +1,4 @@
-==> offenses exit=1 2780 <==
+==> offenses exit=1 2907 <==
 000.rb:2:5: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
 001.rb:2:5: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
 002.rb:2:5: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
@@ -16,12 +16,13 @@
 016.rb:3:7: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
 019.rb:4:3: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line (not counting the comment).
 024.rb:2:25: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than `defaults.merge(`.
-025.rb:2:15: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
-027.rb:2:15: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
-028.rb:3:7: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
-029.rb:3:1: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
+025.rb:2:30: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than `defaults.merge(`.
+026.rb:2:15: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
+028.rb:2:15: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
+029.rb:3:7: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
+030.rb:3:1: C: [Correctable] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
 
-==> autocorrect exit=0 2822 <==
+==> autocorrect exit=0 2947 <==
 000.rb:2:5: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
 001.rb:2:5: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
 002.rb:2:5: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
@@ -39,10 +40,11 @@
 016.rb:3:7: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
 019.rb:4:3: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line (not counting the comment).
 024.rb:2:25: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than `defaults.merge(`.
-025.rb:2:15: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
-027.rb:2:15: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
-028.rb:3:7: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
-029.rb:3:1: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
+025.rb:2:30: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than `defaults.merge(`.
+026.rb:2:15: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
+028.rb:2:15: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
+029.rb:3:7: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
+030.rb:3:1: C: [Corrected] Layout/FirstArgumentIndentation: Indent the first argument one step more than the start of the previous line.
 
 ==> corrected/000.rb 26 <==
 run(
@@ -131,19 +133,23 @@ puts x.
 run(:foo, defaults.merge(
             bar: 3))
 
-==> corrected/025.rb 77 <==
+==> corrected/025.rb 57 <==
+foo&.run(:bar, defaults.merge(
+                 baz: 3))
+
+==> corrected/026.rb 77 <==
 run(:foo, Diagnostic.where(
   'limit >= 10',
             )
             .ids)
 
-==> corrected/027.rb 76 <==
+==> corrected/028.rb 76 <==
 run :foo, Diagnostic.where(
   'limit >= 10',
             )
             .ids
 
-==> corrected/028.rb 139 <==
+==> corrected/029.rb 139 <==
 sequences = CourseSequence
   .includes(
     course_sequence_memberships: {
@@ -152,7 +158,7 @@ sequences = CourseSequence
     )
   .joins(:courses)
 
-==> corrected/029.rb 41 <==
+==> corrected/030.rb 41 <==
 result = Foo
   .bar(
     x: 1

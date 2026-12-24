@@ -44,10 +44,7 @@ pub fn needs_escaping(s: &[u8]) -> bool {
 
 /// Util#to_string_literal.
 pub fn to_string_literal(s: &[u8]) -> String {
-    // Invalid UTF-8 falls to the single-quoted branch like Ruby (compatible_external_encoding_for?
-    // is false); RuboCop's message then shows the raw bytes as U+FFFD. Code written to a file must
-    // use `safe_string_literal` instead.
-    if needs_escaping(s) && std::str::from_utf8(s).is_ok() {
+    if needs_escaping(s) || std::str::from_utf8(s).is_err() {
         inspect(s)
     } else {
         let s = String::from_utf8_lossy(s);
@@ -55,36 +52,9 @@ pub fn to_string_literal(s: &[u8]) -> String {
     }
 }
 
-/// `to_string_literal` for code written back to a file. For an invalid-UTF-8 value RuboCop writes
-/// the raw bytes and then crashes re-parsing its own output; the escaped `inspect` form keeps the
-/// same value in a valid file instead of a lossy U+FFFD. Deliberate difference (docs/known-gaps.md).
+/// `to_string_literal`, which escapes invalid UTF-8 itself since RuboCop 1.93.
 pub fn safe_string_literal(s: &[u8]) -> String {
-    if std::str::from_utf8(s).is_err() { inspect(s) } else { to_string_literal(s) }
-}
-
-/// Util#trim_string_interpolation_escape_character: `\#{x}` -> `#{x}` (lazy up to the first `}`).
-pub fn trim_string_interpolation_escape_character(s: &str) -> String {
-    let mut out = String::new();
-    let mut rest = s;
-    while let Some(i) = rest.find("\\#{") {
-        let after = &rest[i + 3..];
-        // `.` does not match a newline.
-        match after.find('}').filter(|&j| !after[..j].contains('\n')) {
-            Some(j) => {
-                out.push_str(&rest[..i]);
-                out.push_str("#{");
-                out.push_str(&after[..j]);
-                out.push('}');
-                rest = &after[j + 1..];
-            }
-            None => {
-                out.push_str(&rest[..i + 1]);
-                rest = &rest[i + 1..];
-            }
-        }
-    }
-    out.push_str(rest);
-    out
+    to_string_literal(s)
 }
 
 /// PercentArray#invalid_percent_array_context?: an argument of an unparenthesized call that
@@ -126,14 +96,21 @@ pub fn bracketed_message(code: &str, what: &str) -> String {
     format!("Use {prefer} for an array of {what}.")
 }
 
+/// PercentArray#element_begin: Prism starts `#@foo#{x}` in `%I[]` at its last interpolation.
+fn element_begin(element: &Node) -> usize {
+    let start = range(element).0;
+    let first_part = element.as_interpolated_symbol_node().and_then(|s| s.parts().iter().next());
+    first_part.map_or(start, |p| start.min(range(&p).0))
+}
+
 /// PercentArray#build_bracketed_array_with_appropriate_whitespace.
 pub fn bracketed_with_whitespace(src: &Source, node: &ArrayNode, elements: &[String]) -> String {
     let els: Vec<Node> = node.elements().iter().collect();
     let text = src.text;
     let open_end = node.opening_loc().map_or(0, |l| l.end_offset());
     let close_start = node.closing_loc().map_or(0, |l| l.start_offset());
-    let leading = &text[open_end..range(&els[0]).0];
-    let between = if els.len() >= 2 { &text[range(&els[0]).1..range(&els[1]).0] } else { " " };
+    let leading = &text[open_end..element_begin(&els[0])];
+    let between = if els.len() >= 2 { &text[range(&els[0]).1..element_begin(&els[1])] } else { " " };
     let trailing = &text[range(els.last().unwrap()).1..close_start];
     format!("[{leading}{}{trailing}]", elements.join(&format!(",{between}")))
 }

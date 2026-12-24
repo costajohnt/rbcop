@@ -36,6 +36,9 @@ fn param_name<'pr>(node: &Node<'pr>) -> Option<&'pr [u8]> {
 /// One `add_block_argument` edit, computed up front.
 enum Edit {
     Insert(usize, usize, String),
+    /// `parenthesize_arguments` on a last argument that is a command call (from its selector to its
+    /// first argument, and its last argument), then an `Insert`.
+    Parenthesize((usize, usize), (usize, usize), (usize, usize), String),
     Replace(usize, usize, String),
     None,
 }
@@ -44,6 +47,11 @@ impl Edit {
     fn apply(&self, c: &mut Corrector) {
         match self {
             Edit::Insert(s, e, t) => c.insert_after(*s, *e, t),
+            Edit::Parenthesize(open, last, (s, e), t) => {
+                c.replace(open.0, open.1, "(");
+                c.insert_after(last.0, last.1, ")");
+                c.insert_after(*s, *e, t);
+            }
             Edit::Replace(s, e, t) => c.replace(*s, *e, t),
             Edit::None => {}
         }
@@ -99,7 +107,15 @@ fn insert_argument(text: &str, last: &Node, name: &str) -> Edit {
         e += 1;
     }
     let comma = if text[s..e].ends_with(',') { "" } else { "," };
-    Edit::Insert(s, e, format!("{comma} &{name}"))
+    let insertion = format!("{comma} &{name}");
+    if let Some(c) = helpers::node_types::plain_call(last)
+        && helpers::endless_method_body_help::command_call(last)
+        && let (Some(sel), args) = (c.message_loc(), send_args(&c))
+        && let (Some(first), Some(last)) = (args.first(), args.last())
+    {
+        return Edit::Parenthesize((sel.end_offset(), range(first).0), range(last), (s, e), insertion);
+    }
+    Edit::Insert(s, e, insertion)
 }
 
 /// build_new_arguments_for_zsuper: how a def argument is passed on (None: it is not).

@@ -1,4 +1,4 @@
-==> offenses exit=1 667 <==
+==> offenses exit=1 762 <==
 000.rb:1:4: C: [Correctable] Style/EachWithObject: Use `each_with_object` instead of `inject`.
 000.rb:3:4: C: [Correctable] Style/EachWithObject: Use `each_with_object` instead of `reduce`.
 001.rb:1:5: C: [Correctable] Style/EachWithObject: Use `each_with_object` instead of `inject`.
@@ -6,8 +6,9 @@
 003.rb:1:5: C: [Correctable] Style/EachWithObject: Use `each_with_object` instead of `reduce`.
 004.rb:1:11: C: [Correctable] Style/EachWithObject: Use `each_with_object` instead of `inject`.
 005.rb:1:11: C: [Correctable] Style/EachWithObject: Use `each_with_object` instead of `inject`.
+017.rb:1:7: C: [Correctable] Style/EachWithObject: Use `each_with_object` instead of `reduce`.
 
-==> autocorrect exit=0 653 <==
+==> autocorrect exit=0 746 <==
 000.rb:1:4: C: [Corrected] Style/EachWithObject: Use `each_with_object` instead of `inject`.
 000.rb:3:4: C: [Corrected] Style/EachWithObject: Use `each_with_object` instead of `reduce`.
 001.rb:1:5: C: [Corrected] Style/EachWithObject: Use `each_with_object` instead of `inject`.
@@ -15,6 +16,7 @@
 003.rb:1:5: C: [Corrected] Style/EachWithObject: Use `each_with_object` instead of `reduce`.
 004.rb:1:11: C: [Corrected] Style/EachWithObject: Use `each_with_object` instead of `inject`.
 005.rb:1:11: C: [Corrected] Style/EachWithObject: Use `each_with_object` instead of `inject`.
+017.rb:1:7: C: [Corrected] Style/EachWithObject: Use `each_with_object` instead of `reduce`.
 
 ==> corrected/000.rb 97 <==
 [].each_with_object({}) { |e, a|  }
@@ -46,5 +48,12 @@ end
 
 ==> corrected/005.rb 45 <==
 [1, 2, 3].each_with_object({}) do |i, h|
+end
+
+==> corrected/017.rb 115 <==
+items.each_with_object([]) do |item, acc|
+  next acc unless item
+
+  item.each { |entry| next [] unless entry }
 end
 

@@ -67,19 +67,76 @@ test {
     Heredoc text.
   SECOND
 
-==> 012.rb 24 <==
+==> 012.rb 54 <==
+test {
+  foo(<<~EOS).
+    Heredoc text.
+  EOS
+  bar }
+
+==> 013.rb 57 <==
+x = test {
+  foo(<<~EOS) } + bar
+    Heredoc text.
+  EOS
+
+==> 014.rb 51 <==
+test {
+  foo(<<~EOS) }.bar
+    Heredoc text.
+  EOS
+
+==> 015.rb 66 <==
+do_something(test {
+  foo(<<~EOS) }, bar)
+    Heredoc text.
+  EOS
+
+==> 016.rb 57 <==
+test {
+  foo(<<~EOS) } # comment
+    Heredoc text.
+  EOS
+
+==> 017.rb 67 <==
+x = test {
+  foo(<<~EOS) } + bar # comment
+    Heredoc text.
+  EOS
+
+==> 018.rb 54 <==
+test do
+  foo(<<~EOS) end.bar
+    Heredoc text.
+  EOS
+
+==> 019.rb 72 <==
+test {
+  do_something {
+    foo(<<~EOS) } }
+      Heredoc text.
+    EOS
+
+==> 020.rb 78 <==
+test do
+  do_something do
+    foo(<<~EOS) end end
+      Heredoc text.
+    EOS
+
+==> 021.rb 24 <==
 foo {
   { bar: :baz } }
 
-==> 013.rb 26 <==
+==> 022.rb 26 <==
 foo {
   bar(baz: :quux) }
 
-==> 014.rb 22 <==
+==> 023.rb 22 <==
 test {
   _1 }.bar.baz
 
-==> 015.rb 51 <==
+==> 024.rb 51 <==
 test {
   _1.push(<<~EOS) }
     Heredoc text.

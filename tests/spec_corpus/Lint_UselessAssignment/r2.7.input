@@ -178,15 +178,104 @@ foo = *bar
 ==> 026.rb 13 <==
 foo = [1, 2]
 
-==> 027.rb 10 <==
+==> 027.rb 36 <==
+do_something foo = if bar
+  baz
+end
+
+==> 028.rb 43 <==
+obj.do_something foo = until bar
+  baz
+end
+
+==> 029.rb 32 <==
+do_something foo = { bar: baz }
+
+==> 030.rb 43 <==
+do_something foo = { bar: baz }.merge(qux)
+
+==> 031.rb 26 <==
+do_something foo = / bar/
+
+==> 032.rb 26 <==
+do_something foo = /=bar/
+
+==> 033.rb 25 <==
+do_something foo = /bar/
+
+==> 034.rb 25 <==
+do_something foo = - bar
+
+==> 035.rb 24 <==
+do_something foo = -bar
+
+==> 036.rb 25 <==
+do_something foo = ..bar
+
+==> 037.rb 48 <==
+def some_method
+  return foo = { bar: baz }
+end
+
+==> 038.rb 56 <==
+def some_method
+  return foo = if bar
+    baz
+  end
+end
+
+==> 039.rb 23 <==
+do_something foo = bar
+
+==> 040.rb 41 <==
+do_something bar, foo = if baz
+  qux
+end
+
+==> 041.rb 37 <==
+do_something(foo = if bar
+  baz
+end)
+
+==> 042.rb 34 <==
+do_something foo = bar rescue baz
+
+==> 043.rb 35 <==
+do_something(foo = bar rescue baz)
+
+==> 044.rb 34 <==
+if foo = bar rescue baz
+  qux
+end
+
+==> 045.rb 21 <==
+foo = bar rescue baz
+
+==> 046.rb 34 <==
+if qux
+  foo = bar rescue baz
+end
+
+==> 047.rb 45 <==
+qux = foo = bar rescue baz
+do_something(qux)
+
+==> 048.rb 10 <==
 foo ||= 1
 
-==> 028.rb 24 <==
+==> 049.rb 30 <==
+do_something foo ||= 1 do
+end
+
+==> 050.rb 40 <==
+def some_method(arg = (foo ||= 1)); end
+
+==> 051.rb 24 <==
 def foo
   bar &&= 1
 end
 
-==> 029.rb 61 <==
+==> 052.rb 61 <==
 def some_method
   foo = 1
   bar = 2
@@ -194,21 +283,21 @@ def some_method
   puts bar
 end
 
-==> 030.rb 51 <==
+==> 053.rb 51 <==
 def some_method
   foo = 1
   puts foo
   foo = 3
 end
 
-==> 031.rb 51 <==
+==> 054.rb 51 <==
 def some_method
   foo = 1
   foo = 3
   puts foo
 end
 
-==> 032.rb 285 <==
+==> 055.rb 285 <==
 def const_name(node)
   const_names = []
   const_node = node
@@ -224,7 +313,7 @@ def const_name(node)
   const_names.reverse.join('::')
 end
 
-==> 033.rb 72 <==
+==> 056.rb 72 <==
 def some_method
   foo = 1
   puts foo
@@ -233,26 +322,176 @@ def some_method
   end
 end
 
-==> 034.rb 24 <==
+==> 057.rb 24 <==
 1.times do |i; foo|
 end
 
-==> 035.rb 34 <==
+==> 058.rb 34 <==
 1.times do |i; foo|
   foo = 2
 end
 
-==> 036.rb 27 <==
+==> 059.rb 27 <==
 do_something { foo += _1 }
 
-==> 037.rb 51 <==
+==> 060.rb 191 <==
+def m0(foo)
+  foo += bar baz
+end
+
+def m1(foo)
+  foo -= qux.quux baz
+end
+
+def m2(foo)
+  foo *= qux&.quux baz
+end
+
+def m3(foo)
+  foo += qux::quux baz
+end
+
+def m4(foo)
+  foo += bar baz, qux
+end
+
+==> 061.rb 71 <==
+def m0(foo)
+  foo += yield bar
+end
+
+def m1(foo)
+  foo *= super bar
+end
+
+==> 062.rb 376 <==
+def m0(foo)
+  foo *= bar + baz
+end
+
+def m1(foo)
+  foo <<= bar << baz
+end
+
+def m2(foo)
+  foo += bar == baz
+end
+
+def m3(foo)
+  foo += bar && baz
+end
+
+def m4(foo)
+  foo += bar ? baz : qux
+end
+
+def m5(foo)
+  foo += bar..baz
+end
+
+def m6(foo)
+  foo += bar rescue baz
+end
+
+def m7(foo)
+  foo += not(bar)
+end
+
+def m8(foo)
+  foo += defined? bar
+end
+
+def m9(foo)
+  foo += bar =~ baz
+end
+
+==> 063.rb 156 <==
+def m0(foo)
+  foo += @bar = baz
+end
+
+def m1(foo)
+  foo += bar.baz = qux
+end
+
+def m2(foo)
+  foo += bar[baz] = qux
+end
+
+def m3(foo)
+  foo += @bar ||= baz
+end
+
+==> 064.rb 50 <==
+def some_method(foo, bar)
+  foo *= bar += baz
+end
+
+==> 065.rb 487 <==
+def m0(foo)
+  foo += bar
+end
+
+def m2(foo)
+  foo += bar(baz)
+end
+
+def m4(foo)
+  foo += bar[baz]
+end
+
+def m5(foo)
+  foo += -bar
+end
+
+def m6(foo)
+  foo += !bar
+end
+
+def m7(foo)
+  foo += bar { baz }
+end
+
+def m8(foo)
+  foo += -> { bar }
+end
+
+def m9(foo)
+  foo += [bar, baz]
+end
+
+def m10(foo)
+  foo += { bar: baz }
+end
+
+def m11(foo)
+  foo += (bar + baz)
+end
+
+def m12(foo)
+  foo += Bar::Baz
+end
+
+def m13(foo)
+  foo += yield
+end
+
+def m14(foo)
+  foo += super
+end
+
+def m15(foo)
+  foo += /bar/
+end
+
+==> 066.rb 51 <==
 def some_method
   while true
     foo = 1
   end
 end
 
-==> 038.rb 108 <==
+==> 067.rb 108 <==
 def some_method
   total = 0
   foo = 0
@@ -265,7 +504,7 @@ def some_method
   total
 end
 
-==> 039.rb 104 <==
+==> 068.rb 104 <==
 def some_method
   total = 0
   foo = 0
@@ -278,7 +517,7 @@ def some_method
   total
 end
 
-==> 040.rb 85 <==
+==> 069.rb 85 <==
 def some_method
   obj = {}
 
@@ -287,7 +526,7 @@ def some_method
   end
 end
 
-==> 041.rb 77 <==
+==> 070.rb 77 <==
 def some_method
   foo = 1
   foo = 2
@@ -297,7 +536,7 @@ def some_method
   }
 end
 
-==> 042.rb 64 <==
+==> 071.rb 64 <==
 def some_method
   foo = 1
   foo = 2
@@ -306,41 +545,41 @@ def some_method
   }
 end
 
-==> 043.rb 49 <==
+==> 072.rb 49 <==
 prev = nil
 [1, 2, 3].each { |item| prev = item }
 
-==> 044.rb 54 <==
+==> 073.rb 54 <==
 value = nil
 callback = -> { value = 1 }
 callback.call
 
-==> 045.rb 40 <==
+==> 074.rb 40 <==
 prev = nil
 [1, 2, 3].each { prev = _1 }
 
-==> 046.rb 72 <==
+==> 075.rb 72 <==
 found = false
 items.each { |item| found = true if item.ok? }
 puts found
 
-==> 047.rb 84 <==
+==> 076.rb 84 <==
 value = nil
 writer = -> { value = 1 }
 reader = -> { value }
 writer.call
 reader.call
 
-==> 048.rb 38 <==
+==> 077.rb 38 <==
 value = nil
 foo { value = 1 }
 binding
 
-==> 049.rb 51 <==
+==> 078.rb 51 <==
 _prev = nil
 [1, 2, 3].each { |item| _prev = item }
 
-==> 050.rb 103 <==
+==> 079.rb 103 <==
 def some_method
   if baz
     foo = 1
@@ -354,7 +593,7 @@ def some_method
   foo
 end
 
-==> 051.rb 114 <==
+==> 080.rb 114 <==
 def some_method
   case baz
   when 1
@@ -369,7 +608,7 @@ def some_method
   foo
 end
 
-==> 052.rb 140 <==
+==> 081.rb 140 <==
 def some_method
   changed = false
 
@@ -384,7 +623,7 @@ def some_method
   puts changed
 end
 
-==> 053.rb 215 <==
+==> 082.rb 215 <==
 def some_method
   changed = false
 
@@ -404,7 +643,7 @@ def some_method
   puts changed
 end
 
-==> 054.rb 106 <==
+==> 083.rb 106 <==
 def some_method
   total = 0
   foo = 0
@@ -417,7 +656,7 @@ def some_method
   total
 end
 
-==> 055.rb 76 <==
+==> 084.rb 76 <==
 while true
   def some_method
     foo = 1
@@ -426,7 +665,7 @@ while true
   end
 end
 
-==> 056.rb 76 <==
+==> 085.rb 76 <==
 foo = 1
 
 while foo < 100
@@ -436,14 +675,14 @@ while foo < 100
   end
 end
 
-==> 057.rb 54 <==
+==> 086.rb 54 <==
 def some_method(flag)
   if flag
     foo = 1
   end
 end
 
-==> 058.rb 73 <==
+==> 087.rb 73 <==
 def some_method(flag)
   if flag
     foo = 1
@@ -453,7 +692,7 @@ def some_method(flag)
   foo
 end
 
-==> 059.rb 72 <==
+==> 088.rb 72 <==
 def some_method(flag)
   foo = 1
 
@@ -464,7 +703,7 @@ def some_method(flag)
   foo
 end
 
-==> 060.rb 100 <==
+==> 089.rb 100 <==
 def while(param)
   ret = 1
 
@@ -476,7 +715,7 @@ def while(param)
   ret
 end
 
-==> 061.rb 110 <==
+==> 090.rb 110 <==
 def post_while(param)
   ret = 1
 
@@ -488,7 +727,7 @@ def post_while(param)
   ret
 end
 
-==> 062.rb 100 <==
+==> 091.rb 100 <==
 def until(param)
   ret = 1
 
@@ -500,7 +739,7 @@ def until(param)
   ret
 end
 
-==> 063.rb 111 <==
+==> 092.rb 111 <==
 def post_until(param)
   ret = 1
 
@@ -512,7 +751,7 @@ def post_until(param)
   ret
 end
 
-==> 064.rb 100 <==
+==> 093.rb 100 <==
 def for(param)
   ret = 1
 
@@ -524,7 +763,7 @@ def for(param)
   ret
 end
 
-==> 065.rb 80 <==
+==> 094.rb 80 <==
 def some_method(flag)
   if flag
     foo = 2
@@ -535,7 +774,7 @@ def some_method(flag)
   foo
 end
 
-==> 066.rb 78 <==
+==> 095.rb 78 <==
 def some_method(flag)
   foo = 1
 
@@ -545,7 +784,7 @@ def some_method(flag)
   end
 end
 
-==> 067.rb 86 <==
+==> 096.rb 86 <==
 def some_method(flag)
   if flag
     foo = 2
@@ -555,7 +794,7 @@ def some_method(flag)
   end
 end
 
-==> 068.rb 98 <==
+==> 097.rb 98 <==
 def some_method(flag)
   foo = 1
 
@@ -567,14 +806,14 @@ def some_method(flag)
   end
 end
 
-==> 069.rb 38 <==
+==> 098.rb 38 <==
 if flag
   foo = 1
 else
   puts foo
 end
 
-==> 070.rb 118 <==
+==> 099.rb 118 <==
 def some_method(flag_a, flag_b)
   foo = 1
 
@@ -586,7 +825,7 @@ def some_method(flag_a, flag_b)
   end
 end
 
-==> 071.rb 145 <==
+==> 100.rb 145 <==
 def some_method(flag_a, flag_b)
   foo = 1
 
@@ -601,7 +840,7 @@ def some_method(flag_a, flag_b)
   end
 end
 
-==> 072.rb 98 <==
+==> 101.rb 98 <==
 def some_method(flag_a, flag_b)
   if flag_a
     foo = 1
@@ -612,197 +851,197 @@ def some_method(flag_a, flag_b)
   end
 end
 
-==> 073.rb 58 <==
+==> 102.rb 58 <==
 def some_method(flag)
   foo = 1 unless foo
   puts foo
 end
 
-==> 074.rb 47 <==
+==> 103.rb 47 <==
 def some_method(flag)
   foo = 1 unless foo
 end
 
-==> 075.rb 84 <==
+==> 104.rb 84 <==
 def some_method
   (foo = do_something_returns_object_or_nil) && (foo = 1)
   foo
 end
 
-==> 076.rb 97 <==
+==> 105.rb 97 <==
 def some_method
   foo = 1
   (foo = do_something_returns_object_or_nil) && do_something
   foo
 end
 
-==> 077.rb 84 <==
+==> 106.rb 84 <==
 def some_method
   foo = 1
   do_something_returns_object_or_nil && foo = 2
   foo
 end
 
-==> 078.rb 68 <==
+==> 107.rb 68 <==
 def some_method(bar)
   foo = 1
   bar &&= (foo = 2)
   [foo, bar]
 end
 
-==> 079.rb 68 <==
+==> 108.rb 68 <==
 def some_method(bar)
   foo = 1
   bar ||= (foo = 2)
   [foo, bar]
 end
 
-==> 080.rb 67 <==
+==> 109.rb 67 <==
 def some_method(bar)
   foo = 1
   bar += (foo = 2)
   [foo, bar]
 end
 
-==> 081.rb 76 <==
+==> 110.rb 76 <==
 def some_method
   foo = [1, 2]
   foo = foo.map { |i| i + 1 }
   puts foo
 end
 
-==> 082.rb 41 <==
+==> 111.rb 41 <==
 foo = [1, 2]
 foo = foo.map { |i| i + 1 }
 
-==> 083.rb 47 <==
+==> 112.rb 47 <==
 def some_method
   foo = 1
   foo += 1
   foo
 end
 
-==> 084.rb 81 <==
+==> 113.rb 81 <==
 def some_method
   foo = do_something_returns_object_or_nil
   foo ||= 1
   foo
 end
 
-==> 085.rb 53 <==
+==> 114.rb 53 <==
 def some_method
   foo = 1
   foo += foo = 2
   foo
 end
 
-==> 086.rb 38 <==
+==> 115.rb 38 <==
 def some_method
   foo ||= 1
   foo
 end
 
-==> 087.rb 75 <==
+==> 116.rb 75 <==
 def some_method
   foo = do_something_returns_object_or_nil
   foo ||= 1
 end
 
-==> 088.rb 95 <==
+==> 117.rb 95 <==
 def some_method
   foo = do_something_returns_object_or_nil
   foo ||= 1
   some_return_value
 end
 
-==> 089.rb 57 <==
+==> 118.rb 57 <==
 def some_method
   foo, bar = do_something
   puts foo
 end
 
-==> 090.rb 50 <==
+==> 119.rb 50 <==
 def some_method
   a, b = func(c = 3)
   [a, b]
 end
 
-==> 091.rb 53 <==
+==> 120.rb 53 <==
 def some_method
   a, b = func(c = 3)
   [a, b, c]
 end
 
-==> 092.rb 47 <==
+==> 121.rb 47 <==
 def some_method
   foo = bar = do_something
 end
 
-==> 093.rb 47 <==
+==> 122.rb 47 <==
 def some_method
   foo = foo = do_something
 end
 
-==> 094.rb 48 <==
+==> 123.rb 48 <==
 def some_method
   foo = -bar = do_something
 end
 
-==> 095.rb 39 <==
+==> 124.rb 39 <==
 def some_method
   foo = 1, bar = 2
 end
 
-==> 096.rb 77 <==
+==> 125.rb 77 <==
 def some_method
   foo = 1
   foo, bar = do_something(foo)
   puts foo, bar
 end
 
-==> 097.rb 69 <==
+==> 126.rb 69 <==
 def some_method
   foo, (bar, baz) = do_something
   puts foo, bar
 end
 
-==> 098.rb 81 <==
+==> 127.rb 81 <==
 def some_method
   foo, (bar, (baz, qux)) = do_something
   puts foo, bar, baz
 end
 
-==> 099.rb 70 <==
+==> 128.rb 70 <==
 def some_method
   (foo, bar), *baz = do_something
   puts foo, bar
 end
 
-==> 100.rb 70 <==
+==> 129.rb 70 <==
 def some_method
   foo, (*bar, baz) = do_something
   puts foo, baz
 end
 
-==> 101.rb 58 <==
+==> 130.rb 58 <==
 def some_method
   foo, *bar = do_something
   puts foo
 end
 
-==> 102.rb 51 <==
+==> 131.rb 51 <==
 begin
   a = (a || 0) + 1
   puts a
 end while a <= 2
 
-==> 103.rb 50 <==
+==> 132.rb 50 <==
 begin
   a = (a || 0) + 1
   puts a
 end until a > 2
 
-==> 104.rb 59 <==
+==> 133.rb 59 <==
 begin
   do_something
   foo = true
@@ -810,7 +1049,7 @@ rescue
   do_anything
 end
 
-==> 105.rb 163 <==
+==> 134.rb 163 <==
 begin
   do_something
   foo = :in_begin
@@ -824,7 +1063,7 @@ end
 
 puts foo
 
-==> 106.rb 159 <==
+==> 135.rb 159 <==
 begin
   status = :initial
   connect_sometimes_fails!
@@ -837,7 +1076,7 @@ end
 
 puts status
 
-==> 107.rb 145 <==
+==> 136.rb 145 <==
 begin
   status = :initial
   connect_sometimes_fails!
@@ -848,7 +1087,7 @@ rescue
   puts status
 end
 
-==> 108.rb 145 <==
+==> 137.rb 145 <==
 begin
   status = :initial
   connect_sometimes_fails!
@@ -859,7 +1098,7 @@ ensure
   puts status
 end
 
-==> 109.rb 249 <==
+==> 138.rb 249 <==
 def some_method(items)
   step = :load
   begin
@@ -874,7 +1113,7 @@ def some_method(items)
   end
 end
 
-==> 110.rb 249 <==
+==> 139.rb 249 <==
 def some_method(items, flag)
   step = :load
   begin
@@ -891,7 +1130,7 @@ def some_method(items, flag)
   end
 end
 
-==> 111.rb 251 <==
+==> 140.rb 251 <==
 def some_method(flag)
   status = :initial
   begin
@@ -909,7 +1148,7 @@ def some_method(flag)
   end
 end
 
-==> 112.rb 214 <==
+==> 141.rb 214 <==
 def some_method(flag)
   status = :initial
   begin
@@ -925,7 +1164,7 @@ def some_method(flag)
   puts status
 end
 
-==> 113.rb 184 <==
+==> 142.rb 184 <==
 def some_method(flag)
   status = :initial
   begin
@@ -939,7 +1178,7 @@ def some_method(flag)
   end
 end
 
-==> 114.rb 195 <==
+==> 143.rb 195 <==
 def some_method(flag)
   begin
     if flag
@@ -953,7 +1192,7 @@ def some_method(flag)
   end
 end
 
-==> 115.rb 264 <==
+==> 144.rb 264 <==
 def some_method(items, flag)
   begin
     items.each do
@@ -970,7 +1209,7 @@ def some_method(items, flag)
   end
 end
 
-==> 116.rb 81 <==
+==> 145.rb 81 <==
 foo = false
 
 begin
@@ -982,7 +1221,7 @@ end
 
 puts foo
 
-==> 117.rb 102 <==
+==> 146.rb 102 <==
 foo = false
 
 begin
@@ -996,7 +1235,7 @@ end
 
 puts foo
 
-==> 118.rb 89 <==
+==> 147.rb 89 <==
 begin
   do_something
 rescue
@@ -1008,7 +1247,7 @@ end
 
 puts foo
 
-==> 119.rb 92 <==
+==> 148.rb 92 <==
 retried = false
 
 begin
@@ -1019,7 +1258,7 @@ rescue
   retry
 end
 
-==> 120.rb 90 <==
+==> 149.rb 90 <==
 retry_count = 0
 
 begin
@@ -1029,7 +1268,7 @@ rescue
   retry
 end
 
-==> 121.rb 189 <==
+==> 150.rb 189 <==
 begin
   do_something
   foo = :in_begin
@@ -1045,7 +1284,7 @@ end
 
 puts foo
 
-==> 122.rb 90 <==
+==> 151.rb 90 <==
 begin
   do_something
 rescue FirstError => error
@@ -1053,67 +1292,99 @@ rescue SecondError
   p error # => nil
 end
 
-==> 123.rb 41 <==
+==> 152.rb 41 <==
 begin
   do_something
 rescue => error
 end
 
-==> 124.rb 43 <==
+==> 153.rb 43 <==
 def some_method(foo)
   foo = 1
   super
 end
 
-==> 125.rb 43 <==
+==> 154.rb 43 <==
 def some_method(bar)
   foo = 1
   super
 end
 
-==> 126.rb 53 <==
+==> 155.rb 53 <==
 def some_method(foo, bar)
   foo = 1
   super(bar)
 end
 
-==> 127.rb 22 <==
+==> 156.rb 22 <==
 /(?<foo>w+)/ =~ 'FOO'
 
-==> 128.rb 45 <==
+==> 157.rb 45 <==
 def some_method
   /(?<foo>\w+)/ =~ 'FOO'
 end
 
-==> 129.rb 76 <==
+==> 158.rb 76 <==
 def some_method
   /(?<foo>w+)(?<bar> +)/ =~ 'FOO'
   puts foo
   puts bar
 end
 
-==> 130.rb 75 <==
+==> 159.rb 68 <==
+def some_method(str)
+  /(?<Indent> *)\w+\n\g<Indent>\w+/ =~ str
+end
+
+==> 160.rb 50 <==
+def some_method(str)
+  /(?<Été>\d+)/ =~ str
+end
+
+==> 161.rb 50 <==
+def some_method(str)
+  /(?<class>\w+)/ =~ str
+end
+
+==> 162.rb 75 <==
+def some_method(str)
+  /(?<Year>\d+)-(?<month>\d+)/ =~ str
+  $~[:Year]
+end
+
+==> 163.rb 60 <==
+def some_method(str)
+  /(?<année>\d+)/ =~ str
+  année
+end
+
+==> 164.rb 51 <==
+def some_method(str)
+  /(?<année>\d+)/ =~ str
+end
+
+==> 165.rb 75 <==
 def some_method
   foo = 'some string'
   /(?<foo>w+)/ =~ foo
   puts foo
 end
 
-==> 131.rb 67 <==
+==> 166.rb 67 <==
 def some_method
   foo in { bar: bar }
   baz { bar -= 1 }
   foo
 end
 
-==> 132.rb 67 <==
+==> 167.rb 67 <==
 def some_method
   foo in { bar: bar }
   baz { qux -= 1 }
   foo
 end
 
-==> 133.rb 57 <==
+==> 168.rb 57 <==
 def some_method
   begin
     foo = 1
@@ -1121,7 +1392,7 @@ def some_method
   puts foo
 end
 
-==> 134.rb 68 <==
+==> 169.rb 68 <==
 def some_method
   foo = 1
   1.times do |foo|
@@ -1129,85 +1400,85 @@ def some_method
   end
 end
 
-==> 135.rb 52 <==
+==> 170.rb 52 <==
 def some_method
   _foo = 1
   bar = 2
   puts bar
 end
 
-==> 136.rb 25 <==
+==> 171.rb 25 <==
 def some_method(arg)
 end
 
-==> 137.rb 31 <==
+==> 172.rb 31 <==
 def some_method(arg = nil)
 end
 
-==> 138.rb 28 <==
+==> 173.rb 28 <==
 def some_method(&block)
 end
 
-==> 139.rb 27 <==
+==> 174.rb 27 <==
 def some_method(*args)
 end
 
-==> 140.rb 33 <==
+==> 175.rb 33 <==
 def some_method(name: value)
 end
 
-==> 141.rb 68 <==
+==> 176.rb 68 <==
 def some_method(name: value, **rest_keywords)
   p rest_keywords
 end
 
-==> 142.rb 50 <==
+==> 177.rb 50 <==
 def some_method(name: value, **rest_keywords)
 end
 
-==> 143.rb 37 <==
+==> 178.rb 37 <==
 def some_method(name: value, **)
 end
 
-==> 144.rb 19 <==
+==> 179.rb 19 <==
 1.times do |i|
 end
 
-==> 145.rb 8 <==
+==> 180.rb 8 <==
 foo = 1
 
-==> 146.rb 37 <==
+==> 181.rb 37 <==
 some_method(foo = 1) do
 end
 puts foo
 
-==> 147.rb 28 <==
+==> 182.rb 28 <==
 some_method(foo = 1) do
 end
 
-==> 148.rb 53 <==
+==> 183.rb 53 <==
 pattern = '*.rb'
 Dir.glob(pattern).map do |path|
 end
 
-==> 149.rb 49 <==
+==> 184.rb 49 <==
 foo = do_something {
   bar = do_something_else
 }
 
-==> 150.rb 37 <==
+==> 185.rb 37 <==
 var = 42
 
 do_something { _1 == var }
 
-==> 151.rb 58 <==
+==> 186.rb 58 <==
 var = nil
 
 do_something { var = _1 }
 
 something_else(var)
 
-==> 152.rb 72 <==
+==> 187.rb 72 <==
 def foo
   if bar
     foo = 1
@@ -1217,14 +1488,14 @@ def foo
   foo.bar.baz
 end
 
-==> 153.rb 75 <==
+==> 188.rb 75 <==
 def some_method
   enviromnent = {}
   another_symbol
   puts environment
 end
 
-==> 154.rb 95 <==
+==> 189.rb 95 <==
 def some_method
   environment = nil
   another_symbol
@@ -1232,28 +1503,28 @@ def some_method
   puts environment
 end
 
-==> 155.rb 72 <==
+==> 190.rb 72 <==
 def some_method
   enviromnent = {}
   another_symbol
   puts envelope
 end
 
-==> 156.rb 80 <==
+==> 191.rb 80 <==
 def some_method
   enviromnent = {}
   another_symbol
   puts self.environment
 end
 
-==> 157.rb 78 <==
+==> 192.rb 78 <==
 def some_method
   enviromnent = {}
   another_symbol
   puts environment(1)
 end
 
-==> 158.rb 98 <==
+==> 193.rb 98 <==
 class SomeClass
   enviromnent = {}
 
@@ -1262,7 +1533,7 @@ class SomeClass
   end
 end
 
-==> 159.rb 67 <==
+==> 194.rb 67 <==
 case '0'
 in String
   res = 1
@@ -1272,14 +1543,14 @@ end
 
 do_something(res)
 
-==> 160.rb 38 <==
+==> 195.rb 38 <==
 while
   foo = 1
   foo = 1
   p foo
 end
 
-==> 161.rb 50 <==
+==> 196.rb 50 <==
 while
   (
     foo = 1
@@ -1288,7 +1559,7 @@ while
   p foo
 end
 
-==> 162.rb 59 <==
+==> 197.rb 59 <==
 while
   if cond
     var += 1
@@ -1297,7 +1568,7 @@ while
   end
 end
 
-==> 163.rb 101 <==
+==> 198.rb 101 <==
 var = false
 while loop_cond
   if var
@@ -1309,7 +1580,7 @@ while loop_cond
   end
 end
 
-==> 164.rb 243 <==
+==> 199.rb 243 <==
 def parse_options
   index = -1
   while loop_cond
@@ -1329,7 +1600,7 @@ def parse_options
   end
 end
 
-==> 165.rb 78 <==
+==> 200.rb 78 <==
 def testing
 rescue Foo
   attempts += 1
@@ -1338,7 +1609,7 @@ rescue Bar
   attempts += 1
 end
 
-==> 166.rb 75 <==
+==> 201.rb 75 <==
 while
   case
   when fizz then foo += 1
@@ -1346,7 +1617,7 @@ while
   end
 end
 
-==> 167.rb 76 <==
+==> 202.rb 76 <==
 while
   case expr
   in fizz then foo += 1
@@ -1354,7 +1625,7 @@ while
   end
 end
 
-==> 168.rb 104 <==
+==> 203.rb 104 <==
 keep_going = true
 while keep_going
   keep_going = false
@@ -1363,7 +1634,7 @@ while keep_going
   end
 end
 
-==> 169.rb 109 <==
+==> 204.rb 109 <==
 try = 0
 while try < max_tries
   try += 1
@@ -1373,7 +1644,7 @@ end
 
 raise(CombinationPoolExhaustedError)
 
-==> 170.rb 130 <==
+==> 205.rb 130 <==
 def foo
   keep_going = true
   while keep_going
@@ -1384,7 +1655,7 @@ def foo
   end
 end
 
-==> 171.rb 144 <==
+==> 206.rb 144 <==
 def generate_pin
   try = 0
   while try < max_tries
@@ -1396,7 +1667,7 @@ def generate_pin
   raise(CombinationPoolExhaustedError)
 end
 
-==> 172.rb 61 <==
+==> 207.rb 61 <==
 x = 0
 while x < 10
   def helper

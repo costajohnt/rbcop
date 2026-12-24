@@ -55,17 +55,66 @@ fn masgn_or_block(node: &Node) -> bool {
     each_branch(node, &mut |b| b.single().is_some_and(|n| n.as_multi_write_node().is_some() || is_block(&n)))
 }
 
-/// require_argument_parentheses?: a call (not an arithmetic operation, `[]` or `[]=`) with
-/// unparenthesized arguments.
+/// require_argument_parentheses?: a call (not an arithmetic operation, a setter, `[]` or `[]=`)
+/// with unparenthesized arguments.
 fn require_argument_parentheses(n: &Node) -> bool {
-    let Some(c) = n.as_call_node() else { return false };
-    if c.block().is_some_and(|b| b.as_block_node().is_some()) {
-        return false;
-    }
-    let name = method_name(&c);
-    let has_args = c.arguments().is_some() || c.block().is_some();
+    n.as_call_node().is_some_and(|c| c.block().is_none_or(|b| b.as_block_node().is_none()) && unparenthesized_arguments(&c))
+}
+
+/// `require_argument_parentheses?` on the send of a call that may have a block.
+fn unparenthesized_arguments(c: &ruby_prism::CallNode) -> bool {
     let parens = c.opening_loc().is_some_and(|o| o.as_slice() == b"(");
-    !matches!(name, "+" | "-" | "*" | "/" | "%" | "**" | "[]" | "[]=") && !parens && has_args
+    !matches!(method_name(c), "+" | "-" | "*" | "/" | "%" | "**" | "[]" | "[]=")
+        && c.equal_loc().is_none()
+        && !parens
+        && !send_args(c).is_empty()
+}
+
+/// command_assignment?: an assignment whose value is a command call or an unbracketed array.
+fn command_assignment(n: &Node) -> bool {
+    let value = match n.as_call_node() {
+        Some(c) => c.equal_loc().and_then(|_| send_args(&c).pop()),
+        None => assignment_parts(n).map(|(_, v)| v),
+    };
+    let Some(mut value) = value else { return false };
+    if value.as_array_node().is_some_and(|a| a.opening_loc().is_none()) {
+        return true;
+    }
+    if let Some(r) = value.as_rescue_modifier_node() {
+        value = r.expression();
+    }
+    command_value(&value)
+}
+
+/// command_value?: the send of a block call is checked.
+fn command_value(n: &Node) -> bool {
+    if command_assignment(n) {
+        return true;
+    }
+    match n.as_call_node() {
+        Some(c) => {
+            let binary = helpers::node_types::is_binary_operation(&c) && c.call_operator_loc().is_none();
+            !binary && unparenthesized_arguments(&c)
+        }
+        None => n.as_defined_node().is_none() && keyword_command(n),
+    }
+}
+
+/// keyword_command?: `yield`, `super` or `defined?` with unparenthesized arguments.
+fn keyword_command(n: &Node) -> bool {
+    match n {
+        Node::YieldNode { .. } => {
+            let y = n.as_yield_node().unwrap();
+            y.arguments().is_some() && y.rparen_loc().is_none()
+        }
+        Node::SuperNode { .. } => {
+            let s = n.as_super_node().unwrap();
+            let args = s.arguments().is_some() || s.block().is_some_and(|b| b.as_block_argument_node().is_some());
+            args && s.rparen_loc().is_none()
+        }
+        Node::DefinedNode { .. } => n.as_defined_node().unwrap().rparen_loc().is_none(),
+        _ => false,
+    }
 }
 
 /// build_expression; None where RuboCop would raise (no selector).
@@ -117,19 +166,7 @@ fn lower_precedence_than_ternary(n: &Node) -> bool {
         let r = n.as_call_node().unwrap().receiver().unwrap();
         return require_argument_parentheses(&r) || lower_precedence_than_ternary(&r);
     }
-    match n {
-        Node::YieldNode { .. } => {
-            let y = n.as_yield_node().unwrap();
-            y.arguments().is_some() && y.rparen_loc().is_none()
-        }
-        Node::SuperNode { .. } => {
-            let s = n.as_super_node().unwrap();
-            let args = s.arguments().is_some() || s.block().is_some_and(|b| b.as_block_argument_node().is_some());
-            args && s.rparen_loc().is_none()
-        }
-        Node::DefinedNode { .. } => n.as_defined_node().unwrap().rparen_loc().is_none(),
-        _ => false,
-    }
+    command_assignment(n) || keyword_command(n)
 }
 
 fn ternary_operand(src: &Source, n: &Node) -> Option<String> {

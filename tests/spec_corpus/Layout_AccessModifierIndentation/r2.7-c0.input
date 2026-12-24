@@ -167,6 +167,24 @@ end
 class A; private; def foo; end; end
 
 ==> 020.rb 47 <==
+x = class Foo
+  private
+      def bar; end
+end
+
+==> 021.rb 51 <==
+x = class Foo
+      private
+      def bar; end
+end
+
+==> 022.rb 46 <==
+x = Class.new do
+  private
+  def bar; end
+end
+
+==> 023.rb 47 <==
 class Test
 
     private

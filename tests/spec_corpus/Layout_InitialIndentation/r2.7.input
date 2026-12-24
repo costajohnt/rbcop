@@ -25,3 +25,6 @@ end
 # comment
 x = 1
 
+==> 006.rb 14 <==
+'#foo' if bar
+

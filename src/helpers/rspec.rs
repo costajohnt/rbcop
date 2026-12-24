@@ -556,6 +556,62 @@ pub fn docstring_inert(node: &Node) -> bool {
     })
 }
 
+/// The source of the interpolated code (`#{...}`, `#@x`) of a string literal's parts, in order.
+fn embedded_code<'a>(node: &Node, text: &'a str) -> Vec<&'a str> {
+    let Some(i) = node.as_interpolated_string_node() else { return Vec::new() };
+    let code = i.parts().iter().filter(|p| p.as_string_node().is_none()).map(|p| node_range(&p));
+    code.map(|(s, e)| &text[s..e]).collect()
+}
+
+/// Whether a heredoc is opened on a line of `range`: its body starts at a line break that replacing
+/// a literal of several lines (`'a' \` / `'b'`) may remove or add.
+pub fn heredoc_opened_on_lines(cx: &Cx, (start, end): (usize, usize)) -> bool {
+    let (first, last) = (cx.src.line_of(start), cx.src.line_of(end));
+    let opener = |t: &crate::source::Token| t.kind == ruby_prism_sys::PM_TOKEN_HEREDOC_START;
+    cx.src.tokens().iter().any(|t| opener(t) && (first..=last).contains(&cx.src.line_of(t.start)))
+}
+
+/// Whether replacing `replaced`, which holds `original`, with `new` leaves every heredoc body in
+/// place: it starts at the line break after its opener, so where one is opened neither may span lines.
+pub fn keeps_heredocs(cx: &Cx, original: &Node, replaced: (usize, usize), new: &str) -> bool {
+    let one_line = !cx.src.slice(replaced.0, replaced.1).contains('\n') && !new.contains('\n');
+    !is_heredoc(original) && (one_line || !heredoc_opened_on_lines(cx, replaced))
+}
+
+/// Whether `open` + `content` + `close`, parsed alone, is one string literal with these delimiters
+/// and the interpolated code of `original`: text written back into it has not become code. See also
+/// `keeps_heredocs`.
+pub fn same_string_literal(cx: &Cx, original: &Node, open: &str, content: &str, close: &str) -> bool {
+    let literal = format!("{open}{content}{close}");
+    let mut buf = Vec::new();
+    let parsed = helpers::reparsed_equivalence::parse_clean(&literal, &mut buf, cx.src.version, cx.src.legacy());
+    let Some(result) = parsed else { return false };
+    let root = result.node();
+    let statements: Vec<Node> = root.as_program_node().unwrap().statements().body().iter().collect();
+    let [node] = &statements[..] else { return false };
+    let delimiters = match node {
+        Node::StringNode { .. } => {
+            let s = node.as_string_node().unwrap();
+            s.opening_loc().zip(s.closing_loc())
+        }
+        Node::InterpolatedStringNode { .. } => {
+            let s = node.as_interpolated_string_node().unwrap();
+            s.opening_loc().zip(s.closing_loc())
+        }
+        _ => None,
+    };
+    delimiters.is_some_and(|(o, c)| o.as_slice() == open.as_bytes() && c.as_slice() == close.as_bytes())
+        && node_range(node) == (0, literal.len())
+        && embedded_code(node, &literal) == embedded_code(original, cx.src.text)
+}
+
+/// `same_string_literal` for a literal written with one-character quotes from the text of `original`.
+pub fn is_quoted_string(cx: &Cx, original: &Node, literal: &str) -> bool {
+    let (open, rest) = literal.split_at(1);
+    let (content, close) = rest.split_at(rest.len() - 1);
+    same_string_literal(cx, original, open, content, close)
+}
+
 /// A parser `dstr` whose first child is a `str` or `dstr`, or has a `sym` in it
 /// (`(dstr ({str dstr `sym} ...) ...)`).
 pub fn dstr_first_is_str(node: &Node) -> bool {
@@ -788,19 +844,9 @@ pub fn skip_or_pending_inside_block(node: &Node) -> bool {
 /// A structural key of an optional node (rubocop-ast nodes compare by type and children): its parser
 /// s-expression, `nil` for none.
 pub fn skey(src: &crate::source::Source, node: Option<&Node>) -> String {
-    match node {
-        None => "nil".to_string(),
-        // a body of several statements is a parser `begin`
-        Some(n) if n.as_statements_node().is_some() => {
-            let kids: Vec<Node> = n.as_statements_node().unwrap().body().iter().collect();
-            match kids.len() {
-                0 => "nil".to_string(),
-                1 => skey(src, kids.first()),
-                _ => format!("(begin {})", skeys(src, &kids)),
-            }
-        }
-        Some(n) => helpers::parser_sexp::sexp(n, src).unwrap_or_else(|| format!("?{}", node_text(n))),
-    }
+    node.map_or("nil".to_string(), |n| {
+        helpers::parser_sexp::sexp(n, src).unwrap_or_else(|| format!("?{}", node_text(n)))
+    })
 }
 
 /// Structural key of a list of nodes.
@@ -1124,11 +1170,11 @@ pub fn loc_end<'pr>(node: &Node<'pr>) -> Option<ruby_prism::Location<'pr>> {
     }
 }
 
-/// FinalEndLocation#final_end_location: `loc.end`, or the heredoc terminator below it (the lowest
-/// line wins, `loc.end` on a tie), as a byte range. None where RuboCop raises (no `loc.end`).
-pub fn final_end_location(node: &Node) -> Option<(usize, usize)> {
-    let end = loc_end(node)?;
-    let mut best = (end.start_offset(), end.end_offset());
+/// FinalEndLocation#final_end_location: `loc.end` (the node's end without one), or the heredoc
+/// terminator below it (the lowest line wins, `loc.end` on a tie), as a byte range.
+pub fn final_end_location(node: &Node) -> (usize, usize) {
+    let node_end = node_range(node).1;
+    let mut best = loc_end(node).map_or((node_end, node_end), |end| (end.start_offset(), end.end_offset()));
     let mut best_start = best.0;
     for (s, e) in heredoc_ends(node) {
         if s > best_start {
@@ -1137,7 +1183,7 @@ pub fn final_end_location(node: &Node) -> Option<(usize, usize)> {
             best_start = s;
         }
     }
-    Some(best)
+    best
 }
 
 /// `loc.heredoc_end` ranges of the heredocs in `node` (terminator line, indentation included,
@@ -1187,9 +1233,9 @@ pub fn blank(s: &str) -> bool {
 
 /// EmptyLineSeparation#missing_separating_line: the offending range (the content of the line with
 /// the final end, or of the last `rubocop:enable` directive line after it) when the line after
-/// `node` and its trailing comment lines is not blank. None also where RuboCop raises.
+/// `node` and its trailing comment lines is not blank.
 pub fn missing_separating_line(src: &crate::source::Source, node: &Node) -> Option<(usize, usize)> {
-    let final_end_line = src.line_of(final_end_location(node)?.0);
+    let final_end_line = src.line_of(final_end_location(node).0);
     let mut line = final_end_line;
     let mut enable_line = None;
     while let Some(c) = src.comment_on_line(line + 1) {
@@ -1248,12 +1294,12 @@ pub fn line_range(src: &crate::source::Source, line: usize) -> (usize, usize) {
 }
 
 /// CommentsHelp#source_range_with_comment: from the line of the node's first associated comment
-/// (else the node's own first line) to the end of its final end line. None where RuboCop raises.
-pub fn range_with_comment(src: &crate::source::Source, program: &Node, node: &Node) -> Option<(usize, usize)> {
+/// (else the node's own first line) to the end of its final end line.
+pub fn range_with_comment(src: &crate::source::Source, program: &Node, node: &Node) -> (usize, usize) {
     let loc = node.location();
     let first = first_comment(src, program, loc.start_offset(), loc.end_offset()).unwrap_or(loc.start_offset());
-    let (end, _) = final_end_location(node)?;
-    Some((line_range(src, src.line_of(first)).0, line_range(src, src.line_of(end)).1))
+    let (end, _) = final_end_location(node);
+    (line_range(src, src.line_of(first)).0, line_range(src, src.line_of(end)).1)
 }
 
 /// RuboCop::RSpec::Corrector::MoveNode: the edits that move `node` before or after `other`.
@@ -1265,19 +1311,19 @@ pub struct MoveNode {
 
 impl MoveNode {
     /// `move_before(other)` (`after` false) or `move_after(other)`.
-    pub fn new(src: &crate::source::Source, program: &Node, node: &Node, other: &Node, after: bool) -> Option<Self> {
-        let (s, e) = range_with_comment(src, program, node)?;
+    pub fn new(src: &crate::source::Source, program: &Node, node: &Node, other: &Node, after: bool) -> Self {
+        let (s, e) = range_with_comment(src, program, node);
         let text = src.slice(s, e);
         let remove = helpers::whole_lines::range_by_whole_lines(src.text, s, e, true);
         let insert = if after {
-            let (oe, _) = final_end_location(other)?;
+            let (oe, _) = final_end_location(other);
             let (ls, le) = line_range(src, src.line_of(oe));
             (ls, le, format!("\n{text}"), true)
         } else {
             let (ls, le) = line_range(src, src.line_of(other.location().start_offset()));
             (ls, le, format!("{text}\n"), false)
         };
-        Some(MoveNode { insert, remove })
+        MoveNode { insert, remove }
     }
 
     pub fn apply(&self, c: &mut Corrector) {
@@ -1297,6 +1343,23 @@ pub fn inside_example_group(l: &Language, ancestors: &[Node], node: &Node) -> bo
     // Prism: [ProgramNode, StatementsNode, <top-level statement>, ...]
     let top = ancestors.get(2).unwrap_or(node);
     spec_group(l, top)
+}
+
+/// inside_example_scope? (RSpec/ExpectOutput, RSpecRails/Timecop): the nearest example group,
+/// example or hook around the node is an example or a hook that runs per example.
+pub fn inside_example_scope(l: &Language, ancestors: &[Node]) -> bool {
+    for a in ancestors.iter().rev() {
+        if example_group(l, a) {
+            return false;
+        }
+        if example(l, a) {
+            return true;
+        }
+        if hook(l, a) {
+            return hook_scope(&a.as_call_node().unwrap()) == Some("each");
+        }
+    }
+    false
 }
 
 /// TopLevelGroup#top_level_nodes of the program: its statements, or the body of a lone

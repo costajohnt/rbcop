@@ -29,6 +29,16 @@ impl<'pr> Visit<'pr> for Lvars<'_> {
     }
 }
 
+/// Start offsets of the omitted hash values (`key:`) in a subtree.
+#[derive(Default)]
+struct OmittedValues(Vec<usize>);
+
+impl<'pr> Visit<'pr> for OmittedValues {
+    fn visit_implicit_node(&mut self, node: &ruby_prism::ImplicitNode<'pr>) {
+        self.0.push(node.location().start_offset());
+    }
+}
+
 /// The parser body when it is a single statement (the body node itself otherwise).
 fn single_stmt<'pr>(body: &Node<'pr>) -> Option<Node<'pr>> {
     body.as_statements_node().and_then(|s| {
@@ -311,10 +321,19 @@ impl Cop for ItBlockParameter {
                 }
                 let pl = bp.location();
                 let (ps, pe) = (pl.start_offset(), pl.end_offset());
+                let mut omitted = OmittedValues::default();
+                if let Some(b) = &body {
+                    omitted.visit(b);
+                }
                 for (s, e) in find_block_variables(cx, node, body, name) {
                     cx.add_fix(s, e, MSG_USE, |c| {
                         c.remove(ps, pe);
-                        c.replace(s, e, "it");
+                        if omitted.0.contains(&s) {
+                            // The colon follows the omitted value.
+                            c.replace(e, e + 1, ": it");
+                        } else {
+                            c.replace(s, e, "it");
+                        }
                     });
                 }
             }

@@ -71,3 +71,18 @@ def foo
   super Hash.new, something
 end
 
+==> 025.rb 12 <==
+foo[Hash[]]
+
+==> 026.rb 20 <==
+foo[Hash.new] = bar
+
+==> 027.rb 16 <==
+foo == Hash.new
+
+==> 028.rb 16 <==
+foo.== Hash.new
+
+==> 029.rb 21 <==
+foo.[] Hash.new, bar
+

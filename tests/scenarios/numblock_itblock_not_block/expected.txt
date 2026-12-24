@@ -8,7 +8,7 @@ ambiguous.rb:6:5: C: [Correctable] Style/Lambda: Use the `-> { ... }` lambda lit
 ambiguous.rb:9:1: W: [Correctable] Lint/AmbiguousBlockAssociation: Parenthesize the param `Proc.new { _1 }` to make sure that the block will be associated with the `Proc.new` method call.
 ambiguous.rb:9:5: C: [Correctable] Style/Proc: Use `proc` instead of `Proc.new`.
 line_end.rb:11:5: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
-line_end.rb:14:3: W: [Correctable] Lint/Void: Literal `"expected #{it} to be " \     "x"` used in void context.
+line_end.rb:14:3: W: Lint/Void: Literal `"expected #{it} to be " \     "x"` used in void context.
 line_end.rb:15:5: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
 line_end.rb:18:5: C: [Correctable] Style/Lambda: Use the `lambda` method for multiline lambdas.
 line_end.rb:19:3: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.

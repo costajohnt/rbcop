@@ -670,6 +670,9 @@ fn investigate(
         .enumerate()
         .filter(|&(i, r)| selected(r.name) && !only_redundant && cfg.team_has_plugin(PLUGINS[i]))
         .filter_map(|(i, r)| {
+            if PLUGINS[i].is_some() && cfg.missing_default_config_for(r.name) {
+                return None;
+            }
             let c = cfg.cop_at(i, r.name);
             let (mut min, max) = r.cop.ruby_range();
             // rubocop-rails: `Style::HashExcept.minimum_target_ruby_version(2.0)` once it is loaded.
@@ -714,7 +717,7 @@ fn investigate(
         let config_disabled: Vec<&'static str> = crate::helpers::cop_registry::REGISTRY
             .iter()
             .copied()
-            .filter(|&c| selected(c) && !cfg.cop_enabled(c))
+            .filter(|&c| selected(c) && !cfg.cop_enabled(c) && !cfg.missing_default_config_for(c))
             .collect();
         // DisableNext needs statement bounds before the cops run (disabled ranges gate `add_fix`).
         let bounds = directives::needs_statement_bounds(&src).then(|| StatementBounds::build(&src, &program));
@@ -946,8 +949,8 @@ fn investigate(
     // Runner#check_for_redundant_disables?, after them, which reaches only the source the loop
     // ended with and returns before analyzing when --except names the directive cop. A correcting
     // iteration read it unless --ignore-disable-comments: its offenses asked enabled_lines?.
-    // ponytail: the loop Runner reruns after Lint/RedundantCopDisableDirective corrects is not
-    // followed by another check, so an unread last iteration there would print nothing.
+    // ponytail: a loop rerun after Lint/RedundantCopDisableDirective corrects that ends with a
+    // source already seen is not checked again, so an unread last iteration there would print nothing.
     let warnings = directives::take_warnings_since(warned_before);
     let read = COMMENTS_READ.with(|r| r.get()) || (corrector.is_some() && !directives::ignoring_disable_comments());
     let checked_after = only_redundant

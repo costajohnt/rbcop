@@ -47,6 +47,14 @@ fn escaped_non_backslash(s: &str) -> bool {
     false
 }
 
+/// ESCAPED_QUOTE / UNESCAPED_QUOTE: a `"` after an odd (`escaped`) or even run of backslashes.
+fn quote(s: &str, escaped: bool) -> bool {
+    s.match_indices('"').any(|(i, _)| {
+        let before = &s[..i];
+        ((before.len() - before.trim_end_matches('\\').len()) % 2 == 1) == escaped
+    })
+}
+
 impl Cop for RedundantPercentQ {
     fn correctable(&self) -> bool {
         true
@@ -74,7 +82,9 @@ impl Cop for RedundantPercentQ {
         }
         let allowed = if capital {
             src.contains('"')
-                && (STRING_INTERPOLATION.is_match(src) || (!is_parser_dstr(node) && node.as_string_node().is_some() && double_quotes_required(src)))
+                && (STRING_INTERPOLATION.is_match(src)
+                    || (quote(src, true) && quote(src, false))
+                    || (!is_parser_dstr(node) && node.as_string_node().is_some() && double_quotes_required(src)))
         } else {
             (STRING_INTERPOLATION.is_match(src) && src.contains('\'')) || escaped_non_backslash(src)
         };
@@ -86,7 +96,7 @@ impl Cop for RedundantPercentQ {
             "Use `{}` only for strings that contain both single quotes and double quotes{extra}.",
             &src[..2]
         );
-        let delimiter = if (capital && !src.contains('"')) || src.contains('\'') { "\"" } else { "'" };
+        let delimiter = if (capital && (!src.contains('"') || quote(src, true))) || src.contains('\'') { "\"" } else { "'" };
         let loc = node.location();
         let (o, c) = ((open.start_offset(), open.end_offset()), (close.start_offset(), close.end_offset()));
         cx.add_fix(loc.start_offset(), loc.end_offset(), msg, |cr| {

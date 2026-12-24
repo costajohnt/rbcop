@@ -34,7 +34,7 @@ impl Cop for RedundantInterpolationUnfreeze {
             }
             (b"new", Some(recv))
                 if args.len() == 1
-                    && recv.as_constant_read_node().is_some_and(|c| c.name().as_slice() == b"String") =>
+                    && helpers::parser_parent::is_top_const(&recv, "String") =>
             {
                 let sel = call.message_loc().unwrap();
                 (args.into_iter().next().unwrap(), call.location().start_offset(), sel.end_offset())

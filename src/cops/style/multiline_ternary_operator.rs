@@ -1,3 +1,4 @@
+use crate::helpers::heredoc::{Span, body_range, parts};
 use crate::helpers::parser_parent::{is_ternary, parser_parent};
 use crate::prelude::*;
 use std::cell::Cell;
@@ -10,8 +11,32 @@ const MSG_IF: &str = "Avoid multi-line ternary operators, use `if` or `unless` i
 const MSG_SINGLE_LINE: &str = "Avoid multi-line ternary operators, use single-line instead.";
 
 /// The single statement of a ternary branch.
-fn branch_text<'pr>(stmts: Option<ruby_prism::StatementsNode<'pr>>) -> &'pr str {
-    stmts.and_then(|s| s.body().iter().next()).map_or("", |n| node_text(&n))
+fn first_statement<'pr>(stmts: Option<ruby_prism::StatementsNode<'pr>>) -> Option<Node<'pr>> {
+    stmts.and_then(|s| s.body().iter().next())
+}
+
+/// `node.each_node(:any_str).select(&:heredoc?)`: opening range, body range, terminator end.
+fn heredocs(node: &Node) -> Vec<(Span, Span, usize)> {
+    #[derive(Default)]
+    struct V(Vec<(Span, Span, usize)>);
+    impl V {
+        fn check(&mut self, node: &Node) {
+            if let (Some((opening, end, _)), Some(body)) = (parts(node), body_range(node)) {
+                self.0.push((opening, body, end.1));
+            }
+        }
+    }
+    impl<'pr> ruby_prism::Visit<'pr> for V {
+        fn visit_branch_node_enter(&mut self, node: Node<'pr>) {
+            self.check(&node);
+        }
+        fn visit_leaf_node_enter(&mut self, node: Node<'pr>) {
+            self.check(&node);
+        }
+    }
+    let mut v = V::default();
+    ruby_prism::Visit::visit(&mut v, node);
+    v.0
 }
 
 impl Cop for MultilineTernaryOperator {
@@ -43,9 +68,23 @@ impl Cop for MultilineTernaryOperator {
             kind::CALL_NODE => !is_assignment_method(p),
             _ => false,
         });
-        let cond = node_text(&n.predicate());
-        let if_src = branch_text(n.statements());
-        let else_src = branch_text(n.subsequent().and_then(|e| e.as_else_node()).and_then(|e| e.statements()));
+        let else_stmts = n.subsequent().and_then(|e| e.as_else_node()).and_then(|e| e.statements());
+        // heredoc_body_outside_branch? (a branch is not its heredocs' bodies)
+        let branches = [Some(n.predicate()), first_statement(n.statements()), first_statement(else_stmts)];
+        let outside_branch = |b: &Node| {
+            let branch_end = b.location().end_offset();
+            heredocs(b).iter().any(|&(_, _, he)| he > branch_end && !(single_line && he > end))
+        };
+        if branches.iter().flatten().any(outside_branch) {
+            return;
+        }
+        // outer_heredoc_body_inside?
+        if heredocs(&cx.ancestors[0]).iter().any(|&((os, oe), (bs, be), _)| {
+            !(start <= os && oe <= end) && start < be && bs < end
+        }) {
+            return;
+        }
+        let [cond, if_src, else_src] = branches.map(|b| b.map_or("", |n| node_text(&n)));
         let replacement = if single_line {
             format!("{cond} ? {if_src} : {else_src}")
         } else {

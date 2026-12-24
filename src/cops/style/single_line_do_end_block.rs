@@ -1,18 +1,21 @@
 use crate::prelude::*;
+use crate::source::Source;
 use ruby_prism::{InterpolatedStringNode, InterpolatedXStringNode, Location, StringNode, Visit, XStringNode};
 
 pub const NAME: &str = "Style/SingleLineDoEndBlock";
 pub static COP: SingleLineDoEndBlock = SingleLineDoEndBlock;
 pub struct SingleLineDoEndBlock;
 
-/// Parser `heredoc_end` ranges of the heredocs in a subtree.
+type Span = (usize, usize);
+
+/// Parser `loc.expression` and `loc.heredoc_end` of the heredocs in a subtree.
 #[derive(Default)]
-struct Heredocs(Vec<(usize, usize)>);
+struct Heredocs(Vec<(Span, Span)>);
 
 impl Heredocs {
     fn add(&mut self, node: Node) {
-        if let Some((_, end, _)) = helpers::heredoc::parts(&node) {
-            self.0.push(end);
+        if let Some((opening, end, _)) = helpers::heredoc::parts(&node) {
+            self.0.push((opening, end));
         }
     }
 }
@@ -34,7 +37,16 @@ impl<'pr> Visit<'pr> for Heredocs {
     }
 }
 
-fn span(l: &Location) -> (usize, usize) {
+/// `heredocs.max_by { |heredoc| heredoc.loc.heredoc_end.line }`: the `heredoc_end` of the first
+/// heredoc ending on the last such line.
+fn last_end(src: &Source, ends: impl Iterator<Item = Span>) -> Option<Span> {
+    ends.fold(None::<Span>, |best, h| match best {
+        Some(b) if src.line_of(b.0) >= src.line_of(h.0) => Some(b),
+        _ => Some(h),
+    })
+}
+
+fn span(l: &Location) -> Span {
     (l.start_offset(), l.end_offset())
 }
 
@@ -83,15 +95,38 @@ impl Cop for SingleLineDoEndBlock {
         if let Some(b) = &body {
             heredocs.visit(b);
         }
-        // `max_by { heredoc_end.line }`: the first heredoc ending on the last such line.
-        let heredoc = heredocs.0.iter().copied().fold(None::<(usize, usize)>, |best, h| match best {
-            Some(b) if src.line_of(b.0) >= src.line_of(h.0) => Some(b),
-            _ => Some(h),
-        });
+        let trailing = last_end(src, heredocs.0.iter().map(|h| h.1));
+        // heredoc_opened_before_do
+        let mut all = Heredocs::default();
+        if let Some(root) = src.root.as_ref().filter(|_| src.text[..open.start_offset()].contains("<<")) {
+            all.visit(root);
+        }
+        let before = |h: &&(Span, Span)| src.line_of(h.0.0) == src.line_of(start) && h.0.1 <= open.start_offset();
+        let opened_before = last_end(src, all.0.iter().filter(before).map(|h| h.1));
         let close = span(&close);
+        // code_after_end?
+        let rest = helpers::ruby_string::strip(src.text[close.1..].split('\n').next().unwrap_or(""));
+        let code_after_end = !rest.is_empty() && !rest.starts_with('#');
+        let body = body.as_ref().map(|b| {
+            let (s, e) = body_range(b);
+            format!("\n{}", src.slice(s, e))
+        });
         cx.add_fix(start, end, "Prefer multiline `do`...`end` block.", |c| {
+            if let Some(h) = opened_before {
+                // Code after the `end`, such as a method chain, would be left behind after the `do`.
+                if code_after_end {
+                    return;
+                }
+                c.remove(do_line.1, close.1);
+                if let Some(body) = &body {
+                    c.insert_after(h.0, h.1, body);
+                }
+                let last = trailing.unwrap_or(h);
+                c.insert_after(last.0, last.1, "\nend");
+                return;
+            }
             c.insert_after(do_line.0, do_line.1, "\n");
-            if let Some(h) = heredoc {
+            if let Some(h) = trailing {
                 c.remove(close.0, close.1);
                 c.insert_after(h.0, h.1, "\nend");
             } else {

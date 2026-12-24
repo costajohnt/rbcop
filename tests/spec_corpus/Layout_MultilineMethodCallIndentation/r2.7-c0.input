@@ -277,14 +277,33 @@ end
           .baz
 }
 
-==> 044.rb 49 <==
+==> 044.rb 30 <==
+{
+  key: foo.(bar)
+    .baz
+}
+
+==> 045.rb 29 <==
+{
+  key: {}.(bar)
+    .baz
+}
+
+==> 046.rb 43 <==
+{
+  key: foo.bar do
+  end.(baz)
+    .qux
+}
+
+==> 047.rb 49 <==
 {
   key: Foo.bar
           .baz
           .qux
 }
 
-==> 045.rb 57 <==
+==> 048.rb 57 <==
 {
   outer: {
     inner: Foo.bar
@@ -292,79 +311,79 @@ end
   }
 }
 
-==> 046.rb 45 <==
+==> 049.rb 45 <==
 method_call(
   key: Foo.bar
           .baz
 )
 
-==> 047.rb 49 <==
+==> 050.rb 49 <==
 method(key: value.foo.bar
                  .baz)
 
-==> 048.rb 42 <==
+==> 051.rb 42 <==
 {
   key: value.foo.bar
             .baz
 }
 
-==> 049.rb 52 <==
+==> 052.rb 52 <==
 method(key: value&.foo&.bar
                  &.baz)
 
-==> 050.rb 46 <==
+==> 053.rb 46 <==
 method(key: value.foo.bar
               .baz)
 
-==> 051.rb 49 <==
+==> 054.rb 49 <==
 method(key: value.foo.bar.
                  baz)
 
-==> 052.rb 31 <==
+==> 055.rb 31 <==
 {
   key: Foo.bar
        .baz
 }
 
-==> 053.rb 106 <==
+==> 056.rb 106 <==
 @foo = Foo
        .where(id: Bar.select(:id)
          .joins(:bar)
          .where.not(bar: { id: 123 }))
 
-==> 054.rb 70 <==
+==> 057.rb 70 <==
 @foo = Foo
        &.where(id: Bar.select(:id)
          &.joins(:bar))
 
-==> 055.rb 68 <==
+==> 058.rb 68 <==
 @foo = Foo.
        where(id: Bar.select(:id)
          .joins(:bar))
 
-==> 056.rb 94 <==
+==> 059.rb 94 <==
 Foo
   .where(id: Bar.select(:id)
     .joins(:bar),
          name: Car.find(:name)
     .strip)
 
-==> 057.rb 53 <==
+==> 060.rb 53 <==
 Foo
   .where({id: Bar.select(:id)
     .joins(:bar)})
 
-==> 058.rb 67 <==
+==> 061.rb 67 <==
 Foo
   .where(id: Bar.select(:id)
     .joins(:bar))
   .order(:name)
 
-==> 059.rb 68 <==
+==> 062.rb 68 <==
 Foo.where(id: Bar.select(:id)
                         .joins(:bar))
 
-==> 060.rb 173 <==
+==> 063.rb 173 <==
 timeseries.push(
   {
     value: timeseries_snapshots.pluck(:membership_gross_value)
@@ -373,14 +392,14 @@ timeseries.push(
   },
 )
 
-==> 061.rb 163 <==
+==> 064.rb 163 <==
 {
   alpha_beta_count: @handler.retrieve_all_by(alpha: alpha)
                             .authorized.count,
   beta_count: @handler.retrieve_all.authorized.count
 }
 
-==> 062.rb 169 <==
+==> 065.rb 169 <==
 filter :season, apply: lambda { |records, values, _options|
   return records if values.blank?
 
@@ -388,13 +407,13 @@ filter :season, apply: lambda { |records, values, _options|
          .where(matches: { season_id: values })
 }
 
-==> 063.rb 44 <==
+==> 066.rb 44 <==
 {
   key: Foo.bar { |x| x }
           .baz
 }
 
-==> 064.rb 52 <==
+==> 067.rb 52 <==
 {
   key: Foo.bar do |x|
     x
@@ -402,7 +421,7 @@ filter :season, apply: lambda { |records, values, _options|
      .qux
 }
 
-==> 065.rb 55 <==
+==> 068.rb 55 <==
 {
   key: Foo.bar do |x|
     x
@@ -410,83 +429,83 @@ filter :season, apply: lambda { |records, values, _options|
         .qux
 }
 
-==> 066.rb 29 <==
+==> 069.rb 29 <==
 User.all.first
     .age.to_s
 
-==> 067.rb 96 <==
+==> 070.rb 96 <==
 authorize scope.includes(:user)
                .where(name: 'Bob')
                .order(:name)
 
-==> 068.rb 60 <==
+==> 071.rb 60 <==
 do_something obj.foo(key: value)
                 &.bar(arg)
 
-==> 069.rb 88 <==
+==> 072.rb 88 <==
 File.read('data.yml')
     .then { YAML.safe_load _1 }
     .transform_values(&:downcase)
 
-==> 070.rb 117 <==
+==> 073.rb 117 <==
 user = authorize scope.includes(:user)
                       .where(name: 'Bob')
                       .order(:name)
 
-==> 071.rb 41 <==
+==> 074.rb 41 <==
 age = User.all.first
           .age.to_s
 
-==> 072.rb 45 <==
+==> 075.rb 45 <==
 foo = '123'.a
            .b[1]
            .c
 
-==> 073.rb 51 <==
+==> 076.rb 51 <==
 foo = '123'[1].a
               .b
               .c
 
-==> 074.rb 10 <==
+==> 077.rb 10 <==
 a[1][2][3]
-==> 075.rb 104 <==
+==> 078.rb 104 <==
 @comment_lines ||=
   src.comments
      .select { |c| begins_its_line?(c) }
      .map { |c| c.loc.line }
 
-==> 076.rb 43 <==
+==> 079.rb 43 <==
 hash[key] { 10 / 0 }
   .fmap { |x| x * 3 }
 
-==> 077.rb 85 <==
+==> 080.rb 85 <==
 a_class.new(severity, location, 'message', 'CopName')
        .severity
        .level
 
-==> 078.rb 16 <==
+==> 081.rb 16 <==
 User.a
   .b
  .c
 
-==> 079.rb 22 <==
+==> 082.rb 22 <==
 a do
   b.c
     .d
 end
 
-==> 080.rb 254 <==
+==> 083.rb 254 <==
 expect { post :action, params: params, format: :json }.to change { Foo.bar }.by(0)
                                                       .and change { Baz.quux }.by(0)
                                                       .and raise_error(StandardError)
 
-==> 081.rb 36 <==
+==> 084.rb 36 <==
 1 + a
     .b
     .c + d.
          e
 
-==> 082.rb 160 <==
+==> 085.rb 160 <==
 def investigate(processed_source)
   @modifier = processed_source
               .tokens
@@ -494,7 +513,7 @@ def investigate(processed_source)
               .map(&:pos)
 end
 
-==> 083.rb 218 <==
+==> 086.rb 218 <==
 KeyMap = Hash.new do |map, key|
   value = if key.respond_to?(:to_str)
     key
@@ -506,206 +525,206 @@ KeyMap = Hash.new do |map, key|
   keymap_mutex.synchronize { map[key] = value }
 end
 
-==> 084.rb 83 <==
+==> 087.rb 83 <==
 expect { custom_formatter_class('NonExistentClass') }
   .to raise_error(NameError)
 
-==> 085.rb 11 <==
+==> 088.rb 11 <==
 a
   .b
  .c
 
-==> 086.rb 20 <==
+==> 089.rb 20 <==
 a.
   b + c
       .d
 
-==> 087.rb 27 <==
+==> 090.rb 27 <==
 if a.
    b
   something
 end
 
-==> 088.rb 93 <==
+==> 091.rb 93 <==
 @dependencies ||= begin
   DEFAULT_DEPRUBYENCIES
     .reject { |e| e }
     .map { |e| e }
 end
 
-==> 089.rb 28 <==
+==> 092.rb 28 <==
 if a.
     b
   something
 end
 
-==> 090.rb 89 <==
+==> 093.rb 89 <==
 flash[:error] = 'Here is a string ' \
                 'That spans' <<
   'multiple lines'
 
-==> 091.rb 89 <==
+==> 094.rb 89 <==
 flash[:error] = 'Here is a string ' +
                 'That spans' <<
   'multiple lines'
 
-==> 092.rb 80 <==
+==> 095.rb 80 <==
 flash[:error] = here_is_a_string.
                 that_spans.
    multiple_lines
 
-==> 093.rb 28 <==
+==> 096.rb 28 <==
 unless a
 .b
   something
 end
 
-==> 094.rb 31 <==
+==> 097.rb 31 <==
 while a.
     b
   something
 end
 
-==> 095.rb 31 <==
+==> 098.rb 31 <==
 until a.
     b
   something
 end
 
-==> 096.rb 33 <==
+==> 099.rb 33 <==
 def a
   return b.
          c
 end
 
-==> 097.rb 34 <==
+==> 100.rb 34 <==
 a = b do
   c.d = e.
         f
 end
 
-==> 098.rb 112 <==
+==> 101.rb 112 <==
 formatted_int = int_part
                 .to_s
                 .reverse
                 .gsub(/...(?=.)/, '&_')
 
-==> 099.rb 45 <==
+==> 102.rb 45 <==
 do_something.foo do
 end.bar
             .baz
 
-==> 100.rb 36 <==
+==> 103.rb 36 <==
 do_something.foo do
 end.bar
    .baz
 
-==> 101.rb 46 <==
+==> 104.rb 46 <==
 do_something.foo do
   bar(_1)
 end.baz
    .qux
 
-==> 102.rb 38 <==
+==> 105.rb 38 <==
 do_something.foo do
 end&.bar
    &.baz
 
-==> 103.rb 79 <==
+==> 106.rb 79 <==
 users
   .dup.sort_by { _1.name.lower }
   .page(params[:page])
   .per(PER_PAGE)
 
-==> 104.rb 65 <==
+==> 107.rb 65 <==
 users
   &.dup&.sort_by { _1.name.lower }
   &.page(params[:page])
 
-==> 105.rb 74 <==
+==> 108.rb 74 <==
 users
   .dup.sort_by { _1.name }
   .select { |u| u.active? }
   .map(&:id)
 
-==> 106.rb 54 <==
+==> 109.rb 54 <==
 users
   .dup.compact.sort_by { _1.name }
   .first(10)
 
-==> 107.rb 70 <==
+==> 110.rb 70 <==
 obj
   .foo { _1.a }.bar { _1.b }
   .each do |x|
   do_something(x)
 end
 
-==> 108.rb 43 <==
+==> 111.rb 43 <==
 obj
   .foo { _1.a }.bar { _1.b }
   .baz(x)
 
-==> 109.rb 73 <==
+==> 112.rb 73 <==
 obj
   &.foo { _1.a }&.bar { _1.b }
   &.each do |x|
   do_something(x)
 end
 
-==> 110.rb 76 <==
+==> 113.rb 76 <==
 obj
   .foo { _1.a }.bar { _1.b }
     .each do |x|
     do_something(x)
   end
 
-==> 111.rb 43 <==
+==> 114.rb 43 <==
 (0..foo).bar { baz }
         .qux { quux }
 
-==> 112.rb 34 <==
+==> 115.rb 34 <==
 (0..foo).bar { baz }
         .qux
 
-==> 113.rb 35 <==
+==> 116.rb 35 <==
 (0..foo).bar
         .qux { quux }
 
-==> 114.rb 44 <==
+==> 117.rb 44 <==
 (0..foo).bar { baz }
         &.qux { quux }
 
-==> 115.rb 37 <==
+==> 118.rb 37 <==
 (0..foo).bar { baz }
   .qux { quux }
 
-==> 116.rb 28 <==
+==> 119.rb 28 <==
 (0..foo).bar { baz }
   .qux
 
-==> 117.rb 29 <==
+==> 120.rb 29 <==
 (0..foo).bar
   .qux { quux }
 
-==> 118.rb 12 <==
+==> 121.rb 12 <==
 a = b.c.
  d
 
-==> 119.rb 13 <==
+==> 122.rb 13 <==
 A = b
     .c
 
-==> 120.rb 14 <==
+==> 123.rb 14 <==
 a +=
   b
   .c
 
-==> 121.rb 27 <==
+==> 124.rb 27 <==
 bar = Foo
   .a
       .b(c)
 
-==> 122.rb 136 <==
+==> 125.rb 136 <==
 def foo
   bar(
     key: VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName
@@ -713,7 +732,7 @@ def foo
   )
 end
 
-==> 123.rb 151 <==
+==> 126.rb 151 <==
 def foo
   bar(
     key: VeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeryLongClassName
@@ -721,7 +740,7 @@ def foo
   )
 end
 
-==> 124.rb 230 <==
+==> 127.rb 230 <==
 parsed_params = refusal_advice_params.merge(
   actions: refusal_advice_params.fetch(:actions).
               each_pair do |_, suggestions|
@@ -729,7 +748,7 @@ parsed_params = refusal_advice_params.merge(
               end
 ).to_h
 
-==> 125.rb 437 <==
+==> 128.rb 437 <==
 def payload
   {
     type: 'action',
@@ -746,7 +765,7 @@ def payload
   }.deep_symbolize_keys
 end
 
-==> 126.rb 182 <==
+==> 129.rb 182 <==
 add_to_git_repo(
   initial_repo,
   "about.json" =>
@@ -756,12 +775,12 @@ add_to_git_repo(
       .to_json,
 )
 
-==> 127.rb 21 <==
+==> 130.rb 21 <==
 (a +
  b).foo
    .bar
 
-==> 128.rb 157 <==
+==> 131.rb 157 <==
 def targets_for(path)
   fullpath = fullpath_for(path)
   [
@@ -771,11 +790,11 @@ def targets_for(path)
     .delete_if { |entry| dot_directory?(entry) }
 end
 
-==> 129.rb 41 <==
+==> 132.rb 41 <==
 { a: 1, b: 2 }.keys
               .first
 
-==> 130.rb 29 <==
+==> 133.rb 29 <==
 { a: 1, b: 2 }.keys
   .first
 

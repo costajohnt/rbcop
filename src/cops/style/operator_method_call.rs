@@ -8,8 +8,7 @@ pub static COP: OperatorMethodCall = OperatorMethodCall;
 pub struct OperatorMethodCall;
 
 const OPERATORS: &[&str] = &[
-    "|", "^", "&", "<=>", "==", "===", "=~", ">", ">=", "<", "<=", "<<", ">>", "+", "-", "*", "/", "%", "**", "~", "!",
-    "!=", "!~",
+    "|", "^", "&", "<=>", "==", "===", "=~", ">", ">=", "<", "<=", "<<", ">>", "+", "-", "*", "/", "%", "**", "!=", "!~",
 ];
 
 /// Parser `node.children.first` is truthy (not nil and not a missing child).
@@ -75,15 +74,12 @@ impl Cop for OperatorMethodCall {
         }
         let Some(dot) = call.call_operator_loc() else { return };
         let Some(sel) = call.message_loc() else { return };
-        if matches!(name, "~" | "!") && text(&sel) != name {
-            return;
-        }
         let Some(receiver) = call.receiver() else { return };
         if matches!(kind::of(&receiver), kind::CONSTANT_READ_NODE | kind::CONSTANT_PATH_NODE) {
             return;
         }
         let args = send_args(&call);
-        if args.len() != 1 {
+        if args.len() != 1 || call.block().is_some_and(|b| b.as_block_node().is_some()) {
             return;
         }
         let rhs = &args[0];
@@ -97,15 +93,28 @@ impl Cop for OperatorMethodCall {
         }
         let src = cx.src;
         let node_range = send_range(&call);
-        // wrap_in_parentheses_if_chained
         let chained = parent.as_ref().is_some_and(|p| {
-            send_args(p).first().is_none_or(|f| !helpers::node_equality::same(src, range(f), node_range))
+            send_args(p).first().is_none_or(|f| range(f) != node_range)
+                || (helpers::node_types::is_binary_operation(p) && method_name(p) != "[]")
         });
-        let paren_fix = if chained {
-            let (Some(o), Some(c)) = (call.opening_loc(), call.closing_loc()) else {
-                // ParenthesesCorrector raises on a call without parentheses: no offense.
-                return;
-            };
+        let parens = call.opening_loc().zip(call.closing_loc()).filter(|(_, c)| c.as_slice() == b")");
+        let parenthesized = parens.is_some();
+        // remove_trailing_comma
+        let rhs_end = rhs.location().end_offset();
+        let comma = parens.as_ref().and_then(|(_, c)| {
+            let tokens = src.tokens();
+            tokens[tokens.partition_point(|t| t.start < rhs_end)..]
+                .iter()
+                .find(|t| {
+                    !matches!(
+                        t.kind,
+                        sys::PM_TOKEN_COMMENT | sys::PM_TOKEN_NEWLINE | sys::PM_TOKEN_IGNORED_NEWLINE
+                    )
+                })
+                .filter(|t| t.kind == sys::PM_TOKEN_COMMA && t.end <= c.start_offset())
+                .map(|t| (t.start, t.end))
+        });
+        let paren_fix = if let Some((o, c)) = parens.filter(|_| chained) {
             let heredoc = is_heredoc(rhs).then(|| range(rhs));
             Some(parentheses_corrector::plan(
                 src,
@@ -119,13 +128,18 @@ impl Cop for OperatorMethodCall {
             None
         };
         let (rhs_start, sel_start, sel_end) = (rhs.location().start_offset(), sel.start_offset(), sel.end_offset());
-        let space_after = sel_end == rhs_start
-            || (parent.is_none() && name == "/" && src.text.get(sel_end..rhs_start) == Some("("));
+        // insert_space_after?: `foo +(bar)` would be `foo(+(bar))`, and `foo /(bar)` a regexp.
+        let space_after = sel_end == rhs_start || (!chained && parenthesized);
         let (ds, de) = (dot.start_offset(), dot.end_offset());
         cx.add_fix(ds, de, "Redundant dot detected.", |c| {
+            if let Some((s, e)) = comma {
+                c.remove(s, e);
+            }
             if let Some(f) = &paren_fix {
                 parentheses_corrector::apply(c, f);
                 c.insert_after(sel_start, sel_end, " ");
+            }
+            if chained {
                 c.wrap(node_range.0, node_range.1, "(", ")");
             }
             c.replace(ds, de, " ");

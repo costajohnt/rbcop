@@ -23,22 +23,132 @@ require_relative
 ==> 004/foo.rb 28 <==
 require_relative 'foo.racc'
 
-==> 005/foo.rb 57 <==
+==> 005/foo.rb 42 <==
+require_relative 'foo'; register_handlers
+
+==> 006/foo.rb 39 <==
+prepare; require_relative 'foo' # keep
+
+==> 007/foo.rb 33 <==
+register(require_relative 'foo')
+
+==> 008/foo.rb 35 <==
+register if require_relative 'foo'
+
+==> 009/foo.rb 52 <==
+register handler,
+  require_relative('foo')
+prepare
+
+==> 010/foo.rb 37 <==
+register(
+  require_relative 'foo'
+)
+
+==> 011/foo.rb 42 <==
+loaded =
+  require_relative 'foo'
+prepare
+
+==> 012/foo.rb 45 <==
+loaded ||=
+  require_relative('foo')
+prepare
+
+==> 013/foo.rb 53 <==
+loaded = cached ||
+  require_relative('foo')
+prepare
+
+==> 014/foo.rb 47 <==
+return unless
+  require_relative 'foo'
+prepare
+
+==> 015/foo.rb 42 <==
+{
+  loaded:
+    require_relative('foo')
+}
+
+==> 016/foo.rb 30 <==
+[
+  require_relative('foo')
+]
+
+==> 017/foo.rb 38 <==
+loaded = (
+  require_relative 'foo'
+)
+
+==> 018/foo.rb 68 <==
+loaded = prepare rescue
+  require_relative('foo')
+register_handlers
+
+==> 019/foo.rb 99 <==
+while
+  require_relative 'foo'
+  prepare
+end
+loaded = cached ?
+  require_relative('foo')
+  : false
+
+==> 020/foo.rb 73 <==
+if standalone
+  require_relative 'foo'
+else
+  require_relative 'foo'
+end
+
+==> 021/foo.rb 109 <==
+begin
+  require_relative 'foo'
+rescue LoadError
+  require_relative 'foo'
+ensure
+  require_relative 'foo'
+end
+
+==> 022/foo.rb 110 <==
+configure do
+  require_relative 'foo'
+end
+configure do |config|
+  config.prepare
+  require_relative 'foo'
+end
+
+==> 023/foo.rb 164 <==
+class Loader
+  require_relative 'foo'
+
+  def load_self(kind)
+    require_relative 'foo'
+    case kind
+    when :self
+      require_relative 'foo'
+    end
+  end
+end
+
+==> 024/foo.rb 57 <==
 Dir['test/**/test_*.rb'].each { |f| require_relative f }
 
-==> 006/foo.rake 23 <==
+==> 025/foo.rake 23 <==
 require_relative 'foo'
 
-==> 007/Rakefile 28 <==
+==> 026/Rakefile 28 <==
 require_relative 'Rakefile'
 
-==> 008/foo.rb 49 <==
+==> 027/foo.rb 49 <==
 require_relative 'foo.rb'
 require_relative 'bar'
 
-==> 009/foo.rb 23 <==
+==> 028/foo.rb 23 <==
 require_relative 'foo'
 
-==> 010/foo.rb 27 <==
+==> 029/foo.rb 27 <==
 require_relative 'sub/foo'
 

@@ -46,7 +46,7 @@ impl Cop for ExcessiveDocstringSpacing {
         let corrected = ENDS.replace_all(&corrected, "").into_owned();
         let (ns, ne) = helpers::rspec::node_range(&desc);
         let (ds, de) = (ns + 1, ne - 1);
-        if !helpers::rspec::docstring_inert(&desc) {
+        if !helpers::rspec::docstring_inert(&desc) || helpers::rspec::heredoc_opened_on_lines(cx, (ns, ne)) {
             cx.add_withheld_fix(ds, de, "Excessive whitespace.");
             return;
         }

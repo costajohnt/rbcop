@@ -1,18 +1,22 @@
-==> offenses exit=1 537 <==
+==> offenses exit=1 740 <==
 000.rb:1:1: C: [Correctable] Style/NonNilCheck: Prefer `!x.nil?` over `x != nil`.
 001.rb:1:1: C: [Correctable] Style/NonNilCheck: Prefer `!(a + b).nil?` over `a + b != nil`.
 002.rb:1:1: C: [Correctable] Style/NonNilCheck: Prefer `!(!a).nil?` over `!a != nil`.
 002.rb:2:1: C: [Correctable] Style/NonNilCheck: Prefer `!(-a).nil?` over `-a != nil`.
 002.rb:3:1: C: [Correctable] Style/NonNilCheck: Prefer `!(~a).nil?` over `~a != nil`.
-011.rb:1:19: C: [Correctable] Style/NonNilCheck: Prefer `!(line =~ //).nil?` over `(line =~ //) != nil`.
+003.rb:1:14: C: [Correctable] Style/NonNilCheck: Prefer `!lookup.nil?` over `lookup != nil`.
+004.rb:1:1: C: [Correctable] Style/NonNilCheck: Prefer `!lookup(<<~TEXT).nil?` over `lookup(<<~TEXT) != nil`.
+013.rb:1:19: C: [Correctable] Style/NonNilCheck: Prefer `!(line =~ //).nil?` over `(line =~ //) != nil`.
 
-==> autocorrect exit=0 525 <==
+==> autocorrect exit=0 724 <==
 000.rb:1:1: C: [Corrected] Style/NonNilCheck: Prefer `!x.nil?` over `x != nil`.
 001.rb:1:1: C: [Corrected] Style/NonNilCheck: Prefer `!(a + b).nil?` over `a + b != nil`.
 002.rb:1:1: C: [Corrected] Style/NonNilCheck: Prefer `!(!a).nil?` over `!a != nil`.
 002.rb:2:1: C: [Corrected] Style/NonNilCheck: Prefer `!(-a).nil?` over `-a != nil`.
 002.rb:3:1: C: [Corrected] Style/NonNilCheck: Prefer `!(~a).nil?` over `~a != nil`.
-011.rb:1:19: C: [Corrected] Style/NonNilCheck: Prefer `!(line =~ //).nil?` over `(line =~ //) != nil`.
+003.rb:1:14: C: [Corrected] Style/NonNilCheck: Prefer `!lookup.nil?` over `lookup != nil`.
+004.rb:1:1: C: [Corrected] Style/NonNilCheck: Prefer `!lookup(<<~TEXT).nil?` over `lookup(<<~TEXT) != nil`.
+013.rb:1:19: C: [Corrected] Style/NonNilCheck: Prefer `!(line =~ //).nil?` over `(line =~ //) != nil`.
 
 ==> corrected/000.rb 8 <==
 !x.nil?
@@ -25,6 +29,16 @@
 !(-a).nil?
 !(~a).nil?
 
-==> corrected/011.rb 37 <==
+==> corrected/003.rb 38 <==
+use(<<~TEXT, !lookup.nil?)
+  key
+TEXT
+
+==> corrected/004.rb 33 <==
+!lookup(<<~TEXT).nil?
+  key
+TEXT
+
+==> corrected/013.rb 37 <==
 return nil unless !(line =~ //).nil?
 

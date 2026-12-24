@@ -15,27 +15,38 @@ x.nil?
 x
   .nil?
 
-==> 002.rb 20 <==
+==> 002.rb 35 <==
+lookup(<<~TEXT)
+  key
+TEXT
+  .nil?
+
+==> 003.rb 32 <==
+lookup(<<~TEXT).nil?
+  key
+TEXT
+
+==> 004.rb 20 <==
 x # comment
   .nil?
 
-==> 003.rb 8 <==
+==> 005.rb 8 <==
 !x.nil?
 
-==> 004.rb 14 <==
+==> 006.rb 14 <==
 ary << x.nil?
 
-==> 005.rb 12 <==
+==> 007.rb 12 <==
 x.nil?.to_s
 
-==> 006.rb 13 <==
+==> 008.rb 13 <==
 x.nil?&.to_s
 
-==> 007.rb 12 <==
+==> 009.rb 12 <==
 x.nil?.nil?
 
-==> 008.rb 12 <==
+==> 010.rb 12 <==
 foo(x.nil?)
 
-==> 009.rb 4 <==
+==> 011.rb 4 <==
 nil?

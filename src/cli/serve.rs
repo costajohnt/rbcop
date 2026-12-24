@@ -1,4 +1,4 @@
-//! What `--lsp` and `--mcp` share: RuboCop 1.92.2's LSP::Runtime (a buffer inspected or formatted
+//! What `--lsp` and `--mcp` share: RuboCop 1.93.0's LSP::Runtime (a buffer inspected or formatted
 //! as a path, its offenses as LSP diagnostics or as they are), the URI helpers and the JSON both
 //! protocols speak.
 
@@ -174,6 +174,7 @@ impl Runtime {
         rbcop::config::validator::cop_validate_config(&cfg, |cop| {
             badges.badge_selected(cop, &cfg) && cfg.cop_enabled(cop)
         })?;
+        rbcop::config::validator::check_parser_engine(&cfg, &self.cwd)?;
         let plugin_file = self.store.copless_plugin_file(&cfg, &abs);
         let guide_only = badges.guide_only(&cfg);
         let selected = |cop: &str| !plugin_file && badges.badge_selected_in(cop, &cfg, guide_only);

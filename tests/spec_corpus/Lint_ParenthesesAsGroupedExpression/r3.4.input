@@ -12,3 +12,25 @@ a.concat ((1..1).map { it * 10 })
 ==> 001.rb 32 <==
 a.concat (1..1).map { it * 10 }
 
+==> 002.rb 28 <==
+obj.do_something (foo; bar)
+
+==> 003.rb 30 <==
+obj.do_something ((foo; bar))
+
+==> 004.rb 21 <==
+obj.do_something (;)
+
+==> 005.rb 25 <==
+obj.do_something (; foo)
+
+==> 006.rb 24 <==
+obj.do_something (foo;)
+
+==> 007.rb 23 <==
+obj.do_something ((;))
+
+==> 008.rb 45 <==
+obj.do_something (foo
+                  bar)
+

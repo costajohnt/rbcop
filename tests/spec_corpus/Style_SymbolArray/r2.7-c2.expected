@@ -1,16 +1,20 @@
-==> offenses exit=1 525 <==
+==> offenses exit=1 734 <==
 001.rb:1:1: C: [Correctable] Style/SymbolArray: Use `[:one, :two, :three]` for an array of symbols.
 002.rb:1:1: C: [Correctable] Style/SymbolArray: Use `[]` for an array of symbols.
 003.rb:1:1: C: [Correctable] Style/SymbolArray: Use `[:one, :@two, :$three, :'four-five']` for an array of symbols.
 004.rb:1:1: C: [Correctable] Style/SymbolArray: Use an array literal `[...]` for an array of symbols.
 005.rb:1:1: C: [Correctable] Style/SymbolArray: Use `[:"#{foo}", :"#{foo}bar", :"foo#{bar}", :foo]` for an array of symbols.
+006.rb:1:1: C: [Correctable] Style/SymbolArray: Use `[:"#{@foo}", :bar]` for an array of symbols.
+007.rb:1:1: C: [Correctable] Style/SymbolArray: Use `[:"a_#{name.tr("-", "_")}", :b]` for an array of symbols.
 
-==> autocorrect exit=0 515 <==
+==> autocorrect exit=0 720 <==
 001.rb:1:1: C: [Corrected] Style/SymbolArray: Use `[:one, :two, :three]` for an array of symbols.
 002.rb:1:1: C: [Corrected] Style/SymbolArray: Use `[]` for an array of symbols.
 003.rb:1:1: C: [Corrected] Style/SymbolArray: Use `[:one, :@two, :$three, :'four-five']` for an array of symbols.
 004.rb:1:1: C: [Corrected] Style/SymbolArray: Use an array literal `[...]` for an array of symbols.
 005.rb:1:1: C: [Corrected] Style/SymbolArray: Use `[:"#{foo}", :"#{foo}bar", :"foo#{bar}", :foo]` for an array of symbols.
+006.rb:1:1: C: [Corrected] Style/SymbolArray: Use `[:"#{@foo}", :bar]` for an array of symbols.
+007.rb:1:1: C: [Corrected] Style/SymbolArray: Use `[:"a_#{name.tr("-", "_")}", :b]` for an array of symbols.
 
 ==> corrected/001.rb 21 <==
 [:one, :two, :three]
@@ -30,4 +34,10 @@
 
 ==> corrected/005.rb 46 <==
 [:"#{foo}", :"#{foo}bar", :"foo#{bar}", :foo]
+
+==> corrected/006.rb 19 <==
+[:"#{@foo}", :bar]
+
+==> corrected/007.rb 32 <==
+[:"a_#{name.tr("-", "_")}", :b]
 

@@ -154,6 +154,21 @@ pub fn encoding_option_match(program: &Node) -> Option<usize> {
     f.0
 }
 
+/// `local_variable_name?`: `(?<Foo>...)` and `(?<if>...)` declare no variable.
+fn local_variable_name(name: &str) -> bool {
+    static NAME: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"\A[[a-z_[^\x00-\x7F]]--[\p{Uppercase}\p{Lt}]][a-zA-Z0-9_[^\x00-\x7F]]*\z").unwrap()
+    });
+    #[rustfmt::skip]
+    const RESERVED_WORDS: &[&str] = &[
+        "__ENCODING__", "__FILE__", "__LINE__", "BEGIN", "END", "alias", "and", "begin", "break", "case", "class",
+        "def", "do", "else", "elsif", "end", "ensure", "false", "for", "if", "in", "module", "next", "nil", "not",
+        "or", "redo", "rescue", "retry", "return", "self", "super", "then", "true", "undef", "unless", "until",
+        "when", "while", "yield",
+    ];
+    NAME.is_match(name) && !RESERVED_WORDS.contains(&name)
+}
+
 fn name_of(c: &ruby_prism::ConstantId) -> String {
     String::from_utf8_lossy(c.as_slice()).into_owned()
 }
@@ -342,11 +357,12 @@ impl Tree {
         i
     }
 
-    /// `match_with_lvasgn`: VariableForce assigns every named group of `regexp.to_regexp`, local
-    /// variable names or not (#817).
+    /// `match_with_lvasgn`: VariableForce assigns every named group of `regexp.to_regexp` whose name
+    /// is a valid local variable name.
     fn match_with_lvasgn(&mut self, call: &ruby_prism::CallNode, range: (usize, usize)) -> usize {
         let i = self.mk(T::MatchWithLvasgn, range);
         self.nodes[i].names = call.receiver().map_or_else(Vec::new, |r| crate::helpers::regexp_captures::capture_names(&r));
+        self.nodes[i].names.retain(|n| local_variable_name(n));
         self.conv_kid(i, call.receiver());
         let arg = call.arguments().and_then(|a| a.arguments().iter().next());
         self.conv_kid(i, arg);

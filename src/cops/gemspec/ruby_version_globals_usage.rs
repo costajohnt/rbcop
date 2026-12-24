@@ -15,14 +15,12 @@ impl Cop for RubyVersionGlobalsUsage {
         &[kind::CONSTANT_READ_NODE, kind::CONSTANT_PATH_NODE]
     }
 
-    // RuboCop guards with `gem_specification(processed_source.ast)`, a node search called without a
-    // block: it returns an Enumerator, which is always truthy, so every gemspec is checked.
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let hit = top_const(node, b"RUBY_VERSION")
             || node.as_constant_path_node().is_some_and(|c| {
                 c.name().map(|n| n.as_slice()) == Some(b"VERSION") && c.parent().is_some_and(|p| top_const(&p, b"Ruby"))
             });
-        if hit {
+        if hit && cx.ancestors.first().is_some_and(|p| helpers::gemspec_help::first_spec_var(p).is_some()) {
             let loc = node.location();
             cx.add(loc.start_offset(), loc.end_offset(), format!("Do not use `{}` in gemspec file.", node_text(node)));
         }

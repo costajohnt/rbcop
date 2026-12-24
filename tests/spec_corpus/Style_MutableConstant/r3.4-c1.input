@@ -1,0 +1,13 @@
+==> .rubocop.yml 155 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Style/MutableConstant:
+  EnforcedStyle: strict
+
+==> 000.rb 35 <==
+CONST = [1, 2, 3].count { it > 2 }
+

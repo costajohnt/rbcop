@@ -39,8 +39,7 @@ impl Cop for SwapValues {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        // ponytail: right siblings only within statement lists; argument/array siblings are not
-        // considered.
+        // `node.parent&.type?(:begin, :kwbegin)`
         let Some(stmts) = cx.parent().and_then(|p| p.as_statements_node()) else { return };
         let start = node.location().start_offset();
         // Statements start in increasing order: a binary search keeps a long list linear overall.
@@ -64,7 +63,11 @@ impl Cop for SwapValues {
             cx.src.line_of(x.2),
             cx.src.line_of(y.2)
         );
-        let (rs, re) = helpers::whole_lines::range_by_whole_lines(cx.src.text, tmp.2, y.3, false);
-        cx.add_fix(tmp.2, tmp.3, msg, |c| c.replace(rs, re, &replacement));
+        let keep = helpers::removed_tokens::comment_or_heredoc(cx.src, (tmp.2, y.3));
+        cx.add_fix(tmp.2, tmp.3, msg, |c| {
+            if !keep {
+                c.replace(tmp.2, y.3, &replacement);
+            }
+        });
     }
 }

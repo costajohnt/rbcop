@@ -26,6 +26,12 @@ fn dot_sel(call: &CallNode) -> Option<Range> {
     Some((call.call_operator_loc()?.start_offset(), call.message_loc()?.end_offset()))
 }
 
+/// dot_with_method_name: up to the selector, or to the `(` of an implicit `call`.
+fn dot_method_name(call: &CallNode) -> Option<Range> {
+    let end = call.message_loc().or_else(|| call.opening_loc())?;
+    Some((call.call_operator_loc()?.start_offset(), end.end_offset()))
+}
+
 fn has_block(n: &Node) -> bool {
     n.as_call_node().is_some_and(|c| block_of(&c).is_some())
 }
@@ -163,13 +169,13 @@ impl<'a, 'b, 'pr> Check<'a, 'b, 'pr> {
             && let Some(after) = self.chain_call(k - 1)
             && after.call_operator_loc().is_some()
         {
-            return dot_sel(&after);
+            return dot_method_name(&after);
         }
         let receiver = first.receiver()?;
         if self.line(dot.start_offset()) != self.line(span(&receiver).0) {
             return None;
         }
-        dot_sel(&first)
+        dot_method_name(&first)
     }
 
     fn get_dot_right_above(&self) -> Sem {
@@ -312,7 +318,7 @@ impl<'a, 'b, 'pr> Check<'a, 'b, 'pr> {
                 kind::of(b) == kind::HASH_NODE || self.method_on_receiver_last_line(&rc, b, kind::PARENTHESES_NODE)
             });
             if hit {
-                return dot_sel(&rc);
+                return dot_method_name(&rc);
             }
             chain = base.and_then(|b| b.as_call_node());
         }
@@ -471,7 +477,7 @@ impl Cop for MultilineMethodCallIndentation {
             let _ = j;
             // check_hash_pair_indentation
             let hash_base = (kind::of(check.base_receiver()) == kind::HASH_NODE && check.chain.len() > 1)
-                .then(|| check.chain_call(check.first_call_with_dot()).and_then(|c| dot_sel(&c)))
+                .then(|| check.chain_call(check.first_call_with_dot()).and_then(|c| dot_method_name(&c)))
                 .flatten();
             if hash_base.is_none() && check.inside_multiline_chain_arg() {
                 return check.cx.correct_style_detected();

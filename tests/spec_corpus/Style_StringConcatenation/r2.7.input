@@ -87,39 +87,49 @@ STR
   baz
 TEXT
 
-==> 022.rb 16 <==
+==> 022.rb 28 <==
+(<<~STR) + 'foo'
+  text
+STR
+
+==> 023.rb 40 <==
+'foo' + <<~STR.strip + 'bar'
+  text
+STR
+
+==> 024.rb 16 <==
 __FILE__ + '/c'
 
-==> 023.rb 21 <==
+==> 025.rb 21 <==
 "__FILE__#{c}" + 'd'
 
-==> 024.rb 55 <==
+==> 026.rb 55 <==
 email_with_name = "He said " + "\"Arrest that man!\"."
 
-==> 025.rb 55 <==
+==> 027.rb 55 <==
 email_with_name = %(He said ) + %("Arrest that man!".)
 
-==> 026.rb 58 <==
+==> 028.rb 58 <==
 command = %(clone "#{ref}" "#{url}" && ) + %(echo "done")
 
-==> 027.rb 80 <==
+==> 029.rb 80 <==
 '"' + "foo" + '"'
 '"' + "foo" + "'"
 "'" + "foo" + '"'
 "'" + "foo" + '"' + "bar"
 
-==> 028.rb 14 <==
+==> 030.rb 14 <==
 '"bar"' + foo
 
-==> 029.rb 17 <==
+==> 031.rb 17 <==
 "foo" + '#{bar}'
 
-==> 030.rb 16 <==
+==> 032.rb 16 <==
 "foo" + '#@bar'
 
-==> 031.rb 17 <==
+==> 033.rb 17 <==
 "foo" + '#@@bar'
 
-==> 032.rb 16 <==
+==> 034.rb 16 <==
 "foo" + '#$bar'
 

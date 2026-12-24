@@ -4,6 +4,26 @@ pub const NAME: &str = "RSpec/Output";
 pub static COP: Output = Output;
 pub struct Output;
 
+/// `parent.respond_to?(:modifier_form?) && parent.modifier_form?`
+fn modifier_form(n: &Node) -> bool {
+    match n {
+        Node::IfNode { .. } => {
+            let i = n.as_if_node().unwrap();
+            i.if_keyword_loc().is_some() && i.end_keyword_loc().is_none()
+        }
+        Node::UnlessNode { .. } => n.as_unless_node().unwrap().end_keyword_loc().is_none(),
+        Node::WhileNode { .. } => n.as_while_node().unwrap().closing_loc().is_none(),
+        Node::UntilNode { .. } => n.as_until_node().unwrap().closing_loc().is_none(),
+        _ => false,
+    }
+}
+
+/// Whether the node sits directly in a pattern guard (`in x if p`), parser's `if_guard`.
+fn is_guard_statement(ancestors: &[Node]) -> bool {
+    let guard = ancestors.iter().rposition(|a| matches!(a, Node::IfNode { .. } | Node::UnlessNode { .. }));
+    guard.is_some_and(|i| is_pattern_guard(&ancestors[i], &ancestors[..i]))
+}
+
 impl Cop for Output {
     fn correctable(&self) -> bool {
         true
@@ -34,15 +54,21 @@ impl Cop for Output {
             return;
         }
         // node.parent&.call_type?
-        if helpers::parser_parent::parser_parent(cx.ancestors).is_some_and(|p| p.as_call_node().is_some()) {
+        let parent = helpers::parser_parent::parser_parent(cx.ancestors);
+        if parent.is_some_and(|p| p.as_call_node().is_some()) {
             return;
         }
+        let modifier = parent.is_some_and(modifier_form) && !is_guard_statement(cx.ancestors);
         if send_args(&call).iter().any(|a| {
             matches!(kind::of(a), kind::HASH_NODE | kind::KEYWORD_HASH_NODE | kind::BLOCK_ARGUMENT_NODE)
         }) {
             return;
         }
         let (s, e) = send_range(&call);
-        cx.add_fix(s, e, "Do not write to stdout in specs.", |c| c.remove(s, e));
+        cx.add_fix(s, e, "Do not write to stdout in specs.", |c| {
+            if !modifier {
+                c.remove(s, e);
+            }
+        });
     }
 }

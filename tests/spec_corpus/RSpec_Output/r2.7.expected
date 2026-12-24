@@ -1,4 +1,4 @@
-==> offenses exit=1 1360 <==
+==> offenses exit=1 1502 <==
 000/000_spec.rb:1:1: C: [Correctable] RSpec/Output: Do not write to stdout in specs.
 001/001_spec.rb:1:1: C: [Correctable] RSpec/Output: Do not write to stdout in specs.
 002/002_spec.rb:1:1: C: [Correctable] RSpec/Output: Do not write to stdout in specs.
@@ -14,9 +14,11 @@
 011/011_spec.rb:3:1: C: [Correctable] RSpec/Output: Do not write to stdout in specs.
 011/011_spec.rb:4:1: C: [Correctable] RSpec/Output: Do not write to stdout in specs.
 011/011_spec.rb:5:1: C: [Correctable] RSpec/Output: Do not write to stdout in specs.
-012/012_spec.rb:1:1: C: [Correctable] RSpec/Output: Do not write to stdout in specs.
+012/012_spec.rb:1:1: C: RSpec/Output: Do not write to stdout in specs.
+012/012_spec.rb:2:1: C: RSpec/Output: Do not write to stdout in specs.
+013/013_spec.rb:1:1: C: [Correctable] RSpec/Output: Do not write to stdout in specs.
 
-==> autocorrect exit=0 1328 <==
+==> autocorrect exit=1 1470 <==
 000/000_spec.rb:1:1: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
 001/001_spec.rb:1:1: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
 002/002_spec.rb:1:1: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
@@ -32,7 +34,9 @@
 011/011_spec.rb:3:1: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
 011/011_spec.rb:4:1: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
 011/011_spec.rb:5:1: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
-012/012_spec.rb:1:1: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+012/012_spec.rb:1:1: C: RSpec/Output: Do not write to stdout in specs.
+012/012_spec.rb:2:1: C: RSpec/Output: Do not write to stdout in specs.
+013/013_spec.rb:1:1: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
 
 ==> corrected/000/000_spec.rb 1 <==
 
@@ -71,6 +75,6 @@
 
 
 
-==> corrected/012/012_spec.rb 1 <==
+==> corrected/013/013_spec.rb 1 <==
 
 

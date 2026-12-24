@@ -113,15 +113,25 @@ if (foo; bar)
   do_something
 end
 
-==> 022.rb 19 <==
+==> 022.rb 36 <==
+if (foo
+    bar)
+  do_something
+end
+
+==> 023.rb 49 <==
+do_something until (foo
+                    bar)
+
+==> 024.rb 19 <==
 if (test = 10)
 end
 
-==> 023.rb 22 <==
+==> 025.rb 22 <==
 if (test[0] = 10)
 end
 
-==> 024.rb 24 <==
+==> 026.rb 24 <==
 if (self.test = 10)
 end
 

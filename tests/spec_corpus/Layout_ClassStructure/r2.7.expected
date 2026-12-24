@@ -1,4 +1,4 @@
-==> offenses exit=1 4329 <==
+==> offenses exit=1 6131 <==
 000.rb:3:3: C: [Correctable] Layout/ClassStructure: `module_inclusion` is supposed to appear before `constants`.
 002.rb:3:3: C: [Correctable] Layout/ClassStructure: `module_inclusion` is supposed to appear before `constants`.
 006.rb:4:5: C: [Correctable] Layout/ClassStructure: `public_methods` is supposed to appear before `private_methods`.
@@ -37,8 +37,24 @@
 047.rb:8:3: C: Layout/ClassStructure: `public_methods` is supposed to appear before `private_methods`.
 049.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
 050.rb:3:3: C: [Correctable] Layout/ClassStructure: `module_inclusion` is supposed to appear before `constants`.
+051.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+052.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+053.rb:7:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+054.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+055.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+056.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+057.rb:6:3: C: [Correctable] Layout/ClassStructure: `module_inclusion` is supposed to appear before `public_methods`.
+057.rb:7:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+058.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+059.rb:7:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+060.rb:8:3: C: [Correctable] Layout/ClassStructure: `private_class_methods` is supposed to appear before `private_methods`.
+060.rb:9:3: C: [Correctable] Layout/ClassStructure: `public_methods` is supposed to appear before `private_methods`.
+061.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+062.rb:6:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+063.rb:4:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+064.rb:4:3: C: [Correctable] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
 
-==> autocorrect exit=1 4457 <==
+==> autocorrect exit=1 6227 <==
 000.rb:3:3: C: [Corrected] Layout/ClassStructure: `module_inclusion` is supposed to appear before `constants`.
 002.rb:3:3: C: [Corrected] Layout/ClassStructure: `module_inclusion` is supposed to appear before `constants`.
 006.rb:4:5: C: [Corrected] Layout/ClassStructure: `public_methods` is supposed to appear before `private_methods`.
@@ -79,6 +95,22 @@
 047.rb:8:3: C: Layout/ClassStructure: `public_methods` is supposed to appear before `private_methods`.
 049.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
 050.rb:3:3: C: [Corrected] Layout/ClassStructure: `module_inclusion` is supposed to appear before `constants`.
+051.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+052.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+053.rb:7:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+054.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+055.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+056.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+057.rb:6:3: C: [Corrected] Layout/ClassStructure: `module_inclusion` is supposed to appear before `public_methods`.
+057.rb:7:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+058.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+059.rb:7:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+060.rb:8:3: C: [Corrected] Layout/ClassStructure: `private_class_methods` is supposed to appear before `private_methods`.
+060.rb:9:3: C: [Corrected] Layout/ClassStructure: `public_methods` is supposed to appear before `private_methods`.
+061.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+062.rb:6:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+063.rb:4:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
+064.rb:4:3: C: [Corrected] Layout/ClassStructure: `constants` is supposed to appear before `public_methods`.
 
 ==> corrected/000.rb 120 <==
 class GridTask
@@ -137,34 +169,31 @@ class Foo
   private_constant :PRIVATE_CONST1, :PRIVATE_CONST2
 end
 
-==> corrected/017.rb 74 <==
+==> corrected/017.rb 73 <==
 class Foo
   CONSTANT = <<~EOS
     str
   EOS
   def do_something
   end
-
 end
 
-==> corrected/018.rb 77 <==
+==> corrected/018.rb 76 <==
 class Foo
   CONSTANT = <<~EOS
     #{str}
   EOS
   def do_something
   end
-
 end
 
-==> corrected/019.rb 76 <==
+==> corrected/019.rb 75 <==
 class Foo
   CONSTANT = <<~`EOS`
     str
   EOS
   def do_something
   end
-
 end
 
 ==> corrected/020.rb 73 <==
@@ -187,7 +216,7 @@ class Foo
   end
 end
 
-==> corrected/022.rb 112 <==
+==> corrected/022.rb 111 <==
 class Foo
   CONSTANT = {
     foo: <<~EOS,
@@ -197,20 +226,18 @@ class Foo
   }.freeze
   def do_something
   end
-
 end
 
-==> corrected/023.rb 83 <==
+==> corrected/023.rb 82 <==
 class Foo
   include Module.new(<<~EOS)
     str
   EOS
   def do_something
   end
-
 end
 
-==> corrected/024.rb 133 <==
+==> corrected/024.rb 132 <==
 class Foo
   def self.class_method
     <<~EOS
@@ -220,48 +247,42 @@ class Foo
   def instance_method
     'instance method'
   end
-
 end
 
-==> corrected/025.rb 60 <==
+==> corrected/025.rb 59 <==
 class A
   public def bar
   end
   private def foo
   end
-
 end
 
-==> corrected/026.rb 53 <==
+==> corrected/026.rb 52 <==
 class A
   def bar
   end
   private def foo
   end
-
 end
 
-==> corrected/027.rb 91 <==
+==> corrected/027.rb 89 <==
 class A
   def bar; end
   def qux; end
   private def foo; end
 
-
   private def baz; end
-
 end
 
-==> corrected/028.rb 118 <==
+==> corrected/028.rb 117 <==
 class A
   public_class_method def self.do_something
   end
   private_class_method def self.do_internal_work
   end
-
 end
 
-==> corrected/030.rb 104 <==
+==> corrected/030.rb 103 <==
 class A
   private
 
@@ -269,20 +290,18 @@ class A
   end
   def do_something
   end
-
 end
 
-==> corrected/032.rb 60 <==
+==> corrected/032.rb 59 <==
 class A
   def bar
   end
   def foo
   end
   private :foo
-
 end
 
-==> corrected/033.rb 83 <==
+==> corrected/033.rb 82 <==
 class A
   def bar
   end
@@ -292,20 +311,18 @@ class A
   def baz
   end
   private :foo, :baz
-
 end
 
-==> corrected/035.rb 118 <==
+==> corrected/035.rb 117 <==
 class A
   def self.do_something
   end
   def self.do_internal_work
   end
   private_class_method :do_internal_work
-
 end
 
-==> corrected/036.rb 166 <==
+==> corrected/036.rb 165 <==
 class A
   def self.do_something
   end
@@ -315,7 +332,6 @@ class A
   def self.second_internal
   end
   private_class_method :first_internal, :second_internal
-
 end
 
 ==> corrected/041.rb 62 <==
@@ -325,14 +341,13 @@ class Foo
   def do_something; end
 end
 
-==> corrected/042.rb 91 <==
+==> corrected/042.rb 90 <==
 class Foo
   include M
   CONST = 1
   def self.do_something; end
 
   def initialize; end
-
 end
 
 ==> corrected/043.rb 63 <==
@@ -350,13 +365,12 @@ class Foo
   SECOND = 2
 end
 
-==> corrected/049.rb 62 <==
+==> corrected/049.rb 61 <==
 class Foo
   CONST = 1
   def do_something; end
 
   private
-
 end
 
 ==> corrected/050.rb 86 <==
@@ -364,5 +378,155 @@ class << self
   include AnotherModule
   extend SomeModule
   CONST = 'wrong place'
+end
+
+==> corrected/051.rb 48 <==
+class Foo
+  CONST = 1
+  def bar
+    1
+  end
+end
+
+==> corrected/052.rb 71 <==
+class Foo
+  CONST = 1
+  def bar
+    1
+  end
+
+  def baz
+    2
+  end
+end
+
+==> corrected/053.rb 48 <==
+class Foo
+  CONST = 1
+  def bar
+    1
+  end
+end
+
+==> corrected/054.rb 71 <==
+class Foo
+  CONST = 1
+  def bar
+    1
+  end
+
+  def baz
+    2
+  end
+end
+
+==> corrected/055.rb 61 <==
+class Foo
+  FIRST = 1
+  SECOND = 2
+  def bar
+    1
+  end
+end
+
+==> corrected/056.rb 84 <==
+class Foo
+  FIRST = 1
+  SECOND = 2
+  def bar
+    1
+  end
+
+  def baz
+    2
+  end
+end
+
+==> corrected/057.rb 69 <==
+class Foo
+  include Comparable
+  CONST = 1
+  def bar
+    1
+  end
+end
+
+==> corrected/058.rb 84 <==
+class Foo
+  FIRST = 1
+  SECOND = 2
+  def bar
+    1
+  end
+
+  def baz
+    2
+  end
+end
+
+==> corrected/059.rb 114 <==
+class Foo
+  CONST = 1
+  def a
+  end
+  def self.b # rubocop:disable Layout/ClassStructure
+  end
+
+  def c
+  end
+end
+
+==> corrected/060.rb 101 <==
+class Foo
+  private
+
+  private_class_method def self.b; end
+  def a; end
+
+  public
+
+  def c; end
+end
+
+==> corrected/061.rb 68 <==
+class Foo
+  CONST = 1
+  def bar
+    1
+  end
+
+  # def old_method
+end
+
+==> corrected/062.rb 72 <==
+class Foo
+  A = 1
+  B = 2
+  def bar
+    1
+  end
+
+  # def old_method
+end
+
+==> corrected/063.rb 59 <==
+class Foo
+  A = 1
+  B = 2
+  def foo
+  end
+
+  # def old
+end
+
+==> corrected/064.rb 63 <==
+class Foo
+  A = 1
+  B = 2
+  def foo
+  end
+
+  def baz
+  end
 end
 

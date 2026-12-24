@@ -1,16 +1,40 @@
-==> offenses exit=1 486 <==
+==> offenses exit=1 1690 <==
 002.rb:1:1: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
 004.rb:1:1: C: [Correctable] Style/RedundantInitialize: Remove unnecessary `initialize` method.
 005.rb:1:1: C: [Correctable] Style/RedundantInitialize: Remove unnecessary `initialize` method.
 006.rb:1:1: C: [Correctable] Style/RedundantInitialize: Remove unnecessary `initialize` method.
 012.rb:1:1: C: [Correctable] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+015.rb:2:3: C: [Correctable] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+016.rb:2:3: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+017.rb:3:3: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+018.rb:3:3: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+019.rb:2:11: C: [Correctable] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+026.rb:2:3: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+027.rb:2:3: C: [Correctable] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+028.rb:1:1: C: [Correctable] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+029.rb:2:3: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+030.rb:2:21: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+031.rb:2:21: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+032.rb:2:18: C: [Correctable] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
 
-==> autocorrect exit=0 476 <==
+==> autocorrect exit=0 1656 <==
 002.rb:1:1: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
 004.rb:1:1: C: [Corrected] Style/RedundantInitialize: Remove unnecessary `initialize` method.
 005.rb:1:1: C: [Corrected] Style/RedundantInitialize: Remove unnecessary `initialize` method.
 006.rb:1:1: C: [Corrected] Style/RedundantInitialize: Remove unnecessary `initialize` method.
 012.rb:1:1: C: [Corrected] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+015.rb:2:3: C: [Corrected] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+016.rb:2:3: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+017.rb:3:3: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+018.rb:3:3: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+019.rb:2:11: C: [Corrected] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+026.rb:2:3: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+027.rb:2:3: C: [Corrected] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+028.rb:1:1: C: [Corrected] Style/RedundantInitialize: Remove unnecessary `initialize` method.
+029.rb:2:3: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+030.rb:2:21: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+031.rb:2:21: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
+032.rb:2:18: C: [Corrected] Style/RedundantInitialize: Remove unnecessary empty `initialize` method.
 
 ==> corrected/002.rb 0 <==
 
@@ -21,4 +45,60 @@
 ==> corrected/006.rb 0 <==
 
 ==> corrected/012.rb 0 <==
+
+==> corrected/015.rb 17 <==
+Class.new do
+end
+
+==> corrected/016.rb 17 <==
+if condition
+end
+
+==> corrected/017.rb 18 <==
+case x
+when y
+end
+
+==> corrected/018.rb 17 <==
+begin
+ensure
+end
+
+==> corrected/019.rb 14 <==
+class Foo
+end
+
+==> corrected/026.rb 18 <==
+x = begin
+  y
+end
+
+==> corrected/027.rb 14 <==
+class Foo
+end
+
+==> corrected/028.rb 4 <==
+foo
+
+==> corrected/029.rb 33 <==
+class Foo
+  attr_reader :bar
+end
+
+==> corrected/030.rb 33 <==
+class Foo
+  attr_reader :bar
+end
+
+==> corrected/031.rb 51 <==
+class Foo
+  attr_reader :bar; attr_reader :baz
+end
+
+==> corrected/032.rb 46 <==
+class Foo
+  BAR = <<~TEXT
+    text
+  TEXT
+end
 

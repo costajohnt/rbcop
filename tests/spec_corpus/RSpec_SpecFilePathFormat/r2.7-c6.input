@@ -23,3 +23,6 @@ describe PvPClass, 'foo' do; end
 ==> 003/api/http_client_spec.rb 33 <==
 describe API::HTTPClient do; end
 
+==> 004/http_client_spec.rb 28 <==
+describe HTTPClient do; end
+

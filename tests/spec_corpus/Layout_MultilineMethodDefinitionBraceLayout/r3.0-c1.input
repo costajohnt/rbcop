@@ -1,0 +1,16 @@
+==> .rubocop.yml 180 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.0
+Layout/MultilineMethodDefinitionBraceLayout:
+  EnforcedStyle: same_line
+
+==> 000.rb 35 <==
+def foo(
+  bar
+  # comment
+) = bar
+

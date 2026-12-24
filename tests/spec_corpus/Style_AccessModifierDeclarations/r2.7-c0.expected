@@ -1,73 +1,89 @@
-==> offenses exit=1 3970 <==
+==> offenses exit=1 4940 <==
 000.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-001.rb:1:1: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-005.rb:6:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-005.rb:10:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-009.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-010.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+001.rb:1:13: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+002.rb:2:17: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+003.rb:1:1: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+007.rb:6:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+007.rb:10:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+011.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
 012.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-013.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-015.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-016.rb:1:1: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-020.rb:6:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-020.rb:10:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-024.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-025.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-027.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-028.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-030.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-031.rb:1:1: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-035.rb:6:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-035.rb:10:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-039.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-040.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-042.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-043.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-045.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-046.rb:1:1: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-050.rb:6:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-050.rb:10:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-054.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-055.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-057.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-058.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-060.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+014.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+015.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+017.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+018.rb:1:13: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+019.rb:2:17: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+020.rb:1:1: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+024.rb:6:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+024.rb:10:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+028.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+029.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+031.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+032.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+034.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+035.rb:1:13: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+036.rb:2:17: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+037.rb:1:1: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+041.rb:6:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+041.rb:10:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+045.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+046.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+048.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+049.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+051.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+052.rb:1:13: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+053.rb:2:17: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+054.rb:1:1: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+058.rb:6:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+058.rb:10:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+062.rb:2:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+063.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+065.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+066.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+068.rb:3:3: C: [Correctable] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
 
-==> autocorrect exit=0 4020 <==
+==> autocorrect exit=0 4974 <==
 000.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-001.rb:1:1: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-005.rb:6:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-005.rb:10:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-009.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-010.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+001.rb:1:13: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+002.rb:2:17: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+003.rb:1:1: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+007.rb:6:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+007.rb:10:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+011.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
 012.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-013.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-015.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-016.rb:1:1: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-020.rb:6:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-020.rb:10:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-024.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-025.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-027.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-028.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
-030.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-031.rb:1:1: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-035.rb:6:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-035.rb:10:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-039.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-040.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-042.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-043.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
-045.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-046.rb:1:1: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-050.rb:6:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-050.rb:10:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-054.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-055.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-057.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-058.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
-060.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
-060.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+014.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+015.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+017.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+018.rb:1:13: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+019.rb:2:17: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+020.rb:1:1: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+024.rb:6:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+024.rb:10:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+028.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+029.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+031.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+032.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `protected` should not be inlined in method definitions.
+034.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+035.rb:1:13: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+036.rb:2:17: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+037.rb:1:1: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+041.rb:6:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+041.rb:10:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+045.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+046.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+048.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+049.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `public` should not be inlined in method definitions.
+051.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+052.rb:1:13: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+053.rb:2:17: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+054.rb:1:1: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+058.rb:6:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+058.rb:10:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+062.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+063.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+065.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+066.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `module_function` should not be inlined in method definitions.
+068.rb:2:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
+068.rb:3:3: C: [Corrected] Style/AccessModifierDeclarations: `private` should not be inlined in method definitions.
 
 ==> corrected/000.rb 37 <==
 class Test
@@ -76,12 +92,27 @@ private
 def foo; end
 end
 
-==> corrected/001.rb 22 <==
+==> corrected/001.rb 41 <==
+class Test; ; 
+private
+
+def foo; end
+end
+
+==> corrected/002.rb 54 <==
+class Test
+  do_something; 
+private
+
+def foo; end
+end
+
+==> corrected/003.rb 22 <==
 private
 
 def foo; end
 
-==> corrected/005.rb 112 <==
+==> corrected/007.rb 112 <==
 class TestOne
   private
 end
@@ -98,7 +129,7 @@ private
 def foo; end
 end
 
-==> corrected/009.rb 40 <==
+==> corrected/011.rb 40 <==
 class Test
 
   private
@@ -106,7 +137,7 @@ class Test
 def foo; end
 end
 
-==> corrected/010.rb 62 <==
+==> corrected/012.rb 62 <==
 class Test
 private
 
@@ -116,7 +147,7 @@ def foo
   end
 end
 
-==> corrected/012.rb 89 <==
+==> corrected/014.rb 89 <==
 class Test
   private get_method_name if get_method_name =~ /a/
 private
@@ -124,7 +155,7 @@ private
 def bar; end
 end
 
-==> corrected/013.rb 149 <==
+==> corrected/015.rb 149 <==
 class Test
   private get_method_name_1 if get_method_name_1 =~ /a/
   private get_method_name_2 if get_method_name_2 =~ /b/
@@ -133,19 +164,34 @@ private
 def bar; end
 end
 
-==> corrected/015.rb 39 <==
+==> corrected/017.rb 39 <==
 class Test
 protected
 
 def foo; end
 end
 
-==> corrected/016.rb 24 <==
+==> corrected/018.rb 43 <==
+class Test; ; 
+protected
+
+def foo; end
+end
+
+==> corrected/019.rb 56 <==
+class Test
+  do_something; 
+protected
+
+def foo; end
+end
+
+==> corrected/020.rb 24 <==
 protected
 
 def foo; end
 
-==> corrected/020.rb 118 <==
+==> corrected/024.rb 118 <==
 class TestOne
   protected
 end
@@ -162,7 +208,7 @@ protected
 def foo; end
 end
 
-==> corrected/024.rb 42 <==
+==> corrected/028.rb 42 <==
 class Test
 
   protected
@@ -170,7 +216,7 @@ class Test
 def foo; end
 end
 
-==> corrected/025.rb 64 <==
+==> corrected/029.rb 64 <==
 class Test
 protected
 
@@ -180,7 +226,7 @@ def foo
   end
 end
 
-==> corrected/027.rb 93 <==
+==> corrected/031.rb 93 <==
 class Test
   protected get_method_name if get_method_name =~ /a/
 protected
@@ -188,7 +234,7 @@ protected
 def bar; end
 end
 
-==> corrected/028.rb 155 <==
+==> corrected/032.rb 155 <==
 class Test
   protected get_method_name_1 if get_method_name_1 =~ /a/
   protected get_method_name_2 if get_method_name_2 =~ /b/
@@ -197,19 +243,34 @@ protected
 def bar; end
 end
 
-==> corrected/030.rb 36 <==
+==> corrected/034.rb 36 <==
 class Test
 public
 
 def foo; end
 end
 
-==> corrected/031.rb 21 <==
+==> corrected/035.rb 40 <==
+class Test; ; 
+public
+
+def foo; end
+end
+
+==> corrected/036.rb 53 <==
+class Test
+  do_something; 
+public
+
+def foo; end
+end
+
+==> corrected/037.rb 21 <==
 public
 
 def foo; end
 
-==> corrected/035.rb 109 <==
+==> corrected/041.rb 109 <==
 class TestOne
   public
 end
@@ -226,7 +287,7 @@ public
 def foo; end
 end
 
-==> corrected/039.rb 39 <==
+==> corrected/045.rb 39 <==
 class Test
 
   public
@@ -234,7 +295,7 @@ class Test
 def foo; end
 end
 
-==> corrected/040.rb 61 <==
+==> corrected/046.rb 61 <==
 class Test
 public
 
@@ -244,7 +305,7 @@ def foo
   end
 end
 
-==> corrected/042.rb 87 <==
+==> corrected/048.rb 87 <==
 class Test
   public get_method_name if get_method_name =~ /a/
 public
@@ -252,7 +313,7 @@ public
 def bar; end
 end
 
-==> corrected/043.rb 146 <==
+==> corrected/049.rb 146 <==
 class Test
   public get_method_name_1 if get_method_name_1 =~ /a/
   public get_method_name_2 if get_method_name_2 =~ /b/
@@ -261,19 +322,34 @@ public
 def bar; end
 end
 
-==> corrected/045.rb 45 <==
+==> corrected/051.rb 45 <==
 class Test
 module_function
 
 def foo; end
 end
 
-==> corrected/046.rb 30 <==
+==> corrected/052.rb 49 <==
+class Test; ; 
+module_function
+
+def foo; end
+end
+
+==> corrected/053.rb 62 <==
+class Test
+  do_something; 
+module_function
+
+def foo; end
+end
+
+==> corrected/054.rb 30 <==
 module_function
 
 def foo; end
 
-==> corrected/050.rb 136 <==
+==> corrected/058.rb 136 <==
 class TestOne
   module_function
 end
@@ -290,7 +366,7 @@ module_function
 def foo; end
 end
 
-==> corrected/054.rb 48 <==
+==> corrected/062.rb 48 <==
 class Test
 
   module_function
@@ -298,7 +374,7 @@ class Test
 def foo; end
 end
 
-==> corrected/055.rb 70 <==
+==> corrected/063.rb 70 <==
 class Test
 module_function
 
@@ -308,7 +384,7 @@ def foo
   end
 end
 
-==> corrected/057.rb 105 <==
+==> corrected/065.rb 105 <==
 class Test
   module_function get_method_name if get_method_name =~ /a/
 module_function
@@ -316,7 +392,7 @@ module_function
 def bar; end
 end
 
-==> corrected/058.rb 173 <==
+==> corrected/066.rb 173 <==
 class Test
   module_function get_method_name_1 if get_method_name_1 =~ /a/
   module_function get_method_name_2 if get_method_name_2 =~ /b/
@@ -325,7 +401,7 @@ module_function
 def bar; end
 end
 
-==> corrected/060.rb 82 <==
+==> corrected/068.rb 82 <==
 class Test
   def baz; end
   QUX = ['qux']

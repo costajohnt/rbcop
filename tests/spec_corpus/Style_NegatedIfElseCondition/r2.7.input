@@ -126,25 +126,39 @@ else
   foo = 42
 end
 
-==> 021.rb 39 <==
+==> 021.rb 48 <==
+emit(if !ready then else publish end, fallback)
+
+==> 022.rb 34 <==
+if !ready then else
+  publish
+end
+
+==> 023.rb 44 <==
+if !ready
+else # deliver once
+  publish
+end
+
+==> 024.rb 39 <==
 if !condition.nil?
   foo = 42
 else
 end
 
-==> 022.rb 28 <==
+==> 025.rb 28 <==
 if !condition.nil?
 else
 end
 
-==> 023.rb 27 <==
+==> 026.rb 27 <==
 if ()
   foo
 else
   bar
 end
 
-==> 024.rb 108 <==
+==> 027.rb 108 <==
 if !condition.nil?
   # part B
   # and foo is 39
@@ -155,7 +169,7 @@ else
   foo = 42
 end
 
-==> 025.rb 150 <==
+==> 028.rb 150 <==
 if !condition.nil?
   # part A
   # and foo is 1 and bar is 2
@@ -168,7 +182,7 @@ else
   bar = 4
 end
 
-==> 026.rb 56 <==
+==> 029.rb 56 <==
 if !condition
   # comment
   do_a
@@ -177,7 +191,7 @@ else
   do_c
 end
 
-==> 027.rb 49 <==
+==> 030.rb 49 <==
 if !condition
   # comment
   do_b
@@ -185,7 +199,7 @@ else
   do_c
 end
 
-==> 028.rb 71 <==
+==> 031.rb 71 <==
 # outer comment
 do_a
 
@@ -196,7 +210,7 @@ else
   do_c
 end
 
-==> 029.rb 49 <==
+==> 032.rb 49 <==
 if !condition
   do_a
   # comment
@@ -204,7 +218,7 @@ else
   do_c
 end
 
-==> 030.rb 78 <==
+==> 033.rb 78 <==
 if !x
   do_something
 elsif !y
@@ -213,26 +227,26 @@ else
   do_another_thing
 end
 
-==> 031.rb 54 <==
+==> 034.rb 54 <==
 if !x && y
   do_something
 else
   do_another_thing
 end
 
-==> 032.rb 50 <==
+==> 035.rb 50 <==
 if !!x
   do_something
 else
   do_another_thing
 end
 
-==> 033.rb 25 <==
+==> 036.rb 25 <==
 if !x
   do_something
 end
 
-==> 034.rb 43 <==
+==> 037.rb 43 <==
 if foo.!=(bar, baz)
   do_a
 else

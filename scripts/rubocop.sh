@@ -25,7 +25,7 @@ fi
 rubocop() { command $rubocop_cmd "$@"; }
 # Checked from outside the repo, the way the scripts call it.
 if ! rubocop_version=$(cd / && rubocop --version 2> /dev/null); then
-  echo "$0: RuboCop does not run as '$rubocop_cmd'; set RUBOCOP (e.g. RUBOCOP=~/rubocop-1.92.2/bin/rubocop)" >&2
+  echo "$0: RuboCop does not run as '$rubocop_cmd'; set RUBOCOP (e.g. RUBOCOP=~/rubocop-1.93.0/bin/rubocop)" >&2
   exit 1
 fi
 # And it is the release rbcop targets (src/config/mod.rs RUBOCOP_VERSION), so an older RuboCop

@@ -73,42 +73,175 @@ def initialize()
   super()
 end
 
-==> 013.rb 37 <==
+==> 013.rb 29 <==
+foo(bar, def initialize
+end)
+
+==> 014.rb 40 <==
+foo(
+  def initialize
+    super
+  end
+)
+
+==> 015.rb 50 <==
+Class.new do
+  def initialize
+    super
+  end
+end
+
+==> 016.rb 40 <==
+if condition
+  def initialize
+  end
+end
+
+==> 017.rb 41 <==
+case x
+when y
+  def initialize
+  end
+end
+
+==> 018.rb 40 <==
+begin
+ensure
+  def initialize
+  end
+end
+
+==> 019.rb 55 <==
+class Foo
+  private def initialize
+    super
+  end
+end
+
+==> 020.rb 54 <==
+class Foo
+  public def initialize
+    super
+  end
+end
+
+==> 021.rb 31 <==
+x = def initialize
+  super
+end
+
+==> 022.rb 31 <==
+x = (
+  def initialize
+  end
+)
+
+==> 023.rb 44 <==
+x = if condition
+  def initialize
+  end
+end
+
+==> 024.rb 61 <==
+x = case y
+    when z
+      def initialize
+      end
+    end
+
+==> 025.rb 62 <==
+x = begin
+  def initialize
+  end
+rescue StandardError
+  y
+end
+
+==> 026.rb 41 <==
+x = begin
+  def initialize
+  end
+  y
+end
+
+==> 027.rb 48 <==
+class Foo
+  def initialize
+    super
+  end;
+end
+
+==> 028.rb 32 <==
+def initialize
+  super
+end; foo
+
+==> 029.rb 54 <==
+class Foo
+  def initialize; end; attr_reader :bar
+end
+
+==> 030.rb 54 <==
+class Foo
+  attr_reader :bar; def initialize; end
+end
+
+==> 031.rb 72 <==
+class Foo
+  attr_reader :bar; def initialize; end; attr_reader :baz
+end
+
+==> 032.rb 67 <==
+class Foo
+  BAR = <<~TEXT; def initialize; end
+    text
+  TEXT
+end
+
+==> 033.rb 68 <==
+class Foo
+  BAR = <<~TEXT; def initialize
+    text
+  TEXT
+  end
+end
+
+==> 034.rb 37 <==
 def initialize(a, b = 5)
   super
 end
 
-==> 014.rb 36 <==
+==> 035.rb 36 <==
 def initialize(a, b: 5)
   super
 end
 
-==> 015.rb 29 <==
+==> 036.rb 29 <==
 def initialize(a, b = 5)
 end
 
-==> 016.rb 28 <==
+==> 037.rb 28 <==
 def initialize(a, b: 5)
 end
 
-==> 017.rb 22 <==
+==> 038.rb 22 <==
 def initialize(_)
 end
 
-==> 018.rb 22 <==
+==> 039.rb 22 <==
 def initialize(*)
 end
 
-==> 019.rb 46 <==
+==> 040.rb 46 <==
 def initialize(*args)
   super(args.first)
 end
 
-==> 020.rb 23 <==
+==> 041.rb 23 <==
 def initialize(**)
 end
 
-==> 021.rb 24 <==
+==> 042.rb 24 <==
 def initialize(...)
 end
 

@@ -1,0 +1,13 @@
+==> offenses exit=1 126 <==
+000.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected before the `rescue`.
+
+==> autocorrect exit=0 124 <==
+000.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected before the `rescue`.
+
+==> corrected/000.rb 32 <==
+foo do
+  f1(it)
+rescue
+  f2
+end
+

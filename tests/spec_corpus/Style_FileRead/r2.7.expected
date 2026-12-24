@@ -1,16 +1,18 @@
-==> offenses exit=1 310 <==
+==> offenses exit=1 372 <==
 001.rb:1:1: C: [Correctable] Style/FileRead: Use `File.read`.
 002.rb:1:1: C: [Correctable] Style/FileRead: Use `File.read`.
 003.rb:1:1: C: [Correctable] Style/FileRead: Use `File.read`.
 004.rb:1:1: C: [Correctable] Style/FileRead: Use `File.read`.
 005.rb:1:1: C: [Correctable] Style/FileRead: Use `File.read`.
+006.rb:1:1: C: [Correctable] Style/FileRead: Use `File.read`.
 
-==> autocorrect exit=0 300 <==
+==> autocorrect exit=0 360 <==
 001.rb:1:1: C: [Corrected] Style/FileRead: Use `File.read`.
 002.rb:1:1: C: [Corrected] Style/FileRead: Use `File.read`.
 003.rb:1:1: C: [Corrected] Style/FileRead: Use `File.read`.
 004.rb:1:1: C: [Corrected] Style/FileRead: Use `File.read`.
 005.rb:1:1: C: [Corrected] Style/FileRead: Use `File.read`.
+006.rb:1:1: C: [Corrected] Style/FileRead: Use `File.read`.
 
 ==> corrected/001.rb 20 <==
 File.read(filename)
@@ -25,5 +27,8 @@ File.read(filename)
 File.read(filename)
 
 ==> corrected/005.rb 20 <==
+File.read(filename)
+
+==> corrected/006.rb 20 <==
 File.read(filename)
 

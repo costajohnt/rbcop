@@ -1,0 +1,29 @@
+==> .rubocop.yml 226 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-rspec_rails
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+  TargetRailsVersion: 7.1
+RSpecRails/Timecop:
+  SpecTypes:
+  - service
+
+==> 000/000_spec.rb 75 <==
+RSpec.describe Foo, type: :service do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 001/001_spec.rb 73 <==
+RSpec.describe Foo, type: :model do
+  it do
+    Timecop.freeze
+  end
+end
+

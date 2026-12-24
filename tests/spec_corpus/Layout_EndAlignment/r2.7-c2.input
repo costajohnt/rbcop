@@ -129,62 +129,82 @@ puts 1; until Test
 ==> 033.rb 33 <==
 puts 1; case a when b
         end
-==> 034.rb 89 <==
+==> 034.rb 28 <==
+obj&.foo = if bar
+  baz
+end
+
+==> 035.rb 50 <==
+obj&.foo = if bar
+             baz
+           end
+
+==> 036.rb 45 <==
+obj&.foo(if bar
+           baz
+         end)
+
+==> 037.rb 89 <==
 variable + if condition
              foo
            else
              bar
            end
 
-==> 035.rb 89 <==
+==> 038.rb 89 <==
 variable - if condition
              foo
            else
              bar
            end
 
-==> 036.rb 54 <==
+==> 039.rb 54 <==
 variable + (if bar
               baz
             end)
 
-==> 037.rb 56 <==
+==> 040.rb 56 <==
 variable + ((if bar
               baz
             end))
 
-==> 038.rb 62 <==
+==> 041.rb 62 <==
 variable = (if bar
               baz
             end) + other
 
-==> 039.rb 84 <==
+==> 042.rb 52 <==
+foo([(if bar
+        baz
+    end)].compact + other)
+
+==> 043.rb 84 <==
 variable = other || case a
                     when b
                       c
   end
 
-==> 040.rb 33 <==
+==> 044.rb 33 <==
 variable = foo(if bar
   baz
 end)
 
-==> 041.rb 49 <==
+==> 045.rb 49 <==
 foo(bar, (if baz
             qux
           end))
 
-==> 042.rb 54 <==
+==> 046.rb 54 <==
 foo(bar, (if baz
             qux
           end).to_s)
 
-==> 043.rb 72 <==
+==> 047.rb 72 <==
 foo bar.baz(qux, if quux
                    corge
                  end)
 
-==> 044.rb 70 <==
+==> 048.rb 70 <==
 format(
   case condition
   when foo
@@ -194,22 +214,22 @@ format(
 end, qux
 )
 
-==> 045.rb 52 <==
+==> 049.rb 52 <==
 value = if condition
   do_something
 end.method_call
 
-==> 046.rb 53 <==
+==> 050.rb 53 <==
 value = if condition
   do_something
 end&.method_call
 
-==> 047.rb 80 <==
+==> 051.rb 80 <==
 do_something case condition
              when expr
              end.method_call
 
-==> 048.rb 66 <==
+==> 052.rb 66 <==
 format(
   case pattern
   in foo
@@ -219,237 +239,237 @@ format(
 end, qux
 )
 
-==> 049.rb 22 <==
+==> 053.rb 22 <==
 test case a when b
 end
-==> 050.rb 28 <==
+==> 054.rb 28 <==
 test case a when b
      end
 
-==> 051.rb 21 <==
+==> 055.rb 21 <==
 test case a; in b
 end
-==> 052.rb 27 <==
+==> 056.rb 27 <==
 test case a; in b
      end
 
-==> 053.rb 18 <==
+==> 057.rb 18 <==
 var << if test
 end
-==> 054.rb 17 <==
+==> 058.rb 17 <==
 var = if test
 end
-==> 055.rb 21 <==
+==> 059.rb 21 <==
 var = unless test
 end
-==> 056.rb 20 <==
+==> 060.rb 20 <==
 var = while test
 end
-==> 057.rb 20 <==
+==> 061.rb 20 <==
 var = until test
 end
-==> 058.rb 32 <==
+==> 062.rb 32 <==
 var = until test
 end.ab.join("")
-==> 059.rb 30 <==
+==> 063.rb 30 <==
 var = until test
 end.ab.tap {}
-==> 060.rb 34 <==
+==> 064.rb 34 <==
 var = until test
 end.ab.tap { _1 }
-==> 061.rb 23 <==
+==> 065.rb 23 <==
 var = case a when b
 end
-==> 062.rb 19 <==
+==> 066.rb 19 <==
 Foo = class Bar
 end
-==> 063.rb 20 <==
+==> 067.rb 20 <==
 Foo = module Bar
 end
-==> 064.rb 21 <==
+==> 068.rb 21 <==
 var =
   if test
   end
-==> 065.rb 22 <==
+==> 069.rb 22 <==
 var = case a; in b
 end
-==> 066.rb 36 <==
+==> 070.rb 36 <==
 var = if test
         foo
 end || ""
 
-==> 067.rb 42 <==
+==> 071.rb 42 <==
 var = if test
         foo
       end || ""
 
-==> 068.rb 36 <==
+==> 072.rb 36 <==
 var = if test
         foo
 end && ""
 
-==> 069.rb 42 <==
+==> 073.rb 42 <==
 var = if test
         foo
       end && ""
 
-==> 070.rb 24 <==
+==> 074.rb 24 <==
 var = if test
       end
 
-==> 071.rb 28 <==
+==> 075.rb 28 <==
 var = unless test
       end
 
-==> 072.rb 27 <==
+==> 076.rb 27 <==
 var = while test
       end
 
-==> 073.rb 27 <==
+==> 077.rb 27 <==
 var = until test
       end
 
-==> 074.rb 26 <==
+==> 078.rb 26 <==
 var << if test
        end
 
-==> 075.rb 30 <==
+==> 079.rb 30 <==
 var << unless test
        end
 
-==> 076.rb 33 <==
+==> 080.rb 33 <==
 var[x] = while test
          end
 
-==> 077.rb 29 <==
+==> 081.rb 29 <==
 var << until test
        end
 
-==> 078.rb 20 <==
+==> 082.rb 20 <==
 var =
   if test
 end
 
-==> 079.rb 25 <==
+==> 083.rb 25 <==
 var =
   unless test
  end
 
-==> 080.rb 38 <==
+==> 084.rb 38 <==
 var =
   # comment
   while test
    end
 
-==> 081.rb 44 <==
+==> 085.rb 44 <==
 var =
   until test
     do_something
     end
 
-==> 082.rb 29 <==
+==> 086.rb 29 <==
 var = until test
       end.j
 
-==> 083.rb 18 <==
+==> 087.rb 18 <==
 @var = if test
 end
-==> 084.rb 19 <==
+==> 088.rb 19 <==
 @@var = if test
 end
-==> 085.rb 18 <==
+==> 089.rb 18 <==
 $var = if test
 end
-==> 086.rb 18 <==
+==> 090.rb 18 <==
 CNST = if test
 end
-==> 087.rb 18 <==
+==> 091.rb 18 <==
 a, b = if test
 end
-==> 088.rb 19 <==
+==> 092.rb 19 <==
 var ||= if test
 end
-==> 089.rb 19 <==
+==> 093.rb 19 <==
 var &&= if test
 end
-==> 090.rb 18 <==
+==> 094.rb 18 <==
 var += if test
 end
-==> 091.rb 18 <==
+==> 095.rb 18 <==
 h[k] = if test
 end
-==> 092.rb 17 <==
+==> 096.rb 17 <==
 h.k = if test
 end
-==> 093.rb 30 <==
+==> 097.rb 30 <==
 var = case a when b
       end
 
-==> 094.rb 26 <==
+==> 098.rb 26 <==
 @var = if test
        end
 
-==> 095.rb 28 <==
+==> 099.rb 28 <==
 @@var = if test
         end
 
-==> 096.rb 26 <==
+==> 100.rb 26 <==
 $var = if test
        end
 
-==> 097.rb 26 <==
+==> 101.rb 26 <==
 CNST = if test
        end
 
-==> 098.rb 26 <==
+==> 102.rb 26 <==
 a, b = if test
        end
 
-==> 099.rb 28 <==
+==> 103.rb 28 <==
 var ||= if test
         end
 
-==> 100.rb 28 <==
+==> 104.rb 28 <==
 var &&= if test
         end
 
-==> 101.rb 26 <==
+==> 105.rb 26 <==
 var += if test
        end
 
-==> 102.rb 26 <==
+==> 106.rb 26 <==
 h[k] = if test
        end
 
-==> 103.rb 32 <==
+==> 107.rb 32 <==
 var << case a when b
        end
 
-==> 104.rb 28 <==
+==> 108.rb 28 <==
 @var << if test
         end
 
-==> 105.rb 30 <==
+==> 109.rb 30 <==
 @@var << if test
          end
 
-==> 106.rb 28 <==
+==> 110.rb 28 <==
 $var << if test
         end
 
-==> 107.rb 28 <==
+==> 111.rb 28 <==
 CNST << if test
         end
 
-==> 108.rb 28 <==
+==> 112.rb 28 <==
 h[k] << if test
         end
 
-==> 109.rb 27 <==
+==> 113.rb 27 <==
 h.k = if test
          end
 
-==> 110.rb 29 <==
+==> 114.rb 29 <==
 var = case a; in b
       end
 

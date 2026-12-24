@@ -1,8 +1,11 @@
-use crate::helpers::node_types::is_assignment;
-use crate::helpers::parser_parent::{is_operator_keyword, is_ternary, parser_parent};
-use crate::helpers::range_help::{Surrounding, range_with_surrounding_space};
+use crate::helpers::endless_method_body_help::{Place, command_call, place};
+use crate::helpers::node_types::{is_assignment, range};
+use crate::helpers::parser_parent::{is_operator_keyword, is_ternary, parser_parent, parser_parent_index};
+use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
+use crate::helpers::ruby_string::lstrip;
 use crate::helpers::whole_lines::range_by_whole_lines;
 use crate::prelude::*;
+use crate::source::Source;
 use ruby_prism::BeginNode;
 
 pub const NAME: &str = "Style/RedundantBegin";
@@ -18,11 +21,12 @@ enum Op {
     InsertAfter(usize, usize, String),
 }
 
-/// A kwbegin seen in pre-order: its range and, when not `allowable_kwbegin?`, its offense.
+/// A kwbegin seen in pre-order: its range and, when not `allowable_kwbegin?`, its offense (without
+/// edits when `end_cannot_join_statement_line?`, which reports nothing).
 struct Kwbegin {
     start: usize,
     end: usize,
-    offense: Option<(usize, usize, Vec<Op>)>,
+    offense: Option<(usize, usize, Option<Vec<Op>>)>,
 }
 
 #[derive(Default)]
@@ -109,7 +113,7 @@ impl Cop for RedundantBegin {
                 let loc = node.location();
                 let offense = (!allowable(cx, &b, parent)).then(|| {
                     let kw = b.begin_keyword_loc().unwrap();
-                    (kw.start_offset(), kw.end_offset(), plan(cx.src, &b, parent))
+                    (kw.start_offset(), kw.end_offset(), plan(cx.src, &b, cx.ancestors))
                 });
                 cx.state::<State>().0.push(Kwbegin { start: loc.start_offset(), end: loc.end_offset(), offense });
             }
@@ -124,7 +128,7 @@ impl Cop for RedundantBegin {
         let src = cx.src;
         for k in all {
             let last = all.iter().filter(|o| o.offense.is_some() && k.start <= o.start && o.end <= k.end).max_by_key(|o| o.start);
-            if let Some((s, e, ops)) = last.and_then(|o| o.offense.as_ref()) {
+            if let Some((s, e, Some(ops))) = last.and_then(|o| o.offense.as_ref()) {
                 // on_kwbegin is a callback per kwbegin: a clobbering correction ends only this one.
                 crate::runner::own_callback(NAME, src, Some(k.start), || cx.add_fix(*s, *e, MSG, |c| apply(c, ops)));
             }
@@ -175,12 +179,11 @@ fn ternary_operand_requiring_begin(b: &BeginNode, n: usize) -> bool {
 /// register_offense where the parent is a def/block/loop/branching node: remove `begin` and `end`.
 fn register_simple(cx: &mut Cx, b: &BeginNode) {
     let kw = b.begin_keyword_loc().unwrap();
-    let end = b.end_keyword_loc();
+    let Some(end) = End::of(cx.src, b, None) else { return };
+    let removed = end.removed();
     cx.add_fix(kw.start_offset(), kw.end_offset(), MSG, |c| {
         c.remove(kw.start_offset(), kw.end_offset());
-        if let Some(end) = end {
-            c.remove(end.start_offset(), end.end_offset());
-        }
+        c.remove(removed.0, removed.1);
     });
 }
 
@@ -232,7 +235,7 @@ fn allowable(cx: &Cx, b: &BeginNode, parent: Option<&Node>) -> bool {
         return true;
     }
     let Some(p) = parent else { return false };
-    (is_assignment(p) && (n != 1 || too_long_when_joined(cx, b)))
+    (is_assignment(p) && (n != 1 || too_long_when_joined(cx, b) || multiline_memoization(cx, b, p)))
         || p.as_while_node().is_some_and(|w| w.is_begin_modifier())
         || p.as_until_node().is_some_and(|w| w.is_begin_modifier())
         || p.as_call_node().is_some_and(|c| !is_csend(&c))
@@ -240,18 +243,127 @@ fn allowable(cx: &Cx, b: &BeginNode, parent: Option<&Node>) -> bool {
         || (is_ternary(p) && ternary_operand_requiring_begin(b, n))
 }
 
-/// The corrector block of register_offense for a kwbegin with its parser parent.
-fn plan(src: &crate::source::Source, b: &BeginNode, parent: Option<&Node>) -> Vec<Op> {
+/// `multiline_memoization?`: Style/MultilineMemoization would put the `begin` back.
+fn multiline_memoization(cx: &Cx, b: &BeginNode, parent: &Node) -> bool {
+    is_or_asgn(parent)
+        && helpers::alignment::cop_enabled(cx, "Style/MultilineMemoization")
+        && children(b).first().is_some_and(|s| {
+            let (start, end) = range(s);
+            cx.src.line_of(start) != cx.src.line_of(end) && low_precedence_statement(s)
+        })
+}
+
+/// `or_asgn_type?`
+fn is_or_asgn(node: &Node) -> bool {
+    is_assignment(node) && assignment_parts(node).is_some_and(|(op, _)| op.as_slice() == b"||=")
+}
+
+/// `parentheses_required?(statement, parent)` where the parser parent (an assignment, `return`,
+/// `next`, `break` or a default value) is `ancestors[parent]`.
+fn parentheses_required(statement: &Node, ancestors: &[Node], parent: usize) -> bool {
+    if low_precedence_statement(statement) {
+        return true;
+    }
+    if statement.as_return_node().is_some() || !command_call(statement) {
+        return false;
+    }
+    if !is_assignment(&ancestors[parent]) {
+        return is_default_value(&ancestors[parent]);
+    }
+    let mut top = parent;
+    while let Some(i) = parser_parent_index(ancestors, top).filter(|&i| is_assignment(&ancestors[i])) {
+        top = i;
+    }
+    // statement_position?
+    place(&ancestors[..top]) == Place::Operand
+}
+
+/// `optarg` / `kwoptarg`
+fn is_default_value(node: &Node) -> bool {
+    matches!(kind::of(node), kind::OPTIONAL_PARAMETER_NODE | kind::OPTIONAL_KEYWORD_PARAMETER_NODE)
+}
+
+/// The last parser child's end, or the `begin` keyword's (`statement_end_pos`).
+fn statement_end(src: &Source, b: &BeginNode) -> usize {
+    let end = |s: Option<ruby_prism::StatementsNode>, keyword: ruby_prism::Location| {
+        s.map_or(keyword.end_offset(), |s| s.location().end_offset())
+    };
+    if let Some(e) = b.ensure_clause() {
+        return end(e.statements(), e.ensure_keyword_loc());
+    }
+    if let Some(e) = b.else_clause() {
+        return end(e.statements(), e.else_keyword_loc());
+    }
+    if let Some(last) = std::iter::successors(b.rescue_clause(), |r| r.subsequent()).last() {
+        return helpers::resbody::range(src, &last).1;
+    }
+    end(b.statements(), b.begin_keyword_loc().unwrap())
+}
+
+/// How the `end` of a kwbegin goes.
+struct End {
+    keyword: (usize, usize),
+    /// The start of `range_with_end_line_break`.
+    line_break: usize,
+    /// The line break before `end` directly follows the last statement.
+    joins: bool,
+    /// `code_after_end_on_its_own_line?`
+    code_after: bool,
+}
+
+impl End {
+    /// None when `end_cannot_join_statement_line?`. `condition` is the modifier `if` after the `end`.
+    fn of(src: &Source, b: &BeginNode, condition: Option<(usize, usize)>) -> Option<Self> {
+        let end = b.end_keyword_loc()?;
+        let keyword = (end.start_offset(), end.end_offset());
+        let left = Surrounding { side: Side::Left, ..Default::default() };
+        let line_break = range_with_surrounding_space(src.text, keyword.0, keyword.1, left).0;
+        let rest = rest_of_line(src, condition.map_or(keyword.1, |c| c.1));
+        let code_after = src.begins_its_line(keyword.0) && !rest.is_empty() && !rest.starts_with('#');
+        let joins = line_break == statement_end(src, b);
+        (!code_after || joins).then_some(End { keyword, line_break, joins, code_after })
+    }
+
+    /// `correct_end` without a modifier `if`.
+    fn removed(&self) -> (usize, usize) {
+        (if self.code_after { self.line_break } else { self.keyword.0 }, self.keyword.1)
+    }
+
+    /// `modifier_form_closing_removal_range` for the condition ending at `condition_end`.
+    fn removed_with_condition(&self, src: &Source, condition_end: usize) -> (usize, usize) {
+        if self.joins {
+            (self.line_break, condition_end)
+        } else if rest_of_line(src, condition_end).is_empty() {
+            range_by_whole_lines(src.text, self.keyword.0, condition_end, true)
+        } else {
+            // Only a comment can follow here, and it stays on its own line.
+            let right = Surrounding { side: Side::Right, newlines: false, ..Default::default() };
+            range_with_surrounding_space(src.text, self.keyword.0, condition_end, right)
+        }
+    }
+}
+
+fn rest_of_line<'a>(src: &Source<'a>, end: usize) -> &'a str {
+    lstrip(src.text[end..].split('\n').next().unwrap_or(""))
+}
+
+/// The corrector block of register_offense for the kwbegin whose Prism ancestors are `ancestors`;
+/// None when it reports no offense.
+fn plan(src: &Source, b: &BeginNode, ancestors: &[Node]) -> Option<Vec<Op>> {
+    let parent_index = parser_parent_index(ancestors, ancestors.len());
+    let parent = parent_index.map(|i| &ancestors[i]);
     let kw = b.begin_keyword_loc().unwrap();
     let (ks, ke) = (kw.start_offset(), kw.end_offset());
     let first = children(b).into_iter().next();
     let mut ops = Vec::new();
     match (parent, &first) {
         (Some(p), Some(first))
-            if is_assignment(p) || matches!(kind::of(p), kind::RETURN_NODE | kind::NEXT_NODE | kind::BREAK_NODE) =>
+            if is_assignment(p)
+                || is_default_value(p)
+                || matches!(kind::of(p), kind::RETURN_NODE | kind::NEXT_NODE | kind::BREAK_NODE) =>
         {
             let mut source = node_text(first).to_string();
-            if low_precedence_statement(first) {
+            if parentheses_required(first, ancestors, parent_index.unwrap()) {
                 source = format!("({source})");
             }
             let (fs, fe) = (first.location().start_offset(), first.location().end_offset());
@@ -276,16 +388,18 @@ fn plan(src: &crate::source::Source, b: &BeginNode, parent: Option<&Node>) -> Ve
         let pred = p.as_if_node().map(|i| i.predicate()).or_else(|| p.as_unless_node().map(|u| u.predicate()));
         pred.is_some_and(|c| c.location().start_offset() == loc.start_offset())
     });
-    if let (true, false, Some((cs, ce)), Some(first)) = (multiline, is_condition, parent.and_then(modifier_if), &first) {
-        let (fs, fe) = (first.location().start_offset(), first.location().end_offset());
-        ops.push(Op::InsertAfter(fs, fe, format!(" {}", &src.text[cs..ce])));
-        let (ls, le) = range_by_whole_lines(src.text, cs, ce, true);
-        ops.push(Op::Remove(ls, le));
-    }
-    if let Some(end) = b.end_keyword_loc() {
-        ops.push(Op::Remove(end.start_offset(), end.end_offset()));
-    }
-    ops
+    let condition = parent.and_then(modifier_if).filter(|_| multiline && !is_condition);
+    let end = End::of(src, b, condition)?;
+    let (s, e) = match (condition, &first) {
+        (Some((cs, ce)), Some(first)) => {
+            let (fs, fe) = range(first);
+            ops.push(Op::InsertAfter(fs, fe, format!(" {}", &src.text[cs..ce])));
+            end.removed_with_condition(src, ce)
+        }
+        _ => end.removed(),
+    };
+    ops.push(Op::Remove(s, e));
+    Some(ops)
 }
 
 /// `low_precedence_statement?`: a modifier conditional or loop, `not x`, or `and`/`or`.

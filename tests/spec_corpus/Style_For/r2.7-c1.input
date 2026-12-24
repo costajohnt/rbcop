@@ -34,115 +34,178 @@ foo.select { |x| x.bar? }.each do |n|
   puts n
 end
 
-==> 004.rb 54 <==
+==> 004.rb 48 <==
+foo.each { |x|
+  bar(x)
+}.each { |y|
+  baz(y)
+}
+
+==> 005.rb 38 <==
+foo(
+  bar
+).each do |x|
+  baz(x)
+end
+
+==> 006.rb 54 <==
 def func
   for n in [1, 2, 3] do
     puts n
   end
 end
 
-==> 005.rb 54 <==
+==> 007.rb 54 <==
 def func
   [1, 2, 3].each do |n|
     puts n
   end
 end
 
-==> 006.rb 53 <==
+==> 008.rb 53 <==
 def func
   [1, 2, 3].each do
     something
   end
 end
 
-==> 007.rb 60 <==
+==> 009.rb 60 <==
 def func
   [[1, 2]].each do |a, b|
     puts a + b
   end
 end
 
-==> 008.rb 31 <==
+==> 010.rb 31 <==
 foo.each do |(x)|
   bar(x)
 end
 
-==> 009.rb 37 <==
+==> 011.rb 37 <==
 foo.each do |x, (y)|
   bar(x, y)
 end
 
-==> 010.rb 32 <==
+==> 012.rb 32 <==
 foo.each do |(*x)|
   bar(x)
 end
 
-==> 011.rb 30 <==
+==> 013.rb 30 <==
 foo.each do |x,|
   bar(x)
 end
 
-==> 012.rb 33 <==
+==> 014.rb 33 <==
 foo.each do |x = 1|
   bar(x)
 end
 
-==> 013.rb 36 <==
+==> 015.rb 36 <==
 foo.each do |x, y:|
   bar(x, y)
 end
 
-==> 014.rb 37 <==
+==> 016.rb 37 <==
 foo.each do |x, **y|
   bar(x, y)
 end
 
-==> 015.rb 36 <==
+==> 017.rb 36 <==
 foo.each do |x, &y|
   bar(x, y)
 end
 
-==> 016.rb 32 <==
+==> 018.rb 32 <==
 foo.each do |x; y|
   bar(x)
 end
 
-==> 017.rb 30 <==
+==> 019.rb 30 <==
 foo.each do |*x|
   bar(x)
 end
 
-==> 018.rb 36 <==
+==> 020.rb 36 <==
 foo.each do |*x, y|
   bar(x, y)
 end
 
-==> 019.rb 19 <==
+==> 021.rb 43 <==
+foo.each do |x|
+  bar(x)
+end
+x :baz do
+end
+
+==> 022.rb 44 <==
+foo.each do |x|
+  bar(x)
+end
+baz do
+  x
+end
+
+==> 023.rb 35 <==
+foo.each do |x|
+  y = x
+end
+y :bar
+
+==> 024.rb 37 <==
+foo.each do |x|
+  bar(x)
+end
+x(:baz)
+
+==> 025.rb 53 <==
+foo do
+  bar.each do |x|
+    baz(x)
+  end
+end
+x :qux
+
+==> 026.rb 50 <==
+foo.each do |x|
+  bar(x)
+end
+def baz
+  x :qux
+end
+
+==> 027.rb 36 <==
+x :baz
+foo.each do |x|
+  bar(x)
+end
+
+==> 028.rb 19 <==
 c.each { |d|
   e
 }
 
-==> 020.rb 16 <==
+==> 029.rb 16 <==
 c.each {d
   f }
 
-==> 021.rb 16 <==
+==> 030.rb 16 <==
 c.each { d
   f}
 
-==> 022.rb 15 <==
+==> 031.rb 15 <==
 c.each {
   e
 }
 
-==> 023.rb 51 <==
+==> 032.rb 51 <==
 def func
   [1, 2, 3].each do
     puts _1
   end
 end
 
-==> 024.rb 95 <==
+==> 033.rb 95 <==
 def func
   for n in [1, 2, 3] do
     puts n
@@ -152,12 +215,12 @@ def func
   end
 end
 
-==> 025.rb 25 <==
+==> 034.rb 25 <==
 each do |n|
   puts n
 end
 
-==> 026.rb 105 <==
+==> 035.rb 105 <==
 for n in [1, 2, 3] do
   puts n
 end
@@ -168,14 +231,14 @@ end
   puts n
 end
 
-==> 027.rb 71 <==
+==> 036.rb 71 <==
 def func
   {a: 1, b: 2, c: 3}.each do |(a, b)|
     puts a, b
   end
 end
 
-==> 028.rb 45 <==
+==> 037.rb 45 <==
 def func
   [1, 2, 3].each { |n| puts n }
 end

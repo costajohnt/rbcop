@@ -1,0 +1,24 @@
+==> .rubocop.yml 249 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/SpaceInsideArrayLiteralBrackets:
+  EnforcedStyle: compact
+Layout/MultilineArrayBraceLayout:
+  Enabled: true
+  EnforcedStyle: new_line
+
+==> 000.rb 36 <==
+multiline = [[ 1, 2 ],
+  [ 3, 4 ]
+]
+
+==> 001.rb 39 <==
+multiline = [
+  [ 1, 2 ],
+  [ 3, 4 ]
+]
+

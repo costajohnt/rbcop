@@ -43,15 +43,27 @@ fn interpolated_source(src: &str, continued: bool) -> String {
     out
 }
 
-/// `valid_syntax?`: the interpolated version parses (as the target's parser does) to a single `dstr`.
-fn valid_syntax(dq: &str, version: &'static str, legacy: Option<f64>) -> bool {
+#[derive(Default)]
+struct Yield(bool);
+
+impl<'pr> ruby_prism::Visit<'pr> for Yield {
+    fn visit_yield_node(&mut self, _: &ruby_prism::YieldNode<'pr>) {
+        self.0 = true;
+    }
+}
+
+/// `valid_syntax?`: the interpolated version parses (as the target's parser does) to a single `dstr`
+/// without a `yield` outside a method.
+fn valid_syntax(dq: &str, version: &'static str, legacy: Option<f64>, in_def: bool) -> bool {
     let mut buf = Vec::new();
     let Some(result) = helpers::reparsed_equivalence::parse_clean(dq, &mut buf, version, legacy) else {
         return false;
     };
     let program = result.node();
     let stmts: Vec<Node> = program.as_program_node().unwrap().statements().body().iter().collect();
-    stmts.len() == 1 && stmts[0].as_interpolated_string_node().is_some()
+    let mut yields = Yield::default();
+    ruby_prism::Visit::visit(&mut yields, &program);
+    stmts.len() == 1 && stmts[0].as_interpolated_string_node().is_some() && (in_def || !yields.0)
 }
 
 impl Cop for InterpolationCheck {
@@ -88,7 +100,8 @@ impl Cop for InterpolationCheck {
             d.parts().iter().next().is_some_and(|first| first.location().start_offset() != start)
         });
         let replacement = interpolated_source(src, continued);
-        if !valid_syntax(&replacement, cx.src.version, cx.src.legacy()) {
+        let in_def = cx.ancestors.iter().any(|a| a.as_def_node().is_some());
+        if !valid_syntax(&replacement, cx.src.version, cx.src.legacy(), in_def) {
             return;
         }
         let end = node.location().end_offset();

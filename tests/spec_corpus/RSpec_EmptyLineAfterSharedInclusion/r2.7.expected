@@ -1,0 +1,184 @@
+==> offenses exit=1 2250 <==
+000/000_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+001/001_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+002/002_spec.rb:4:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+005/005_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+006/006_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+007/007_spec.rb:4:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+010/010_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+011/011_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+012/012_spec.rb:4:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+015/015_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+016/016_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+017/017_spec.rb:4:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+022/022_spec.rb:3:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+023/023_spec.rb:3:5: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+024/024_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+025/025_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+030/030_spec.rb:3:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+032/032_spec.rb:2:3: C: [Correctable] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+
+==> autocorrect exit=0 2214 <==
+000/000_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+001/001_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+002/002_spec.rb:4:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+005/005_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+006/006_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+007/007_spec.rb:4:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+010/010_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+011/011_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+012/012_spec.rb:4:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+015/015_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+016/016_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+017/017_spec.rb:4:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+022/022_spec.rb:3:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+023/023_spec.rb:3:5: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+024/024_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+025/025_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+030/030_spec.rb:3:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+032/032_spec.rb:2:3: C: [Corrected] RSpec/EmptyLineAfterSharedInclusion: Add an empty line after shared example inclusion.
+
+==> corrected/000/000_spec.rb 81 <==
+RSpec.describe User do
+  include_context 'examples'
+
+  it { does_something }
+end
+
+==> corrected/001/001_spec.rb 96 <==
+RSpec.describe User do
+  include_context 'examples'
+
+  # my comment
+  it { does_something }
+end
+
+==> corrected/002/002_spec.rb 140 <==
+RSpec.describe User do
+  # rubocop:disable RSpec/Foo
+  include_context 'examples'
+  # rubocop:enable RSpec/Foo
+
+  it { does_something }
+end
+
+==> corrected/005/005_spec.rb 82 <==
+RSpec.describe User do
+  include_examples 'examples'
+
+  it { does_something }
+end
+
+==> corrected/006/006_spec.rb 97 <==
+RSpec.describe User do
+  include_examples 'examples'
+
+  # my comment
+  it { does_something }
+end
+
+==> corrected/007/007_spec.rb 141 <==
+RSpec.describe User do
+  # rubocop:disable RSpec/Foo
+  include_examples 'examples'
+  # rubocop:enable RSpec/Foo
+
+  it { does_something }
+end
+
+==> corrected/010/010_spec.rb 81 <==
+RSpec.describe User do
+  it_behaves_like 'examples'
+
+  it { does_something }
+end
+
+==> corrected/011/011_spec.rb 96 <==
+RSpec.describe User do
+  it_behaves_like 'examples'
+
+  # my comment
+  it { does_something }
+end
+
+==> corrected/012/012_spec.rb 140 <==
+RSpec.describe User do
+  # rubocop:disable RSpec/Foo
+  it_behaves_like 'examples'
+  # rubocop:enable RSpec/Foo
+
+  it { does_something }
+end
+
+==> corrected/015/015_spec.rb 87 <==
+RSpec.describe User do
+  it_should_behave_like 'examples'
+
+  it { does_something }
+end
+
+==> corrected/016/016_spec.rb 102 <==
+RSpec.describe User do
+  it_should_behave_like 'examples'
+
+  # my comment
+  it { does_something }
+end
+
+==> corrected/017/017_spec.rb 146 <==
+RSpec.describe User do
+  # rubocop:disable RSpec/Foo
+  it_should_behave_like 'examples'
+  # rubocop:enable RSpec/Foo
+
+  it { does_something }
+end
+
+==> corrected/022/022_spec.rb 131 <==
+RSpec.describe User do
+  include_context 'with_authentication'
+  include_context 'with_authorization'
+
+  it { does_something }
+end
+
+==> corrected/023/023_spec.rb 124 <==
+RSpec.describe User do
+  context 'when admin' do
+    include_context 'with_admin_role'
+
+    it { does_something }
+  end
+end
+
+==> corrected/024/024_spec.rb 98 <==
+RSpec.shared_examples 'sortable' do
+  include_context 'with_sorting'
+
+  it { does_something }
+end
+
+==> corrected/025/025_spec.rb 106 <==
+shared_context 'with_user' do
+  include_context 'with_authentication'
+
+  let(:user) { create(:user) }
+end
+
+==> corrected/030/030_spec.rb 144 <==
+RSpec.describe User do
+  include_context 'with_authentication'
+  include_context 'with_authorization' if condition
+
+  it { does_something }
+end
+
+==> corrected/032/032_spec.rb 130 <==
+RSpec.describe User do
+  include_context 'with_authentication'
+
+  if condition
+    include_context 'with_authorization'
+  end
+end
+

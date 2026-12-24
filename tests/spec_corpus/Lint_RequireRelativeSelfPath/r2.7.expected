@@ -1,14 +1,66 @@
-==> offenses exit=1 460 <==
+==> offenses exit=1 3257 <==
 000/foo.rb:1:1: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
 001/foo.rb:1:1: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
-008/foo.rb:1:1: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
-009/foo.rb:1:1: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+005/foo.rb:1:1: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+006/foo.rb:1:10: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+007/foo.rb:1:10: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+008/foo.rb:1:13: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+009/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+010/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+011/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+012/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+013/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+014/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+015/foo.rb:3:5: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+016/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+017/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+018/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+019/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+019/foo.rb:6:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+020/foo.rb:2:3: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+020/foo.rb:4:3: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+021/foo.rb:2:3: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+021/foo.rb:4:3: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+021/foo.rb:6:3: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+022/foo.rb:2:3: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+022/foo.rb:6:3: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+023/foo.rb:2:3: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+023/foo.rb:5:5: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+023/foo.rb:8:7: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+027/foo.rb:1:1: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+028/foo.rb:1:1: W: [Correctable] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
 
-==> autocorrect exit=0 452 <==
+==> autocorrect exit=1 3225 <==
 000/foo.rb:1:1: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
 001/foo.rb:1:1: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
-008/foo.rb:1:1: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
-009/foo.rb:1:1: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+005/foo.rb:1:1: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+006/foo.rb:1:10: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+007/foo.rb:1:10: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+008/foo.rb:1:13: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+009/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+010/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+011/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+012/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+013/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+014/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+015/foo.rb:3:5: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+016/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+017/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+018/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+019/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+019/foo.rb:6:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+020/foo.rb:2:3: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+020/foo.rb:4:3: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+021/foo.rb:2:3: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+021/foo.rb:4:3: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+021/foo.rb:6:3: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+022/foo.rb:2:3: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+022/foo.rb:6:3: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+023/foo.rb:2:3: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+023/foo.rb:5:5: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+023/foo.rb:8:7: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+027/foo.rb:1:1: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+028/foo.rb:1:1: W: [Corrected] Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
 
 ==> corrected/000/foo.rb 23 <==
 require_relative 'bar'
@@ -16,8 +68,42 @@ require_relative 'bar'
 ==> corrected/001/foo.rb 23 <==
 require_relative 'bar'
 
-==> corrected/008/foo.rb 23 <==
+==> corrected/005/foo.rb 20 <==
+; register_handlers
+
+==> corrected/006/foo.rb 16 <==
+prepare; # keep
+
+==> corrected/020/foo.rb 23 <==
+if standalone
+else
+end
+
+==> corrected/021/foo.rb 34 <==
+begin
+rescue LoadError
+ensure
+end
+
+==> corrected/022/foo.rb 60 <==
+configure do
+end
+configure do |config|
+  config.prepare
+end
+
+==> corrected/023/foo.rb 83 <==
+class Loader
+
+  def load_self(kind)
+    case kind
+    when :self
+    end
+  end
+end
+
+==> corrected/027/foo.rb 23 <==
 require_relative 'bar'
 
-==> corrected/009/foo.rb 0 <==
+==> corrected/028/foo.rb 0 <==
 

@@ -133,3 +133,22 @@ raise RuntimeError.new(
   MSG
 )
 
+==> 039.rb 88 <==
+messages.fetch(<<~KEY) { raise RuntimeError.new(
+  greeting
+KEY
+  'missing message'
+) }
+
+==> 040.rb 84 <==
+messages.fetch(<<~KEY) { raise(RuntimeError,
+  greeting
+KEY
+  'missing message'
+) }
+
+==> 041.rb 53 <==
+raise RuntimeError.new(
+  'missing message' # keep
+)
+

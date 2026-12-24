@@ -561,7 +561,166 @@ class << self
   extend SomeModule
 end
 
-==> 051.rb 59 <==
+==> 051.rb 49 <==
+class Foo
+  def bar
+    1
+  end
+
+  CONST = 1
+end
+
+==> 052.rb 72 <==
+class Foo
+  def bar
+    1
+  end
+
+  CONST = 1
+
+  def baz
+    2
+  end
+end
+
+==> 053.rb 50 <==
+class Foo
+  def bar
+    1
+  end
+
+
+  CONST = 1
+end
+
+==> 054.rb 71 <==
+class Foo
+  def bar
+    1
+  end
+
+  CONST = 1
+  def baz
+    2
+  end
+end
+
+==> 055.rb 62 <==
+class Foo
+  def bar
+    1
+  end
+
+  FIRST = 1
+  SECOND = 2
+end
+
+==> 056.rb 85 <==
+class Foo
+  def bar
+    1
+  end
+
+  FIRST = 1
+  SECOND = 2
+
+  def baz
+    2
+  end
+end
+
+==> 057.rb 70 <==
+class Foo
+  def bar
+    1
+  end
+
+  include Comparable
+  CONST = 1
+end
+
+==> 058.rb 85 <==
+class Foo
+  def bar
+    1
+  end
+
+  FIRST = 1
+
+  SECOND = 2
+  def baz
+    2
+  end
+end
+
+==> 059.rb 114 <==
+class Foo
+  def a
+  end
+  def self.b # rubocop:disable Layout/ClassStructure
+  end
+
+  CONST = 1
+  def c
+  end
+end
+
+==> 060.rb 101 <==
+class Foo
+  private
+
+  def a; end
+
+  public
+
+  private_class_method def self.b; end
+  def c; end
+end
+
+==> 061.rb 68 <==
+class Foo
+  def bar
+    1
+  end
+
+  CONST = 1
+  # def old_method
+end
+
+==> 062.rb 73 <==
+class Foo
+  def bar
+    1
+  end
+
+  A = 1
+  # def old_method
+
+  B = 2
+end
+
+==> 063.rb 59 <==
+class Foo
+  def foo
+  end
+  A = 1
+
+  B = 2
+  # def old
+end
+
+==> 064.rb 63 <==
+class Foo
+  def foo
+  end
+  A = 1
+
+  B = 2
+  def baz
+  end
+end
+
+==> 065.rb 59 <==
 class Foo
   attr_accessor :foo
   CONST = 'wrong place'

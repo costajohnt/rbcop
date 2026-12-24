@@ -50,34 +50,38 @@ puts
 $stdout.write
 STDERR.write
 
-==> 012/012_spec.rb 16 <==
+==> 012/012_spec.rb 59 <==
+puts 'error' unless success?
+print 'retrying' while retry?
+
+==> 013/013_spec.rb 16 <==
 p(do_something)
 
-==> 013/013_spec.rb 15 <==
+==> 014/014_spec.rb 15 <==
 p.do_something
 
-==> 014/014_spec.rb 37 <==
+==> 015/015_spec.rb 37 <==
 p(class: 'this `p` method is a DSL')
 
-==> 015/015_spec.rb 28 <==
+==> 016/016_spec.rb 28 <==
 p(&:this_p_method_is_a_dsl)
 
-==> 016/016_spec.rb 50 <==
+==> 017/017_spec.rb 50 <==
 # phlex-rails gem.
 div do
   p { 'Some text' }
 end
 
-==> 017/017_spec.rb 26 <==
+==> 018/018_spec.rb 26 <==
 obj.write { do_somethig }
 
-==> 018/018_spec.rb 31 <==
+==> 019/019_spec.rb 31 <==
 obj.write { do_something(_1) }
 
-==> 019/019_spec.rb 16 <==
+==> 020/020_spec.rb 16 <==
 p&.do_something
 
-==> 020/020_spec.rb 53 <==
+==> 021/021_spec.rb 53 <==
 # print "test"
 # p
 # $stdout.write

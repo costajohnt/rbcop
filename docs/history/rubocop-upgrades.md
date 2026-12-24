@@ -4,6 +4,27 @@ The record of each move of rbcop's target release (#299), newest first, as it st
 upgrade merged. The process is docs/upgrading-rubocop.md. Paths and host names describe the CI host
 at the time.
 
+## 1.92.2 to 1.93.0 (#884)
+
+Inventory taken 2026-12-23 (`docs/history/upgrade-1.93.0.tsv`, `docs/history/upgrade-1.93.0-lib.tsv`).
+rubocop-ast moves from 1.50.0 to 1.54.0, rubocop-rspec from 3.10.2 to 3.11.0 and
+rubocop-rspec_rails from 2.33.0 to 2.34.0, which add `RSpec/EmptyLineAfterSharedInclusion` and
+`RSpecRails/Timecop`. Prism stays at 1.9.0: rubocop-ast 1.54.0 also accepts Prism 2, whose port is
+#864 (minitest needs 6.1.0 there, 6.0.0 refuses Prism 2). On the corpora the core cops change by a
+few lines each. The integration branch is `feat/rubocop-1.93.0` (#913).
+
+### Gate environments for 1.93.0
+
+As for 1.92.2 below, with `1.93.0` in every name. What is new:
+
+- `record-oracles.sh` records the plugin sets with `ONLY` (`scripts/oracle.sh`), two recordings at a
+  time: about 2 hours instead of about 8. `SETS="rspec"` records only those sets again, `EMPTY=1`
+  only the missing or empty ones.
+- Two traps of `ONLY`: `--only Capybara` leaves out the nested `Capybara/RSpec` department, and a
+  set without offenses is empty, which `check-cops.sh` rejects as a failed recording. The recorder
+  names the nested department and adds `Layout/LineLength`, which no plugin gate compares.
+- `~/rubocop-1.93.0/bin/rubocop-rack2` runs RuboCop with Rack 2.2.24 for Discourse's rspec set.
+
 ## 1.92.1 to 1.92.2 (#704)
 
 Inventory taken 2026-10-29 (`docs/history/upgrade-1.92.2.tsv`, `docs/history/upgrade-1.92.2-lib.tsv`, release notes
