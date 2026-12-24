@@ -36,6 +36,8 @@ fn text(b: &[u8]) -> String {
 
 fn cli(config: &Path, args: &[&str], dir: &Path) -> Output {
     common::command(env!("CARGO_BIN_EXE_rbcop"))
+        // As the library runs in this process.
+        .env_remove("RBCOP_TEST_LF")
         .args(["--no-ruby", "--cache", "false", "--display-cop-names", "--format", "emacs", "-c"])
         .arg(config)
         .args(args)
