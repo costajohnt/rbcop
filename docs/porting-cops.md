@@ -590,9 +590,11 @@ scripts/check-cold.sh [Dept_Cop...] # offenses vs the oracle, plus `-A --only <c
 ### Differential fuzzing
 
 `scripts/fuzz/` compares rbcop with RuboCop on mutated corpus files (odd whitespace, comments,
-heredocs, encodings, truncations), which finds differences the fixed corpora never hit. Nothing
-runs it automatically: run a round on the CI host after a RuboCop upgrade (docs/upgrading-rubocop.md)
-and after a change to a shared helper or the parser layer. With `target/release/rbcop` built:
+heredocs, encodings, truncations), which finds differences the fixed corpora never hit. The CI
+host runs `scripts/fuzz/nightly.sh` after the nightly gate, with a new seed each night (the seed it
+prints repeats a failure). Run a round there yourself after a RuboCop upgrade
+(docs/upgrading-rubocop.md) and after a change to a shared helper or the parser layer. With
+`target/release/rbcop` built:
 
 ```sh
 export RBCOP_CORPUS=/path/to/corpus RUBOCOP=~/rubocop-1.93.0/bin/rubocop
