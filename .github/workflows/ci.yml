@@ -168,27 +168,38 @@ jobs:
       - name: Fixtures match RuboCop 1.93.0
         run: GEM_PATH="$RUNNER_TEMP/fixture-gems:$(gem env gempath)" scripts/check-fixtures.sh
 
-  # TEMPORARY, removed before merge: release.yml's windows job, which cannot be dispatched yet.
-  windows-archive-check:
+  # TEMPORARY, removed before merge: the tests that differ on Windows, without the full build.
+  windows-quick:
     runs-on: windows-2025
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - shell: bash
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      - name: RuboCop 1.93.0
+        shell: bash
+        run: |
+          set -eu
+          # GEMS up to rubocop itself, and the one plugin tests/fallback.rs needs.
+          for g in ${GEMS%% rubocop-performance:*} $(printf '%s\n' $GEMS | grep '^rubocop-rspec:'); do
+            gem install --no-document --ignore-dependencies "${g%%:*}" -v "${g#*:}"
+          done
+          rubocop --version
+      - name: Toolchain
+        shell: bash
         run: |
           rustup toolchain install
-          rustup target add x86_64-pc-windows-msvc
-      - shell: bash
+          rustc --version
+      # bindgen (ruby-prism-sys) loads libclang from the image's LLVM.
+      - name: Build and test
+        shell: bash
         env:
           LIBCLANG_PATH: C:\Program Files\LLVM\bin
-          WINDOWS_TARGETS: x86_64-pc-windows-msvc
+          RBCOP_REQUIRE_RUBOCOP: 1
+          CARGO_PROFILE_RELEASE_LTO: "off"
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: 1
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 256
         run: |
-          sh scripts/dist/build.sh $WINDOWS_TARGETS
-          for t in $WINDOWS_TARGETS; do
-            7z x -ounpacked dist/rbcop-*-"$t".zip
-            unpacked/rbcop-*-"$t"/rbcop.exe -v
-          done
-          find unpacked -type f; cat dist/*.sha256; (cd dist && sha256sum -c -- *.sha256)
+          cargo test --release --locked --no-fail-fast --test fallback --test library --test security
