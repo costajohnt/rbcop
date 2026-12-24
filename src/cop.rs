@@ -220,10 +220,14 @@ impl Cx<'_, '_> {
 
     /// Base#disable_uncorrectable: a `# rubocop:todo` comment for the offense (none if its line has
     /// one from this cop already), status `:corrected_with_todo`. True when the todo comment's
-    /// edit clobbered (the caller raises the cop error).
+    /// edit clobbered, or the file has no code (the caller raises the cop error).
     fn push_todo(&mut self, start: usize, end: usize, message: String) -> bool {
         let mut edits = None;
         if self.fixes.todo_lines.insert(self.src.line_of(start)) {
+            // AutocorrectLogic#multiline_ranges walks the AST, which is nil in a file of comments.
+            if start != end && self.facts.first_code.is_none() {
+                return true;
+            }
             let mut c = Corrector::new(self.facts.text.clone());
             crate::autocorrect::disable_offense(
                 &mut c,

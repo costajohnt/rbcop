@@ -18,8 +18,13 @@ rebuild between committing the checksums and uploading.
 
        scripts/dist/build.sh
 
-4. Copy all six `dist/rbcop-*.tar.gz` and `.sha256` files into one `dist/`, then build the gems
-   and the Homebrew formula:
+   And the Windows archive (`rbcop-X.Y.Z-x86_64-pc-windows-msvc.zip`), on Windows x86_64 with
+   Git Bash, LLVM (`LIBCLANG_PATH`) and 7-Zip (`rustup target add x86_64-pc-windows-msvc`):
+
+       sh scripts/dist/build.sh x86_64-pc-windows-msvc
+
+4. Copy all six `dist/rbcop-*.tar.gz`, the `dist/rbcop-*.zip` and their `.sha256` files into one
+   `dist/`, then build the gems and the Homebrew formula (neither includes Windows):
 
        scripts/dist/gem.sh                     # dist/gems/*.gem: six platform gems and the `ruby` one
        scripts/dist/homebrew.sh > dist/rbcop.rb
@@ -34,19 +39,21 @@ rebuild between committing the checksums and uploading.
    and the same for `dist/gems/rbcop-X.Y.Z.gem` (the `ruby` platform gem).
 6. Pin the checksums and check the installer against them:
 
-       (cd dist && sha256sum -- *.tar.gz rbcop.rb gems/*.gem | sed 's|  gems/|  |') \
+       (cd dist && sha256sum -- *.tar.gz *.zip rbcop.rb gems/*.gem | sed 's|  gems/|  |') \
          > packaging/checksums/X.Y.Z.sha256
        RBCOP_DOWNLOAD_BASE=file://$PWD/dist scripts/dist/install.sh X.Y.Z /tmp/b
 
    Commit the file, then tag that commit and push the tag: `git tag vX.Y.Z <sha> && git push origin
    vX.Y.Z`.
-7. Publish (after review): `gh release create vX.Y.Z --verify-tag dist/*.tar.gz dist/rbcop.rb
-   dist/gems/*.gem` (`--verify-tag` refuses to run without the pushed tag; otherwise gh would create
+7. Publish (after review): `gh release create vX.Y.Z --verify-tag dist/*.tar.gz dist/*.zip
+   dist/rbcop.rb dist/gems/*.gem` (`--verify-tag` refuses to run without the pushed tag; otherwise gh would create
    it from the default branch's tip, not the checksums commit), `gem push` each gem, and copy
    `dist/rbcop.rb` into the tap.
 
 With the workflow: run it with stage `build`; it attaches everything and a
-`SHA256SUMS` to a draft release. Commit that `SHA256SUMS` as `packaging/checksums/X.Y.Z.sha256`,
+`SHA256SUMS` to a draft release. When its `windows` job fails, the draft has everything but the
+Windows archive, and the run shows as failed with a warning on the `package` job. To try again,
+delete the draft and run the stage anew. Commit that `SHA256SUMS` as `packaging/checksums/X.Y.Z.sha256`,
 point the draft at that commit (`gh release edit vX.Y.Z --target <sha>`: the workflow creates it
 against the default branch, whose tip can be another commit by then), publish it (which creates the
 tag there), then run the workflow on the tag with stage `publish-gems`. Gems go out through RubyGems trusted publishing: register `release.yml`

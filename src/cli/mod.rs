@@ -2228,7 +2228,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         if let Some(bytes) = stdin_text {
             // --stdin with -a/-A: the corrected source is printed after the report (@options[:stdin]).
             if let Some(mode) = mode {
-                let c = rbcop::autocorrect::correct_bytes(path, &display, bytes.clone(), cfg, &selected, mode);
+                let c = rbcop::autocorrect::correct_bytes(path, &display, bytes.clone(), cfg, &selected, mode, false);
                 return Ok((c.report, c.source.map(|s| (s, None)), c.error, None, None));
             }
             return Ok((runner::inspect_bytes(path, &display, bytes.clone(), cfg, &selected), None, None, None, None));

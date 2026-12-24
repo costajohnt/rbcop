@@ -214,11 +214,23 @@ pub struct Corrected {
 /// RuboCop keeps each corrected source as UTF-8 and parses it again, so Parser::Source::Buffer
 /// transcodes it from the encoding a magic comment (still or newly) on its first line names once
 /// more: mojibake for non-ASCII text, or a transcoding error.
-fn reread(written: &Arc<str>) -> Result<Arc<str>, String> {
+/// `on_disk`: it is read back from the file, not kept in memory as --stdin and --lsp do.
+fn reread(corrected: &Arc<str>, on_disk: bool) -> Result<Arc<str>, String> {
+    let written = if on_disk { as_written(corrected) } else { (**corrected).into() };
     match crate::source::reencode(written.as_bytes().to_vec()) {
         crate::source::Reencoded::Text(text) => Ok(Arc::from(text)),
         crate::source::Reencoded::Error(_, message) => Err(message),
-        crate::source::Reencoded::AsIs(_) => Ok(written.clone()),
+        crate::source::Reencoded::AsIs(_) => Ok(Arc::from(written)),
+    }
+}
+
+/// Util.emulate_write_read_cycle: a corrected source as `write_source` leaves it on disk. Ruby
+/// writes files in text mode, which on Windows ends each line with CRLF.
+pub fn as_written(corrected: &str) -> std::borrow::Cow<'_, str> {
+    if crate::config::native_crlf() {
+        corrected.replace("\r\n", "\n").replace('\n', "\r\n").into()
+    } else {
+        corrected.into()
     }
 }
 
@@ -226,6 +238,7 @@ fn reread(written: &Arc<str>) -> Result<Arc<str>, String> {
 /// offenses corrected in earlier iterations (each with the source it was found in) plus all
 /// offenses of the last iteration, deduplicated and sorted like RuboCop's. `original` is the source
 /// as parsed; `written` the file as read (another text when transcoded), None when not UTF-8.
+#[allow(clippy::too_many_arguments)]
 fn correct(
     path: &Path,
     display: &str,
@@ -234,14 +247,15 @@ fn correct(
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Corrected {
     crate::directives::take_warnings();
     runner::take_abort();
-    let mut pass = inspection_loop(path, display, written, Ok(original.clone()), cfg, selected, mode);
+    let mut pass = inspection_loop(path, display, written, Ok(original.clone()), cfg, selected, mode, on_disk);
     // Runner#finalize_corrections: each loop's result against the source it started from.
     let mut diffs = Vec::new();
     if pass.changed {
-        diffs.push((original.clone(), pass.written.clone().unwrap()));
+        diffs.push((original.clone(), Arc::from(as_written(pass.written.as_ref().unwrap()))));
     }
     let mut changed = pass.changed;
     let mut offenses = std::mem::take(&mut pass.offenses);
@@ -282,8 +296,17 @@ fn correct(
             // from before (`offenses.select(&:corrected?) | new_offenses`); `--diff` shows one
             // diff, from the file as read to the source the last loop ended with.
             let rewritten: Arc<str> = Arc::from(c.rewrite());
-            pass = inspection_loop(path, display, Some(rewritten.clone()), reread(&rewritten), cfg, selected, mode);
-            let last = pass.written.get_or_insert(rewritten).clone();
+            pass = inspection_loop(
+                path,
+                display,
+                Some(rewritten.clone()),
+                reread(&rewritten, on_disk),
+                cfg,
+                selected,
+                mode,
+                on_disk,
+            );
+            let last = Arc::from(as_written(pass.written.get_or_insert(rewritten)));
             diffs = vec![(original.clone(), last)];
             offenses.retain(|o| o.corrected);
             offenses.append(&mut pass.offenses);
@@ -340,6 +363,7 @@ struct Pass {
 /// Layout/EndOfLine) and the normalised text the corrections apply to, so a CRLF a correction
 /// produced (`a\r` + inserted `\n`) disappears only if a later pass corrects. `written` is the
 /// first source as written (None: bytes no corrected source equals), `view` as parsed.
+#[allow(clippy::too_many_arguments)]
 fn inspection_loop(
     path: &Path,
     display: &str,
@@ -348,6 +372,7 @@ fn inspection_loop(
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Pass {
     // check_for_infinite_loop compares checksums of the sources as written.
     let mut seen: Vec<Option<Arc<str>>> = Vec::new();
@@ -402,7 +427,7 @@ fn inspection_loop(
                     changed = false;
                     break;
                 }
-                view = reread(&w);
+                view = reread(&w, on_disk);
                 written = Some(w);
                 changed = true;
             }
@@ -423,7 +448,7 @@ pub fn correct_file(
     mode: Mode,
 ) -> Result<Corrected, String> {
     let bytes = std::fs::read(path).map_err(|e| runner::io_error(&e, path))?;
-    let mut c = correct_bytes(path, display, bytes.clone(), cfg, selected, mode);
+    let mut c = correct_bytes(path, display, bytes.clone(), cfg, selected, mode, true);
     if c.source.is_some() {
         c.read = Some(bytes);
     }
@@ -441,11 +466,11 @@ pub fn correct_text(
     mode: Mode,
 ) -> Corrected {
     let text: Arc<str> = Arc::from(text);
-    correct(path, display, text.clone(), Some(text), cfg, selected, mode)
+    correct(path, display, text.clone(), Some(text), cfg, selected, mode, false)
 }
 
 /// `correct` for a source as read (a file or stdin), transcoded as `runner::inspect_bytes` does.
-/// The corrected source is UTF-8 whatever the encoding, as RuboCop writes it.
+/// `on_disk`: see `reread`. The corrected source is UTF-8 whatever the encoding, as RuboCop writes it.
 pub fn correct_bytes(
     path: &Path,
     display: &str,
@@ -453,6 +478,7 @@ pub fn correct_bytes(
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Corrected {
     let inspected = |bytes: Vec<u8>| Corrected {
         report: runner::inspect_bytes(path, display, bytes, cfg, selected),
@@ -463,12 +489,12 @@ pub fn correct_bytes(
     match crate::source::reencode(bytes.clone()) {
         crate::source::Reencoded::Text(text) => {
             let written = String::from_utf8(bytes).ok().map(Arc::from);
-            correct(path, display, Arc::from(text), written, cfg, selected, mode)
+            correct(path, display, Arc::from(text), written, cfg, selected, mode, on_disk)
         }
         crate::source::Reencoded::AsIs(_) => match String::from_utf8(bytes) {
             Ok(text) => {
                 let text: Arc<str> = Arc::from(text);
-                correct(path, display, text.clone(), Some(text), cfg, selected, mode)
+                correct(path, display, text.clone(), Some(text), cfg, selected, mode, on_disk)
             }
             // ponytail: never rewrite a source that is not valid UTF-8 and has no table; it is only inspected.
             Err(e) => inspected(e.into_bytes()),
@@ -681,9 +707,11 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
 /// writer guards against), then, as there, the new content goes to an exclusively created
 /// temporary file beside it that replaces it, so a failed write leaves the old file whole. In
 /// place when the file has other hard links or cannot be replaced with its permissions kept.
+/// Lines end with CRLF (`as_written`).
 #[cfg(not(unix))]
 pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBuf]) -> std::io::Result<bool> {
     use std::io::{Seek, Write};
+    let new = as_written(new);
     let target = std::fs::canonicalize(path)?;
     if outside_roots(&target, roots) {
         let msg = format!(
@@ -1091,7 +1119,7 @@ mod tests {
         let granted = icacls(&[]);
         assert_ne!(before, granted);
         assert!(write_source(&file, "new\n", Some(b"old\n"), &roots).unwrap());
-        assert_eq!(std::fs::read(&file).unwrap(), b"new\n");
+        assert_eq!(std::fs::read(&file).unwrap(), b"new\r\n");
         assert_eq!(icacls(&[]), granted);
         drop(write_contained(&file, b"todo\n", &roots, false).unwrap());
         assert_eq!(std::fs::read(&file).unwrap(), b"todo\n");
@@ -1105,10 +1133,10 @@ mod tests {
         let link = dir.join("y.rb");
         std::fs::hard_link(&file, &link).unwrap();
         assert!(write_source(&file, "z\n", None, &roots).unwrap());
-        assert_eq!(std::fs::read(&link).unwrap(), b"z\n");
+        assert_eq!(std::fs::read(&link).unwrap(), b"z\r\n");
         let err = write_contained(&file, b"no\n", &roots, false).unwrap_err();
         assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
-        assert_eq!(std::fs::read(&link).unwrap(), b"z\n");
+        assert_eq!(std::fs::read(&link).unwrap(), b"z\r\n");
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

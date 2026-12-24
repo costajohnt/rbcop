@@ -17,7 +17,7 @@ group :development do
 end
 ```
 
-and run `bundle install`. The gem ships a prebuilt binary, so no Rust toolchain is needed. There are gems for x86_64 and arm64 macOS and for x86_64 and aarch64 Linux (glibc and musl), plus a `ruby` platform gem carrying all of those binaries for lockfiles that list only `PLATFORMS ruby`. Windows is not supported yet.
+and run `bundle install`. The gem ships a prebuilt binary, so no Rust toolchain is needed. There are gems for x86_64 and arm64 macOS and for x86_64 and aarch64 Linux (glibc and musl), plus a `ruby` platform gem carrying all of those binaries for lockfiles that list only `PLATFORMS ruby`. There is no Windows gem: on Windows, use the `x86_64-pc-windows-msvc.zip` archive of a release that has one.
 
 If you replace the `gem "rubocop"` line in place, Bundler/OrderedGems may flag it: `rbcop` sorts before `rdoc` and `rspec`, where `rubocop` sorts after them. Move the line into alphabetical order (or run `bundle exec rbcop -a Gemfile`).
 

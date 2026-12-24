@@ -6,7 +6,10 @@ use std::process::Command;
 /// `program` with every variable rbcop reads (src/cli, src/config, src/formatter) cleared, and
 /// HOME pointed at a directory that does not exist so no user-level .rubocop.yml is picked up.
 pub fn command(program: impl AsRef<OsStr>) -> Command {
-    let mut cmd = Command::new(program);
+    let program = program.as_ref();
+    // RubyGems installs a `.bat` there, which Command only finds by its full name.
+    let windows_rubocop = cfg!(windows) && program == "rubocop";
+    let mut cmd = Command::new(if windows_rubocop { OsStr::new("rubocop.bat") } else { program });
     for var in [
         "RUBOCOP_OPTS",
         "RUBOCOP_TARGET_RUBY_VERSION",
@@ -29,6 +32,8 @@ pub fn command(program: impl AsRef<OsStr>) -> Command {
         cmd.env_remove(var);
     }
     cmd.env("HOME", "/nonexistent-rbcop-test-home");
+    // Recorded on Linux: LF is the native line ending. Tests of the platform's own remove this.
+    cmd.env("RBCOP_TEST_LF", "1");
     // The RuboCop fallback runs by default when a RuboCop is found; tests opt in (tests/fallback.rs).
     cmd.env("RBCOP_FALLBACK", "0");
     cmd

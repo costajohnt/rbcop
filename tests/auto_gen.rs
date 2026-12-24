@@ -138,6 +138,24 @@ fn regenerate_todo_takes_only_auto_gen_options() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// `--disable-uncorrectable` in a file without code: RuboCop 1.93.0's cops raise there instead of
+/// adding a todo comment. Adding one went on forever (#847).
+#[test]
+fn disable_uncorrectable_in_a_file_of_comments_is_a_cop_error() {
+    let dir = project("uncorrectable-comments");
+    let source = " # rubocop:todo Style/FrozenStringLiteralCommentsource 'x'\n";
+    fs::write(dir.join("a.rb"), source).unwrap();
+    let args = ["--cache", "false", "-a", "--disable-uncorrectable", "-f", "e", "--enable-pending-cops", "a.rb"];
+    let out = rbcop(&dir, &args);
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    for cop in ["Lint/CopDirectiveSyntax", "Style/FrozenStringLiteralComment"] {
+        assert!(stderr.contains(&format!("An error occurred while {cop} cop was inspecting")), "{stderr}");
+    }
+    assert_eq!(out.status.code(), Some(1), "{stderr}");
+    assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap().trim_end(), source.trim());
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// `-c` naming the working directory's own config: the todo beside it is inherited by its bare name.
 #[test]
 fn config_option_in_the_working_directory_inherits_the_todo() {

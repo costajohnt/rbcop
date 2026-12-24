@@ -14,8 +14,19 @@ use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 const FORMATTER: &str = include_str!("../fallback_formatter.rb");
 
 /// Loaded through RUBYOPT before RuboCop: the child reads no `.rubocop` arguments file (the prepend
-/// on the singleton class outlives RuboCop's own `def self.read_as_arguments`).
-const PRELOAD: &str = "module RuboCop\n  class ArgumentsFile\n    singleton_class.prepend(Module.new { def read_as_arguments = [] })\n  end\nend\n";
+/// on the singleton class outlives RuboCop's own `def self.read_as_arguments`). In its place come the
+/// NUL-separated arguments of the file RBCOP_FALLBACK_ARGS names, if any, after the command's own.
+const PRELOAD: &str = r#"module RuboCop
+  class ArgumentsFile
+    singleton_class.prepend(Module.new do
+      def read_as_arguments
+        file = ENV.fetch('RBCOP_FALLBACK_ARGS', nil) or return []
+        (@rbcop_arguments ||= ARGV.shift(ARGV.size) + File.read(file, encoding: 'UTF-8').split("\0")).dup
+      end
+    end)
+  end
+end
+"#;
 
 /// The RuboCop command the fallback runs, or None when it does not run. RBCOP_FALLBACK=0 turns it
 /// off; otherwise `RBCOP_RUBOCOP` when set, else `bundle exec rubocop` when the bundle locks the
@@ -334,21 +345,24 @@ pub fn run(
     // stdout as it would from RuboCop.
     let report = dir.0.join("offenses");
     cmd.args(words);
+    let mut args: Vec<std::ffi::OsString> = Vec::new();
     // RuboCop inspects in parallel only with its result cache on (#831), also when rbcop's is off:
     // the child's lives in this run's directory, so it is always cold (no cached offenses come
     // back) and removed with it. RUBOCOP_CACHE_ROOT wins over the config's CacheRootDirectory;
     // resolved, as ResultCache#symlink_protection_triggered? warns about a symlink in it (macOS's
     // /var).
-    if c.parallel && c.stdin.is_none() && files.len() > 1 {
+    // Not on Windows, whose Ruby cannot fork.
+    if c.parallel && c.stdin.is_none() && files.len() > 1 && !cfg!(windows) {
         let root = std::fs::canonicalize(&dir.0).unwrap_or_else(|_| dir.0.clone());
-        cmd.arg("--parallel").env("RUBOCOP_CACHE_ROOT", root.join("cache"));
+        args.push("--parallel".into());
+        cmd.env("RUBOCOP_CACHE_ROOT", root.join("cache"));
     } else {
-        cmd.args(["--cache", "false"]);
+        args.extend(["--cache", "false"].map(Into::into));
     }
-    cmd.arg("--require").arg(&fmt).args(["--format", "RbcopFallbackFormatter"]);
-    cmd.arg("--out").arg(&report);
+    args.extend(["--require".into(), fmt.into(), "--format".into(), "RbcopFallbackFormatter".into()]);
+    args.extend(["--out".into(), report.clone().into()]);
     if !except.is_empty() {
-        cmd.args(["--except", &except.join(",")]);
+        args.extend(["--except".into(), except.join(",").into()]);
     }
     if implemented.is_empty() {
         cmd.env("RBCOP_FALLBACK_SYNTAX", "1");
@@ -366,7 +380,7 @@ pub fn run(
     // names in --except and in the config, which rbcop has checked.
     let registered = rbcop::plugin::registered_cops();
     if !registered.is_empty() {
-        cmd.arg("--ignore-unrecognized-cops");
+        args.push("--ignore-unrecognized-cops".into());
         cmd.env("RBCOP_REGISTERED", registered.iter().map(|c| c.name).collect::<Vec<_>>().join(","));
     }
     if let Some(paths) = rubylib {
@@ -400,10 +414,10 @@ pub fn run(
     };
     let o = c.opts;
     if let Some(cfg) = &o.config_file {
-        cmd.arg("--config").arg(cfg);
+        args.extend(["--config".into(), cfg.into()]);
     }
     if !o.only.is_empty() {
-        cmd.args(["--only", &o.only.join(",")]);
+        args.extend(["--only".into(), o.only.join(",").into()]);
     }
     // The pending flags are forwarded only as given: --disable-pending-cops wins over `NewCops:
     // enable` (Registry#enabled_pending_cop?). The child's pending-cops banner is silenced by the
@@ -428,7 +442,7 @@ pub fn run(
         (c.autocorrect == Some(Mode::All), "--autocorrect-all"),
     ] {
         if on {
-            cmd.arg(flag);
+            args.push(flag.into());
         }
     }
     // ponytail: one argv for every file; ARG_MAX (1 MiB on macOS) fits ~10k typical paths.
@@ -437,11 +451,19 @@ pub fn run(
     let stdin_out = dir.0.join("stdin");
     match c.stdin {
         Some(_) => {
-            cmd.arg("--stdin").args(files).stdin(Stdio::piped()).env("RBCOP_FALLBACK_STDIN", &stdin_out);
+            args.push("--stdin".into());
+            cmd.stdin(Stdio::piped()).env("RBCOP_FALLBACK_STDIN", &stdin_out);
         }
-        None => {
-            cmd.arg("--").args(files);
-        }
+        None => args.push("--".into()),
+    }
+    args.extend(files.iter().map(Into::into));
+    // On Windows `rubocop` is a .bat, and cmd.exe runs at most 8,191 characters: --except alone is
+    // longer. The arguments go to a file there, which PRELOAD reads.
+    if cfg!(windows) {
+        let text: Vec<_> = args.iter().map(|a| a.to_string_lossy()).collect();
+        cmd.env("RBCOP_FALLBACK_ARGS", write("args", &text.join("\0"))?);
+    } else {
+        cmd.args(&args);
     }
     // Under -a/-A the offsets refer to the source RuboCop read, which it then rewrites.
     let originals: HashMap<&PathBuf, Arc<str>> = if c.autocorrect.is_some() {
@@ -522,7 +544,8 @@ pub fn run(
     // 0: no offenses, 1: offenses; anything else is RuboCop failing (its stderr was passed through).
     // The formatter's last line tells a run from a wrapper failing with 1 (an rbenv shim with the
     // project's Ruby missing, `bundle exec` outside an installed bundle).
-    let report = String::from_utf8_lossy(&report);
+    // Ruby on Windows ends lines with CRLF.
+    let report = String::from_utf8_lossy(&report).replace("\r\n", "\n");
     let body = report.strip_suffix("rbcop-fallback-done\n");
     let (true, Some(body)) = (matches!(status.code(), Some(0 | 1)), body) else {
         return Err(format!(

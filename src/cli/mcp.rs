@@ -490,11 +490,13 @@ impl Server {
         let corrected = run.corrected.clone().unwrap_or_default();
         let problems = (self.runtime.errors.clone(), self.runtime.warnings.clone());
         let changed = !run.looped && source != corrected;
-        // Server#leftover_offenses (Util.emulate_write_read_cycle changes nothing off Windows).
-        let (offenses, cfg) = if changed || source == corrected {
+        // Server#leftover_offenses: corrected code is checked with LF, which writing turns into CRLF
+        // on Windows, so there the file is checked again as written.
+        let on_disk = if changed { autocorrect::as_written(&corrected).into_owned() } else { source.clone() };
+        let (offenses, cfg) = if on_disk == corrected {
             (run.offs(|o| !o.corrected), run.cfg.clone())
         } else {
-            let again = self.runtime.raw_offenses(file, source.clone(), &options)?;
+            let again = self.runtime.raw_offenses(file, on_disk, &options)?;
             (again.offs(|_| true), again.cfg.clone())
         };
         (self.runtime.errors, self.runtime.warnings) = problems;
@@ -502,7 +504,8 @@ impl Server {
         entry.corrected = Some(changed);
         if changed {
             if request.dry_run {
-                entry.diff = Some(rbcop::unified_diff::unified_diff(&entry.path, &source, &corrected));
+                entry.diff =
+                    Some(rbcop::unified_diff::unified_diff(&entry.path, &source, &autocorrect::as_written(&corrected)));
             } else {
                 self.write_file(file, &corrected)?;
             }
@@ -697,7 +700,7 @@ impl Server {
         if runs_code_when_loaded(&real) {
             return Err(refuse_evaluated(path, &real));
         }
-        if real.is_file() && std::fs::read(&real).is_ok_and(|b| b == content.as_bytes()) {
+        if real.is_file() && std::fs::read(&real).is_ok_and(|b| b == autocorrect::as_written(content).as_bytes()) {
             return Ok(());
         }
         let _synced = autocorrect::SyncWrittenDirs;

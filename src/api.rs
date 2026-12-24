@@ -135,7 +135,8 @@ impl Config {
             cop_registry::scoped(&self.0.loaded, || match mode {
                 None => (runner::inspect_bytes(path, &display, source.to_vec(), cfg, &selected), None, None),
                 Some(mode) => {
-                    let c = crate::autocorrect::correct_bytes(path, &display, source.to_vec(), cfg, &selected, mode);
+                    let c =
+                        crate::autocorrect::correct_bytes(path, &display, source.to_vec(), cfg, &selected, mode, true);
                     (c.report, c.source, c.error)
                 }
             })

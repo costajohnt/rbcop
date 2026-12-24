@@ -48,11 +48,12 @@ fn config_scenarios_match_rubocop() {
     let mut names: Vec<_> = std::fs::read_dir(&root).unwrap().flatten().map(|e| e.path()).collect();
     names.sort();
     for dir in names {
-        // These need RuboCop, a plugin or Bundler's gems installed; the Windows job installs no gems.
+        // These need a plugin or Bundler's gems installed; the Windows job installs few gems.
         const GEMS: &[&str] = &[
             "plugin_class_name_not_required",
             "plugin_internal_affairs",
             "project_index_gems",
+            "project_index_gems_missing",
             "require_namespace_feature",
             "require_rubocop_gem",
         ];
