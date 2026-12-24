@@ -618,6 +618,11 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - RuboCop's formatters abort the whole run (`invalid byte sequence in UTF-8` from `String#tr`)
   when an offense message quotes invalid UTF-8 (from a non-UTF-8 source); rbcop reports the file and
   goes on.
+- On Windows, offenses from the RuboCop fallback are not kept in rbcop's result cache (its
+  handshake passes the child a pipe as fd 3), so every run starts RuboCop for them. Files other
+  than corrected sources (`.rubocop_todo.yml`, `--out`) are written with LF; RuboCop writes CRLF.
+- `-a --disable-uncorrectable` on a file of only comments: the cop errors are RuboCop's, but a
+  misspelled cop name in a directive also gets its Lint/RedundantCopDisableDirective offense.
 - A unary minus separated from a numeric literal (`- 0.09e3`, `-\n1`) is one negative literal for
   RuboCop (the translation layer's `numeric_negate`, its range starting at the `-`) and a `-@` call
   on the literal for rbcop's cops: ranges and sources of numeric-literal cops differ there
