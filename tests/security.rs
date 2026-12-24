@@ -60,6 +60,6 @@ fn autocorrect_write_skips_a_file_changed_since_read() {
         assert_eq!(fs::read_to_string(&file).unwrap(), "edited\n");
     }
     assert!(rbcop::autocorrect::write_source(&file, "corrected\n", Some(b"edited\n"), &roots).unwrap());
-    assert_eq!(fs::read_to_string(&file).unwrap(), "corrected\n");
+    assert_eq!(fs::read_to_string(&file).unwrap(), rbcop::autocorrect::as_written("corrected\n"));
     fs::remove_dir_all(&dir).unwrap();
 }

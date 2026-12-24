@@ -102,7 +102,7 @@ fn compare(dir: &Path) -> Result<bool, String> {
         let f = autocorrect(&bytes, &path, &config, Mode::All);
         fixed.extend(emacs(&path, &f.report));
         errors.extend(f.report.errors);
-        sources.push((path, f.source.map_or(bytes, String::into_bytes)));
+        sources.push((path, f.source.map_or(bytes, |s| rbcop::autocorrect::as_written(&s).into_owned().into_bytes())));
     }
     let check = |what: &str, out: &Output, mut found: Vec<String>| {
         let mut expected = sorted(text(&out.stdout).lines().map(String::from).collect());
@@ -387,7 +387,7 @@ fn deep_nesting_does_not_overflow_the_callers_stack() {
             assert_eq!(report.errors.is_empty(), depth == 990, "{:?}", report.errors);
             assert!(report.errors.iter().all(|e| text(&out.stderr).contains(e)), "{:?}", report.errors);
         }
-        assert_eq!(fixed.source.unwrap_or(source), fs::read_to_string(&file).unwrap());
+        assert_eq!(fixed.source.map_or(source, |s| rbcop::autocorrect::as_written(&s).into_owned()), fs::read_to_string(&file).unwrap());
     }
     let _ = fs::remove_dir_all(&dir);
 }
