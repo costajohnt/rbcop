@@ -57,6 +57,8 @@ fn project(name: &str) -> Project {
     let dir = std::env::temp_dir().join(format!("rbcop-fallback-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).unwrap();
+    // The CI runner's TEMP has an 8.3 name (RUNNER~1), which rbcop expands and Ruby does not.
+    let dir = if cfg!(windows) { rbcop::config::without_verbatim(dir.canonicalize().unwrap()) } else { dir };
     fs::write(dir.join("Gemfile"), "").unwrap();
     fs::write(dir.join("no_foo.rb"), COP).unwrap();
     fs::write(dir.join(".rubocop.yml"), CONFIG).unwrap();
@@ -1773,6 +1775,7 @@ fn prepended_native_cop_runs_in_rubocop() {
 /// #831: the child inspects in RuboCop's worker processes when RuboCop would (its result cache in a
 /// directory of the run's own, removed afterwards), in one process when it would not, and its
 /// output matches RuboCop's either way.
+#[cfg(unix)] // Ruby cannot fork on Windows
 #[test]
 fn child_inspects_in_parallel_workers() {
     if !have_rubocop() {

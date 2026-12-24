@@ -387,7 +387,10 @@ fn deep_nesting_does_not_overflow_the_callers_stack() {
             assert_eq!(report.errors.is_empty(), depth == 990, "{:?}", report.errors);
             assert!(report.errors.iter().all(|e| text(&out.stderr).contains(e)), "{:?}", report.errors);
         }
-        assert_eq!(fixed.source.map_or(source, |s| rbcop::autocorrect::as_written(&s).into_owned()), fs::read_to_string(&file).unwrap());
+        assert_eq!(
+            fixed.source.map_or(source, |s| rbcop::autocorrect::as_written(&s).into_owned()),
+            fs::read_to_string(&file).unwrap()
+        );
     }
     let _ = fs::remove_dir_all(&dir);
 }
