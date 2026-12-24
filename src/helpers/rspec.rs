@@ -844,19 +844,9 @@ pub fn skip_or_pending_inside_block(node: &Node) -> bool {
 /// A structural key of an optional node (rubocop-ast nodes compare by type and children): its parser
 /// s-expression, `nil` for none.
 pub fn skey(src: &crate::source::Source, node: Option<&Node>) -> String {
-    match node {
-        None => "nil".to_string(),
-        // a body of several statements is a parser `begin`
-        Some(n) if n.as_statements_node().is_some() => {
-            let kids: Vec<Node> = n.as_statements_node().unwrap().body().iter().collect();
-            match kids.len() {
-                0 => "nil".to_string(),
-                1 => skey(src, kids.first()),
-                _ => format!("(begin {})", skeys(src, &kids)),
-            }
-        }
-        Some(n) => helpers::parser_sexp::sexp(n, src).unwrap_or_else(|| format!("?{}", node_text(n))),
-    }
+    node.map_or("nil".to_string(), |n| {
+        helpers::parser_sexp::sexp(n, src).unwrap_or_else(|| format!("?{}", node_text(n)))
+    })
 }
 
 /// Structural key of a list of nodes.
