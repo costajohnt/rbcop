@@ -16,7 +16,7 @@ version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-rbcop = "=0.5.0" # exact: see "What may change"
+rbcop = "=0.6.0" # exact: see "What may change"
 
 # rbcop's own binary uses it on Linux; the system allocators slow the worker threads down.
 [target.'cfg(target_os = "linux")'.dependencies]
