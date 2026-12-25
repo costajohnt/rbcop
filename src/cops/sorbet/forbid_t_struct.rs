@@ -287,7 +287,7 @@ impl ForbidTStruct {
         let mut sorted: Vec<&Prop> = props.iter().collect();
         uniform_sort_by(&mut sorted, &|p: &&Prop| i64::from(p.optional()));
         let max = helpers::statement_modifier::max_line_length(cx);
-        let fits = |line: &str| max.is_none_or(|m| line.chars().count() as f64 <= m);
+        let fits = |line: &str| max.is_none_or(|m| cx.src.char_len(line) as f64 <= m);
         let params: Vec<String> = sorted.iter().map(|p| p.sig_param(rbs)).collect::<Result<_, _>>()?;
         let mut s = String::from("\n");
         if rbs {

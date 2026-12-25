@@ -35,9 +35,9 @@ impl Cop for RedundantRegexpEscape {
                 || ALLOWED_ALWAYS_ESCAPES.contains(ch)
                 || Some(ch) == open_last
                 || Some(ch) == close_first
-                || (index > 0 && (ch == '@' || ch == '$') && lit.content_char(src, index - 1) == Some('#'))
+                || (index > 0 && (ch == '@' || ch == '$') && lit.content_char(cx.src, index - 1) == Some('#'))
                 || if e.in_set {
-                    ch == '-' && !begins_or_ends_with_escaped_hyphen(&lit, src, index)
+                    ch == '-' && !begins_or_ends_with_escaped_hyphen(&lit, cx.src, index)
                 } else {
                     ALLOWED_OUTSIDE_CHAR_CLASS_METACHAR_ESCAPES.contains(ch)
                 };
@@ -45,15 +45,15 @@ impl Cop for RedundantRegexpEscape {
                 continue;
             }
             let start = lit.source_offset(src, e.start);
-            let end = advance_chars(src, start, 2);
+            let shown = lit.shown_range(cx.src, e.start, 2);
             let one = advance_chars(src, start, 1);
-            cx.add_fix(start, end, "Redundant escape inside regexp literal", |c| c.remove(start, one));
+            cx.add_fix(shown.0, shown.1, "Redundant escape inside regexp literal", |c| c.remove(start, one));
         }
     }
 }
 
 /// char_class_begins_or_ends_with_escaped_hyphen?
-fn begins_or_ends_with_escaped_hyphen(lit: &helpers::regexp_parser::Literal, src: &str, index: isize) -> bool {
+fn begins_or_ends_with_escaped_hyphen(lit: &helpers::regexp_parser::Literal, src: &crate::source::Source, index: isize) -> bool {
     if lit.content_char(src, index + 2) == Some(']') {
         true
     } else if lit.content_char(src, index - 1) == Some('[') {

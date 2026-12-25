@@ -63,7 +63,8 @@ impl Cop for RedundantRegexpQuantifiers {
             let msg = format!("Replace redundant quantifiers `{ctext}` and `{gtext}` with a single `{replacement}`.");
             let off = |b: usize| lit.source_offset(src, b);
             let (gs, ge, cs, ce) = (off(gq.start), off(gq.end), off(cq.start), off(cq.end));
-            cx.add_fix(cs, ge, msg, |c| {
+            let shown = |b: usize| lit.shown_range(cx.src, b, 0).0;
+            cx.add_fix(shown(cq.start), shown(gq.end), msg, |c| {
                 c.replace(gs, ge, "");
                 c.replace(cs, ce, replacement);
             });

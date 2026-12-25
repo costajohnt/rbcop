@@ -51,7 +51,7 @@ impl Cop for ArrayLiteralInRegexp {
                 continue;
             };
             let escaped: Vec<String> = values.iter().map(|v| regexp_escape(v)).collect();
-            let (msg, replacement) = if values.iter().all(|v| v.chars().count() == 1) {
+            let (msg, replacement) = if values.iter().all(|v| cx.src.char_len(v) == 1) {
                 ("Use a character class instead of interpolating an array in a regexp.", format!("[{}]", escaped.join("")))
             } else {
                 ("Use alternation instead of interpolating an array in a regexp.", format!("(?:{})", escaped.join("|")))

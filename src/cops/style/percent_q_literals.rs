@@ -45,6 +45,10 @@ impl Cop for PercentQLiterals {
         if str_value(&corrected).as_deref() != Some(s.unescaped()) {
             return;
         }
+        // The reparsed copy is UTF-8, and a binary string with non-ASCII bytes never equals it.
+        if cx.src.binary && !s.unescaped().is_ascii() {
+            return;
+        }
         let msg = if lower {
             "Do not use `%Q` unless interpolation is needed. Use `%q`."
         } else {

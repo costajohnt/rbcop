@@ -28,9 +28,9 @@ fn offenses(parsed: &Parsed) -> Vec<usize> {
     out
 }
 
-fn report(cx: &mut Cx, start: usize) {
+fn report(cx: &mut Cx, shown: (usize, usize), start: usize) {
     let end = advance_chars(cx.src.text, start, 1);
-    cx.add_fix(start, end, MSG, |c| c.replace(start, end, "\\]"));
+    cx.add_fix(shown.0, shown.1, MSG, |c| c.replace(start, end, "\\]"));
 }
 
 /// `each_descendant(:dstr).any?`.
@@ -80,7 +80,7 @@ impl Cop for UnescapedBracketInRegexp {
             let Some(lit) = literal(node) else { return };
             let Some(parsed) = parse(&lit.pattern, lit.extended) else { return };
             for pos in offenses(&parsed) {
-                report(cx, lit.source_offset(src, pos));
+                report(cx, lit.shown_range(cx.src, pos, 1), lit.source_offset(src, pos));
             }
             return;
         };

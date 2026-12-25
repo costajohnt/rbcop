@@ -612,6 +612,11 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   also counts as 3 bytes in later columns of its line (RuboCop: 1 per byte), e.g. the end of
   Lint/PercentSymbolArray's range on `%i[\xC0 :foo]` (`scripts/cold-skip.txt`).
   Sources that must be UTF-8 and are not get RuboCop's `Lint/Syntax: Invalid byte sequence in utf-8.`
+  In a binary source the regexp cops report RuboCop's ranges (pattern character indexes used as byte
+  offsets, so a range after a multibyte character is off by its extra bytes), but `-a` and `-A` edit
+  the element itself: RuboCop edits at the shifted offset and can cut a character in half.
+  Style/SymbolArray's correction writes non-ASCII elements as they are (`%i[é]`), where RuboCop's
+  has byte escapes (`%I[\xC3\xA9]`).
 - RuboCop's formatters abort the whole run (`invalid byte sequence in UTF-8` from `String#tr`)
   when an offense message quotes invalid UTF-8 (from a non-UTF-8 source); rbcop reports the file and
   goes on.

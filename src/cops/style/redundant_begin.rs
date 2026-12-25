@@ -435,7 +435,7 @@ fn too_long_when_joined(cx: &Cx, b: &BeginNode) -> bool {
         return false;
     }
     let (s, e) = (statement.location().start_offset(), statement.location().end_offset());
-    let mut length = cx.src.text[s..e].chars().count();
+    let mut length = cx.src.char_len(&cx.src.text[s..e]);
     if low_precedence_statement(&statement) {
         // parentheses_width
         length += if helpers::statement_modifier::space_inside_parens(cx) { 4 } else { 2 };
