@@ -133,7 +133,13 @@ pub fn last_match(pattern: &Regex, line: &str) -> Option<(usize, usize)> {
 /// `find_excessive_range`, in character columns: the last match (`last_uri` / `last_match`),
 /// extended to the next whitespace (or past the line's closing `}`), when it starts or ends at or
 /// beyond `max`. `diff` is the line's tab indentation difference.
-pub fn find_excessive_range(line: &str, last: Option<(usize, usize)>, max: f64, diff: usize) -> Option<(usize, usize)> {
+pub fn find_excessive_range(
+    binary: bool,
+    line: &str,
+    last: Option<(usize, usize)>,
+    max: f64,
+    diff: usize,
+) -> Option<(usize, usize)> {
     let (start, mut end) = last?;
     if BRACED_LINE.is_match(line)
         && let Some(close) = line[end..].rfind('}')
@@ -141,7 +147,7 @@ pub fn find_excessive_range(line: &str, last: Option<(usize, usize)>, max: f64, 
         end += close + 1;
     }
     end += line[end..].bytes().position(crate::helpers::parser_tokens::is_ruby_space).unwrap_or(line.len() - end);
-    let col = |b: usize| line[..b].chars().count() + diff;
+    let col = |b: usize| crate::source::char_len(binary, &line[..b]) + diff;
     let (b, e) = (col(start), col(end));
     (b as f64 >= max || e as f64 >= max).then_some((b, e))
 }

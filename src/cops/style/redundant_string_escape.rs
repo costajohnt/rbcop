@@ -116,7 +116,7 @@ impl Cop for RedundantStringEscape {
             }
             let c2 = after.next();
             let c3 = after.next();
-            if c1 == '\\' || c1.is_alphanumeric() {
+            if c1 == '\\' || (c1.is_alphanumeric() && (!cx.src.binary || c1.is_ascii())) {
                 continue;
             }
             if c1 == ' ' && ctx.space_ok {
@@ -138,8 +138,11 @@ impl Cop for RedundantStringEscape {
             if ctx.delims.is_some_and(|(o, c)| c1 == o || c1 == c) {
                 continue;
             }
+            // In a binary source the escaped character is one byte.
+            let shown = cx.src.char_end(b + 1);
+            let c1 = String::from_utf8_lossy(&text.as_bytes()[b + 1..shown]);
             let msg = format!("Redundant escape of {c1} inside string literal.");
-            cx.add_fix(b, e, msg, |c| c.remove(b, b + 1));
+            cx.add_fix(b, shown, msg, |c| c.remove(b, b + 1));
         }
     }
 }

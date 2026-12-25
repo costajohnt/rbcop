@@ -1,0 +1,38 @@
+binary.rb:14:2: W: [Correctable] Lint/ArrayLiteralInRegexp: Use alternation instead of interpolating an array in a regexp.
+binary.rb:15:5: W: [Correctable] Lint/DuplicateRegexpCharacterClassElement: Duplicate element inside regexp character class
+binary.rb:16:7: C: [Correctable] Style/RedundantRegexpEscape: Redundant escape inside regexp literal
+binary.rb:17:1: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:"\xE3\x81\x93\xE3\x81\xAB"` instead.
+binary.rb:18:1: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:"\xC3\xA9"` instead.
+binary.rb:20:1: C: [Correctable] Style/PercentQLiterals: Do not use `%Q` unless interpolation is needed. Use `%q`.
+binary.rb:21:18: C: [Correctable] Style/StringHashKeys: Prefer symbols instead of strings as hash keys.
+binary.rb:21:7: C: [Correctable] Style/StringHashKeys: Prefer symbols instead of strings as hash keys.
+binary.rb:22:3: C: Style/AsciiComments: Use only ascii symbols in comments.
+binary.rb:3:1: C: Naming/VariableName: Use snake_case for variable names.
+binary.rb:4:5: C: Naming/MethodName: Use snake_case for method names.
+binary.rb:5:61: C: Layout/LineLength: Line is too long. [65/60]
+binary.rb:6:61: C: Layout/LineLength: Line is too long. [121/60]
+binary.rb:9:54: C: [Correctable] Style/IfUnlessModifier: Modifier form of `if` makes the line too long.
+binary.rb:9:61: C: Layout/LineLength: Line is too long. [82/60]
+property.rb:3:1: F: Lint/Syntax: invalid character property name {L}: /\p{L}\xC3\xA9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:3:5: F: Lint/Syntax: empty range in char class: /[b-a]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:4:5: F: Lint/Syntax: empty range in char class: /[b-a]\/\xC3\xA9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:5:5: F: Lint/Syntax: empty range in char class: /[b-a]\/\xC3\xA9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:6:5: F: Lint/Syntax: empty range in char class: /[b-a]\xE3\x81\x82\xF0\x9F\x90\xA7	x/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:7:5: F: Lint/Syntax: empty range in char class: /[b-a]\x01\/ / (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:3:5: F: Lint/Syntax: empty range in char class: /[b-a]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:4:5: F: Lint/Syntax: empty range in char class: /[b-a]\/\u00E9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:5:5: F: Lint/Syntax: empty range in char class: /[b-a]\/\u00E9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:6:5: F: Lint/Syntax: empty range in char class: /[b-a]\u3042\u{1F427}	x/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:7:5: F: Lint/Syntax: empty range in char class: /[b-a]\x01\/ / (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+utf8.rb:10:1: C: [Correctable] Style/IfUnlessModifier: Favor modifier `if` usage when having a single-line body. Another good alternative is the usage of control flow `&&`/`||`.
+utf8.rb:13:7: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
+utf8.rb:14:2: W: [Correctable] Lint/ArrayLiteralInRegexp: Use a character class instead of interpolating an array in a regexp.
+utf8.rb:15:5: W: [Correctable] Lint/DuplicateRegexpCharacterClassElement: Duplicate element inside regexp character class
+utf8.rb:16:7: C: [Correctable] Style/RedundantRegexpEscape: Redundant escape inside regexp literal
+utf8.rb:17:1: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:こに` instead.
+utf8.rb:18:1: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:é` instead.
+utf8.rb:19:1: C: [Correctable] Style/PercentQLiterals: Do not use `%Q` unless interpolation is needed. Use `%q`.
+utf8.rb:20:1: C: [Correctable] Style/PercentQLiterals: Do not use `%Q` unless interpolation is needed. Use `%q`.
+utf8.rb:21:7: C: [Correctable] Style/StringHashKeys: Prefer symbols instead of strings as hash keys.
+utf8.rb:6:61: C: Layout/LineLength: Line is too long. [65/60]
+utf8.rb:7:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.

@@ -166,7 +166,7 @@ impl HeredocIndentation {
             return false;
         }
         let max = helpers::statement_modifier::line_length_max(&line_length);
-        let longest = body.split_inclusive('\n').map(|l| l.trim_end_matches('\n').chars().count()).max().unwrap_or(0);
+        let longest = body.split_inclusive('\n').map(|l| cx.src.char_len(l.trim_end_matches('\n'))).max().unwrap_or(0);
         (longest as i64 + increase) as f64 >= max
     }
 }

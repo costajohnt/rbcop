@@ -703,9 +703,41 @@ fn regexp_error(
         return None;
     }
     let source = text.get(content.start_offset()..content.end_offset())?.replace("\\\n", "");
-    let msg = crate::helpers::onigmo_compile::error(&source)?;
+    let binary = !flags.contains('u') && crate::source::binary_encoding(text);
+    let msg = crate::helpers::onigmo_compile::error(&source, binary)?;
     let loc = node.location();
-    Some((loc.start_offset(), loc.end_offset(), format!("{msg}: /{source}/")))
+    // The range ends at the closing delimiter, before the flags.
+    Some((loc.start_offset(), closing.start_offset() + 1, format!("{msg}: /{}/", regexp_desc(&source, binary))))
+}
+
+/// The pattern as Ruby's RegexpError message shows it (rb_reg_expr_str): `/` escaped, and
+/// non-ASCII and control characters as `\u` or, in a binary regexp, `\x` escapes.
+fn regexp_desc(source: &str, binary: bool) -> String {
+    let mut out = String::new();
+    let escape = |out: &mut String, c: char| {
+        if binary || c.is_ascii() {
+            c.encode_utf8(&mut [0; 4]).bytes().for_each(|b| out.push_str(&format!("\\x{b:02X}")));
+        } else if u32::from(c) <= 0xffff {
+            out.push_str(&format!("\\u{:04X}", u32::from(c)));
+        } else {
+            out.push_str(&format!("\\u{{{:X}}}", u32::from(c)));
+        }
+    };
+    let mut chars = source.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '\\' => match chars.next_if(char::is_ascii) {
+                Some(next) => out.extend(['\\', next]),
+                None if chars.peek().is_none() => out.push('\\'),
+                // `\é` is `é`
+                None => {}
+            },
+            '/' => out.push_str("\\/"),
+            ' '..='~' | '\t'..='\r' => out.push(c),
+            _ => escape(&mut out, c),
+        }
+    }
+    out
 }
 
 /// Offsets of the `return`s directly in a singleton class body (`class << self; return; end`),

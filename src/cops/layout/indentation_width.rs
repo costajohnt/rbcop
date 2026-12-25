@@ -201,11 +201,12 @@ fn check_indentation(cx: &mut Cx, base: usize, body: Option<&Body>, style: &str,
     // body's own characters).
     let ind = match back {
         0 => begin,
+        1.. if src.binary => begin - back,
         1.. => src.text[..range.0].char_indices().rev().nth(back as usize - 1).map_or(-1, |(i, _)| i as i64),
         // Past the end of the file the range keeps going, as RuboCop's does.
         _ => {
             let (k, rest) = ((-back) as usize, &src.text[range.0..]);
-            rest.char_indices().nth(k).map_or(src.text.len() + k - rest.chars().count().min(k), |(i, _)| range.0 + i) as i64
+            (src.advance(range.0, k) + k.saturating_sub(src.char_len(rest))) as i64
         }
     };
     let (s, e) = if ind <= begin { (ind, begin) } else { (begin, ind) };
