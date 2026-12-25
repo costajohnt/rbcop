@@ -1,0 +1,42 @@
+optional.rb:3:20: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+optional.rb:3:26: C: [Corrected] Style/RescueModifier: Avoid using `rescue` in its modifier form.
+optional.rb:4:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 27) spaces for indentation.
+optional.rb:5:26: C: [Corrected] Layout/RescueEnsureAlignment: `rescue` at 5, 25 is not aligned with `def optional(foo = begin begin` at 3, 0.
+optional.rb:5:26: C: [Corrected] Style/RescueStandardError: Avoid rescuing without specifying an error class.
+optional.rb:7:4: C: [Corrected] Layout/TrailingWhitespace: Trailing whitespace detected.
+optional.rb:7:26: W: [Corrected] Layout/BeginEndAlignment: `end` at 7, 25 is not aligned with `def optional(foo = begin begin` at 3, 0.
+optional.rb:7:30: W: [Corrected] Layout/BeginEndAlignment: `end` at 7, 29 is not aligned with `def optional(foo = begin begin` at 3, 0.
+return.rb:6:12: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+return.rb:7:5: C: [Corrected] Layout/IndentationWidth: Use 2 (not 4) spaces for indentation.
+return.rb:7:7: C: [Corrected] Style/RescueModifier: Avoid using `rescue` in its modifier form.
+return.rb:8:3: C: [Corrected] Layout/RescueEnsureAlignment: `rescue` at 8, 2 is not aligned with `return begin` at 6, 4.
+return.rb:8:7: C: [Corrected] Layout/RescueEnsureAlignment: `rescue` at 8, 6 is not aligned with `return begin` at 6, 4.
+return.rb:8:7: C: [Corrected] Style/RescueStandardError: Avoid rescuing without specifying an error class.
+return.rb:9:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 4) spaces for indentation.
+return.rb:9:5: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indentation.
+return.rb:9:7: C: [Corrected] Style/RescueStandardError: Avoid rescuing without specifying an error class.
+return.rb:10:7: W: [Corrected] Layout/BeginEndAlignment: `end` at 10, 6 is not aligned with `return begin` at 6, 4.
+return.rb:11:1: C: [Corrected] Layout/TrailingWhitespace: Trailing whitespace detected.
+yield.rb:4:8: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
+yield.rb:4:9: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+yield.rb:4:15: C: [Corrected] Style/RescueModifier: Avoid using `rescue` in its modifier form.
+yield.rb:5:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 14) spaces for indentation.
+yield.rb:6:3: C: [Corrected] Style/RescueStandardError: Avoid rescuing without specifying an error class.
+yield.rb:6:15: C: [Corrected] Layout/RescueEnsureAlignment: `rescue` at 6, 14 is not aligned with `yield begin begin` at 4, 2.
+yield.rb:6:15: C: [Corrected] Style/RescueStandardError: Avoid rescuing without specifying an error class.
+yield.rb:8:6: C: [Corrected] Layout/TrailingWhitespace: Trailing whitespace detected.
+yield.rb:8:15: W: [Corrected] Layout/BeginEndAlignment: `end` at 8, 14 is not aligned with `yield begin begin` at 4, 2.
+yield.rb:8:19: W: [Corrected] Layout/BeginEndAlignment: `end` at 8, 18 is not aligned with `yield begin begin` at 4, 2.
+yield.rb:9:1: C: [Corrected] Layout/EmptyLinesAroundMethodBody: Extra empty line detected at method body end.
+yield.rb:9:1: C: [Corrected] Layout/TrailingWhitespace: Trailing whitespace detected.
+yield.rb:9:5: C: [Corrected] Style/RescueModifier: Avoid using `rescue` in its modifier form.
+yield.rb:12:12: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+yield.rb:14:1: C: [Corrected] Layout/RescueEnsureAlignment: `rescue` at 14, 0 is not aligned with `@cfg ||= begin` at 12, 2.
+yield.rb:14:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 4) spaces for indentation.
+yield.rb:15:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 4) spaces for indentation.
+yield.rb:15:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indentation.
+yield.rb:15:5: C: [Corrected] Layout/RescueEnsureAlignment: `rescue` at 15, 4 is not aligned with `@cfg ||= begin` at 13, 2.
+yield.rb:15:5: C: [Corrected] Style/RescueStandardError: Avoid rescuing without specifying an error class.
+yield.rb:17:5: W: [Corrected] Layout/BeginEndAlignment: `end` at 17, 4 is not aligned with `@cfg ||= begin` at 13, 2.
+yield.rb:18:1: C: [Corrected] Layout/EmptyLinesAroundMethodBody: Extra empty line detected at method body end.
+yield.rb:18:1: C: [Corrected] Layout/TrailingWhitespace: Trailing whitespace detected.
