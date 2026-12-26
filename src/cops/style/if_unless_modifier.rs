@@ -263,8 +263,8 @@ fn replacement_for_modifier_form(cx: &Cx, node: &Node, s: &Stmt, max: f64) -> (V
     let first = src.line_of(s.range.0);
     if let Some(c) = src.comment_on_line(first) {
         let ctext = src.slice(c.start, c.end);
-        let len = src.lines[first - 1].chars().count();
-        let clen = ctext.chars().count();
+        let len = src.char_len(src.lines[first - 1]);
+        let clen = src.char_len(ctext);
         if len.saturating_sub(clen) as f64 <= max && max <= len as f64 && clen <= len {
             let opts = Surrounding { side: Side::Left, ..Default::default() };
             let removal = range_with_surrounding_space(src.text, c.start, c.end, opts);

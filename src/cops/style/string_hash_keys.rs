@@ -26,11 +26,14 @@ impl Cop for StringHashKeys {
         if is_parser_dstr(&key) || is_heredoc(&key) {
             return;
         }
-        let Ok(content) = std::str::from_utf8(s.unescaped()) else { return };
+        // `valid_encoding?`: any bytes are valid in a binary source.
+        if !cx.src.binary && std::str::from_utf8(s.unescaped()).is_err() {
+            return;
+        }
         if receive_environments_method(cx.ancestors) {
             return;
         }
-        let sym = helpers::ruby_string::symbol_inspect(content.as_bytes());
+        let sym = helpers::ruby_string::symbol_inspect_in(cx.src.binary, s.unescaped());
         let loc = key.location();
         let (start, end) = (loc.start_offset(), loc.end_offset());
         cx.add_fix(start, end, "Prefer symbols instead of strings as hash keys.", |c| c.replace(start, end, &sym));

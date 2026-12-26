@@ -75,11 +75,11 @@ impl Cop for MixedCaseRange {
                 let Some(replacement) = regexp_range(open, close) else { continue };
                 let start = lit.source_offset(src, m.start);
                 let end = advance_chars(src, start, 3);
-                offenses.push((start, end, replacement));
+                offenses.push((lit.shown_range(cx.src, m.start, 3), (start, end), replacement));
             }
         }
-        for (start, end, replacement) in offenses {
-            cx.add_fix(start, end, MSG, |c| c.replace(start, end, &replacement));
+        for (shown, (start, end), replacement) in offenses {
+            cx.add_fix(shown.0, shown.1, MSG, |c| c.replace(start, end, &replacement));
         }
     }
 }

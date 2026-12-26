@@ -1,6 +1,6 @@
 use crate::prelude::*;
 use helpers::literal_node::expression_range;
-use helpers::ruby_string::symbol_inspect;
+use helpers::ruby_string::symbol_inspect_in;
 
 pub const NAME: &str = "Lint/SymbolConversion";
 pub static COP: SymbolConversion = SymbolConversion;
@@ -22,9 +22,9 @@ impl Cop for SymbolConversion {
             Node::SymbolNode { .. } => on_sym(cx, node, strict),
             _ if !strict => {
                 let keys = hash_keys(node);
-                if keys.iter().any(requires_quotes) {
+                if keys.iter().any(|k| requires_quotes(cx, k)) {
                     for key in &keys {
-                        if requires_quotes(key) {
+                        if requires_quotes(cx, key) {
                             continue;
                         }
                         // `{foo:, ...}` cannot quote its key without a value (1.92).
@@ -77,7 +77,7 @@ fn on_send(cx: &mut Cx, call: &ruby_prism::CallNode) {
     }
     let Some(recv) = call.receiver() else { return };
     let correction = if let Some(s) = recv.as_symbol_node() {
-        symbol_inspect(s.unescaped())
+        symbol_inspect_in(cx.src.binary, s.unescaped())
     } else if is_parser_dstr(&recv) {
         if is_heredoc(&recv) {
             return;
@@ -93,7 +93,7 @@ fn on_send(cx: &mut Cx, call: &ruby_prism::CallNode) {
             format!(":\"{}\"", String::from_utf8_lossy(&dstr_value(&recv)))
         }
     } else if let Some(s) = recv.as_string_node() {
-        symbol_inspect(s.unescaped())
+        symbol_inspect_in(cx.src.binary, s.unescaped())
     } else {
         return;
     };
@@ -132,11 +132,11 @@ fn on_sym(cx: &mut Cx, node: &Node, strict: bool) {
     if !strict
         && let (Some(p), Some(g)) = (parent.and_then(|p| p.as_assoc_node()), grand)
         && same(&p.key(), node)
-        && hash_keys(g).iter().any(requires_quotes)
+        && hash_keys(g).iter().any(|k| requires_quotes(cx, k))
     {
         return;
     }
-    if properly_quoted(strict, source(cx, node), &symbol_inspect(sym.unescaped())) {
+    if properly_quoted(strict, source(cx, node), &symbol_inspect_in(cx.src.binary, sym.unescaped())) {
         return;
     }
     if parent.is_some_and(|p| p.as_alias_method_node().is_some()) {
@@ -156,7 +156,7 @@ fn on_sym(cx: &mut Cx, node: &Node, strict: bool) {
             return;
         }
     }
-    let correction = symbol_inspect(sym.unescaped());
+    let correction = symbol_inspect_in(cx.src.binary, sym.unescaped());
     register(cx, node, &correction, message(&correction));
 }
 
@@ -170,7 +170,7 @@ fn correct_hash_key(cx: &mut Cx, node: &Node, colon: bool, strict: bool) {
     if !value.first().is_some_and(|b| b.is_ascii_alphanumeric() || *b == b'_') {
         return;
     }
-    let mut correction = symbol_inspect(value);
+    let mut correction = symbol_inspect_in(cx.src.binary, value);
     if colon {
         correction.remove(0);
     }
@@ -208,8 +208,8 @@ fn hash_keys<'pr>(hash: &Node<'pr>) -> Vec<Node<'pr>> {
 }
 
 /// `value.inspect.match?(/^:".*?"|=$/)`
-fn requires_quotes(key: &Node) -> bool {
-    let inspect = symbol_inspect(key.as_symbol_node().unwrap().unescaped());
+fn requires_quotes(cx: &Cx, key: &Node) -> bool {
+    let inspect = symbol_inspect_in(cx.src.binary, key.as_symbol_node().unwrap().unescaped());
     inspect.starts_with(":\"") || inspect.ends_with('=')
 }
 

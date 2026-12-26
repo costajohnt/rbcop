@@ -63,7 +63,7 @@ impl Cop for EmptyMethod {
         let correction = format!("def {scope}{name}{arguments}{joint}end");
         let max = cop_enabled(cx, "Layout/LineLength")
             .then(|| helpers::statement_modifier::line_length_max(&cx.config.for_cop("Layout/LineLength")));
-        let exceeds = compact && max.is_some_and(|m| correction.chars().count() as f64 > m);
+        let exceeds = compact && max.is_some_and(|m| cx.src.char_len(&correction) as f64 > m);
         let msg = if compact {
             "Put empty method definitions on a single line."
         } else {
