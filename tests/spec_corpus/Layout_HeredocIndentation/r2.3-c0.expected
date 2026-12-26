@@ -10,37 +10,37 @@
 015.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 016.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 017.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
-028.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-029.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-030.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-031.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
+023.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+024.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+025.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+026.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
+027.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+028.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+031.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 032.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-033.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
-036.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-037.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-038.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-039.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-050.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-051.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-052.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-053.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
-054.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-055.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+033.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+034.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+040.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+041.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+042.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+043.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
+044.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+045.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+048.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+049.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+050.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+051.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+057.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 058.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 059.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-060.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+060.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
 061.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-072.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-073.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-074.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-075.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
-076.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-077.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
-080.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-081.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-082.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-083.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-089.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+062.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+065.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+066.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+067.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+068.rb:2:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+069.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 
 ==> autocorrect exit=0 5328 <==
 005.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
@@ -57,44 +57,44 @@
 016.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 017.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
 017.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+023.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+024.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+025.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+026.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
+026.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+027.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+028.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
 028.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-029.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-030.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-031.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
-031.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+031.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 032.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-033.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
-033.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-036.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-037.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-038.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-039.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-050.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-051.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-052.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-053.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
-053.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-054.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-055.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
-055.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+033.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+034.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+040.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+041.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+042.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+043.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
+043.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+044.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+045.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+045.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+048.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+049.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+050.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+051.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+057.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 058.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 059.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-060.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+060.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
+060.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 061.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-072.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-073.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-074.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-075.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<`.
-075.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-076.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-077.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
-077.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-080.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-081.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-082.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-083.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-089.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
-089.rb:4:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+062.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+062.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+065.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+066.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+067.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+068.rb:2:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+069.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
+069.rb:4:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc.
 
 ==> corrected/005.rb 27 <==
 <<~RUBY2
@@ -167,41 +167,41 @@ RUBY2
   foo
 RUBY2
 
-==> corrected/028.rb 29 <==
+==> corrected/023.rb 29 <==
 <<~'RUBY2'
   something
 RUBY2
 
-==> corrected/029.rb 47 <==
+==> corrected/024.rb 47 <==
 def foo
   <<~'RUBY2'
     something
   RUBY2
 end
 
-==> corrected/030.rb 29 <==
+==> corrected/025.rb 29 <==
 <<~'RUBY2'
   something
 RUBY2
 
-==> corrected/031.rb 23 <==
+==> corrected/026.rb 23 <==
 <<~'RUBY2'
   foo
 RUBY2
 
-==> corrected/032.rb 23 <==
+==> corrected/027.rb 23 <==
 <<~'RUBY2'
   foo
 RUBY2
 
-==> corrected/033.rb 86 <==
+==> corrected/028.rb 86 <==
         puts <<~'RUBY2'
           def foo
             bar
           end
         RUBY2
 
-==> corrected/036.rb 120 <==
+==> corrected/031.rb 120 <==
             def baz
               <<~'MSG'
                 foo
@@ -210,14 +210,14 @@ RUBY2
               MSG
             end
 
-==> corrected/037.rb 80 <==
+==> corrected/032.rb 80 <==
             <<~'RUBY2'
                 foo
 
               bar
             RUBY2
 
-==> corrected/038.rb 124 <==
+==> corrected/033.rb 124 <==
             def baz
               <<~'MSG'
                 foo
@@ -226,48 +226,48 @@ RUBY2
               MSG
             end
 
-==> corrected/039.rb 84 <==
+==> corrected/034.rb 84 <==
             <<~'RUBY2'
                 foo
     
               bar
             RUBY2
 
-==> corrected/050.rb 29 <==
+==> corrected/040.rb 29 <==
 <<~"RUBY2"
   something
 RUBY2
 
-==> corrected/051.rb 47 <==
+==> corrected/041.rb 47 <==
 def foo
   <<~"RUBY2"
     something
   RUBY2
 end
 
-==> corrected/052.rb 29 <==
+==> corrected/042.rb 29 <==
 <<~"RUBY2"
   something
 RUBY2
 
-==> corrected/053.rb 23 <==
+==> corrected/043.rb 23 <==
 <<~"RUBY2"
   foo
 RUBY2
 
-==> corrected/054.rb 23 <==
+==> corrected/044.rb 23 <==
 <<~"RUBY2"
   foo
 RUBY2
 
-==> corrected/055.rb 86 <==
+==> corrected/045.rb 86 <==
         puts <<~"RUBY2"
           def foo
             bar
           end
         RUBY2
 
-==> corrected/058.rb 120 <==
+==> corrected/048.rb 120 <==
             def baz
               <<~"MSG"
                 foo
@@ -276,14 +276,14 @@ RUBY2
               MSG
             end
 
-==> corrected/059.rb 80 <==
+==> corrected/049.rb 80 <==
             <<~"RUBY2"
                 foo
 
               bar
             RUBY2
 
-==> corrected/060.rb 124 <==
+==> corrected/050.rb 124 <==
             def baz
               <<~"MSG"
                 foo
@@ -292,48 +292,48 @@ RUBY2
               MSG
             end
 
-==> corrected/061.rb 84 <==
+==> corrected/051.rb 84 <==
             <<~"RUBY2"
                 foo
     
               bar
             RUBY2
 
-==> corrected/072.rb 29 <==
+==> corrected/057.rb 29 <==
 <<~`RUBY2`
   something
 RUBY2
 
-==> corrected/073.rb 47 <==
+==> corrected/058.rb 47 <==
 def foo
   <<~`RUBY2`
     something
   RUBY2
 end
 
-==> corrected/074.rb 29 <==
+==> corrected/059.rb 29 <==
 <<~`RUBY2`
   something
 RUBY2
 
-==> corrected/075.rb 23 <==
+==> corrected/060.rb 23 <==
 <<~`RUBY2`
   foo
 RUBY2
 
-==> corrected/076.rb 23 <==
+==> corrected/061.rb 23 <==
 <<~`RUBY2`
   foo
 RUBY2
 
-==> corrected/077.rb 86 <==
+==> corrected/062.rb 86 <==
         puts <<~`RUBY2`
           def foo
             bar
           end
         RUBY2
 
-==> corrected/080.rb 120 <==
+==> corrected/065.rb 120 <==
             def baz
               <<~`MSG`
                 foo
@@ -342,14 +342,14 @@ RUBY2
               MSG
             end
 
-==> corrected/081.rb 80 <==
+==> corrected/066.rb 80 <==
             <<~`RUBY2`
                 foo
 
               bar
             RUBY2
 
-==> corrected/082.rb 124 <==
+==> corrected/067.rb 124 <==
             def baz
               <<~`MSG`
                 foo
@@ -358,14 +358,14 @@ RUBY2
               MSG
             end
 
-==> corrected/083.rb 84 <==
+==> corrected/068.rb 84 <==
             <<~`RUBY2`
                 foo
     
               bar
             RUBY2
 
-==> corrected/089.rb 64 <==
+==> corrected/069.rb 64 <==
 def foo
   <<~A
     #{y ? <<~B : ""}

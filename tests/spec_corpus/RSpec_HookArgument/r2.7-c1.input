@@ -1,4 +1,4 @@
-==> .rubocop.yml 176 <==
+==> .rubocop.yml 175 <==
 ---
 plugins:
 - rubocop-rspec
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 RSpec/HookArgument:
-  EnforcedStyle: :each
+  EnforcedStyle: each
 
 ==> 000/000_spec.rb 98 <==
 before(:each) { true }

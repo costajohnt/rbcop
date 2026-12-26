@@ -60,7 +60,3 @@ end
 if (x = foo + 1)
 end
 
-==> 013.rb 20 <==
-if (test == 10)
-end
-

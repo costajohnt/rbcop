@@ -1,4 +1,4 @@
-==> .rubocop.yml 177 <==
+==> .rubocop.yml 358 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,47 +6,25 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 40
-  AllowURI: false
-  AllowHeredoc: false
+  AllowedPatterns:
+  AutoCorrect: true
+  SplitStrings: true
+Layout/IndentationStyle:
+  IndentationWidth: 2
+Layout/SpaceInsideArrayLiteralBrackets:
+  Enabled: true
+  EnforcedStyle: compact
 
-==> 000.rb 70 <==
-foo = <<-SQL
-  SELECT a b c d a b FROM c d a b c d ; COUNT(*) a b
-SQL
+==> 000.rb 57 <==
+do_something(foooooooooooooo) if bar == [[1, 2], [3, 4]]
 
-==> 001.rb 82 <==
-str = <<~HEREDOC.do_something.with_args(foo: '', bar: '', baz: '')
-  text
-HEREDOC
+==> 001.rb 52 <==
+do_something(foooooooooooooo) if bar == [1, [3, 4]]
 
-==> 002.rb 85 <==
-str = <<~HEREDOC.do_something.with_args(foo: '', bar: '', baz: '')
-  #{text}
-HEREDOC
-
-==> 003.rb 84 <==
-str = <<~`HEREDOC`.do_something.with_args(foo: '', bar: '', baz: '')
-  text
-HEREDOC
-
-==> 004.rb 72 <==
-do_something(<<~HEREDOC, items.map { |item| item.to_s })
-  text
-HEREDOC
-
-==> 005.rb 61 <==
-str = <<~HEREDOC; do_something_else(foo, bar)
-  text
-HEREDOC
-
-==> 006.rb 70 <==
-do_something(<<~HEREDOC) + do_something_else(foo, bar)
-  text
-HEREDOC
-
-==> 007.rb 70 <==
-[foo, bar, baz, <<~HEREDOC, items.map { |item| item }]
-  text
-HEREDOC
+==> 002.rb 52 <==
+[[1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12]]
 

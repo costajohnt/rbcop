@@ -1,0 +1,2 @@
+a.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+a.rb:66:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.

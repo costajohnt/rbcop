@@ -1,4 +1,9 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 81 <==
+000/000_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 79 <==
+000/000_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+
+==> corrected/000/000_spec.rb 32 <==
+FactoryBot.create_list :user, 3
 

@@ -1,0 +1,12 @@
+==> offenses exit=1 224 <==
+000.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+001.rb:1:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+
+==> autocorrect exit=0 220 <==
+000.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics` department.
+001.rb:1:1: W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Metrics/MethodLength`.
+
+==> corrected/000.rb 0 <==
+
+==> corrected/001.rb 0 <==
+

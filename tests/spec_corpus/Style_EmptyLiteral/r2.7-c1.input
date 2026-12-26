@@ -21,11 +21,3 @@ test = ::String.new
 test = String.new("top")
 ==> 004.rb 26 <==
 test = ::String.new("top")
-==> 005.rb 50 <==
-# frozen_string_literal: true
-  test = String.new
-
-==> 006.rb 49 <==
-# frozen_string_literal: false
-test = String.new
-

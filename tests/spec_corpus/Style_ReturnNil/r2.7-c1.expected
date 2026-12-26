@@ -1,0 +1,32 @@
+==> offenses exit=1 339 <==
+000.rb:2:10: C: [Correctable] Style/ReturnNil: Use `return nil` instead of `return`.
+001.rb:2:13: C: [Correctable] Style/ReturnNil: Use `return nil` instead of `return`.
+002.rb:2:10: C: [Correctable] Style/ReturnNil: Use `return nil` instead of `return`.
+003.rb:2:3: C: [Correctable] Style/ReturnNil: Use `return nil` instead of `return`.
+
+==> autocorrect exit=0 331 <==
+000.rb:2:10: C: [Corrected] Style/ReturnNil: Use `return nil` instead of `return`.
+001.rb:2:13: C: [Corrected] Style/ReturnNil: Use `return nil` instead of `return`.
+002.rb:2:10: C: [Corrected] Style/ReturnNil: Use `return nil` instead of `return`.
+003.rb:2:3: C: [Corrected] Style/ReturnNil: Use `return nil` instead of `return`.
+
+==> corrected/000.rb 34 <==
+def foo
+  bar || (return nil)
+end
+
+==> corrected/001.rb 43 <==
+def foo
+  x = bar ? (return nil) : baz
+end
+
+==> corrected/002.rb 32 <==
+def foo
+  bar or return nil
+end
+
+==> corrected/003.rb 25 <==
+def foo
+  return nil
+end
+

@@ -68,7 +68,7 @@ impl Cop for AmbiguousRegexpLiteral {
             let up = (call(parent_i).is_some() && receiver(node_i).is_some())
                 || (at + 2 < chain.len()
                     && receiver(parent_i)
-                        .and_then(|r| r.as_call_node().and_then(|c| c.receiver()))
+                        .and_then(|r| r.as_call_node().filter(|c| !match_with_lvasgn(c)).and_then(|c| c.receiver()))
                         .is_some_and(|rr| range(&rr) == regexp))
                 || hash_part(node_i)
                 || (hash_part(parent_i) && kind::of(&ancestors[parent_i.0]) == kind::ASSOC_NODE);

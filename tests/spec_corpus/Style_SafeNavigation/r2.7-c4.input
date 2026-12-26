@@ -1,0 +1,48 @@
+==> .rubocop.yml 216 <==
+---
+AllCops:
+  TargetRubyVersion: 2.7
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+Style/SafeNavigation:
+  ConvertCodeThatCanStartToReturnNil: true
+Lint/SafeNavigationChain:
+  Enabled: false
+
+==> 000.rb 44 <==
+foo && foo.one.two.three(baz) { |e| e.qux }
+
+==> 001.rb 48 <==
+foo && foo.one { |a| b }.two(baz) { |e| e.qux }
+
+==> 002.rb 44 <==
+FOO && FOO.one.two.three(baz) { |e| e.qux }
+
+==> 003.rb 48 <==
+FOO && FOO.one { |a| b }.two(baz) { |e| e.qux }
+
+==> 004.rb 54 <==
+FOO::BAR && FOO::BAR.one.two.three(baz) { |e| e.qux }
+
+==> 005.rb 58 <==
+FOO::BAR && FOO::BAR.one { |a| b }.two(baz) { |e| e.qux }
+
+==> 006.rb 46 <==
+@foo && @foo.one.two.three(baz) { |e| e.qux }
+
+==> 007.rb 50 <==
+@foo && @foo.one { |a| b }.two(baz) { |e| e.qux }
+
+==> 008.rb 48 <==
+@@foo && @@foo.one.two.three(baz) { |e| e.qux }
+
+==> 009.rb 52 <==
+@@foo && @@foo.one { |a| b }.two(baz) { |e| e.qux }
+
+==> 010.rb 46 <==
+$FOO && $FOO.one.two.three(baz) { |e| e.qux }
+
+==> 011.rb 50 <==
+$FOO && $FOO.one { |a| b }.two(baz) { |e| e.qux }
+

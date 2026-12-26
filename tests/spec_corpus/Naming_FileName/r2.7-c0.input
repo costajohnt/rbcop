@@ -1,6 +1,8 @@
-==> .rubocop.yml 308 <==
+==> .rubocop.yml 333 <==
 ---
 AllCops:
+  Include:
+  - "**/*.rb"
   EnabledByDefault: true
   NewCops: enable
   SuggestExtensions: false
@@ -44,12 +46,9 @@ print 1
 #!/usr/bin/env ruby
 print 1
 
-==> 009/Gemfile 8 <==
+==> 009/.pryrc 8 <==
 print 1
 
-==> 010/.pryrc 8 <==
-print 1
-
-==> 011/ünbound_sérvér.rb 8 <==
+==> 010/ünbound_sérvér.rb 8 <==
 print 1
 

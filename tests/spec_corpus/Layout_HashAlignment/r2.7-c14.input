@@ -1,4 +1,4 @@
-==> .rubocop.yml 158 <==
+==> .rubocop.yml 252 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,7 +6,10 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/HashAlignment:
+  EnforcedHashRocketStyle: key
   EnforcedColonStyle: table
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_first_argument
 
 ==> 000.rb 20 <==
 foo ab: 1,

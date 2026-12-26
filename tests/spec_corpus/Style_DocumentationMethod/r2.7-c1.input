@@ -1,0 +1,202 @@
+==> .rubocop.yml 259 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/DocumentationMethod:
+  RequireForNonPublicMethods: true
+Style/CommentAnnotation:
+  Keywords:
+  - TODO
+  - FIXME
+  - OPTIMIZE
+  - HACK
+  - REVIEW
+
+==> 000.rb 34 <==
+private
+
+def foo
+  puts 'bar'
+end
+
+==> 001.rb 22 <==
+private
+
+def foo; end
+
+==> 002.rb 33 <==
+private def foo
+  puts 'bar'
+end
+
+==> 003.rb 24 <==
+private def method; end
+
+==> 004.rb 51 <==
+private_class_method def self.foo
+  puts 'bar'
+end
+
+==> 005.rb 36 <==
+protected
+
+def foo
+  puts 'bar'
+end
+
+==> 006.rb 35 <==
+protected def foo
+  puts 'bar'
+end
+
+==> 007.rb 76 <==
+# Documentation
+def foo
+  puts 'bar'
+end
+
+private
+
+def baz
+  puts 'bar'
+end
+
+==> 008.rb 56 <==
+class Foo
+  private
+
+  def bar
+    puts 'baz'
+  end
+end
+
+==> 009.rb 53 <==
+class Foo
+  private def bar
+    puts 'baz'
+  end
+end
+
+==> 010.rb 40 <==
+class Foo
+  private
+
+  def bar; end
+end
+
+==> 011.rb 37 <==
+class Foo
+  private def bar; end
+end
+
+==> 012.rb 106 <==
+class Foo
+  # Documentation
+  def bar
+    puts 'baz'
+  end
+
+  private
+
+  def baz
+    puts 'baz'
+  end
+end
+
+==> 013.rb 57 <==
+module Foo
+  private
+
+  def bar
+    puts 'baz'
+  end
+end
+
+==> 014.rb 54 <==
+module Foo
+  private def bar
+    puts 'baz'
+  end
+end
+
+==> 015.rb 41 <==
+module Foo
+  private
+
+  def bar; end
+end
+
+==> 016.rb 38 <==
+module Foo
+  private def bar; end
+end
+
+==> 017.rb 107 <==
+module Foo
+  # Documentation
+  def bar
+    puts 'baz'
+  end
+
+  private
+
+  def baz
+    puts 'baz'
+  end
+end
+
+==> 018.rb 57 <==
+class Foo; end
+
+foo = Foo.bar
+
+private
+
+def foo.bar; end
+
+==> 019.rb 69 <==
+class Foo; end
+
+foo = Foo.new
+
+private
+
+def foo.bar
+  puts 'baz'
+end
+
+==> 020.rb 56 <==
+class Foo; end
+
+foo = Foo.new
+
+private def foo.bar; end
+
+==> 021.rb 68 <==
+class Foo; end
+
+foo = Foo.new
+
+private def foo.bar
+  puts 'baz'
+end
+
+==> 022.rb 115 <==
+class Foo; end
+
+foo = Foo.new
+
+# Documentation
+def foo.bar
+  puts 'baz'
+end
+
+private
+
+def foo.baz
+  puts 'baz'
+end
+

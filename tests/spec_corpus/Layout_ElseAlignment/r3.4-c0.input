@@ -1,0 +1,23 @@
+==> .rubocop.yml 180 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Layout/EndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: variable
+
+==> 000.rb 168 <==
+array_like.each do
+  it
+  puts 'do something error prone'
+rescue SomeException
+  puts 'error handling'
+rescue
+  puts 'error handling'
+else
+  puts 'normal handling'
+end
+

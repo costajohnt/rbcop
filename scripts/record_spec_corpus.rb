@@ -6,6 +6,7 @@
 # env:   RUBOCOP (command, word-split; default `rubocop`), JOBS (default: CPU count),
 #        PLUGIN=<gem>: <rubocop-src> is that plugin's source at the version in docs/plugins.md, and
 #        its cops (from config/plugins/<gem>.yml) are recorded with `plugins: [<gem>]`;
+#        COPS=<cop>,<cop>: record only these cops (default all);
 #        PLUGINS=<gem>,<gem> overrides that list (rubocop-rspec_rails needs rubocop-rspec loaded too)
 #
 # Per variant (<Dept_Cop>/<variant>, one .rubocop.yml), two bundle files:
@@ -16,6 +17,8 @@
 #                       `corrected/<path>`: each file -A changed, as rewritten
 # A bundle is a list of sections: a header line `==> <name> <bytes> <==`, then exactly <bytes>
 # bytes of content and a newline. Emacs paths are relative to the variant directory.
+# A variant whose config RuboCop rejects (exit 2 and no report) would compare nothing with nothing:
+# the run stops without recording anything.
 # <out-dir>/skip.txt lists files left out (see its header). Variants above MAX_FILES are capped and
 # reported, as is the number of spec examples the extractor could not resolve.
 require "fileutils"
@@ -32,7 +35,7 @@ plugin = ENV["PLUGIN"]
 default_yml = File.join(root, plugin ? "config/plugins/#{plugin}.yml" : "config/default.yml")
 rubocop = Shellwords.split(ENV.fetch("RUBOCOP", "rubocop"))
 jobs = Integer(ENV.fetch("JOBS", Etc.nprocessors))
-# ponytail: per-variant cap on source files, first N by path (caps 5 variants of the 1.91 specs);
+# ponytail: per-variant cap on source files, evenly spread by path so a long spec's last examples count too;
 # lower it if the corpus outgrows the repo.
 MAX_FILES = 400
 
@@ -65,6 +68,8 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
   if plugin == "rubocop-graphql"
     names |= File.readlines(File.join(root, "src/autocorrect/registry.tsv")).map { |l| l.split("\t").first }.grep(%r{\AGraphQL/})
   end
+  names &= ENV["COPS"].split(",") if ENV["COPS"]
+  abort "no such cop: #{ENV["COPS"]}" if names.empty?
   File.write(cops, names.join("\n"))
   log = File.join(tmp, "extract.log")
   # A plugin tested with Minitest (rubocop-minitest) has test/rubocop/cop instead of specs.
@@ -81,6 +86,7 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
   end
 
   capped = []
+  rejected = []
   queue = Queue.new
   variants.each { |v| queue << v }
   results = {}
@@ -91,9 +97,10 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
         dir = File.join(extracted, v)
         files = files_under(dir) - [".rubocop.yml"]
         if files.size > MAX_FILES
-          files.drop(MAX_FILES).each { |f| File.delete(File.join(dir, f)) }
+          kept = Array.new(MAX_FILES) { |i| files[i * files.size / MAX_FILES] }
+          (files - kept).each { |f| File.delete(File.join(dir, f)) }
           lock.synchronize { capped << "#{v}: #{files.size} -> #{MAX_FILES}" }
-          files = files.take(MAX_FILES)
+          files = kept
         end
         next if files.empty?
 
@@ -102,8 +109,9 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
         FileUtils.mkdir_p(File.dirname(work))
         FileUtils.cp_r(dir, work)
         run = lambda do |cwd, extra|
-          o, _e, st = Open3.capture3(*rubocop, *extra, *only_args(cop), "--config", ".rubocop.yml", "--cache", "false",
+          o, e, st = Open3.capture3(*rubocop, *extra, *only_args(cop), "--config", ".rubocop.yml", "--cache", "false",
                                      "--format", "emacs", ".", chdir: cwd)
+          lock.synchronize { rejected << "#{v}: #{e.lines.first}" } if st.exitstatus != 1 && o.empty? && !st.success?
           [o.gsub("#{File.realpath(cwd)}/", ""), st.exitstatus]
         end
         offenses, s1 = run.call(dir, [])
@@ -120,6 +128,7 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
     end
   end
   workers.each(&:join)
+  abort "RuboCop reported nothing for these configs, nothing recorded (skip.txt?):\n#{rejected.uniq.sort.join}" unless rejected.empty?
 
   # Only this run's cops are replaced: RuboCop's own and each plugin's are recorded separately.
   recorded = File.read(cops).split.map { |c| c.tr("/", "_") }

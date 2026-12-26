@@ -1,0 +1,202 @@
+==> offenses exit=1 1418 <==
+001.rb:3:2: C: [Correctable] Layout/ElseAlignment: Align `else` with `if`.
+012.rb:3:11: C: [Correctable] Layout/ElseAlignment: Align `elsif` with `foo.bar`.
+012.rb:5:11: C: [Correctable] Layout/ElseAlignment: Align `else` with `foo.bar`.
+013.rb:3:12: C: [Correctable] Layout/ElseAlignment: Align `else` with `foo&.bar`.
+014.rb:3:12: C: [Correctable] Layout/ElseAlignment: Align `else` with `foo[bar]`.
+015.rb:3:7: C: [Correctable] Layout/ElseAlignment: Align `else` with `var`.
+017.rb:3:2: C: [Correctable] Layout/ElseAlignment: Align `else` with `unless`.
+020.rb:6:2: C: [Correctable] Layout/ElseAlignment: Align `else` with `when`.
+023.rb:8:2: C: [Correctable] Layout/ElseAlignment: Align `else` with `in`.
+031.rb:5:9: C: [Correctable] Layout/ElseAlignment: Align `else` with `private`.
+032.rb:9:1: C: [Correctable] Layout/ElseAlignment: Align `else` with `begin`.
+035.rb:5:3: C: [Correctable] Layout/ElseAlignment: Align `else` with `def`.
+037.rb:7:3: C: [Correctable] Layout/ElseAlignment: Align `else` with `def`.
+039.rb:5:3: C: [Correctable] Layout/ElseAlignment: Align `else` with `class`.
+041.rb:5:3: C: [Correctable] Layout/ElseAlignment: Align `else` with `module`.
+043.rb:5:3: C: [Correctable] Layout/ElseAlignment: Align `else` with `class`.
+050.rb:5:3: C: [Correctable] Layout/ElseAlignment: Align `else` with `foo`.
+051.rb:7:3: C: [Correctable] Layout/ElseAlignment: Align `else` with `array_like.each`.
+
+==> autocorrect exit=0 1382 <==
+001.rb:3:2: C: [Corrected] Layout/ElseAlignment: Align `else` with `if`.
+012.rb:3:11: C: [Corrected] Layout/ElseAlignment: Align `elsif` with `foo.bar`.
+012.rb:5:11: C: [Corrected] Layout/ElseAlignment: Align `else` with `foo.bar`.
+013.rb:3:12: C: [Corrected] Layout/ElseAlignment: Align `else` with `foo&.bar`.
+014.rb:3:12: C: [Corrected] Layout/ElseAlignment: Align `else` with `foo[bar]`.
+015.rb:3:7: C: [Corrected] Layout/ElseAlignment: Align `else` with `var`.
+017.rb:3:2: C: [Corrected] Layout/ElseAlignment: Align `else` with `unless`.
+020.rb:6:2: C: [Corrected] Layout/ElseAlignment: Align `else` with `when`.
+023.rb:8:2: C: [Corrected] Layout/ElseAlignment: Align `else` with `in`.
+031.rb:5:9: C: [Corrected] Layout/ElseAlignment: Align `else` with `private`.
+032.rb:9:1: C: [Corrected] Layout/ElseAlignment: Align `else` with `begin`.
+035.rb:5:3: C: [Corrected] Layout/ElseAlignment: Align `else` with `def`.
+037.rb:7:3: C: [Corrected] Layout/ElseAlignment: Align `else` with `def`.
+039.rb:5:3: C: [Corrected] Layout/ElseAlignment: Align `else` with `class`.
+041.rb:5:3: C: [Corrected] Layout/ElseAlignment: Align `else` with `module`.
+043.rb:5:3: C: [Corrected] Layout/ElseAlignment: Align `else` with `class`.
+050.rb:5:3: C: [Corrected] Layout/ElseAlignment: Align `else` with `foo`.
+051.rb:7:3: C: [Corrected] Layout/ElseAlignment: Align `else` with `array_like.each`.
+
+==> corrected/001.rb 32 <==
+if cond
+  func1
+else
+ func2
+end
+
+==> corrected/012.rb 100 <==
+foo.bar = if baz
+            derp1
+elsif meh
+            derp2
+else
+            derp3
+          end
+
+==> corrected/013.rb 76 <==
+foo&.bar = if baz
+             derp1
+else
+             derp2
+           end
+
+==> corrected/014.rb 76 <==
+foo[bar] = if baz
+             derp1
+else
+             derp2
+           end
+
+==> corrected/015.rb 46 <==
+var = if a
+        0
+else
+        1
+      end
+
+==> corrected/017.rb 39 <==
+unless cond
+   func1
+else
+   func2
+end
+
+==> corrected/020.rb 42 <==
+case a
+when b
+  c
+when d
+  e
+else
+  f
+end
+
+==> corrected/023.rb 65 <==
+case 0
+in 0
+  foo
+in -1..1
+  bar
+in Integer
+  baz
+else
+  qux
+end
+
+==> corrected/031.rb 113 <==
+private def test
+          something
+        rescue
+          handling
+else
+          something_else
+        end
+
+==> corrected/032.rb 345 <==
+def my_func
+  puts 'do something outside block'
+  begin
+    puts 'do something error prone'
+  rescue SomeException, SomeOther => e
+    puts 'wrongly intended error handling'
+  rescue
+    puts 'wrongly intended error handling'
+  else
+    puts 'wrongly intended normal case handling'
+  ensure
+    puts 'wrongly intended common handling'
+  end
+end
+
+==> corrected/035.rb 115 <==
+def my_func(string)
+  puts string
+rescue => e
+  puts e
+else
+  puts e
+ensure
+  puts 'I love methods that print'
+end
+
+==> corrected/037.rb 156 <==
+def my_func
+  puts 'do something error prone'
+rescue SomeException
+  puts 'error handling'
+rescue
+  puts 'error handling'
+else
+  puts 'normal handling'
+end
+
+==> corrected/039.rb 127 <==
+class MyClass
+  puts 'do something error prone'
+rescue SomeException
+  puts 'error handling'
+else
+  puts 'normal handling'
+end
+
+==> corrected/041.rb 129 <==
+module MyModule
+  puts 'do something error prone'
+rescue SomeException
+  puts 'error handling'
+else
+  puts 'normal handling'
+end
+
+==> corrected/043.rb 151 <==
+class << self
+  puts 'do something error prone'
+rescue SomeException
+  puts 'error handling'
+else
+  puts 'normal handling'
+ensure
+  puts 'cleanup'
+end
+
+==> corrected/050.rb 142 <==
+foo << array_like.map do |n|
+  puts 'do something error prone'
+rescue SomeException
+  puts 'error handling'
+else
+  puts 'normal handling'
+end
+
+==> corrected/051.rb 167 <==
+array_like.each do |n|
+  puts 'do something error prone'
+rescue SomeException
+  puts 'error handling'
+rescue
+  puts 'error handling'
+else
+  puts 'normal handling'
+end
+

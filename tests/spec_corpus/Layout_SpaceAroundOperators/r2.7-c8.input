@@ -1,0 +1,32 @@
+==> .rubocop.yml 285 <==
+---
+AllCops:
+  TargetRubyVersion: 2.7
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+Layout/SpaceAroundOperators:
+  AllowForAlignment: true
+Layout/HashAlignment:
+  EnforcedHashRocketStyle: key
+Layout/ExtraSpacing:
+  Enabled: true
+  ForceEqualSignAlignment: true
+
+==> 000.rb 41 <==
+first  = {
+  x: y
+}.freeze
+second = true
+
+==> 001.rb 41 <==
+FIRST  = {
+  x: y
+}.freeze
+SECOND = true
+
+==> 002.rb 22 <==
+aaaa = 1
+foo
+b   += 2
+

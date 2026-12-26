@@ -1,0 +1,60 @@
+==> offenses exit=1 741 <==
+006.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 12) spaces for indentation.
+007.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 13) spaces for indentation.
+008.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 8) spaces for indentation.
+010.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 8) spaces for indentation.
+011.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 8) spaces for indentation.
+012.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 10) spaces for indentation.
+013.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 10) spaces for indentation.
+014.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 10) spaces for indentation.
+
+==> autocorrect exit=0 725 <==
+006.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 12) spaces for indentation.
+007.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 13) spaces for indentation.
+008.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 8) spaces for indentation.
+010.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 8) spaces for indentation.
+011.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 8) spaces for indentation.
+012.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 10) spaces for indentation.
+013.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 10) spaces for indentation.
+014.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 10) spaces for indentation.
+
+==> corrected/006.rb 38 <==
+foo.bar = if baz
+  derp
+          end
+
+==> corrected/007.rb 40 <==
+foo[bar] = if baz
+  derp
+           end
+
+==> corrected/008.rb 25 <==
+var = if a
+  0
+      end
+
+==> corrected/010.rb 28 <==
+var = while a
+  b
+      end
+
+==> corrected/011.rb 28 <==
+var = until a
+  b
+      end
+
+==> corrected/012.rb 25 <==
+var = if a
+  0
+      end
+
+==> corrected/013.rb 28 <==
+var = while a
+  b
+      end
+
+==> corrected/014.rb 28 <==
+var = until a
+  b
+      end
+

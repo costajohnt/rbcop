@@ -40,6 +40,28 @@ fn cop_of(line: &str) -> Option<&str> {
     rest.split(':').next()
 }
 
+/// A cop that never fires in a recording could report nothing and still match RuboCop everywhere.
+#[test]
+fn every_cop_has_a_recorded_offense() {
+    let tests = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests");
+    let mut missing = implemented();
+    let mut dirs = vec![tests.join("spec_corpus"), tests.join("scenarios")];
+    while let Some(dir) = dirs.pop() {
+        for path in std::fs::read_dir(dir).unwrap().flatten().map(|e| e.path()) {
+            if path.is_dir() {
+                dirs.push(path);
+            } else if path.extension().is_some_and(|e| e == "expected") || path.ends_with("expected.txt") {
+                for line in String::from_utf8_lossy(&std::fs::read(path).unwrap()).lines() {
+                    if let Some(cop) = cop_of(line) {
+                        missing.remove(cop);
+                    }
+                }
+            }
+        }
+    }
+    assert!(missing.is_empty(), "no recorded offense for {missing:?}: add one to tests/scenarios");
+}
+
 #[test]
 fn config_scenarios_match_rubocop() {
     let cops = implemented();

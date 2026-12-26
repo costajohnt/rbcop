@@ -1,4 +1,4 @@
-==> .rubocop.yml 284 <==
+==> .rubocop.yml 591 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,48 +7,863 @@ AllCops:
   TargetRubyVersion: 2.7
 Layout/IndentationWidth:
   Width: 2
-  EnforcedStyleAlignWith: relative_to_receiver
+  EnforcedStyleAlignWith: start_of_line
   SupportedStylesAlignWith:
   - start_of_line
   - relative_to_receiver
   AllowedPatterns: []
+Layout/AccessModifierIndentation:
+  EnforcedStyle: indent
+Layout/IndentationConsistency:
+  EnforcedStyle: normal
+Layout/EndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: variable
+Layout/DefEndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: start_of_line
+Layout/IndentationStyle:
+  EnforcedStyle: spaces
 
-==> 000.rb 24 <==
+==> 000.rb 18 <==
+if cond
+ func
+end
+
+==> 001.rb 32 <==
+if cond
+  func1
+else
+ func2
+end
+
+==> 002.rb 41 <==
+if cond
+  # nothing here
+else
+ func2
+end
+
+==> 003.rb 77 <==
+if cond
+  # nothing here
+elsif cond2
+  # nothing here either
+else
+ func2
+end
+
+==> 004.rb 37 <==
+if a1
+  b1
+elsif a2
+ b2
+else
+  c
+end
+
+==> 005.rb 33 <==
+if a
+  b
+else
+     x ? y : z
+end
+
+==> 006.rb 28 <==
+if a
+  b
+else
+   x if y
+end
+
+==> 007.rb 128 <==
+Rails.application.config.ideal_postcodes_key =
+  if Rails.env.production? || Rails.env.staging?
+    "AAAA-AAAA-AAAA-AAAA"
+  end
+
+==> 008.rb 32 <==
+begin
+rescue
+  handle_error
+end
+
+==> 009.rb 29 <==
+begin
+ensure
+  something
+end
+
+==> 010.rb 51 <==
+begin
+rescue
+  handle_error
+ensure
+  something
+end
+
+==> 011.rb 34 <==
+def foo
+rescue
+  handle_error
+end
+
+==> 012.rb 31 <==
+def foo
+ensure
+  something
+end
+
+==> 013.rb 53 <==
+def foo
+rescue
+  handle_error
+ensure
+  something
+end
+
+==> 014.rb 27 <==
+if cond
+  ()
+else
+  ()
+end
+
+==> 015.rb 46 <==
+if a1
+   b1
+   b1
+elsif a2
+ b2
+else
+    c
+end
+
+==> 016.rb 307 <==
+module Foo
+# The class has a block comment within, so it's not corrected.
+class Bar
+=begin
+This is a nice long
+comment
+which spans a few lines
+=end
+# The method has no block comment inside,
+# but it's within a class that has a block
+# comment, so it's not corrected either.
+def baz
+do_something
+end
+end
+end
+
+==> 017.rb 114 <==
+module Foo
+module Bar
+  SOMETHING = <<GOO
+text
+more text
+foo
+GOO
+  def baz
+    do_something("#{x}")
+  end
+end
+end
+
+==> 018.rb 171 <==
+var1 = nil
+array_list = []
+if var1.attr1 != 0 || array_list.select{ |w|
+                        (w.attr2 == var1.attr2)
+                 }.blank?
+  array_list << var1
+end
+
+==> 019.rb 80 <==
+if variable
+  begin
+    do_something
+  rescue ; end # consume any exception
+end
+
+==> 020.rb 194 <==
+a_function {
+  # a comment
+  result = AObject.find_by_attr(attr) if attr
+  result || AObject.make(
+      :attr => attr,
+      :attr2 => Other.get_value(),
+      :attr3 => Another.get_value()) }
+
+==> 021.rb 24 <==
+def x
+    y
+
+rescue
+end
+
+==> 022.rb 33 <==
+if cond then func1 else func2 end
+==> 023.rb 38 <==
+if a1
+  b1
+elsif a2
+  b2
+else
+  c
+end
+
+==> 024.rb 59 <==
+foo(
+  if a1
+    b1
+  elsif a2
+    b2
+  else
+    c
+  end
+)
+
+==> 025.rb 180 <==
+if    @io == $stdout then str << "$stdout"
+elsif @io == $stdin  then str << "$stdin"
+elsif @io == $stderr then str << "$stderr"
+else                      str << @io.class.to_s
+end
+
+==> 026.rb 77 <==
+if File.exist?('config.save')
+then ConfigTable.load
+else ConfigTable.new
+end
+
+==> 027.rb 14 <==
+if a
+else
+end
+
+==> 028.rb 28 <==
+foo.bar = if baz
+  derp
+end
+
+==> 029.rb 29 <==
+foo[bar] = if baz
+  derp
+end
+
+==> 030.rb 140 <==
+var = if a
+  0
+end
+@var = if a
+  0
+end
+$var = if a
+  0
+end
+var ||= if a
+  0
+end
+var &&= if a
+  0
+end
+var -= if a
+  0
+end
+VAR = if a
+  0
+end
+
+==> 031.rb 28 <==
+var = if a
+  0
+else
+  1
+end
+
+==> 032.rb 41 <==
+var = if a
+  0
+else
+  1
+end.abc.join("")
+
+==> 033.rb 39 <==
+var = if a
+  0
+else
+  1
+end.abc.tap {}
+
+==> 034.rb 48 <==
+foo.bar = if baz
+            derp
+          end
+
+==> 035.rb 51 <==
+foo[bar] = if baz
+             derp
+           end
+
+==> 036.rb 31 <==
+var = if a
+        0
+      end
+
+==> 037.rb 38 <==
+var =
+  if a
+    0
+  else
+    1
+  end
+
+==> 038.rb 34 <==
+var = while a
+        b
+      end
+
+==> 039.rb 34 <==
+var = until a
+        b
+      end
+
+==> 040.rb 33 <==
+var = if a
+          0
+      end
+
+==> 041.rb 36 <==
+var = while a
+          b
+      end
+
+==> 042.rb 36 <==
+var = until a
+          b
+      end
+
+==> 043.rb 44 <==
+if a
+  a rescue nil
+else
+  a rescue nil
+end
+
+==> 044.rb 22 <==
+unless cond
+ func
+end
+
+==> 045.rb 18 <==
+unless a
+else
+end
+
+==> 046.rb 21 <==
+case a
+when b
+ c
+end
+
+==> 047.rb 43 <==
+case a
+when b
+  c
+when d
+  e
+else
+   f
+end
+
+==> 048.rb 42 <==
+case a
+when b
+  c
+  c
+when d
+else
+  f
+end
+
+==> 049.rb 194 <==
+case superclass
+when /\A(#{NAMESPACEMATCH})(?:\s|\Z)/,
+     /\A(Struct|OStruct)\.new/,
+     /\ADelegateClass\((.+?)\)\s*\Z/,
+     /\A(#{NAMESPACEMATCH})\(/
+  $1
+when "self"
+  namespace.path
+end
+
+==> 050.rb 161 <==
+case sexp.loc.keyword.source
+when 'if'     then cond, body, _else = *sexp
+when 'unless' then cond, _else, body = *sexp
+else               cond, body = *sexp
+end
+
+==> 051.rb 74 <==
+case sexp.loc.keyword.source
+when 'if'
+then cond, body, _else = *sexp
+end
+
+==> 052.rb 149 <==
+case code_type
+  when 'ruby', 'sql', 'plain'
+    code_type
+  when 'erb'
+    'ruby; html-script: true'
+  when "html"
+    'xml'
+  else
+    'plain'
+end
+
+==> 053.rb 19 <==
+case a
+in b
+ c
+end
+
+==> 054.rb 39 <==
+case a
+in b
+  c
+in d
+  e
+else
+   f
+end
+
+==> 055.rb 38 <==
+case a
+in b
+  c
+  c
+in d
+else
+  f
+end
+
+==> 056.rb 47 <==
+case condition
+in [42]
+  foo
+in [43]
+  bar
+end
+
+==> 057.rb 28 <==
+case x
+in 42
+  foo
+else
+end
+
+==> 058.rb 155 <==
+case sexp.loc.keyword.source
+in 'if'     then cond, body, _else = *sexp
+in 'unless' then cond, _else, body = *sexp
+else             cond, body = *sexp
+end
+
+==> 059.rb 72 <==
+case sexp.loc.keyword.source
+in 'if'
+then cond, body, _else = *sexp
+end
+
+==> 060.rb 145 <==
+case code_type
+  in 'ruby' | 'sql' | 'plain'
+    code_type
+  in 'erb'
+    'ruby; html-script: true'
+  in "html"
+    'xml'
+  else
+    'plain'
+end
+
+==> 061.rb 18 <==
+x = (
+foo - bar
+)
+
+==> 062.rb 25 <==
+x = (
+foo - bar
+).freeze
+
+==> 063.rb 20 <==
+x = (
+  foo - bar
+)
+
+==> 064.rb 16 <==
+x = (foo - bar)
+
+==> 065.rb 21 <==
+x = (foo +
+     bar)
+
+==> 066.rb 21 <==
+while cond
+ func
+end
+
+==> 067.rb 49 <==
+something = begin
+ func1
+   func2
+end while cond
+
+==> 068.rb 21 <==
+until cond
+ func
+end
+
+==> 069.rb 12 <==
+while a
+end
+
+==> 070.rb 27 <==
+for var in 1..10
+ func
+end
+
+==> 071.rb 21 <==
+for var in 1..10
+end
+
+==> 072.rb 68 <==
+def test
+    func1
+     func2 # No offense registered for this.
+end
+
+==> 073.rb 26 <==
+def self.test
+   func
+end
+
+==> 074.rb 13 <==
+def test
+end
+
+==> 075.rb 18 <==
+def self.test
+end
+
+==> 076.rb 29 <==
+something = def self.foo
+end
+
+==> 077.rb 29 <==
+foo def test
+  something
+end
+
+==> 078.rb 37 <==
+foo def test
+      something
+    end
+
+==> 079.rb 42 <==
+foo def self.test
+      something
+    end
+
+==> 080.rb 36 <==
+public foo def test
+  something
+end
+
+==> 081.rb 40 <==
+public foo def test
+      something
+end
+
+==> 082.rb 45 <==
+public foo def self.test
+      something
+end
+
+==> 083.rb 91 <==
+obj = Class.new do
+  private def private_property
+    "That would be great."
+  end
+end.new
+
+==> 084.rb 68 <==
+obj = Class.new do
+    private def private_property
+    end
+end.new
+
+==> 085.rb 93 <==
+obj = Class.new do
+  private def private_property
+      "That would be great."
+  end
+end.new
+
+==> 086.rb 36 <==
+class Test
+    def func
+    end
+end
+
+==> 087.rb 67 <==
+class Test foo
+    def func1
+    end
+      def func2
+      end
+end
+
+==> 088.rb 15 <==
+class Test
+end
+
+==> 089.rb 71 <==
+class << self; foo
+    def func1
+    end
+      def func2
+      end
+end
+
+==> 090.rb 61 <==
+class Test
+  public
+    def e
+    end
+
+    def f
+    end
+end
+
+==> 091.rb 45 <==
+class Foo
+      private
+
+  def foo
+  end
+end
+
+==> 092.rb 93 <==
+class Test
+  public
+
+  def e
+  end
+
+  protected
+
+  def f
+  end
+
+  private
+
+  def g
+  end
+end
+
+==> 093.rb 91 <==
+class Test
+  def e
+  end
+
+  protected
+
+    def f
+    end
+
+  private
+
+    def g
+    end
+end
+
+==> 094.rb 37 <==
+module Test
+    def func
+    end
+end
+
+==> 095.rb 16 <==
+module Test
+end
+
+==> 096.rb 68 <==
+module Test foo
+    def func1
+    end
+      def func2
+      end
+end
+
+==> 097.rb 344 <==
+def my_func
+  puts 'do something outside block'
+  begin
+  puts 'do something error prone'
+  rescue SomeException, SomeOther => e
+   puts 'wrongly indented error handling'
+  rescue
+   puts 'wrongly indented error handling'
+  else
+     puts 'wrongly indented normal case handling'
+  ensure
+      puts 'wrongly indented common handling'
+  end
+end
+
+==> 098.rb 158 <==
+def my_func
+  puts 'do something error prone'
+rescue SomeException
+ puts 'wrongly indented error handling'
+rescue
+ puts 'wrongly indented error handling'
+end
+
+==> 099.rb 167 <==
+foo def self.my_func
+  puts 'do something error prone'
+rescue SomeException
+ puts 'wrongly indented error handling'
+rescue
+ puts 'wrongly indented error handling'
+end
+
+==> 100.rb 19 <==
+a = func do
+ b
+end
+
+==> 101.rb 14 <==
+func {
+   b
+}
+
+==> 102.rb 20 <==
+a = func do
+  b
+end
+
+==> 103.rb 16 <==
+a = func do
+end
+
+==> 104.rb 48 <==
+do_something do
+  foo
+ensure
+  handle_error
+end
+
+==> 105.rb 50 <==
+do_something do
+    foo
+ensure
+  handle_error
+end
+
+==> 106.rb 24 <==
+func {
+   receiver&.b
+}
+
+==> 107.rb 51 <==
+foo&.bar = if baz
+             derp
+           end
+
+==> 108.rb 20 <==
+func {
+   _1&.foo
+}
+
+==> 109.rb 23 <==
+func do
+   _1&.foo
+end
+
+==> 110.rb 20 <==
+foo {
+def baz
+end }
+
+==> 111.rb 24 <==
 foo
   .bar do |x|
 x
 end
 
-==> 001.rb 28 <==
+==> 112.rb 30 <==
 foo
   .bar do |x|
     x
-end
+  end
 
-==> 002.rb 73 <==
+==> 113.rb 71 <==
 out
   .break
   .sep_with_breaks(inner) { |v|
-    simplified_process(v)
+  simplified_process(v)
 }
 
-==> 003.rb 180 <==
-::Some::Very::Long::Module::Name.active
-                                .in_batches do |batch|
-                                  process(batch)
-                                end
-
-==> 004.rb 70 <==
-Foo.for_operation(arg).
-  pluck(:a, :b).
-  map do |a, b|
-  [b, a]
+==> 114.rb 74 <==
+out
+  .break
+  .sep_with_breaks(inner) do |v|
+  simplified_process(v)
 end
 
-==> 005.rb 74 <==
-Foo.for_operation(arg).
-  pluck(:a, :b).
-  map do |a, b|
-    [b, a]
+==> 115.rb 116 <==
+::Some::Very::Long::Module::Name.active
+                                .in_batches do |batch|
+  process(batch)
+end
+
+==> 116.rb 21 <==
+foo bar do
+  baz
+end
+
+==> 117.rb 23 <==
+foo.bar do |x|
+  x
+end
+
+==> 118.rb 39 <==
+def foo
+  super do |x|
+    x
   end
+end
+
+==> 119.rb 58 <==
+    class Test
+      def foo
+     		bar
+      end
+    end
+
+==> 120.rb 35 <==
+    if condition
+     	foo
+    end
+
+==> 121.rb 100009 <==
+foo {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 }
 

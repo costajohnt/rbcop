@@ -1,0 +1,20 @@
+==> .rubocop.yml 200 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/NegatedIf:
+  SupportedStyles:
+  - both
+  - prefix
+  - postfix
+  EnforcedStyle: prefix
+
+==> 000.rb 12 <==
+if !foo
+end
+
+==> 001.rb 11 <==
+foo if !bar

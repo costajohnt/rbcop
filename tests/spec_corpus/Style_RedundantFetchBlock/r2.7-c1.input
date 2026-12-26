@@ -1,0 +1,13 @@
+==> .rubocop.yml 161 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/RedundantFetchBlock:
+  SafeForConstants: false
+
+==> 000.rb 30 <==
+hash.fetch(:key) { CONSTANT }
+

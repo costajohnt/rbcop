@@ -1,0 +1,33 @@
+==> .rubocop.yml 207 <==
+---
+plugins:
+- rubocop-performance
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Performance/DoubleStartEndWith:
+  IncludeActiveSupportAliases: true
+
+==> 000/000.rb 45 <==
+x.start_with?(a, b) || x.start_with?("c", D)
+
+==> 001/001.rb 41 <==
+x.end_with?(a, b) || x.end_with?("c", D)
+
+==> 002/002.rb 47 <==
+x.starts_with?(a, b) || x.starts_with?("c", D)
+
+==> 003/003.rb 47 <==
+x.starts_with?(a, "b") || x.starts_with?(C, d)
+
+==> 004/004.rb 42 <==
+x.starts_with?("a") || y.starts_with?("b")
+==> 005/005.rb 43 <==
+x.ends_with?(a, b) || x.ends_with?("c", D)
+
+==> 006/006.rb 42 <==
+x.ends_with?(a, "b") || x.ends_with?(C, d)
+==> 007/007.rb 38 <==
+x.ends_with?("a") || y.ends_with?("b")

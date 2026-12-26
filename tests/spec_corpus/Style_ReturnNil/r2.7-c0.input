@@ -1,0 +1,23 @@
+==> .rubocop.yml 194 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/ReturnNil:
+  EnforcedStyle: return
+  SupportedStyles:
+  - return
+  - return_nil
+
+==> 000.rb 11 <==
+return nil
+
+==> 001.rb 8 <==
+return 2
+==> 002.rb 26 <==
+loop do
+  return if x
+end
+

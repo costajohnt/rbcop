@@ -1,0 +1,146 @@
+==> offenses exit=1 2260 <==
+000.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:bar)` instead.
+001.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:bar)` instead.
+002.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:bar)` instead.
+003.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:bar)` instead.
+004.rb:1:6: C: [Correctable] Style/HashExcept: Use `except('str')` instead.
+005.rb:1:6: C: [Correctable] Style/HashExcept: Use `except(0.0)` instead.
+006.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:bar)` instead.
+008.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+009.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+010.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:"#{foo}", :bar)` instead.
+011.rb:1:26: C: [Correctable] Style/HashExcept: Use `except("#{foo}", 'bar')` instead.
+014.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:bar)` instead.
+022.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+023.rb:1:27: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+024.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+025.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+026.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:"#{foo}", :bar)` instead.
+027.rb:1:26: C: [Correctable] Style/HashExcept: Use `except("#{foo}", 'bar')` instead.
+028.rb:2:26: C: [Correctable] Style/HashExcept: Use `except(*array)` instead.
+029.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(*array)` instead.
+039.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+040.rb:1:27: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+041.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+043.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:foo, :bar)` instead.
+044.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(:"#{foo}", :bar)` instead.
+045.rb:1:26: C: [Correctable] Style/HashExcept: Use `except("#{foo}", 'bar')` instead.
+046.rb:2:26: C: [Correctable] Style/HashExcept: Use `except(*array)` instead.
+047.rb:1:26: C: [Correctable] Style/HashExcept: Use `except(*array)` instead.
+
+==> autocorrect exit=0 2204 <==
+000.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:bar)` instead.
+001.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:bar)` instead.
+002.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:bar)` instead.
+003.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:bar)` instead.
+004.rb:1:6: C: [Corrected] Style/HashExcept: Use `except('str')` instead.
+005.rb:1:6: C: [Corrected] Style/HashExcept: Use `except(0.0)` instead.
+006.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:bar)` instead.
+008.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+009.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+010.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:"#{foo}", :bar)` instead.
+011.rb:1:26: C: [Corrected] Style/HashExcept: Use `except("#{foo}", 'bar')` instead.
+014.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:bar)` instead.
+022.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+023.rb:1:27: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+024.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+025.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+026.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:"#{foo}", :bar)` instead.
+027.rb:1:26: C: [Corrected] Style/HashExcept: Use `except("#{foo}", 'bar')` instead.
+028.rb:2:26: C: [Corrected] Style/HashExcept: Use `except(*array)` instead.
+029.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(*array)` instead.
+039.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+040.rb:1:27: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+041.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+043.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:foo, :bar)` instead.
+044.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(:"#{foo}", :bar)` instead.
+045.rb:1:26: C: [Corrected] Style/HashExcept: Use `except("#{foo}", 'bar')` instead.
+046.rb:2:26: C: [Corrected] Style/HashExcept: Use `except(*array)` instead.
+047.rb:1:26: C: [Corrected] Style/HashExcept: Use `except(*array)` instead.
+
+==> corrected/000.rb 38 <==
+{foo: 1, bar: 2, baz: 3}.except(:bar)
+
+==> corrected/001.rb 38 <==
+{foo: 1, bar: 2, baz: 3}.except(:bar)
+
+==> corrected/002.rb 38 <==
+{foo: 1, bar: 2, baz: 3}.except(:bar)
+
+==> corrected/003.rb 38 <==
+{foo: 1, bar: 2, baz: 3}.except(:bar)
+
+==> corrected/004.rb 19 <==
+hash.except('str')
+
+==> corrected/005.rb 17 <==
+hash.except(0.0)
+
+==> corrected/006.rb 38 <==
+{foo: 1, bar: 2, baz: 3}.except(:bar)
+
+==> corrected/008.rb 44 <==
+{foo: 1, bar: 2, baz: 3}.except(:foo, :bar)
+
+==> corrected/009.rb 44 <==
+{foo: 1, bar: 2, baz: 3}.except(:foo, :bar)
+
+==> corrected/010.rb 49 <==
+{foo: 1, bar: 2, baz: 3}.except(:"#{foo}", :bar)
+
+==> corrected/011.rb 49 <==
+{foo: 1, bar: 2, baz: 3}.except("#{foo}", 'bar')
+
+==> corrected/014.rb 38 <==
+{foo: 1, bar: 2, baz: 3}.except(:bar)
+
+==> corrected/022.rb 44 <==
+{foo: 1, bar: 2, baz: 3}.except(:foo, :bar)
+
+==> corrected/023.rb 45 <==
+{foo: 1, bar: 2, baz: 3}&.except(:foo, :bar)
+
+==> corrected/024.rb 44 <==
+{foo: 1, bar: 2, baz: 3}.except(:foo, :bar)
+
+==> corrected/025.rb 44 <==
+{foo: 1, bar: 2, baz: 3}.except(:foo, :bar)
+
+==> corrected/026.rb 49 <==
+{foo: 1, bar: 2, baz: 3}.except(:"#{foo}", :bar)
+
+==> corrected/027.rb 49 <==
+{foo: 1, bar: 2, baz: 3}.except("#{foo}", 'bar')
+
+==> corrected/028.rb 60 <==
+array = %i[foo bar]
+{foo: 1, bar: 2, baz: 3}.except(*array)
+
+==> corrected/029.rb 40 <==
+{foo: 1, bar: 2, baz: 3}.except(*array)
+
+==> corrected/039.rb 44 <==
+{foo: 1, bar: 2, baz: 3}.except(:foo, :bar)
+
+==> corrected/040.rb 45 <==
+{foo: 1, bar: 2, baz: 3}&.except(:foo, :bar)
+
+==> corrected/041.rb 44 <==
+{foo: 1, bar: 2, baz: 3}.except(:foo, :bar)
+
+==> corrected/043.rb 44 <==
+{foo: 1, bar: 2, baz: 3}.except(:foo, :bar)
+
+==> corrected/044.rb 49 <==
+{foo: 1, bar: 2, baz: 3}.except(:"#{foo}", :bar)
+
+==> corrected/045.rb 49 <==
+{foo: 1, bar: 2, baz: 3}.except("#{foo}", 'bar')
+
+==> corrected/046.rb 60 <==
+array = %i[foo bar]
+{foo: 1, bar: 2, baz: 3}.except(*array)
+
+==> corrected/047.rb 40 <==
+{foo: 1, bar: 2, baz: 3}.except(*array)
+

@@ -1,4 +1,4 @@
-==> .rubocop.yml 279 <==
+==> .rubocop.yml 278 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,14 +6,16 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 40
   AllowedPatterns:
   AutoCorrect: true
-  SplitStrings: true
-Layout/SpaceInsideArrayLiteralBrackets:
-  Enabled: true
-  EnforcedStyle: no_space
+  SplitStrings: false
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
-==> 000.rb 57 <==
-do_something(foooooooooooooo) if bar == [[1, 2], [3, 4]]
+==> 000.rb 44 <==
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
 

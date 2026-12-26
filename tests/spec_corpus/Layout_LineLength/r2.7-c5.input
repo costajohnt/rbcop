@@ -1,4 +1,4 @@
-==> .rubocop.yml 182 <==
+==> .rubocop.yml 262 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,9 +6,14 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 80
   AllowURI: true
   AllowQualifiedName: false
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
 ==> 000.rb 92 <==
 # The argument passed to obj.do_something must be an instance of Networking::Http::Response

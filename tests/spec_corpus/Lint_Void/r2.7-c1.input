@@ -1,0 +1,44 @@
+==> .rubocop.yml 160 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Lint/Void:
+  CheckForMethodsWithNoSideEffects: true
+
+==> 000.rb 43 <==
+[1,2,3].collect do |n|
+  n.to_s
+end
+"done"
+
+==> 001.rb 36 <==
+[1,2,3].map do
+  _1.to_s
+end
+"done"
+
+==> 002.rb 14 <==
+x.sort
+top(x)
+
+==> 003.rb 22 <==
+x.sort.flatten
+top(x)
+
+==> 004.rb 15 <==
+x&.sort
+top(x)
+
+==> 005.rb 14 <==
+foo = bar
+baz
+
+==> 006.rb 18 <==
+def merge
+end
+
+42
+

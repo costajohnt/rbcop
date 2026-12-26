@@ -1,0 +1,29 @@
+==> offenses exit=1 224 <==
+001.rb:5:1: C: [Correctable] Layout/CommentIndentation: Incorrect indentation detected (column 0 instead of 2).
+003.rb:2:1: C: [Correctable] Layout/CommentIndentation: Incorrect indentation detected (column 0 instead of 2).
+
+==> autocorrect exit=0 220 <==
+001.rb:5:1: C: [Corrected] Layout/CommentIndentation: Incorrect indentation detected (column 0 instead of 2).
+003.rb:2:1: C: [Corrected] Layout/CommentIndentation: Incorrect indentation detected (column 0 instead of 2).
+
+==> corrected/001.rb 92 <==
+class A
+  # rubocop:disable
+  def foo
+  end
+  # rubocop:enable
+private
+
+  def bar
+  end
+end
+
+==> corrected/003.rb 65 <==
+class A
+  # Explains what bar does.
+private
+
+  def bar
+  end
+end
+

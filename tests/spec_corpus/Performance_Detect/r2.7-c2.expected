@@ -1,0 +1,76 @@
+==> offenses exit=1 1133 <==
+000/000.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `select.first`.
+001/001.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.find` instead of `select.last`.
+002/002.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `select.first`.
+003/003.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `select.first`.
+004/004.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `find_all.first`.
+005/005.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.find` instead of `find_all.last`.
+006/006.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `find_all.first`.
+007/007.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `find_all.first`.
+008/008.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `filter.first`.
+009/009.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.find` instead of `filter.last`.
+010/010.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `filter.first`.
+011/011.rb:1:11: C: [Correctable] Performance/Detect: Use `find` instead of `filter.first`.
+
+==> autocorrect exit=0 1109 <==
+000/000.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `select.first`.
+001/001.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.find` instead of `select.last`.
+002/002.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `select.first`.
+003/003.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `select.first`.
+004/004.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `find_all.first`.
+005/005.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.find` instead of `find_all.last`.
+006/006.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `find_all.first`.
+007/007.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `find_all.first`.
+008/008.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `filter.first`.
+009/009.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.find` instead of `filter.last`.
+010/010.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `filter.first`.
+011/011.rb:1:11: C: [Corrected] Performance/Detect: Use `find` instead of `filter.first`.
+
+==> corrected/000/000.rb 39 <==
+[1, 2, 3].find do |i|
+  i % 2 == 0
+end
+
+==> corrected/001/001.rb 47 <==
+[1, 2, 3].reverse.find do |i|
+  i % 2 == 0
+end
+
+==> corrected/002/002.rb 29 <==
+[1, 2, 3].find { true }['x']
+
+==> corrected/003/003.rb 30 <==
+[1, 2, 3].find(&:blank?)['x']
+
+==> corrected/004/004.rb 39 <==
+[1, 2, 3].find do |i|
+  i % 2 == 0
+end
+
+==> corrected/005/005.rb 47 <==
+[1, 2, 3].reverse.find do |i|
+  i % 2 == 0
+end
+
+==> corrected/006/006.rb 29 <==
+[1, 2, 3].find { true }['x']
+
+==> corrected/007/007.rb 30 <==
+[1, 2, 3].find(&:blank?)['x']
+
+==> corrected/008/008.rb 39 <==
+[1, 2, 3].find do |i|
+  i % 2 == 0
+end
+
+==> corrected/009/009.rb 47 <==
+[1, 2, 3].reverse.find do |i|
+  i % 2 == 0
+end
+
+==> corrected/010/010.rb 29 <==
+[1, 2, 3].find { true }['x']
+
+==> corrected/011/011.rb 30 <==
+[1, 2, 3].find(&:blank?)['x']
+

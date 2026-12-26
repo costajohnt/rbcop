@@ -161,8 +161,7 @@ fn kwbegin_body(body: Option<Node<'_>>) -> Option<BeginNode<'_>> {
 fn inspect_branch(cx: &mut Cx, branch: Option<Node>, ternary: bool) {
     let Some(b) = kwbegin_body(branch) else { return };
     // A lonely `else` (accepted up to Ruby 2.5) keeps the begin, like rescue/ensure.
-    if b.rescue_clause().is_none()
-        && b.ensure_clause().is_none()
+    if !contain_rescue_or_ensure(&b)
         && b.else_clause().is_none()
         && !(ternary && ternary_operand_requiring_begin(&b, children(&b).len()))
     {
@@ -218,10 +217,17 @@ fn children<'pr>(b: &BeginNode<'pr>) -> Vec<Node<'pr>> {
     b.statements().map(|s| s.body().iter().collect()).unwrap_or_default()
 }
 
+/// `contain_rescue_or_ensure?`: also a first statement `x rescue y`, a parser `rescue` node as well.
+fn contain_rescue_or_ensure(b: &BeginNode) -> bool {
+    b.rescue_clause().is_some()
+        || b.ensure_clause().is_some()
+        || children(b).first().is_some_and(|s| s.as_rescue_modifier_node().is_some())
+}
+
 /// allowable_kwbegin?
 fn allowable(cx: &Cx, b: &BeginNode, parent: Option<&Node>) -> bool {
     let mut n = children(b).len();
-    if b.rescue_clause().is_some() || b.ensure_clause().is_some() {
+    if contain_rescue_or_ensure(b) {
         return true;
     }
     if let Some(e) = b.else_clause() {

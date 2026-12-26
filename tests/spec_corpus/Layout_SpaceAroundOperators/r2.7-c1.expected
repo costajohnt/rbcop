@@ -1,0 +1,32 @@
+==> offenses exit=1 616 <==
+000.rb:2:5: C: [Correctable] Layout/SpaceAroundOperators: Surrounding space missing for operator `|`.
+000.rb:2:7: C: [Correctable] Layout/SpaceAroundOperators: Surrounding space missing for operator `|`.
+001.rb:2:7: C: [Correctable] Layout/SpaceAroundOperators: Surrounding space missing for operator `=>`.
+002.rb:1:9: C: [Correctable] Layout/SpaceAroundOperators: Surrounding space missing for operator `|`.
+002.rb:1:11: C: [Correctable] Layout/SpaceAroundOperators: Surrounding space missing for operator `|`.
+003.rb:1:11: C: [Correctable] Layout/SpaceAroundOperators: Surrounding space missing for operator `=>`.
+
+==> autocorrect exit=0 604 <==
+000.rb:2:5: C: [Corrected] Layout/SpaceAroundOperators: Surrounding space missing for operator `|`.
+000.rb:2:7: C: [Corrected] Layout/SpaceAroundOperators: Surrounding space missing for operator `|`.
+001.rb:2:7: C: [Corrected] Layout/SpaceAroundOperators: Surrounding space missing for operator `=>`.
+002.rb:1:9: C: [Corrected] Layout/SpaceAroundOperators: Surrounding space missing for operator `|`.
+002.rb:1:11: C: [Corrected] Layout/SpaceAroundOperators: Surrounding space missing for operator `|`.
+003.rb:1:11: C: [Corrected] Layout/SpaceAroundOperators: Surrounding space missing for operator `=>`.
+
+==> corrected/000.rb 26 <==
+case foo
+in 0 | 1 | 2
+end
+
+==> corrected/001.rb 27 <==
+case foo
+in bar => baz
+end
+
+==> corrected/002.rb 17 <==
+foo in 0 | 1 | 2
+
+==> corrected/003.rb 18 <==
+foo in bar => baz
+

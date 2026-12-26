@@ -1,0 +1,63 @@
+==> .rubocop.yml 202 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/NegatedUnless:
+  SupportedStyles:
+  - both
+  - prefix
+  - postfix
+  EnforcedStyle: both
+
+==> 000.rb 70 <==
+unless !a_condition
+  some_method
+end
+some_method unless !a_condition
+
+==> 001.rb 76 <==
+unless not a_condition
+  some_method
+end
+some_method unless not a_condition
+
+==> 002.rb 60 <==
+unless !a_condition
+  some_method
+else
+  something_else
+end
+
+==> 003.rb 171 <==
+unless !condition && another_condition
+  some_method
+end
+unless not condition or another_condition
+  some_method
+end
+some_method unless not condition or another_condition
+
+==> 004.rb 68 <==
+unless !!condition
+  some_method
+end
+some_method unless !!condition
+
+==> 005.rb 28 <==
+something unless (!x.even?)
+
+==> 006.rb 9 <==
+a ? b : c
+==> 007.rb 25 <==
+!foo.empty? ? :bar : :baz
+==> 008.rb 10 <==
+if ()
+end
+
+==> 009.rb 14 <==
+unless ()
+end
+

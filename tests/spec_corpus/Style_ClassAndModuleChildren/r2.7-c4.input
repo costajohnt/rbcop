@@ -1,4 +1,4 @@
-==> .rubocop.yml 189 <==
+==> .rubocop.yml 162 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,7 +7,6 @@ AllCops:
   TargetRubyVersion: 2.7
 Style/ClassAndModuleChildren:
   EnforcedStyle: nested
-  EnforcedStyleForClasses:
 
 ==> 000.rb 29 <==
 class FooClass::BarClass

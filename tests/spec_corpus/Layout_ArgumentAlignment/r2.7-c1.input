@@ -1,4 +1,4 @@
-==> .rubocop.yml 174 <==
+==> .rubocop.yml 210 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,6 +7,8 @@ AllCops:
   TargetRubyVersion: 2.7
 Layout/ArgumentAlignment:
   EnforcedStyle: with_fixed_indentation
+Layout/IndentationWidth:
+  Width: 2
 
 ==> 000.rb 110 <==
 create :transaction, :closed,
@@ -37,16 +39,7 @@ foo.<<(
         }
 )
 
-==> 004.rb 51 <==
-validates :foo,
-          bar: 1,
-       bazqux: 2
-
-==> 005.rb 22 <==
-func(:foo,
-     :bar)
-
-==> 006.rb 128 <==
+==> 004.rb 128 <==
 func1(foo: 'foo',
       bar: 'bar',
       baz: 'baz')
@@ -55,12 +48,12 @@ func2(do_something,
       bar: 'bar',
       baz: 'baz')
 
-==> 007.rb 93 <==
+==> 005.rb 93 <==
 func(do_something, foo: 'foo',
                    bar: 'bar',
                    baz: 'baz')
 
-==> 008.rb 50 <==
+==> 006.rb 50 <==
 something
   .method_name(
     a,
@@ -68,7 +61,7 @@ something
     c
   )
 
-==> 009.rb 56 <==
+==> 007.rb 56 <==
 something
   .method_name(
       a,
@@ -76,7 +69,7 @@ something
       c
   )
 
-==> 010.rb 39 <==
+==> 008.rb 39 <==
 something
   .(
     a,
@@ -84,27 +77,14 @@ something
     c
   )
 
-==> 011.rb 47 <==
+==> 009.rb 47 <==
 callable[
       foo,
     bar,
            baz
 ]
 
-==> 012.rb 46 <==
-assigned_value = match(
-    a,
-    b,
-    c
-)
-
-==> 013.rb 41 <==
-assigned_value = match(a,
-    b,
-    c
-)
-
-==> 014.rb 55 <==
+==> 010.rb 55 <==
 do_something(
   {
     foo: 'bar',

@@ -1,0 +1,24 @@
+==> .rubocop.yml 280 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_fixed_indentation
+Layout/HashAlignment:
+  Enabled: true
+  EnforcedColonStyle: separator
+Layout/IndentationWidth:
+  Width: 2
+
+==> 000.rb 51 <==
+validates :foo,
+          bar: 1,
+       bazqux: 2
+
+==> 001.rb 22 <==
+func(:foo,
+     :bar)
+

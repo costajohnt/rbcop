@@ -4,7 +4,7 @@
 # `cargo test` unnoticed (#728). Leaves the tree as it found it when everything matches; on a
 # mismatch the re-recorded files stay in place for review.
 # Recorders: scripts/scenarios.sh, scripts/formatters.sh, scripts/show-cops.sh, scripts/lsp.sh,
-# scripts/mcp.sh, tests/autocorrect/record.sh, tests/auto_gen/record.sh. Not tests/spec_corpus
+# scripts/mcp.sh, tests/autocorrect/record.sh, tests/auto_gen/record.sh, and tests/fixtures here. Not tests/spec_corpus
 # (scripts/record-spec-corpus.sh needs the RuboCop and plugin source checkouts; see
 # docs/porting-cops.md).
 # usage: scripts/check-fixtures.sh   (RuboCop from $RUBOCOP, see scripts/rubocop.sh; also needs
@@ -34,6 +34,9 @@ batch tests/autocorrect tests/autocorrect/record.sh
 cut -d'|' -f1 tests/formatters/cases.txt | grep -v '^#' | xargs -n 10 -P "$jobs" \
   sh -c 't=$(mktemp -d); TMPDIR=$t scripts/formatters.sh "$@" > /dev/null; s=$?; rm -rf "$t"; exit $s' sh
 scripts/show-cops.sh > /dev/null
+# shellcheck disable=SC2086 # RUBOCOP is word-split, as in scripts/rubocop.sh
+{ ${RUBOCOP:-rubocop} --force-default-config --cache false --format emacs tests/fixtures 2> /dev/null || true; } \
+  | sed "s|^$root/tests/fixtures/||" > tests/fixtures/expected.txt
 changed=$(git status --porcelain -- tests)
 [ -z "$changed" ] && echo "fixtures: ok" && exit 0
 echo "$changed"

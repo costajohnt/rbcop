@@ -1,0 +1,2663 @@
+==> offenses exit=1 42108 <==
+002.rb:6:3: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+007.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+010.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+012.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+013.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+014.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+015.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+016.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+017.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+018.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+019.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+020.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+021.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+022.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+023.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+024.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+025.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+026.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+027.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+028.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+029.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+030.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+031.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+032.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+033.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+034.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+035.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+036.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+037.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+038.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+039.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+040.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+041.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+042.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+043.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+044.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+045.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+046.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+047.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+048.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+049.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+050.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+051.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+052.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+053.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+054.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+055.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+056.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+057.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+058.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+059.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+060.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+061.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+080.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+084.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+085.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+086.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+090.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+091.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+092.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+096.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+097.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+098.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+102.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+103.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+104.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+108.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+109.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+110.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+114.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+115.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+116.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+120.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+121.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+122.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+126.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+127.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+128.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+129.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+130.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+131.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+132.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+133.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+134.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+135.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+136.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+137.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+138.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+139.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+140.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+141.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+142.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+143.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+144.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+145.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+146.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+147.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+148.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+149.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+150.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+151.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+152.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+153.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+154.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+155.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+156.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+157.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+158.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+159.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+160.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+161.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+162.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+163.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+164.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+165.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+166.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+167.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+168.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+169.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+170.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+171.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+172.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+173.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+174.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+175.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+176.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+177.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+178.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+179.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+180.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+181.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+182.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+183.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+184.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+185.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+186.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+187.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+188.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+189.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+190.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+191.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+192.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+193.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+194.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+195.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+196.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+197.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+198.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+199.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+200.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+201.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+202.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+203.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+204.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+205.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+206.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+207.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+208.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+209.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+210.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+211.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+212.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+213.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+214.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+215.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+216.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+217.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+218.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+219.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+220.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+221.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+222.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+223.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+224.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+225.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+226.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+227.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+228.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+229.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+230.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+231.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+232.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+233.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+234.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+235.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+236.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+237.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+238.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+239.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+240.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+241.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+242.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+243.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+244.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+245.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+246.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+247.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+248.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+249.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+250.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+251.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+252.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+253.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+254.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+255.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+256.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+257.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+258.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+259.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+260.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+261.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+262.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+263.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+264.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+265.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+266.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+267.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+268.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+269.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+270.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+271.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+272.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+273.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+274.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+275.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+276.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+277.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+278.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+279.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+280.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+281.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+282.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+283.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+284.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+285.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+286.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+287.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+288.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+289.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+290.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+291.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+292.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+293.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+294.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+295.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+296.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+297.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+298.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+299.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+300.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+301.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+302.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+303.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+304.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+305.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+306.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+307.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+308.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+309.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+310.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+311.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+312.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+313.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+314.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+315.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+316.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+317.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+318.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+319.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+320.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+321.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+322.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+323.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+324.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+325.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+326.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+327.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+328.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+329.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+330.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+331.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+332.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+333.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+334.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+335.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+336.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+337.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+338.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+339.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+340.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+341.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+342.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+343.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+344.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+345.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+346.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+347.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+348.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+349.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+350.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+370.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+371.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+372.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+373.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+376.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+377.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+378.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+379.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+380.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+381.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+382.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+383.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+385.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+386.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+387.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+391.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+392.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+393.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+394.rb:4:3: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+
+==> autocorrect exit=0 41730 <==
+002.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+002.rb:6:3: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+007.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+010.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+012.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+013.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+014.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+015.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+016.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+017.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+018.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+019.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+020.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+021.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+022.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+023.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+024.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+025.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+026.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+027.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+028.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+029.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+030.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+031.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+032.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+033.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+034.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+035.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+036.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+037.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+038.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+039.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+040.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+041.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+042.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+043.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+044.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+045.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+046.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+047.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+048.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+049.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+050.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+051.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+052.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+053.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+054.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+055.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+056.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+057.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+058.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+059.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+060.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+061.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+080.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+084.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+085.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+086.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+090.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+091.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+092.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+096.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+097.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+098.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+102.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+103.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+104.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+108.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+109.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+110.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+114.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+115.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+116.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+120.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+121.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+122.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+126.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+127.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+128.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+129.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+130.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+131.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+132.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+133.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+134.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+135.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+136.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+137.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+138.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+139.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+140.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+141.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+142.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+143.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+144.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+145.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+146.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+147.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+148.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+149.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+150.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+151.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+152.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+153.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+154.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+155.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+156.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+157.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+158.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+159.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+160.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+161.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+162.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+163.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+164.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+165.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+166.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+167.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+168.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+169.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+170.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+171.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+172.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+173.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+174.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+175.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+176.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+177.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+178.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+179.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+180.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+181.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+182.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+183.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+184.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+185.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+186.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+187.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+188.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+189.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+190.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+191.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+192.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+193.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+194.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+195.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+196.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+197.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+198.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+199.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+200.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+201.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+202.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+203.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+204.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+205.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+206.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+207.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+208.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+209.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+210.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+211.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+212.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+213.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+214.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+215.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+216.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+217.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+218.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+219.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+220.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+221.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+222.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+223.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+224.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+225.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+226.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+227.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+228.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+229.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+230.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+231.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+232.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+233.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+234.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+235.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+236.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+237.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+238.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+239.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+240.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+241.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+242.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+243.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+244.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+245.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+246.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+247.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+248.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+249.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+250.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+251.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+252.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+253.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+254.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+255.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+256.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+257.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+258.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+259.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+260.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+261.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+262.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+263.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+264.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+265.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+266.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+267.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+268.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+269.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+270.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+271.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+272.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+273.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+274.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+275.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+276.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+277.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+278.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+279.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+280.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+281.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+282.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+283.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+284.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+285.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+286.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+287.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+288.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+289.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+290.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+291.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+292.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+293.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+294.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+295.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+296.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+297.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+298.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+299.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+300.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+301.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+302.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+303.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+304.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+305.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+306.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+307.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+308.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+309.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+310.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+311.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+312.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+313.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+314.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+315.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+316.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+317.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+318.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+319.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+320.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+321.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+322.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+323.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+324.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+325.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+326.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+327.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+328.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+329.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+330.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+331.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+332.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+333.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+334.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+335.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+336.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+337.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+338.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+339.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+340.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+341.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+342.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+343.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+344.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+345.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+346.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+347.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+348.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+349.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+350.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+370.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+371.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+372.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+373.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+376.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+377.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+378.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+379.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+380.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+381.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+382.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+383.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+385.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+386.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+387.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+391.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+392.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+393.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+394.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+394.rb:4:3: C: [Corrected] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+
+==> corrected/002.rb 169 <==
+@errors << if var.any?(:prob_a_check)
+  'Problem A'
+elsif var.any?(:prob_a_check)
+  'Problem B'
+else
+  if var.all?(:save)
+    'Save failed'
+  else
+    'Other'
+  end
+end
+
+==> corrected/007.rb 23 <==
+bar = foo? ? "a" : "b"
+
+==> corrected/010.rb 58 <==
+default['key-with-dash'] << if condition
+  a
+else
+  b
+end
+
+==> corrected/012.rb 22 <==
+bar == (foo? ? 1 : 2)
+
+==> corrected/013.rb 43 <==
+a == if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/014.rb 33 <==
+a == unless foo
+  b
+else
+  d
+end
+
+==> corrected/015.rb 40 <==
+a == case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/016.rb 38 <==
+a == case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/017.rb 22 <==
+bar != (foo? ? 1 : 2)
+
+==> corrected/018.rb 43 <==
+a != if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/019.rb 33 <==
+a != unless foo
+  b
+else
+  d
+end
+
+==> corrected/020.rb 40 <==
+a != case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/021.rb 38 <==
+a != case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/022.rb 22 <==
+bar =~ (foo? ? 1 : 2)
+
+==> corrected/023.rb 43 <==
+a =~ if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/024.rb 33 <==
+a =~ unless foo
+  b
+else
+  d
+end
+
+==> corrected/025.rb 40 <==
+a =~ case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/026.rb 38 <==
+a =~ case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/027.rb 22 <==
+bar !~ (foo? ? 1 : 2)
+
+==> corrected/028.rb 43 <==
+a !~ if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/029.rb 33 <==
+a !~ unless foo
+  b
+else
+  d
+end
+
+==> corrected/030.rb 40 <==
+a !~ case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/031.rb 38 <==
+a !~ case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/032.rb 23 <==
+bar <=> (foo? ? 1 : 2)
+
+==> corrected/033.rb 44 <==
+a <=> if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/034.rb 34 <==
+a <=> unless foo
+  b
+else
+  d
+end
+
+==> corrected/035.rb 41 <==
+a <=> case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/036.rb 39 <==
+a <=> case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/037.rb 23 <==
+bar === (foo? ? 1 : 2)
+
+==> corrected/038.rb 44 <==
+a === if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/039.rb 34 <==
+a === unless foo
+  b
+else
+  d
+end
+
+==> corrected/040.rb 41 <==
+a === case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/041.rb 39 <==
+a === case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/042.rb 22 <==
+bar <= (foo? ? 1 : 2)
+
+==> corrected/043.rb 43 <==
+a <= if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/044.rb 33 <==
+a <= unless foo
+  b
+else
+  d
+end
+
+==> corrected/045.rb 40 <==
+a <= case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/046.rb 38 <==
+a <= case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/047.rb 22 <==
+bar >= (foo? ? 1 : 2)
+
+==> corrected/048.rb 43 <==
+a >= if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/049.rb 33 <==
+a >= unless foo
+  b
+else
+  d
+end
+
+==> corrected/050.rb 40 <==
+a >= case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/051.rb 38 <==
+a >= case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/052.rb 21 <==
+bar < (foo? ? 1 : 2)
+
+==> corrected/053.rb 42 <==
+a < if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/054.rb 32 <==
+a < unless foo
+  b
+else
+  d
+end
+
+==> corrected/055.rb 39 <==
+a < case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/056.rb 37 <==
+a < case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/057.rb 21 <==
+bar > (foo? ? 1 : 2)
+
+==> corrected/058.rb 42 <==
+a > if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/059.rb 32 <==
+a > unless foo
+  b
+else
+  d
+end
+
+==> corrected/060.rb 39 <==
+a > case foo
+when bar
+  b
+else
+  d
+end
+
+==> corrected/061.rb 37 <==
+a > case foo
+in bar
+  b
+else
+  d
+end
+
+==> corrected/080.rb 172 <==
+bar = if foo
+  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+else
+  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+end
+
+==> corrected/084.rb 19 <==
+bar = foo? ? 1 : 2
+
+==> corrected/085.rb 30 <==
+bar = if foo
+  1
+else
+  2
+end
+
+==> corrected/086.rb 41 <==
+bar = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/090.rb 19 <==
+BAR = foo? ? 1 : 2
+
+==> corrected/091.rb 30 <==
+BAR = if foo
+  1
+else
+  2
+end
+
+==> corrected/092.rb 41 <==
+BAR = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/096.rb 20 <==
+@bar = foo? ? 1 : 2
+
+==> corrected/097.rb 31 <==
+@bar = if foo
+  1
+else
+  2
+end
+
+==> corrected/098.rb 42 <==
+@bar = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/102.rb 21 <==
+@@bar = foo? ? 1 : 2
+
+==> corrected/103.rb 32 <==
+@@bar = if foo
+  1
+else
+  2
+end
+
+==> corrected/104.rb 43 <==
+@@bar = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/108.rb 20 <==
+$BAR = foo? ? 1 : 2
+
+==> corrected/109.rb 31 <==
+$BAR = if foo
+  1
+else
+  2
+end
+
+==> corrected/110.rb 42 <==
+$BAR = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/114.rb 25 <==
+foo.bar = (foo? ? 1 : 2)
+
+==> corrected/115.rb 34 <==
+foo.bar = if foo
+  1
+else
+  2
+end
+
+==> corrected/116.rb 45 <==
+foo.bar = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/120.rb 22 <==
+foo[1] = foo? ? 1 : 2
+
+==> corrected/121.rb 33 <==
+foo[1] = if foo
+  1
+else
+  2
+end
+
+==> corrected/122.rb 44 <==
+foo[1] = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/126.rb 21 <==
+CONST = foo? ? 1 : 2
+
+==> corrected/127.rb 22 <==
+@@cvar = foo? ? 1 : 2
+
+==> corrected/128.rb 21 <==
+@ivar = foo? ? 1 : 2
+
+==> corrected/129.rb 21 <==
+$gvar = foo? ? 1 : 2
+
+==> corrected/130.rb 32 <==
+CONST = if foo
+  1
+else
+  2
+end
+
+==> corrected/131.rb 43 <==
+CONST = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/132.rb 33 <==
+@@cvar = if foo
+  1
+else
+  2
+end
+
+==> corrected/133.rb 44 <==
+@@cvar = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/134.rb 32 <==
+@ivar = if foo
+  1
+else
+  2
+end
+
+==> corrected/135.rb 43 <==
+@ivar = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/136.rb 32 <==
+$gvar = if foo
+  1
+else
+  2
+end
+
+==> corrected/137.rb 43 <==
+$gvar = case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/138.rb 20 <==
+bar += foo? ? 1 : 2
+
+==> corrected/139.rb 22 <==
+CONST += foo? ? 1 : 2
+
+==> corrected/140.rb 23 <==
+@@cvar += foo? ? 1 : 2
+
+==> corrected/141.rb 22 <==
+@ivar += foo? ? 1 : 2
+
+==> corrected/142.rb 22 <==
+$gvar += foo? ? 1 : 2
+
+==> corrected/143.rb 31 <==
+bar += if foo
+  1
+else
+  2
+end
+
+==> corrected/144.rb 42 <==
+bar += case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/145.rb 33 <==
+CONST += if foo
+  1
+else
+  2
+end
+
+==> corrected/146.rb 44 <==
+CONST += case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/147.rb 34 <==
+@@cvar += if foo
+  1
+else
+  2
+end
+
+==> corrected/148.rb 45 <==
+@@cvar += case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/149.rb 33 <==
+@ivar += if foo
+  1
+else
+  2
+end
+
+==> corrected/150.rb 44 <==
+@ivar += case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/151.rb 33 <==
+$gvar += if foo
+  1
+else
+  2
+end
+
+==> corrected/152.rb 44 <==
+$gvar += case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/153.rb 20 <==
+bar -= foo? ? 1 : 2
+
+==> corrected/154.rb 22 <==
+CONST -= foo? ? 1 : 2
+
+==> corrected/155.rb 23 <==
+@@cvar -= foo? ? 1 : 2
+
+==> corrected/156.rb 22 <==
+@ivar -= foo? ? 1 : 2
+
+==> corrected/157.rb 22 <==
+$gvar -= foo? ? 1 : 2
+
+==> corrected/158.rb 31 <==
+bar -= if foo
+  1
+else
+  2
+end
+
+==> corrected/159.rb 42 <==
+bar -= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/160.rb 33 <==
+CONST -= if foo
+  1
+else
+  2
+end
+
+==> corrected/161.rb 44 <==
+CONST -= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/162.rb 34 <==
+@@cvar -= if foo
+  1
+else
+  2
+end
+
+==> corrected/163.rb 45 <==
+@@cvar -= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/164.rb 33 <==
+@ivar -= if foo
+  1
+else
+  2
+end
+
+==> corrected/165.rb 44 <==
+@ivar -= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/166.rb 33 <==
+$gvar -= if foo
+  1
+else
+  2
+end
+
+==> corrected/167.rb 44 <==
+$gvar -= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/168.rb 20 <==
+bar *= foo? ? 1 : 2
+
+==> corrected/169.rb 22 <==
+CONST *= foo? ? 1 : 2
+
+==> corrected/170.rb 23 <==
+@@cvar *= foo? ? 1 : 2
+
+==> corrected/171.rb 22 <==
+@ivar *= foo? ? 1 : 2
+
+==> corrected/172.rb 22 <==
+$gvar *= foo? ? 1 : 2
+
+==> corrected/173.rb 31 <==
+bar *= if foo
+  1
+else
+  2
+end
+
+==> corrected/174.rb 42 <==
+bar *= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/175.rb 33 <==
+CONST *= if foo
+  1
+else
+  2
+end
+
+==> corrected/176.rb 44 <==
+CONST *= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/177.rb 34 <==
+@@cvar *= if foo
+  1
+else
+  2
+end
+
+==> corrected/178.rb 45 <==
+@@cvar *= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/179.rb 33 <==
+@ivar *= if foo
+  1
+else
+  2
+end
+
+==> corrected/180.rb 44 <==
+@ivar *= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/181.rb 33 <==
+$gvar *= if foo
+  1
+else
+  2
+end
+
+==> corrected/182.rb 44 <==
+$gvar *= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/183.rb 21 <==
+bar **= foo? ? 1 : 2
+
+==> corrected/184.rb 23 <==
+CONST **= foo? ? 1 : 2
+
+==> corrected/185.rb 24 <==
+@@cvar **= foo? ? 1 : 2
+
+==> corrected/186.rb 23 <==
+@ivar **= foo? ? 1 : 2
+
+==> corrected/187.rb 23 <==
+$gvar **= foo? ? 1 : 2
+
+==> corrected/188.rb 32 <==
+bar **= if foo
+  1
+else
+  2
+end
+
+==> corrected/189.rb 43 <==
+bar **= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/190.rb 34 <==
+CONST **= if foo
+  1
+else
+  2
+end
+
+==> corrected/191.rb 45 <==
+CONST **= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/192.rb 35 <==
+@@cvar **= if foo
+  1
+else
+  2
+end
+
+==> corrected/193.rb 46 <==
+@@cvar **= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/194.rb 34 <==
+@ivar **= if foo
+  1
+else
+  2
+end
+
+==> corrected/195.rb 45 <==
+@ivar **= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/196.rb 34 <==
+$gvar **= if foo
+  1
+else
+  2
+end
+
+==> corrected/197.rb 45 <==
+$gvar **= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/198.rb 20 <==
+bar /= foo? ? 1 : 2
+
+==> corrected/199.rb 22 <==
+CONST /= foo? ? 1 : 2
+
+==> corrected/200.rb 23 <==
+@@cvar /= foo? ? 1 : 2
+
+==> corrected/201.rb 22 <==
+@ivar /= foo? ? 1 : 2
+
+==> corrected/202.rb 22 <==
+$gvar /= foo? ? 1 : 2
+
+==> corrected/203.rb 31 <==
+bar /= if foo
+  1
+else
+  2
+end
+
+==> corrected/204.rb 42 <==
+bar /= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/205.rb 33 <==
+CONST /= if foo
+  1
+else
+  2
+end
+
+==> corrected/206.rb 44 <==
+CONST /= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/207.rb 34 <==
+@@cvar /= if foo
+  1
+else
+  2
+end
+
+==> corrected/208.rb 45 <==
+@@cvar /= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/209.rb 33 <==
+@ivar /= if foo
+  1
+else
+  2
+end
+
+==> corrected/210.rb 44 <==
+@ivar /= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/211.rb 33 <==
+$gvar /= if foo
+  1
+else
+  2
+end
+
+==> corrected/212.rb 44 <==
+$gvar /= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/213.rb 20 <==
+bar %= foo? ? 1 : 2
+
+==> corrected/214.rb 22 <==
+CONST %= foo? ? 1 : 2
+
+==> corrected/215.rb 23 <==
+@@cvar %= foo? ? 1 : 2
+
+==> corrected/216.rb 22 <==
+@ivar %= foo? ? 1 : 2
+
+==> corrected/217.rb 22 <==
+$gvar %= foo? ? 1 : 2
+
+==> corrected/218.rb 31 <==
+bar %= if foo
+  1
+else
+  2
+end
+
+==> corrected/219.rb 42 <==
+bar %= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/220.rb 33 <==
+CONST %= if foo
+  1
+else
+  2
+end
+
+==> corrected/221.rb 44 <==
+CONST %= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/222.rb 34 <==
+@@cvar %= if foo
+  1
+else
+  2
+end
+
+==> corrected/223.rb 45 <==
+@@cvar %= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/224.rb 33 <==
+@ivar %= if foo
+  1
+else
+  2
+end
+
+==> corrected/225.rb 44 <==
+@ivar %= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/226.rb 33 <==
+$gvar %= if foo
+  1
+else
+  2
+end
+
+==> corrected/227.rb 44 <==
+$gvar %= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/228.rb 20 <==
+bar ^= foo? ? 1 : 2
+
+==> corrected/229.rb 22 <==
+CONST ^= foo? ? 1 : 2
+
+==> corrected/230.rb 23 <==
+@@cvar ^= foo? ? 1 : 2
+
+==> corrected/231.rb 22 <==
+@ivar ^= foo? ? 1 : 2
+
+==> corrected/232.rb 22 <==
+$gvar ^= foo? ? 1 : 2
+
+==> corrected/233.rb 31 <==
+bar ^= if foo
+  1
+else
+  2
+end
+
+==> corrected/234.rb 42 <==
+bar ^= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/235.rb 33 <==
+CONST ^= if foo
+  1
+else
+  2
+end
+
+==> corrected/236.rb 44 <==
+CONST ^= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/237.rb 34 <==
+@@cvar ^= if foo
+  1
+else
+  2
+end
+
+==> corrected/238.rb 45 <==
+@@cvar ^= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/239.rb 33 <==
+@ivar ^= if foo
+  1
+else
+  2
+end
+
+==> corrected/240.rb 44 <==
+@ivar ^= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/241.rb 33 <==
+$gvar ^= if foo
+  1
+else
+  2
+end
+
+==> corrected/242.rb 44 <==
+$gvar ^= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/243.rb 20 <==
+bar &= foo? ? 1 : 2
+
+==> corrected/244.rb 22 <==
+CONST &= foo? ? 1 : 2
+
+==> corrected/245.rb 23 <==
+@@cvar &= foo? ? 1 : 2
+
+==> corrected/246.rb 22 <==
+@ivar &= foo? ? 1 : 2
+
+==> corrected/247.rb 22 <==
+$gvar &= foo? ? 1 : 2
+
+==> corrected/248.rb 31 <==
+bar &= if foo
+  1
+else
+  2
+end
+
+==> corrected/249.rb 42 <==
+bar &= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/250.rb 33 <==
+CONST &= if foo
+  1
+else
+  2
+end
+
+==> corrected/251.rb 44 <==
+CONST &= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/252.rb 34 <==
+@@cvar &= if foo
+  1
+else
+  2
+end
+
+==> corrected/253.rb 45 <==
+@@cvar &= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/254.rb 33 <==
+@ivar &= if foo
+  1
+else
+  2
+end
+
+==> corrected/255.rb 44 <==
+@ivar &= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/256.rb 33 <==
+$gvar &= if foo
+  1
+else
+  2
+end
+
+==> corrected/257.rb 44 <==
+$gvar &= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/258.rb 20 <==
+bar |= foo? ? 1 : 2
+
+==> corrected/259.rb 22 <==
+CONST |= foo? ? 1 : 2
+
+==> corrected/260.rb 23 <==
+@@cvar |= foo? ? 1 : 2
+
+==> corrected/261.rb 22 <==
+@ivar |= foo? ? 1 : 2
+
+==> corrected/262.rb 22 <==
+$gvar |= foo? ? 1 : 2
+
+==> corrected/263.rb 31 <==
+bar |= if foo
+  1
+else
+  2
+end
+
+==> corrected/264.rb 42 <==
+bar |= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/265.rb 33 <==
+CONST |= if foo
+  1
+else
+  2
+end
+
+==> corrected/266.rb 44 <==
+CONST |= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/267.rb 34 <==
+@@cvar |= if foo
+  1
+else
+  2
+end
+
+==> corrected/268.rb 45 <==
+@@cvar |= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/269.rb 33 <==
+@ivar |= if foo
+  1
+else
+  2
+end
+
+==> corrected/270.rb 44 <==
+@ivar |= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/271.rb 33 <==
+$gvar |= if foo
+  1
+else
+  2
+end
+
+==> corrected/272.rb 44 <==
+$gvar |= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/273.rb 21 <==
+bar <<= foo? ? 1 : 2
+
+==> corrected/274.rb 23 <==
+CONST <<= foo? ? 1 : 2
+
+==> corrected/275.rb 24 <==
+@@cvar <<= foo? ? 1 : 2
+
+==> corrected/276.rb 23 <==
+@ivar <<= foo? ? 1 : 2
+
+==> corrected/277.rb 23 <==
+$gvar <<= foo? ? 1 : 2
+
+==> corrected/278.rb 32 <==
+bar <<= if foo
+  1
+else
+  2
+end
+
+==> corrected/279.rb 43 <==
+bar <<= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/280.rb 34 <==
+CONST <<= if foo
+  1
+else
+  2
+end
+
+==> corrected/281.rb 45 <==
+CONST <<= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/282.rb 35 <==
+@@cvar <<= if foo
+  1
+else
+  2
+end
+
+==> corrected/283.rb 46 <==
+@@cvar <<= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/284.rb 34 <==
+@ivar <<= if foo
+  1
+else
+  2
+end
+
+==> corrected/285.rb 45 <==
+@ivar <<= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/286.rb 34 <==
+$gvar <<= if foo
+  1
+else
+  2
+end
+
+==> corrected/287.rb 45 <==
+$gvar <<= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/288.rb 21 <==
+bar >>= foo? ? 1 : 2
+
+==> corrected/289.rb 23 <==
+CONST >>= foo? ? 1 : 2
+
+==> corrected/290.rb 24 <==
+@@cvar >>= foo? ? 1 : 2
+
+==> corrected/291.rb 23 <==
+@ivar >>= foo? ? 1 : 2
+
+==> corrected/292.rb 23 <==
+$gvar >>= foo? ? 1 : 2
+
+==> corrected/293.rb 32 <==
+bar >>= if foo
+  1
+else
+  2
+end
+
+==> corrected/294.rb 43 <==
+bar >>= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/295.rb 34 <==
+CONST >>= if foo
+  1
+else
+  2
+end
+
+==> corrected/296.rb 45 <==
+CONST >>= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/297.rb 35 <==
+@@cvar >>= if foo
+  1
+else
+  2
+end
+
+==> corrected/298.rb 46 <==
+@@cvar >>= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/299.rb 34 <==
+@ivar >>= if foo
+  1
+else
+  2
+end
+
+==> corrected/300.rb 45 <==
+@ivar >>= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/301.rb 34 <==
+$gvar >>= if foo
+  1
+else
+  2
+end
+
+==> corrected/302.rb 45 <==
+$gvar >>= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/303.rb 21 <==
+bar ||= foo? ? 1 : 2
+
+==> corrected/304.rb 23 <==
+CONST ||= foo? ? 1 : 2
+
+==> corrected/305.rb 24 <==
+@@cvar ||= foo? ? 1 : 2
+
+==> corrected/306.rb 23 <==
+@ivar ||= foo? ? 1 : 2
+
+==> corrected/307.rb 23 <==
+$gvar ||= foo? ? 1 : 2
+
+==> corrected/308.rb 32 <==
+bar ||= if foo
+  1
+else
+  2
+end
+
+==> corrected/309.rb 43 <==
+bar ||= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/310.rb 34 <==
+CONST ||= if foo
+  1
+else
+  2
+end
+
+==> corrected/311.rb 45 <==
+CONST ||= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/312.rb 35 <==
+@@cvar ||= if foo
+  1
+else
+  2
+end
+
+==> corrected/313.rb 46 <==
+@@cvar ||= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/314.rb 34 <==
+@ivar ||= if foo
+  1
+else
+  2
+end
+
+==> corrected/315.rb 45 <==
+@ivar ||= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/316.rb 34 <==
+$gvar ||= if foo
+  1
+else
+  2
+end
+
+==> corrected/317.rb 45 <==
+$gvar ||= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/318.rb 21 <==
+bar &&= foo? ? 1 : 2
+
+==> corrected/319.rb 23 <==
+CONST &&= foo? ? 1 : 2
+
+==> corrected/320.rb 24 <==
+@@cvar &&= foo? ? 1 : 2
+
+==> corrected/321.rb 23 <==
+@ivar &&= foo? ? 1 : 2
+
+==> corrected/322.rb 23 <==
+$gvar &&= foo? ? 1 : 2
+
+==> corrected/323.rb 32 <==
+bar &&= if foo
+  1
+else
+  2
+end
+
+==> corrected/324.rb 43 <==
+bar &&= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/325.rb 34 <==
+CONST &&= if foo
+  1
+else
+  2
+end
+
+==> corrected/326.rb 45 <==
+CONST &&= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/327.rb 35 <==
+@@cvar &&= if foo
+  1
+else
+  2
+end
+
+==> corrected/328.rb 46 <==
+@@cvar &&= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/329.rb 34 <==
+@ivar &&= if foo
+  1
+else
+  2
+end
+
+==> corrected/330.rb 45 <==
+@ivar &&= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/331.rb 34 <==
+$gvar &&= if foo
+  1
+else
+  2
+end
+
+==> corrected/332.rb 45 <==
+$gvar &&= case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/333.rb 22 <==
+bar << (foo? ? 1 : 2)
+
+==> corrected/334.rb 24 <==
+CONST << (foo? ? 1 : 2)
+
+==> corrected/335.rb 25 <==
+@@cvar << (foo? ? 1 : 2)
+
+==> corrected/336.rb 24 <==
+@ivar << (foo? ? 1 : 2)
+
+==> corrected/337.rb 24 <==
+$gvar << (foo? ? 1 : 2)
+
+==> corrected/338.rb 31 <==
+bar << if foo
+  1
+else
+  2
+end
+
+==> corrected/339.rb 42 <==
+bar << case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/340.rb 33 <==
+CONST << if foo
+  1
+else
+  2
+end
+
+==> corrected/341.rb 44 <==
+CONST << case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/342.rb 34 <==
+@@cvar << if foo
+  1
+else
+  2
+end
+
+==> corrected/343.rb 45 <==
+@@cvar << case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/344.rb 33 <==
+@ivar << if foo
+  1
+else
+  2
+end
+
+==> corrected/345.rb 44 <==
+@ivar << case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/346.rb 33 <==
+$gvar << if foo
+  1
+else
+  2
+end
+
+==> corrected/347.rb 44 <==
+$gvar << case foo
+when "a"
+  1
+else
+  2
+end
+
+==> corrected/348.rb 44 <==
+bar = if foo
+  1
+elsif baz
+  2
+else
+  3
+end
+
+==> corrected/349.rb 61 <==
+bar = if foo
+  1
+elsif baz
+  2
+elsif foobar
+  3
+else
+  4
+end
+
+==> corrected/350.rb 115 <==
+foo = if foo
+  {
+    a: 1,
+    b: 2,
+    c: 2,
+    d: 2,
+    e: 2,
+    f: 2,
+    g: 2,
+    h: 2
+  }
+else
+  { }
+end
+
+==> corrected/370.rb 49 <==
+bar = if foo then 1
+elsif cond then 2
+else 2
+end
+
+==> corrected/371.rb 34 <==
+bar = unless foo
+  1
+else
+  2
+end
+
+==> corrected/372.rb 42 <==
+baz = case foo
+when bar then 1
+else 2
+end
+
+==> corrected/373.rb 57 <==
+bar = case foo
+when foobar
+  1
+when baz
+  2
+else
+  3
+end
+
+==> corrected/376.rb 26 <==
+bar =~ (foo? ? /a/ : /b/)
+
+==> corrected/377.rb 38 <==
+bar = if foo
+  1
+else
+  [2, 5, 6]
+end
+
+==> corrected/378.rb 71 <==
+bar << if foo?(scope.node)
+  foobar(var, all)
+else
+  baz(var, all)
+end
+
+==> corrected/379.rb 75 <==
+bar << unless foo?(scope.node)
+  foobar(var, all)
+else
+  baz(var, all)
+end
+
+==> corrected/380.rb 72 <==
+bar << case foo
+when foobar
+  foobar(var, all)
+else
+  baz(var, all)
+end
+
+==> corrected/381.rb 68 <==
+bar = if foo
+  # comment in if
+  1
+else
+  # comment in else
+  2
+end
+
+==> corrected/382.rb 84 <==
+bar = case foo
+when foobar
+  # comment in when
+  1
+else
+  # comment in else
+  2
+end
+
+==> corrected/383.rb 41 <==
+array[1] = if something
+  1
+else
+  2
+end
+
+==> corrected/385.rb 41 <==
+FOO::BAR = if something
+  1
+else
+  2
+end
+
+==> corrected/386.rb 38 <==
+::BAR = if something
+  1
+else
+  2
+end
+
+==> corrected/387.rb 47 <==
+self.attribute = if something
+  1
+else
+  2
+end
+
+==> corrected/391.rb 42 <==
+a = if foo
+  b
+elsif bar
+  c
+else
+  d
+end
+
+==> corrected/392.rb 32 <==
+a = unless foo
+  b
+else
+  d
+end
+
+==> corrected/393.rb 52 <==
+a = case foo
+when bar
+  b
+when baz
+  c
+else
+  d
+end
+
+==> corrected/394.rb 64 <==
+bar = if outer
+  1
+else
+  if inner
+    2
+  else
+    3
+  end
+end
+

@@ -1,0 +1,25 @@
+a.rb:2:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+a.rb:66:3: C: [Corrected] Style/RedundantBegin: Redundant `begin` block detected.
+
+--- a/a.rb
++++ b/a.rb
+@@ -1,7 +1,7 @@
+ def control
+-  begin
++  
+     foo
+-  end
++  
+ end
+ 
+ def optional(a = begin foo rescue nil end)
+@@ -63,7 +63,7 @@
+ f ? begin foo rescue nil end : 1
+ 
+ foo do
+-  begin
++  
+     foo rescue nil
+-  end
++  
+ end

@@ -1,10 +1,15 @@
-==> .rubocop.yml 108 <==
+==> .rubocop.yml 253 <==
 ---
 AllCops:
   EnabledByDefault: true
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 3.1
+Layout/HashAlignment:
+  EnforcedHashRocketStyle: key
+  EnforcedColonStyle: key
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_fixed_indentation
 
 ==> 000.rb 32 <==
 THINGS = {
@@ -19,21 +24,4 @@ config.fog_credentials_as_kwargs(
   aws_secret_access_key:,
   region:
 )
-
-==> 002.rb 13 <==
-func(a:, bb:)
-==> 003.rb 32 <==
-func(a:, bb:,
-     ccc:, dddd:)
-
-==> 004.rb 117 <==
-render :json => {a:,
-                 b:}, :status => 404
-def example
-  a(
-    b:,
-    c: d(
-      e:
-    ), f:)
-end
 

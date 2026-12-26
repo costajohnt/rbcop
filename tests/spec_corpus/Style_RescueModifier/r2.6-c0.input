@@ -1,0 +1,13 @@
+==> .rubocop.yml 144 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.6
+Layout/IndentationWidth:
+  Width: 2
+
+==> 000.rb 23 <==
+a, b = 1, 2 rescue nil
+

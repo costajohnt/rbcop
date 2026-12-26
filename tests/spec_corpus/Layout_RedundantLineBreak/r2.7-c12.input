@@ -1,0 +1,31 @@
+==> .rubocop.yml 248 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/RedundantLineBreak:
+  InspectBlocks: false
+Layout/LineLength:
+  Enabled: true
+  Max: 35
+Layout/SingleLineBlockChain:
+  Enabled: true
+
+==> 000.rb 81 <==
+do_something(foo(a,
+                 b) => bar(c,
+                           d))
+
+==> 001.rb 41 <==
+[foo(a,
+     b), bar(c,
+             d)]
+
+==> 002.rb 82 <==
+[fooo(a,
+      b), baar(c,
+               d), baaz(e,
+                        f)]
+

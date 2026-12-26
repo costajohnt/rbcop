@@ -1,0 +1,10 @@
+==> offenses exit=1 98 <==
+002.rb:2:8: C: [Correctable] Style/EmptyLiteral: Use string literal `''` instead of `String.new`.
+
+==> autocorrect exit=0 96 <==
+002.rb:2:8: C: [Corrected] Style/EmptyLiteral: Use string literal `''` instead of `String.new`.
+
+==> corrected/002.rb 41 <==
+# frozen_string_literal: false
+test = ''
+

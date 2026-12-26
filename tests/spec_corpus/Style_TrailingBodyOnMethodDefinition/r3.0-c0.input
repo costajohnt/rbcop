@@ -1,0 +1,15 @@
+==> .rubocop.yml 144 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.0
+Layout/IndentationWidth:
+  Width: 2
+
+==> 000.rb 29 <==
+def some_method = (
+  body
+)
+

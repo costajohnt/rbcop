@@ -1,4 +1,4 @@
-==> .rubocop.yml 171 <==
+==> .rubocop.yml 207 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,6 +7,8 @@ AllCops:
   TargetRubyVersion: 2.7
 Layout/ArrayAlignment:
   EnforcedStyle: with_fixed_indentation
+Layout/IndentationWidth:
+  Width: 2
 
 ==> 000.rb 29 <==
 array = [a,

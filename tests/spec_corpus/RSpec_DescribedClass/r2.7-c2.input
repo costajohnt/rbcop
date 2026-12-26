@@ -1,4 +1,4 @@
-==> .rubocop.yml 189 <==
+==> .rubocop.yml 188 <==
 ---
 plugins:
 - rubocop-rspec
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 RSpec/DescribedClass:
-  EnforcedStyle: :described_class
+  EnforcedStyle: described_class
 
 ==> 000/000_spec.rb 113 <==
 describe MyClass do

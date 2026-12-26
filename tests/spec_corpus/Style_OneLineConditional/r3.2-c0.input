@@ -1,0 +1,13 @@
+==> .rubocop.yml 168 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.2
+Style/OneLineConditional:
+  AlwaysCorrectToMultiline: false
+
+==> 000.rb 30 <==
+if true then retry else 7 end
+

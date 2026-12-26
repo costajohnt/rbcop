@@ -1,0 +1,24 @@
+==> offenses exit=1 626 <==
+000/000.rb:1:1: C: [Correctable] Performance/DoubleStartEndWith: Use `x.start_with?(a, b, "c", D)` instead of `x.start_with?(a, b) || x.start_with?("c", D)`.
+001/001.rb:1:1: C: [Correctable] Performance/DoubleStartEndWith: Use `x.end_with?(a, b, "c", D)` instead of `x.end_with?(a, b) || x.end_with?("c", D)`.
+002/002.rb:1:1: C: [Correctable] Performance/DoubleStartEndWith: Use `x.starts_with?(a, b, "c", D)` instead of `x.starts_with?(a, b) || x.starts_with?("c", D)`.
+005/005.rb:1:1: C: [Correctable] Performance/DoubleStartEndWith: Use `x.ends_with?(a, b, "c", D)` instead of `x.ends_with?(a, b) || x.ends_with?("c", D)`.
+
+==> autocorrect exit=0 618 <==
+000/000.rb:1:1: C: [Corrected] Performance/DoubleStartEndWith: Use `x.start_with?(a, b, "c", D)` instead of `x.start_with?(a, b) || x.start_with?("c", D)`.
+001/001.rb:1:1: C: [Corrected] Performance/DoubleStartEndWith: Use `x.end_with?(a, b, "c", D)` instead of `x.end_with?(a, b) || x.end_with?("c", D)`.
+002/002.rb:1:1: C: [Corrected] Performance/DoubleStartEndWith: Use `x.starts_with?(a, b, "c", D)` instead of `x.starts_with?(a, b) || x.starts_with?("c", D)`.
+005/005.rb:1:1: C: [Corrected] Performance/DoubleStartEndWith: Use `x.ends_with?(a, b, "c", D)` instead of `x.ends_with?(a, b) || x.ends_with?("c", D)`.
+
+==> corrected/000/000.rb 28 <==
+x.start_with?(a, b, "c", D)
+
+==> corrected/001/001.rb 26 <==
+x.end_with?(a, b, "c", D)
+
+==> corrected/002/002.rb 29 <==
+x.starts_with?(a, b, "c", D)
+
+==> corrected/005/005.rb 27 <==
+x.ends_with?(a, b, "c", D)
+

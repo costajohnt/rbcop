@@ -1,4 +1,9 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 158 <==
+000/000_spec.rb:1:1: C: [Correctable] RSpec/ItBehavesLike: Prefer `it_behaves_like` over `it_should_behave_like` when including examples in a nested context.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 156 <==
+000/000_spec.rb:1:1: C: [Corrected] RSpec/ItBehavesLike: Prefer `it_behaves_like` over `it_should_behave_like` when including examples in a nested context.
+
+==> corrected/000/000_spec.rb 24 <==
+it_behaves_like 'a foo'
 

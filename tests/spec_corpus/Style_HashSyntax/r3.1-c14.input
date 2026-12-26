@@ -1,4 +1,4 @@
-==> .rubocop.yml 190 <==
+==> .rubocop.yml 237 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,13 +7,11 @@ AllCops:
   TargetRubyVersion: 3.1
 Style/HashSyntax:
   EnforcedStyle: hash_rockets
+  SupportedStyles:
+  - ruby19
+  - hash_rockets
   EnforcedShorthandSyntax: always
 
-==> 000.rb 8 <==
-f(a: a)
-
-==> 001.rb 47 <==
-def do_something(if:, bar:)
-  f(if:, bar:)
-end
+==> 000.rb 27 <==
+{:foo => foo, :bar => bar}
 

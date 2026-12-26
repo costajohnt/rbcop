@@ -1,0 +1,9 @@
+==> offenses exit=1 81 <==
+001.rb:1:10: C: [Correctable] Layout/SpaceAfterComma: Space missing after comma.
+
+==> autocorrect exit=0 79 <==
+001.rb:1:10: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+
+==> corrected/001.rb 13 <==
+{ foo:bar, }
+

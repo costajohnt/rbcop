@@ -1,0 +1,10 @@
+==> offenses exit=1 160 <==
+db/000/20250101010101_add_column_to_table.rb:1:51: C: [Correctable] Rails/AddColumnIndex: `add_column` does not accept an `index` key, use `add_index` instead.
+
+==> autocorrect exit=0 158 <==
+db/000/20250101010101_add_column_to_table.rb:1:51: C: [Corrected] Rails/AddColumnIndex: `add_column` does not accept an `index` key, use `add_index` instead.
+
+==> corrected/db/000/20250101010101_add_column_to_table.rb 75 <==
+add_column :table, :column, :integer, default: 0
+add_index :table, :column
+

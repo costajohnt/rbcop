@@ -1,4 +1,2569 @@
-==> offenses exit=0 0 <==
+==> offenses exit=1 27569 <==
+000/000.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+032/032.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+043/043.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+054/054.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+065/065.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+098/098.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1028/1028.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1038/1038.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1058/1058.rb:1:8: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1088/1088.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1098/1098.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1128/1128.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1138/1138.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1148/1148.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1168/1168.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1178/1178.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1207/1207.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1227/1227.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1237/1237.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1247/1247.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1267/1267.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1277/1277.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1317/1317.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1327/1327.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1357/1357.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1377/1377.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1387/1387.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1417/1417.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1427/1427.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1437/1437.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1457/1457.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1467/1467.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1496/1496.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1506/1506.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1516/1516.rb:1:1: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1526/1526.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1536/1536.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1556/1556.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1566/1566.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1606/1606.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1616/1616.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1646/1646.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1656/1656.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1666/1666.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1676/1676.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1706/1706.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1716/1716.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1726/1726.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1746/1746.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1756/1756.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1765/1765.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1785/1785.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1795/1795.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1815/1815.rb:1:21: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1825/1825.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1845/1845.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1855/1855.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1895/1895.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1905/1905.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1935/1935.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1945/1945.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1955/1955.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1965/1965.rb:1:17: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1995/1995.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2005/2005.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2015/2015.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2035/2035.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2045/2045.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2054/2054.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2074/2074.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2084/2084.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2114/2114.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2134/2134.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2144/2144.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2184/2184.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2194/2194.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2224/2224.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2234/2234.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2244/2244.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2264/2264.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2284/2284.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2294/2294.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2304/2304.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2324/2324.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2333/2333.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2343/2343.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2363/2363.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2373/2373.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2413/2413.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2423/2423.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2433/2433.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2473/2473.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2483/2483.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2513/2513.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2523/2523.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2533/2533.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2553/2553.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2563/2563.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2573/2573.rb:1:1: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2583/2583.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2593/2593.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2613/2613.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2622/2622.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2632/2632.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2652/2652.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2662/2662.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2702/2702.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2712/2712.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2722/2722.rb:3:7: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2762/2762.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2772/2772.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2802/2802.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2812/2812.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2822/2822.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2842/2842.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2852/2852.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2872/2872.rb:1:21: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2882/2882.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2902/2902.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2911/2911.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2921/2921.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2941/2941.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2951/2951.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2991/2991.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3001/3001.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3021/3021.rb:1:8: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3051/3051.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3061/3061.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3091/3091.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3101/3101.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3111/3111.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3131/3131.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3141/3141.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3171/3171.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3190/3190.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3200/3200.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3210/3210.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3230/3230.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3240/3240.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3280/3280.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3290/3290.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3320/3320.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3340/3340.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3350/3350.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3380/3380.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3390/3390.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3400/3400.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3420/3420.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3430/3430.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3470/3470.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+348/348.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+354/354.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+356/356.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+357/357.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+358/358.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+359/359.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+360/360.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+361/361.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+367/367.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+369/369.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+370/370.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+371/371.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+372/372.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+373/373.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+374/374.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+3759/3759.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3769/3769.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3779/3779.rb:3:7: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3819/3819.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3829/3829.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3859/3859.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3869/3869.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3879/3879.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3899/3899.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3909/3909.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3929/3929.rb:1:21: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3939/3939.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3959/3959.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3969/3969.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4009/4009.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4019/4019.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4048/4048.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4058/4058.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4078/4078.rb:1:8: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4108/4108.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4118/4118.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4148/4148.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4158/4158.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4168/4168.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4188/4188.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4198/4198.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4228/4228.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4248/4248.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4258/4258.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4298/4298.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4308/4308.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4337/4337.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4347/4347.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4377/4377.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+451/451.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+473/473.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+484/484.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+495/495.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+550/550.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+561/561.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+572/572.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+583/583.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+605/605.rb:1:8: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+649/649.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+660/660.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+671/671.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+682/682.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+714/714.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+725/725.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+736/736.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+747/747.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+758/758.rb:1:21: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+813/813.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+824/824.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+835/835.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+846/846.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+879/879.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+890/890.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+901/901.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+912/912.rb:1:1: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+923/923.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+934/934.rb:3:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+945/945.rb:2:13: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+978/978.rb:1:4: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+989/989.rb:2:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
 
-==> autocorrect exit=0 0 <==
+==> autocorrect exit=0 27109 <==
+000/000.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+032/032.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+043/043.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+054/054.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+065/065.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+098/098.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1028/1028.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1038/1038.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1058/1058.rb:1:8: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1088/1088.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1098/1098.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1128/1128.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1138/1138.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1148/1148.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1168/1168.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1178/1178.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1207/1207.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+1227/1227.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1237/1237.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1247/1247.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1267/1267.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1277/1277.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1317/1317.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1327/1327.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1357/1357.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1377/1377.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1387/1387.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1417/1417.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1427/1427.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1437/1437.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1457/1457.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1467/1467.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1496/1496.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1506/1506.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1516/1516.rb:1:1: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1526/1526.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1536/1536.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1556/1556.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1566/1566.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1606/1606.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1616/1616.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1646/1646.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1656/1656.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1666/1666.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1676/1676.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1706/1706.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1716/1716.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1726/1726.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1746/1746.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1756/1756.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1765/1765.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1785/1785.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1795/1795.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1815/1815.rb:1:21: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1825/1825.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1845/1845.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1855/1855.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1895/1895.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1905/1905.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1935/1935.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1945/1945.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1955/1955.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1965/1965.rb:1:17: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+1995/1995.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2005/2005.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2015/2015.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2035/2035.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2045/2045.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2054/2054.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2074/2074.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2084/2084.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2114/2114.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2134/2134.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2144/2144.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2184/2184.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2194/2194.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2224/2224.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2234/2234.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2244/2244.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2264/2264.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2284/2284.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2294/2294.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2304/2304.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2324/2324.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2333/2333.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2343/2343.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2363/2363.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2373/2373.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2413/2413.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2423/2423.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2433/2433.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2473/2473.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2483/2483.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2513/2513.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2523/2523.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2533/2533.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2553/2553.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2563/2563.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2573/2573.rb:1:1: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2583/2583.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2593/2593.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2613/2613.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2622/2622.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2632/2632.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2652/2652.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2662/2662.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2702/2702.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2712/2712.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+2722/2722.rb:3:7: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2762/2762.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2772/2772.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2802/2802.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2812/2812.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2822/2822.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2842/2842.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2852/2852.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2872/2872.rb:1:21: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2882/2882.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2902/2902.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2911/2911.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2921/2921.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2941/2941.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2951/2951.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+2991/2991.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3001/3001.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3021/3021.rb:1:8: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3051/3051.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3061/3061.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3091/3091.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3101/3101.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3111/3111.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3131/3131.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3141/3141.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3171/3171.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3190/3190.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3200/3200.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3210/3210.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3230/3230.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3240/3240.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3280/3280.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3290/3290.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3320/3320.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3340/3340.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3350/3350.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3380/3380.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3390/3390.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3400/3400.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3420/3420.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3430/3430.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3470/3470.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+348/348.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+354/354.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+356/356.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+357/357.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+358/358.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+359/359.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+360/360.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+361/361.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+367/367.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+369/369.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+370/370.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+371/371.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+372/372.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+373/373.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+374/374.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+3759/3759.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3769/3769.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3779/3779.rb:3:7: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3819/3819.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3829/3829.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3859/3859.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3869/3869.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3879/3879.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3899/3899.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3909/3909.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3929/3929.rb:1:21: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3939/3939.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3959/3959.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+3969/3969.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4009/4009.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4019/4019.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4048/4048.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4058/4058.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `!match?` instead of `!~` when `MatchData` is not used.
+4078/4078.rb:1:8: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4108/4108.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4118/4118.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4148/4148.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4158/4158.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4168/4168.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4188/4188.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4198/4198.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4228/4228.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4248/4248.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4258/4258.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4298/4298.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4308/4308.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4337/4337.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4347/4347.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+4377/4377.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `===` when `MatchData` is not used.
+451/451.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+473/473.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+484/484.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+495/495.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+550/550.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+561/561.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+572/572.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+583/583.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+605/605.rb:1:8: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+649/649.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+660/660.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+671/671.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+682/682.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+714/714.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+725/725.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+736/736.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+747/747.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+758/758.rb:1:21: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+813/813.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+824/824.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+835/835.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+846/846.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+879/879.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+890/890.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+901/901.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+912/912.rb:1:1: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+923/923.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+934/934.rb:3:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+945/945.rb:2:13: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+978/978.rb:1:4: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+989/989.rb:2:6: C: [Corrected] Performance/RegexpMatch: Use `match?` instead of `match` when `MatchData` is not used.
+
+==> corrected/000/000.rb 39 <==
+if "foo".match?(re)
+  do_something
+end
+
+==> corrected/032/032.rb 84 <==
+module Foo
+  if "foo".match?(re)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> corrected/043/043.rb 100 <==
+def self.foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($`)
+end
+
+==> corrected/054/054.rb 77 <==
+def foo
+  do_something($~)
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+==> corrected/065/065.rb 73 <==
+def foo
+  return if "foo".match?(re)
+end
+
+def bar
+  do_something($1)
+end
+
+==> corrected/098/098.rb 64 <==
+if "foo".match?(re)
+  do_something
+  "foo".match(re)
+  $100
+end
+
+==> corrected/1028/1028.rb 98 <==
+class Foo
+  if foo.match?(/re/)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match
+  end
+end
+
+==> corrected/1038/1038.rb 94 <==
+def foo
+  do_something(::Regexp.last_match)
+  if foo.match?(/re/)
+    do_something2
+  end
+end
+
+==> corrected/1058/1058.rb 46 <==
+unless foo.match?(/re/, 1)
+  do_something
+end
+
+==> corrected/1088/1088.rb 86 <==
+class Foo
+  if foo.match?(/re/, 1)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> corrected/1098/1098.rb 80 <==
+def foo
+  do_something($`)
+  if foo.match?(/re/, 1)
+    do_something2
+  end
+end
+
+==> corrected/1128/1128.rb 87 <==
+module Foo
+  if foo.match?(/re/, 1)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> corrected/1138/1138.rb 93 <==
+def foo
+  if foo.match?(/re/, 1)
+    do_something2
+  end
+end
+
+def bar
+  do_something($2)
+end
+
+==> corrected/1148/1148.rb 78 <==
+def foo
+  return if foo.match?(/re/, 1)
+end
+
+def bar
+  do_something($100)
+end
+
+==> corrected/1168/1168.rb 72 <==
+if foo.match?(/re/, 1)
+  do_something
+  foo.match(/re/, 1)
+  $MATCH
+end
+
+==> corrected/1178/1178.rb 118 <==
+def self.foo
+  if foo.match?(/re/, 1)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> corrected/1207/1207.rb 86 <==
+if foo.match?(/re/, 1)
+  do_something
+  foo.match(/re/, 1)
+  Regexp.last_match(1)
+end
+
+==> corrected/1227/1227.rb 84 <==
+module Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> corrected/1237/1237.rb 90 <==
+def foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($')
+end
+
+==> corrected/1247/1247.rb 73 <==
+def foo
+  return if /re/.match?(foo)
+end
+
+def bar
+  do_something($`)
+end
+
+==> corrected/1267/1267.rb 58 <==
+if /re/.match?(foo)
+  do_something
+  /re/ =~ foo
+  $~
+end
+
+==> corrected/1277/1277.rb 100 <==
+def self.foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($1)
+end
+
+==> corrected/1317/1317.rb 87 <==
+class Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> corrected/1327/1327.rb 92 <==
+def foo
+  do_something(Regexp.last_match)
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/1357/1357.rb 102 <==
+module Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> corrected/1377/1377.rb 83 <==
+class Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> corrected/1387/1387.rb 77 <==
+def foo
+  do_something($')
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/1417/1417.rb 84 <==
+module Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> corrected/1427/1427.rb 90 <==
+def foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($1)
+end
+
+==> corrected/1437/1437.rb 73 <==
+def foo
+  return if /re/.match?(foo)
+end
+
+def bar
+  do_something($2)
+end
+
+==> corrected/1457/1457.rb 60 <==
+if /re/.match?(foo)
+  do_something
+  foo =~ /re/
+  $100
+end
+
+==> corrected/1467/1467.rb 104 <==
+def self.foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($MATCH)
+end
+
+==> corrected/1496/1496.rb 75 <==
+if /re/.match?(foo)
+  do_something
+  foo =~ /re/
+  ::Regexp.last_match
+end
+
+==> corrected/1506/1506.rb 118 <==
+def self.foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match(1))
+end
+
+==> corrected/1516/1516.rb 48 <==
+"foo".match?(re) ? do_something : do_something2
+
+==> corrected/1526/1526.rb 90 <==
+def foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($&)
+end
+
+==> corrected/1536/1536.rb 73 <==
+def foo
+  return if "foo".match?(re)
+end
+
+def bar
+  do_something($')
+end
+
+==> corrected/1556/1556.rb 58 <==
+if "foo".match?(re)
+  do_something
+  "foo" =~ re
+  $`
+end
+
+==> corrected/1566/1566.rb 100 <==
+def self.foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($~)
+end
+
+==> corrected/1606/1606.rb 85 <==
+class Foo
+  if "foo".match?(re)
+    do_something
+  end
+
+  def foo
+    $100
+  end
+end
+
+==> corrected/1616/1616.rb 81 <==
+def foo
+  do_something($MATCH)
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+==> corrected/1646/1646.rb 101 <==
+module Foo
+  if "foo".match?(re)
+    do_something
+  end
+
+  def foo
+    ::Regexp.last_match
+  end
+end
+
+==> corrected/1656/1656.rb 108 <==
+def foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something(Regexp.last_match(1))
+end
+
+==> corrected/1666/1666.rb 46 <==
+case
+when "foo".match?(re)
+  do_something
+end
+
+==> corrected/1676/1676.rb 77 <==
+def foo
+  do_something($&)
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+==> corrected/1706/1706.rb 84 <==
+module Foo
+  if "foo".match?(re)
+    do_something
+  end
+
+  def foo
+    $`
+  end
+end
+
+==> corrected/1716/1716.rb 90 <==
+def foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($~)
+end
+
+==> corrected/1726/1726.rb 73 <==
+def foo
+  return if "foo".match?(re)
+end
+
+def bar
+  do_something($1)
+end
+
+==> corrected/1746/1746.rb 58 <==
+if "foo".match?(re)
+  do_something
+  re =~ "foo"
+  $2
+end
+
+==> corrected/1756/1756.rb 102 <==
+def self.foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($100)
+end
+
+==> corrected/1765/1765.rb 77 <==
+def foo
+  return if "foo".match?(re)
+end
+
+def bar
+  do_something($MATCH)
+end
+
+==> corrected/1785/1785.rb 73 <==
+if "foo".match?(re)
+  do_something
+  re =~ "foo"
+  Regexp.last_match
+end
+
+==> corrected/1795/1795.rb 117 <==
+def self.foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(::Regexp.last_match)
+end
+
+==> corrected/1815/1815.rb 37 <==
+do_something unless "foo".match?(re)
+
+==> corrected/1825/1825.rb 73 <==
+def foo
+  return if "foo".match?(re)
+end
+
+def bar
+  do_something($&)
+end
+
+==> corrected/1845/1845.rb 59 <==
+if "foo".match?(re)
+  do_something
+  re.=~("foo")
+  $'
+end
+
+==> corrected/1855/1855.rb 100 <==
+def self.foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($`)
+end
+
+==> corrected/1895/1895.rb 83 <==
+class Foo
+  if "foo".match?(re)
+    do_something
+  end
+
+  def foo
+    $2
+  end
+end
+
+==> corrected/1905/1905.rb 79 <==
+def foo
+  do_something($100)
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+==> corrected/1935/1935.rb 99 <==
+module Foo
+  if "foo".match?(re)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match
+  end
+end
+
+==> corrected/1945/1945.rb 107 <==
+def foo
+  if "foo".match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something(::Regexp.last_match)
+end
+
+==> corrected/1955/1955.rb 91 <==
+def foo
+  return if "foo".match?(re)
+end
+
+def bar
+  do_something(Regexp.last_match(1))
+end
+
+==> corrected/1965/1965.rb 32 <==
+do_something if :foo.match?(re)
+
+==> corrected/1995/1995.rb 83 <==
+module Foo
+  if :foo.match?(re)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> corrected/2005/2005.rb 89 <==
+def foo
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($`)
+end
+
+==> corrected/2015/2015.rb 72 <==
+def foo
+  return if :foo.match?(re)
+end
+
+def bar
+  do_something($~)
+end
+
+==> corrected/2035/2035.rb 56 <==
+if :foo.match?(re)
+  do_something
+  :foo =~ re
+  $1
+end
+
+==> corrected/2045/2045.rb 99 <==
+def self.foo
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($2)
+end
+
+==> corrected/2054/2054.rb 74 <==
+def foo
+  return if :foo.match?(re)
+end
+
+def bar
+  do_something($100)
+end
+
+==> corrected/2074/2074.rb 60 <==
+if :foo.match?(re)
+  do_something
+  :foo =~ re
+  $MATCH
+end
+
+==> corrected/2084/2084.rb 114 <==
+def self.foo
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> corrected/2114/2114.rb 38 <==
+if :foo.match?(re)
+  do_something
+end
+
+==> corrected/2134/2134.rb 56 <==
+if :foo.match?(re)
+  do_something
+  re =~ :foo
+  $&
+end
+
+==> corrected/2144/2144.rb 99 <==
+def self.foo
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($')
+end
+
+==> corrected/2184/2184.rb 82 <==
+class Foo
+  if :foo.match?(re)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> corrected/2194/2194.rb 76 <==
+def foo
+  do_something($2)
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/2224/2224.rb 87 <==
+module Foo
+  if :foo.match?(re)
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> corrected/2234/2234.rb 104 <==
+def foo
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something(Regexp.last_match)
+end
+
+==> corrected/2244/2244.rb 89 <==
+def foo
+  return if :foo.match?(re)
+end
+
+def bar
+  do_something(::Regexp.last_match)
+end
+
+==> corrected/2264/2264.rb 74 <==
+if :foo.match?(re)
+  do_something
+  re =~ :foo
+  Regexp.last_match(1)
+end
+
+==> corrected/2284/2284.rb 83 <==
+module Foo
+  if re&.match?(foo)
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> corrected/2294/2294.rb 89 <==
+def foo
+  if re&.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($')
+end
+
+==> corrected/2304/2304.rb 72 <==
+def foo
+  return if re&.match?(foo)
+end
+
+def bar
+  do_something($`)
+end
+
+==> corrected/2324/2324.rb 55 <==
+if re&.match?(foo)
+  do_something
+  re =~ foo
+  $~
+end
+
+==> corrected/2333/2333.rb 89 <==
+def foo
+  if re&.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($1)
+end
+
+==> corrected/2343/2343.rb 72 <==
+def foo
+  return if re&.match?(foo)
+end
+
+def bar
+  do_something($2)
+end
+
+==> corrected/2363/2363.rb 57 <==
+if re&.match?(foo)
+  do_something
+  re =~ foo
+  $100
+end
+
+==> corrected/2373/2373.rb 103 <==
+def self.foo
+  if re&.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($MATCH)
+end
+
+==> corrected/2413/2413.rb 100 <==
+class Foo
+  if re&.match?(foo)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> corrected/2423/2423.rb 55 <==
+def foo
+  if FOO.match?(re)
+    do_something
+  end
+end
+
+==> corrected/2433/2433.rb 98 <==
+def self.foo
+  if FOO.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($&)
+end
+
+==> corrected/2473/2473.rb 81 <==
+class Foo
+  if FOO.match?(re)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> corrected/2483/2483.rb 75 <==
+def foo
+  do_something($1)
+  if FOO.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/2513/2513.rb 84 <==
+module Foo
+  if FOO.match?(re)
+    do_something
+  end
+
+  def foo
+    $100
+  end
+end
+
+==> corrected/2523/2523.rb 92 <==
+def foo
+  if FOO.match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($MATCH)
+end
+
+==> corrected/2533/2533.rb 86 <==
+def foo
+  return if FOO.match?(re)
+end
+
+def bar
+  do_something(Regexp.last_match)
+end
+
+==> corrected/2553/2553.rb 71 <==
+if FOO.match?(re)
+  do_something
+  re =~ FOO
+  ::Regexp.last_match
+end
+
+==> corrected/2563/2563.rb 116 <==
+def self.foo
+  if FOO.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match(1))
+end
+
+==> corrected/2573/2573.rb 46 <==
+FOO.match?(re) ? do_something : do_something2
+
+==> corrected/2583/2583.rb 88 <==
+def foo
+  if FOO.match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($&)
+end
+
+==> corrected/2593/2593.rb 71 <==
+def foo
+  return if FOO.match?(re)
+end
+
+def bar
+  do_something($')
+end
+
+==> corrected/2613/2613.rb 54 <==
+if FOO.match?(re)
+  do_something
+  FOO =~ re
+  $`
+end
+
+==> corrected/2622/2622.rb 88 <==
+def foo
+  if FOO.match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($~)
+end
+
+==> corrected/2632/2632.rb 71 <==
+def foo
+  return if FOO.match?(re)
+end
+
+def bar
+  do_something($1)
+end
+
+==> corrected/2652/2652.rb 54 <==
+if FOO.match?(re)
+  do_something
+  FOO =~ re
+  $2
+end
+
+==> corrected/2662/2662.rb 100 <==
+def self.foo
+  if FOO.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($100)
+end
+
+==> corrected/2702/2702.rb 98 <==
+class Foo
+  if FOO.match?(re)
+    do_something
+  end
+
+  def foo
+    ::Regexp.last_match
+  end
+end
+
+==> corrected/2712/2712.rb 93 <==
+def foo
+  do_something(Regexp.last_match(1))
+  if FOO.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/2722/2722.rb 67 <==
+if cond
+  do_something
+elsif !/re/.match?(foo)
+  do_something2
+end
+
+==> corrected/2762/2762.rb 84 <==
+class Foo
+  if !/re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $`
+  end
+end
+
+==> corrected/2772/2772.rb 78 <==
+def foo
+  do_something($~)
+  if !/re/.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/2802/2802.rb 85 <==
+module Foo
+  if !/re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $2
+  end
+end
+
+==> corrected/2812/2812.rb 93 <==
+def foo
+  if !/re/.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($100)
+end
+
+==> corrected/2822/2822.rb 78 <==
+def foo
+  return if !/re/.match?(foo)
+end
+
+def bar
+  do_something($MATCH)
+end
+
+==> corrected/2842/2842.rb 74 <==
+if !/re/.match?(foo)
+  do_something
+  /re/ !~ foo
+  Regexp.last_match
+end
+
+==> corrected/2852/2852.rb 118 <==
+def self.foo
+  if !/re/.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(::Regexp.last_match)
+end
+
+==> corrected/2872/2872.rb 38 <==
+do_something unless !/re/.match?(foo)
+
+==> corrected/2882/2882.rb 74 <==
+def foo
+  return if !/re/.match?(foo)
+end
+
+def bar
+  do_something($&)
+end
+
+==> corrected/2902/2902.rb 59 <==
+if !/re/.match?(foo)
+  do_something
+  foo !~ /re/
+  $'
+end
+
+==> corrected/2911/2911.rb 91 <==
+def foo
+  if !/re/.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($`)
+end
+
+==> corrected/2921/2921.rb 74 <==
+def foo
+  return if !/re/.match?(foo)
+end
+
+def bar
+  do_something($~)
+end
+
+==> corrected/2941/2941.rb 59 <==
+if !/re/.match?(foo)
+  do_something
+  foo !~ /re/
+  $1
+end
+
+==> corrected/2951/2951.rb 101 <==
+def self.foo
+  if !/re/.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($2)
+end
+
+==> corrected/2991/2991.rb 99 <==
+class Foo
+  if !/re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match
+  end
+end
+
+==> corrected/3001/3001.rb 95 <==
+def foo
+  do_something(::Regexp.last_match)
+  if !/re/.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/3021/3021.rb 44 <==
+unless !"foo".match?(re)
+  do_something
+end
+
+==> corrected/3051/3051.rb 84 <==
+class Foo
+  if !"foo".match?(re)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> corrected/3061/3061.rb 78 <==
+def foo
+  do_something($`)
+  if !"foo".match?(re)
+    do_something2
+  end
+end
+
+==> corrected/3091/3091.rb 85 <==
+module Foo
+  if !"foo".match?(re)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> corrected/3101/3101.rb 91 <==
+def foo
+  if !"foo".match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($2)
+end
+
+==> corrected/3111/3111.rb 76 <==
+def foo
+  return if !"foo".match?(re)
+end
+
+def bar
+  do_something($100)
+end
+
+==> corrected/3131/3131.rb 63 <==
+if !"foo".match?(re)
+  do_something
+  "foo" !~ re
+  $MATCH
+end
+
+==> corrected/3141/3141.rb 116 <==
+def self.foo
+  if !"foo".match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> corrected/3171/3171.rb 40 <==
+if !"foo".match?(re)
+  do_something
+end
+
+==> corrected/3190/3190.rb 85 <==
+module Foo
+  if !"foo".match?(re)
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> corrected/3200/3200.rb 91 <==
+def foo
+  if !"foo".match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($')
+end
+
+==> corrected/3210/3210.rb 74 <==
+def foo
+  return if !"foo".match?(re)
+end
+
+def bar
+  do_something($`)
+end
+
+==> corrected/3230/3230.rb 59 <==
+if !"foo".match?(re)
+  do_something
+  re !~ "foo"
+  $~
+end
+
+==> corrected/3240/3240.rb 101 <==
+def self.foo
+  if !"foo".match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($1)
+end
+
+==> corrected/3280/3280.rb 88 <==
+class Foo
+  if !"foo".match?(re)
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> corrected/3290/3290.rb 93 <==
+def foo
+  do_something(Regexp.last_match)
+  if !"foo".match?(re)
+    do_something2
+  end
+end
+
+==> corrected/3320/3320.rb 103 <==
+module Foo
+  if !"foo".match?(re)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> corrected/3340/3340.rb 83 <==
+class Foo
+  if !:foo.match?(re)
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> corrected/3350/3350.rb 77 <==
+def foo
+  do_something($')
+  if !:foo.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/3380/3380.rb 84 <==
+module Foo
+  if !:foo.match?(re)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> corrected/3390/3390.rb 90 <==
+def foo
+  if !:foo.match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($1)
+end
+
+==> corrected/3400/3400.rb 73 <==
+def foo
+  return if !:foo.match?(re)
+end
+
+def bar
+  do_something($2)
+end
+
+==> corrected/3420/3420.rb 59 <==
+if !:foo.match?(re)
+  do_something
+  :foo !~ re
+  $100
+end
+
+==> corrected/3430/3430.rb 104 <==
+def self.foo
+  if !:foo.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($MATCH)
+end
+
+==> corrected/3470/3470.rb 101 <==
+class Foo
+  if !:foo.match?(re)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> corrected/348/348.rb 62 <==
+if /re/.match?(foo)
+  do_something
+  /re/.match(foo)
+  $`
+end
+
+==> corrected/354/354.rb 73 <==
+def foo
+  return if /re/.match?(foo)
+end
+
+def bar
+  do_something($~)
+end
+
+==> corrected/356/356.rb 77 <==
+def foo
+  do_something($~)
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/357/357.rb 90 <==
+def foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($~)
+end
+
+==> corrected/358/358.rb 100 <==
+def self.foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($~)
+end
+
+==> corrected/359/359.rb 83 <==
+class Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> corrected/360/360.rb 84 <==
+module Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> corrected/361/361.rb 62 <==
+if /re/.match?(foo)
+  do_something
+  /re/.match(foo)
+  $~
+end
+
+==> corrected/367/367.rb 73 <==
+def foo
+  return if /re/.match?(foo)
+end
+
+def bar
+  do_something($1)
+end
+
+==> corrected/369/369.rb 77 <==
+def foo
+  do_something($1)
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/370/370.rb 90 <==
+def foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($1)
+end
+
+==> corrected/371/371.rb 100 <==
+def self.foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($1)
+end
+
+==> corrected/372/372.rb 83 <==
+class Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> corrected/373/373.rb 84 <==
+module Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> corrected/374/374.rb 62 <==
+if /re/.match?(foo)
+  do_something
+  /re/.match(foo)
+  $1
+end
+
+==> corrected/3759/3759.rb 100 <==
+class Foo
+  if !re&.match?(foo)
+    do_something
+  end
+
+  def foo
+    ::Regexp.last_match
+  end
+end
+
+==> corrected/3769/3769.rb 95 <==
+def foo
+  do_something(Regexp.last_match(1))
+  if !re&.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/3779/3779.rb 65 <==
+if cond
+  do_something
+elsif !FOO.match?(re)
+  do_something2
+end
+
+==> corrected/3819/3819.rb 82 <==
+class Foo
+  if !FOO.match?(re)
+    do_something
+  end
+
+  def foo
+    $`
+  end
+end
+
+==> corrected/3829/3829.rb 76 <==
+def foo
+  do_something($~)
+  if !FOO.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/3859/3859.rb 83 <==
+module Foo
+  if !FOO.match?(re)
+    do_something
+  end
+
+  def foo
+    $2
+  end
+end
+
+==> corrected/3869/3869.rb 91 <==
+def foo
+  if !FOO.match?(re)
+    do_something2
+  end
+end
+
+def bar
+  do_something($100)
+end
+
+==> corrected/3879/3879.rb 76 <==
+def foo
+  return if !FOO.match?(re)
+end
+
+def bar
+  do_something($MATCH)
+end
+
+==> corrected/3899/3899.rb 70 <==
+if !FOO.match?(re)
+  do_something
+  re !~ FOO
+  Regexp.last_match
+end
+
+==> corrected/3909/3909.rb 116 <==
+def self.foo
+  if !FOO.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(::Regexp.last_match)
+end
+
+==> corrected/3929/3929.rb 36 <==
+do_something unless !FOO.match?(re)
+
+==> corrected/3939/3939.rb 72 <==
+def foo
+  return if !FOO.match?(re)
+end
+
+def bar
+  do_something($&)
+end
+
+==> corrected/3959/3959.rb 55 <==
+if !FOO.match?(re)
+  do_something
+  FOO !~ re
+  $'
+end
+
+==> corrected/3969/3969.rb 99 <==
+def self.foo
+  if !FOO.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($`)
+end
+
+==> corrected/4009/4009.rb 82 <==
+class Foo
+  if !FOO.match?(re)
+    do_something
+  end
+
+  def foo
+    $2
+  end
+end
+
+==> corrected/4019/4019.rb 78 <==
+def foo
+  do_something($100)
+  if !FOO.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/4048/4048.rb 97 <==
+class Foo
+  if !FOO.match?(re)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match
+  end
+end
+
+==> corrected/4058/4058.rb 93 <==
+def foo
+  do_something(::Regexp.last_match)
+  if !FOO.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/4078/4078.rb 43 <==
+unless /re/.match?(foo)
+  do_something
+end
+
+==> corrected/4108/4108.rb 83 <==
+class Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> corrected/4118/4118.rb 77 <==
+def foo
+  do_something($`)
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/4148/4148.rb 84 <==
+module Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> corrected/4158/4158.rb 90 <==
+def foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($2)
+end
+
+==> corrected/4168/4168.rb 75 <==
+def foo
+  return if /re/.match?(foo)
+end
+
+def bar
+  do_something($100)
+end
+
+==> corrected/4188/4188.rb 63 <==
+if /re/.match?(foo)
+  do_something
+  /re/ === foo
+  $MATCH
+end
+
+==> corrected/4198/4198.rb 115 <==
+def self.foo
+  if /re/.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> corrected/4228/4228.rb 40 <==
+if /re/i.match?(foo)
+  do_something
+end
+
+==> corrected/4248/4248.rb 61 <==
+if /re/i.match?(foo)
+  do_something
+  /re/i === foo
+  $&
+end
+
+==> corrected/4258/4258.rb 101 <==
+def self.foo
+  if /re/i.match?(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($')
+end
+
+==> corrected/4298/4298.rb 84 <==
+class Foo
+  if /re/i.match?(foo)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> corrected/4308/4308.rb 78 <==
+def foo
+  do_something($2)
+  if /re/i.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/4337/4337.rb 88 <==
+class Foo
+  if /re/i.match?(foo)
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> corrected/4347/4347.rb 93 <==
+def foo
+  do_something(Regexp.last_match)
+  if /re/i.match?(foo)
+    do_something2
+  end
+end
+
+==> corrected/4377/4377.rb 103 <==
+module Foo
+  if /re/i.match?(foo)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> corrected/451/451.rb 102 <==
+module Foo
+  if /re/.match?(foo)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> corrected/473/473.rb 68 <==
+if /re/.match?(foo, 1)
+  do_something
+  /re/.match(foo, 1)
+  $&
+end
+
+==> corrected/484/484.rb 86 <==
+class Foo
+  if /re/.match?(foo, 1)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> corrected/495/495.rb 93 <==
+def foo
+  if /re/.match?(foo, 1)
+    do_something2
+  end
+end
+
+def bar
+  do_something($`)
+end
+
+==> corrected/550/550.rb 89 <==
+module Foo
+  if /re/.match?(foo, 1)
+    do_something
+  end
+
+  def foo
+    $100
+  end
+end
+
+==> corrected/561/561.rb 107 <==
+def self.foo
+  if /re/.match?(foo, 1)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($MATCH)
+end
+
+==> corrected/572/572.rb 95 <==
+def foo
+  do_something(Regexp.last_match)
+  if /re/.match?(foo, 1)
+    do_something2
+  end
+end
+
+==> corrected/583/583.rb 93 <==
+def foo
+  return if /re/.match?(foo, 1)
+end
+
+def bar
+  do_something(::Regexp.last_match)
+end
+
+==> corrected/605/605.rb 42 <==
+unless :foo.match?(re)
+  do_something
+end
+
+==> corrected/649/649.rb 83 <==
+module Foo
+  if :foo.match?(re)
+    do_something
+  end
+
+  def foo
+    $`
+  end
+end
+
+==> corrected/660/660.rb 99 <==
+def self.foo
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($~)
+end
+
+==> corrected/671/671.rb 76 <==
+def foo
+  do_something($1)
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/682/682.rb 72 <==
+def foo
+  return if :foo.match?(re)
+end
+
+def bar
+  do_something($2)
+end
+
+==> corrected/714/714.rb 87 <==
+module Foo
+  if :foo.match?(re)
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> corrected/725/725.rb 114 <==
+def self.foo
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> corrected/736/736.rb 93 <==
+def foo
+  do_something(::Regexp.last_match)
+  if :foo.match?(re)
+    do_something2
+  end
+end
+
+==> corrected/747/747.rb 90 <==
+def foo
+  return if :foo.match?(re)
+end
+
+def bar
+  do_something(Regexp.last_match(1))
+end
+
+==> corrected/758/758.rb 39 <==
+do_something unless :foo.match?(re, 1)
+
+==> corrected/813/813.rb 86 <==
+module Foo
+  if :foo.match?(re, 1)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> corrected/824/824.rb 102 <==
+def self.foo
+  if :foo.match?(re, 1)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($1)
+end
+
+==> corrected/835/835.rb 79 <==
+def foo
+  do_something($2)
+  if :foo.match?(re, 1)
+    do_something2
+  end
+end
+
+==> corrected/846/846.rb 77 <==
+def foo
+  return if :foo.match?(re, 1)
+end
+
+def bar
+  do_something($100)
+end
+
+==> corrected/879/879.rb 81 <==
+if :foo.match?(re, 1)
+  do_something
+  :foo.match(re, 1)
+  Regexp.last_match
+end
+
+==> corrected/890/890.rb 102 <==
+class Foo
+  if :foo.match?(re, 1)
+    do_something
+  end
+
+  def foo
+    ::Regexp.last_match
+  end
+end
+
+==> corrected/901/901.rb 110 <==
+def foo
+  if :foo.match?(re, 1)
+    do_something2
+  end
+end
+
+def bar
+  do_something(Regexp.last_match(1))
+end
+
+==> corrected/912/912.rb 48 <==
+foo.match?(/re/) ? do_something : do_something2
+
+==> corrected/923/923.rb 100 <==
+def self.foo
+  if foo.match?(/re/)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($&)
+end
+
+==> corrected/934/934.rb 77 <==
+def foo
+  do_something($')
+  if foo.match?(/re/)
+    do_something2
+  end
+end
+
+==> corrected/945/945.rb 73 <==
+def foo
+  return if foo.match?(/re/)
+end
+
+def bar
+  do_something($`)
+end
+
+==> corrected/978/978.rb 62 <==
+if foo.match?(/re/)
+  do_something
+  foo.match(/re/)
+  $1
+end
+
+==> corrected/989/989.rb 83 <==
+class Foo
+  if foo.match?(/re/)
+    do_something
+  end
+
+  def foo
+    $2
+  end
+end
 

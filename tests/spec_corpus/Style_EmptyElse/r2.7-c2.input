@@ -1,0 +1,47 @@
+==> .rubocop.yml 193 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/EmptyElse:
+  EnforcedStyle: both
+  SupportedStyles:
+  - empty
+  - nil
+  - both
+
+==> 000.rb 19 <==
+if a; foo else end
+
+==> 001.rb 36 <==
+if a; foo elsif b; bar else nil end
+
+==> 002.rb 50 <==
+if a; foo elsif b; bar; elsif c; bar else nil end
+
+==> 003.rb 30 <==
+if cond; foo else bar; nil end
+==> 004.rb 16 <==
+if cond; foo end
+==> 005.rb 26 <==
+unless cond; foo else end
+
+==> 006.rb 30 <==
+unless cond; foo else nil end
+
+==> 007.rb 34 <==
+unless cond; foo else bar; nil end
+==> 008.rb 20 <==
+unless cond; foo end
+==> 009.rb 29 <==
+case v; when a; foo else end
+
+==> 010.rb 47 <==
+case v; when a; foo; when b; bar; else nil end
+
+==> 011.rb 36 <==
+case v; when a; foo; else b; nil end
+==> 012.rb 37 <==
+case v; when a; foo; when b; bar; end

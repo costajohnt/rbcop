@@ -1,0 +1,1351 @@
+==> offenses exit=1 15642 <==
+000.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+001.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+002.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+003.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+005.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+006.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+007.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+008.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+009.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+011.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+012.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+013.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+014.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+016.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+017.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+018.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+019.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+020.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+022.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+023.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+024.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+025.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+027.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+028.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+029.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+030.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+031.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+033.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+034.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+035.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+036.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+038.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+039.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+040.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+041.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+042.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+044.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+045.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+046.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+047.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+049.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+050.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+051.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+052.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+053.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+055.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+056.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+057.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+058.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+060.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+061.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+062.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+063.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+064.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+066.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+067.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+068.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+069.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+071.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+072.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+073.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+074.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+075.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+112.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+113.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+115.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+116.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+118.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+119.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+121.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+122.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+124.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+125.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+127.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+128.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+130.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+131.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+133.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+134.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+136.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+137.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+139.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+140.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+142.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+143.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+145.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+146.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+148.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+149.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+151.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+152.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+154.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+155.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+157.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+158.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+160.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+161.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+163.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+164.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+166.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+167.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+169.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+170.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+172.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+173.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+175.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+176.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+178.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+179.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+181.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+182.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+184.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+185.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+187.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+188.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+190.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+191.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+193.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+194.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+196.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+197.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+199.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+200.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+202.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+203.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+205.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+206.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+208.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+209.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+211.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+212.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+214.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+215.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+217.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+218.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+220.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+221.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+277.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+278.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+279.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+280.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+283.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+284.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+285.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+286.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+287.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+288.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+289.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+290.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+291.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+293.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+294.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+295.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+297.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+298.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+299.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+300.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+301.rb:1:1: C: [Correctable] Style/ConditionalAssignment: Assign variables inside of conditionals.
+
+==> autocorrect exit=0 15326 <==
+000.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+001.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+002.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+003.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+005.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+006.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+007.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+008.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+009.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+011.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+012.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+013.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+014.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+016.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+017.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+018.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+019.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+020.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+022.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+023.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+024.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+025.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+027.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+028.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+029.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+030.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+031.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+033.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+034.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+035.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+036.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+038.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+039.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+040.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+041.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+042.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+044.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+045.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+046.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+047.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+049.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+050.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+051.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+052.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+053.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+055.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+056.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+057.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+058.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+060.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+061.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+062.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+063.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+064.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+066.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+067.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+068.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+069.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+071.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+072.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+073.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+074.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+075.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+112.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+113.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+115.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+116.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+118.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+119.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+121.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+122.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+124.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+125.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+127.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+128.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+130.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+131.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+133.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+134.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+136.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+137.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+139.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+140.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+142.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+143.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+145.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+146.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+148.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+149.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+151.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+152.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+154.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+155.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+157.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+158.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+160.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+161.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+163.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+164.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+166.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+167.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+169.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+170.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+172.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+173.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+175.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+176.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+178.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+179.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+181.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+182.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+184.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+185.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+187.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+188.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+190.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+191.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+193.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+194.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+196.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+197.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+199.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+200.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+202.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+203.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+205.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+206.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+208.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+209.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+211.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+212.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+214.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+215.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+217.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+218.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+220.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+221.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+277.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+278.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+279.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+280.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+283.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+284.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+285.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+286.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+287.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+288.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+289.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+290.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+291.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+293.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+294.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+295.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+297.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+298.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+299.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+300.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+301.rb:1:1: C: [Corrected] Style/ConditionalAssignment: Assign variables inside of conditionals.
+
+==> corrected/000.rb 25 <==
+foo? ? bar = 1 : bar = 2
+
+==> corrected/001.rb 36 <==
+if foo
+  bar = 1
+else
+  bar = 2
+end
+
+==> corrected/002.rb 56 <==
+if foo
+  bar = 1
+elsif baz
+  bar = 2
+else
+  bar = 3
+end
+
+==> corrected/003.rb 67 <==
+if foo
+  bar, bar = something
+else
+  bar, bar = something_else
+end
+
+==> corrected/005.rb 40 <==
+unless foo
+  bar = 1
+else
+  bar = 2
+end
+
+==> corrected/006.rb 66 <==
+case foo
+when "a"
+  bar = 1
+when "b"
+  bar = 2
+else
+  bar = 3
+end
+
+==> corrected/007.rb 51 <==
+case foo; when "a" then bar = 1; else bar = 2; end
+
+==> corrected/008.rb 62 <==
+case foo
+in "a"
+  bar = 1
+in "b"
+  bar = 2
+else
+  bar = 3
+end
+
+==> corrected/009.rb 49 <==
+case foo; in "a" then bar = 1; else bar = 2; end
+
+==> corrected/011.rb 25 <==
+foo? ? BAR = 1 : BAR = 2
+
+==> corrected/012.rb 36 <==
+if foo
+  BAR = 1
+else
+  BAR = 2
+end
+
+==> corrected/013.rb 56 <==
+if foo
+  BAR = 1
+elsif baz
+  BAR = 2
+else
+  BAR = 3
+end
+
+==> corrected/014.rb 67 <==
+if foo
+  BAR, BAR = something
+else
+  BAR, BAR = something_else
+end
+
+==> corrected/016.rb 40 <==
+unless foo
+  BAR = 1
+else
+  BAR = 2
+end
+
+==> corrected/017.rb 66 <==
+case foo
+when "a"
+  BAR = 1
+when "b"
+  BAR = 2
+else
+  BAR = 3
+end
+
+==> corrected/018.rb 51 <==
+case foo; when "a" then BAR = 1; else BAR = 2; end
+
+==> corrected/019.rb 62 <==
+case foo
+in "a"
+  BAR = 1
+in "b"
+  BAR = 2
+else
+  BAR = 3
+end
+
+==> corrected/020.rb 49 <==
+case foo; in "a" then BAR = 1; else BAR = 2; end
+
+==> corrected/022.rb 35 <==
+foo? ? FOO::BAR = 1 : FOO::BAR = 2
+
+==> corrected/023.rb 46 <==
+if foo
+  FOO::BAR = 1
+else
+  FOO::BAR = 2
+end
+
+==> corrected/024.rb 71 <==
+if foo
+  FOO::BAR = 1
+elsif baz
+  FOO::BAR = 2
+else
+  FOO::BAR = 3
+end
+
+==> corrected/025.rb 87 <==
+if foo
+  FOO::BAR, FOO::BAR = something
+else
+  FOO::BAR, FOO::BAR = something_else
+end
+
+==> corrected/027.rb 50 <==
+unless foo
+  FOO::BAR = 1
+else
+  FOO::BAR = 2
+end
+
+==> corrected/028.rb 81 <==
+case foo
+when "a"
+  FOO::BAR = 1
+when "b"
+  FOO::BAR = 2
+else
+  FOO::BAR = 3
+end
+
+==> corrected/029.rb 61 <==
+case foo; when "a" then FOO::BAR = 1; else FOO::BAR = 2; end
+
+==> corrected/030.rb 77 <==
+case foo
+in "a"
+  FOO::BAR = 1
+in "b"
+  FOO::BAR = 2
+else
+  FOO::BAR = 3
+end
+
+==> corrected/031.rb 59 <==
+case foo; in "a" then FOO::BAR = 1; else FOO::BAR = 2; end
+
+==> corrected/033.rb 27 <==
+foo? ? @bar = 1 : @bar = 2
+
+==> corrected/034.rb 38 <==
+if foo
+  @bar = 1
+else
+  @bar = 2
+end
+
+==> corrected/035.rb 59 <==
+if foo
+  @bar = 1
+elsif baz
+  @bar = 2
+else
+  @bar = 3
+end
+
+==> corrected/036.rb 71 <==
+if foo
+  @bar, @bar = something
+else
+  @bar, @bar = something_else
+end
+
+==> corrected/038.rb 42 <==
+unless foo
+  @bar = 1
+else
+  @bar = 2
+end
+
+==> corrected/039.rb 69 <==
+case foo
+when "a"
+  @bar = 1
+when "b"
+  @bar = 2
+else
+  @bar = 3
+end
+
+==> corrected/040.rb 53 <==
+case foo; when "a" then @bar = 1; else @bar = 2; end
+
+==> corrected/041.rb 65 <==
+case foo
+in "a"
+  @bar = 1
+in "b"
+  @bar = 2
+else
+  @bar = 3
+end
+
+==> corrected/042.rb 51 <==
+case foo; in "a" then @bar = 1; else @bar = 2; end
+
+==> corrected/044.rb 29 <==
+foo? ? @@bar = 1 : @@bar = 2
+
+==> corrected/045.rb 40 <==
+if foo
+  @@bar = 1
+else
+  @@bar = 2
+end
+
+==> corrected/046.rb 62 <==
+if foo
+  @@bar = 1
+elsif baz
+  @@bar = 2
+else
+  @@bar = 3
+end
+
+==> corrected/047.rb 75 <==
+if foo
+  @@bar, @@bar = something
+else
+  @@bar, @@bar = something_else
+end
+
+==> corrected/049.rb 44 <==
+unless foo
+  @@bar = 1
+else
+  @@bar = 2
+end
+
+==> corrected/050.rb 72 <==
+case foo
+when "a"
+  @@bar = 1
+when "b"
+  @@bar = 2
+else
+  @@bar = 3
+end
+
+==> corrected/051.rb 55 <==
+case foo; when "a" then @@bar = 1; else @@bar = 2; end
+
+==> corrected/052.rb 68 <==
+case foo
+in "a"
+  @@bar = 1
+in "b"
+  @@bar = 2
+else
+  @@bar = 3
+end
+
+==> corrected/053.rb 53 <==
+case foo; in "a" then @@bar = 1; else @@bar = 2; end
+
+==> corrected/055.rb 27 <==
+foo? ? $BAR = 1 : $BAR = 2
+
+==> corrected/056.rb 38 <==
+if foo
+  $BAR = 1
+else
+  $BAR = 2
+end
+
+==> corrected/057.rb 59 <==
+if foo
+  $BAR = 1
+elsif baz
+  $BAR = 2
+else
+  $BAR = 3
+end
+
+==> corrected/058.rb 71 <==
+if foo
+  $BAR, $BAR = something
+else
+  $BAR, $BAR = something_else
+end
+
+==> corrected/060.rb 42 <==
+unless foo
+  $BAR = 1
+else
+  $BAR = 2
+end
+
+==> corrected/061.rb 69 <==
+case foo
+when "a"
+  $BAR = 1
+when "b"
+  $BAR = 2
+else
+  $BAR = 3
+end
+
+==> corrected/062.rb 53 <==
+case foo; when "a" then $BAR = 1; else $BAR = 2; end
+
+==> corrected/063.rb 65 <==
+case foo
+in "a"
+  $BAR = 1
+in "b"
+  $BAR = 2
+else
+  $BAR = 3
+end
+
+==> corrected/064.rb 51 <==
+case foo; in "a" then $BAR = 1; else $BAR = 2; end
+
+==> corrected/066.rb 33 <==
+foo? ? foo.bar = 1 : foo.bar = 2
+
+==> corrected/067.rb 44 <==
+if foo
+  foo.bar = 1
+else
+  foo.bar = 2
+end
+
+==> corrected/068.rb 68 <==
+if foo
+  foo.bar = 1
+elsif baz
+  foo.bar = 2
+else
+  foo.bar = 3
+end
+
+==> corrected/069.rb 83 <==
+if foo
+  foo.bar, foo.bar = something
+else
+  foo.bar, foo.bar = something_else
+end
+
+==> corrected/071.rb 48 <==
+unless foo
+  foo.bar = 1
+else
+  foo.bar = 2
+end
+
+==> corrected/072.rb 78 <==
+case foo
+when "a"
+  foo.bar = 1
+when "b"
+  foo.bar = 2
+else
+  foo.bar = 3
+end
+
+==> corrected/073.rb 59 <==
+case foo; when "a" then foo.bar = 1; else foo.bar = 2; end
+
+==> corrected/074.rb 74 <==
+case foo
+in "a"
+  foo.bar = 1
+in "b"
+  foo.bar = 2
+else
+  foo.bar = 3
+end
+
+==> corrected/075.rb 57 <==
+case foo; in "a" then foo.bar = 1; else foo.bar = 2; end
+
+==> corrected/112.rb 25 <==
+foo? ? bar = 1 : bar = 2
+
+==> corrected/113.rb 47 <==
+case foo
+when "a"
+  bar = 1
+else
+  bar = 2
+end
+
+==> corrected/115.rb 27 <==
+foo? ? bar == 1 : bar == 2
+
+==> corrected/116.rb 38 <==
+if foo
+  bar == 1
+else
+  bar == 2
+end
+
+==> corrected/118.rb 42 <==
+unless foo
+  bar == 1
+else
+  bar == 2
+end
+
+==> corrected/119.rb 49 <==
+case foo
+when "a"
+  bar == 1
+else
+  bar == 2
+end
+
+==> corrected/121.rb 29 <==
+foo? ? bar === 1 : bar === 2
+
+==> corrected/122.rb 40 <==
+if foo
+  bar === 1
+else
+  bar === 2
+end
+
+==> corrected/124.rb 44 <==
+unless foo
+  bar === 1
+else
+  bar === 2
+end
+
+==> corrected/125.rb 51 <==
+case foo
+when "a"
+  bar === 1
+else
+  bar === 2
+end
+
+==> corrected/127.rb 27 <==
+foo? ? bar += 1 : bar += 2
+
+==> corrected/128.rb 38 <==
+if foo
+  bar += 1
+else
+  bar += 2
+end
+
+==> corrected/130.rb 42 <==
+unless foo
+  bar += 1
+else
+  bar += 2
+end
+
+==> corrected/131.rb 49 <==
+case foo
+when "a"
+  bar += 1
+else
+  bar += 2
+end
+
+==> corrected/133.rb 27 <==
+foo? ? bar -= 1 : bar -= 2
+
+==> corrected/134.rb 38 <==
+if foo
+  bar -= 1
+else
+  bar -= 2
+end
+
+==> corrected/136.rb 42 <==
+unless foo
+  bar -= 1
+else
+  bar -= 2
+end
+
+==> corrected/137.rb 49 <==
+case foo
+when "a"
+  bar -= 1
+else
+  bar -= 2
+end
+
+==> corrected/139.rb 27 <==
+foo? ? bar *= 1 : bar *= 2
+
+==> corrected/140.rb 38 <==
+if foo
+  bar *= 1
+else
+  bar *= 2
+end
+
+==> corrected/142.rb 42 <==
+unless foo
+  bar *= 1
+else
+  bar *= 2
+end
+
+==> corrected/143.rb 49 <==
+case foo
+when "a"
+  bar *= 1
+else
+  bar *= 2
+end
+
+==> corrected/145.rb 29 <==
+foo? ? bar **= 1 : bar **= 2
+
+==> corrected/146.rb 40 <==
+if foo
+  bar **= 1
+else
+  bar **= 2
+end
+
+==> corrected/148.rb 44 <==
+unless foo
+  bar **= 1
+else
+  bar **= 2
+end
+
+==> corrected/149.rb 51 <==
+case foo
+when "a"
+  bar **= 1
+else
+  bar **= 2
+end
+
+==> corrected/151.rb 27 <==
+foo? ? bar /= 1 : bar /= 2
+
+==> corrected/152.rb 38 <==
+if foo
+  bar /= 1
+else
+  bar /= 2
+end
+
+==> corrected/154.rb 42 <==
+unless foo
+  bar /= 1
+else
+  bar /= 2
+end
+
+==> corrected/155.rb 49 <==
+case foo
+when "a"
+  bar /= 1
+else
+  bar /= 2
+end
+
+==> corrected/157.rb 27 <==
+foo? ? bar %= 1 : bar %= 2
+
+==> corrected/158.rb 38 <==
+if foo
+  bar %= 1
+else
+  bar %= 2
+end
+
+==> corrected/160.rb 42 <==
+unless foo
+  bar %= 1
+else
+  bar %= 2
+end
+
+==> corrected/161.rb 49 <==
+case foo
+when "a"
+  bar %= 1
+else
+  bar %= 2
+end
+
+==> corrected/163.rb 27 <==
+foo? ? bar ^= 1 : bar ^= 2
+
+==> corrected/164.rb 38 <==
+if foo
+  bar ^= 1
+else
+  bar ^= 2
+end
+
+==> corrected/166.rb 42 <==
+unless foo
+  bar ^= 1
+else
+  bar ^= 2
+end
+
+==> corrected/167.rb 49 <==
+case foo
+when "a"
+  bar ^= 1
+else
+  bar ^= 2
+end
+
+==> corrected/169.rb 27 <==
+foo? ? bar &= 1 : bar &= 2
+
+==> corrected/170.rb 38 <==
+if foo
+  bar &= 1
+else
+  bar &= 2
+end
+
+==> corrected/172.rb 42 <==
+unless foo
+  bar &= 1
+else
+  bar &= 2
+end
+
+==> corrected/173.rb 49 <==
+case foo
+when "a"
+  bar &= 1
+else
+  bar &= 2
+end
+
+==> corrected/175.rb 27 <==
+foo? ? bar |= 1 : bar |= 2
+
+==> corrected/176.rb 38 <==
+if foo
+  bar |= 1
+else
+  bar |= 2
+end
+
+==> corrected/178.rb 42 <==
+unless foo
+  bar |= 1
+else
+  bar |= 2
+end
+
+==> corrected/179.rb 49 <==
+case foo
+when "a"
+  bar |= 1
+else
+  bar |= 2
+end
+
+==> corrected/181.rb 27 <==
+foo? ? bar <= 1 : bar <= 2
+
+==> corrected/182.rb 38 <==
+if foo
+  bar <= 1
+else
+  bar <= 2
+end
+
+==> corrected/184.rb 42 <==
+unless foo
+  bar <= 1
+else
+  bar <= 2
+end
+
+==> corrected/185.rb 49 <==
+case foo
+when "a"
+  bar <= 1
+else
+  bar <= 2
+end
+
+==> corrected/187.rb 27 <==
+foo? ? bar >= 1 : bar >= 2
+
+==> corrected/188.rb 38 <==
+if foo
+  bar >= 1
+else
+  bar >= 2
+end
+
+==> corrected/190.rb 42 <==
+unless foo
+  bar >= 1
+else
+  bar >= 2
+end
+
+==> corrected/191.rb 49 <==
+case foo
+when "a"
+  bar >= 1
+else
+  bar >= 2
+end
+
+==> corrected/193.rb 29 <==
+foo? ? bar <<= 1 : bar <<= 2
+
+==> corrected/194.rb 40 <==
+if foo
+  bar <<= 1
+else
+  bar <<= 2
+end
+
+==> corrected/196.rb 44 <==
+unless foo
+  bar <<= 1
+else
+  bar <<= 2
+end
+
+==> corrected/197.rb 51 <==
+case foo
+when "a"
+  bar <<= 1
+else
+  bar <<= 2
+end
+
+==> corrected/199.rb 29 <==
+foo? ? bar >>= 1 : bar >>= 2
+
+==> corrected/200.rb 40 <==
+if foo
+  bar >>= 1
+else
+  bar >>= 2
+end
+
+==> corrected/202.rb 44 <==
+unless foo
+  bar >>= 1
+else
+  bar >>= 2
+end
+
+==> corrected/203.rb 51 <==
+case foo
+when "a"
+  bar >>= 1
+else
+  bar >>= 2
+end
+
+==> corrected/205.rb 29 <==
+foo? ? bar ||= 1 : bar ||= 2
+
+==> corrected/206.rb 40 <==
+if foo
+  bar ||= 1
+else
+  bar ||= 2
+end
+
+==> corrected/208.rb 44 <==
+unless foo
+  bar ||= 1
+else
+  bar ||= 2
+end
+
+==> corrected/209.rb 51 <==
+case foo
+when "a"
+  bar ||= 1
+else
+  bar ||= 2
+end
+
+==> corrected/211.rb 29 <==
+foo? ? bar &&= 1 : bar &&= 2
+
+==> corrected/212.rb 40 <==
+if foo
+  bar &&= 1
+else
+  bar &&= 2
+end
+
+==> corrected/214.rb 44 <==
+unless foo
+  bar &&= 1
+else
+  bar &&= 2
+end
+
+==> corrected/215.rb 51 <==
+case foo
+when "a"
+  bar &&= 1
+else
+  bar &&= 2
+end
+
+==> corrected/217.rb 27 <==
+foo? ? bar << 1 : bar << 2
+
+==> corrected/218.rb 38 <==
+if foo
+  bar << 1
+else
+  bar << 2
+end
+
+==> corrected/220.rb 42 <==
+unless foo
+  bar << 1
+else
+  bar << 2
+end
+
+==> corrected/221.rb 49 <==
+case foo
+when "a"
+  bar << 1
+else
+  bar << 2
+end
+
+==> corrected/277.rb 92 <==
+if a
+  value = 239
+else
+  value = raise(ArgumentError, <<~ANSWER)
+    4
+
+    2
+  ANSWER
+end
+
+==> corrected/278.rb 65 <==
+if a
+  value = 239
+else
+  value = "#{foo} \
+    #{bar} \
+  "
+end
+
+==> corrected/279.rb 60 <==
+if condition
+  x = %r{a
+    b}x
+else
+  x = %r{c
+    d}x
+end
+
+==> corrected/280.rb 70 <==
+if condition
+  x = %r{#{foo}
+    b}x
+else
+  x = %r{#{bar}
+    d}x
+end
+
+==> corrected/283.rb 49 <==
+foo? ? self.attributes = 1 : self.attributes = 2
+
+==> corrected/284.rb 45 <==
+if bar?
+  foo[:a] = 1
+else
+  foo[:a] = 2
+end
+
+==> corrected/285.rb 37 <==
+if foo then bar = 1
+else bar = 2
+end
+
+==> corrected/286.rb 37 <==
+if foo then bar = 1 else bar = 2 end
+
+==> corrected/287.rb 34 <==
+if foo
+  bar = 1
+else bar = 2 end
+
+==> corrected/288.rb 54 <==
+if foo
+  bar = 1
+elsif baz
+  bar = 2
+else bar = 3 end
+
+==> corrected/289.rb 70 <==
+if condition
+  result = foo do
+  end
+else
+  result = bar do
+  end
+end
+
+==> corrected/290.rb 48 <==
+case foo
+when bar then baz = 1
+else baz = 2
+end
+
+==> corrected/291.rb 47 <==
+case
+when foo
+  var = bar
+else
+  var = baz
+end
+
+==> corrected/293.rb 36 <==
+if foo
+  bar = 1
+else
+  bar = 2
+end
+
+==> corrected/294.rb 59 <==
+if foo
+  bar = 1
+elsif foobar
+  bar = 2
+else
+  bar = 3
+end
+
+==> corrected/295.rb 79 <==
+if foo
+  bar = 1
+elsif foobar
+  bar = 2
+elsif baz
+  bar = 3
+else
+  bar = 4
+end
+
+==> corrected/297.rb 40 <==
+unless foo
+  bar = 1
+else
+  bar = 2
+end
+
+==> corrected/298.rb 50 <==
+case foo
+when foobar
+  bar = 1
+else
+  bar = 2
+end
+
+==> corrected/299.rb 69 <==
+case foo
+when foobar
+  bar = 1
+when baz
+  bar = 2
+else
+  bar = 3
+end
+
+==> corrected/300.rb 47 <==
+if baz?
+  FOO::BAR = 1
+else
+  FOO::BAR = 2
+end
+
+==> corrected/301.rb 45 <==
+if foo
+  var = bar
+elsif baz
+  var = qux
+end
+

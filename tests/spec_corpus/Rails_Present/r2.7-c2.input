@@ -37,10 +37,3 @@ unless foo.blank?
   something
 end
 
-==> 007/007.rb 56 <==
-unless foo.blank?
-  something
-else
-  something_else
-end
-

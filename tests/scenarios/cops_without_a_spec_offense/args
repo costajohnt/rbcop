@@ -1,0 +1,1 @@
+--enable-all-cops --only FactoryBot/SyntaxMethods,Layout/SpaceInsideArrayPercentLiteral,Layout/SpaceInsidePercentLiteralDelimiters,Lint/UnusedPrivateMethod,RSpec/SpecFilePathSuffix,Sorbet/ForbidExtendTSigHelpersInShims,Sorbet/ForbidRBIOutsideOfAllowedPaths,Sorbet/SingleLineRbiClassModuleDefinitions,Sorbet/ValidGemVersionAnnotations

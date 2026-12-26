@@ -155,44 +155,44 @@
 276.rb:2:3: W: [Correctable] Lint/Void: `lambda { bar }` used in void context.
 279.rb:2:3: W: [Correctable] Lint/Void: `proc { bar }` used in void context.
 282.rb:2:3: W: [Correctable] Lint/Void: `Proc.new { bar }` used in void context.
-294.rb:2:3: W: [Correctable] Lint/Void: Literal `[1, 2]` used in void context.
-295.rb:2:3: W: [Correctable] Lint/Void: Literal `[1, 2, [3]]` used in void context.
-296.rb:2:3: W: [Correctable] Lint/Void: Literal `'foo'.freeze` used in void context.
-297.rb:2:3: W: [Correctable] Lint/Void: Literal `'foo'&.freeze` used in void context.
-299.rb:2:3: W: [Correctable] Lint/Void: Literal `[1, ['foo'.freeze]]` used in void context.
-305.rb:2:3: W: [Correctable] Lint/Void: Literal `{k1: 1, k2: 2}` used in void context.
-306.rb:2:3: W: [Correctable] Lint/Void: Literal `{x: {k1: 1, k2: 2}}` used in void context.
-308.rb:2:3: W: [Correctable] Lint/Void: Literal `{[1, 2] => :foo}` used in void context.
-309.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-310.rb:2:3: W: Lint/Void: Literal `"#{foo}"` used in void context.
-311.rb:2:3: W: Lint/Void: Literal `[:"#{foo}"]` used in void context.
-312.rb:2:3: W: Lint/Void: Literal `"#{1 + 1; 2}"` used in void context.
-312.rb:2:8: W: [Correctable] Lint/Void: Operator `+` used in void context.
-313.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-313.rb:3:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-314.rb:2:3: W: Lint/Void: Literal `42` used in void context.
-315.rb:2:3: W: Lint/Void: Literal `42` used in void context.
-317.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-323.rb:2:3: W: [Correctable] Lint/Void: Variable `_1` used in void context.
-323.rb:3:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-325.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-325.rb:3:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-326.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-326.rb:3:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-327.rb:4:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-327.rb:5:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
-328.rb:4:3: W: [Correctable] Lint/Void: Literal `[1, 2, [3]]` used in void context.
-329.rb:2:2: W: [Correctable] Lint/Void: Literal `1` used in void context.
-338.rb:2:3: W: [Correctable] Lint/Void: Variable `__ENCODING__` used in void context.
-339.rb:2:13: W: Lint/Void: Literal `2` used in void context.
-340.rb:2:13: W: Lint/Void: Literal `2` used in void context.
-340.rb:3:13: W: Lint/Void: Literal `4` used in void context.
-340.rb:4:6: W: Lint/Void: Literal `5` used in void context.
-341.rb:3:13: W: Lint/Void: Variable `x` used in void context.
-346.rb:2:11: W: Lint/Void: Literal `2` used in void context.
-346.rb:3:11: W: Lint/Void: Literal `3` used in void context.
-346.rb:4:6: W: Lint/Void: Literal `4` used in void context.
-347.rb:3:11: W: Lint/Void: Variable `x` used in void context.
+287.rb:2:3: W: [Correctable] Lint/Void: Literal `[1, 2]` used in void context.
+288.rb:2:3: W: [Correctable] Lint/Void: Literal `[1, 2, [3]]` used in void context.
+289.rb:2:3: W: [Correctable] Lint/Void: Literal `'foo'.freeze` used in void context.
+290.rb:2:3: W: [Correctable] Lint/Void: Literal `'foo'&.freeze` used in void context.
+292.rb:2:3: W: [Correctable] Lint/Void: Literal `[1, ['foo'.freeze]]` used in void context.
+298.rb:2:3: W: [Correctable] Lint/Void: Literal `{k1: 1, k2: 2}` used in void context.
+299.rb:2:3: W: [Correctable] Lint/Void: Literal `{x: {k1: 1, k2: 2}}` used in void context.
+301.rb:2:3: W: [Correctable] Lint/Void: Literal `{[1, 2] => :foo}` used in void context.
+302.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+303.rb:2:3: W: Lint/Void: Literal `"#{foo}"` used in void context.
+304.rb:2:3: W: Lint/Void: Literal `[:"#{foo}"]` used in void context.
+305.rb:2:3: W: Lint/Void: Literal `"#{1 + 1; 2}"` used in void context.
+305.rb:2:8: W: [Correctable] Lint/Void: Operator `+` used in void context.
+306.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+306.rb:3:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+307.rb:2:3: W: Lint/Void: Literal `42` used in void context.
+308.rb:2:3: W: Lint/Void: Literal `42` used in void context.
+310.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+316.rb:2:3: W: [Correctable] Lint/Void: Variable `_1` used in void context.
+316.rb:3:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+318.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+318.rb:3:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+319.rb:2:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+319.rb:3:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+320.rb:4:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+320.rb:5:3: W: [Correctable] Lint/Void: Literal `42` used in void context.
+321.rb:4:3: W: [Correctable] Lint/Void: Literal `[1, 2, [3]]` used in void context.
+322.rb:2:2: W: [Correctable] Lint/Void: Literal `1` used in void context.
+331.rb:2:3: W: [Correctable] Lint/Void: Variable `__ENCODING__` used in void context.
+332.rb:2:13: W: Lint/Void: Literal `2` used in void context.
+333.rb:2:13: W: Lint/Void: Literal `2` used in void context.
+333.rb:3:13: W: Lint/Void: Literal `4` used in void context.
+333.rb:4:6: W: Lint/Void: Literal `5` used in void context.
+334.rb:3:13: W: Lint/Void: Variable `x` used in void context.
+339.rb:2:11: W: Lint/Void: Literal `2` used in void context.
+339.rb:3:11: W: Lint/Void: Literal `3` used in void context.
+339.rb:4:6: W: Lint/Void: Literal `4` used in void context.
+340.rb:3:11: W: Lint/Void: Variable `x` used in void context.
 
 ==> autocorrect exit=1 14042 <==
 000.rb:1:3: W: [Corrected] Lint/Void: Operator `*` used in void context.
@@ -351,46 +351,46 @@
 276.rb:2:3: W: [Corrected] Lint/Void: `lambda { bar }` used in void context.
 279.rb:2:3: W: [Corrected] Lint/Void: `proc { bar }` used in void context.
 282.rb:2:3: W: [Corrected] Lint/Void: `Proc.new { bar }` used in void context.
-294.rb:2:3: W: [Corrected] Lint/Void: Literal `[1, 2]` used in void context.
-295.rb:2:3: W: [Corrected] Lint/Void: Literal `[1, 2, [3]]` used in void context.
-296.rb:2:3: W: [Corrected] Lint/Void: Literal `'foo'.freeze` used in void context.
-297.rb:2:3: W: [Corrected] Lint/Void: Literal `'foo'&.freeze` used in void context.
-299.rb:2:3: W: [Corrected] Lint/Void: Literal `[1, ['foo'.freeze]]` used in void context.
-305.rb:2:3: W: [Corrected] Lint/Void: Literal `{k1: 1, k2: 2}` used in void context.
-306.rb:2:3: W: [Corrected] Lint/Void: Literal `{x: {k1: 1, k2: 2}}` used in void context.
-308.rb:2:3: W: [Corrected] Lint/Void: Literal `{[1, 2] => :foo}` used in void context.
-309.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-310.rb:2:3: W: Lint/Void: Literal `"#{foo}"` used in void context.
-311.rb:2:3: W: Lint/Void: Literal `[:"#{foo}"]` used in void context.
-312.rb:2:3: W: Lint/Void: Literal `"#{; 2}"` used in void context.
-312.rb:2:6: W: [Corrected] Lint/Void: Literal `1` used in void context.
-312.rb:2:8: W: [Corrected] Lint/Void: Operator `+` used in void context.
-312.rb:3:1: W: [Corrected] Lint/Void: Literal `1` used in void context.
-313.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-313.rb:3:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-314.rb:2:3: W: Lint/Void: Literal `42` used in void context.
-315.rb:2:3: W: Lint/Void: Literal `42` used in void context.
-317.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-323.rb:2:3: W: [Corrected] Lint/Void: Variable `_1` used in void context.
-323.rb:3:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-325.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-325.rb:3:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-326.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-326.rb:3:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-327.rb:4:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-327.rb:5:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
-328.rb:4:3: W: [Corrected] Lint/Void: Literal `[1, 2, [3]]` used in void context.
-329.rb:2:2: W: [Corrected] Lint/Void: Literal `1` used in void context.
-338.rb:2:3: W: [Corrected] Lint/Void: Variable `__ENCODING__` used in void context.
-339.rb:2:13: W: Lint/Void: Literal `2` used in void context.
-340.rb:2:13: W: Lint/Void: Literal `2` used in void context.
-340.rb:3:13: W: Lint/Void: Literal `4` used in void context.
-340.rb:4:6: W: Lint/Void: Literal `5` used in void context.
-341.rb:3:13: W: Lint/Void: Variable `x` used in void context.
-346.rb:2:11: W: Lint/Void: Literal `2` used in void context.
-346.rb:3:11: W: Lint/Void: Literal `3` used in void context.
-346.rb:4:6: W: Lint/Void: Literal `4` used in void context.
-347.rb:3:11: W: Lint/Void: Variable `x` used in void context.
+287.rb:2:3: W: [Corrected] Lint/Void: Literal `[1, 2]` used in void context.
+288.rb:2:3: W: [Corrected] Lint/Void: Literal `[1, 2, [3]]` used in void context.
+289.rb:2:3: W: [Corrected] Lint/Void: Literal `'foo'.freeze` used in void context.
+290.rb:2:3: W: [Corrected] Lint/Void: Literal `'foo'&.freeze` used in void context.
+292.rb:2:3: W: [Corrected] Lint/Void: Literal `[1, ['foo'.freeze]]` used in void context.
+298.rb:2:3: W: [Corrected] Lint/Void: Literal `{k1: 1, k2: 2}` used in void context.
+299.rb:2:3: W: [Corrected] Lint/Void: Literal `{x: {k1: 1, k2: 2}}` used in void context.
+301.rb:2:3: W: [Corrected] Lint/Void: Literal `{[1, 2] => :foo}` used in void context.
+302.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+303.rb:2:3: W: Lint/Void: Literal `"#{foo}"` used in void context.
+304.rb:2:3: W: Lint/Void: Literal `[:"#{foo}"]` used in void context.
+305.rb:2:3: W: Lint/Void: Literal `"#{; 2}"` used in void context.
+305.rb:2:6: W: [Corrected] Lint/Void: Literal `1` used in void context.
+305.rb:2:8: W: [Corrected] Lint/Void: Operator `+` used in void context.
+305.rb:3:1: W: [Corrected] Lint/Void: Literal `1` used in void context.
+306.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+306.rb:3:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+307.rb:2:3: W: Lint/Void: Literal `42` used in void context.
+308.rb:2:3: W: Lint/Void: Literal `42` used in void context.
+310.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+316.rb:2:3: W: [Corrected] Lint/Void: Variable `_1` used in void context.
+316.rb:3:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+318.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+318.rb:3:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+319.rb:2:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+319.rb:3:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+320.rb:4:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+320.rb:5:3: W: [Corrected] Lint/Void: Literal `42` used in void context.
+321.rb:4:3: W: [Corrected] Lint/Void: Literal `[1, 2, [3]]` used in void context.
+322.rb:2:2: W: [Corrected] Lint/Void: Literal `1` used in void context.
+331.rb:2:3: W: [Corrected] Lint/Void: Variable `__ENCODING__` used in void context.
+332.rb:2:13: W: Lint/Void: Literal `2` used in void context.
+333.rb:2:13: W: Lint/Void: Literal `2` used in void context.
+333.rb:3:13: W: Lint/Void: Literal `4` used in void context.
+333.rb:4:6: W: Lint/Void: Literal `5` used in void context.
+334.rb:3:13: W: Lint/Void: Variable `x` used in void context.
+339.rb:2:11: W: Lint/Void: Literal `2` used in void context.
+339.rb:3:11: W: Lint/Void: Literal `3` used in void context.
+339.rb:4:6: W: Lint/Void: Literal `4` used in void context.
+340.rb:3:11: W: Lint/Void: Variable `x` used in void context.
 
 ==> corrected/000.rb 14 <==
 a
@@ -881,22 +881,32 @@ def foo
   top
 end
 
-==> corrected/294.rb 24 <==
+==> corrected/287.rb 24 <==
 def something
   baz
 end
 
-==> corrected/295.rb 24 <==
+==> corrected/288.rb 24 <==
 def something
   baz
 end
 
-==> corrected/296.rb 24 <==
+==> corrected/289.rb 24 <==
 def something
   baz
 end
 
-==> corrected/297.rb 24 <==
+==> corrected/290.rb 24 <==
+def something
+  baz
+end
+
+==> corrected/292.rb 24 <==
+def something
+  baz
+end
+
+==> corrected/298.rb 24 <==
 def something
   baz
 end
@@ -906,71 +916,61 @@ def something
   baz
 end
 
-==> corrected/305.rb 24 <==
+==> corrected/301.rb 24 <==
 def something
   baz
 end
 
-==> corrected/306.rb 24 <==
-def something
-  baz
-end
-
-==> corrected/308.rb 24 <==
-def something
-  baz
-end
-
-==> corrected/309.rb 23 <==
+==> corrected/302.rb 23 <==
 def something
   42
 end
 
-==> corrected/312.rb 34 <==
+==> corrected/305.rb 34 <==
 def something
   "#{; 2}"
   42
 end
 
-==> corrected/313.rb 19 <==
+==> corrected/306.rb 19 <==
 def initialize
 end
 
-==> corrected/317.rb 31 <==
+==> corrected/310.rb 31 <==
 array.each do |_item|
   42
 end
 
-==> corrected/323.rb 15 <==
+==> corrected/316.rb 15 <==
 foo.tap do
 end
 
-==> corrected/325.rb 19 <==
+==> corrected/318.rb 19 <==
 foo.tap do |x|
 end
 
-==> corrected/326.rb 26 <==
+==> corrected/319.rb 26 <==
 for _item in array do
 end
 
-==> corrected/327.rb 25 <==
+==> corrected/320.rb 25 <==
 def foo
 ensure
   bar
 end
 
-==> corrected/328.rb 25 <==
+==> corrected/321.rb 25 <==
 def foo
   bar
 ensure
 end
 
-==> corrected/329.rb 13 <==
+==> corrected/322.rb 13 <==
 begin
  2
 end
 
-==> corrected/338.rb 17 <==
+==> corrected/331.rb 17 <==
 def foo
   42
 end

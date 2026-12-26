@@ -1,0 +1,33 @@
+==> offenses exit=1 370 <==
+000.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 4) spaces for indentation.
+001.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 3) spaces for indentation.
+006.rb:2:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not -2) spaces for indentation.
+007.rb:2:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not -2) spaces for indentation.
+
+==> autocorrect exit=0 362 <==
+000.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 4) spaces for indentation.
+001.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 3) spaces for indentation.
+006.rb:2:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not -2) spaces for indentation.
+007.rb:2:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not -2) spaces for indentation.
+
+==> corrected/000.rb 66 <==
+def test
+  func1
+     func2 # No offense registered for this.
+end
+
+==> corrected/001.rb 25 <==
+def self.test
+  func
+end
+
+==> corrected/006.rb 37 <==
+foo def test
+      something
+    end
+
+==> corrected/007.rb 42 <==
+foo def self.test
+      something
+    end
+

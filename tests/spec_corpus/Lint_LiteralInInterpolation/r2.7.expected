@@ -1,8 +1,6 @@
-==> offenses exit=1 41882 <==
+==> offenses exit=1 38940 <==
 004.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 005.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-006.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-006.rb:1:19: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 007.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 008.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 009.rb:1:18: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -10,7 +8,6 @@
 011.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 012.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 012.rb:1:20: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-013.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 014.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 015.rb:1:19: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 016.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -18,7 +15,6 @@
 018.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 018.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 019.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-020.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 021.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 022.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 023.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -26,7 +22,6 @@
 024.rb:1:41: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 025.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 026.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-027.rb:1:40: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 028.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 029.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 030.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -34,7 +29,6 @@
 031.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 032.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 033.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-034.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 035.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 036.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 036.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -42,7 +36,6 @@
 038.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 039.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 040.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-041.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 042.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 042.rb:1:24: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 043.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -50,8 +43,6 @@
 045.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 046.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 047.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-048.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-048.rb:1:21: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 049.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 050.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 051.rb:1:20: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -59,14 +50,12 @@
 053.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 054.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 054.rb:1:38: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-055.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 056.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 057.rb:1:37: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 058.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 059.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 060.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 060.rb:1:38: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-061.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 062.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 063.rb:1:37: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 064.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -74,7 +63,6 @@
 066.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 066.rb:1:41: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 067.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-068.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 069.rb:1:40: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 070.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 071.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -82,7 +70,6 @@
 072.rb:1:41: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 073.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 074.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-075.rb:1:40: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 076.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 077.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 078.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -90,7 +77,6 @@
 079.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 080.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 081.rb:1:24: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-082.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 083.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 084.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 084.rb:1:27: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -98,7 +84,6 @@
 086.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 087.rb:1:26: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 088.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-089.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 090.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 090.rb:1:45: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 091.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -106,8 +91,6 @@
 093.rb:1:44: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 094.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 095.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-096.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-096.rb:1:45: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 097.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 098.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 099.rb:1:44: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -115,7 +98,6 @@
 101.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 102.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 102.rb:1:20: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-103.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 104.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 105.rb:1:19: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 106.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -123,14 +105,12 @@
 108.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 108.rb:1:28: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 109.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-110.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 111.rb:1:27: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 112.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 113.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 114.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 114.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 115.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-116.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 117.rb:1:21: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 118.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 119.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -138,7 +118,6 @@
 120.rb:1:24: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 121.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 122.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-123.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 124.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 125.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 126.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -146,7 +125,6 @@
 127.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 128.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 129.rb:1:26: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-130.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 131.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 132.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 132.rb:1:27: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -154,7 +132,6 @@
 134.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 135.rb:1:26: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 136.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-137.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 138.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 138.rb:1:27: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 139.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -162,8 +139,6 @@
 141.rb:1:26: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 142.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 143.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-144.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-144.rb:1:31: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 145.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 146.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 147.rb:1:30: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -171,7 +146,6 @@
 149.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 150.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 150.rb:1:31: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-151.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 152.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 153.rb:1:30: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 154.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -179,7 +153,6 @@
 156.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 156.rb:1:26: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 157.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-158.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 159.rb:1:25: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 160.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 161.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -187,7 +160,6 @@
 162.rb:1:27: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 163.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 164.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-165.rb:1:26: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 166.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 167.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 168.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -195,14 +167,12 @@
 169.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 170.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 171.rb:1:25: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-172.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 173.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 174.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 174.rb:1:24: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 175.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 176.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 177.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-178.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 179.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 180.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 180.rb:1:28: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -210,7 +180,6 @@
 182.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 183.rb:1:27: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 184.rb:1:4: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-185.rb:1:4: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 186.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 187.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 188.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -218,7 +187,6 @@
 189.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 190.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 191.rb:1:29: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-192.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 193.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 194.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 194.rb:1:48: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -226,7 +194,6 @@
 196.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 197.rb:1:47: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 198.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-199.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 200.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 200.rb:1:42: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 201.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -234,8 +201,6 @@
 203.rb:1:41: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 204.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 205.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-206.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-206.rb:1:104: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 207.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 208.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 209.rb:1:103: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -243,7 +208,6 @@
 211.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 212.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 212.rb:1:61: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-213.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 214.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 215.rb:1:60: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 216.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -251,7 +215,6 @@
 218.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 218.rb:1:96: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 219.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-220.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 221.rb:1:95: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 222.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 223.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -259,14 +222,12 @@
 224.rb:1:96: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 225.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 226.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-227.rb:1:95: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 228.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 229.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 230.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 230.rb:1:41: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 231.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 232.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-233.rb:1:40: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 234.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 235.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 236.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -274,7 +235,6 @@
 237.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 238.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 239.rb:1:41: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-240.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 241.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 242.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 242.rb:1:39: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -282,7 +242,6 @@
 244.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 245.rb:1:38: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 246.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-247.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 248.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 248.rb:1:46: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 249.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -290,8 +249,6 @@
 251.rb:1:45: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 252.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 253.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-254.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-254.rb:1:48: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 255.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 256.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 257.rb:1:47: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -299,7 +256,6 @@
 259.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 260.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 260.rb:1:37: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-261.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 262.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 263.rb:1:36: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 264.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -307,7 +263,6 @@
 266.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 266.rb:1:49: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 267.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-268.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 269.rb:1:48: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 270.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 271.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -315,7 +270,6 @@
 272.rb:1:78: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 273.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 274.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-275.rb:1:77: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 276.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 277.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 278.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -323,7 +277,6 @@
 279.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 280.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 281.rb:1:77: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-282.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 283.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 284.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 284.rb:1:90: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -331,14 +284,12 @@
 286.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 287.rb:1:89: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 288.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-289.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 290.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 290.rb:1:86: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 291.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 292.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 293.rb:1:85: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 294.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-295.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 296.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 296.rb:1:42: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 297.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -346,8 +297,6 @@
 299.rb:1:41: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 300.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 301.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-302.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-302.rb:1:43: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 303.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 304.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 305.rb:1:42: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -355,7 +304,6 @@
 307.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 308.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 308.rb:1:42: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-309.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 310.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 311.rb:1:41: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 312.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -363,7 +311,6 @@
 314.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 314.rb:1:44: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 315.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-316.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 317.rb:1:43: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 318.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 319.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -371,7 +318,6 @@
 320.rb:1:47: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 321.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 322.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-323.rb:1:46: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 324.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 325.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 326.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -379,7 +325,6 @@
 327.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 328.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 329.rb:1:46: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-330.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 331.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 332.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 332.rb:1:47: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -387,7 +332,6 @@
 334.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 335.rb:1:46: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 336.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-337.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 338.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 338.rb:1:51: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 339.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -395,14 +339,11 @@
 341.rb:1:50: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 342.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 343.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-344.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-344.rb:1:51: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 345.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 346.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 347.rb:1:50: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 348.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 349.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-350.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 351.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 352.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 353.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -410,7 +351,6 @@
 354.rb:1:21: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 355.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 356.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-357.rb:1:20: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 358.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 359.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 360.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -418,7 +358,6 @@
 361.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 362.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 363.rb:1:21: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-364.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 365.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 366.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 366.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -426,7 +365,6 @@
 368.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 369.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 370.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-371.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 372.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 372.rb:1:21: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 373.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -434,8 +372,6 @@
 375.rb:1:20: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 376.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 377.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-378.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-378.rb:1:21: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 379.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 380.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 381.rb:1:20: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -443,7 +379,6 @@
 383.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 384.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 384.rb:1:24: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-385.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 386.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 387.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 388.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -451,7 +386,6 @@
 390.rb:1:9: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 390.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 391.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-392.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 393.rb:1:21: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 394.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 395.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -459,13 +393,45 @@
 396.rb:1:23: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 397.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 398.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
-399.rb:1:22: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+409.rb:1:11: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+410.rb:1:11: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+411.rb:1:11: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+418.rb:1:11: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+420.rb:1:11: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+421.rb:1:11: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+422.rb:1:15: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+424.rb:1:28: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+428.rb:1:27: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+430.rb:1:32: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+431.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+432.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+434.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+435.rb:1:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+436.rb:1:6: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+437.rb:1:4: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+442.rb:1:6: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+443.rb:1:4: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+443.rb:1:10: W: Lint/LiteralInInterpolation: Literal interpolation detected.
+444.rb:1:4: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+444.rb:1:10: W: Lint/LiteralInInterpolation: Literal interpolation detected.
+445.rb:1:4: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+445.rb:1:8: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+446.rb:1:33: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+446.rb:2:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+446.rb:3:12: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+451.rb:1:17: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+452.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+453.rb:1:16: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+455.rb:1:8: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+456.rb:1:8: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+457.rb:1:8: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+458.rb:1:10: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+459.rb:1:8: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
+460.rb:1:4: W: [Correctable] Lint/LiteralInInterpolation: Literal interpolation detected.
 
-==> autocorrect exit=0 40960 <==
+==> autocorrect exit=0 38021 <==
 004.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 005.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-006.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-006.rb:1:19: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 007.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 008.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 009.rb:1:18: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -473,7 +439,6 @@
 011.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 012.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 012.rb:1:20: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-013.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 014.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 015.rb:1:19: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 016.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -481,7 +446,6 @@
 018.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 018.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 019.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-020.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 021.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 022.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 023.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -489,7 +453,6 @@
 024.rb:1:41: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 025.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 026.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-027.rb:1:40: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 028.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 029.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 030.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -497,7 +460,6 @@
 031.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 032.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 033.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-034.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 035.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 036.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 036.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -505,7 +467,6 @@
 038.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 039.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 040.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-041.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 042.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 042.rb:1:24: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 043.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -513,8 +474,6 @@
 045.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 046.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 047.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-048.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-048.rb:1:21: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 049.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 050.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 051.rb:1:20: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -522,14 +481,12 @@
 053.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 054.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 054.rb:1:38: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-055.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 056.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 057.rb:1:37: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 058.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 059.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 060.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 060.rb:1:38: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-061.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 062.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 063.rb:1:37: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 064.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -537,7 +494,6 @@
 066.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 066.rb:1:41: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 067.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-068.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 069.rb:1:40: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 070.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 071.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -545,7 +501,6 @@
 072.rb:1:41: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 073.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 074.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-075.rb:1:40: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 076.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 077.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 078.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -553,7 +508,6 @@
 079.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 080.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 081.rb:1:24: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-082.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 083.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 084.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 084.rb:1:27: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -561,7 +515,6 @@
 086.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 087.rb:1:26: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 088.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-089.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 090.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 090.rb:1:45: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 091.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -569,8 +522,6 @@
 093.rb:1:44: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 094.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 095.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-096.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-096.rb:1:45: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 097.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 098.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 099.rb:1:44: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -578,7 +529,6 @@
 101.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 102.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 102.rb:1:20: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-103.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 104.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 105.rb:1:19: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 106.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -586,14 +536,12 @@
 108.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 108.rb:1:28: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 109.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-110.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 111.rb:1:27: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 112.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 113.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 114.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 114.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 115.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-116.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 117.rb:1:21: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 118.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 119.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -601,7 +549,6 @@
 120.rb:1:24: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 121.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 122.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-123.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 124.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 125.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 126.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -609,7 +556,6 @@
 127.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 128.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 129.rb:1:26: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-130.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 131.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 132.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 132.rb:1:27: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -617,7 +563,6 @@
 134.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 135.rb:1:26: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 136.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-137.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 138.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 138.rb:1:27: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 139.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -625,8 +570,6 @@
 141.rb:1:26: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 142.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 143.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-144.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-144.rb:1:31: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 145.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 146.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 147.rb:1:30: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -634,7 +577,6 @@
 149.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 150.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 150.rb:1:31: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-151.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 152.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 153.rb:1:30: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 154.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -642,7 +584,6 @@
 156.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 156.rb:1:26: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 157.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-158.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 159.rb:1:25: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 160.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 161.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -650,7 +591,6 @@
 162.rb:1:27: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 163.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 164.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-165.rb:1:26: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 166.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 167.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 168.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -658,14 +598,12 @@
 169.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 170.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 171.rb:1:25: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-172.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 173.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 174.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 174.rb:1:24: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 175.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 176.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 177.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-178.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 179.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 180.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 180.rb:1:28: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -673,7 +611,6 @@
 182.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 183.rb:1:27: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 184.rb:1:4: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-185.rb:1:4: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 186.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 187.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 188.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -681,7 +618,6 @@
 189.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 190.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 191.rb:1:29: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-192.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 193.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 194.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 194.rb:1:48: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -689,7 +625,6 @@
 196.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 197.rb:1:47: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 198.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-199.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 200.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 200.rb:1:42: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 201.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -697,8 +632,6 @@
 203.rb:1:41: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 204.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 205.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-206.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-206.rb:1:104: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 207.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 208.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 209.rb:1:103: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -706,7 +639,6 @@
 211.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 212.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 212.rb:1:61: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-213.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 214.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 215.rb:1:60: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 216.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -714,7 +646,6 @@
 218.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 218.rb:1:96: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 219.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-220.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 221.rb:1:95: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 222.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 223.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -722,14 +653,12 @@
 224.rb:1:96: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 225.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 226.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-227.rb:1:95: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 228.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 229.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 230.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 230.rb:1:41: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 231.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 232.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-233.rb:1:40: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 234.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 235.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 236.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -737,7 +666,6 @@
 237.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 238.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 239.rb:1:41: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-240.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 241.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 242.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 242.rb:1:39: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -745,7 +673,6 @@
 244.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 245.rb:1:38: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 246.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-247.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 248.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 248.rb:1:46: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 249.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -753,8 +680,6 @@
 251.rb:1:45: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 252.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 253.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-254.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-254.rb:1:48: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 255.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 256.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 257.rb:1:47: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -762,7 +687,6 @@
 259.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 260.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 260.rb:1:37: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-261.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 262.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 263.rb:1:36: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 264.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -770,7 +694,6 @@
 266.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 266.rb:1:49: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 267.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-268.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 269.rb:1:48: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 270.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 271.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -778,7 +701,6 @@
 272.rb:1:78: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 273.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 274.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-275.rb:1:77: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 276.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 277.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 278.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -786,7 +708,6 @@
 279.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 280.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 281.rb:1:77: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-282.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 283.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 284.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 284.rb:1:90: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -794,14 +715,12 @@
 286.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 287.rb:1:89: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 288.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-289.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 290.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 290.rb:1:86: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 291.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 292.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 293.rb:1:85: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 294.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-295.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 296.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 296.rb:1:42: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 297.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -809,8 +728,6 @@
 299.rb:1:41: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 300.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 301.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-302.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-302.rb:1:43: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 303.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 304.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 305.rb:1:42: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -818,7 +735,6 @@
 307.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 308.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 308.rb:1:42: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-309.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 310.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 311.rb:1:41: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 312.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -826,7 +742,6 @@
 314.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 314.rb:1:44: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 315.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-316.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 317.rb:1:43: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 318.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 319.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -834,7 +749,6 @@
 320.rb:1:47: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 321.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 322.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-323.rb:1:46: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 324.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 325.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 326.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -842,7 +756,6 @@
 327.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 328.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 329.rb:1:46: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-330.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 331.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 332.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 332.rb:1:47: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -850,7 +763,6 @@
 334.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 335.rb:1:46: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 336.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-337.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 338.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 338.rb:1:51: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 339.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -858,14 +770,11 @@
 341.rb:1:50: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 342.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 343.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-344.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-344.rb:1:51: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 345.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 346.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 347.rb:1:50: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 348.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 349.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-350.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 351.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 352.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 353.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -873,7 +782,6 @@
 354.rb:1:21: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 355.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 356.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-357.rb:1:20: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 358.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 359.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 360.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -881,7 +789,6 @@
 361.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 362.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 363.rb:1:21: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-364.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 365.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 366.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 366.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -889,7 +796,6 @@
 368.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 369.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 370.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-371.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 372.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 372.rb:1:21: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 373.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -897,8 +803,6 @@
 375.rb:1:20: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 376.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 377.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-378.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-378.rb:1:21: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 379.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 380.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 381.rb:1:20: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -906,7 +810,6 @@
 383.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 384.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 384.rb:1:24: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-385.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 386.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 387.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 388.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -914,7 +817,6 @@
 390.rb:1:9: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 390.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 391.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-392.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 393.rb:1:21: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 394.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 395.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
@@ -922,16 +824,46 @@
 396.rb:1:23: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 397.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 398.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
-399.rb:1:22: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+409.rb:1:11: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+410.rb:1:11: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+411.rb:1:11: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+418.rb:1:11: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+420.rb:1:11: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+421.rb:1:11: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+422.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+422.rb:1:15: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+424.rb:1:28: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+428.rb:1:27: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+430.rb:1:32: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+431.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+432.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+434.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+435.rb:1:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+436.rb:1:6: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+437.rb:1:4: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+442.rb:1:6: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+443.rb:1:4: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+444.rb:1:4: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+445.rb:1:4: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+445.rb:1:8: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+446.rb:1:33: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+446.rb:2:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+446.rb:3:12: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+451.rb:1:17: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+452.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+453.rb:1:16: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+455.rb:1:8: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+456.rb:1:8: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+457.rb:1:8: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+458.rb:1:10: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+459.rb:1:8: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
+460.rb:1:4: W: [Corrected] Lint/LiteralInInterpolation: Literal interpolation detected.
 
 ==> corrected/004.rb 16 <==
 "this is the 1"
 
 ==> corrected/005.rb 26 <==
 "this is the 1 literally"
-
-==> corrected/006.rb 20 <==
-"some 1 with 1 too"
 
 ==> corrected/007.rb 26 <==
 "this is 1 with #{a} now"
@@ -951,9 +883,6 @@
 ==> corrected/012.rb 22 <==
 "some -1 with -1 too"
 
-==> corrected/013.rb 27 <==
-"this is -1 with #{a} now"
-
 ==> corrected/014.rb 27 <==
 "this is #{a} with -1 now"
 
@@ -971,9 +900,6 @@
 
 ==> corrected/019.rb 29 <==
 "this is 1123 with #{a} now"
-
-==> corrected/020.rb 29 <==
-"this is #{a} with 1123 now"
 
 ==> corrected/021.rb 19 <==
 "this is the 1123"
@@ -993,9 +919,6 @@
 ==> corrected/026.rb 43 <==
 "this is #{a} with 123456789123456789 now"
 
-==> corrected/027.rb 33 <==
-"this is the 123456789123456789"
-
 ==> corrected/028.rb 20 <==
 "this is the 43707"
 
@@ -1013,9 +936,6 @@
 
 ==> corrected/033.rb 20 <==
 "this is the 43707"
-
-==> corrected/034.rb 18 <==
-"this is the 255"
 
 ==> corrected/035.rb 28 <==
 "this is the 255 literally"
@@ -1035,9 +955,6 @@
 ==> corrected/040.rb 21 <==
 "this is the 0.0012"
 
-==> corrected/041.rb 31 <==
-"this is the 0.0012 literally"
-
 ==> corrected/042.rb 30 <==
 "some 0.0012 with 0.0012 too"
 
@@ -1055,9 +972,6 @@
 
 ==> corrected/047.rb 28 <==
 "this is the 2.0 literally"
-
-==> corrected/048.rb 24 <==
-"some 2.0 with 2.0 too"
 
 ==> corrected/049.rb 28 <==
 "this is 2.0 with #{a} now"
@@ -1077,9 +991,6 @@
 ==> corrected/054.rb 54 <==
 "some double_quot_string with double_quot_string too"
 
-==> corrected/055.rb 43 <==
-"this is double_quot_string with #{a} now"
-
 ==> corrected/056.rb 43 <==
 "this is #{a} with double_quot_string now"
 
@@ -1094,9 +1005,6 @@
 
 ==> corrected/060.rb 54 <==
 "some single_quot_string with single_quot_string too"
-
-==> corrected/061.rb 43 <==
-"this is single_quot_string with #{a} now"
 
 ==> corrected/062.rb 43 <==
 "this is #{a} with single_quot_string now"
@@ -1116,9 +1024,6 @@
 ==> corrected/067.rb 46 <==
 "this is double_quot_string: ' with #{a} now"
 
-==> corrected/068.rb 46 <==
-"this is #{a} with double_quot_string: ' now"
-
 ==> corrected/069.rb 36 <==
 "this is the double_quot_string: '"
 
@@ -1137,9 +1042,6 @@
 ==> corrected/074.rb 47 <==
 "this is #{a} with single_quot_string: \" now"
 
-==> corrected/075.rb 37 <==
-"this is the single_quot_string: \""
-
 ==> corrected/076.rb 21 <==
 "this is the symbol"
 
@@ -1156,9 +1058,6 @@
 "this is #{a} with symbol now"
 
 ==> corrected/081.rb 21 <==
-"this is the symbol"
-
-==> corrected/082.rb 21 <==
 "this is the symbol"
 
 ==> corrected/083.rb 31 <==
@@ -1179,9 +1078,6 @@
 ==> corrected/088.rb 39 <==
 "this is the single quot in symbol: '"
 
-==> corrected/089.rb 49 <==
-"this is the single quot in symbol: ' literally"
-
 ==> corrected/090.rb 66 <==
 "some single quot in symbol: ' with single quot in symbol: ' too"
 
@@ -1199,9 +1095,6 @@
 
 ==> corrected/095.rb 50 <==
 "this is the double quot in symbol: \" literally"
-
-==> corrected/096.rb 68 <==
-"some double quot in symbol: \" with double quot in symbol: \" too"
 
 ==> corrected/097.rb 50 <==
 "this is double quot in symbol: \" with #{a} now"
@@ -1221,9 +1114,6 @@
 ==> corrected/102.rb 22 <==
 "some [] with [] too"
 
-==> corrected/103.rb 27 <==
-"this is [] with #{a} now"
-
 ==> corrected/104.rb 27 <==
 "this is #{a} with [] now"
 
@@ -1242,9 +1132,6 @@
 ==> corrected/109.rb 39 <==
 "this is [\"a\", \"b\"] with #{a} now"
 
-==> corrected/110.rb 39 <==
-"this is #{a} with [\"a\", \"b\"] now"
-
 ==> corrected/111.rb 29 <==
 "this is the [\"a\", \"b\"]"
 
@@ -1259,9 +1146,6 @@
 
 ==> corrected/115.rb 27 <==
 "this is [] with #{a} now"
-
-==> corrected/116.rb 27 <==
-"this is #{a} with [] now"
 
 ==> corrected/117.rb 17 <==
 "this is the []"
@@ -1281,9 +1165,6 @@
 ==> corrected/122.rb 33 <==
 "this is #{a} with [\"v1\"] now"
 
-==> corrected/123.rb 23 <==
-"this is the [\"v1\"]"
-
 ==> corrected/124.rb 31 <==
 "this is the [\"v1\", \"v2\"]"
 
@@ -1301,9 +1182,6 @@
 
 ==> corrected/129.rb 31 <==
 "this is the [\"v1\", \"v2\"]"
-
-==> corrected/130.rb 31 <==
-"this is the [\"s1\", \"s2\"]"
 
 ==> corrected/131.rb 41 <==
 "this is the [\"s1\", \"s2\"] literally"
@@ -1323,9 +1201,6 @@
 ==> corrected/136.rb 31 <==
 "this is the [\"s1\", \"s2\"]"
 
-==> corrected/137.rb 41 <==
-"this is the [\"s1\", \"s2\"] literally"
-
 ==> corrected/138.rb 50 <==
 "some [\"s1\", \"s2\"] with [\"s1\", \"s2\"] too"
 
@@ -1343,9 +1218,6 @@
 
 ==> corrected/143.rb 41 <==
 "this is the [\"s1\", \"s2\"] literally"
-
-==> corrected/144.rb 50 <==
-"some [\"s1\", \"s2\"] with [\"s1\", \"s2\"] too"
 
 ==> corrected/145.rb 41 <==
 "this is [\"s1\", \"s2\"] with #{a} now"
@@ -1365,9 +1237,6 @@
 ==> corrected/150.rb 50 <==
 "some [\"s1\", \"s2\"] with [\"s1\", \"s2\"] too"
 
-==> corrected/151.rb 41 <==
-"this is [\"s1\", \"s2\"] with #{a} now"
-
 ==> corrected/152.rb 41 <==
 "this is #{a} with [\"s1\", \"s2\"] now"
 
@@ -1385,9 +1254,6 @@
 
 ==> corrected/157.rb 41 <==
 "this is [\"\\\"v1\\\"\"] with #{a} now"
-
-==> corrected/158.rb 41 <==
-"this is #{a} with [\"\\\"v1\\\"\"] now"
 
 ==> corrected/159.rb 31 <==
 "this is the [\"\\\"v1\\\"\"]"
@@ -1407,9 +1273,6 @@
 ==> corrected/164.rb 39 <==
 "this is #{a} with [\"\\\#{v1}\"] now"
 
-==> corrected/165.rb 29 <==
-"this is the [\"\\\#{v1}\"]"
-
 ==> corrected/166.rb 24 <==
 "this is the [\"d e\"]"
 
@@ -1428,9 +1291,6 @@
 ==> corrected/171.rb 24 <==
 "this is the [\"d e\"]"
 
-==> corrected/172.rb 25 <==
-"this is the [\"\\\"\"]"
-
 ==> corrected/173.rb 35 <==
 "this is the [\"\\\"\"] literally"
 
@@ -1445,9 +1305,6 @@
 
 ==> corrected/177.rb 25 <==
 "this is the [\"\\\"\"]"
-
-==> corrected/178.rb 29 <==
-"this is the [\"\\\#{v1}\"]"
 
 ==> corrected/179.rb 39 <==
 "this is the [\"\\\#{v1}\"] literally"
@@ -1465,9 +1322,6 @@
 "this is the [\"\\\#{v1}\"]"
 
 ==> corrected/184.rb 15 <==
-"[\"a\\\\b\"]"
-
-==> corrected/185.rb 15 <==
 "[\"a\\\\b\"]"
 
 ==> corrected/186.rb 29 <==
@@ -1488,9 +1342,6 @@
 ==> corrected/191.rb 29 <==
 "this is the {\"a\"=>\"b\"}"
 
-==> corrected/192.rb 46 <==
-"this is the {:foo=>\"bar\", :fiz=>\"buzz\"}"
-
 ==> corrected/193.rb 56 <==
 "this is the {:foo=>\"bar\", :fiz=>\"buzz\"} literally"
 
@@ -1508,9 +1359,6 @@
 
 ==> corrected/198.rb 39 <==
 "this is the {:foo=>{:fiz=>\"buzz\"}}"
-
-==> corrected/199.rb 49 <==
-"this is the {:foo=>{:fiz=>\"buzz\"}} literally"
 
 ==> corrected/200.rb 66 <==
 "some {:foo=>{:fiz=>\"buzz\"}} with {:foo=>{:fiz=>\"buzz\"}} too"
@@ -1530,9 +1378,6 @@
 ==> corrected/205.rb 105 <==
 "this is the {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} literally"
 
-==> corrected/206.rb 178 <==
-"some {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} with {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} too"
-
 ==> corrected/207.rb 105 <==
 "this is {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} with #{a} now"
 
@@ -1550,9 +1395,6 @@
 
 ==> corrected/212.rb 96 <==
 "some {:n_adic_num=>{:hex=>43707, :oct=>255}} with {:n_adic_num=>{:hex=>43707, :oct=>255}} too"
-
-==> corrected/213.rb 64 <==
-"this is {:n_adic_num=>{:hex=>43707, :oct=>255}} with #{a} now"
 
 ==> corrected/214.rb 64 <==
 "this is #{a} with {:n_adic_num=>{:hex=>43707, :oct=>255}} now"
@@ -1572,9 +1414,6 @@
 ==> corrected/219.rb 106 <==
 "this is {:double_quot=>{:simple=>\"double_quot\", :single_in_double=>\"double_quot: '\"}} with #{a} now"
 
-==> corrected/220.rb 106 <==
-"this is #{a} with {:double_quot=>{:simple=>\"double_quot\", :single_in_double=>\"double_quot: '\"}} now"
-
 ==> corrected/221.rb 96 <==
 "this is the {:double_quot=>{:simple=>\"double_quot\", :single_in_double=>\"double_quot: '\"}}"
 
@@ -1593,9 +1432,6 @@
 ==> corrected/226.rb 109 <==
 "this is #{a} with {:single_quot=>{:simple=>\"single_quot\", :double_in_single=>\"single_quot: \\\"\"}} now"
 
-==> corrected/227.rb 99 <==
-"this is the {:single_quot=>{:simple=>\"single_quot\", :double_in_single=>\"single_quot: \\\"\"}}"
-
 ==> corrected/228.rb 36 <==
 "this is the {:bool=>{:key=>true}}"
 
@@ -1610,9 +1446,6 @@
 
 ==> corrected/232.rb 46 <==
 "this is #{a} with {:bool=>{:key=>true}} now"
-
-==> corrected/233.rb 36 <==
-"this is the {:bool=>{:key=>true}}"
 
 ==> corrected/234.rb 37 <==
 "this is the {:bool=>{:key=>false}}"
@@ -1632,9 +1465,6 @@
 ==> corrected/239.rb 37 <==
 "this is the {:bool=>{:key=>false}}"
 
-==> corrected/240.rb 34 <==
-"this is the {:nil=>{:key=>nil}}"
-
 ==> corrected/241.rb 44 <==
 "this is the {:nil=>{:key=>nil}} literally"
 
@@ -1652,9 +1482,6 @@
 
 ==> corrected/246.rb 41 <==
 "this is the {:symbol=>{:key=>:symbol}}"
-
-==> corrected/247.rb 51 <==
-"this is the {:symbol=>{:key=>:symbol}} literally"
 
 ==> corrected/248.rb 70 <==
 "some {:symbol=>{:key=>:symbol}} with {:symbol=>{:key=>:symbol}} too"
@@ -1674,9 +1501,6 @@
 ==> corrected/253.rb 51 <==
 "this is the {:symbol=>{:key=>:symbol}} literally"
 
-==> corrected/254.rb 70 <==
-"some {:symbol=>{:key=>:symbol}} with {:symbol=>{:key=>:symbol}} too"
-
 ==> corrected/255.rb 51 <==
 "this is {:symbol=>{:key=>:symbol}} with #{a} now"
 
@@ -1694,9 +1518,6 @@
 
 ==> corrected/260.rb 52 <==
 "some {:\"foo-bar\"=>1} with {:\"foo-bar\"=>1} too"
-
-==> corrected/261.rb 42 <==
-"this is {:\"foo-bar\"=>1} with #{a} now"
 
 ==> corrected/262.rb 42 <==
 "this is #{a} with {:\"foo-bar\"=>1} now"
@@ -1716,9 +1537,6 @@
 ==> corrected/267.rb 56 <==
 "this is {:symbol=>{:key=>:\"foo-bar\"}} with #{a} now"
 
-==> corrected/268.rb 56 <==
-"this is #{a} with {:symbol=>{:key=>:\"foo-bar\"}} now"
-
 ==> corrected/269.rb 46 <==
 "this is the {:symbol=>{:key=>:\"foo-bar\"}}"
 
@@ -1736,9 +1554,6 @@
 
 ==> corrected/274.rb 85 <==
 "this is #{a} with {:single_quot_symbol=>{:key=>:\"single_quot_in_symbol: '\"}} now"
-
-==> corrected/275.rb 75 <==
-"this is the {:single_quot_symbol=>{:key=>:\"single_quot_in_symbol: '\"}}"
 
 ==> corrected/276.rb 78 <==
 "this is the {:double_quot_symbol=>{:key=>:\"double_quot_in_symbol: \\\"\"}}"
@@ -1758,9 +1573,6 @@
 ==> corrected/281.rb 78 <==
 "this is the {:double_quot_symbol=>{:key=>:\"double_quot_in_symbol: \\\"\"}}"
 
-==> corrected/282.rb 87 <==
-"this is the {:single_quot_symbol_not_in_space=>{:key=>:\"single_quot_in_symbol:'\"}}"
-
 ==> corrected/283.rb 97 <==
 "this is the {:single_quot_symbol_not_in_space=>{:key=>:\"single_quot_in_symbol:'\"}} literally"
 
@@ -1779,9 +1591,6 @@
 ==> corrected/288.rb 83 <==
 "this is the {:single_quot_symbol_in_space=>{:key=>:\"single_quot_in_symbol: \"}}"
 
-==> corrected/289.rb 93 <==
-"this is the {:single_quot_symbol_in_space=>{:key=>:\"single_quot_in_symbol: \"}} literally"
-
 ==> corrected/290.rb 154 <==
 "some {:single_quot_symbol_in_space=>{:key=>:\"single_quot_in_symbol: \"}} with {:single_quot_symbol_in_space=>{:key=>:\"single_quot_in_symbol: \"}} too"
 
@@ -1796,9 +1605,6 @@
 
 ==> corrected/294.rb 37 <==
 "this is the {:range=>{:key=>1..2}}"
-
-==> corrected/295.rb 47 <==
-"this is the {:range=>{:key=>1..2}} literally"
 
 ==> corrected/296.rb 62 <==
 "some {:range=>{:key=>1..2}} with {:range=>{:key=>1..2}} too"
@@ -1818,9 +1624,6 @@
 ==> corrected/301.rb 48 <==
 "this is the {:range=>{:key=>1...2}} literally"
 
-==> corrected/302.rb 64 <==
-"some {:range=>{:key=>1...2}} with {:range=>{:key=>1...2}} too"
-
 ==> corrected/303.rb 48 <==
 "this is {:range=>{:key=>1...2}} with #{a} now"
 
@@ -1838,9 +1641,6 @@
 
 ==> corrected/308.rb 58 <==
 "some {:array=>{:key=>[]}} with {:array=>{:key=>[]}} too"
-
-==> corrected/309.rb 45 <==
-"this is {:array=>{:key=>[]}} with #{a} now"
 
 ==> corrected/310.rb 45 <==
 "this is #{a} with {:array=>{:key=>[]}} now"
@@ -1860,9 +1660,6 @@
 ==> corrected/315.rb 51 <==
 "this is {:array=>{:key=>[\"v1\"]}} with #{a} now"
 
-==> corrected/316.rb 51 <==
-"this is #{a} with {:array=>{:key=>[\"v1\"]}} now"
-
 ==> corrected/317.rb 41 <==
 "this is the {:array=>{:key=>[\"v1\"]}}"
 
@@ -1881,9 +1678,6 @@
 ==> corrected/322.rb 59 <==
 "this is #{a} with {:array=>{:key=>[\"v1\", \"v2\"]}} now"
 
-==> corrected/323.rb 49 <==
-"this is the {:array=>{:key=>[\"v1\", \"v2\"]}}"
-
 ==> corrected/324.rb 49 <==
 "this is the {:array=>{:key=>[\"s1\", \"s2\"]}}"
 
@@ -1900,9 +1694,6 @@
 "this is #{a} with {:array=>{:key=>[\"s1\", \"s2\"]}} now"
 
 ==> corrected/329.rb 49 <==
-"this is the {:array=>{:key=>[\"s1\", \"s2\"]}}"
-
-==> corrected/330.rb 49 <==
 "this is the {:array=>{:key=>[\"s1\", \"s2\"]}}"
 
 ==> corrected/331.rb 59 <==
@@ -1923,9 +1714,6 @@
 ==> corrected/336.rb 49 <==
 "this is the {:array=>{:key=>[\"s1\", \"s2\"]}}"
 
-==> corrected/337.rb 59 <==
-"this is the {:array=>{:key=>[\"s1\", \"s2\"]}} literally"
-
 ==> corrected/338.rb 86 <==
 "some {:array=>{:key=>[\"s1\", \"s2\"]}} with {:array=>{:key=>[\"s1\", \"s2\"]}} too"
 
@@ -1944,9 +1732,6 @@
 ==> corrected/343.rb 59 <==
 "this is the {:array=>{:key=>[\"s1\", \"s2\"]}} literally"
 
-==> corrected/344.rb 86 <==
-"some {:array=>{:key=>[\"s1\", \"s2\"]}} with {:array=>{:key=>[\"s1\", \"s2\"]}} too"
-
 ==> corrected/345.rb 59 <==
 "this is {:array=>{:key=>[\"s1\", \"s2\"]}} with #{a} now"
 
@@ -1961,9 +1746,6 @@ x = "{:foo=>\"\\\#{bar}\"}"
 
 ==> corrected/349.rb 25 <==
 x = "{\"\\\#{bar}\"=>1}"
-
-==> corrected/350.rb 26 <==
-x = "{:foo=>\"\\\\bar\"}"
 
 ==> corrected/351.rb 27 <==
 x = "{:foo=>\"\\\#@bar\"}"
@@ -1983,9 +1765,6 @@ x = "{:foo=>\"\\\#@bar\"}"
 ==> corrected/356.rb 25 <==
 "this is #{a} with  now"
 
-==> corrected/357.rb 15 <==
-"this is the "
-
 ==> corrected/358.rb 19 <==
 "this is the 1..2"
 
@@ -2003,9 +1782,6 @@ x = "{:foo=>\"\\\#@bar\"}"
 
 ==> corrected/363.rb 19 <==
 "this is the 1..2"
-
-==> corrected/364.rb 20 <==
-"this is the 1...2"
 
 ==> corrected/365.rb 30 <==
 "this is the 1...2 literally"
@@ -2025,9 +1801,6 @@ x = "{:foo=>\"\\\#@bar\"}"
 ==> corrected/370.rb 18 <==
 "this is the ..2"
 
-==> corrected/371.rb 28 <==
-"this is the ..2 literally"
-
 ==> corrected/372.rb 24 <==
 "some ..2 with ..2 too"
 
@@ -2045,9 +1818,6 @@ x = "{:foo=>\"\\\#@bar\"}"
 
 ==> corrected/377.rb 28 <==
 "this is the 1.. literally"
-
-==> corrected/378.rb 24 <==
-"some 1.. with 1.. too"
 
 ==> corrected/379.rb 28 <==
 "this is 1.. with #{a} now"
@@ -2067,9 +1837,6 @@ x = "{:foo=>\"\\\#@bar\"}"
 ==> corrected/384.rb 30 <==
 "some 1.5... with 1.5... too"
 
-==> corrected/385.rb 31 <==
-"this is 1.5... with #{a} now"
-
 ==> corrected/386.rb 31 <==
 "this is #{a} with 1.5... now"
 
@@ -2087,9 +1854,6 @@ x = "{:foo=>\"\\\#@bar\"}"
 
 ==> corrected/391.rb 29 <==
 "this is true with #{a} now"
-
-==> corrected/392.rb 29 <==
-"this is #{a} with true now"
 
 ==> corrected/393.rb 19 <==
 "this is the true"
@@ -2109,6 +1873,95 @@ x = "{:foo=>\"\\\#@bar\"}"
 ==> corrected/398.rb 30 <==
 "this is #{a} with false now"
 
-==> corrected/399.rb 20 <==
-"this is the false"
+==> corrected/409.rb 42 <==
+%W[this interpolation is not significant]
+
+==> corrected/410.rb 42 <==
+%W[this interpolation is not significant]
+
+==> corrected/411.rb 48 <==
+%W[this [\"interpolation\"] is not significant]
+
+==> corrected/418.rb 42 <==
+%I[this interpolation is not significant]
+
+==> corrected/420.rb 48 <==
+%I[this [\"interpolation\"] is not significant]
+
+==> corrected/421.rb 45 <==
+%I[this [:interpolation] is not significant]
+
+==> corrected/422.rb 18 <==
+"this is 1 silly"
+
+==> corrected/424.rb 28 <==
+"this is the #{__FILE__} 1"
+
+==> corrected/428.rb 27 <==
+"this is the #{__END__} 1"
+
+==> corrected/430.rb 32 <==
+"this is the #{__ENCODING__} 1"
+
+==> corrected/431.rb 18 <==
+"this is the foo"
+
+==> corrected/432.rb 18 <==
+"this is the foo"
+
+==> corrected/434.rb 19 <==
+"this is \" silly"
+
+==> corrected/435.rb 22 <==
+"this is \#{1} silly"
+
+==> corrected/436.rb 15 <==
+/^(\#{1,6})\s/
+
+==> corrected/437.rb 9 <==
+"\#@foo"
+
+==> corrected/442.rb 10 <==
+"\#{foo}"
+
+==> corrected/443.rb 14 <==
+"##{'{'}foo}"
+
+==> corrected/444.rb 14 <==
+"##{''}{foo}"
+
+==> corrected/445.rb 5 <==
+"12"
+
+==> corrected/446.rb 77 <==
+x = "ABC".gsub(/(A)(B)(C)/, "D\\2F")
+"this is \\n silly"
+"this is \\n silly"
+
+==> corrected/451.rb 18 <==
+:"this is the 42"
+
+==> corrected/452.rb 17 <==
+`this is the 42`
+
+==> corrected/453.rb 17 <==
+/this is the 42/
+
+==> corrected/455.rb 22 <==
+/test\/a\/b\/c\/test/
+
+==> corrected/456.rb 13 <==
+/test\/test/
+
+==> corrected/457.rb 15 <==
+/test\\\/test/
+
+==> corrected/458.rb 14 <==
+%r{test/test}
+
+==> corrected/459.rb 12 <==
+"test/test"
+
+==> corrected/460.rb 11 <==
+"\201\203"
 

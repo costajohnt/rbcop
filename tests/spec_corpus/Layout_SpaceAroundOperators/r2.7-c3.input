@@ -1,0 +1,19 @@
+==> .rubocop.yml 329 <==
+---
+AllCops:
+  TargetRubyVersion: 2.7
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+Layout/SpaceAroundOperators:
+  AllowForAlignment: true
+  EnforcedStyleForExponentOperator: space
+Layout/HashAlignment:
+  EnforcedHashRocketStyle: key
+Layout/ExtraSpacing:
+  Enabled: false
+  ForceEqualSignAlignment: false
+
+==> 000.rb 13 <==
+x = a * b**2
+

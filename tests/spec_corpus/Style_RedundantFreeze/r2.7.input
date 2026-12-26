@@ -84,57 +84,45 @@ CONST = ENV['foo'].freeze
 CONST = ::ENV['foo'].freeze
 ==> 031.rb 31 <==
 TOP_TEST = Something.new.freeze
-==> 032.rb 18 <==
-CONST = "".freeze
-
-==> 033.rb 48 <==
-# frozen_string_literal: true
-CONST = "".freeze
-
-==> 034.rb 48 <==
-# frozen_string_literal: false
-CONST = "".freeze
-==> 035.rb 17 <==
-CONST = "".freeze
-==> 036.rb 21 <==
+==> 032.rb 21 <==
 CONST = "#{a}".freeze
-==> 037.rb 20 <==
+==> 033.rb 20 <==
 CONST = "#@a".freeze
-==> 038.rb 21 <==
+==> 034.rb 21 <==
 CONST = "#@@a".freeze
-==> 039.rb 20 <==
+==> 035.rb 20 <==
 CONST = "#$a".freeze
+==> 036.rb 52 <==
+# frozen_string_literal: true
+CONST = "#{a}".freeze
+
+==> 037.rb 51 <==
+# frozen_string_literal: true
+CONST = "#@a".freeze
+
+==> 038.rb 52 <==
+# frozen_string_literal: true
+CONST = "#@@a".freeze
+
+==> 039.rb 51 <==
+# frozen_string_literal: true
+CONST = "#$a".freeze
+
 ==> 040.rb 52 <==
-# frozen_string_literal: true
+# frozen_string_literal: false
 CONST = "#{a}".freeze
-
 ==> 041.rb 51 <==
-# frozen_string_literal: true
+# frozen_string_literal: false
 CONST = "#@a".freeze
-
 ==> 042.rb 52 <==
-# frozen_string_literal: true
+# frozen_string_literal: false
 CONST = "#@@a".freeze
-
 ==> 043.rb 51 <==
-# frozen_string_literal: true
-CONST = "#$a".freeze
-
-==> 044.rb 52 <==
-# frozen_string_literal: false
-CONST = "#{a}".freeze
-==> 045.rb 51 <==
-# frozen_string_literal: false
-CONST = "#@a".freeze
-==> 046.rb 52 <==
-# frozen_string_literal: false
-CONST = "#@@a".freeze
-==> 047.rb 51 <==
 # frozen_string_literal: false
 CONST = "#$a".freeze
-==> 048.rb 18 <==
+==> 044.rb 18 <==
 CONST = /./.freeze
-==> 049.rb 21 <==
+==> 045.rb 21 <==
 CONST = (1..5).freeze
-==> 050.rb 22 <==
+==> 046.rb 22 <==
 CONST = (1...5).freeze

@@ -1,0 +1,15 @@
+==> .rubocop.yml 147 <==
+---
+AllCops:
+  ActiveSupportExtensionsEnabled: true
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000.rb 31 <==
+arr.select { |x| x > 1 }.many?
+
+==> 001.rb 34 <==
+arr.select { |x| x > 1 }.present?
+

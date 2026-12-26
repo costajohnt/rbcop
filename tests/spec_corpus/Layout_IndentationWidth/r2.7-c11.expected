@@ -1,0 +1,12 @@
+==> offenses exit=1 90 <==
+000.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 1 (not 0) tabs for indentation.
+
+==> autocorrect exit=0 88 <==
+000.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 1 (not 0) tabs for indentation.
+
+==> corrected/000.rb 27 <==
+class A
+	def test
+	end
+end
+

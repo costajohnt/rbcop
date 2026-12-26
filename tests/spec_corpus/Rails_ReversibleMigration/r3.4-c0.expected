@@ -1,0 +1,6 @@
+==> offenses exit=1 102 <==
+db/001/001.rb:4:3: C: Rails/ReversibleMigration: change_table(with change_default) is not reversible.
+
+==> autocorrect exit=1 102 <==
+db/001/001.rb:4:3: C: Rails/ReversibleMigration: change_table(with change_default) is not reversible.
+

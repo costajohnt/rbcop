@@ -1,4 +1,4 @@
-==> .rubocop.yml 240 <==
+==> .rubocop.yml 278 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -10,12 +10,15 @@ Layout/SpaceInsideBlockBraces:
   SupportedStyles:
   - space
   - no_space
-  SpaceBeforeBlockParameters: false
+  SpaceBeforeBlockParameters: true
+Style/BlockDelimiters:
+  Enabled: true
 
-==> 000.rb 18 <==
-each { |x| puts }
+==> 000.rb 16 <==
+each {|x| puts}
 
-==> 001.rb 11 <==
-->(x) { x }
-==> 002.rb 16 <==
-each {|x| puts }
+==> 001.rb 19 <==
+each {|x|
+  puts
+}
+
