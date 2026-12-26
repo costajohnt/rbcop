@@ -1883,7 +1883,7 @@ fn a_file_edited_during_the_run_is_not_cached() {
     }
     let dir = project("edited");
     let edit = "  def on_new_investigation\n    return unless File.exist?('once')\n\n    File.delete('once')\n    \
-                File.write(processed_source.file_path, \"foo\\n\")\n  end\n\n";
+                File.binwrite(processed_source.file_path, \"foo\\n\")\n  end\n\n";
     let cop = format!("class RuboCop::Cop::Custom::NoFoo < RuboCop::Cop::Base\n{edit}{FOO_COP}");
     fs::write(dir.join("no_foo.rb"), format!("module RuboCop::Cop::Custom; end\n\n{cop}")).unwrap();
     fs::write(dir.join(".rubocop.yml"), format!("require: ./no_foo.rb\n{REQUIRE_ONLY}")).unwrap();
