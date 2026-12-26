@@ -21,12 +21,15 @@ const PRELOAD: &str = r#"module RuboCop
     singleton_class.prepend(Module.new do
       def read_as_arguments
         file = ENV.fetch('RBCOP_FALLBACK_ARGS', nil) or return []
-        (@rbcop_arguments ||= ARGV.shift(ARGV.size) + File.read(file, encoding: 'UTF-8').split("\0")).dup
+        (@rbcop_arguments ||= ARGV.shift(ARGV.size) + File.binread(file).split("\0").each { |a| a.force_encoding('UTF-8') }).dup
       end
     end)
   end
 end
 "#;
+
+/// The most the child gets as command-line arguments; a longer list goes through a file.
+const ARGV_BYTES: usize = 256 << 10;
 
 /// The RuboCop command the fallback runs, or None when it does not run. RBCOP_FALLBACK=0 turns it
 /// off; otherwise `RBCOP_RUBOCOP` when set, else `bundle exec rubocop` when the bundle locks the
@@ -445,7 +448,6 @@ pub fn run(
             args.push(flag.into());
         }
     }
-    // ponytail: one argv for every file; ARG_MAX (1 MiB on macOS) fits ~10k typical paths.
     // With --stdin, RuboCop reads the same source on its stdin; under -a/-A the formatter file
     // writes the corrected source to `stdin` rather than printing it.
     let stdin_out = dir.0.join("stdin");
@@ -458,10 +460,13 @@ pub fn run(
     }
     args.extend(files.iter().map(Into::into));
     // On Windows `rubocop` is a .bat, and cmd.exe runs at most 8,191 characters: --except alone is
-    // longer. The arguments go to a file there, which PRELOAD reads.
-    if cfg!(windows) {
-        let text: Vec<_> = args.iter().map(|a| a.to_string_lossy()).collect();
-        cmd.env("RBCOP_FALLBACK_ARGS", write("args", &text.join("\0"))?);
+    // longer. Elsewhere the files of a large project can pass ARG_MAX (1 MiB on macOS, the
+    // environment included). The arguments go to a file then, which PRELOAD reads.
+    if cfg!(windows) || args.iter().map(|a| a.len() + 1).sum::<usize>() > ARGV_BYTES {
+        let bytes: Vec<_> = args.iter().map(|a| a.as_encoded_bytes()).collect();
+        let path = dir.0.join("args");
+        std::fs::write(&path, bytes.join(&0)).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", path.display()))?;
+        cmd.env("RBCOP_FALLBACK_ARGS", path);
     } else {
         cmd.args(&args);
     }

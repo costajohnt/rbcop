@@ -1873,3 +1873,48 @@ fn parallel_child_cache_is_removed_on_failure() {
     fs::write(dir.join(".rubocop.yml"), format!("{CONFIG}  UseCache: false\n")).unwrap();
     serial(&["a.rb", "b.rb"]);
 }
+
+/// A file edited while the child runs: its offenses are of the old content, so they are not kept
+/// for the new one. The cop itself edits it here, once.
+#[test]
+fn a_file_edited_during_the_run_is_not_cached() {
+    if !have_rubocop() {
+        return;
+    }
+    let dir = project("edited");
+    let edit = "  def on_new_investigation\n    return unless File.exist?('once')\n\n    File.delete('once')\n    \
+                File.write(processed_source.file_path, \"foo\\n\")\n  end\n\n";
+    let cop = format!("class RuboCop::Cop::Custom::NoFoo < RuboCop::Cop::Base\n{edit}{FOO_COP}");
+    fs::write(dir.join("no_foo.rb"), format!("module RuboCop::Cop::Custom; end\n\n{cop}")).unwrap();
+    fs::write(dir.join(".rubocop.yml"), format!("require: ./no_foo.rb\n{REQUIRE_ONLY}")).unwrap();
+    fs::write(dir.join("a.rb"), "bar\n").unwrap();
+    fs::write(dir.join("once"), "").unwrap();
+    let run = || text(&rbcop(&dir, true, &["--only", "Custom/NoFoo", "-f", "emacs", "a.rb"]).stdout);
+    assert_eq!(run(), "");
+    assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), "foo\n");
+    for _ in 0..2 {
+        assert!(run().contains("a.rb:1:1: C: Custom/NoFoo: foo"), "{}", run());
+    }
+}
+
+/// More files than fit on a command line (ARG_MAX is 2 MiB on Linux, 1 MiB on macOS).
+#[cfg(unix)]
+#[test]
+fn a_long_file_list_reaches_rubocop() {
+    if !have_rubocop() {
+        return;
+    }
+    let dir = project("long");
+    let config = format!("require: ./no_foo.rb\n{REQUIRE_ONLY}Custom/NoFoo:\n  Include: ['**/last é.rb']\n");
+    fs::write(dir.join(".rubocop.yml"), config).unwrap();
+    let long = dir.join("d".repeat(200));
+    fs::create_dir(&long).unwrap();
+    for i in 0..10_000 {
+        fs::write(long.join(format!("{i}.rb")), "").unwrap();
+    }
+    fs::write(long.join("last é.rb"), "foo(1)\n").unwrap();
+    let out = rbcop(&dir, true, &["--cache", "false", "--only", "Custom/NoFoo", "-f", "emacs"]);
+    assert_eq!(out.status.code(), Some(1), "{}", text(&out.stderr));
+    assert_eq!(text(&out.stdout).lines().count(), 1, "{}", text(&out.stdout));
+    assert!(text(&out.stdout).contains("last é.rb:1:1: C: "), "{}", text(&out.stdout));
+}
