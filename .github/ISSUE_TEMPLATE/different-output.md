@@ -26,4 +26,4 @@ labels: bug
 ```
 ```
 
-**Versions**: `rbcop -V` and `rubocop -V`
+**Versions**: `rbcop --rbcop-version` (0.7.0 and older: the release you installed), `rbcop -V` and `rubocop -V`
