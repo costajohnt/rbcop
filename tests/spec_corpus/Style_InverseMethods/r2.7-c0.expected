@@ -1,4 +1,4 @@
-==> offenses exit=1 8759 <==
+==> offenses exit=1 9151 <==
 000.rb:1:1: C: [Correctable] Style/InverseMethods: Use `any?` instead of inverting `none?`.
 002.rb:1:1: C: [Correctable] Style/InverseMethods: Use `any?` instead of inverting `none?`.
 004.rb:1:1: C: [Correctable] Style/InverseMethods: Use `any?` instead of inverting `none?`.
@@ -26,7 +26,11 @@
 031.rb:1:1: C: [Correctable] Style/InverseMethods: Use `any?` instead of inverting `none?`.
 032.rb:1:1: C: [Correctable] Style/InverseMethods: Use `none?` instead of inverting `any?`.
 033.rb:1:1: C: [Correctable] Style/InverseMethods: Use `odd?` instead of inverting `even?`.
+034.rb:1:1: C: [Correctable] Style/InverseMethods: Use `blank?` instead of inverting `present?`.
+035.rb:1:1: C: [Correctable] Style/InverseMethods: Use `exclude?` instead of inverting `include?`.
 036.rb:1:1: C: [Correctable] Style/InverseMethods: Use `even?` instead of inverting `odd?`.
+037.rb:1:1: C: [Correctable] Style/InverseMethods: Use `present?` instead of inverting `blank?`.
+038.rb:1:1: C: [Correctable] Style/InverseMethods: Use `include?` instead of inverting `exclude?`.
 039.rb:1:1: C: [Correctable] Style/InverseMethods: Use `!=` instead of inverting `==`.
 040.rb:1:1: C: [Correctable] Style/InverseMethods: Use `!=` instead of inverting `==`.
 041.rb:1:1: C: [Correctable] Style/InverseMethods: Use `==` instead of inverting `!=`.
@@ -94,7 +98,7 @@
 111.rb:1:12: C: [Correctable] Style/InverseMethods: Use `select!` instead of inverting `reject!`.
 112.rb:1:1: C: [Correctable] Style/InverseMethods: Use `select!` instead of inverting `reject!`.
 
-==> autocorrect exit=0 8571 <==
+==> autocorrect exit=0 8955 <==
 000.rb:1:1: C: [Corrected] Style/InverseMethods: Use `any?` instead of inverting `none?`.
 002.rb:1:1: C: [Corrected] Style/InverseMethods: Use `any?` instead of inverting `none?`.
 004.rb:1:1: C: [Corrected] Style/InverseMethods: Use `any?` instead of inverting `none?`.
@@ -122,7 +126,11 @@
 031.rb:1:1: C: [Corrected] Style/InverseMethods: Use `any?` instead of inverting `none?`.
 032.rb:1:1: C: [Corrected] Style/InverseMethods: Use `none?` instead of inverting `any?`.
 033.rb:1:1: C: [Corrected] Style/InverseMethods: Use `odd?` instead of inverting `even?`.
+034.rb:1:1: C: [Corrected] Style/InverseMethods: Use `blank?` instead of inverting `present?`.
+035.rb:1:1: C: [Corrected] Style/InverseMethods: Use `exclude?` instead of inverting `include?`.
 036.rb:1:1: C: [Corrected] Style/InverseMethods: Use `even?` instead of inverting `odd?`.
+037.rb:1:1: C: [Corrected] Style/InverseMethods: Use `present?` instead of inverting `blank?`.
+038.rb:1:1: C: [Corrected] Style/InverseMethods: Use `include?` instead of inverting `exclude?`.
 039.rb:1:1: C: [Corrected] Style/InverseMethods: Use `!=` instead of inverting `==`.
 040.rb:1:1: C: [Corrected] Style/InverseMethods: Use `!=` instead of inverting `==`.
 041.rb:1:1: C: [Corrected] Style/InverseMethods: Use `==` instead of inverting `!=`.
@@ -271,8 +279,20 @@ foo.none?
 ==> corrected/033.rb 9 <==
 foo.odd?
 
+==> corrected/034.rb 11 <==
+foo.blank?
+
+==> corrected/035.rb 13 <==
+foo.exclude?
+
 ==> corrected/036.rb 10 <==
 foo.even?
+
+==> corrected/037.rb 13 <==
+foo.present?
+
+==> corrected/038.rb 13 <==
+foo.include?
 
 ==> corrected/039.rb 11 <==
 foo != bar

@@ -10,7 +10,7 @@ Lint_PercentSymbolArray/r2.7/010.rb
 Lint_PercentSymbolArray/r2.7/011.rb
 #
 # Layout/LineLength `SplitStrings: true` break points are not modelled (docs/known-gaps.md).
-Layout_LineLength/r2.7-c16
+Layout_LineLength/r2.7-c18
 #
 # rbcop bugs found by this corpus, filed as issues:
 #

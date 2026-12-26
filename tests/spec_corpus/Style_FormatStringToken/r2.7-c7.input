@@ -1,4 +1,4 @@
-==> .rubocop.yml 327 <==
+==> .rubocop.yml 331 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -8,13 +8,13 @@ AllCops:
 Style/FormatStringToken:
   EnforcedStyle: unannotated
   SupportedStyles:
-  - annotated
-  - template
-  - unannotated
+  - :annotated
+  - :template
+  - :unannotated
   MaxUnannotatedPlaceholdersAllowed: 0
   AllowedMethods: []
   AllowedPatterns: []
-  Mode: conservative
+  Mode: :conservative
 
 ==> 000.rb 16 <==
 '%<greetings>s'

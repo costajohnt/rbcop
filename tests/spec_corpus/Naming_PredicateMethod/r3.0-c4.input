@@ -1,4 +1,4 @@
-==> .rubocop.yml 244 <==
+==> .rubocop.yml 245 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,7 +6,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 3.0
 Naming/PredicateMethod:
-  Mode: aggressive
+  Mode: :aggressive
   AllowedMethods: []
   AllowedPatterns: []
   AllowBangMethods: false

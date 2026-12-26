@@ -1,4 +1,4 @@
-==> .rubocop.yml 322 <==
+==> .rubocop.yml 326 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -8,13 +8,13 @@ AllCops:
 Style/FormatStringToken:
   EnforcedStyle: template
   SupportedStyles:
-  - annotated
-  - template
-  - unannotated
+  - :annotated
+  - :template
+  - :unannotated
   MaxUnannotatedPlaceholdersAllowed: 0
   AllowedMethods: []
   AllowedPatterns: []
-  Mode: aggressive
+  Mode: :aggressive
 
 ==> 000.rb 24 <==
 format("%<a>s", a: foo)

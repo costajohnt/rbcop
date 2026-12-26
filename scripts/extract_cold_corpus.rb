@@ -492,15 +492,14 @@ def snippet_path(cop, snip, idx)
   File.join(format("%03d", idx), f)
 end
 
-# Specs name styles with symbols too (`EnforcedStyle: :annotated`); a .rubocop.yml has strings, and
-# RuboCop refuses the symbol.
-def plain(v)
-  case v
-  when Symbol then v.to_s
-  when Array then v.map { |e| plain(e) }
-  # A style of nil (a `let` some contexts leave unset) is the default, which RuboCop refuses to read.
-  when Hash then v.reject { |k, e| e.nil? && k.to_s.start_with?("EnforcedStyle") }.to_h { |k, e| [plain(k), plain(e)] }
-  else v
+# Specs name styles with symbols too (`EnforcedStyle: :annotated`), which RuboCop refuses in a
+# .rubocop.yml, or leave one nil for the default. Other symbols stay: Style/InverseMethods needs them.
+def plain_styles(config)
+  config.transform_values do |params|
+    next params unless params.is_a?(Hash)
+
+    params.reject { |k, v| v.nil? && k.to_s.start_with?("EnforcedStyle") }
+          .to_h { |k, v| [k, k.to_s.start_with?("EnforcedStyle") && v.is_a?(Symbol) ? v.to_s : v] }
   end
 end
 
@@ -510,7 +509,7 @@ def rubocop_yml(snip)
   # PLUGINS=gem[,gem]: a plugin's specs run with the plugin loaded.
   all = { "plugins" => ENV["PLUGINS"].split(",") }.merge(all) if ENV["PLUGINS"]
   all["AllCops"]["TargetRailsVersion"] = snip[:rails].to_f if snip[:rails]
-  overrides = plain(snip[:config].reject { |_, v| v.empty? })
+  overrides = plain_styles(snip[:config].reject { |_, v| v.empty? })
   # A spec's own AllCops adds to the target Ruby above, it does not replace it.
   all["AllCops"] = (overrides.delete("AllCops") || {}).compact.merge(all["AllCops"])
   # `--only` refuses Lint/RedundantCopDisableDirective, so the spec corpus runs it alone this way.
