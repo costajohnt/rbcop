@@ -66,6 +66,9 @@ jobs:
           done
           rubocop --version
       - name: Fast tier
+        env:
+          # The tests that need RuboCop fail rather than skip when it does not run.
+          RBCOP_REQUIRE_RUBOCOP: 1
         run: scripts/ci.sh
       # The three crates build from their packages, as crates.io would ship them. Nothing is uploaded.
       - name: Package
