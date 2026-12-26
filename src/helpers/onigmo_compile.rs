@@ -58,6 +58,10 @@ struct Scan {
     /// Group names defined so far.
     names: Vec<String>,
     refs: Vec<Ref>,
+    /// Open groups and nested classes.
+    depth: usize,
+    /// Where `posix_end` last stopped, and its answer.
+    posix_seen: (usize, bool),
     /// Look-behind nesting depth.
     lookbehind: usize,
     /// Negative look-behind nesting depth: no capture group may open under one.
@@ -273,6 +277,12 @@ impl Scan {
         Ok(Some(!comma))
     }
 
+    /// The scan recurses per group and nested class: deeper than any real pattern is not modelled.
+    fn deeper(&mut self) -> R {
+        self.depth += 1;
+        if self.depth > 500 { Err(Stop::Unknown) } else { Ok(()) }
+    }
+
     fn group(&mut self) -> Result<Group, Stop> {
         self.i += 1; // (
         let mut lookbehind = false;
@@ -337,7 +347,9 @@ impl Scan {
             self.lookbehind += 1;
             self.neg_lookbehind += usize::from(negative);
         }
+        self.deeper()?;
         self.alternation(true)?;
+        self.depth -= 1;
         if lookbehind {
             self.lookbehind -= 1;
             self.neg_lookbehind -= usize::from(negative);
@@ -559,7 +571,9 @@ impl Scan {
             }
             Some('[') => {
                 self.i += 1;
+                self.deeper()?;
                 self.class()?;
+                self.depth -= 1;
                 Ok(Item::Set)
             }
             Some('\\') => self.class_escape(),
@@ -572,17 +586,22 @@ impl Scan {
     }
 
     /// Whether `[:` at `self.i` has its `:]` before any other unescaped `]` (else it is a set).
-    fn posix_end(&self) -> bool {
+    fn posix_end(&mut self) -> bool {
         let mut j = self.i + 2;
-        while let Some(&c) = self.c.get(j) {
-            match c {
-                ':' if self.c.get(j + 1) == Some(&']') => return true,
-                ']' => return false,
-                '\\' => j += 2,
-                _ => j += 1,
-            }
+        // An earlier look got as far: many `[:` stay linear.
+        if j <= self.posix_seen.0 {
+            return self.posix_seen.1;
         }
-        false
+        let found = loop {
+            match self.c.get(j) {
+                Some(':') if self.c.get(j + 1) == Some(&']') => break true,
+                Some(']') | None => break false,
+                Some('\\') => j += 2,
+                Some(_) => j += 1,
+            }
+        };
+        self.posix_seen = (j, found);
+        found
     }
 
     /// A character class after its `[`, through its `]`.
@@ -796,6 +815,10 @@ mod tests {
         // Onigmo rejects the name, which this scanner does not know.
         for src in [r"\p{Foo}[b-a]", r"[\p{Foo}-a]"] {
             assert_eq!(check(src, false), Err(Unmodelled), "{src}");
+        }
+        // Too deep to recurse into.
+        for open in ["(", "["] {
+            assert_eq!(check(&open.repeat(100_000), false), Err(Unmodelled), "{open}");
         }
     }
 

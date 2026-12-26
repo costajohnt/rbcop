@@ -561,13 +561,18 @@ pub fn semantic_location(kind: &str, start: usize, end: usize, tokens: &[Token],
 /// `Regexp.new(source, EXTENDED if /x)` and reports the RegexpError (`empty char-class: /[]/`) on
 /// the regexp. Prism's regexp_parse_error (at `at`) carries Onigmo's message; the source is the
 /// literal's content with line continuations removed. `Some(None)`: not to be reported from here.
+/// `last` is the literal of the previous error: Onigmo stops at the first, Prism reports each.
 pub fn invalid_regexp(
     message: &str,
     at: usize,
     tokens: &[Token],
     text: &str,
+    last: &mut Option<usize>,
 ) -> Option<Option<(usize, usize, String)>> {
     let i = tokens.iter().rposition(|t| t.kind == "REGEXP_BEGIN" && t.start <= at)?;
+    if last.replace(tokens[i].start) == Some(tokens[i].start) {
+        return Some(None);
+    }
     let close = tokens[i..].iter().find(|t| t.kind == "REGEXP_END")?;
     let source = text.get(tokens[i].end..close.start)?.replace("\\\n", "");
     let extended = text.get(close.start..close.end)?.get(1..)?.contains('x');
