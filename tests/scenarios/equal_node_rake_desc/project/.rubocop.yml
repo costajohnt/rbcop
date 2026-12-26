@@ -1,0 +1,4 @@
+plugins: rubocop-rake
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false

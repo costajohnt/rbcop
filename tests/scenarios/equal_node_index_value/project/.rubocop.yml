@@ -1,0 +1,10 @@
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+Style/ArrayFirstLast:
+  Enabled: true
+Style/FetchEnvVar:
+  Enabled: true
+Style/HashLookupMethod:
+  Enabled: true
+  EnforcedStyle: fetch
