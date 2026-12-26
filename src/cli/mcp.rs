@@ -8,7 +8,7 @@
 use super::serve::{CallOptions, Json, Runtime};
 use rbcop::autocorrect;
 use rbcop::config::validator::smart_path;
-use rbcop::config::{RUBOCOP_VERSION, Resolved, Store, expand_path, ruby_path};
+use rbcop::config::{Options, RUBOCOP_VERSION, Resolved, Store, expand_path, ruby_path};
 use rbcop::formatter::{Off, json};
 use std::io::{BufRead, Read, Write};
 use std::path::{Path, PathBuf};
@@ -62,7 +62,7 @@ impl From<super::serve::Fail> for ToolFail {
 }
 
 /// StdioTransport#open: answer each line until stdin ends (or a line is too long).
-pub fn serve(store: Store, pwd_config: Arc<Resolved>) -> Result<u8, String> {
+pub fn serve(store: Store, pwd_config: Arc<Resolved>, opts: Options) -> Result<u8, String> {
     let roots = autocorrect::write_roots(store.cwd(), &[]);
     // An agent isn't an editor: offenses are located and worded as on the command line, and one
     // cop crashing on one file does not cost the rest of the request.
@@ -70,8 +70,12 @@ pub fn serve(store: Store, pwd_config: Arc<Resolved>) -> Result<u8, String> {
     rbcop::cop::record_edits();
     // The repository the `changed` scope asks, fixed before any request can plant another.
     let repo = rbcop::targets::pin_repository();
-    let mut runtime = Runtime::new(store, pwd_config, false);
+    let mut runtime = Runtime::new(store, pwd_config, opts, false);
     runtime.raise_cop_error = false;
+    // Before any request, which may write Ruby files: the project's cops run as they are now.
+    if runtime.store.requires_ruby_code() {
+        runtime.start_rubocop();
+    }
     let metadata: Vec<(PathBuf, Option<(u64, u64)>)> =
         repo.map_or(Vec::new(), |r| [&r.git_dir, &r.common_dir].map(|d| (d.clone(), file_id(d))).to_vec());
     let mut server = Server { runtime, roots, metadata, initialized: false };

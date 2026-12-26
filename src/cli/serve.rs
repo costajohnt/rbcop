@@ -2,17 +2,17 @@
 //! as a path, its offenses as LSP diagnostics or as they are), the URI helpers and the JSON both
 //! protocols speak.
 
-use super::Badges;
+use super::{Badges, fallback};
 use rbcop::autocorrect::Mode;
-use rbcop::config::{Resolved, Store, expand_path, relative_path};
+use rbcop::config::{Options, Resolved, Store, expand_path, relative_path};
 use rbcop::formatter::{self, Annotate, Off, json};
 use rbcop::runner::{self, FileReport};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
-/// LSP::Runtime over its StdinRunner. Plugin cops rbcop does not implement are not run here, and
-/// the RuboCop fallback never is (RBCOP_FALLBACK or not).
+/// LSP::Runtime over its StdinRunner. The cops rbcop does not implement run in a RuboCop it keeps
+/// (`fallback::Server`), only under RBCOP_FALLBACK=1: opening a project runs none of its code.
 pub struct Runtime {
     pub store: Store,
     pub cwd: PathBuf,
@@ -29,6 +29,20 @@ pub struct Runtime {
     /// Runtime#errors and #warnings: the last run's, as printed.
     pub errors: Vec<String>,
     pub warnings: Vec<String>,
+    /// The command line's, for the RuboCop child.
+    opts: Options,
+    rubocop: Fallback,
+}
+
+/// The RuboCop child of `Runtime`.
+enum Fallback {
+    /// Not needed yet.
+    Idle,
+    /// None to run (`fallback::rubocop`).
+    Off,
+    Running(Box<fallback::Server>),
+    /// It ended, for this reason: started again only after `reset_project_index`, not at every key.
+    Failed(String),
 }
 
 /// What a caller adds for one call (Runtime#call_options): `only` and `except` select the cops
@@ -86,7 +100,9 @@ impl Run {
 impl Runtime {
     /// LSP::Runtime.new: serving, with LSP enabled unless `lsp_mode` is off (`--mcp`, whose
     /// offenses keep the command line's locations and messages).
-    pub fn new(store: Store, pwd_config: Arc<Resolved>, lsp_mode: bool) -> Runtime {
+    pub fn new(store: Store, pwd_config: Arc<Resolved>, opts: Options, lsp_mode: bool) -> Runtime {
+        // However the server was started: no RuboCop unless RBCOP_FALLBACK=1.
+        fallback::editor_context();
         if lsp_mode {
             rbcop::helpers::lsp::start_serving();
         }
@@ -100,12 +116,70 @@ impl Runtime {
             raise_cop_error: true,
             errors: Vec::new(),
             warnings: Vec::new(),
+            opts,
+            rubocop: Fallback::Idle,
         }
     }
 
     /// Runtime#reset_project_index: a file changed on disk, so the next run rebuilds the index.
     pub fn reset_project_index(&mut self) {
         self.index_built = false;
+        match &mut self.rubocop {
+            Fallback::Running(server) => server.reset_index = true,
+            Fallback::Failed(_) => self.rubocop = Fallback::Idle,
+            Fallback::Idle | Fallback::Off => {}
+        }
+    }
+
+    /// Starts the RuboCop child, if there is one to run and it has not been started.
+    pub fn start_rubocop(&mut self) {
+        if let Fallback::Idle = self.rubocop {
+            self.rubocop = match fallback::rubocop() {
+                None => Fallback::Off,
+                Some(program) => match fallback::Server::start(&program, &self.opts, &self.cwd) {
+                    Ok(server) => Fallback::Running(Box::new(server)),
+                    Err(e) => self.fallback_failed(e),
+                },
+            };
+        }
+    }
+
+    /// `text` inspected (or corrected) by the RuboCop child: what its cops find. None when there is
+    /// no child to run or it failed. A failure ends no request: rbcop's own offenses still count. It
+    /// is named on stderr or, with `raise_cop_error` off, in `errors`.
+    fn foreign(&mut self, request: &fallback::Request) -> Option<fallback::Reply> {
+        self.start_rubocop();
+        match &mut self.rubocop {
+            Fallback::Idle | Fallback::Off => None,
+            Fallback::Failed(e) => {
+                if !self.raise_cop_error {
+                    self.errors.push(e.clone());
+                }
+                None
+            }
+            Fallback::Running(server) => match server.inspect(request) {
+                Ok(reply) => Some(reply),
+                Err(fallback::Failure::Request(e)) => {
+                    eprintln!("{e}");
+                    if !self.raise_cop_error {
+                        self.errors.push(e);
+                    }
+                    None
+                }
+                Err(fallback::Failure::Ended(e)) => {
+                    self.rubocop = self.fallback_failed(e.clone());
+                    if !self.raise_cop_error {
+                        self.errors.push(e);
+                    }
+                    None
+                }
+            },
+        }
+    }
+
+    fn fallback_failed(&self, e: String) -> Fallback {
+        eprintln!("{e}");
+        Fallback::Failed(e)
     }
 
     /// Runtime#offenses: `text` inspected as `path`, each offense an LSP diagnostic.
@@ -139,7 +213,7 @@ impl Runtime {
     fn run(&mut self, path: &str, text: String, mode: Option<Mode>, options: &CallOptions) -> Result<Run, Fail> {
         self.errors.clear();
         self.warnings.clear();
-        let abs = expand_path(std::path::Path::new(path), &self.cwd);
+        let abs = expand_path(Path::new(path), &self.cwd);
         let skipped = |text: String| Run {
             report: FileReport { offenses: Vec::new(), text, warnings: Vec::new(), abort: None, diffs: Vec::new() },
             corrected: None,
@@ -179,6 +253,32 @@ impl Runtime {
         let guide_only = badges.guide_only(&cfg);
         let selected = |cop: &str| !plugin_file && badges.badge_selected_in(cop, &cfg, guide_only);
         let display = relative_path(&abs, &self.cwd);
+        // As on the command line: RuboCop corrects first, and rbcop goes on from its result.
+        let names = fallback::native();
+        let unrunnable = plugin_file || self.store.requires_ruby_code() || {
+            let implemented = names.iter().copied().collect();
+            !fallback::unimplemented([&*cfg], &implemented, |cop, cfg| badges.badge_selected(cop, cfg)).is_empty()
+        };
+        let names = if plugin_file { Vec::new() } else { fallback::known(names, [&*cfg]) };
+        let request = fallback::Request {
+            path: &abs,
+            source: "",
+            only: &only,
+            except: &except,
+            implemented: &names,
+            autocorrect: None,
+            editing: options.editing,
+        };
+        let mut found = if unrunnable {
+            self.foreign(&fallback::Request { source: &text, autocorrect: mode, ..request })
+        } else {
+            None
+        };
+        let corrected_first = match &mut found {
+            Some(f) if mode.is_some() && f.source != text => Some(std::mem::take(&mut f.source)),
+            _ => None,
+        };
+        let text = corrected_first.clone().unwrap_or(text);
         rbcop::config::value::reset_run_budget();
         runner::take_literal_ranges();
         rbcop::helpers::lsp::EDITING.store(options.editing, Ordering::Relaxed);
@@ -203,7 +303,7 @@ impl Runtime {
         // Runner#errors has no summary here; drained so a long session's thread stays bounded.
         let _ = runner::take_errors();
         rbcop::autogen::take_file();
-        let (report, corrected, loop_error) =
+        let (mut report, corrected, loop_error) =
             linted.map_err(|_| format!("rbcop: internal error while inspecting {}", rbcop::config::ruby_path(&abs)))?;
         for w in &report.warnings {
             eprintln!("{w}");
@@ -213,7 +313,7 @@ impl Runtime {
             if let Some(e) = loop_error {
                 return Err(Fail::Other(format!("RuboCop::Runner::InfiniteCorrectionLoop {e}")));
             }
-            if errored {
+            if errored || found.as_ref().is_some_and(|f| !f.errors.is_empty()) {
                 return Err(Fail::Other(format!("RuboCop::ErrorWithAnalyzedFileLocation inspecting {display}")));
             }
         }
@@ -222,9 +322,23 @@ impl Runtime {
         if let Some(e) = &report.abort {
             return Err(Fail::Rubo(e.strip_prefix("Error: ").unwrap_or(e).to_string()));
         }
-        let looped = loop_error.is_some();
-        self.errors = errors.into_iter().chain(loop_error).collect();
+        let looped = loop_error.is_some() || found.as_ref().is_some_and(|f| f.looped);
+        let corrected = corrected.or(corrected_first);
+        // What is left after correcting is located in the final source; `--lsp` only wants that.
+        if mode.is_some() && found.is_some() {
+            found = if self.raise_cop_error {
+                None
+            } else {
+                self.foreign(&fallback::Request { source: &report.text, ..request })
+            };
+        }
+        self.errors.extend(errors.into_iter().chain(loop_error));
         self.warnings = warnings;
+        if let Some(f) = found {
+            report.offenses.extend(f.offenses);
+            self.errors.extend(f.errors);
+            self.warnings.extend(f.warnings);
+        }
         Ok(Run { report, corrected, literals, cfg, looped })
     }
 

@@ -1866,10 +1866,10 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         return Ok(status);
     }
     if cli.lsp {
-        return lsp::serve(store, pwd_config);
+        return lsp::serve(store, pwd_config, cli.opts.clone());
     }
     if cli.mcp {
-        return mcp::serve(store, pwd_config);
+        return mcp::serve(store, pwd_config, cli.opts.clone());
     }
     let parallel = parallel_by_default(&cli, &pwd_config)?;
     // AutoGenerateConfig runs after CLI#report_pending_cops.
@@ -2027,22 +2027,13 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     }
     // Deliberate difference: cops rbcop cannot run are named on stderr, or run by RuboCop. A cop
     // whose class a `require:`d local file defines or reopens is among them (#801).
-    let names: Vec<&'static str> = rbcop::plugin::cops()
-        .iter()
-        .map(|c| c.name)
-        .filter(|n| !rbcop::helpers::cop_registry::is_custom(n))
-        .chain(["Lint/Syntax"])
-        .collect();
+    let names = fallback::native();
     let implemented: std::collections::HashSet<&str> = names.iter().copied().collect();
     let mut seen = std::collections::HashSet::new();
     let configs: Vec<&Resolved> =
         jobs.iter().filter(|(_, c)| seen.insert(std::sync::Arc::as_ptr(c))).map(|(_, c)| &**c).collect();
     let skipped = fallback::unimplemented(configs.iter().copied(), &implemented, |cop, cfg| badge_selected(cop, cfg));
-    // RuboCop's --except rejects a native plugin's cops when that plugin is not loaded: pass only the
-    // cops some resolved config has an entry for (a plugin's entries come with its default.yml).
-    let known: std::collections::HashSet<&str> =
-        configs.iter().flat_map(|c| c.hash.0.iter().map(|(k, _)| k.as_str())).collect();
-    let names: Vec<&'static str> = names.into_iter().filter(|&n| n == "Lint/Syntax" || known.contains(n)).collect();
+    let names = fallback::known(names, configs.iter().copied());
     // Runner#cached_run?: `--cache true|false`, else `AllCops: UseCache`; never for --stdin. Under
     // --auto-gen-config (AutoGenerateConfig#use_temporary_cache: a cache root of its own, removed
     // afterwards) every file is inspected and nothing is kept.
