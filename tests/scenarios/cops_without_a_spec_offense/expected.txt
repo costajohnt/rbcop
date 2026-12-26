@@ -1,0 +1,11 @@
+lib/a.rb:11:3: W: Lint/UnusedPrivateMethod: Private method `unused` appears to be unused.
+lib/a.rb:1:9: C: [Correctable] Layout/SpaceInsideArrayPercentLiteral: Use only a single space inside array percent literal.
+lib/a.rb:2:12: C: [Correctable] Layout/SpaceInsidePercentLiteralDelimiters: Do not use spaces inside percent literal delimiters.
+lib/a.rb:2:8: C: [Correctable] Layout/SpaceInsidePercentLiteralDelimiters: Do not use spaces inside percent literal delimiters.
+lib/outside.rbi:1:1: C: Sorbet/ForbidRBIOutsideOfAllowedPaths: RBI file path should match one of: rbi/**, sorbet/rbi/**
+rbi/annotations/gem.rbi:1:1: C: Sorbet/ValidGemVersionAnnotations: Invalid gem version(s) detected: > not a version number
+sorbet/rbi/shims/some_module.rbi:2:3: C: [Correctable] Sorbet/ForbidExtendTSigHelpersInShims: Extending T::Sig or T::Helpers in a shim is unnecessary
+sorbet/rbi/shims/some_module.rbi:3:3: C: [Correctable] Sorbet/ForbidExtendTSigHelpersInShims: Extending T::Sig or T::Helpers in a shim is unnecessary
+sorbet/rbi/shims/some_module.rbi:6:1: C: [Correctable] Sorbet/SingleLineRbiClassModuleDefinitions: Empty class/module definitions in RBI files should be on a single line.
+spec/models/user.rb:1:1: C: RSpec/SpecFilePathSuffix: Spec path should end with `_spec.rb`.
+spec/models/user_spec.rb:2:16: C: [Correctable] FactoryBot/SyntaxMethods: Use `create` from `FactoryBot::Syntax::Methods`.

@@ -1,4 +1,4 @@
-==> .rubocop.yml 175 <==
+==> .rubocop.yml 211 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,6 +7,8 @@ AllCops:
   TargetRubyVersion: 2.7
 Layout/ParameterAlignment:
   EnforcedStyle: with_fixed_indentation
+Layout/IndentationWidth:
+  Width: 2
 
 ==> 000.rb 32 <==
 def method(a,

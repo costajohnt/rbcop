@@ -1,4 +1,4 @@
-==> .rubocop.yml 137 <==
+==> .rubocop.yml 217 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,7 +6,12 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 80
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
 ==> 000.rb 162 <==
           # invoke the normal migration method

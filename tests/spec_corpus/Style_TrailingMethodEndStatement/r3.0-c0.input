@@ -1,0 +1,17 @@
+==> .rubocop.yml 144 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.0
+Layout/IndentationWidth:
+  Width: 2
+
+==> 000.rb 14 <==
+def foo = bar
+
+==> 001.rb 24 <==
+def foo =
+          bar
+

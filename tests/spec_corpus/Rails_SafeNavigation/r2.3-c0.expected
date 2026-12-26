@@ -1,4 +1,46 @@
-==> offenses exit=0 0 <==
+==> offenses exit=1 1010 <==
+000/000.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+001/001.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+002/002.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+003/003.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+004/004.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+005/005.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+006/006.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+007/007.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+008/008.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+009/009.rb:1:1: C: [Correctable] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
 
-==> autocorrect exit=0 0 <==
+==> autocorrect exit=0 990 <==
+000/000.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+001/001.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+002/002.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+003/003.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+004/004.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+005/005.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+006/006.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+007/007.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+008/008.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
+009/009.rb:1:1: C: [Corrected] Rails/SafeNavigation: Use safe navigation (`&.`) instead of `try!`.
 
+==> corrected/000/000.rb 12 <==
+[1, 2]&.join
+==> corrected/001/001.rb 17 <==
+[1, 2]&.join(",")
+==> corrected/002/002.rb 33 <==
+[1, 2]&.map { |e| e.some_method }
+==> corrected/003/003.rb 67 <==
+[1, 2]&.each_with_object([]) do |e, acc|
+  acc << e.some_method
+end
+==> corrected/004/004.rb 18 <==
+[1, 2]&.something?
+==> corrected/005/005.rb 18 <==
+[1, 2]&.something!
+==> corrected/006/006.rb 17 <==
+[1, 2]&.something
+==> corrected/007/007.rb 16 <==
+[1, 2]&.[](:bar)
+==> corrected/008/008.rb 15 <==
+[1, 2]&.==(bar)
+==> corrected/009/009.rb 14 <==
+[1, 2]&.+(bar)

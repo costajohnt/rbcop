@@ -1,0 +1,14 @@
+==> .rubocop.yml 175 <==
+---
+plugins:
+- rubocop-rails
+AllCops:
+  MigratedSchemaVersion: '20240101010101'
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/20190101010101_add_column_to_table.rb 21 <==
+a.present? ? a : nil
+

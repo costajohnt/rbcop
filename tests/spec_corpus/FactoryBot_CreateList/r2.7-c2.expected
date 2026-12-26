@@ -1,4 +1,44 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 651 <==
+000/000_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer 3.times.map.
+002/002_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer 3.times.map.
+003/003_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer 3.times.map.
+004/004_spec.rb:1:13: C: [Correctable] FactoryBot/CreateList: Prefer 3.times.map.
+005/005_spec.rb:1:13: C: [Correctable] FactoryBot/CreateList: Prefer 3.times.map.
+007/007_spec.rb:1:12: C: [Correctable] FactoryBot/CreateList: Prefer 3.times.map.
+009/009_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer 2.times.map.
+010/010_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer 2.times.map.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 635 <==
+000/000_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer 3.times.map.
+002/002_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer 3.times.map.
+003/003_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer 3.times.map.
+004/004_spec.rb:1:13: C: [Corrected] FactoryBot/CreateList: Prefer 3.times.map.
+005/005_spec.rb:1:13: C: [Corrected] FactoryBot/CreateList: Prefer 3.times.map.
+007/007_spec.rb:1:12: C: [Corrected] FactoryBot/CreateList: Prefer 3.times.map.
+009/009_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer 2.times.map.
+010/010_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer 2.times.map.
+
+==> corrected/000/000_spec.rb 29 <==
+3.times.map { create :user }
+
+==> corrected/002/002_spec.rb 38 <==
+3.times.map { create(:user, :trait) }
+
+==> corrected/003/003_spec.rb 47 <==
+3.times.map { create :user, :trait, key: val }
+
+==> corrected/004/004_spec.rb 41 <==
+3.times.map { FactoryGirl.create :user }
+
+==> corrected/005/005_spec.rb 78 <==
+3.times.map { FactoryGirl.create(:user) { |user| user.points = rand(1000) } }
+
+==> corrected/007/007_spec.rb 40 <==
+3.times.map { FactoryBot.create :user }
+
+==> corrected/009/009_spec.rb 30 <==
+2.times.map { create(:user) }
+
+==> corrected/010/010_spec.rb 43 <==
+2.times.map { create(:user, point: rand) }
 

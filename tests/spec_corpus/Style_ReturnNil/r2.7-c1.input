@@ -1,0 +1,38 @@
+==> .rubocop.yml 198 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/ReturnNil:
+  EnforcedStyle: return_nil
+  SupportedStyles:
+  - return
+  - return_nil
+
+==> 000.rb 28 <==
+def foo
+  bar || return
+end
+
+==> 001.rb 37 <==
+def foo
+  x = bar ? return : baz
+end
+
+==> 002.rb 28 <==
+def foo
+  bar or return
+end
+
+==> 003.rb 21 <==
+def foo
+  return
+end
+
+==> 004.rb 14 <==
+return if foo
+
+==> 005.rb 8 <==
+return 2

@@ -1,4 +1,4 @@
-==> .rubocop.yml 178 <==
+==> .rubocop.yml 298 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,7 +6,11 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 3.1
 Layout/HashAlignment:
+  EnforcedHashRocketStyle: key
+  EnforcedColonStyle: key
   EnforcedLastArgumentHashStyle: always_inspect
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_first_argument
 
 ==> 000.rb 15 <==
 func(a:,

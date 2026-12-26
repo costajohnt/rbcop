@@ -1,4 +1,4 @@
-==> .rubocop.yml 164 <==
+==> .rubocop.yml 244 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,8 +6,13 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 80
   AllowCopDirectives: true
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
 ==> 000.rb 93 <==
 # rubocop:disable Metrics/SomeReallyLongMetricNameThatShouldBeMuchShorterAndNeedsANameChange

@@ -1,0 +1,13 @@
+==> offenses exit=1 125 <==
+000.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+
+==> autocorrect exit=0 123 <==
+000.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+
+==> corrected/000.rb 29 <==
+if true
+  retry
+else
+  7
+end
+

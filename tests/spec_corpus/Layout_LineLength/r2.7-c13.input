@@ -1,4 +1,4 @@
-==> .rubocop.yml 170 <==
+==> .rubocop.yml 250 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,8 +6,13 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 10
   AllowRBSInlineAnnotation: true
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
 ==> 000.rb 29 <==
 #: () -> String

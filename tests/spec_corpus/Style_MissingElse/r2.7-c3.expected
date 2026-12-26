@@ -1,0 +1,9 @@
+==> offenses exit=1 107 <==
+002.rb:1:1: C: [Correctable] Style/MissingElse: `if` condition requires an `else`-clause with `nil` in it.
+
+==> autocorrect exit=0 105 <==
+002.rb:1:1: C: [Corrected] Style/MissingElse: `if` condition requires an `else`-clause with `nil` in it.
+
+==> corrected/002.rb 26 <==
+if a; foo; else; nil; end
+

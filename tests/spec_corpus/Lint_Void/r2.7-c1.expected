@@ -1,0 +1,38 @@
+==> offenses exit=1 506 <==
+000.rb:1:1: W: [Correctable] Lint/Void: Method `#collect` used in void context. Did you mean `#each`?
+001.rb:1:1: W: [Correctable] Lint/Void: Method `#map` used in void context. Did you mean `#each`?
+002.rb:1:1: W: [Correctable] Lint/Void: Method `#sort` used in void context. Did you mean `#sort!`?
+003.rb:1:1: W: [Correctable] Lint/Void: Method `#flatten` used in void context. Did you mean `#flatten!`?
+004.rb:1:1: W: [Correctable] Lint/Void: Method `#sort` used in void context. Did you mean `#sort!`?
+
+==> autocorrect exit=0 496 <==
+000.rb:1:1: W: [Corrected] Lint/Void: Method `#collect` used in void context. Did you mean `#each`?
+001.rb:1:1: W: [Corrected] Lint/Void: Method `#map` used in void context. Did you mean `#each`?
+002.rb:1:1: W: [Corrected] Lint/Void: Method `#sort` used in void context. Did you mean `#sort!`?
+003.rb:1:1: W: [Corrected] Lint/Void: Method `#flatten` used in void context. Did you mean `#flatten!`?
+004.rb:1:1: W: [Corrected] Lint/Void: Method `#sort` used in void context. Did you mean `#sort!`?
+
+==> corrected/000.rb 40 <==
+[1,2,3].each do |n|
+  n.to_s
+end
+"done"
+
+==> corrected/001.rb 37 <==
+[1,2,3].each do
+  _1.to_s
+end
+"done"
+
+==> corrected/002.rb 15 <==
+x.sort!
+top(x)
+
+==> corrected/003.rb 23 <==
+x.sort.flatten!
+top(x)
+
+==> corrected/004.rb 16 <==
+x&.sort!
+top(x)
+

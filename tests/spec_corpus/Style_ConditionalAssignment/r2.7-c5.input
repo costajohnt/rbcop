@@ -1,0 +1,290 @@
+==> .rubocop.yml 445 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/ConditionalAssignment:
+  Enabled: true
+  SingleLineConditionsOnly: false
+  IncludeTernaryExpressions: true
+  EnforcedStyle: assign_to_condition
+  SupportedStyles:
+  - assign_to_condition
+  - assign_inside_condition
+Layout/EndAlignment:
+  EnforcedStyleAlignWith: keyword
+  Enabled: true
+Layout/LineLength:
+  Max: 80
+  Enabled: true
+
+==> 000.rb 64 <==
+if foo
+  method_call
+  bar = 1
+else
+  method_call
+  bar = 2
+end
+
+==> 001.rb 101 <==
+if foo
+  method_call
+  bar = 1
+elsif foobar
+  method_call
+  bar = 2
+else
+  method_call
+  bar = 3
+end
+
+==> 002.rb 56 <==
+if baz
+  foo = 1
+  bar = 1
+else
+  foo = 2
+  bar = 2
+end
+
+==> 003.rb 89 <==
+if baz
+  foo = 1
+  bar = 1
+elsif foobar
+  foo = 2
+  bar = 2
+else
+  foo = 3
+  bar = 3
+end
+
+==> 004.rb 122 <==
+if baz
+  foo = 1
+  bar = 1
+elsif foobar
+  foo = 2
+  bar = 2
+elsif barfoo
+  foo = 3
+  bar = 3
+else
+  foo = 4
+  bar = 4
+end
+
+==> 005.rb 89 <==
+if baz
+  bar = 1
+  foo = 1
+elsif foobar
+  foo = 2
+  bar = 2
+else
+  foo = 3
+  bar = 3
+end
+
+==> 006.rb 60 <==
+unless baz
+  foo = 1
+  bar = 1
+else
+  foo = 2
+  bar = 2
+end
+
+==> 007.rb 70 <==
+case foo
+when foobar
+  foo = 1
+  bar = 1
+else
+  foo = 3
+  bar = 3
+end
+
+==> 008.rb 102 <==
+case foo
+when foobar
+  foo = 1
+  bar = 1
+when foobaz
+  foo = 2
+  bar = 2
+else
+  foo = 3
+  bar = 3
+end
+
+==> 009.rb 107 <==
+if foo
+  bar = 1
+elsif foobar
+  method_call
+  bar = 2
+elsif baz
+  bar = 3
+else
+  method_call
+  bar = 4
+end
+
+==> 010.rb 68 <==
+unless foo
+  method_call
+  bar = 1
+else
+  method_call
+  bar = 2
+end
+
+==> 011.rb 78 <==
+case foo
+when foobar
+  method_call
+  bar = 1
+else
+  method_call
+  bar = 2
+end
+
+==> 012.rb 98 <==
+if foo
+  baz = 1
+  bar = 1
+elsif foobar
+  method_call
+  bar = 2
+else
+  other_method
+  bar = 3
+end
+
+==> 013.rb 98 <==
+if foo
+  method_call
+  bar = 1
+elsif foobar
+  baz = 2
+  bar = 2
+else
+  other_method
+  bar = 3
+end
+
+==> 014.rb 98 <==
+if foo
+  method_call
+  bar = 1
+elsif foobar
+  other_method
+  bar = 2
+else
+  baz = 3
+  bar = 3
+end
+
+==> 015.rb 70 <==
+if foo
+  bar << 1
+  bar << 2
+else
+  bar << 3
+  bar << 4 if foobar
+end
+
+==> 016.rb 70 <==
+if foo
+  bar << 1
+  bar << 2
+else
+  bar << 3 if foobar
+  bar << 4
+end
+
+==> 017.rb 56 <==
+if foo
+  baz = 1
+  bar = 1
+else
+  baz = 3
+  bar = 3
+end
+
+==> 018.rb 89 <==
+if foo
+  baz = 1
+  bar = 1
+elsif foobar
+  baz = 2
+  bar = 2
+else
+  baz = 3
+  bar = 3
+end
+
+==> 019.rb 122 <==
+if foo
+  baz = 1
+  bar = 1
+elsif foobar
+  baz = 2
+  bar = 2
+elsif foobaz
+  baz = 3
+  bar = 3
+else
+  baz = 4
+  bar = 4
+end
+
+==> 020.rb 70 <==
+case foo
+when foobar
+  baz = 1
+  bar = 1
+else
+  baz = 2
+  bar = 2
+end
+
+==> 021.rb 102 <==
+case foo
+when foobar
+  baz = 1
+  bar = 1
+when foobaz
+  baz = 2
+  bar = 2
+else
+  baz = 3
+  bar = 3
+end
+
+==> 022.rb 60 <==
+unless foo
+  baz = 1
+  bar = 1
+else
+  baz = 2
+  bar = 2
+end
+
+==> 023.rb 103 <==
+unless foo
+  if foobar
+    baz = 1
+  elsif qux
+    baz = 2
+  else
+    baz = 3
+  end
+else
+  baz = 4
+end
+

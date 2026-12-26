@@ -1,0 +1,25 @@
+==> .rubocop.yml 174 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Lint/UselessAccessModifier:
+  MethodCreatingMethods:
+  - delegate
+
+==> 000.rb 57 <==
+class SomeClass
+  private
+
+  delegate :foo, to: :bar
+end
+
+==> 001.rb 57 <==
+class SomeClass
+  delegate :foo, to: :bar
+
+  private
+end
+

@@ -1,0 +1,9 @@
+==> offenses exit=1 76 <==
+000.rb:1:3: C: [Correctable] Style/CollectionQuerying: Use `many?` instead.
+
+==> autocorrect exit=0 74 <==
+000.rb:1:3: C: [Corrected] Style/CollectionQuerying: Use `many?` instead.
+
+==> corrected/000.rb 16 <==
+x.many?(&:foo?)
+

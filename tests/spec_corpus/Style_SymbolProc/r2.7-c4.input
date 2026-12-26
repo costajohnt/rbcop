@@ -1,4 +1,4 @@
-==> .rubocop.yml 161 <==
+==> .rubocop.yml 158 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,11 +6,8 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Style/SymbolProc:
-  AllowMethodsWithArguments: false
+  AllowedPatterns:
+  - respond_
 
-==> 000.rb 38 <==
-do_something(one, two) { |x| x.test }
-
-==> 001.rb 31 <==
-super(one, two) { |x| x.test }
-
+==> 000.rb 34 <==
+respond_to { |format| format.xml }

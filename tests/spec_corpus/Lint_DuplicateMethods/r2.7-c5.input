@@ -1,0 +1,65 @@
+==> .rubocop.yml 148 <==
+---
+AllCops:
+  ActiveSupportExtensionsEnabled: false
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/example.rb 86 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 001/example.rb 87 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 002/example.rb 95 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 003/example.rb 96 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 004/example.rb 94 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 005/example.rb 91 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 006/example.rb 92 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+

@@ -1,0 +1,439 @@
+==> offenses exit=1 5996 <==
+000.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+002.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+004.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `unless` over single-line `unless/then/else/end` constructs.
+005.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+005.rb:1:23: C: Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+008.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+009.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+010.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+011.rb:1:7: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+012.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+013.rb:1:7: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+014.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+015.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+016.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+017.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+018.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+019.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+020.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+021.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+022.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+023.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+024.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+025.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+026.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+027.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+028.rb:1:5: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+029.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+030.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+031.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+032.rb:1:6: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+033.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+034.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+035.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+036.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+037.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+038.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+039.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+040.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+041.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+042.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+043.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+044.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+045.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+046.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+047.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+048.rb:1:14: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+049.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+050.rb:1:1: C: [Correctable] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+
+==> autocorrect exit=0 5913 <==
+000.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+002.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+004.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `unless` over single-line `unless/then/else/end` constructs.
+005.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+005.rb:4:3: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+008.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+009.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+010.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+011.rb:1:7: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+012.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+013.rb:1:7: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+014.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+015.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+016.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+017.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+018.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+019.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+020.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+021.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+022.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+023.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+024.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+025.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+026.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+027.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+028.rb:1:5: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+029.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+030.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+031.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+032.rb:1:6: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+033.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+034.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+035.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+036.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+037.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+038.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+039.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+040.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+041.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+042.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+043.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+044.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+045.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+046.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+047.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+048.rb:1:14: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+049.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+050.rb:1:1: C: [Corrected] Style/OneLineConditional: Favor multi-line `if` over single-line `if/then/else/end` constructs.
+
+==> corrected/000.rb 30 <==
+if cond
+  run
+else
+  dont
+end
+
+==> corrected/002.rb 30 <==
+if cond
+  nil
+else
+  dont
+end
+
+==> corrected/004.rb 34 <==
+unless cond
+  run
+else
+  dont
+end
+
+==> corrected/005.rb 63 <==
+if cond
+  foo
+else
+  if cond2
+    bar
+  else
+    baz
+  end
+end
+
+==> corrected/008.rb 50 <==
+a | if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/009.rb 50 <==
+a ^ if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/010.rb 50 <==
+a & if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/011.rb 60 <==
+a <=> if cond
+        run
+      else
+        dont
+      end
+
+==> corrected/012.rb 55 <==
+a == if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/013.rb 60 <==
+a === if cond
+        run
+      else
+        dont
+      end
+
+==> corrected/014.rb 55 <==
+a =~ if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/015.rb 50 <==
+a > if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/016.rb 55 <==
+a >= if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/017.rb 50 <==
+a < if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/018.rb 55 <==
+a <= if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/019.rb 55 <==
+a << if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/020.rb 55 <==
+a >> if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/021.rb 50 <==
+a + if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/022.rb 50 <==
+a - if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/023.rb 50 <==
+a * if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/024.rb 50 <==
+a / if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/025.rb 50 <==
+a % if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/026.rb 55 <==
+a ** if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/027.rb 50 <==
+a ~ if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/028.rb 50 <==
+a ! if cond
+      run
+    else
+      dont
+    end
+
+==> corrected/029.rb 55 <==
+a != if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/030.rb 55 <==
+a !~ if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/031.rb 55 <==
+a && if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/032.rb 55 <==
+a || if cond
+       run
+     else
+       dont
+     end
+
+==> corrected/033.rb 37 <==
+if puts 1
+  puts 1
+else
+  puts 1
+end
+
+==> corrected/034.rb 52 <==
+if defined? :A
+  defined? :A
+else
+  defined? :A
+end
+
+==> corrected/035.rb 40 <==
+if yield a
+  yield a
+else
+  yield a
+end
+
+==> corrected/036.rb 40 <==
+if super b
+  super b
+else
+  super b
+end
+
+==> corrected/037.rb 34 <==
+if not a
+  not a
+else
+  not a
+end
+
+==> corrected/038.rb 40 <==
+if a and b
+  a and b
+else
+  a and b
+end
+
+==> corrected/039.rb 37 <==
+if a or b
+  a or b
+else
+  a or b
+end
+
+==> corrected/040.rb 34 <==
+if a = b
+  a = b
+else
+  a = b
+end
+
+==> corrected/041.rb 46 <==
+if a ? b : c
+  a ? b : c
+else
+  a ? b : c
+end
+
+==> corrected/042.rb 41 <==
+if check 1
+  run 2
+else
+  dont_run 3
+end
+
+==> corrected/043.rb 38 <==
+if a(0)
+  puts(1)
+else
+  yield(2)
+end
+
+==> corrected/044.rb 34 <==
+if 0 + 0
+  1 + 1
+else
+  2 + 2
+end
+
+==> corrected/045.rb 29 <==
+if true
+  break
+else
+  7
+end
+
+==> corrected/046.rb 28 <==
+if true
+  self
+else
+  7
+end
+
+==> corrected/047.rb 29 <==
+if true
+  raise
+else
+  7
+end
+
+==> corrected/048.rb 133 <==
+map { |line| if line.match(/^ *#/) || line.strip.empty?
+               next
+             else
+               line
+             end }
+
+==> corrected/049.rb 51 <==
+if cond1
+  run
+elsif cond2
+  maybe
+else
+  dont
+end
+
+==> corrected/050.rb 73 <==
+if cond1
+  run
+elsif cond2
+  maybe
+elsif cond3
+  perhaps
+else
+  dont
+end
+

@@ -1,0 +1,14 @@
+==> .rubocop.yml 161 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Lint/Void:
+  CheckForMethodsWithNoSideEffects: false
+
+==> 000.rb 14 <==
+x.sort
+top(x)
+

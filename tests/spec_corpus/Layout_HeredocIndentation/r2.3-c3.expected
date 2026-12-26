@@ -1,0 +1,148 @@
+==> offenses exit=1 2096 <==
+000.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+001.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+002.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+003.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+004.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+005.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+006.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+007.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+008.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+009.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+010.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+011.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+012.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+013.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+014.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+015.rb:3:1: C: [Correctable] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+
+==> autocorrect exit=0 2064 <==
+000.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+001.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+002.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+003.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+004.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+005.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+006.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+007.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+008.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+009.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+010.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+011.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+012.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+013.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+014.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+015.rb:3:1: C: [Corrected] Layout/HeredocIndentation: Use 2 spaces for indentation in a heredoc by using `<<~` instead of `<<-`.
+
+==> corrected/000.rb 102 <==
+          def foo
+            <<~RUBY2.squish
+              something
+            RUBY2
+          end
+
+==> corrected/001.rb 102 <==
+          def foo
+            <<~RUBY2.squish
+              something
+            RUBY2
+          end
+
+==> corrected/002.rb 102 <==
+          def foo
+            <<~RUBY2.squish
+              something
+            RUBY2
+          end
+
+==> corrected/003.rb 103 <==
+          def foo
+            <<~RUBY2.squish!
+              something
+            RUBY2
+          end
+
+==> corrected/004.rb 104 <==
+          def foo
+            <<~'RUBY2'.squish
+              something
+            RUBY2
+          end
+
+==> corrected/005.rb 104 <==
+          def foo
+            <<~'RUBY2'.squish
+              something
+            RUBY2
+          end
+
+==> corrected/006.rb 104 <==
+          def foo
+            <<~'RUBY2'.squish
+              something
+            RUBY2
+          end
+
+==> corrected/007.rb 105 <==
+          def foo
+            <<~'RUBY2'.squish!
+              something
+            RUBY2
+          end
+
+==> corrected/008.rb 104 <==
+          def foo
+            <<~"RUBY2".squish
+              something
+            RUBY2
+          end
+
+==> corrected/009.rb 104 <==
+          def foo
+            <<~"RUBY2".squish
+              something
+            RUBY2
+          end
+
+==> corrected/010.rb 104 <==
+          def foo
+            <<~"RUBY2".squish
+              something
+            RUBY2
+          end
+
+==> corrected/011.rb 105 <==
+          def foo
+            <<~"RUBY2".squish!
+              something
+            RUBY2
+          end
+
+==> corrected/012.rb 104 <==
+          def foo
+            <<~`RUBY2`.squish
+              something
+            RUBY2
+          end
+
+==> corrected/013.rb 104 <==
+          def foo
+            <<~`RUBY2`.squish
+              something
+            RUBY2
+          end
+
+==> corrected/014.rb 104 <==
+          def foo
+            <<~`RUBY2`.squish
+              something
+            RUBY2
+          end
+
+==> corrected/015.rb 105 <==
+          def foo
+            <<~`RUBY2`.squish!
+              something
+            RUBY2
+          end
+

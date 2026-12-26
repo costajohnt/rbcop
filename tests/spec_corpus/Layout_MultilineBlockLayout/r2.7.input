@@ -152,17 +152,11 @@ def f
   end
 end
 
-==> 026.rb 39 <==
-test do
-|(x, y)|
-  play_with(x, y)
-end
-
-==> 027.rb 12 <==
+==> 026.rb 12 <==
 test { _1
 }
 
-==> 028.rb 15 <==
+==> 027.rb 15 <==
 test do _1
 end
 

@@ -10,6 +10,14 @@ Lint_PercentSymbolArray/r2.7/010.rb
 Lint_PercentSymbolArray/r2.7/011.rb
 #
 # Layout/LineLength `SplitStrings: true` break points are not modelled (docs/known-gaps.md).
-Layout_LineLength/r2.7-c16
+Layout_LineLength/r2.7-c18
 #
 # rbcop bugs found by this corpus, filed as issues:
+#
+# RuboCop rejects the config (`AllowRBS` is an obsolete option), so there is nothing to compare.
+Sorbet_EnforceSignatures/r2.7-c5
+# Style/PreferredHashMethods has no style `long`.
+Performance_InefficientHashSearch/r2.7-c2
+Performance_InefficientHashSearch/r2.7-c3
+# `AutoCorrect: 'true'` is not a value RuboCop accepts.
+Rails_TimeZone/r2.7-c1

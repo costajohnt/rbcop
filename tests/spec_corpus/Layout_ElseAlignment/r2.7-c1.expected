@@ -1,0 +1,42 @@
+==> offenses exit=1 303 <==
+000.rb:3:1: C: [Correctable] Layout/ElseAlignment: Align `else` with `if`.
+001.rb:3:1: C: [Correctable] Layout/ElseAlignment: Align `elsif` with `if`.
+002.rb:4:1: C: [Correctable] Layout/ElseAlignment: Align `else` with `when`.
+003.rb:4:1: C: [Correctable] Layout/ElseAlignment: Align `else` with `in`.
+
+==> autocorrect exit=0 295 <==
+000.rb:3:1: C: [Corrected] Layout/ElseAlignment: Align `else` with `if`.
+001.rb:3:1: C: [Corrected] Layout/ElseAlignment: Align `elsif` with `if`.
+002.rb:4:1: C: [Corrected] Layout/ElseAlignment: Align `else` with `when`.
+003.rb:4:1: C: [Corrected] Layout/ElseAlignment: Align `else` with `in`.
+
+==> corrected/000.rb 36 <==
+var = if a
+  0
+      else b
+  1
+end
+
+==> corrected/001.rb 37 <==
+var = if a
+  0
+      elsif b
+  1
+end
+
+==> corrected/002.rb 63 <==
+var = case condition
+      when a
+        0
+      else
+  1
+end
+
+==> corrected/003.rb 56 <==
+var = case expr
+      in a
+        0
+      else
+  1
+end
+

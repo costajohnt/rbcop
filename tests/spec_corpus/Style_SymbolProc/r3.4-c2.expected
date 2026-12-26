@@ -1,0 +1,29 @@
+==> offenses exit=1 526 <==
+000.rb:1:1: C: [Correctable] Style/SymbolProc: Use `lambda(&:method)` instead of `-> { _1.method }`.
+001.rb:1:1: C: [Correctable] Style/SymbolProc: Use `lambda(&:method)` instead of `-> { it.method }`.
+002.rb:1:6: C: [Correctable] Style/SymbolProc: Pass `&:method` as an argument to `proc` instead of a block.
+004.rb:1:10: C: [Correctable] Style/SymbolProc: Pass `&:method` as an argument to `new` instead of a block.
+005.rb:1:12: C: [Correctable] Style/SymbolProc: Pass `&:method` as an argument to `new` instead of a block.
+
+==> autocorrect exit=0 516 <==
+000.rb:1:1: C: [Corrected] Style/SymbolProc: Use `lambda(&:method)` instead of `-> { _1.method }`.
+001.rb:1:1: C: [Corrected] Style/SymbolProc: Use `lambda(&:method)` instead of `-> { it.method }`.
+002.rb:1:6: C: [Corrected] Style/SymbolProc: Pass `&:method` as an argument to `proc` instead of a block.
+004.rb:1:10: C: [Corrected] Style/SymbolProc: Pass `&:method` as an argument to `new` instead of a block.
+005.rb:1:12: C: [Corrected] Style/SymbolProc: Pass `&:method` as an argument to `new` instead of a block.
+
+==> corrected/000.rb 17 <==
+lambda(&:method)
+
+==> corrected/001.rb 17 <==
+lambda(&:method)
+
+==> corrected/002.rb 15 <==
+proc(&:method)
+
+==> corrected/004.rb 19 <==
+Proc.new(&:method)
+
+==> corrected/005.rb 21 <==
+::Proc.new(&:method)
+

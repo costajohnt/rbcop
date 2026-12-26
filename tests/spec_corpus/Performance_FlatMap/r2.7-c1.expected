@@ -1,0 +1,168 @@
+==> offenses exit=1 3532 <==
+000/000.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+001/001.rb:1:15: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+002/002.rb:2:4: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+003/003.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+004/004.rb:1:15: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+005/005.rb:2:4: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+006/006.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+009/009.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+010/010.rb:1:15: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+011/011.rb:2:4: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+012/012.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+013/013.rb:1:15: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+014/014.rb:2:4: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+015/015.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+018/018.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+019/019.rb:1:15: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+020/020.rb:2:4: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+021/021.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+022/022.rb:1:15: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+023/023.rb:2:4: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+024/024.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+027/027.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+028/028.rb:1:15: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+029/029.rb:2:4: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+030/030.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+031/031.rb:1:15: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+032/032.rb:2:4: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+033/033.rb:1:14: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+036/036.rb:1:14: C: Performance/FlatMap: Use `flat_map` instead of `map...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.
+037/037.rb:1:14: C: Performance/FlatMap: Use `flat_map` instead of `collect...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.
+038/038.rb:1:14: C: Performance/FlatMap: Use `flat_map` instead of `map...flatten!`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.
+039/039.rb:1:14: C: Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.
+
+==> autocorrect exit=1 3476 <==
+000/000.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+001/001.rb:1:15: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+002/002.rb:2:4: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+003/003.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+004/004.rb:1:15: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+005/005.rb:2:4: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+006/006.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+009/009.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+010/010.rb:1:15: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+011/011.rb:2:4: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+012/012.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+013/013.rb:1:15: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+014/014.rb:2:4: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+015/015.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `map...flatten!`.
+018/018.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+019/019.rb:1:15: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+020/020.rb:2:4: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+021/021.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+022/022.rb:1:15: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+023/023.rb:2:4: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+024/024.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten`.
+027/027.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+028/028.rb:1:15: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+029/029.rb:2:4: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+030/030.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+031/031.rb:1:15: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+032/032.rb:2:4: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+033/033.rb:1:14: C: [Corrected] Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`.
+036/036.rb:1:14: C: Performance/FlatMap: Use `flat_map` instead of `map...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.
+037/037.rb:1:14: C: Performance/FlatMap: Use `flat_map` instead of `collect...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.
+038/038.rb:1:14: C: Performance/FlatMap: Use `flat_map` instead of `map...flatten!`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.
+039/039.rb:1:14: C: Performance/FlatMap: Use `flat_map` instead of `collect...flatten!`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.
+
+==> corrected/000/000.rb 37 <==
+[1, 2, 3, 4].flat_map { |e| [e, e] }
+
+==> corrected/001/001.rb 38 <==
+[1, 2, 3, 4]&.flat_map { |e| [e, e] }
+
+==> corrected/002/002.rb 48 <==
+[1, 2, 3, 4]
+  .flat_map { |e| [e, e] }
+  .size
+
+==> corrected/003/003.rb 29 <==
+[1, 2, 3, 4].flat_map(&:foo)
+
+==> corrected/004/004.rb 30 <==
+[1, 2, 3, 4]&.flat_map(&:foo)
+
+==> corrected/005/005.rb 40 <==
+[1, 2, 3, 4]
+  .flat_map(&:foo)
+  .size
+
+==> corrected/006/006.rb 28 <==
+[1, 2, 3, 4].flat_map(&foo)
+
+==> corrected/009/009.rb 37 <==
+[1, 2, 3, 4].flat_map { |e| [e, e] }
+
+==> corrected/010/010.rb 38 <==
+[1, 2, 3, 4]&.flat_map { |e| [e, e] }
+
+==> corrected/011/011.rb 48 <==
+[1, 2, 3, 4]
+  .flat_map { |e| [e, e] }
+  .size
+
+==> corrected/012/012.rb 29 <==
+[1, 2, 3, 4].flat_map(&:foo)
+
+==> corrected/013/013.rb 30 <==
+[1, 2, 3, 4]&.flat_map(&:foo)
+
+==> corrected/014/014.rb 40 <==
+[1, 2, 3, 4]
+  .flat_map(&:foo)
+  .size
+
+==> corrected/015/015.rb 28 <==
+[1, 2, 3, 4].flat_map(&foo)
+
+==> corrected/018/018.rb 37 <==
+[1, 2, 3, 4].flat_map { |e| [e, e] }
+
+==> corrected/019/019.rb 38 <==
+[1, 2, 3, 4]&.flat_map { |e| [e, e] }
+
+==> corrected/020/020.rb 48 <==
+[1, 2, 3, 4]
+  .flat_map { |e| [e, e] }
+  .size
+
+==> corrected/021/021.rb 29 <==
+[1, 2, 3, 4].flat_map(&:foo)
+
+==> corrected/022/022.rb 30 <==
+[1, 2, 3, 4]&.flat_map(&:foo)
+
+==> corrected/023/023.rb 40 <==
+[1, 2, 3, 4]
+  .flat_map(&:foo)
+  .size
+
+==> corrected/024/024.rb 28 <==
+[1, 2, 3, 4].flat_map(&foo)
+
+==> corrected/027/027.rb 37 <==
+[1, 2, 3, 4].flat_map { |e| [e, e] }
+
+==> corrected/028/028.rb 38 <==
+[1, 2, 3, 4]&.flat_map { |e| [e, e] }
+
+==> corrected/029/029.rb 48 <==
+[1, 2, 3, 4]
+  .flat_map { |e| [e, e] }
+  .size
+
+==> corrected/030/030.rb 29 <==
+[1, 2, 3, 4].flat_map(&:foo)
+
+==> corrected/031/031.rb 30 <==
+[1, 2, 3, 4]&.flat_map(&:foo)
+
+==> corrected/032/032.rb 40 <==
+[1, 2, 3, 4]
+  .flat_map(&:foo)
+  .size
+
+==> corrected/033/033.rb 28 <==
+[1, 2, 3, 4].flat_map(&foo)
+

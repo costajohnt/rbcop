@@ -1,0 +1,32 @@
+==> offenses exit=1 1798 <==
+000/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 000/example.rb:2 and 000/example.rb:5.
+001/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 001/example.rb:2 and 001/example.rb:5.
+002/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 002/example.rb:2 and 002/example.rb:5.
+003/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 003/example.rb:2 and 003/example.rb:5.
+004/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 004/example.rb:2 and 004/example.rb:5.
+005/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 005/example.rb:2 and 005/example.rb:5.
+006/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 006/example.rb:2 and 006/example.rb:5.
+007/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 007/example.rb:2 and 007/example.rb:5.
+008/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 008/example.rb:2 and 008/example.rb:5.
+009/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 009/example.rb:2 and 009/example.rb:5.
+010/example.rb:5:3: W: Lint/DuplicateMethods: Method `Object#some_method` is defined at both 010/example.rb:2 and 010/example.rb:5.
+011/example.rb:5:3: W: Lint/DuplicateMethods: Method `Object#some_method` is defined at both 011/example.rb:2 and 011/example.rb:5.
+012/example.rb:5:3: W: Lint/DuplicateMethods: Method `Object#some_method` is defined at both 012/example.rb:2 and 012/example.rb:5.
+013/example.rb:5:3: W: Lint/DuplicateMethods: Method `Object#some_method` is defined at both 013/example.rb:2 and 013/example.rb:5.
+
+==> autocorrect exit=1 1798 <==
+000/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 000/example.rb:2 and 000/example.rb:5.
+001/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 001/example.rb:2 and 001/example.rb:5.
+002/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 002/example.rb:2 and 002/example.rb:5.
+003/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 003/example.rb:2 and 003/example.rb:5.
+004/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 004/example.rb:2 and 004/example.rb:5.
+005/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 005/example.rb:2 and 005/example.rb:5.
+006/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 006/example.rb:2 and 006/example.rb:5.
+007/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 007/example.rb:2 and 007/example.rb:5.
+008/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 008/example.rb:2 and 008/example.rb:5.
+009/example.rb:5:3: W: Lint/DuplicateMethods: Method `A#some_method` is defined at both 009/example.rb:2 and 009/example.rb:5.
+010/example.rb:5:3: W: Lint/DuplicateMethods: Method `Object#some_method` is defined at both 010/example.rb:2 and 010/example.rb:5.
+011/example.rb:5:3: W: Lint/DuplicateMethods: Method `Object#some_method` is defined at both 011/example.rb:2 and 011/example.rb:5.
+012/example.rb:5:3: W: Lint/DuplicateMethods: Method `Object#some_method` is defined at both 012/example.rb:2 and 012/example.rb:5.
+013/example.rb:5:3: W: Lint/DuplicateMethods: Method `Object#some_method` is defined at both 013/example.rb:2 and 013/example.rb:5.
+

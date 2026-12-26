@@ -1,4 +1,4 @@
-==> .rubocop.yml 247 <==
+==> .rubocop.yml 250 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,52 +6,128 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/HashAlignment:
-  EnforcedHashRocketStyle: separator
-  EnforcedColonStyle: separator
-  EnforcedLastArgumentHashStyle: always_inspect
+  EnforcedHashRocketStyle: key
+  EnforcedColonStyle: key
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_first_argument
 
-==> 000.rb 34 <==
-f("aaaa" =>
-     foo,
-  "b" => 2)
+==> 000.rb 70 <==
+hash1 = {
+  a: 0,
+   bb: 1
+}
+hash2 = {
+  'ccc' => 2,
+ 'dddd'  =>  2
+}
 
-==> 001.rb 26 <==
-f(aaaa:
-     foo,
-  b: 2)
+==> 001.rb 36 <==
+hash = { a: 1, b: 2,
+        c: 3 }
 
-==> 002.rb 29 <==
-f("aaaa" => foo,
-  "b" => 2)
+==> 002.rb 99 <==
+hash1 = {
+  aa: 0,
+  b: 1,
+}
+hash2 = {
+  :a => 0,
+  :bb => 1
+}
+hash3 = {
+  'a' => 0,
+  'bb' => 1
+}
 
-==> 003.rb 72 <==
-f(
-  'short'                   => a,
-  'considerably_longer_key' => b
+==> 003.rb 70 <==
+hash1 = {
+  a:   0,
+  bb:1,
+}
+hash2 = {
+  'ccc'=> 2,
+  'dddd' =>  3
+}
+
+==> 004.rb 38 <==
+hash = {
+    'a' => 0,
+  'bbb' => 1
+}
+
+==> 005.rb 38 <==
+hash = {
+  'a'   => 0,
+  'bbb' => 1
+}
+
+==> 006.rb 43 <==
+hash = {
+  'a' =>  (
+    ),
+  'bbb' => 1
+}
+
+==> 007.rb 40 <==
+hash = {
+  'a' =>
+    0,
+  'bbb' => 1
+}
+
+==> 008.rb 19 <==
+func(a: 0,
+  b: 1)
+
+==> 009.rb 22 <==
+func(a: 0,
+   bbb: 1)
+
+==> 010.rb 22 <==
+func(a: 0,
+     b: 1)
+
+==> 011.rb 6 <==
+h = {}
+==> 012.rb 174 <==
+hash1 = { a: 0,
+     bb: 1,
+           ccc: 2 }
+hash2 = { :a   => 0,
+  :bb  => 1,
+            :ccc  =>2 }
+hash3 = { 'a'   =>   0,
+               'bb'  => 1,
+    'ccc'  =>2 }
+
+==> 013.rb 41 <==
+Hash(foo: 'bar',
+       **extra_params
 )
 
-==> 004.rb 46 <==
-f(
-  short: a,
-  considerably_longer_key: b
-)
+==> 014.rb 37 <==
+{foo: 'bar',
+       **extra_params
+}
 
-==> 005.rb 106 <==
-f(
-  'short'                   => a,
-  'tiny'                    => b,
-  'considerably_longer_key' => c
-)
+==> 015.rb 17 <==
+func(a: 0, bb: 1)
+==> 016.rb 40 <==
+func(a: 1, bb: 2,
+     ccc: 3, dddd: 4)
 
-==> 006.rb 30 <==
-f(
-  'a' =>  1,
-  'bb' => 2
-)
+==> 017.rb 146 <==
+render :json => {:a => messages,
+                 :b => :json}, :status => 404
+def example
+  a(
+    b: :c,
+    d: e(
+      f: g
+    ), h: :i)
+end
 
-==> 007.rb 22 <==
-f(
-  a:  1,
-  bb: 2
-)
-
+==> 018.rb 5 <==
+super
+==> 019.rb 5 <==
+yield

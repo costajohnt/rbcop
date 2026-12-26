@@ -1,0 +1,29 @@
+==> offenses exit=1 480 <==
+000.rb:1:1: C: [Correctable] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+000.rb:4:1: C: [Correctable] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+001.rb:1:1: C: [Correctable] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+001.rb:4:1: C: [Correctable] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+006.rb:1:1: C: [Correctable] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+
+==> autocorrect exit=0 470 <==
+000.rb:1:1: C: [Corrected] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+000.rb:4:1: C: [Corrected] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+001.rb:1:1: C: [Corrected] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+001.rb:4:1: C: [Corrected] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+006.rb:1:1: C: [Corrected] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+
+==> corrected/000.rb 68 <==
+unless a_condition
+  some_method
+end
+some_method unless a_condition
+
+==> corrected/001.rb 68 <==
+unless a_condition
+  some_method
+end
+some_method unless a_condition
+
+==> corrected/006.rb 27 <==
+something unless (x.even?)
+

@@ -1,4 +1,78 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 1291 <==
+000/000_spec.rb:2:11: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `MyClass`.
+000/000_spec.rb:4:13: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `MyClass`.
+000/000_spec.rb:6:12: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `MyClass`.
+002/002_spec.rb:2:13: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `MyClass`.
+007/007_spec.rb:3:15: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `MyClass::Foo`.
+010/010_spec.rb:2:13: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `MyNamespace::MyClass`.
+014/014_spec.rb:3:15: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `MyNamespace::MyClass`.
+015/015_spec.rb:5:19: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `A::B::C::D::E`.
+015/015_spec.rb:6:21: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `B::C::D::E`.
+015/015_spec.rb:7:21: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `C::D::E`.
+015/015_spec.rb:8:21: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `D::E`.
+015/015_spec.rb:9:21: C: [Correctable] RSpec/DescribedClass: Use `described_class` instead of `E`.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 1267 <==
+000/000_spec.rb:2:11: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `MyClass`.
+000/000_spec.rb:4:13: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `MyClass`.
+000/000_spec.rb:6:12: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `MyClass`.
+002/002_spec.rb:2:13: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `MyClass`.
+007/007_spec.rb:3:15: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `MyClass::Foo`.
+010/010_spec.rb:2:13: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `MyNamespace::MyClass`.
+014/014_spec.rb:3:15: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `MyNamespace::MyClass`.
+015/015_spec.rb:5:19: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `A::B::C::D::E`.
+015/015_spec.rb:6:21: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `B::C::D::E`.
+015/015_spec.rb:7:21: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `C::D::E`.
+015/015_spec.rb:8:21: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `D::E`.
+015/015_spec.rb:9:21: C: [Corrected] RSpec/DescribedClass: Use `described_class` instead of `E`.
+
+==> corrected/000/000_spec.rb 137 <==
+describe MyClass do
+  include described_class
+
+  subject { described_class.do_something }
+
+  before { described_class.do_something }
+end
+
+==> corrected/002/002_spec.rb 71 <==
+describe MyClass, some: :metadata do
+  subject { described_class }
+end
+
+==> corrected/007/007_spec.rb 116 <==
+describe MyClass do
+  describe MyClass::Foo do
+    subject { described_class }
+
+    let(:foo) { MyClass }
+  end
+end
+
+==> corrected/010/010_spec.rb 67 <==
+describe MyNamespace::MyClass do
+  subject { described_class }
+end
+
+==> corrected/014/014_spec.rb 83 <==
+module MyNamespace
+  describe MyClass do
+    subject { described_class }
+  end
+end
+
+==> corrected/015/015_spec.rb 271 <==
+module A
+  class B::C
+    module D
+      describe E do
+        subject { described_class }
+        let(:one) { described_class }
+        let(:two) { described_class }
+        let(:six) { described_class }
+        let(:ten) { described_class }
+      end
+    end
+  end
+end
 

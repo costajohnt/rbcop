@@ -20,9 +20,6 @@ AllCops:
 ==> 005.rb 29 <==
 "this is the #{1} literally"
 
-==> 006.rb 26 <==
-"some #{1} with #{1} too"
-
 ==> 007.rb 29 <==
 "this is #{1} with #{a} now"
 
@@ -40,9 +37,6 @@ AllCops:
 
 ==> 012.rb 28 <==
 "some #{-1} with #{-1} too"
-
-==> 013.rb 30 <==
-"this is #{-1} with #{a} now"
 
 ==> 014.rb 30 <==
 "this is #{a} with #{-1} now"
@@ -62,9 +56,6 @@ AllCops:
 ==> 019.rb 33 <==
 "this is #{1_123} with #{a} now"
 
-==> 020.rb 33 <==
-"this is #{a} with #{1_123} now"
-
 ==> 021.rb 29 <==
 "this is the #{1_123;1_123}"
 
@@ -82,9 +73,6 @@ AllCops:
 
 ==> 026.rb 51 <==
 "this is #{a} with #{123_456_789_123_456_789} now"
-
-==> 027.rb 65 <==
-"this is the #{123_456_789_123_456_789;123_456_789_123_456_789}"
 
 ==> 028.rb 24 <==
 "this is the #{0xaabb}"
@@ -104,9 +92,6 @@ AllCops:
 ==> 033.rb 31 <==
 "this is the #{0xaabb;0xaabb}"
 
-==> 034.rb 23 <==
-"this is the #{0o377}"
-
 ==> 035.rb 33 <==
 "this is the #{0o377} literally"
 
@@ -124,9 +109,6 @@ AllCops:
 
 ==> 040.rb 24 <==
 "this is the #{1.2e-3}"
-
-==> 041.rb 34 <==
-"this is the #{1.2e-3} literally"
 
 ==> 042.rb 36 <==
 "some #{1.2e-3} with #{1.2e-3} too"
@@ -146,9 +128,6 @@ AllCops:
 ==> 047.rb 31 <==
 "this is the #{2.0} literally"
 
-==> 048.rb 30 <==
-"some #{2.0} with #{2.0} too"
-
 ==> 049.rb 31 <==
 "this is #{2.0} with #{a} now"
 
@@ -167,9 +146,6 @@ AllCops:
 ==> 054.rb 64 <==
 "some #{"double_quot_string"} with #{"double_quot_string"} too"
 
-==> 055.rb 48 <==
-"this is #{"double_quot_string"} with #{a} now"
-
 ==> 056.rb 48 <==
 "this is #{a} with #{"double_quot_string"} now"
 
@@ -184,9 +160,6 @@ AllCops:
 
 ==> 060.rb 64 <==
 "some #{'single_quot_string'} with #{'single_quot_string'} too"
-
-==> 061.rb 48 <==
-"this is #{'single_quot_string'} with #{a} now"
 
 ==> 062.rb 48 <==
 "this is #{a} with #{'single_quot_string'} now"
@@ -206,9 +179,6 @@ AllCops:
 ==> 067.rb 51 <==
 "this is #{"double_quot_string: '"} with #{a} now"
 
-==> 068.rb 51 <==
-"this is #{a} with #{"double_quot_string: '"} now"
-
 ==> 069.rb 65 <==
 "this is the #{"double_quot_string: '";"double_quot_string: '"}"
 
@@ -226,9 +196,6 @@ AllCops:
 
 ==> 074.rb 51 <==
 "this is #{a} with #{'single_quot_string: "'} now"
-
-==> 075.rb 65 <==
-"this is the #{'single_quot_string: "';'single_quot_string: "'}"
 
 ==> 076.rb 25 <==
 "this is the #{:symbol}"
@@ -248,9 +215,6 @@ AllCops:
 ==> 081.rb 33 <==
 "this is the #{:symbol;:symbol}"
 
-==> 082.rb 27 <==
-"this is the #{:"symbol"}"
-
 ==> 083.rb 37 <==
 "this is the #{:"symbol"} literally"
 
@@ -268,9 +232,6 @@ AllCops:
 
 ==> 088.rb 45 <==
 "this is the #{:"single quot in symbol: '"}"
-
-==> 089.rb 55 <==
-"this is the #{:"single quot in symbol: '"} literally"
 
 ==> 090.rb 78 <==
 "some #{:"single quot in symbol: '"} with #{:"single quot in symbol: '"} too"
@@ -290,9 +251,6 @@ AllCops:
 ==> 095.rb 55 <==
 "this is the #{:'double quot in symbol: "'} literally"
 
-==> 096.rb 78 <==
-"some #{:'double quot in symbol: "'} with #{:'double quot in symbol: "'} too"
-
 ==> 097.rb 55 <==
 "this is #{:'double quot in symbol: "'} with #{a} now"
 
@@ -310,9 +268,6 @@ AllCops:
 
 ==> 102.rb 28 <==
 "some #{[]} with #{[]} too"
-
-==> 103.rb 30 <==
-"this is #{[]} with #{a} now"
 
 ==> 104.rb 30 <==
 "this is #{a} with #{[]} now"
@@ -332,9 +287,6 @@ AllCops:
 ==> 109.rb 38 <==
 "this is #{["a", "b"]} with #{a} now"
 
-==> 110.rb 38 <==
-"this is #{a} with #{["a", "b"]} now"
-
 ==> 111.rb 39 <==
 "this is the #{["a", "b"];["a", "b"]}"
 
@@ -349,9 +301,6 @@ AllCops:
 
 ==> 115.rb 32 <==
 "this is #{%w[]} with #{a} now"
-
-==> 116.rb 32 <==
-"this is #{a} with #{%w[]} now"
 
 ==> 117.rb 27 <==
 "this is the #{%w[];%w[]}"
@@ -371,9 +320,6 @@ AllCops:
 ==> 122.rb 34 <==
 "this is #{a} with #{%w[v1]} now"
 
-==> 123.rb 31 <==
-"this is the #{%w[v1];%w[v1]}"
-
 ==> 124.rb 27 <==
 "this is the #{%w[v1 v2]}"
 
@@ -391,9 +337,6 @@ AllCops:
 
 ==> 129.rb 37 <==
 "this is the #{%w[v1 v2];%w[v1 v2]}"
-
-==> 130.rb 27 <==
-"this is the #{%i[s1 s2]}"
 
 ==> 131.rb 37 <==
 "this is the #{%i[s1 s2]} literally"
@@ -413,9 +356,6 @@ AllCops:
 ==> 136.rb 27 <==
 "this is the #{%I[s1 s2]}"
 
-==> 137.rb 37 <==
-"this is the #{%I[s1 s2]} literally"
-
 ==> 138.rb 42 <==
 "some #{%I[s1 s2]} with #{%I[s1 s2]} too"
 
@@ -433,9 +373,6 @@ AllCops:
 
 ==> 143.rb 41 <==
 "this is the #{%i[s1     s2]} literally"
-
-==> 144.rb 50 <==
-"some #{%i[s1     s2]} with #{%i[s1     s2]} too"
 
 ==> 145.rb 41 <==
 "this is #{%i[s1     s2]} with #{a} now"
@@ -455,9 +392,6 @@ AllCops:
 ==> 150.rb 50 <==
 "some #{%i[ s1   s2 ]} with #{%i[ s1   s2 ]} too"
 
-==> 151.rb 41 <==
-"this is #{%i[ s1   s2 ]} with #{a} now"
-
 ==> 152.rb 41 <==
 "this is #{a} with #{%i[ s1   s2 ]} now"
 
@@ -475,9 +409,6 @@ AllCops:
 
 ==> 157.rb 36 <==
 "this is #{%w["v1"]} with #{a} now"
-
-==> 158.rb 36 <==
-"this is #{a} with #{%w["v1"]} now"
 
 ==> 159.rb 35 <==
 "this is the #{%w["v1"];%w["v1"]}"
@@ -497,9 +428,6 @@ AllCops:
 ==> 164.rb 37 <==
 "this is #{a} with #{%w[#{v1}]} now"
 
-==> 165.rb 37 <==
-"this is the #{%w[#{v1}];%w[#{v1}]}"
-
 ==> 166.rb 26 <==
 "this is the #{%w[d\ e]}"
 
@@ -518,9 +446,6 @@ AllCops:
 ==> 171.rb 35 <==
 "this is the #{%w[d\ e];%w[d\ e]}"
 
-==> 172.rb 24 <==
-"this is the #{["\""]}"
-
 ==> 173.rb 34 <==
 "this is the #{["\""]} literally"
 
@@ -535,9 +460,6 @@ AllCops:
 
 ==> 177.rb 31 <==
 "this is the #{["\""];["\""]}"
-
-==> 178.rb 28 <==
-"this is the #{["\#{v1}"]}"
 
 ==> 179.rb 38 <==
 "this is the #{["\#{v1}"]} literally"
@@ -557,9 +479,6 @@ AllCops:
 ==> 184.rb 14 <==
 "#{%w[a\\b]}"
 
-==> 185.rb 14 <==
-"#{["a\\b"]}"
-
 ==> 186.rb 30 <==
 "this is the #{{"a" => "b"}}"
 
@@ -577,9 +496,6 @@ AllCops:
 
 ==> 191.rb 43 <==
 "this is the #{{"a" => "b"};{"a" => "b"}}"
-
-==> 192.rb 48 <==
-"this is the #{{ foo: 'bar', :fiz => "buzz" }}"
 
 ==> 193.rb 58 <==
 "this is the #{{ foo: 'bar', :fiz => "buzz" }} literally"
@@ -599,9 +515,6 @@ AllCops:
 ==> 198.rb 42 <==
 "this is the #{{ foo: { fiz: 'buzz' } }}"
 
-==> 199.rb 52 <==
-"this is the #{{ foo: { fiz: 'buzz' } }} literally"
-
 ==> 200.rb 72 <==
 "some #{{ foo: { fiz: 'buzz' } }} with #{{ foo: { fiz: 'buzz' } }} too"
 
@@ -619,9 +532,6 @@ AllCops:
 
 ==> 205.rb 114 <==
 "this is the #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} literally"
-
-==> 206.rb 196 <==
-"some #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} with #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} too"
 
 ==> 207.rb 114 <==
 "this is #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} with #{a} now"
@@ -641,9 +551,6 @@ AllCops:
 ==> 212.rb 110 <==
 "some #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} with #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} too"
 
-==> 213.rb 71 <==
-"this is #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} with #{a} now"
-
 ==> 214.rb 71 <==
 "this is #{a} with #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} now"
 
@@ -661,9 +568,6 @@ AllCops:
 
 ==> 219.rb 106 <==
 "this is #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }} with #{a} now"
-
-==> 220.rb 106 <==
-"this is #{a} with #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }} now"
 
 ==> 221.rb 175 <==
 "this is the #{{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } };{ double_quot: { simple: "double_quot", single_in_double: "double_quot: '" } }}"
@@ -683,9 +587,6 @@ AllCops:
 ==> 226.rb 106 <==
 "this is #{a} with #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }} now"
 
-==> 227.rb 175 <==
-"this is the #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } };{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: "' } }}"
-
 ==> 228.rb 41 <==
 "this is the #{{ bool: { key: true } }}"
 
@@ -700,9 +601,6 @@ AllCops:
 
 ==> 232.rb 51 <==
 "this is #{a} with #{{ bool: { key: true } }} now"
-
-==> 233.rb 65 <==
-"this is the #{{ bool: { key: true } };{ bool: { key: true } }}"
 
 ==> 234.rb 42 <==
 "this is the #{{ bool: { key: false } }}"
@@ -722,9 +620,6 @@ AllCops:
 ==> 239.rb 67 <==
 "this is the #{{ bool: { key: false } };{ bool: { key: false } }}"
 
-==> 240.rb 39 <==
-"this is the #{{ nil: { key: nil } }}"
-
 ==> 241.rb 49 <==
 "this is the #{{ nil: { key: nil } }} literally"
 
@@ -742,9 +637,6 @@ AllCops:
 
 ==> 246.rb 46 <==
 "this is the #{{ symbol: { key: :symbol } }}"
-
-==> 247.rb 56 <==
-"this is the #{{ symbol: { key: :symbol } }} literally"
 
 ==> 248.rb 80 <==
 "some #{{ symbol: { key: :symbol } }} with #{{ symbol: { key: :symbol } }} too"
@@ -764,9 +656,6 @@ AllCops:
 ==> 253.rb 58 <==
 "this is the #{{ symbol: { key: :"symbol" } }} literally"
 
-==> 254.rb 84 <==
-"some #{{ symbol: { key: :"symbol" } }} with #{{ symbol: { key: :"symbol" } }} too"
-
 ==> 255.rb 58 <==
 "this is #{{ symbol: { key: :"symbol" } }} with #{a} now"
 
@@ -784,9 +673,6 @@ AllCops:
 
 ==> 260.rb 62 <==
 "some #{{ :'foo-bar' => 1 }} with #{{ :'foo-bar' => 1 }} too"
-
-==> 261.rb 47 <==
-"this is #{{ :'foo-bar' => 1 }} with #{a} now"
 
 ==> 262.rb 47 <==
 "this is #{a} with #{{ :'foo-bar' => 1 }} now"
@@ -806,9 +692,6 @@ AllCops:
 ==> 267.rb 59 <==
 "this is #{{ symbol: { key: :"foo-bar" } }} with #{a} now"
 
-==> 268.rb 59 <==
-"this is #{a} with #{{ symbol: { key: :"foo-bar" } }} now"
-
 ==> 269.rb 81 <==
 "this is the #{{ symbol: { key: :"foo-bar" } };{ symbol: { key: :"foo-bar" } }}"
 
@@ -826,9 +709,6 @@ AllCops:
 
 ==> 274.rb 88 <==
 "this is #{a} with #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }} now"
-
-==> 275.rb 139 <==
-"this is the #{{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } };{ single_quot_symbol: { key: :"single_quot_in_symbol: '" } }}"
 
 ==> 276.rb 78 <==
 "this is the #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }}"
@@ -848,9 +728,6 @@ AllCops:
 ==> 281.rb 139 <==
 "this is the #{{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } };{ double_quot_symbol: { key: :'double_quot_in_symbol: "' } }}"
 
-==> 282.rb 90 <==
-"this is the #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }}"
-
 ==> 283.rb 100 <==
 "this is the #{{ single_quot_symbol_not_in_space: { key: :"single_quot_in_symbol:'" } }} literally"
 
@@ -869,9 +746,6 @@ AllCops:
 ==> 288.rb 86 <==
 "this is the #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }}"
 
-==> 289.rb 96 <==
-"this is the #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }} literally"
-
 ==> 290.rb 160 <==
 "some #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }} with #{{ single_quot_symbol_in_space: { key: :"single_quot_in_symbol: " } }} too"
 
@@ -886,9 +760,6 @@ AllCops:
 
 ==> 294.rb 42 <==
 "this is the #{{ range: { key: 1..2 } }}"
-
-==> 295.rb 52 <==
-"this is the #{{ range: { key: 1..2 } }} literally"
 
 ==> 296.rb 72 <==
 "some #{{ range: { key: 1..2 } }} with #{{ range: { key: 1..2 } }} too"
@@ -908,9 +779,6 @@ AllCops:
 ==> 301.rb 53 <==
 "this is the #{{ range: { key: 1...2 } }} literally"
 
-==> 302.rb 74 <==
-"some #{{ range: { key: 1...2 } }} with #{{ range: { key: 1...2 } }} too"
-
 ==> 303.rb 53 <==
 "this is #{{ range: { key: 1...2 } }} with #{a} now"
 
@@ -928,9 +796,6 @@ AllCops:
 
 ==> 308.rb 72 <==
 "some #{{ array: { key: %w[] } }} with #{{ array: { key: %w[] } }} too"
-
-==> 309.rb 52 <==
-"this is #{{ array: { key: %w[] } }} with #{a} now"
 
 ==> 310.rb 52 <==
 "this is #{a} with #{{ array: { key: %w[] } }} now"
@@ -950,9 +815,6 @@ AllCops:
 ==> 315.rb 54 <==
 "this is #{{ array: { key: %w[v1] } }} with #{a} now"
 
-==> 316.rb 54 <==
-"this is #{a} with #{{ array: { key: %w[v1] } }} now"
-
 ==> 317.rb 71 <==
 "this is the #{{ array: { key: %w[v1] } };{ array: { key: %w[v1] } }}"
 
@@ -970,9 +832,6 @@ AllCops:
 
 ==> 322.rb 57 <==
 "this is #{a} with #{{ array: { key: %w[v1 v2] } }} now"
-
-==> 323.rb 77 <==
-"this is the #{{ array: { key: %w[v1 v2] } };{ array: { key: %w[v1 v2] } }}"
 
 ==> 324.rb 47 <==
 "this is the #{{ array: { key: %i[s1 s2] } }}"
@@ -992,9 +851,6 @@ AllCops:
 ==> 329.rb 77 <==
 "this is the #{{ array: { key: %i[s1 s2] } };{ array: { key: %i[s1 s2] } }}"
 
-==> 330.rb 47 <==
-"this is the #{{ array: { key: %I[s1 s2] } }}"
-
 ==> 331.rb 57 <==
 "this is the #{{ array: { key: %I[s1 s2] } }} literally"
 
@@ -1012,9 +868,6 @@ AllCops:
 
 ==> 336.rb 51 <==
 "this is the #{{ array: { key: %i[s1     s2] } }}"
-
-==> 337.rb 61 <==
-"this is the #{{ array: { key: %i[s1     s2] } }} literally"
 
 ==> 338.rb 90 <==
 "some #{{ array: { key: %i[s1     s2] } }} with #{{ array: { key: %i[s1     s2] } }} too"
@@ -1034,9 +887,6 @@ AllCops:
 ==> 343.rb 61 <==
 "this is the #{{ array: { key: %i[ s1   s2 ] } }} literally"
 
-==> 344.rb 90 <==
-"some #{{ array: { key: %i[ s1   s2 ] } }} with #{{ array: { key: %i[ s1   s2 ] } }} too"
-
 ==> 345.rb 61 <==
 "this is #{{ array: { key: %i[ s1   s2 ] } }} with #{a} now"
 
@@ -1051,9 +901,6 @@ x = "#{ { foo: "\#{bar}" } }"
 
 ==> 349.rb 30 <==
 x = "#{ { "\#{bar}" => 1 } }"
-
-==> 350.rb 28 <==
-x = "#{ { foo: "\\bar" } }"
 
 ==> 351.rb 29 <==
 x = "#{ { foo: "\#@bar" } }"
@@ -1073,9 +920,6 @@ x = "#{ { foo: "\#@bar" } }"
 ==> 356.rb 31 <==
 "this is #{a} with #{nil} now"
 
-==> 357.rb 25 <==
-"this is the #{nil;nil}"
-
 ==> 358.rb 22 <==
 "this is the #{1..2}"
 
@@ -1093,9 +937,6 @@ x = "#{ { foo: "\#@bar" } }"
 
 ==> 363.rb 27 <==
 "this is the #{1..2;1..2}"
-
-==> 364.rb 23 <==
-"this is the #{1...2}"
 
 ==> 365.rb 33 <==
 "this is the #{1...2} literally"
@@ -1115,9 +956,6 @@ x = "#{ { foo: "\#@bar" } }"
 ==> 370.rb 21 <==
 "this is the #{..2}"
 
-==> 371.rb 31 <==
-"this is the #{..2} literally"
-
 ==> 372.rb 30 <==
 "some #{..2} with #{..2} too"
 
@@ -1135,9 +973,6 @@ x = "#{ { foo: "\#@bar" } }"
 
 ==> 377.rb 31 <==
 "this is the #{1..} literally"
-
-==> 378.rb 30 <==
-"some #{1..} with #{1..} too"
 
 ==> 379.rb 31 <==
 "this is #{1..} with #{a} now"
@@ -1157,9 +992,6 @@ x = "#{ { foo: "\#@bar" } }"
 ==> 384.rb 36 <==
 "some #{1.5...} with #{1.5...} too"
 
-==> 385.rb 34 <==
-"this is #{1.5...} with #{a} now"
-
 ==> 386.rb 34 <==
 "this is #{a} with #{1.5...} now"
 
@@ -1177,9 +1009,6 @@ x = "#{ { foo: "\#@bar" } }"
 
 ==> 391.rb 32 <==
 "this is #{true} with #{a} now"
-
-==> 392.rb 32 <==
-"this is #{a} with #{true} now"
 
 ==> 393.rb 27 <==
 "this is the #{true;true}"
@@ -1199,6 +1028,185 @@ x = "#{ { foo: "\#@bar" } }"
 ==> 398.rb 33 <==
 "this is #{a} with #{false} now"
 
-==> 399.rb 29 <==
-"this is the #{false;false}"
+==> 400.rb 11 <==
+"#{..'a'}"
+
+==> 401.rb 10 <==
+"#{:a..}"
+
+==> 402.rb 11 <==
+"#{nil..}"
+
+==> 403.rb 10 <==
+"#{1r..}"
+
+==> 404.rb 43 <==
+%W[#{"this interpolation"} is significant]
+
+==> 405.rb 25 <==
+%W[#{""} is significant]
+
+==> 407.rb 45 <==
+%W[#{["this interpolation"]} is significant]
+
+==> 408.rb 46 <==
+%W[#{[:"this interpolation"]} is significant]
+
+==> 409.rb 47 <==
+%W[this #{"interpolation"} is not significant]
+
+==> 410.rb 46 <==
+%W[this #{:interpolation} is not significant]
+
+==> 411.rb 49 <==
+%W[this #{["interpolation"]} is not significant]
+
+==> 413.rb 43 <==
+%I[#{"this interpolation"} is significant]
+
+==> 414.rb 25 <==
+%I[#{""} is significant]
+
+==> 415.rb 44 <==
+%I[#{:"this interpolation"} is significant]
+
+==> 416.rb 45 <==
+%I[#{["this interpolation"]} is significant]
+
+==> 417.rb 46 <==
+%I[#{[:"this interpolation"]} is significant]
+
+==> 418.rb 47 <==
+%I[this #{"interpolation"} is not significant]
+
+==> 420.rb 49 <==
+%I[this #{["interpolation"]} is not significant]
+
+==> 421.rb 48 <==
+%I[this #{[:interpolation]} is not significant]
+
+==> 422.rb 26 <==
+"this is #{"#{1}"} silly"
+
+==> 423.rb 31 <==
+%("this is #{__FILE__} silly")
+
+==> 424.rb 31 <==
+"this is the #{__FILE__} #{1}"
+
+==> 425.rb 31 <==
+%("this is #{__LINE__} silly")
+
+==> 427.rb 30 <==
+%("this is #{__END__} silly")
+
+==> 428.rb 30 <==
+"this is the #{__END__} #{1}"
+
+==> 429.rb 35 <==
+%("this is #{__ENCODING__} silly")
+
+==> 430.rb 35 <==
+"this is the #{__ENCODING__} #{1}"
+
+==> 431.rb 23 <==
+"this is the #{'foo'}"
+
+==> 432.rb 23 <==
+"this is the #{"foo"}"
+
+==> 434.rb 24 <==
+"this is #{"\""} silly"
+
+==> 435.rb 27 <==
+"this is #{"\#{1}"} silly"
+
+==> 436.rb 19 <==
+/^(#{'#'}{1,6})\s/
+
+==> 437.rb 13 <==
+"#{'#'}@foo"
+
+==> 438.rb 14 <==
+"##{'{'}foo}"
+
+==> 439.rb 14 <==
+"##{''}{foo}"
+
+==> 441.rb 13 <==
+/##{nil}{2}/
+
+==> 442.rb 15 <==
+"\##{''}{foo}"
+
+==> 443.rb 19 <==
+"#{'#'}#{'{'}foo}"
+
+==> 444.rb 19 <==
+"#{'#'}#{''}{foo}"
+
+==> 445.rb 11 <==
+"#{1}#{2}"
+
+==> 446.rb 91 <==
+x = "ABC".gsub(/(A)(B)(C)/, "D#{'\2'}F")
+"this is #{'\n'} silly"
+"this is #{%q(\n)} silly"
+
+==> 448.rb 68 <==
+<<~HERE
+  Line with explicit space literal at the end. #{'  '}
+HERE
+
+==> 449.rb 69 <==
+<<~HERE
+  Line with explicit space literal at the end. #{ ' ' }
+HERE
+
+==> 450.rb 81 <==
+<<~HERE
+  Line with explicit ideographic space literal at the end. #{'　'}
+HERE
+
+==> 451.rb 21 <==
+:"this is the #{42}"
+
+==> 452.rb 20 <==
+`this is the #{42}`
+
+==> 453.rb 20 <==
+/this is the #{42}/
+
+==> 455.rb 23 <==
+/test#{'/a/b/c/'}test/
+
+==> 456.rb 19 <==
+/test#{'\\/'}test/
+
+==> 457.rb 21 <==
+/test#{'\\\\/'}test/
+
+==> 458.rb 19 <==
+%r{test#{'/'}test}
+
+==> 459.rb 17 <==
+"test#{'/'}test"
+
+==> 460.rb 16 <==
+"#{"\201\203"}"
+
+==> 462.rb 17 <==
+%r{foo#{'{'}bar}
+
+==> 463.rb 16 <==
+%(foo#{')'}bar)
+
+==> 464.rb 15 <==
+`foo#{'`'}bar`
+
+==> 465.rb 17 <==
+%W[foo#{']'}bar]
+
+==> 466.rb 16 <==
+%/foo#{'/'}bar/
 

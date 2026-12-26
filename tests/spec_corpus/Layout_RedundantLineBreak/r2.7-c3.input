@@ -1,0 +1,32 @@
+==> .rubocop.yml 248 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/RedundantLineBreak:
+  InspectBlocks: true
+Layout/LineLength:
+  Enabled: true
+  Max: 100
+Layout/SingleLineBlockChain:
+  Enabled: true
+
+==> 000.rb 515 <==
+def resolve_inheritance_from_gems(hash)
+  gems = hash.delete('inherit_gem')
+  (gems || {}).each_pair do |gem_name, config_path|
+    if gem_name == 'rubocop'
+      raise ArgumentError,
+            "can't inherit configuration from the rubocop gem"
+    end
+
+    hash['inherit_from'] = Array(hash['inherit_from'])
+    Array(config_path).reverse_each do |path|
+      # Put gem configuration first so local configuration overrides it.
+      hash['inherit_from'].unshift gem_config_path(gem_name, path)
+    end
+  end
+end
+

@@ -1,4 +1,4 @@
-==> .rubocop.yml 223 <==
+==> .rubocop.yml 235 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,9 +7,57 @@ AllCops:
   TargetRubyVersion: 3.1
 Style/HashSyntax:
   EnforcedStyle: ruby19
-  EnforcedShorthandSyntax: always
-  UseHashRocketsWithSymbolValues: true
+  SupportedStyles:
+  - ruby19
+  - hash_rockets
+  EnforcedShorthandSyntax: consistent
 
-==> 000.rb 17 <==
-f(a: :sym, b: b)
+==> 000.rb 13 <==
+{foo:, bar:}
+
+==> 001.rb 17 <==
+{foo:, bar: bar}
+
+==> 002.rb 44 <==
+foo bar:, baz: qux, quux: quux if condition
+
+==> 003.rb 17 <==
+{foo:, bar: baz}
+
+==> 004.rb 44 <==
+def do_something(if:)
+  {if:, bar: baz}
+end
+
+==> 005.rb 21 <==
+{foo: bar, bar: foo}
+
+==> 006.rb 21 <==
+{foo: baz, bar: bar}
+
+==> 007.rb 21 <==
+{foo: foo, bar: bar}
+
+==> 008.rb 26 <==
+if foo bar: bar
+  baz
+end
+
+==> 009.rb 30 <==
+unless foo bar: bar
+  baz
+end
+
+==> 010.rb 29 <==
+while foo bar: bar
+  baz
+end
+
+==> 011.rb 29 <==
+until foo bar: bar
+  baz
+end
+
+==> 012.rb 20 <==
+baz if foo bar: bar
 

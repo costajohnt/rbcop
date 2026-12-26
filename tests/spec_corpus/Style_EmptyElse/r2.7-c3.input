@@ -1,0 +1,151 @@
+==> .rubocop.yml 215 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/EmptyElse:
+  AllowComments: true
+  EnforcedStyle: both
+  SupportedStyles:
+  - empty
+  - nil
+  - both
+
+==> 000.rb 34 <==
+if condition
+  statement
+else
+end
+
+==> 001.rb 40 <==
+if condition
+  statement
+else
+  nil
+end
+
+==> 002.rb 51 <==
+if condition
+  statement
+else
+  # some comment
+end
+
+==> 003.rb 55 <==
+if condition
+  statement
+else
+  nil # some comment
+end
+
+==> 004.rb 51 <==
+if condition
+  foo
+elsif condition2
+  bar
+else
+end
+
+==> 005.rb 57 <==
+if condition
+  foo
+elsif condition2
+  bar
+else
+  nil
+end
+
+==> 006.rb 68 <==
+if condition
+  foo
+elsif condition2
+  bar
+else
+  # some comment
+end
+
+==> 007.rb 72 <==
+if condition
+  foo
+elsif condition2
+  bar
+else
+  nil # some comment
+end
+
+==> 008.rb 29 <==
+if condition
+  statement
+end
+
+==> 009.rb 38 <==
+unless condition
+  statement
+else
+end
+
+==> 010.rb 44 <==
+unless condition
+  statement
+else
+  nil
+end
+
+==> 011.rb 55 <==
+unless condition
+  statement
+else
+  # some comment
+end
+
+==> 012.rb 59 <==
+unless condition
+  statement
+else
+  nil # some comment
+end
+
+==> 013.rb 33 <==
+unless condition
+  statement
+end
+
+==> 014.rb 43 <==
+case a
+when condition
+  statement
+else
+end
+
+==> 015.rb 49 <==
+case a
+when condition
+  statement
+else
+  nil
+end
+
+==> 016.rb 60 <==
+case a
+when condition
+  statement
+else
+  # some comment
+end
+
+==> 017.rb 64 <==
+case a
+when condition
+  statement
+else
+  nil # some comment
+end
+
+==> 018.rb 38 <==
+case a
+when condition
+  statement
+end
+

@@ -1,4 +1,4 @@
-==> .rubocop.yml 162 <==
+==> .rubocop.yml 236 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,6 +7,10 @@ AllCops:
   TargetRubyVersion: 3.0
 Style/SingleLineMethods:
   AllowIfMethodIsEmpty: true
+Layout/IndentationWidth:
+  Width: 2
+Style/EndlessMethod:
+  Enabled: false
 
 ==> 000.rb 22 <==
 def some_method() = x

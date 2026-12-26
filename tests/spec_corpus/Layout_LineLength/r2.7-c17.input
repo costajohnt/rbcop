@@ -1,4 +1,4 @@
-==> .rubocop.yml 198 <==
+==> .rubocop.yml 273 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,11 +6,28 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
-  Max: 40
+  Max: 80
+  AllowURI: true
   AllowedPatterns:
-  AutoCorrect: true
-  SplitStrings: false
+Layout/IndentationWidth:
+  Width: 1
+Layout/IndentationStyle:
+  Enabled: false
+  IndentationWidth: 2
 
-==> 000.rb 44 <==
-'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+==> 000.rb 32 <==
+		############################a
+
+==> 001.rb 29 <==
+	############################
+==> 002.rb 38 <==
+		# https://github.com/rubocop/rubocop
+==> 003.rb 29 <==
+		# https://github.com/ruboco
+==> 004.rb 42 <==
+		# See https://github.com/rubocop/rubocop
+==> 005.rb 44 <==
+		# See 'https://github.com/rubocop/rubocop'
+==> 006.rb 84 <==
+          	expect(some_exception_variable) {|e| e.url.should == 'http://host/path'}
 

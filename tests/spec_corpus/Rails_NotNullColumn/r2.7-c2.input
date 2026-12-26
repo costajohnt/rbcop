@@ -1,0 +1,19 @@
+==> .rubocop.yml 230 <==
+---
+plugins:
+- rubocop-rails
+AllCops:
+  MigratedSchemaVersion: '20240101010101'
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Rails/NotNullColumn:
+  Database: postgresql
+  Include:
+
+==> db/000/20250101010101_add_content_to_articles.rb 68 <==
+def change
+  add_column :articles, :content, :text, null: false
+end
+

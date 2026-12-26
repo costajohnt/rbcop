@@ -1,0 +1,19 @@
+==> .rubocop.yml 146 <==
+---
+AllCops:
+  StringLiteralsFrozenByDefault: true
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000.rb 18 <==
+CONST = "".freeze
+
+==> 001.rb 48 <==
+# frozen_string_literal: true
+CONST = "".freeze
+
+==> 002.rb 48 <==
+# frozen_string_literal: false
+CONST = "".freeze

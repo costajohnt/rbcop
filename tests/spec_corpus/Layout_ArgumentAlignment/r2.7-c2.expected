@@ -1,0 +1,10 @@
+==> offenses exit=1 152 <==
+001.rb:2:6: C: [Correctable] Layout/ArgumentAlignment: Use one level of indentation for arguments following the first line of a multi-line method call.
+
+==> autocorrect exit=0 150 <==
+001.rb:2:6: C: [Corrected] Layout/ArgumentAlignment: Use one level of indentation for arguments following the first line of a multi-line method call.
+
+==> corrected/001.rb 19 <==
+func(:foo,
+  :bar)
+

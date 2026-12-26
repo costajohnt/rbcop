@@ -1,0 +1,58 @@
+==> offenses exit=1 631 <==
+002.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 1 (not 2) tabs for indentation.
+003.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 1 (not 0) tabs for indentation.
+004.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 1 (not 3) tabs for indentation.
+005.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 1 (not 2) tabs for indentation.
+006.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 1 (not -1) tabs for indentation.
+007.rb:3:1: C: [Correctable] Layout/IndentationWidth: Use 1 (not 1) tabs for indentation.
+008.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 1 (not 1) tabs for indentation.
+
+==> autocorrect exit=0 617 <==
+002.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 1 (not 2) tabs for indentation.
+003.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 1 (not 0) tabs for indentation.
+004.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 1 (not 3) tabs for indentation.
+005.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 1 (not 2) tabs for indentation.
+006.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 1 (not -1) tabs for indentation.
+007.rb:3:1: C: [Corrected] Layout/IndentationWidth: Use 1 (not 1) tabs for indentation.
+008.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 1 (not 1) tabs for indentation.
+
+==> corrected/002.rb 18 <==
+if cond
+	func
+end
+
+==> corrected/003.rb 27 <==
+class A
+	def test
+	end
+end
+
+==> corrected/004.rb 27 <==
+def test
+	puts 'hello'
+end
+
+==> corrected/005.rb 43 <==
+module Foo
+	module Bar
+		baz = 1
+	end
+	end
+
+==> corrected/006.rb 22 <==
+		a = if b
+			c
+		end
+
+==> corrected/007.rb 37 <==
+class Test
+  def foo
+		bar
+  end
+end
+
+==> corrected/008.rb 22 <==
+if condition
+	foo
+end
+

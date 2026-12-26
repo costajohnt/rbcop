@@ -1,19 +1,51 @@
-==> offenses exit=1 343 <==
-004/004.rb:1:6: C: [Correctable] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
-005/005.rb:1:7: C: [Correctable] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
-017/017.rb:1:23: C: [Correctable] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
+==> offenses exit=1 1287 <==
+000/000.rb:1:6: C: [Correctable] Rails/Date: Do not use `Date.today` without zone. Use `Time.zone.today` instead.
+001/001.rb:1:8: C: [Correctable] Rails/Date: Do not use `Date.today` without zone. Use `Time.zone.today` instead.
+003/003.rb:1:6: C: [Correctable] Rails/Date: Do not use `Date.yesterday` without zone. Use `Time.zone.yesterday` instead.
+004/004.rb:1:8: C: [Correctable] Rails/Date: Do not use `Date.yesterday` without zone. Use `Time.zone.yesterday` instead.
+006/006.rb:1:6: C: [Correctable] Rails/Date: Do not use `Date.tomorrow` without zone. Use `Time.zone.tomorrow` instead.
+007/007.rb:1:8: C: [Correctable] Rails/Date: Do not use `Date.tomorrow` without zone. Use `Time.zone.tomorrow` instead.
+009/009.rb:1:6: C: [Correctable] Rails/Date: Do not use `Date.current` without zone. Use `Time.zone.today` instead.
+010/010.rb:1:8: C: [Correctable] Rails/Date: Do not use `Date.current` without zone. Use `Time.zone.today` instead.
+012/012.rb:1:6: C: [Correctable] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
+013/013.rb:1:7: C: [Correctable] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
+025/025.rb:1:23: C: [Correctable] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
 
-==> autocorrect exit=0 337 <==
-004/004.rb:1:6: C: [Corrected] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
-005/005.rb:1:7: C: [Corrected] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
-017/017.rb:1:23: C: [Corrected] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
+==> autocorrect exit=0 1265 <==
+000/000.rb:1:6: C: [Corrected] Rails/Date: Do not use `Date.today` without zone. Use `Time.zone.today` instead.
+001/001.rb:1:8: C: [Corrected] Rails/Date: Do not use `Date.today` without zone. Use `Time.zone.today` instead.
+003/003.rb:1:6: C: [Corrected] Rails/Date: Do not use `Date.yesterday` without zone. Use `Time.zone.yesterday` instead.
+004/004.rb:1:8: C: [Corrected] Rails/Date: Do not use `Date.yesterday` without zone. Use `Time.zone.yesterday` instead.
+006/006.rb:1:6: C: [Corrected] Rails/Date: Do not use `Date.tomorrow` without zone. Use `Time.zone.tomorrow` instead.
+007/007.rb:1:8: C: [Corrected] Rails/Date: Do not use `Date.tomorrow` without zone. Use `Time.zone.tomorrow` instead.
+009/009.rb:1:6: C: [Corrected] Rails/Date: Do not use `Date.current` without zone. Use `Time.zone.today` instead.
+010/010.rb:1:8: C: [Corrected] Rails/Date: Do not use `Date.current` without zone. Use `Time.zone.today` instead.
+012/012.rb:1:6: C: [Corrected] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
+013/013.rb:1:7: C: [Corrected] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
+025/025.rb:1:23: C: [Corrected] Rails/Date: `to_time_in_current_zone` is deprecated. Use `in_time_zone` instead.
 
-==> corrected/004/004.rb 18 <==
+==> corrected/000/000.rb 15 <==
+Time.zone.today
+==> corrected/001/001.rb 17 <==
+::Time.zone.today
+==> corrected/003/003.rb 19 <==
+Time.zone.yesterday
+==> corrected/004/004.rb 21 <==
+::Time.zone.yesterday
+==> corrected/006/006.rb 18 <==
+Time.zone.tomorrow
+==> corrected/007/007.rb 20 <==
+::Time.zone.tomorrow
+==> corrected/009/009.rb 17 <==
+Time.zone.current
+==> corrected/010/010.rb 19 <==
+::Time.zone.current
+==> corrected/012/012.rb 18 <==
 date.in_time_zone
 
-==> corrected/005/005.rb 19 <==
+==> corrected/013/013.rb 19 <==
 date&.in_time_zone
 
-==> corrected/017/017.rb 35 <==
+==> corrected/025/025.rb 35 <==
 "2016-07-12 14:36:31".in_time_zone
 

@@ -1,0 +1,69 @@
+==> .rubocop.yml 177 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Lint/UselessAccessModifier:
+  ContextCreatingMethods:
+  - concerning
+
+==> 000.rb 202 <==
+class SomeClass
+  concerning :FirstThing do
+    def foo
+    end
+    private
+
+    def method
+    end
+  end
+
+  concerning :SecondThing do
+    def omg
+    end
+    private
+    def method
+    end
+  end
+ end
+
+==> 001.rb 245 <==
+class SomeClass
+  concerning :FirstThing do
+    def foo
+    end
+    private
+
+    def method
+    end
+  end
+
+  concerning :SecondThing do
+    def omg
+    end
+    private
+    def method
+    end
+    private
+    def another_method
+    end
+  end
+ end
+
+==> 002.rb 163 <==
+class SomeClass
+  concerning :SecondThing do
+    p _1
+    def omg
+    end
+    private
+    def method
+    end
+    private
+    def another_method
+    end
+  end
+ end
+

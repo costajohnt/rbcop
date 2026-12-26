@@ -1,4 +1,4 @@
-==> .rubocop.yml 210 <==
+==> .rubocop.yml 290 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,10 +6,15 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 18
   AllowedPatterns:
   - "^\\s*test\\s"
   - !ruby/regexp /^\s*def\s+test_/
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
 ==> 000.rb 177 <==
 class ExampleTest < TestCase

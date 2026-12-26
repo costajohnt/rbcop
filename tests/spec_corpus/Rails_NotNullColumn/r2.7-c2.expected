@@ -1,0 +1,6 @@
+==> offenses exit=1 133 <==
+db/000/20250101010101_add_content_to_articles.rb:2:42: C: Rails/NotNullColumn: Do not add a NOT NULL column without a default value.
+
+==> autocorrect exit=1 133 <==
+db/000/20250101010101_add_content_to_articles.rb:2:42: C: Rails/NotNullColumn: Do not add a NOT NULL column without a default value.
+

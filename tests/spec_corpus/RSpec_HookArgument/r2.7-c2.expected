@@ -1,4 +1,42 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 900 <==
+001/001_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+001/001_spec.rb:2:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+001/001_spec.rb:3:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+001/001_spec.rb:4:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:2:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:3:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:4:8: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+007/007_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+008/008_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 880 <==
+001/001_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+001/001_spec.rb:2:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+001/001_spec.rb:3:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+001/001_spec.rb:4:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:2:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:3:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:4:8: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+007/007_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+008/008_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+
+==> corrected/001/001_spec.rb 110 <==
+before(:example) { true }
+after(:example) { true }
+around(:example) { true }
+config.before(:example) { true }
+
+==> corrected/002/002_spec.rb 110 <==
+before(:example) { true }
+after(:example) { true }
+around(:example) { true }
+config.before(:example) { true }
+
+==> corrected/007/007_spec.rb 24 <==
+around(:example) { _1 }
+
+==> corrected/008/008_spec.rb 24 <==
+around(:example) { _1 }
 

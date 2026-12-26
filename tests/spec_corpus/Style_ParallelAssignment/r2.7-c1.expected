@@ -1,0 +1,40 @@
+==> offenses exit=1 348 <==
+000.rb:1:1: C: [Correctable] Style/ParallelAssignment: Do not use parallel assignment.
+001.rb:1:1: C: [Correctable] Style/ParallelAssignment: Do not use parallel assignment.
+002.rb:1:1: C: [Correctable] Style/ParallelAssignment: Do not use parallel assignment.
+003.rb:3:7: C: [Correctable] Style/ParallelAssignment: Do not use parallel assignment.
+
+==> autocorrect exit=0 340 <==
+000.rb:1:1: C: [Corrected] Style/ParallelAssignment: Do not use parallel assignment.
+001.rb:1:1: C: [Corrected] Style/ParallelAssignment: Do not use parallel assignment.
+002.rb:1:1: C: [Corrected] Style/ParallelAssignment: Do not use parallel assignment.
+003.rb:3:7: C: [Corrected] Style/ParallelAssignment: Do not use parallel assignment.
+
+==> corrected/000.rb 18 <==
+a = 1
+b = 2
+c = 3
+
+==> corrected/001.rb 29 <==
+if foo
+   a = 1
+   b = 2
+end
+
+==> corrected/002.rb 42 <==
+begin
+   a = 1
+   b = 2
+rescue
+   foo
+end
+
+==> corrected/003.rb 66 <==
+def foo
+   if true
+      a = 1
+      b = 2
+      c = 3
+   end
+end
+

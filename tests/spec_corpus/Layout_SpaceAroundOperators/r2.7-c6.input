@@ -1,0 +1,26 @@
+==> .rubocop.yml 301 <==
+---
+AllCops:
+  TargetRubyVersion: 2.7
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+Layout/SpaceAroundOperators:
+  AllowForAlignment: true
+Layout/HashAlignment:
+  EnforcedHashRocketStyle:
+  - key
+  - table
+Layout/ExtraSpacing:
+  Enabled: false
+  ForceEqualSignAlignment: false
+
+==> 000.rb 15 <==
+{ 1=>2, a: b }
+
+==> 001.rb 19 <==
+{
+  1=>2,
+  a: b
+}
+

@@ -1,10 +1,10 @@
-==> .rubocop.yml 371 <==
+==> .rubocop.yml 416 <==
 ---
 AllCops:
+  TargetRubyVersion: 2.7
   EnabledByDefault: true
   NewCops: enable
   SuggestExtensions: false
-  TargetRubyVersion: 2.7
 Style/HashSyntax:
   EnforcedStyle: ruby19
   SupportedStyles:
@@ -16,6 +16,8 @@ Style/HashSyntax:
   - never
   UseHashRocketsWithSymbolValues: false
   PreferHashRocketsForNonAlnumEndingSymbols: false
+Layout/SpaceAroundOperators:
+  Enabled: true
 
 ==> 000.rb 27 <==
 x = { :a => 0, :b   =>  2}

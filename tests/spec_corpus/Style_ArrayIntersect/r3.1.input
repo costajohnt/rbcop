@@ -127,15 +127,3 @@ array1.none? { array2.member?(_1) }
 ==> 036.rb 29 <==
 array1.none? { member?(_1) }
 
-==> 037.rb 68 <==
-(conditions.pluck("type") & %w[customer_country ip_country]).blank?
-
-==> 038.rb 27 <==
-a.intersection(b).present?
-
-==> 039.rb 25 <==
-a.intersection(b).blank?
-
-==> 040.rb 13 <==
-alpha & beta
-

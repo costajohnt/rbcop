@@ -1,0 +1,31 @@
+==> offenses exit=1 346 <==
+000.rb:3:3: C: [Correctable] Layout/RescueEnsureAlignment: `rescue` at 3, 2 is not aligned with `begin` at 1, 1.
+001.rb:3:3: C: [Correctable] Layout/RescueEnsureAlignment: `ensure` at 3, 2 is not aligned with `def foo` at 1, 1.
+003.rb:3:3: C: [Correctable] Layout/RescueEnsureAlignment: `rescue` at 3, 2 is not aligned with `x = [begin` at 1, 1.
+
+==> autocorrect exit=0 340 <==
+000.rb:3:3: C: [Corrected] Layout/RescueEnsureAlignment: `rescue` at 3, 2 is not aligned with `begin` at 1, 1.
+001.rb:3:3: C: [Corrected] Layout/RescueEnsureAlignment: `ensure` at 3, 2 is not aligned with `def foo` at 1, 1.
+003.rb:3:3: C: [Corrected] Layout/RescueEnsureAlignment: `rescue` at 3, 2 is not aligned with `x = [begin` at 1, 1.
+
+==> corrected/000.rb 32 <==
+	begin
+		foo
+	rescue
+		bar
+	end
+
+==> corrected/001.rb 34 <==
+	def foo
+		bar
+	ensure
+		baz
+	end
+
+==> corrected/003.rb 38 <==
+	x = [begin
+		foo
+	rescue
+		bar
+	end]
+

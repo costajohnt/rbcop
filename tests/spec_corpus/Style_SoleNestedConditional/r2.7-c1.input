@@ -1,4 +1,4 @@
-==> .rubocop.yml 159 <==
+==> .rubocop.yml 201 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,10 +6,24 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Style/SoleNestedConditional:
-  AllowModifier: true
+  AllowModifier: false
+Style/IfUnlessModifier:
+  Enabled: false
 
-==> 000.rb 40 <==
+==> 000.rb 56 <==
 if foo
-  do_something if bar
-end if baz
+  # Comment.
+  if bar
+    do_something
+  end
+end
+
+==> 001.rb 92 <==
+# Outer comment.
+if foo
+  # Comment.
+  if bar # nested condition
+    do_something
+  end
+end
 

@@ -1,4 +1,4 @@
-==> offenses exit=1 2223 <==
+==> offenses exit=1 2106 <==
 000.rb:1:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 001.rb:1:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 002.rb:1:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
@@ -13,13 +13,12 @@
 011.rb:1:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 012.rb:1:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 013.rb:1:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-033.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-040.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-041.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-042.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-043.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+036.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+037.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+038.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+039.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 
-==> autocorrect exit=0 2185 <==
+==> autocorrect exit=0 2070 <==
 000.rb:1:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 001.rb:1:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 002.rb:1:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
@@ -34,11 +33,10 @@
 011.rb:1:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 012.rb:1:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 013.rb:1:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-033.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-040.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-041.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-042.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
-043.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+036.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+037.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+038.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+039.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
 
 ==> corrected/000.rb 10 <==
 CONST = 1
@@ -82,23 +80,19 @@ CONST = [1, 2, 3].count { |x| bar?(x) }
 ==> corrected/013.rb 37 <==
 CONST = [1, 2, 3].count { bar?(_1) }
 
-==> corrected/033.rb 41 <==
-# frozen_string_literal: true
-CONST = ""
-
-==> corrected/040.rb 45 <==
+==> corrected/036.rb 45 <==
 # frozen_string_literal: true
 CONST = "#{a}"
 
-==> corrected/041.rb 44 <==
+==> corrected/037.rb 44 <==
 # frozen_string_literal: true
 CONST = "#@a"
 
-==> corrected/042.rb 45 <==
+==> corrected/038.rb 45 <==
 # frozen_string_literal: true
 CONST = "#@@a"
 
-==> corrected/043.rb 44 <==
+==> corrected/039.rb 44 <==
 # frozen_string_literal: true
 CONST = "#$a"
 

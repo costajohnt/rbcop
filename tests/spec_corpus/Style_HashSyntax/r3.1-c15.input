@@ -1,4 +1,4 @@
-==> .rubocop.yml 191 <==
+==> .rubocop.yml 230 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,23 +6,33 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 3.1
 Style/HashSyntax:
-  EnforcedStyle: no_mixed_keys
-  EnforcedShorthandSyntax: always
+  EnforcedStyle: ruby19
+  SupportedStyles:
+  - ruby19
+  - hash_rockets
+  EnforcedShorthandSyntax: never
 
-==> 000.rb 16 <==
-f(k => 1, b: b)
+==> 000.rb 13 <==
+{foo:, bar:}
 
-==> 001.rb 17 <==
-f(:a => a, b: b)
+==> 001.rb 27 <==
+{foo:, bar: bar, baz: qux}
 
-==> 002.rb 56 <==
-def do_something(if:, bar:)
-  f(:a => a, if:, bar:)
+==> 002.rb 37 <==
+foo bar, baz:, qux: qux if condition
+
+==> 003.rb 14 <==
+foo bar:;
+baz
+
+==> 004.rb 60 <==
+def do_something(if:, next:, bar:)
+  {if:, next:, bar:}
 end
 
-==> 003.rb 16 <==
-f(a: a, k => 1)
+==> 005.rb 21 <==
+{foo: bar, bar: foo}
 
-==> 004.rb 17 <==
-f(a: a, :b => b)
+==> 006.rb 21 <==
+{foo: foo, bar: bar}
 

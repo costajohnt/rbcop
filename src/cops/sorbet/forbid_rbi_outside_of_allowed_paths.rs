@@ -59,7 +59,7 @@ impl Cop for ForbidRBIOutsideOfAllowedPaths {
             return cx.add_global("AllowedPaths cannot be empty");
         }
         let cwd = crate::config::cwd();
-        let rel = cx.src.absolute_path().replacen(&format!("{}/", cwd.display()), "", 1);
+        let rel = cx.src.absolute_path().replacen(&format!("{}/", crate::config::ruby_path(&cwd)), "", 1);
         let rel: Vec<char> = rel.chars().collect();
         if !paths.iter().any(|p| fnmatch(&p.chars().collect::<Vec<_>>(), &rel, true)) {
             cx.add_global(format!("RBI file path should match one of: {}", paths.join(", ")));

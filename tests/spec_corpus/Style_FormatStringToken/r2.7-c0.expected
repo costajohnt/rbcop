@@ -1,4 +1,393 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 13609 <==
+008.rb:1:7: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+009.rb:1:14: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+010.rb:1:10: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+011.rb:1:9: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+012.rb:1:2: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+013.rb:1:7: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+014.rb:1:6: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+015.rb:1:21: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+015.rb:1:44: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+016.rb:1:40: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+017.rb:2:3: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+018.rb:1:16: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+019.rb:1:17: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+022.rb:1:16: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+023.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+023.rb:1:15: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+025.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+026.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+028.rb:1:9: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+029.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+030.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+030.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+031.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+032.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+033.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+034.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+034.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+035.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+036.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+037.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+038.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+038.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+039.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+040.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+041.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+042.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+042.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+043.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+044.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+045.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+046.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+046.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+047.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+048.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+049.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+050.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+050.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+051.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+052.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+053.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+054.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+054.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+055.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+056.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+057.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+058.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+058.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+059.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+060.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+061.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+062.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+062.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+063.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+064.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+065.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+066.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+066.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+067.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+068.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+069.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+070.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+070.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+071.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+072.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+073.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+074.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+074.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+075.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+076.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+077.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+078.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+078.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+079.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+080.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+081.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+082.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+082.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+083.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+084.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+085.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+086.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+086.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+087.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+088.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+089.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+090.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+090.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+091.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+092.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+093.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+094.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+094.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+095.rb:2:21: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+096.rb:1:29: C: [Correctable] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+097.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+098.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+098.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+099.rb:1:2: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+100.rb:1:11: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=1 13519 <==
+008.rb:1:7: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+009.rb:1:14: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+010.rb:1:10: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+011.rb:1:9: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+012.rb:1:2: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+013.rb:1:7: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+014.rb:1:6: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+015.rb:1:21: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+015.rb:1:44: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+016.rb:1:40: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+017.rb:2:3: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+018.rb:1:16: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+019.rb:1:17: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+022.rb:1:16: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+023.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+023.rb:1:15: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+025.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+026.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+028.rb:1:9: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+029.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+030.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+030.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+031.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+032.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+033.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+034.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+034.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+035.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+036.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+037.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+038.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+038.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+039.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+040.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+041.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+042.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+042.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+043.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+044.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+045.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+046.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+046.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+047.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+048.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+049.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+050.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+050.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+051.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+052.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+053.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+054.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+054.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+055.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+056.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+057.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+058.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+058.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+059.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+060.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+061.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+062.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+062.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+063.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+064.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+065.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+066.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+066.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+067.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+068.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+069.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+070.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+070.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+071.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+072.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+073.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+074.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+074.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+075.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+076.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+077.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+078.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+078.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+079.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+080.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+081.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+082.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+082.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+083.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+084.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+085.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+086.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+086.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+087.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+088.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+089.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+090.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+090.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+091.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+092.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+093.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+094.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+094.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+095.rb:2:21: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+096.rb:1:29: C: [Corrected] Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+097.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+098.rb:1:9: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+098.rb:1:12: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over unannotated tokens (like `%s`).
+099.rb:1:2: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+100.rb:1:11: C: Style/FormatStringToken: Prefer annotated tokens (like `%<foo>s`) over template tokens (like `%{foo}`).
+
+==> corrected/009.rb 28 <==
+format("c#{b}%<template>s")
+
+==> corrected/010.rb 31 <==
+sprintf('%<foo>s', foo: 'bar')
+
+==> corrected/011.rb 30 <==
+printf('%<foo>s', foo: 'bar')
+
+==> corrected/012.rb 27 <==
+'%<foo>s' % { foo: 'bar' }
+
+==> corrected/013.rb 32 <==
+"c#{b}%<foo>s" % { foo: 'bar' }
+
+==> corrected/018.rb 37 <==
+Kernel.format('%<foo>s', foo: 'bar')
+
+==> corrected/019.rb 38 <==
+Kernel.sprintf('%<foo>s', foo: 'bar')
+
+==> corrected/022.rb 39 <==
+{ bar: format('%<foo>s', foo: 'foo') }
+
+==> corrected/025.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>A + bar %<template>s
+HEREDOC
+
+==> corrected/026.rb 49 <==
+format("a#{b}%<named>A c#{d}%<template>s e#{f}")
+
+==> corrected/028.rb 24 <==
+format("%<a>s", a: foo)
+
+==> corrected/031.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>B + bar %<template>s
+HEREDOC
+
+==> corrected/032.rb 49 <==
+format("a#{b}%<named>B c#{d}%<template>s e#{f}")
+
+==> corrected/035.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>E + bar %<template>s
+HEREDOC
+
+==> corrected/036.rb 49 <==
+format("a#{b}%<named>E c#{d}%<template>s e#{f}")
+
+==> corrected/039.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>G + bar %<template>s
+HEREDOC
+
+==> corrected/040.rb 49 <==
+format("a#{b}%<named>G c#{d}%<template>s e#{f}")
+
+==> corrected/043.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>X + bar %<template>s
+HEREDOC
+
+==> corrected/044.rb 49 <==
+format("a#{b}%<named>X c#{d}%<template>s e#{f}")
+
+==> corrected/047.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>a + bar %<template>s
+HEREDOC
+
+==> corrected/048.rb 49 <==
+format("a#{b}%<named>a c#{d}%<template>s e#{f}")
+
+==> corrected/051.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>b + bar %<template>s
+HEREDOC
+
+==> corrected/052.rb 49 <==
+format("a#{b}%<named>b c#{d}%<template>s e#{f}")
+
+==> corrected/055.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>c + bar %<template>s
+HEREDOC
+
+==> corrected/056.rb 49 <==
+format("a#{b}%<named>c c#{d}%<template>s e#{f}")
+
+==> corrected/059.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>d + bar %<template>s
+HEREDOC
+
+==> corrected/060.rb 49 <==
+format("a#{b}%<named>d c#{d}%<template>s e#{f}")
+
+==> corrected/063.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>e + bar %<template>s
+HEREDOC
+
+==> corrected/064.rb 49 <==
+format("a#{b}%<named>e c#{d}%<template>s e#{f}")
+
+==> corrected/067.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>f + bar %<template>s
+HEREDOC
+
+==> corrected/068.rb 49 <==
+format("a#{b}%<named>f c#{d}%<template>s e#{f}")
+
+==> corrected/071.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>g + bar %<template>s
+HEREDOC
+
+==> corrected/072.rb 49 <==
+format("a#{b}%<named>g c#{d}%<template>s e#{f}")
+
+==> corrected/075.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>i + bar %<template>s
+HEREDOC
+
+==> corrected/076.rb 49 <==
+format("a#{b}%<named>i c#{d}%<template>s e#{f}")
+
+==> corrected/079.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>o + bar %<template>s
+HEREDOC
+
+==> corrected/080.rb 49 <==
+format("a#{b}%<named>o c#{d}%<template>s e#{f}")
+
+==> corrected/083.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>p + bar %<template>s
+HEREDOC
+
+==> corrected/084.rb 49 <==
+format("a#{b}%<named>p c#{d}%<template>s e#{f}")
+
+==> corrected/087.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>s + bar %<template>s
+HEREDOC
+
+==> corrected/088.rb 49 <==
+format("a#{b}%<named>s c#{d}%<template>s e#{f}")
+
+==> corrected/091.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>u + bar %<template>s
+HEREDOC
+
+==> corrected/092.rb 49 <==
+format("a#{b}%<named>u c#{d}%<template>s e#{f}")
+
+==> corrected/095.rb 70 <==
+format(<<-HEREDOC, foo: bar)
+foo %<named>x + bar %<template>s
+HEREDOC
+
+==> corrected/096.rb 49 <==
+format("a#{b}%<named>x c#{d}%<template>s e#{f}")
 

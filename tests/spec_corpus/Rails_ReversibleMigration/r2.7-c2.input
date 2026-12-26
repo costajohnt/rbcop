@@ -1,0 +1,40 @@
+==> .rubocop.yml 201 <==
+---
+plugins:
+- rubocop-rails
+AllCops:
+  MigratedSchemaVersion: '20240101010101'
+  TargetRailsVersion: 6.0
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> db/000/000.rb 145 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_table :users do |t|
+  t.remove(:posts, type: :text)
+end
+
+  end
+end
+
+==> db/001/001.rb 132 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_table :users do |t|
+  t.remove(:posts)
+end
+
+  end
+end
+
+==> db/002/002.rb 133 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    remove_columns(:posts, :title, :body, type: :text)
+
+  end
+end
+

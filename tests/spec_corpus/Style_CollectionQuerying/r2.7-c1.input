@@ -1,0 +1,15 @@
+==> .rubocop.yml 147 <==
+---
+AllCops:
+  ActiveSupportExtensionsEnabled: true
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000.rb 20 <==
+x.count(&:foo?) > 1
+
+==> 001.rb 12 <==
+x.count > 1
+
