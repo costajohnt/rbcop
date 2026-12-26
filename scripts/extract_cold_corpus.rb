@@ -98,6 +98,10 @@ class Extractor
     when :shared_examples, :shared_examples_for, :shared_context
       name = node.arguments.arguments.first
       ctx.shared[value(name, ctx)] = node.block
+    when :subject
+      # `subject(:cop) { config = RuboCop::Config.new(...); described_class.new(config) }`
+      write = body_of(node.block).find { |n| n.is_a?(Prism::LocalVariableWriteNode) && n.name == :config }
+      ctx.lets["config"] = [write.value, ctx] if write && node.arguments&.arguments&.first&.slice == ":cop"
     end
   end
 
@@ -227,10 +231,15 @@ class Extractor
 
     cop_config = let_value("cop_config", ctx) || {}
     other = let_value("other_cops", ctx) || {}
-    # rubocop-graphql's specs configure with `let(:config) { RuboCop::Config.new(hash) }` instead:
-    # its entry for the cop is the cop's config, the rest other cops'. Only for that department, so
-    # the other plugins' corpora are recorded as before.
-    if @cop.start_with?("GraphQL/") && (whole = config_new_value(ctx))
+    # Other specs configure with `let(:config) { RuboCop::Config.new(hash) }`: its entry for the cop
+    # is the cop's config, the rest other cops'. One the evaluator cannot resolve is reported, and
+    # the example is kept with the cop_config alone.
+    begin
+      whole = config_new_value(ctx)
+    rescue Unresolved => e
+      fail_at(node, "let(:config) ignored: #{e.message}")
+    end
+    if whole
       cop_config = (whole[@cop] || {}).merge(cop_config)
       other = whole.except(@cop).merge(other)
     end
@@ -268,13 +277,13 @@ class Extractor
   # `let(:config) { RuboCop::Config.new(<hash>) }`: the hash, else nil.
   def config_new_value(ctx)
     entry = ctx.lets["config"] or return nil
-    stmts = body_of(entry.first)
+    stmts = entry.first.is_a?(Prism::BlockNode) ? body_of(entry.first) : [entry.first]
     call = stmts.last
     return nil unless stmts.size == 1 && call.is_a?(Prism::CallNode) && call.name == :new &&
                       call.receiver&.slice == "RuboCop::Config"
 
     args = call.arguments&.arguments || []
-    hash = args.first && value(args.first, ctx)
+    hash = args.empty? ? {} : value(args.first, ctx)
     raise Unresolved, "RuboCop::Config.new of #{hash.class}" unless hash.is_a?(Hash)
 
     hash
@@ -388,13 +397,21 @@ class Extractor
     end
     return let_value(name, ctx) if ctx.lets.key?(name)
 
-    raise Unresolved, "unbound #{name}"
+    # The 'config' shared context's own lets (lib/rubocop/rspec/shared_contexts.rb).
+    case name
+    when "cop_config", "other_cops", "all_cops_config" then {}
+    when "ruby_version" then (ctx.ruby || UNTAGGED_RUBIES.first).to_f
+    when "rails_version" then ctx.rails&.to_f
+    else raise Unresolved, "unbound #{name}"
+    end
   end
 
   def call_value(node, ctx)
     if node.receiver.nil? && node.arguments.nil? && node.block.nil?
       return lookup(node.name.to_s, ctx)
     end
+
+    return @cop if node.slice == "described_class.badge.to_s"
 
     recv = value(node.receiver, ctx) if node.receiver
     args = (node.arguments&.arguments || []).map { |a| value(a, ctx) }
@@ -471,13 +488,26 @@ def snippet_path(cop, snip, idx)
   File.join(format("%03d", idx), f)
 end
 
+# Specs name styles with symbols too (`EnforcedStyle: :annotated`); a .rubocop.yml has strings, and
+# RuboCop refuses the symbol.
+def plain(v)
+  case v
+  when Symbol then v.to_s
+  when Array then v.map { |e| plain(e) }
+  when Hash then v.to_h { |k, e| [plain(k), plain(e)] }
+  else v
+  end
+end
+
 def rubocop_yml(snip)
   all = { "AllCops" => { "EnabledByDefault" => true, "NewCops" => "enable", "SuggestExtensions" => false,
                          "TargetRubyVersion" => snip[:ruby].to_f } }
   # PLUGINS=gem[,gem]: a plugin's specs run with the plugin loaded.
   all = { "plugins" => ENV["PLUGINS"].split(",") }.merge(all) if ENV["PLUGINS"]
   all["AllCops"]["TargetRailsVersion"] = snip[:rails].to_f if snip[:rails]
-  overrides = snip[:config].reject { |_, v| v.empty? }
+  overrides = plain(snip[:config].reject { |_, v| v.empty? })
+  # A spec's own AllCops adds to the target Ruby above, it does not replace it.
+  all["AllCops"] = (overrides.delete("AllCops") || {}).compact.merge(all["AllCops"])
   # `--only` refuses Lint/RedundantCopDisableDirective, so the spec corpus runs it alone this way.
   if SPEC_MODE && snip[:config].key?("Lint/RedundantCopDisableDirective")
     all["AllCops"] = all["AllCops"].except("EnabledByDefault").merge("DisabledByDefault" => true)

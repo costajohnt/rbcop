@@ -139,7 +139,8 @@ jobs:
           cargo install --locked "cargo-deny@$CARGO_DENY_VERSION"
           cargo deny check advisories
 
-  # Every recorded fixture under tests/ re-records unchanged with RuboCop 1.93.0 (#728). Its own
+  # The recorded fixtures under tests/ re-record unchanged with RuboCop 1.93.0 (#728), except
+  # tests/spec_corpus (scripts/check-fixtures.sh says why). Its own
   # job, beside the fast tier: it needs no Rust, and RuboCop runs take minutes. The recordings also
   # had mcp and rubydex (and their dependencies) on the gem path; they go into a gem home of their
   # own, as on the CI host (docs/history/rubocop-upgrades.md).

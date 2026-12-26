@@ -13,3 +13,6 @@ Lint_PercentSymbolArray/r2.7/011.rb
 Layout_LineLength/r2.7-c16
 #
 # rbcop bugs found by this corpus, filed as issues:
+#
+# RuboCop rejects the config (`AllowRBS` is an obsolete option), so there is nothing to compare.
+Sorbet_EnforceSignatures/r2.7-c5

@@ -1,0 +1,13 @@
+# Cops whose spec examples scripts/extract_cold_corpus.rb records without a single offense.
+plugins:
+  - rubocop-rspec
+  - rubocop-factory_bot
+  - rubocop-sorbet
+AllCops:
+  TargetRubyVersion: 3.4
+  UseProjectIndex: true
+  Include:
+    - '**/*.rb'
+    - '**/*.rbi'
+  NewCops: enable
+  SuggestExtensions: false
