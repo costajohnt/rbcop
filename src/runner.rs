@@ -565,7 +565,7 @@ fn investigate(
         let (r, t) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8);
         (r, t, Vec::new(), Vec::new())
     };
-    let sclass_returns = if parser_gem { crate::syntax::sclass_returns(&result) } else { Vec::new() };
+    let accepted_offsets = if parser_gem { crate::syntax::accepted_offsets(&result) } else { Vec::new() };
     // The depth guard is asked up to four times below; the tree is walked for it once (#388), in
     // the same walk as the error checks that need a tree (#780): None when too deep.
     let checks = std::cell::OnceCell::new();
@@ -573,7 +573,7 @@ fn investigate(
     let too_deep = || checks().is_none();
     let mut errors: Vec<(usize, usize, String)> = result
         .errors()
-        .filter(|e| !tolerated(e, parser_gem, cfg.target_ruby, text, &sclass_returns))
+        .filter(|e| !tolerated(e, parser_gem, cfg.target_ruby, text, &accepted_offsets))
         .map(|e| {
             let loc = e.location();
             crate::syntax::translate(e.type_name(), e.message(), loc.start_offset(), loc.end_offset(), text)
@@ -588,7 +588,7 @@ fn investigate(
             file_error(format!("rbcop: {display}: nested more than {MAX_AST_DEPTH} levels deep, not inspected."));
             return (Vec::new(), None, Vec::new());
         }
-        errors = parser_gem_errors(&result, &tokens, text, cfg.target_ruby, &sclass_returns);
+        errors = parser_gem_errors(&result, &tokens, text, cfg.target_ruby, &accepted_offsets);
     }
     // Pattern variable names the parser gem's builder rejects, only reached when Prism found no
     // error (a tree walk, so only on trees the depth check below accepts).
@@ -1036,9 +1036,9 @@ fn parser_gem_errors(
     tokens: &[ruby_prism::Token],
     text: &str,
     target_ruby: f64,
-    sclass_returns: &[usize],
+    accepted_offsets: &[usize],
 ) -> Vec<(usize, usize, String)> {
-    let kept = |e: &ruby_prism::Diagnostic| !tolerated(e, true, target_ruby, text, sclass_returns);
+    let kept = |e: &ruby_prism::Diagnostic| !tolerated(e, true, target_ruby, text, accepted_offsets);
     // A stray backslash is the parser gem's lexer error: reported, then skipped (no recovery).
     let bare_backslash = |e: &ruby_prism::Diagnostic| {
         let loc = e.location();
@@ -1654,19 +1654,26 @@ const TOLERATED_ERRORS: &[&str] =
 /// finds it unterminated. Before 2.5 `return` in a class/module body is accepted (the builder's
 /// `invalid_return` check is 2.5+), and below 3.3 in a singleton class body (#640). Before the target that has anonymous forwarding (`&` 3.1, `*`
 /// and `**` 3.2) the grammar fails on the argument, with no "no anonymous ... parameter" error.
+/// In a block or lambda the parser gem accepts any anonymous argument below 3.3, also one that no
+/// parameter list declares or that both the block and the method do (`def m(*)`, `a { |*| b(*) }`).
 pub fn tolerated(
     e: &ruby_prism::Diagnostic,
     parser_gem: bool,
     target_ruby: f64,
     text: &str,
-    sclass_returns: &[usize],
+    accepted_offsets: &[usize],
 ) -> bool {
     let kind = e.type_name();
     (parser_gem && TOLERATED_ERRORS.contains(&kind))
         || (kind == "return_invalid"
-            && (target_ruby < 2.5 || (parser_gem && sclass_returns.contains(&e.location().start_offset()))))
+            && (target_ruby < 2.5 || (parser_gem && accepted_offsets.contains(&e.location().start_offset()))))
+        || (parser_gem
+            && kind.starts_with("argument_no_forwarding_")
+            && accepted_offsets.contains(&e.location().start_offset()))
         || (kind == "argument_no_forwarding_ampersand" && target_ruby < 3.1)
         || (matches!(kind, "argument_no_forwarding_star" | "argument_no_forwarding_star_star") && target_ruby < 3.2)
+        || (parser_gem
+            && matches!(kind, "argument_conflict_ampersand" | "argument_conflict_star" | "argument_conflict_star_star"))
         || (kind == "parameter_circular" && target_ruby < 2.7)
         || (kind == "parameter_numbered_reserved" && target_ruby < 3.0)
         || ((kind.starts_with("numbered_parameter_") || kind == "expression_not_writable_numbered")
