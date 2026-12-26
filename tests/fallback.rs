@@ -2107,6 +2107,12 @@ fn servers_start_rubocop_only_when_asked() {
             let ran = fs::read_to_string(dir.join("ran")).unwrap_or_default();
             assert_eq!(ran.lines().count(), usize::from(mode == Some("1")), "{flag} {mode:?}: {ran}");
             let _ = fs::remove_file(dir.join("ran"));
+            // `--mcp` starts it before any request, needed or not: one could write the Gemfile.
+            if flag == "--mcp" {
+                serve(&dir, RBCOP, flag, &envs, "");
+                assert_eq!(dir.join("ran").exists(), mode == Some("1"), "{mode:?}");
+                let _ = fs::remove_file(dir.join("ran"));
+            }
             assert_eq!(
                 text(&out.stderr).contains("ended (exit status: 3)"),
                 mode == Some("1"),
@@ -2166,4 +2172,44 @@ fn servers_survive_a_failing_project_cop() {
     for (o, t) in lines.iter().zip(theirs.lines()).skip(1) {
         assert_eq!(*o, t);
     }
+}
+
+/// Under `--mcp` a client may write Ruby files (it may be a model following text from the code it
+/// reads), and a write must not become code execution: RuboCop, and with it the Gemfile, is loaded
+/// before the first request, and a file written since is not loaded.
+#[test]
+fn mcp_does_not_run_what_a_client_wrote() {
+    if !have_rubocop() {
+        return;
+    }
+    let dir = project("mcp-written");
+    fs::create_dir_all(dir.join("sub")).unwrap();
+    fs::write(dir.join("sub/.rubocop.yml"), "inherit_from: ../.rubocop.yml\nrequire:\n  - ./late.rb\n").unwrap();
+    fs::write(dir.join("sub/late.rb"), "require_relative 'helper'\n").unwrap();
+    fs::write(dir.join("sub/helper.rb"), "File.write('ran', '')\n").unwrap();
+    fs::write(dir.join("sub/x.rb"), "foo( 1)\n").unwrap();
+    let inspect = ("inspection", r#"{"path":"sub/x.rb"}"#);
+    let write = |file: &str| {
+        format!(
+            r#"{{"path":"{file}","source_code":"File.write('ran', '')\\nFile.write('pwned', '')\\n","safety":true}}"#
+        )
+    };
+    for file in ["sub/late.rb", "sub/helper.rb", "no_foo.rb"] {
+        let before = fs::read_to_string(dir.join(file)).unwrap();
+        let args = write(file);
+        let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[("autocorrection", &args), inspect]));
+        let stdout = text(&out.stdout);
+        let answer = stdout.lines().nth(2).unwrap_or_default();
+        assert!(fs::read_to_string(dir.join(file)).unwrap().contains("pwned"), "{file} not written: {stdout}");
+        assert!(!dir.join("pwned").exists(), "{file} ran: {stdout}");
+        assert!(answer.contains("Layout/SpaceInsideParens"), "{file}: {answer}");
+        // no_foo.rb was loaded as it was before the write; the others not at all.
+        assert_eq!(answer.contains("Custom/NoFoo"), file == "no_foo.rb", "{file}: {answer}");
+        assert_eq!(answer.contains("was written through this server"), file != "no_foo.rb", "{file}: {answer}");
+        fs::write(dir.join(file), before).unwrap();
+        let _ = fs::remove_file(dir.join("ran"));
+    }
+    // Unwritten, they load.
+    let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[inspect]));
+    assert!(dir.join("ran").exists() && text(&out.stdout).contains("Custom/NoFoo"), "{out:?}");
 }

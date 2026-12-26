@@ -39,6 +39,20 @@ module RbcopServer
     end
   end
 
+  # Every file Ruby loads (require, require_relative, load, autoload) passes here: one that a client
+  # had rbcop write must not run, as a tool call would then execute what it wrote.
+  WRITTEN = []
+  module LoadGuard
+    def load_iseq(path)
+      if WRITTEN.any? { |file| File.identical?(file, path) }
+        raise "#{path} was written through this server, which does not run it; restart the server to load it"
+      end
+
+      super if defined?(super)
+    end
+  end
+  RubyVM::InstructionSequence.singleton_class.prepend(LoadGuard)
+
   def self.reply(hash)
     REPLIES.write(MARK, JSON.generate(hash), "\n")
     REPLIES.flush
@@ -61,6 +75,7 @@ module RbcopServer
   def self.inspect_buffer(request, config_store)
     request[:lsp] ? RuboCop::LSP.enable : RuboCop::LSP.disable
     ENV['RBCOP_FALLBACK_SYNTAX'] = request[:every_cop] ? '1' : nil
+    WRITTEN.replace(request[:written])
     Buffer::INDEX.clear if request[:reset_index]
     [RbcopFiles::UNCACHED, RbcopFiles::ERRORED].each(&:clear)
     options = { force_exclusion: true, editing: request[:editing], except: request[:except], stdin: request[:source] }

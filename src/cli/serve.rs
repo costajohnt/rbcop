@@ -29,6 +29,8 @@ pub struct Runtime {
     /// Runtime#errors and #warnings: the last run's, as printed.
     pub errors: Vec<String>,
     pub warnings: Vec<String>,
+    /// The files a client had `--mcp` write: the RuboCop child does not load them as Ruby code.
+    pub written: Vec<PathBuf>,
     /// The command line's, for the RuboCop child.
     opts: Options,
     rubocop: Fallback,
@@ -116,6 +118,7 @@ impl Runtime {
             raise_cop_error: true,
             errors: Vec::new(),
             warnings: Vec::new(),
+            written: Vec::new(),
             opts,
             rubocop: Fallback::Idle,
         }
@@ -157,7 +160,7 @@ impl Runtime {
                 }
                 None
             }
-            Fallback::Running(server) => match server.inspect(request) {
+            Fallback::Running(server) => match server.inspect(request, &self.written) {
                 Ok(reply) => Some(reply),
                 Err(fallback::Failure::Request(e)) => {
                     eprintln!("{e}");

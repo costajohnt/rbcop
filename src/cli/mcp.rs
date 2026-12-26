@@ -72,10 +72,9 @@ pub fn serve(store: Store, pwd_config: Arc<Resolved>, opts: Options) -> Result<u
     let repo = rbcop::targets::pin_repository();
     let mut runtime = Runtime::new(store, pwd_config, opts, false);
     runtime.raise_cop_error = false;
-    // Before any request, which may write Ruby files: the project's cops run as they are now.
-    if runtime.store.requires_ruby_code() {
-        runtime.start_rubocop();
-    }
+    // Under RBCOP_FALLBACK=1, before any request: one may write the Gemfile or a cop file, and the
+    // project's Ruby runs as it is now. What is loaded later is checked against `written`.
+    runtime.start_rubocop();
     let metadata: Vec<(PathBuf, Option<(u64, u64)>)> =
         repo.map_or(Vec::new(), |r| [&r.git_dir, &r.common_dir].map(|d| (d.clone(), file_id(d))).to_vec());
     let mut server = Server { runtime, roots, metadata, initialized: false };
@@ -699,7 +698,7 @@ impl Server {
     /// stays), else Util.replace_file_contents; its likely errors are RuboCop::Errors. Through
     /// autocorrect::write_source as `-a` writes, never via a symlink. Deliberate difference: a
     /// missing file is not created (RuboCop creates it); every caller writes an existing file.
-    fn write_file(&self, path: &str, content: &str) -> Result<(), ToolFail> {
+    fn write_file(&mut self, path: &str, content: &str) -> Result<(), ToolFail> {
         let real = self.contain(path)?;
         if runs_code_when_loaded(&real) {
             return Err(refuse_evaluated(path, &real));
@@ -708,6 +707,8 @@ impl Server {
             return Ok(());
         }
         let _synced = autocorrect::SyncWrittenDirs;
+        // Before the write, so that one that fails halfway counts.
+        self.runtime.written.push(real.clone());
         autocorrect::write_source(&real, content, None, &self.roots).map(drop).map_err(
             |e| match super::cache::os_errno(&e) {
                 Some(libc::EPERM) => ToolFail::Rubo(format!("Operation not permitted: {path}")),

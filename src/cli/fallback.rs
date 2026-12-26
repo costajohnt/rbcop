@@ -657,7 +657,7 @@ fn parse_report(
             todo: false,
             edits: (!edits.is_empty()).then(|| edits.split(';').filter_map(parse_edit).collect()),
         };
-        found.offenses.entry(path).or_insert_with(Vec::new).push(offense);
+        found.offenses.entry(path).or_default().push(offense);
     }
     Ok(())
 }
@@ -740,7 +740,8 @@ impl Server {
         Ok(server)
     }
 
-    pub fn inspect(&mut self, r: &Request) -> Result<Reply, Failure> {
+    /// `written`: files it must not load (Runtime::written).
+    pub fn inspect(&mut self, r: &Request, written: &[PathBuf]) -> Result<Reply, Failure> {
         let list = |l: &mut dyn Iterator<Item = &str>| Json::Arr(l.map(|s| Json::Str(s.into())).collect());
         let mode = match r.autocorrect {
             None => Json::Null,
@@ -757,6 +758,7 @@ impl Server {
             ("editing", Json::Bool(r.editing)),
             ("lsp", Json::Bool(rbcop::helpers::lsp::enabled())),
             ("every_cop", Json::Bool(r.implemented.is_empty())),
+            ("written", Json::Arr(written.iter().map(|p| Json::Str(rbcop::config::ruby_path(p))).collect())),
             ("reset_index", Json::Bool(std::mem::take(&mut self.reset_index))),
         ];
         let line = Json::Obj(request.map(|(k, v)| (k.to_string(), v)).into()).text() + "\n";

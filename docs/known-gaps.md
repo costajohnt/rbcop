@@ -16,10 +16,10 @@ the project being linted (as RuboCop does, since RuboCop runs that same code):
   it). Under `--lsp`, `--mcp`, the server options, `--editor-mode` or `--stdin` (an editor opening
   a project), given anywhere (command line, `.rubocop`, `RUBOCOP_OPTS`, abbreviated), it runs only
   with `RBCOP_FALLBACK=1`. `--lsp` and `--mcp` then keep one RuboCop running (#919), which has the
-  project's Ruby loaded from its start until the server ends: `--mcp` starts it before it answers
-  anything when the root configuration requires Ruby code, so a tool call that writes one of those
-  files does not run the new code. A configuration in a subdirectory has its Ruby loaded when a file
-  there is first inspected, after any such write, as in RuboCop's own server. Turn it off with `RBCOP_FALLBACK=0`: the fallback then starts no Ruby at all,
+  project's Ruby loaded from its start until the server ends: `--mcp` starts it before it reads a
+  request, and it never loads a file that a client had this server write (a subdirectory's
+  configuration may require one later): it reports that file instead, until the server is restarted.
+  RuboCop's own server runs it. Turn it off with `RBCOP_FALLBACK=0`: the fallback then starts no Ruby at all,
   and rbcop skips those cops (or refuses those options) with a notice.
 - **ERB in config files** (#650): a `.rubocop.yml` (or inherited file) containing `<%` is rendered
   by `ruby -rerb` in that file's directory, which runs the template's code. Only files with ERB tags
