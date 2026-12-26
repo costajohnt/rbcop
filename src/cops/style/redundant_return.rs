@@ -88,6 +88,12 @@ fn check_branch(cx: &mut Cx, node: &Node) {
             Some(b) => check_branch(cx, &b),
             None => {}
         },
+        // `x rescue y` is a parser `rescue` as well: its rescue body, then its body.
+        kind::RESCUE_MODIFIER_NODE => {
+            let r = node.as_rescue_modifier_node().unwrap();
+            check_branch(cx, &r.rescue_expression());
+            check_branch(cx, &r.expression());
+        }
         kind::BEGIN_NODE => {
             // kwbegin / ensure / rescue: the rescue bodies and else, or the main body.
             let b = node.as_begin_node().unwrap();

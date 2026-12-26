@@ -1,0 +1,8 @@
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+  NewCops: disable
+Style/MultilineMemoization:
+  EnforcedStyle: braces
+Style/BlockDelimiters:
+  EnforcedStyle: braces_for_chaining
