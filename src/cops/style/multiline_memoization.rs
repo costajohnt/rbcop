@@ -34,7 +34,9 @@ impl Cop for MultilineMemoization {
         let (open, close) = if braces {
             let Some(b) = rhs.as_begin_node() else { return };
             let Some(kw) = b.begin_keyword_loc() else { return };
-            if b.rescue_clause().is_some() || b.ensure_clause().is_some() {
+            // contains_rescue_or_ensure?: a statement `x rescue y` is a parser `rescue` as well.
+            let modifier = |s: ruby_prism::StatementsNode| s.body().iter().any(|n| n.as_rescue_modifier_node().is_some());
+            if b.rescue_clause().is_some() || b.ensure_clause().is_some() || b.statements().is_some_and(modifier) {
                 return;
             }
             let Some(end_kw) = b.end_keyword_loc() else { return };
