@@ -528,7 +528,8 @@ impl Server {
         let file = path.unwrap_or("example.rb");
         let real = self.contain(file)?;
         if path.is_some() && !request.dry_run {
-            if runs_code_when_loaded(&real) {
+            // Bundler evaluates its files where the RuboCop child's load guard does not see it.
+            if runs_code_when_loaded(&real) || (super::fallback::rubocop().is_some() && bundle_file(&real)) {
                 return Err(refuse_evaluated(file, &real));
             }
             if !self.ruby_target(&real) {
@@ -557,6 +558,9 @@ impl Server {
                     ruby_path(&real)
                 )));
             }
+            // The client's own code, unlike what `correct_file` corrects: before the write, so that
+            // one that fails halfway counts.
+            self.runtime.written.push(real);
             self.write_file(path, &corrected)?;
         }
         Ok(corrected)
@@ -698,7 +702,7 @@ impl Server {
     /// stays), else Util.replace_file_contents; its likely errors are RuboCop::Errors. Through
     /// autocorrect::write_source as `-a` writes, never via a symlink. Deliberate difference: a
     /// missing file is not created (RuboCop creates it); every caller writes an existing file.
-    fn write_file(&mut self, path: &str, content: &str) -> Result<(), ToolFail> {
+    fn write_file(&self, path: &str, content: &str) -> Result<(), ToolFail> {
         let real = self.contain(path)?;
         if runs_code_when_loaded(&real) {
             return Err(refuse_evaluated(path, &real));
@@ -707,8 +711,6 @@ impl Server {
             return Ok(());
         }
         let _synced = autocorrect::SyncWrittenDirs;
-        // Before the write, so that one that fails halfway counts.
-        self.runtime.written.push(real.clone());
         autocorrect::write_source(&real, content, None, &self.roots).map(drop).map_err(
             |e| match super::cache::os_errno(&e) {
                 Some(libc::EPERM) => ToolFail::Rubo(format!("Operation not permitted: {path}")),
@@ -731,6 +733,13 @@ impl Server {
 fn runs_code_when_loaded(path: &Path) -> bool {
     let name = path.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
     name.ends_with(".yml") || name.ends_with(".yaml") || name == ".rubocop"
+}
+
+/// A file Bundler evaluates: a Gemfile (`Gemfile.local`, `rails.gemfile` for eval_gemfile), gems.rb
+/// or a gemspec.
+fn bundle_file(path: &Path) -> bool {
+    let name = path.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
+    name.starts_with("gemfile") || name.ends_with(".gemfile") || name == "gems.rb" || name.ends_with(".gemspec")
 }
 
 /// The file's first line without its line break ("" when unreadable or empty).

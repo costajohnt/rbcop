@@ -2209,6 +2209,15 @@ fn mcp_does_not_run_what_a_client_wrote() {
         fs::write(dir.join(file), before).unwrap();
         let _ = fs::remove_file(dir.join("ran"));
     }
+    // Bundler evaluates these rather than loading them.
+    for file in ["Gemfile", "x.gemspec", "gems.rb"] {
+        fs::write(dir.join(file), "").unwrap();
+        let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[("autocorrection", &write(file))]));
+        assert!(text(&out.stdout).contains("not written"), "{file}: {out:?}");
+        assert_eq!(fs::read_to_string(dir.join(file)).unwrap(), "", "{file}");
+        fs::remove_file(dir.join(file)).unwrap();
+    }
+    fs::write(dir.join("Gemfile"), "").unwrap();
     // Unwritten, they load.
     let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[inspect]));
     assert!(dir.join("ran").exists() && text(&out.stdout).contains("Custom/NoFoo"), "{out:?}");

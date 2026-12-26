@@ -18,8 +18,8 @@ the project being linted (as RuboCop does, since RuboCop runs that same code):
   with `RBCOP_FALLBACK=1`. `--lsp` and `--mcp` then keep one RuboCop running (#919), which has the
   project's Ruby loaded from its start until the server ends: `--mcp` starts it before it reads a
   request, and it never loads a file that a client had this server write (a subdirectory's
-  configuration may require one later): it reports that file instead, until the server is restarted.
-  RuboCop's own server runs it. Turn it off with `RBCOP_FALLBACK=0`: the fallback then starts no Ruby at all,
+  configuration may require one later): it reports that file instead, until the server is restarted. A client's source for a Gemfile, gems.rb
+  or gemspec is refused. RuboCop's own server does neither. Turn it off with `RBCOP_FALLBACK=0`: the fallback then starts no Ruby at all,
   and rbcop skips those cops (or refuses those options) with a notice.
 - **ERB in config files** (#650): a `.rubocop.yml` (or inherited file) containing `<%` is rendered
   by `ruby -rerb` in that file's directory, which runs the template's code. Only files with ERB tags
