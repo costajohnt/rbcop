@@ -28,6 +28,10 @@ pub fn serving() -> bool {
     SERVING.load(Ordering::Relaxed)
 }
 
+/// LSP::StdinRunner: `--lsp` and `--mcp` inspect a text they were given (`@options[:stdin]`), so
+/// Lint/ScriptPermission, whose correction is a chmod of the file, does not run.
+pub static STDIN_RUNS: AtomicBool = AtomicBool::new(false);
+
 pub fn enabled() -> bool {
     ENABLED.load(Ordering::Relaxed)
 }

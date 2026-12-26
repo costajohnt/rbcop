@@ -2216,6 +2216,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     // --stdin with -a/-A: the corrected source, printed after the report.
     let mut stdin_corrected: Option<String> = None;
     let write_roots = rbcop::autocorrect::write_roots(&cwd, &cli.paths);
+    rbcop::autocorrect::allow_modes_in(&write_roots);
     // One file: (report, corrected source to write back, infinite-loop error), or a read error.
     // -a/-A: read, correct until stable; offenses from every iteration come back (fixed ones marked
     // corrected). The file is written in the reporting loop below, in file order, as RuboCop does.

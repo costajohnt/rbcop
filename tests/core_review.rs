@@ -2478,3 +2478,31 @@ fn sarif_uri_turns_backslashes() {
     assert!(stdout.contains(r#""artifactLocation":{"uri":"a/b.rb"}"#), "{stdout}");
     let _ = fs::remove_dir_all(&dir);
 }
+
+/// Deliberate difference: Lint/ScriptPermission's chmod stays inside the project, as a corrected source does.
+#[cfg(unix)] // symlinks, Unix modes or euid
+#[test]
+fn autocorrect_changes_no_mode_outside_project() {
+    let (dir, outside) = (scratch("mode"), scratch("mode-outside"));
+    let mode = |p: &Path| fs::metadata(p).unwrap().permissions().mode() & 0o777;
+    let files = [dir.join("in.rb"), outside.join("out.rb")];
+    for f in &files {
+        fs::write(f, "#!/usr/bin/env ruby\n").unwrap();
+        fs::set_permissions(f, fs::Permissions::from_mode(0o644)).unwrap();
+    }
+    symlink(&files[1], dir.join("link.rb")).unwrap();
+    let run = |cwd: &Path, args: &[&str]| {
+        let out = rbcop(cwd, &[&["-A", "--only", "Lint/ScriptPermission", "--format", "emacs"], args].concat());
+        assert!(text(&out.stderr).is_empty(), "{}", text(&out.stderr));
+        text(&out.stdout)
+    };
+    let out = run(&dir, &[]);
+    assert!(out.contains("Script file link.rb doesn't have execute permission."), "{out}");
+    assert_eq!(files.each_ref().map(|f| mode(f)), [0o755, 0o644]);
+    // A file named on the command line is part of the project.
+    let named = files[1].to_str().unwrap();
+    run(&dir, &[named]);
+    assert_eq!(mode(&files[1]), 0o755);
+    let _ = fs::remove_dir_all(&dir);
+    let _ = fs::remove_dir_all(&outside);
+}
