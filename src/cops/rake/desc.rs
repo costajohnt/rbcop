@@ -1,6 +1,9 @@
 use crate::helpers::node_types::plain_block_params;
 use crate::helpers::rake::{is_receiverless, task_name};
 use crate::prelude::*;
+use crate::source::Source;
+use helpers::node_equality::same;
+use helpers::node_types::range;
 
 pub const NAME: &str = "Rake/Desc";
 pub static COP: Desc = Desc;
@@ -22,7 +25,7 @@ impl Cop for Desc {
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let call = node.as_call_node().unwrap();
-        if !is_receiverless(&call, "task") || task_with_desc(cx.ancestors, &call) {
+        if !is_receiverless(&call, "task") || task_with_desc(cx.src, cx.ancestors, &call) {
             return;
         }
         if task_name(&call, cx.src.target_ruby).as_deref() == Some("default") {
@@ -50,8 +53,10 @@ impl Cop for Desc {
 /// parent of type begin/block/kwbegin, else it counts as described. In a begin of two or more
 /// statements the statement before it is checked; Ruby's `children[-1]` makes the first statement
 /// look at the last one. As the only statement of a block (args before it), a kwbegin or parentheses
-/// (itself before it), or the program (no parent) it is never described.
-fn task_with_desc(ancestors: &[Node], call: &ruby_prism::CallNode) -> bool {
+/// (itself before it), or the program (no parent) it is never described. `children.find_index(task)`
+/// finds the first child equal to the task: an earlier `task :a`, or the send of the block it is in
+/// (`task(:a) { task :a }`), whose own `desc` then counts.
+fn task_with_desc(src: &Source, ancestors: &[Node], call: &ruby_prism::CallNode) -> bool {
     // `task(:x) { _1 }`: the send's parent is a numblock/itblock.
     if call.block().and_then(|b| b.as_block_node()).is_some_and(|b| !plain_block_params(b.parameters())) {
         return true;
@@ -62,8 +67,8 @@ fn task_with_desc(ancestors: &[Node], call: &ruby_prism::CallNode) -> bool {
     };
     let body: Vec<Node> = stmts.body().iter().collect();
     if body.len() >= 2 {
-        let start = call.location().start_offset();
-        let Some(i) = body.iter().position(|b| b.location().start_offset() == start) else { return true };
+        let task = range(&call.as_node());
+        let Some(i) = body.iter().position(|b| same(src, range(b), task)) else { return true };
         let prev = &body[(i + body.len() - 1) % body.len()];
         return prev
             .as_call_node()
@@ -71,7 +76,18 @@ fn task_with_desc(ancestors: &[Node], call: &ruby_prism::CallNode) -> bool {
     }
     match n.checked_sub(2).map(|i| &ancestors[i]) {
         None | Some(Node::ProgramNode { .. }) | Some(Node::ParenthesesNode { .. }) | Some(Node::EmbeddedStatementsNode { .. }) => false,
-        Some(p @ Node::BlockNode { .. }) => !plain_block_params(p.as_block_node().unwrap().parameters()),
+        Some(p @ Node::BlockNode { .. }) => {
+            if !plain_block_params(p.as_block_node().unwrap().parameters()) {
+                return true;
+            }
+            let owner = n.checked_sub(3).and_then(|i| ancestors[i].as_call_node());
+            match owner {
+                Some(o) if call.block().is_none() && is_receiverless(&o, "task") && same_args(src, &o, call) => {
+                    task_with_desc(src, &ancestors[..n - 3], &o)
+                }
+                _ => false,
+            }
+        }
         Some(p @ Node::LambdaNode { .. }) => !plain_block_params(p.as_lambda_node().unwrap().parameters()),
         Some(p @ Node::BeginNode { .. }) => {
             let b = p.as_begin_node().unwrap();
@@ -79,4 +95,9 @@ fn task_with_desc(ancestors: &[Node], call: &ruby_prism::CallNode) -> bool {
         }
         Some(_) => true,
     }
+}
+
+fn same_args(src: &Source, a: &ruby_prism::CallNode, b: &ruby_prism::CallNode) -> bool {
+    let (a, b) = (call_args(a), call_args(b));
+    a.len() == b.len() && a.iter().zip(&b).all(|(x, y)| same(src, range(x), range(y)))
 }

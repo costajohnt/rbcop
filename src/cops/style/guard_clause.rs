@@ -264,10 +264,13 @@ impl GuardClause {
             return;
         }
         if cx.cfg.bool("AllowConsecutiveConditionals") == Some(true) {
-            // the child before the node: the previous statement, or the parent if's condition
+            // consecutive_conditionals?: the child before the first one that equals the node (a
+            // statement, or the parent if's condition)
+            let range = |n: &Node| (n.location().start_offset(), n.location().end_offset());
+            let equal = |n: &Node| helpers::node_equality::same(cx.src, range(n), range(last));
             let prev_if = match stmts.len() {
-                1 => parent_is_if_with_cond.is_some_and(|c| if_parts(c).is_some()),
-                n => if_parts(&stmts[n - 2]).is_some(),
+                1 => parent_is_if_with_cond.is_some_and(|c| if_parts(c).is_some() && !equal(c)),
+                _ => stmts.iter().position(equal).is_some_and(|i| i > 0 && if_parts(&stmts[i - 1]).is_some()),
             };
             if prev_if {
                 return;

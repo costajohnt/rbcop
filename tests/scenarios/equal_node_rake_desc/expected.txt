@@ -1,0 +1,6 @@
+Rakefile:14:1: C: Rake/Desc: Describe the task with `desc` method.
+Rakefile:15:3: C: Rake/Desc: Describe the task with `desc` method.
+Rakefile:5:1: C: Rake/Desc: Describe the task with `desc` method.
+Rakefile:7:1: C: Rake/Desc: Describe the task with `desc` method.
+Rakefile:9:12: C: Rake/Desc: Describe the task with `desc` method.
+Rakefile:9:1: C: Rake/Desc: Describe the task with `desc` method.

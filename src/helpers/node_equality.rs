@@ -154,6 +154,33 @@ pub fn same_hash(src: &Source, a: (usize, usize), b: (usize, usize)) -> bool {
     equal(src, a, b, true)
 }
 
+/// Whether the `[]` call `node` equals the target of its parent `a[i] op= ..`, `a[i] ||= ..` or
+/// `a[i] &&= ..`: `parent.children.first == node`, also true of an equal value (`a[0] += a[0]`).
+/// Prism has no node for the target.
+pub fn is_compound_assignment_target(src: &Source, parent: &Node, node: &ruby_prism::CallNode) -> bool {
+    use crate::prelude::{call_args, is_csend, method_name};
+    if method_name(node) != "[]" || is_csend(node) || node.block().is_some() {
+        return false;
+    }
+    let (receiver, arguments, block) = if let Some(n) = parent.as_index_operator_write_node() {
+        (n.receiver(), n.arguments(), n.block())
+    } else if let Some(n) = parent.as_index_or_write_node() {
+        (n.receiver(), n.arguments(), n.block())
+    } else if let Some(n) = parent.as_index_and_write_node() {
+        (n.receiver(), n.arguments(), n.block())
+    } else {
+        return false;
+    };
+    let range = |n: &Node| (n.location().start_offset(), n.location().end_offset());
+    let equal = |a: &Node, b: &Node| same(src, range(a), range(b));
+    let target: Vec<Node> = arguments.map(|a| a.arguments().iter().collect()).unwrap_or_default();
+    let args = call_args(node);
+    block.is_none()
+        && receiver.zip(node.receiver()).is_some_and(|(a, b)| equal(&a, &b))
+        && target.len() == args.len()
+        && target.iter().zip(&args).all(|(a, b)| equal(a, b))
+}
+
 // No equal-text shortcut: the same text can be different nodes (`__LINE__` on two lines, `x` read
 // as a local and sent as a method, a heredoc opener with different bodies).
 fn equal(src: &Source, a: (usize, usize), b: (usize, usize), hash: bool) -> bool {

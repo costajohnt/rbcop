@@ -1,0 +1,16 @@
+desc 'x'
+task :a
+task :a
+
+task :b
+desc 'y'
+task :b
+
+task(:c) { task :c }
+
+desc 'z'
+task(:d) { task :d }
+
+task :e do
+  task :f
+end
