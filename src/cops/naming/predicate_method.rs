@@ -41,10 +41,15 @@ fn begin_children<'pr>(node: &Node<'pr>) -> Option<Vec<Node<'pr>>> {
     })
 }
 
-/// `extract_return_value`
+/// `extract_return_value`. The arguments of `return (a)` are the children of the parentheses
+/// (rubocop-ast `WrappedArguments`): none for `return ()`, several for `return (a; b)`. It takes
+/// them for all the arguments when the first of several is in parentheses (`return (a), b`).
 fn extract(node: Node) -> Value {
     let Some(ret) = node.as_return_node() else { return Value::Node(node) };
-    let args: Vec<Node> = ret.arguments().map(|a| a.arguments().iter().collect()).unwrap_or_default();
+    let mut args: Vec<Node> = ret.arguments().map(|a| a.arguments().iter().collect()).unwrap_or_default();
+    if let Some(first) = args.first().filter(|a| a.as_parentheses_node().is_some()) {
+        args = begin_children(first).unwrap_or_default();
+    }
     match args.len() {
         0 => Value::Nil,
         1 => Value::Node(args.into_iter().next().unwrap()),

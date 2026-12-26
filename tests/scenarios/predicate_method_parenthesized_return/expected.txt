@@ -1,0 +1,7 @@
+t.rb:13:5: C: Naming/PredicateMethod: Non-predicate method names should not end with `?`.
+t.rb:17:5: C: Naming/PredicateMethod: Non-predicate method names should not end with `?`.
+t.rb:1:5: C: Naming/PredicateMethod: Predicate method names should end with `?`.
+t.rb:21:5: C: Naming/PredicateMethod: Predicate method names should end with `?`.
+t.rb:25:5: C: Naming/PredicateMethod: Non-predicate method names should not end with `?`.
+t.rb:29:5: C: Naming/PredicateMethod: Predicate method names should end with `?`.
+t.rb:5:5: C: Naming/PredicateMethod: Predicate method names should end with `?`.
