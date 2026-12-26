@@ -87,6 +87,7 @@ impl Runtime {
     /// LSP::Runtime.new: serving, with LSP enabled unless `lsp_mode` is off (`--mcp`, whose
     /// offenses keep the command line's locations and messages).
     pub fn new(store: Store, pwd_config: Arc<Resolved>, lsp_mode: bool) -> Runtime {
+        rbcop::helpers::lsp::STDIN_RUNS.store(true, Ordering::Relaxed);
         if lsp_mode {
             rbcop::helpers::lsp::start_serving();
         }

@@ -13,6 +13,35 @@ pub mod local_graph;
 pub mod rbs_indexer;
 pub mod ruby_indexer;
 
+/// rbcop patch: the deepest AST the Ruby indexer walks, well within the workers' 64 MiB stack. The
+/// rubydex gem overflows its own between 4,000 and 8,000.
+const MAX_DEPTH: usize = 10_000;
+
+/// rbcop patch: whether `node`, parsed from `source`, is nested more than `MAX_DEPTH` levels deep.
+/// The probe stops there, so it never recurses deeper than that itself.
+fn too_deep(source: &str, node: &ruby_prism::Node) -> bool {
+    struct Probe(usize);
+    struct TooDeep;
+    impl<'pr> ruby_prism::Visit<'pr> for Probe {
+        fn visit_branch_node_enter(&mut self, _: ruby_prism::Node<'pr>) {
+            self.0 += 1;
+            if self.0 > MAX_DEPTH {
+                // resume_unwind skips the panic hook: this is control flow, not an error.
+                std::panic::resume_unwind(Box::new(TooDeep));
+            }
+        }
+        fn visit_branch_node_leave(&mut self) {
+            self.0 -= 1;
+        }
+    }
+    // A level takes at least a byte: ordinary files skip the walk.
+    source.len() > MAX_DEPTH
+        && std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            ruby_prism::Visit::visit(&mut Probe(0), node);
+        }))
+        .is_err()
+}
+
 /// Which backend to use for indexing Ruby files.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum IndexerBackend {

@@ -98,7 +98,12 @@ pub mod no_ruby {
     }
 
     pub fn on() -> bool {
-        FLAG.load(Relaxed) || std::env::var_os("RBCOP_NO_RUBY").is_some_and(|v| v == "1")
+        FLAG.load(Relaxed) || std::env::var_os("RBCOP_NO_RUBY").is_some_and(|v| !says_off(&v))
+    }
+
+    /// Any other value turns Ruby off: a typo must not leave it running.
+    fn says_off(v: &std::ffi::OsStr) -> bool {
+        ["", "0", "false", "no", "off"].iter().any(|off| v.eq_ignore_ascii_case(off))
     }
 
     /// Err when Ruby is off, for what would start it (`what` names it).

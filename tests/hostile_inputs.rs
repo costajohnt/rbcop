@@ -367,3 +367,28 @@ fn autocorrect_ends_on_a_heredoc_terminator_after_a_control_character() {
     }
     let _ = fs::remove_dir_all(&dir);
 }
+
+/// `UseProjectIndex` parses every project file before any is inspected: one with a long call chain
+/// must not overflow an index worker's stack and take the whole run down.
+#[test]
+fn deep_files_do_not_stop_the_project_index() {
+    let _serial = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    let dir = std::env::temp_dir().join(format!("rbcop-hostile-index-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(dir.join("sub")).unwrap();
+    fs::write(dir.join(".rubocop.yml"), "AllCops:\n  UseProjectIndex: true\n  NewCops: disable\n").unwrap();
+    fs::write(dir.join("ok.rb"), "x = \"a\"\n").unwrap();
+    // Under and over rubydex's `indexing::MAX_DEPTH`.
+    for depth in [4_000, 400_000] {
+        fs::write(dir.join("sub/chain.rb"), format!("a{}\n", ".b".repeat(depth))).unwrap();
+        let out = common::command(env!("CARGO_BIN_EXE_rbcop"))
+            .args(["--only", "Style/StringLiterals", "--format", "emacs", "ok.rb"])
+            .current_dir(&dir)
+            .output()
+            .unwrap();
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        assert_eq!(out.status.code(), Some(1), "{depth}: {:?}\n{stderr}", out.status);
+        assert!(String::from_utf8_lossy(&out.stdout).contains("ok.rb:1:5: C:"), "{depth}: {stderr}");
+    }
+    let _ = fs::remove_dir_all(&dir);
+}

@@ -11,8 +11,9 @@ impl Cop for AsciiComments {
             let text = src.slice(c.start, c.end);
             // `non_ascii - (cop_config['AllowedChars'] || [])`: a String raises (TypeError).
             let allowed = if text.is_ascii() { Vec::new() } else { cx.cfg.array_or_empty("AllowedChars") };
+            // In a binary source each of them is a byte, which no AllowedChars entry equals.
             // `(non_ascii - allowed_non_ascii_chars).empty?`: each non-ASCII character must be listed
-            if text.is_ascii() || text.chars().filter(|ch| !ch.is_ascii()).all(|ch| allowed.iter().any(|a| a.chars().eq([ch]))) {
+            if text.is_ascii() || text.chars().filter(|ch| !ch.is_ascii()).all(|ch| !src.binary && allowed.iter().any(|a| a.chars().eq([ch]))) {
                 continue;
             }
             // first run of non-ASCII characters (`/[^[:ascii:]]+/`)

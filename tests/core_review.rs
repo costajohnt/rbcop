@@ -1845,7 +1845,8 @@ fn backtracking_config_regexp_on_a_long_name_is_bounded() {
     let _ = fs::remove_dir_all(&dir);
 }
 
-/// The corpus gates fail loudly when the binary they test is missing or lists no cops (#163). A
+/// The corpus gates fail loudly when the binary they test is missing, lists no cops (#163) or fails,
+/// and when there was nothing to compare. A
 /// missing binary once produced an empty cop list, filtered both sides to nothing and reported
 /// `all corpora match`. `cargo` is stubbed so the scripts' rebuild cannot restore the binary.
 #[cfg(unix)] // Unix modes or shell-script stubs
@@ -1877,7 +1878,7 @@ fn gate_scripts_fail_without_a_binary_or_cops() {
     fs::write(
         &stub_rubocop,
         format!(
-            "#!/bin/sh\n[ \"$1\" = -V ] && exec cat {}\necho {}\n",
+            "#!/bin/sh\n[ \"$1\" = -V ] && exec cat {}\n[ \"$1\" = -A ] && exit 2\necho {}\n",
             rbcop::config::ruby_path(&verbose),
             rbcop::config::RUBOCOP_VERSION
         ),
@@ -1895,6 +1896,8 @@ fn gate_scripts_fail_without_a_binary_or_cops() {
             .env_remove("RUBOCOP_EXPECTED")
             .env("RBCOP_CORPUS", &dir)
             .env("RBCOP_ORACLE", &dir)
+            .env("TMPDIR", &dir)
+            .env_remove("ALLOW_EMPTY_ORACLE")
             .current_dir(&dir)
             .output()
             .unwrap();
@@ -1918,6 +1921,54 @@ fn gate_scripts_fail_without_a_binary_or_cops() {
     let (code, _, err) = run("check-cops.sh", &["", "specs"]);
     assert_eq!(code, Some(1), "{err}");
     assert!(err.contains("empty cop list"), "{err}");
+    // From here on rbcop reports exactly the oracle's offense, and fails besides.
+    let stub = |body: &str| {
+        let script = format!("#!/bin/sh\n[ \"$1\" = --version ] && exit 0\n{body}\n");
+        fs::write(&fake, script).unwrap();
+    };
+    let shown = rbcop::config::ruby_path(&dir);
+    let offense = |file: &str| format!("{shown}/{file}:1:1:1:2: C: Style/Foo: Bar.");
+    let crash = "An error occurred while Style/Baz cop was inspecting";
+    fs::create_dir_all(dir.join("specs")).unwrap();
+    fs::write(dir.join("specs/a.rb"), "x\n").unwrap();
+    fs::write(dir.join("specs.txt"), format!("{}\n", offense("specs/a.rb"))).unwrap();
+    let same = format!("echo '{}'", offense("specs/a.rb"));
+    let check = |cop: &str| run("check-cops.sh", &[cop, "specs"]);
+    stub(&format!("{same}\nexit 1"));
+    assert_eq!(check("Style/Foo").0, Some(0));
+    // A cop error of rbcop's own, unless RuboCop has it too (the oracle's .crashes).
+    stub(&format!("{same}\necho '{crash} {shown}/specs/a.rb:1:0.' >&2\nexit 2"));
+    let (code, out, err) = check("Style/Foo");
+    assert_eq!(code, Some(1), "{out}{err}");
+    assert!(err.contains("cop error RuboCop does not have: Style/Baz"), "{out}{err}");
+    fs::write(dir.join("specs.txt.crashes"), format!("Style/Baz\t{shown}/specs/a.rb\n")).unwrap();
+    assert_eq!(check("Style/Foo").0, Some(0));
+    // An error or a crash of the run itself.
+    for (body, message) in [("echo oops >&2\nexit 2", "exit status 2: oops"), ("exit 101", "exit status 101")] {
+        stub(&format!("{same}\n{body}"));
+        let (code, out, err) = check("Style/Foo");
+        assert_eq!(code, Some(1), "{out}{err}");
+        assert!(err.contains(message), "{out}{err}");
+    }
+    // Nothing to compare.
+    stub("exit 0");
+    let (code, out, err) = check("Style/Other");
+    assert_eq!(code, Some(1), "{out}{err}");
+    assert!(err.contains("nothing was compared"), "{out}{err}");
+    let (code, out, err) = run("check-autocorrect.sh", &["Style/Other", "specs"]);
+    assert_eq!(code, Some(1), "{out}{err}");
+    let (code, _, err) = run("check-autocorrect.sh", &["Style/Foo", "missing"]);
+    assert_eq!(code, Some(1), "{err}");
+    assert!(err.contains("missing.txt is missing"), "{err}");
+    // Both tools fail under -A.
+    fs::create_dir_all(dir.join("cold/Style_Foo/v")).unwrap();
+    fs::write(dir.join("cold/Style_Foo/v/.rubocop.yml"), "").unwrap();
+    fs::write(dir.join("cold.txt"), format!("{}\n", offense("cold/Style_Foo/v/a.rb"))).unwrap();
+    fs::write(dir.join("cold.txt.crashes"), "").unwrap();
+    stub(&format!("[ \"$1\" = -A ] && exit 2\necho '{}'", offense("cold/Style_Foo/v/a.rb")));
+    let (code, out, err) = run("check-cold.sh", &[]);
+    assert_eq!(code, Some(1), "{out}{err}");
+    assert!(err.contains("Style_Foo/v: -A: rubocop exited 2, rbcop 2"), "{out}{err}");
     // A RuboCop whose plugin (or Parser, Prism, rubocop-ast) differs from the pins (#726).
     write_verbose(Some("2.37.0"));
     let (code, _, err) = run("compare.sh", &["."]);
@@ -2477,6 +2528,34 @@ fn sarif_uri_turns_backslashes() {
     let stdout = text(&out.stdout);
     assert!(stdout.contains(r#""artifactLocation":{"uri":"a/b.rb"}"#), "{stdout}");
     let _ = fs::remove_dir_all(&dir);
+}
+
+/// Deliberate difference: Lint/ScriptPermission's chmod stays inside the project, as a corrected source does.
+#[cfg(unix)] // symlinks, Unix modes or euid
+#[test]
+fn autocorrect_changes_no_mode_outside_project() {
+    let (dir, outside) = (scratch("mode"), scratch("mode-outside"));
+    let mode = |p: &Path| fs::metadata(p).unwrap().permissions().mode() & 0o777;
+    let files = [dir.join("in.rb"), outside.join("out.rb")];
+    for f in &files {
+        fs::write(f, "#!/usr/bin/env ruby\n").unwrap();
+        fs::set_permissions(f, fs::Permissions::from_mode(0o644)).unwrap();
+    }
+    symlink(&files[1], dir.join("link.rb")).unwrap();
+    let run = |cwd: &Path, args: &[&str]| {
+        let out = rbcop(cwd, &[&["-A", "--only", "Lint/ScriptPermission", "--format", "emacs"], args].concat());
+        assert!(text(&out.stderr).is_empty(), "{}", text(&out.stderr));
+        text(&out.stdout)
+    };
+    let out = run(&dir, &[]);
+    assert!(out.contains("Script file link.rb doesn't have execute permission."), "{out}");
+    assert_eq!(files.each_ref().map(|f| mode(f)), [0o755, 0o644]);
+    // A file named on the command line is part of the project.
+    let named = files[1].to_str().unwrap();
+    run(&dir, &[named]);
+    assert_eq!(mode(&files[1]), 0o755);
+    let _ = fs::remove_dir_all(&dir);
+    let _ = fs::remove_dir_all(&outside);
 }
 
 /// `-v` and `-V` print RuboCop's versions, so rbcop's own needs an option; a broken config does not stop it.

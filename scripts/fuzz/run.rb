@@ -30,12 +30,20 @@ def crashes(err) = err.scan(CRASH).to_set { |cop, file| [cop, File.basename(file
 def cop_of(line) = line[/: [CWEFRI]: (?:\[Correctable\] )?([A-Za-z]+\/[A-Za-z0-9\/]+)/, 1] || line[/: [CWEFRI]: ([^:]+)/, 1]
 def file_of(line) = line[/\A(.*?\.rb):\d+:/, 1]
 
+# `a - b` counting repeats: Array#- would hide an offense one side reports twice.
+def minus(a, b)
+  left = Hash.new(0).merge(b.tally)
+  a.reject { (left[_1] -= 1) >= 0 }
+end
+
 def compare(name, dir, rubo, rb)
+  # Both tools rejecting the config alike would otherwise compare as a match.
+  abort "#{name}: RuboCop reported no offense: nothing to compare\n#{rubo[1].lines.last(5).join}" if rubo[0].empty?
   rc = crashes(rubo[1])
   keep = ->(l) { !rc.include?([cop_of(l), File.basename(file_of(l).to_s)]) }
   a = rubo[0].lines.map(&:chomp).sort
   b = rb[0].lines.map(&:chomp).select(&keep).sort
-  diff = (a - b).map { "< #{_1}" } + (b - a).map { "> #{_1}" }
+  diff = minus(a, b).map { "< #{_1}" } + minus(b, a).map { "> #{_1}" }
   File.write(File.join(dir, "#{name}.diff"), diff.sort_by { [file_of(_1[2..]).to_s, _1] }.join("\n") + "\n")
   buckets = diff.group_by { |l| [l[0], cop_of(l)] }
   puts "#{name}: rubocop #{a.size} rbcop #{b.size} diff #{diff.size}"

@@ -1,0 +1,13 @@
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: enable
+  SuggestExtensions: false
+Layout/LineLength:
+  Max: 60
+Layout/RedundantLineBreak:
+  Enabled: true
+Style/AsciiComments:
+  Enabled: true
+  AllowedChars: ['©']
+Style/StringHashKeys:
+  Enabled: true

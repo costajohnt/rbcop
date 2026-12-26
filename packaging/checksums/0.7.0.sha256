@@ -1,0 +1,15 @@
+880927e17ce96d574aaeac67288eaebaed85c1c16cf703003847a3e84cfb3462  rbcop-0.7.0-aarch64-apple-darwin.tar.gz
+cbc7324fad0cb1b8fa013d8df816c793b8b6cafc9982aff2acd5559e27ce76dc  rbcop-0.7.0-aarch64-linux-gnu.gem
+229a8d2e7e6aaedef6f65adc137f3aaa0b9a1bf56eb3cdaa31902f3003f33734  rbcop-0.7.0-aarch64-linux-musl.gem
+67f2978a41109f80da8c4b16eda5257a9e50f3e84b17482fa15dcef3fe60a8f1  rbcop-0.7.0-aarch64-unknown-linux-gnu.tar.gz
+46d1bde59fd7ca3c1a7bf94e4ce8c637fb747ccba9b3e329abc461e956133bd2  rbcop-0.7.0-aarch64-unknown-linux-musl.tar.gz
+0831a2fff8e916e1e5d5ee393b6f91d588b149aa97eb3a491fd6630006853743  rbcop-0.7.0-arm64-darwin.gem
+85c9f816bfe3d6d5009d8eecb5a2a9c1509b6a2a77a803f26e33e088e577c168  rbcop-0.7.0-x86_64-apple-darwin.tar.gz
+007df19de029c345163dbd8ffc4066d99dec59958316d097c096d25f6576d62f  rbcop-0.7.0-x86_64-darwin.gem
+0142ca8bc0c503dbd6d1bd7bb109f0b86242dd72e2e71ccd79ee981b67fa8b8c  rbcop-0.7.0-x86_64-linux-gnu.gem
+62d6247a1b409f178c951da748044c5709822f287ebf2a2939247e7c3ecf030f  rbcop-0.7.0-x86_64-linux-musl.gem
+aa2d292f1180e183ed8e6e0793071008ef13e77abdef116176c8bd24b84d83ac  rbcop-0.7.0-x86_64-pc-windows-msvc.zip
+4547a3861034bd19d5d23409739ffb31aa1e3b7d689f7a314335766597eb7de5  rbcop-0.7.0-x86_64-unknown-linux-gnu.tar.gz
+2d1bfc18979e9597967055834d3c5e7f183fea8be2bc9e4b170d8e44b9d3fdd4  rbcop-0.7.0-x86_64-unknown-linux-musl.tar.gz
+ba36fa2dc41a63a8981e632301a7b76b85b7de5fa30f671ee139fb1ee846f263  rbcop-0.7.0.gem
+589f9500986e60989300d1be12881d4eb8de7627f92c2036b32e8e22953698a1  rbcop.rb

@@ -243,8 +243,13 @@ fn on_block(cx: &mut Cx, b: &Block, node: &Node) {
         });
     let begin_required = !braces
         && multiline
-        && b.body.as_ref().and_then(|n| n.as_begin_node()).is_some_and(|n| {
-            n.begin_keyword_loc().is_none() && (n.rescue_clause().is_some() || n.ensure_clause().is_some())
+        && b.body.as_ref().is_some_and(|n| match (n.as_begin_node(), n.as_statements_node()) {
+            (Some(n), _) => {
+                n.begin_keyword_loc().is_none() && (n.rescue_clause().is_some() || n.ensure_clause().is_some())
+            }
+            // A body that is only `x rescue y` is a parser `rescue` as well.
+            (_, Some(s)) => s.body().len() == 1 && s.body().first().is_some_and(|n| n.as_rescue_modifier_node().is_some()),
+            _ => false,
         });
     // wrap_body_with_begin: `end` goes after the last heredoc body in the block body.
     let body_range = b.body.as_ref().map(|n| {

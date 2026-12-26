@@ -40,20 +40,21 @@ impl Cop for DuplicateRegexpCharacterClassElement {
         // `expression` of a pattern byte range, located by characters from the end of `loc.begin`.
         let source_range = |from: usize, to: usize| {
             let start = lit.source_offset(src, from);
-            (start, advance_chars(src, start, lit.char_index(to) - lit.char_index(from)))
+            let n = lit.char_index(to) - lit.char_index(from);
+            (lit.shown_range(cx.src, from, n), (start, advance_chars(src, start, n)))
         };
-        let mut offenses: Vec<(usize, usize)> = Vec::new();
+        let mut offenses: Vec<((usize, usize), (usize, usize))> = Vec::new();
         // Each `[...]` set, then the ranges inside it (type :set, token :range); intersections are skipped.
         for set in &parsed.sets {
             let mut seen: Vec<&str> = Vec::new();
             for m in &set.members {
-                let (start, end) = source_range(m.start, m.end);
+                let ((start, end), edit) = source_range(m.start, m.end);
                 if interpolations.iter().any(|&(a, b)| start < b && a < end) {
                     continue;
                 }
                 let text = &lit.pattern[m.start..m.end];
                 if seen.contains(&text) {
-                    offenses.push((start, end));
+                    offenses.push(((start, end), edit));
                 }
                 seen.push(text);
             }
@@ -62,15 +63,15 @@ impl Cop for DuplicateRegexpCharacterClassElement {
                 let text = &lit.pattern[m.start..m.end];
                 let k = (text.len().saturating_sub(1)) / 2;
                 if text.len() % 2 == 1 && text.get(k..k + 1) == Some("-") && text.get(..k) == text.get(k + 1..) {
-                    let (start, end) = source_range(m.start + k + 1, m.end);
+                    let ((start, end), edit) = source_range(m.start + k + 1, m.end);
                     if !interpolations.iter().any(|&(a, b)| start < b && a < end) {
-                        offenses.push((start, end));
+                        offenses.push(((start, end), edit));
                     }
                 }
             }
         }
-        for (start, end) in offenses {
-            cx.add_fix(start, end, MSG, |c| c.remove(start, end));
+        for ((start, end), edit) in offenses {
+            cx.add_fix(start, end, MSG, |c| c.remove(edit.0, edit.1));
         }
     }
 }

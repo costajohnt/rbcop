@@ -14,8 +14,8 @@
 
 /// Onigmo's error message for `source` (without the `: /source/` suffix), if it has one this
 /// scanner knows. `None` also when the pattern uses something it does not model.
-pub fn error(source: &str) -> Option<String> {
-    let mut s = Scan { c: source.chars().collect(), i: 0, ..Scan::default() };
+pub fn error(source: &str, binary: bool) -> Option<String> {
+    let mut s = Scan { c: source.chars().collect(), i: 0, binary, ..Scan::default() };
     match s.alternation(false) {
         Err(Stop::Error(m)) => return Some(m),
         Err(Stop::Unknown) => return None,
@@ -60,6 +60,8 @@ enum Ref {
 #[derive(Default)]
 struct Scan {
     c: Vec<char>,
+    /// The regexp is not a Unicode one (a binary source): only the POSIX property names exist.
+    binary: bool,
     i: usize,
     /// Capture groups opened so far.
     groups: usize,
@@ -411,6 +413,13 @@ impl Scan {
                 if name.is_empty() {
                     return err("invalid character property name {}");
                 }
+                const POSIX: [&str; 14] = [
+                    "alnum", "alpha", "blank", "cntrl", "digit", "graph", "lower", "print", "punct", "space", "upper",
+                    "xdigit", "ascii", "word",
+                ];
+                if self.binary && !POSIX.contains(&folded.as_str()) {
+                    return err(&format!("invalid character property name {{{name}}}"));
+                }
                 // ponytail: only common names are known; Onigmo's full table (scripts, blocks,
                 // ages, derived properties) is not modelled, so any other name stops the check.
                 if !PROPERTY_NAMES.contains(&folded.as_str()) {
@@ -568,7 +577,7 @@ pub fn compiles(source: &str) -> Option<bool> {
     match s.alternation(false) {
         Err(Stop::Unknown) => None,
         Err(Stop::Error(_)) => Some(false),
-        Ok(()) => Some(s.i >= s.c.len() && error(source).is_none()),
+        Ok(()) => Some(s.i >= s.c.len() && error(source, false).is_none()),
     }
 }
 
@@ -684,7 +693,10 @@ mod tests {
             (r"^(\d+)-(\d+)$", None),
         ];
         for (src, want) in cases {
-            assert_eq!(error(src).as_deref(), *want, "{src}");
+            assert_eq!(error(src, false).as_deref(), *want, "{src}");
         }
+        assert_eq!(error(r"\p{L}", true).as_deref(), Some("invalid character property name {L}"));
+        assert_eq!(error(r"[\p{Alnum}\p{^M}]", true).as_deref(), Some("invalid character property name {M}"));
+        assert_eq!(error(r"\p{Upper}\p{Word}\p{ASCII}", true), None);
     }
 }

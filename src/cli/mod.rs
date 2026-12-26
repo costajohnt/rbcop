@@ -2171,31 +2171,38 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                         format!("{}|fallback|{program}|{loaded}", signatures[&(std::sync::Arc::as_ptr(c) as usize)])
                     };
                     let hits = std::cell::RefCell::new(std::collections::HashMap::new());
+                    // The key of each file the child is about to inspect, as it is now.
+                    let misses = std::cell::RefCell::new(std::collections::HashMap::new());
                     let lookup = |loaded: &str| {
                         let mut hits = hits.borrow_mut();
                         for (p, c) in &rest {
                             if let Some(cache) = cache
                                 && let Ok(b) = fs::read(p)
                                 && let Some(key) = cache.key(p, &signature(c, loaded), &b)
-                                && let Some(report) = cache.load(&key, &b)
                             {
-                                hits.insert(p.clone(), report.offenses);
+                                match cache.load(&key, &b) {
+                                    Some(report) => drop(hits.insert(p.clone(), report.offenses)),
+                                    None => drop(misses.borrow_mut().insert(p.clone(), key)),
+                                }
                             }
                         }
                         hits.keys().cloned().collect()
                     };
                     let found = fallback::run(&paths, &cwd, &names, child, cache.map(|_| &lookup as fallback::Cached))?;
-                    let hits = hits.into_inner();
+                    let (hits, misses) = (hits.into_inner(), misses.into_inner());
                     // As Runner#save_in_cache: nothing for a file a cop raised an error or a
                     // warning on; nor anything when a cop has an external dependency, which
                     // ResultCache keys on and rbcop cannot.
                     if let (Some(cache), Some(loaded)) = (cache, &found.loaded)
                         && !found.external_dependency
                     {
-                        for (p, c) in rest.iter().filter(|(p, _)| !hits.contains_key(p) && !found.uncached.contains(p))
-                        {
+                        for (p, c) in rest.iter().filter(|(p, _)| !found.uncached.contains(p)) {
+                            let Some(before) = misses.get(p) else { continue };
                             let Ok(b) = fs::read(p) else { continue };
-                            let Some(key) = cache.key(p, &signature(c, loaded), &b) else { continue };
+                            // A file edited since then: the child may have read either content.
+                            let Some(key) = cache.key(p, &signature(c, loaded), &b).filter(|k| k == before) else {
+                                continue;
+                            };
                             let report = FileReport {
                                 offenses: found.offenses.get(p).cloned().unwrap_or_default(),
                                 text: String::from_utf8_lossy(&b).into_owned(),
@@ -2228,6 +2235,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     // --stdin with -a/-A: the corrected source, printed after the report.
     let mut stdin_corrected: Option<String> = None;
     let write_roots = rbcop::autocorrect::write_roots(&cwd, &cli.paths);
+    rbcop::autocorrect::allow_modes_in(&write_roots);
     // One file: (report, corrected source to write back, infinite-loop error), or a read error.
     // -a/-A: read, correct until stable; offenses from every iteration come back (fixed ones marked
     // corrected). The file is written in the reporting loop below, in file order, as RuboCop does.

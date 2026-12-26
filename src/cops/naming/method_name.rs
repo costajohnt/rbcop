@@ -37,12 +37,13 @@ impl MethodName {
     }
 
     fn check_name(&self, cx: &mut Cx, name: &str, (start, end): (usize, usize)) {
+        let binary = cx.src.binary;
         let style = self.style(cx);
-        if naming::naming_valid(style, name) {
+        if naming::naming_valid(binary, style, name) {
             cx.correct_style_detected();
         } else {
             let msg = format!("Use {style} for method names.");
-            naming::report_opposing_styles(cx, start, end, |s| naming::naming_valid(s, name));
+            naming::report_opposing_styles(cx, start, end, |s| naming::naming_valid(binary, s, name));
             cx.add(start, end, msg);
         }
     }
