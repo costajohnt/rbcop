@@ -17,9 +17,9 @@
 pub struct Unmodelled;
 
 /// Whether Onigmo compiles `source` (`extended`: the literal has the `x` flag): its error message
-/// (without the `: /source/` suffix), or None when it does.
-pub fn check(source: &str, extended: bool) -> Result<Option<String>, Unmodelled> {
-    let mut s = Scan { c: source.chars().collect(), extended, ..Scan::default() };
+/// (without the `: /source/` suffix), or None when it does. `binary`: see `Scan`.
+pub fn check(source: &str, extended: bool, binary: bool) -> Result<Option<String>, Unmodelled> {
+    let mut s = Scan { c: source.chars().collect(), extended, binary, ..Scan::default() };
     match s.alternation(false) {
         Err(Stop::Error(m)) => return Ok(Some(m)),
         Err(Stop::Unknown) => return Err(Unmodelled),
@@ -50,6 +50,8 @@ enum Ref {
 #[derive(Default)]
 struct Scan {
     c: Vec<char>,
+    /// The regexp is not a Unicode one (a binary source): only the POSIX property names exist.
+    binary: bool,
     i: usize,
     /// The `x` flag: whitespace and `# ..` comments outside classes do not count.
     extended: bool,
@@ -488,6 +490,13 @@ impl Scan {
                 if name.is_empty() {
                     return err("invalid character property name {}");
                 }
+                const POSIX: [&str; 14] = [
+                    "alnum", "alpha", "blank", "cntrl", "digit", "graph", "lower", "print", "punct", "space", "upper",
+                    "xdigit", "ascii", "word",
+                ];
+                if self.binary && !POSIX.contains(&folded.as_str()) {
+                    return err(&format!("invalid character property name {{{name}}}"));
+                }
                 // ponytail: only common names are known; Onigmo's full table (scripts, blocks,
                 // ages, derived properties) is not modelled, so any other name stops the check.
                 if !PROPERTY_NAMES.contains(&folded.as_str()) {
@@ -810,15 +819,15 @@ mod tests {
             (r"^(\d+)-(\d+)$", None),
         ];
         for (src, want) in cases {
-            assert_eq!(check(src, false), Ok(want.map(String::from)), "{src}");
+            assert_eq!(check(src, false, false), Ok(want.map(String::from)), "{src}");
         }
         // Onigmo rejects the name, which this scanner does not know.
         for src in [r"\p{Foo}[b-a]", r"[\p{Foo}-a]"] {
-            assert_eq!(check(src, false), Err(Unmodelled), "{src}");
+            assert_eq!(check(src, false, false), Err(Unmodelled), "{src}");
         }
         // Too deep to recurse into.
         for open in ["(", "["] {
-            assert_eq!(check(&open.repeat(100_000), false), Err(Unmodelled), "{open}");
+            assert_eq!(check(&open.repeat(100_000), false, false), Err(Unmodelled), "{open}");
         }
     }
 
@@ -837,7 +846,15 @@ mod tests {
             ("(?#a", Some("invalid conditional pattern")),
         ];
         for (src, want) in cases {
-            assert_eq!(check(src, true), Ok(want.map(String::from)), "{src}");
+            assert_eq!(check(src, true, false), Ok(want.map(String::from)), "{src}");
         }
+    }
+
+    #[test]
+    fn a_binary_regexp_has_only_the_posix_property_names() {
+        let message = |src| check(src, false, true).unwrap();
+        assert_eq!(message(r"\p{L}").as_deref(), Some("invalid character property name {L}"));
+        assert_eq!(message(r"[\p{Alnum}\p{^M}]").as_deref(), Some("invalid character property name {M}"));
+        assert_eq!(message(r"\p{Upper}\p{Word}\p{ASCII}"), None);
     }
 }

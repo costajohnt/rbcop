@@ -14,6 +14,8 @@ struct Settings {
     /// `cop_config['Max']`, an Integer or a Float: compared with lengths and columns as it is.
     max: Num,
     tab_width: usize,
+    /// Lengths are bytes (`Source::binary`).
+    binary: bool,
 }
 
 impl Settings {
@@ -26,12 +28,12 @@ impl Settings {
     }
 
     fn line_length(&self, line: &str) -> usize {
-        line.chars().count() + self.indentation_difference(line)
+        crate::source::char_len(self.binary, line) + self.indentation_difference(line)
     }
 
     /// LineLengthHelp#find_excessive_range, in character columns.
     fn excessive_range(&self, line: &str, last: Option<(usize, usize)>) -> Option<(usize, usize)> {
-        find_excessive_range(line, last, self.max.f64(), self.indentation_difference(line))
+        find_excessive_range(self.binary, line, last, self.max.f64(), self.indentation_difference(line))
     }
 
     /// `highlight_start`: `[max - indentation_difference(line), 0].max`. With a Float `Max` that
@@ -80,7 +82,7 @@ fn max_of(cx: &Cx) -> Num {
 fn settings(cx: &Cx) -> Settings {
     let indentation_width = cx.config.for_cop("Layout/IndentationStyle").int("IndentationWidth");
     let width = indentation_width.or_else(|| cx.config.for_cop("Layout/IndentationWidth").int("Width")).unwrap_or(2);
-    Settings { max: max_of(cx), tab_width: width.max(0) as usize }
+    Settings { max: max_of(cx), tab_width: width.max(0) as usize, binary: cx.src.binary }
 }
 
 /// Whether some line is longer than `Max` as on_file measures it. When none is, on_file reads
@@ -200,7 +202,7 @@ fn breakable_element(
     let max = max_of(cx).f64();
     let src = cx.src;
     let first_line = src.line_of(range.0);
-    if src.lines.get(first_line - 1).is_none_or(|l| l.chars().count() as f64 <= max) {
+    if src.lines.get(first_line - 1).is_none_or(|l| src.char_len(l) as f64 <= max) {
         return None;
     }
     if src.comments.iter().any(|c| src.line_of(c.start) == first_line) {
@@ -601,7 +603,7 @@ impl Cop for LineLength {
             let start = src.line_start(lineno);
             // source_range(buffer, line, col...): columns past the line's end (line_length counts
             // tab indentation as several columns) run on into the following lines.
-            let at = |col: usize| start + src.text[start..].char_indices().nth(col).map_or(src.text.len() - start, |(b, _)| b);
+            let at = |col: usize| src.advance(start, col);
             // register_offense: insert a line break before the breakable range, if any.
             let break_line = |c: &mut Corrector| {
                 if let Some(&(b, e)) = breaks.get(&i) {
@@ -626,7 +628,7 @@ impl Cop for LineLength {
             }
             if allow_directives && comment.is_some_and(|c| crate::directives::parse(c).is_some()) {
                 // `before_comment(line).rstrip.length`
-                let before = helpers::ruby_string::rstrip(DIRECTIVE.split(line).next().unwrap_or("")).chars().count();
+                let before = src.char_len(helpers::ruby_string::rstrip(DIRECTIVE.split(line).next().unwrap_or("")));
                 if before as f64 > max.f64() {
                     // `max..(length - 1)`
                     let Num::Int(from) = max else { panic!("can't iterate from Float") };

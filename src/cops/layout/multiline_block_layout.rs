@@ -105,8 +105,8 @@ impl Cop for MultilineBlockLayout {
                     let pipes = if first_line.ends_with("|\n") { 1 } else { 3 };
                     let needed = src.column(start)
                         + pipes
-                        + first_line.trim_end_matches(['\n', '\r']).chars().count()
-                        + block_arg_string(params).chars().count();
+                        + src.char_len(first_line.trim_end_matches(['\n', '\r']))
+                        + src.char_len(&block_arg_string(params));
                     needed as f64 > max
                 };
                 if !necessary {

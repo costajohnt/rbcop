@@ -164,7 +164,7 @@ impl<'s> Alignment<'_, 's> {
     pub fn aligned_with_operator(&self, r: Range) -> bool {
         self.aligned_with_adjacent_line(r, &|r, line, lineno| {
             let token = self.source(r);
-            token == char_slice(line, self.src.column(r.start), token.chars().count())
+            token == char_slice(self.src.binary, line, self.src.column(r.start), token)
                 || self.aligned_equals_operator(r, lineno)
         })
     }
@@ -212,13 +212,17 @@ impl<'s> Alignment<'_, 's> {
     fn aligned_words(&self, r: Range, line: &str) -> bool {
         let left_edge = self.src.column(r.start);
         if left_edge > 0 {
-            let two: Vec<char> = line.chars().skip(left_edge - 1).take(2).collect();
+            let two: Vec<char> = if self.src.binary {
+                line.bytes().skip(left_edge - 1).take(2).map(char::from).collect()
+            } else {
+                line.chars().skip(left_edge - 1).take(2).collect()
+            };
             if two.len() == 2 && is_space(two[0]) && !is_space(two[1]) {
                 return true;
             }
         }
         let token = self.source(r);
-        token == char_slice(line, left_edge, token.chars().count())
+        token == char_slice(self.src.binary, line, left_edge, token)
     }
 
     /// aligned_equals_operator?(range, lineno)
@@ -317,11 +321,14 @@ fn first_non_space(line: &str) -> Option<usize> {
     line.chars().position(|c| !is_space(c))
 }
 
-/// `line[col, len]` on characters.
-pub fn char_slice(line: &str, col: usize, len: usize) -> &str {
+/// `line[col, token.length]`, on bytes in a binary source.
+fn char_slice<'a>(binary: bool, line: &'a str, col: usize, token: &str) -> &'a str {
+    if binary {
+        return line.get(col..(col + token.len()).min(line.len())).unwrap_or("");
+    }
     let Some(s) = line.char_indices().map(|(i, _)| i).chain(std::iter::once(line.len())).nth(col) else {
         return "";
     };
-    let e = line[s..].char_indices().nth(len).map_or(line.len(), |(i, _)| s + i);
+    let e = line[s..].char_indices().nth(token.chars().count()).map_or(line.len(), |(i, _)| s + i);
     &line[s..e]
 }
