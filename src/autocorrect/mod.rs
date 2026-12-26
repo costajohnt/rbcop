@@ -975,6 +975,23 @@ pub fn write_roots(cwd: &Path, args: &[PathBuf]) -> Vec<PathBuf> {
         .collect()
 }
 
+/// `write_roots` of the command-line run in progress, for `set_mode`.
+static MODE_ROOTS: std::sync::RwLock<Vec<PathBuf>> = std::sync::RwLock::new(Vec::new());
+
+pub fn allow_modes_in(roots: &[PathBuf]) {
+    *MODE_ROOTS.write().unwrap_or_else(|e| e.into_inner()) = roots.to_vec();
+}
+
+/// chmod for a correction that is not a source edit. As `write_source`, never outside the project.
+#[cfg(unix)]
+pub fn set_mode(path: &Path, mode: u32) {
+    use std::os::unix::fs::PermissionsExt;
+    let Ok(real) = std::fs::canonicalize(path) else { return };
+    if !outside_roots(&real, &MODE_ROOTS.read().unwrap_or_else(|e| e.into_inner())) {
+        let _ = std::fs::set_permissions(&real, std::fs::Permissions::from_mode(mode));
+    }
+}
+
 fn infinite_loop(path: &Path, iterations: &[Vec<Offense>]) -> String {
     let cause: Vec<String> = iterations
         .iter()
