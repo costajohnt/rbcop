@@ -1,4 +1,85 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 1976 <==
+000/000_spec.rb:1:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+002/002_spec.rb:1:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:1:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:2:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:3:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:4:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:5:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:6:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+007/007_spec.rb:1:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+008/008_spec.rb:1:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+014/014_spec.rb:2:17: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+014/014_spec.rb:5:12: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+014/014_spec.rb:8:17: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+015/015_spec.rb:1:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+018/018_spec.rb:1:12: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+021/021_spec.rb:1:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+022/022_spec.rb:1:1: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 1942 <==
+000/000_spec.rb:1:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+002/002_spec.rb:1:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:1:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:2:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:3:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:4:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:5:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+006/006_spec.rb:6:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+007/007_spec.rb:1:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+008/008_spec.rb:1:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+014/014_spec.rb:2:17: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+014/014_spec.rb:5:12: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+014/014_spec.rb:8:17: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+015/015_spec.rb:1:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+018/018_spec.rb:1:12: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+021/021_spec.rb:1:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+022/022_spec.rb:1:1: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call without parentheses
+
+==> corrected/000/000_spec.rb 13 <==
+create :user
+
+==> corrected/002/002_spec.rb 55 <==
+create :user,
+  username: "PETER",
+  peter: "USERNAME"
+
+==> corrected/006/006_spec.rb 128 <==
+build_list :user, 10
+build_list "user", 10
+create_list :user, 10
+build_stubbed :user
+build_stubbed_list :user, 10
+build factory
+
+==> corrected/007/007_spec.rb 12 <==
+build :user
+
+==> corrected/008/008_spec.rb 28 <==
+build :user, build(:yester)
+
+==> corrected/014/014_spec.rb 239 <==
+RSpec.describe Context do
+  let(:build) { create :user, build(:user) }
+
+  it 'test in test' do
+    user = create :user, first: name, peter: miller
+  end
+
+  let(:build) { create :user, build(:user, create(:user, create(:first_name))) }
+end
+
+==> corrected/015/015_spec.rb 29 <==
+create :user,
+  name: 'foo'
+
+
+==> corrected/018/018_spec.rb 24 <==
+FactoryBot.create :user
+
+==> corrected/021/021_spec.rb 27 <==
+build :user, :trait, *args
+
+==> corrected/022/022_spec.rb 41 <==
+build :user, :trait, foo: :bar, **kwargs
 

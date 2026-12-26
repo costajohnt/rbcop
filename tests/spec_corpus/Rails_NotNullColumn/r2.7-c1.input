@@ -1,0 +1,24 @@
+==> .rubocop.yml 225 <==
+---
+plugins:
+- rubocop-rails
+AllCops:
+  MigratedSchemaVersion: '20240101010101'
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Rails/NotNullColumn:
+  Database: mysql
+  Include:
+
+==> db/000/000.rb 68 <==
+def change
+  add_column :articles, :content, :text, null: false
+end
+
+==> db/001/001.rb 69 <==
+def change
+  add_column :articles, :content, 'text', null: false
+end
+

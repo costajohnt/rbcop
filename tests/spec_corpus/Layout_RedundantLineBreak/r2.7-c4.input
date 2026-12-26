@@ -1,0 +1,94 @@
+==> .rubocop.yml 247 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/RedundantLineBreak:
+  InspectBlocks: true
+Layout/LineLength:
+  Enabled: true
+  Max: 82
+Layout/SingleLineBlockChain:
+  Enabled: true
+
+==> 000.rb 79 <==
+VariableReference = Struct.new(:name) do
+  def assignment?
+    false
+  end
+end
+
+==> 001.rb 142 <==
+File.fnmatch?(
+  pattern, path,
+  File::FNM_PATHNAME | File::FNM_EXTGLOB
+) && a && File.basename(path).start_with?('.') && !hidden_dir?(path)
+
+==> 002.rb 139 <==
+File.fnmatch?(
+  pattern, path,
+  File::FNM_PATHNAME | File::FNM_EXTGLOB
+) + a + File.basename(path).start_with?('.') + !hidden_dir?(path)
+
+==> 003.rb 90 <==
+correct = lambda do
+  expect_no_offenses(<<~EOT1)
+    <<-EOT2
+    foo
+    EOT2
+  EOT1
+end
+
+==> 004.rb 132 <==
+node.each_node(:dstr)
+    .select(&:heredoc?)
+    .map { |n| n.loc.heredoc_body }
+    .flat_map { |b| (b.line...b.last_line).to_a }
+
+==> 005.rb 128 <==
+node.each_node(:dstr)
+    .select(&:heredoc?)
+    .map { _1.loc.heredoc_body }
+    .flat_map {  (_1.line..._1.last_line).to_a }
+
+==> 006.rb 103 <==
+context 'when the configuration includes ' \
+        'an unsafe cop that is 123456789012345678' do
+end
+
+==> 007.rb 100 <==
+context 'when the configuration includes ' \
+        'an unsafe cop that is 123456789012345' do
+end
+
+==> 008.rb 77 <==
+RSpec.shared_context 'ruby 2.4', :ruby24 do
+  let(:ruby_version) { 2.4 }
+end
+
+==> 009.rb 39 <==
+do_something do
+rescue CustomError
+end
+
+==> 010.rb 27 <==
+do_something do
+ensure
+end
+
+==> 011.rb 78 <==
+RSpec.shared_context('ruby 2.4', :ruby24) do
+  let(:ruby_version) { 2.4 }
+end
+
+==> 012.rb 57 <==
+RSpec.shared_context do
+  let(:ruby_version) { 2.4 }
+end
+
+==> 013.rb 9 <==
+f do
+end
+

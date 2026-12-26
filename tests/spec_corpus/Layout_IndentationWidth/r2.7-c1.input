@@ -1,4 +1,4 @@
-==> .rubocop.yml 325 <==
+==> .rubocop.yml 639 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -14,6 +14,18 @@ Layout/IndentationWidth:
   AllowedPatterns:
   - "^\\s*module"
   - "^\\s*(els)?if.*[A-Z][a-z]+"
+Layout/AccessModifierIndentation:
+  EnforcedStyle: indent
+Layout/IndentationConsistency:
+  EnforcedStyle: normal
+Layout/EndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: variable
+Layout/DefEndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: start_of_line
+Layout/IndentationStyle:
+  EnforcedStyle: spaces
 
 ==> 000.rb 195 <==
 module Foo

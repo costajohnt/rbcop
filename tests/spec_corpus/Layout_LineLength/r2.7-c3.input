@@ -1,4 +1,4 @@
-==> .rubocop.yml 154 <==
+==> .rubocop.yml 234 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,8 +6,13 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 30
   AllowURI: true
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
 ==> 000.rb 44 <==
 				# There is some content http://test.com

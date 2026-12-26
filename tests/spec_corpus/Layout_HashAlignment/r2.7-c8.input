@@ -1,4 +1,4 @@
-==> .rubocop.yml 195 <==
+==> .rubocop.yml 256 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,8 +6,28 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/HashAlignment:
-  EnforcedHashRocketStyle: table
+  EnforcedHashRocketStyle: key
   EnforcedColonStyle: separator
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_first_argument
 
-==> 000.rb 18 <==
-merge(parent: nil)
+==> 000.rb 70 <==
+hash1 = {
+  a:   0,
+  bbb: 1
+}
+hash2 = {
+    'a' => 0,
+  'bbb' => 1
+}
+
+==> 001.rb 68 <==
+hash1 = {
+    a: 0,
+  bbb: 1
+}
+hash2 = {
+  'a' => 0,
+  'bbb' => 1
+}
+

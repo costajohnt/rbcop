@@ -1,0 +1,30 @@
+==> offenses exit=1 368 <==
+000.rb:6:3: W: [Correctable] Lint/UselessAccessModifier: Useless `private` access modifier.
+001.rb:4:5: W: [Correctable] Lint/UselessAccessModifier: Useless `private` access modifier.
+001.rb:7:3: W: [Correctable] Lint/UselessAccessModifier: Useless `private` access modifier.
+001.rb:8:3: W: [Correctable] Lint/UselessAccessModifier: Useless `private` access modifier.
+
+==> autocorrect exit=0 360 <==
+000.rb:6:3: W: [Corrected] Lint/UselessAccessModifier: Useless `private` access modifier.
+001.rb:4:5: W: [Corrected] Lint/UselessAccessModifier: Useless `private` access modifier.
+001.rb:7:3: W: [Corrected] Lint/UselessAccessModifier: Useless `private` access modifier.
+001.rb:8:3: W: [Corrected] Lint/UselessAccessModifier: Useless `private` access modifier.
+
+==> corrected/000.rb 84 <==
+class SomeClass
+  included do
+    private
+    def foo; end
+  end
+  def bar; end
+end
+
+==> corrected/001.rb 84 <==
+class SomeClass
+  included do
+    private
+    def foo; end
+  end
+  def bar; end
+end
+

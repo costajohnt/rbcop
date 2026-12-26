@@ -1,0 +1,15 @@
+==> offenses exit=1 234 <==
+000.rb:1:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+001.rb:2:9: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+
+==> autocorrect exit=0 230 <==
+000.rb:1:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+001.rb:2:9: C: [Corrected] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+
+==> corrected/000.rb 11 <==
+CONST = ""
+
+==> corrected/001.rb 41 <==
+# frozen_string_literal: true
+CONST = ""
+

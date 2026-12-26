@@ -1,0 +1,24 @@
+==> offenses exit=1 572 <==
+000.rb:1:1: C: [Correctable] Style/ArrayIntersect: Use `[1, 2, 3].intersect?([4, 5, 6])` instead of `([1, 2, 3] & [4, 5, 6]).present?`.
+001.rb:1:1: C: [Correctable] Style/ArrayIntersect: Use `!conditions.pluck("type").intersect?(%w[customer_country ip_country])` instead of `(conditions.pluck("type") & %w[customer_country ip_country]).blank?`.
+002.rb:1:1: C: [Correctable] Style/ArrayIntersect: Use `a.intersect?(b)` instead of `a.intersection(b).present?`.
+003.rb:1:1: C: [Correctable] Style/ArrayIntersect: Use `!a.intersect?(b)` instead of `a.intersection(b).blank?`.
+
+==> autocorrect exit=0 564 <==
+000.rb:1:1: C: [Corrected] Style/ArrayIntersect: Use `[1, 2, 3].intersect?([4, 5, 6])` instead of `([1, 2, 3] & [4, 5, 6]).present?`.
+001.rb:1:1: C: [Corrected] Style/ArrayIntersect: Use `!conditions.pluck("type").intersect?(%w[customer_country ip_country])` instead of `(conditions.pluck("type") & %w[customer_country ip_country]).blank?`.
+002.rb:1:1: C: [Corrected] Style/ArrayIntersect: Use `a.intersect?(b)` instead of `a.intersection(b).present?`.
+003.rb:1:1: C: [Corrected] Style/ArrayIntersect: Use `!a.intersect?(b)` instead of `a.intersection(b).blank?`.
+
+==> corrected/000.rb 32 <==
+[1, 2, 3].intersect?([4, 5, 6])
+
+==> corrected/001.rb 70 <==
+!conditions.pluck("type").intersect?(%w[customer_country ip_country])
+
+==> corrected/002.rb 16 <==
+a.intersect?(b)
+
+==> corrected/003.rb 17 <==
+!a.intersect?(b)
+

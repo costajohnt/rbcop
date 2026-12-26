@@ -1,4 +1,36 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 609 <==
+000/000_spec.rb:1:8: C: [Correctable] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+001/001_spec.rb:1:8: C: [Correctable] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+002/002_spec.rb:1:7: C: [Correctable] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+003/003_spec.rb:1:19: C: [Correctable] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+004/004_spec.rb:1:21: C: [Correctable] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+005/005_spec.rb:1:20: C: [Correctable] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 597 <==
+000/000_spec.rb:1:8: C: [Corrected] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+001/001_spec.rb:1:8: C: [Corrected] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+002/002_spec.rb:1:7: C: [Corrected] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+003/003_spec.rb:1:19: C: [Corrected] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+004/004_spec.rb:1:21: C: [Corrected] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+005/005_spec.rb:1:20: C: [Corrected] FactoryBot/FactoryNameStyle: Use string to refer to a factory.
+
+==> corrected/000/000_spec.rb 15 <==
+create("user")
+
+==> corrected/001/001_spec.rb 57 <==
+create("user",
+  username: "PETER",
+  peter: "USERNAME")
+
+==> corrected/002/002_spec.rb 13 <==
+build "user"
+
+==> corrected/003/003_spec.rb 26 <==
+FactoryBot.create("user")
+
+==> corrected/004/004_spec.rb 28 <==
+do_something create("user")
+
+==> corrected/005/005_spec.rb 27 <==
+do_something build("user")
 

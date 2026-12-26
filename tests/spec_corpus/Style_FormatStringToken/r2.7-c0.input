@@ -1,4 +1,4 @@
-==> .rubocop.yml 328 <==
+==> .rubocop.yml 323 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,15 +6,15 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Style/FormatStringToken:
-  EnforcedStyle: :annotated
+  EnforcedStyle: annotated
   SupportedStyles:
-  - :annotated
-  - :template
-  - :unannotated
+  - annotated
+  - template
+  - unannotated
   MaxUnannotatedPlaceholdersAllowed: 0
   AllowedMethods: []
   AllowedPatterns: []
-  Mode: :aggressive
+  Mode: aggressive
 
 ==> 000.rb 44 <==
 format('%<hit_rate>6.2f%%', hit_rate: 12.34)

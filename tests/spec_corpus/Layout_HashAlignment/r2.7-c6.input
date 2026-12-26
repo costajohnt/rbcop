@@ -1,4 +1,4 @@
-==> .rubocop.yml 223 <==
+==> .rubocop.yml 310 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,22 +6,54 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/HashAlignment:
-  EnforcedHashRocketStyle:
-  - key
-  - separator
-  EnforcedColonStyle:
-  - key
-  - separator
+  EnforcedHashRocketStyle: separator
+  EnforcedColonStyle: separator
+  EnforcedLastArgumentHashStyle: always_inspect
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_first_argument
 
-==> 000.rb 55 <==
-{
-  'short' => a,
-    'considerably_longer_key' => b
-}
+==> 000.rb 34 <==
+f("aaaa" =>
+     foo,
+  "b" => 2)
 
-==> 001.rb 53 <==
-{
-  'short' => a,
+==> 001.rb 26 <==
+f(aaaa:
+     foo,
+  b: 2)
+
+==> 002.rb 29 <==
+f("aaaa" => foo,
+  "b" => 2)
+
+==> 003.rb 72 <==
+f(
+  'short'                   => a,
   'considerably_longer_key' => b
-}
+)
+
+==> 004.rb 46 <==
+f(
+  short: a,
+  considerably_longer_key: b
+)
+
+==> 005.rb 106 <==
+f(
+  'short'                   => a,
+  'tiny'                    => b,
+  'considerably_longer_key' => c
+)
+
+==> 006.rb 30 <==
+f(
+  'a' =>  1,
+  'bb' => 2
+)
+
+==> 007.rb 22 <==
+f(
+  a:  1,
+  bb: 2
+)
 

@@ -1,4 +1,4 @@
-==> .rubocop.yml 243 <==
+==> .rubocop.yml 242 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -10,44 +10,63 @@ Layout/SpaceInsideBlockBraces:
   SupportedStyles:
   - space
   - no_space
-  SpaceBeforeBlockParameters: false
+  SpaceBeforeBlockParameters: true
 
-==> 000.rb 17 <==
-each { |x| puts}
+==> 000.rb 11 <==
+each {puts}
+==> 001.rb 15 <==
+each { |x|
+ x}
 
-==> 001.rb 9 <==
-->(x) {x}
-==> 002.rb 40 <==
-items.map {|item|
-  item.do_something
+==> 002.rb 16 <==
+each { |x|
+ x }
+
+==> 003.rb 14 <==
+foo {
+  bar
 }
 
-==> 003.rb 42 <==
-items.map {|item|
-  item.do_something
+==> 004.rb 21 <==
+foo
+  .bar {
+baz
   }
 
-==> 004.rb 16 <==
-foo {[
-  bar
-]}
+==> 005.rb 15 <==
+foo
+  .c {
+b }
 
-==> 005.rb 18 <==
-aa.each {
-  [bb]}
+==> 006.rb 14 <==
+foo {
+  bar }
 
-==> 006.rb 18 <==
-foo {[[
-  1
-  ]]}
+==> 007.rb 13 <==
+each { puts}
 
-==> 007.rb 18 <==
-foo {[
-  1
-  ]  }
+==> 008.rb 13 <==
+each {puts }
 
-==> 008.rb 18 <==
-foo {[
-  bar
-  ]}
+==> 009.rb 26 <==
+each {puts}
+each { puts }
 
+==> 010.rb 23 <==
+foo { # comment
+  bar}
+
+==> 011.rb 10 <==
+each{puts}
+==> 012.rb 29 <==
+foo bar { |arg|
+  baz(arg)
+}
+
+==> 013.rb 16 <==
+each { |x| puts}
+==> 014.rb 16 <==
+each {|x| puts}
+
+==> 015.rb 9 <==
+->(x) {x}

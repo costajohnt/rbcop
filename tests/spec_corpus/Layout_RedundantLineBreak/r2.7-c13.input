@@ -1,0 +1,20 @@
+==> .rubocop.yml 249 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/RedundantLineBreak:
+  InspectBlocks: false
+Layout/LineLength:
+  Enabled: false
+  Max: 31
+Layout/SingleLineBlockChain:
+  Enabled: true
+
+==> 000.rb 41 <==
+my_method(1,
+          2,
+          "x")
+

@@ -1,4 +1,78 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 1215 <==
+000/000_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+002/002_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+003/003_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+007/007_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+007/007_spec.rb:2:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+007/007_spec.rb:3:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+014/014_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+015/015_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+016/016_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+017/017_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+018/018_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+020/020_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+021/021_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+025/025_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
+026/026_spec.rb:1:1: C: [Correctable] FactoryBot/CreateList: Prefer 2.times.map.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 1185 <==
+000/000_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+002/002_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+003/003_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+007/007_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+007/007_spec.rb:2:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+007/007_spec.rb:3:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+014/014_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+015/015_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+016/016_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+017/017_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+018/018_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+020/020_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+021/021_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+025/025_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
+026/026_spec.rb:1:1: C: [Corrected] FactoryBot/CreateList: Prefer 2.times.map.
+
+==> corrected/000/000_spec.rb 21 <==
+create_list :user, 3
+
+==> corrected/002/002_spec.rb 33 <==
+FactoryGirl.create_list :user, 3
+
+==> corrected/003/003_spec.rb 32 <==
+FactoryBot.create_list :user, 3
+
+==> corrected/007/007_spec.rb 115 <==
+create_list :user, 3, :active
+create_list :user, 3, password: '123'
+create_list :user, 3, :active, password: '123'
+
+==> corrected/014/014_spec.rb 61 <==
+create_list(:user, 3) { |user| create :account, user: user }
+
+==> corrected/015/015_spec.rb 30 <==
+create_list(:user, 5, :trait)
+
+==> corrected/016/016_spec.rb 69 <==
+create_list(:user, 3, :trait) { |user| create :account, user: user }
+
+==> corrected/017/017_spec.rb 108 <==
+create_list(:user, 3, :trait) do |user|
+    create :account, user: user
+    create :profile, user: user
+end
+
+==> corrected/018/018_spec.rb 21 <==
+create_list :user, 3
+
+==> corrected/020/020_spec.rb 22 <==
+create_list(:user, 3)
+
+==> corrected/021/021_spec.rb 62 <==
+create_list(:user, 3) { |user| create(:account, user: user) }
+
+==> corrected/025/025_spec.rb 22 <==
+create_list(:user, 2)
+
+==> corrected/026/026_spec.rb 43 <==
+2.times.map { create(:user, point: rand) }
 

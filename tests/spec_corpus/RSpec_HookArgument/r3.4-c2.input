@@ -1,4 +1,4 @@
-==> .rubocop.yml 179 <==
+==> .rubocop.yml 178 <==
 ---
 plugins:
 - rubocop-rspec
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 3.4
 RSpec/HookArgument:
-  EnforcedStyle: :example
+  EnforcedStyle: example
 
 ==> 000/000_spec.rb 24 <==
 around(:example) { it }

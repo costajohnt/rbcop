@@ -1,4 +1,21 @@
-==> offenses exit=0 0 <==
+==> offenses exit=1 242 <==
+000.rb:3:3: C: [Correctable] Style/SoleNestedConditional: Consider merging nested conditions into outer `if` conditions.
+001.rb:4:3: C: [Correctable] Style/SoleNestedConditional: Consider merging nested conditions into outer `if` conditions.
 
-==> autocorrect exit=0 0 <==
+==> autocorrect exit=0 238 <==
+000.rb:3:3: C: [Corrected] Style/SoleNestedConditional: Consider merging nested conditions into outer `if` conditions.
+001.rb:4:3: C: [Corrected] Style/SoleNestedConditional: Consider merging nested conditions into outer `if` conditions.
+
+==> corrected/000.rb 48 <==
+# Comment.
+if foo && bar
+    do_something
+  end
+
+==> corrected/001.rb 84 <==
+# Outer comment.
+# Comment.
+if foo && bar # nested condition
+    do_something
+  end
 

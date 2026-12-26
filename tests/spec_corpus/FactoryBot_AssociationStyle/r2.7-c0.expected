@@ -1,4 +1,63 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 1044 <==
+004/spec/factories.rb:2:3: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
+005/spec/factories.rb:3:5: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
+006/spec/factories.rb:2:3: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
+007/spec/factories.rb:2:3: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
+008/spec/factories.rb:2:3: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
+009/spec/factories.rb:2:3: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
+012/spec/factories.rb:3:5: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
+012/spec/factories.rb:4:5: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
+012/spec/factories.rb:5:5: C: [Correctable] FactoryBot/AssociationStyle: Use implicit style to define associations.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 1026 <==
+004/spec/factories.rb:2:3: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+005/spec/factories.rb:3:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+006/spec/factories.rb:2:3: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+007/spec/factories.rb:2:3: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+008/spec/factories.rb:2:3: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+009/spec/factories.rb:2:3: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+012/spec/factories.rb:3:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+012/spec/factories.rb:4:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+012/spec/factories.rb:5:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
+
+==> corrected/004/spec/factories.rb 31 <==
+factory :article do
+  user
+end
+
+==> corrected/005/spec/factories.rb 61 <==
+factory :article do
+  trait :with_user do
+    user
+  end
+end
+
+==> corrected/006/spec/factories.rb 55 <==
+factory :article do
+  user factory: %i[user admin]
+end
+
+==> corrected/007/spec/factories.rb 51 <==
+factory :article do
+  author factory: %i[user]
+end
+
+==> corrected/008/spec/factories.rb 51 <==
+factory :article do
+  author factory: %i[user]
+end
+
+==> corrected/009/spec/factories.rb 57 <==
+factory :article do
+  author factory: %i[user admin]
+end
+
+==> corrected/012/spec/factories.rb 135 <==
+factory :article do
+  trait :with_class do
+    foo factory: %i[alias]
+    bar factory: %i[and]
+    baz factory: %i[__FILE__]
+  end
+end
 

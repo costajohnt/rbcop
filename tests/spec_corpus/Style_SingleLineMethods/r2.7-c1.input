@@ -1,4 +1,4 @@
-==> .rubocop.yml 163 <==
+==> .rubocop.yml 237 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,6 +7,10 @@ AllCops:
   TargetRubyVersion: 2.7
 Style/SingleLineMethods:
   AllowIfMethodIsEmpty: false
+Layout/IndentationWidth:
+  Width: 2
+Style/EndlessMethod:
+  Enabled: false
 
 ==> 000.rb 76 <==
 def no_op; end

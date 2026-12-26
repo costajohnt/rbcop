@@ -1,0 +1,12 @@
+==> offenses exit=1 117 <==
+000.rb:3:3: C: [Correctable] Layout/ClassStructure: `all_constants` is supposed to appear before `attribute_macros`.
+
+==> autocorrect exit=0 115 <==
+000.rb:3:3: C: [Corrected] Layout/ClassStructure: `all_constants` is supposed to appear before `attribute_macros`.
+
+==> corrected/000.rb 59 <==
+class Foo
+  CONST = 'wrong place'
+  attr_accessor :foo
+end
+

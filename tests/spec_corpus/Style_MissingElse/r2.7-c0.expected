@@ -1,0 +1,8 @@
+==> offenses exit=1 154 <==
+003.rb:1:1: C: Style/MissingElse: `if` condition requires an `else`-clause.
+011.rb:1:1: C: Style/MissingElse: `case` condition requires an `else`-clause.
+
+==> autocorrect exit=1 154 <==
+003.rb:1:1: C: Style/MissingElse: `if` condition requires an `else`-clause.
+011.rb:1:1: C: Style/MissingElse: `case` condition requires an `else`-clause.
+

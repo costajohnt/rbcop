@@ -1,4 +1,13 @@
-==> offenses exit=0 0 <==
+==> offenses exit=1 100 <==
+000/000.rb:1:1: C: [Correctable] Rails/Blank: Use `if foo.blank?` instead of `unless foo.present?`.
 
-==> autocorrect exit=0 0 <==
+==> autocorrect exit=0 98 <==
+000/000.rb:1:1: C: [Corrected] Rails/Blank: Use `if foo.blank?` instead of `unless foo.present?`.
+
+==> corrected/000/000.rb 52 <==
+if foo.blank?
+  something
+else
+  something_else
+end
 

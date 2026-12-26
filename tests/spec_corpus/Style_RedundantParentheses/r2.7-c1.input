@@ -1,4 +1,4 @@
-==> .rubocop.yml 168 <==
+==> .rubocop.yml 151 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,7 +7,6 @@ AllCops:
   TargetRubyVersion: 2.7
 Style/TernaryParentheses:
   Enabled: false
-  EnforcedStyle:
 
 ==> 000.rb 23 <==
 (X) ? Y : N

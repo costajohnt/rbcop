@@ -1,4 +1,6 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 116 <==
+000.rb:1:2: C: Style/FormatStringToken: Prefer unannotated tokens (like `%s`) over template tokens (like `%{foo}`).
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=1 116 <==
+000.rb:1:2: C: Style/FormatStringToken: Prefer unannotated tokens (like `%s`) over template tokens (like `%{foo}`).
 

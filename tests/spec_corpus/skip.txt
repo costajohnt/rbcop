@@ -16,3 +16,6 @@ Layout_LineLength/r2.7-c16
 #
 # RuboCop rejects the config (`AllowRBS` is an obsolete option), so there is nothing to compare.
 Sorbet_EnforceSignatures/r2.7-c5
+# Style/PreferredHashMethods has no style `long`.
+Performance_InefficientHashSearch/r2.7-c2
+Performance_InefficientHashSearch/r2.7-c3

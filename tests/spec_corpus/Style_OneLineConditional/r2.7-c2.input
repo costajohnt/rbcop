@@ -1,0 +1,15 @@
+==> .rubocop.yml 203 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/OneLineConditional:
+  AlwaysCorrectToMultiline: true
+Layout/IndentationWidth:
+  Width: 4
+
+==> 000.rb 31 <==
+if cond then run else dont end
+

@@ -75,9 +75,6 @@ arr[0..(arr.length - n)]
 ==> 022.rb 23 <==
 arr[0, arr.length - n]
 
-==> 023.rb 27 <==
-arr[arr.method.length - 2]
-
 ==> 024.rb 25 <==
 arr[arr.sort.length - 2]
 
@@ -143,9 +140,6 @@ arr.map(&:to_s)[0, arr.length - 2]
 
 ==> 045.rb 39 <==
 arr.select(&:even?)[0, arr.length - 2]
-
-==> 046.rb 42 <==
-arr.filter_map(&:to_i)[0, arr.length - 2]
 
 ==> 047.rb 23 <==
 arr[2, arr.length - 2]
@@ -213,9 +207,6 @@ arr.sort.flatten[arr.sort.flatten.length - 2]
 ==> 068.rb 54 <==
 arr.reverse.slice(1)[arr.reverse.slice(1).length - 2]
 
-==> 069.rb 52 <==
-arr.shuffle.take(3)[arr.shuffle.take(3).length - 2]
-
 ==> 070.rb 50 <==
 arr.rotate.drop(2)[arr.rotate.drop(2).length - 2]
 
@@ -281,9 +272,6 @@ arr[(arr.select(&:even?).compact..(arr.length - 2))]
 
 ==> 091.rb 36 <==
 arr.sort[(0..(arr.map.length - 2))]
-
-==> 092.rb 24 <==
-CONST[CONST.length - 2]
 
 ==> 093.rb 22 <==
 @arr[@arr.length - 2]
@@ -354,9 +342,6 @@ arr[(0..(arr.length - 2))]
 ==> 115.rb 28 <==
 arr[(-5..(arr.length - 2))]
 
-==> 116.rb 28 <==
-arr[(1...(arr.length - 2))]
-
 ==> 117.rb 29 <==
 arr[(0..(arr.length - 100))]
 
@@ -422,9 +407,6 @@ arr[(0..arr.length - 2)]
 
 ==> 138.rb 26 <==
 arr[(0...arr.length - 2)]
-
-==> 139.rb 25 <==
-arr[(2..arr.length - 2)]
 
 ==> 140.rb 35 <==
 arr.sort[(0..arr.sort.length - 2)]
@@ -493,9 +475,6 @@ arr[arr.method.size - 2]
 ==> 161.rb 23 <==
 arr[arr.sort.size - 2]
 
-==> 162.rb 30 <==
-arr[0..(arr.method.size - 2)]
-
 ==> 163.rb 28 <==
 arr[0, arr.method.size - 2]
 
@@ -562,9 +541,6 @@ arr.filter_map(&:to_i)[0, arr.size - 2]
 ==> 184.rb 21 <==
 arr[2, arr.size - 2]
 
-==> 185.rb 21 <==
-arr[0, arr.size - 0]
-
 ==> 186.rb 23 <==
 arr[0..(arr.size - 0)]
 
@@ -630,9 +606,6 @@ arr.shuffle.take(3)[arr.shuffle.take(3).size - 2]
 
 ==> 207.rb 48 <==
 arr.rotate.drop(2)[arr.rotate.drop(2).size - 2]
-
-==> 208.rb 24 <==
-arr[rand(arr.size - 2)]
 
 ==> 209.rb 22 <==
 arr[arr.size - 4..-1]
@@ -703,9 +676,6 @@ CONST[CONST.size - 2]
 ==> 231.rb 18 <==
 arr[arr.size - 2]
 
-==> 232.rb 27 <==
-@@arr.sort[@@arr.size - 2]
-
 ==> 233.rb 23 <==
 arr.sort[arr.size - 2]
 
@@ -771,9 +741,6 @@ arr[(1...(arr.size - 2))]
 
 ==> 254.rb 27 <==
 arr[(0..(arr.size - 100))]
-
-==> 255.rb 26 <==
-arr[(0...(arr.size - 2))]
 
 ==> 256.rb 25 <==
 arr[(2..(arr.size - 2))]
@@ -841,9 +808,6 @@ arr[(2..arr.size - 2)]
 ==> 277.rb 33 <==
 arr.sort[(0..arr.sort.size - 2)]
 
-==> 278.rb 39 <==
-arr.reverse[(0..arr.reverse.size - 2)]
-
 ==> 279.rb 35 <==
 size = do_something
 self[size - 1]
@@ -910,9 +874,6 @@ arr[0..(arr.method.count - 2)]
 
 ==> 300.rb 29 <==
 arr[0, arr.method.count - 2]
-
-==> 301.rb 27 <==
-arr[arr.reverse.count - 2]
 
 ==> 302.rb 31 <==
 arr[arr.map(&:to_s).count - 2]
@@ -983,9 +944,6 @@ arr[0..(arr.count - 0)]
 ==> 324.rb 49 <==
 arr.sort.reverse[arr.sort.map(&:to_s).count - 2]
 
-==> 325.rb 34 <==
-arr.sort.uniq[arr.sort.count - 2]
-
 ==> 326.rb 57 <==
 arr.reject(&:nil?).compact[arr.reject(&:nil?).count - 2]
 
@@ -1051,9 +1009,6 @@ arr[arr.count - 4..-1]
 
 ==> 347.rb 34 <==
 arr.map[(0..(arr.map.count - 2))]
-
-==> 348.rb 33 <==
-arr.sort[(0..(other.count - 2))]
 
 ==> 349.rb 26 <==
 arr[(0..(arr.count - 0))]
@@ -1121,9 +1076,6 @@ arr[arr.count - 2]
 ==> 370.rb 24 <==
 arr.sort[arr.count - 2]
 
-==> 371.rb 29 <==
-arr.sort[arr.sort.count - 2]
-
 ==> 372.rb 32 <==
 arr.sort[arr.reverse.count - 2]
 
@@ -1190,9 +1142,6 @@ arr[(0...(arr.count - 2))]
 ==> 393.rb 26 <==
 arr[(2..(arr.count - 2))]
 
-==> 394.rb 27 <==
-arr[(2...(arr.count - 2))]
-
 ==> 395.rb 26 <==
 arr[(n..(arr.count - 2))]
 
@@ -1207,4 +1156,56 @@ CONST[(0..(CONST.count - 2))]
 
 ==> 399.rb 28 <==
 @arr[(0..(@arr.count - 2))]
+
+==> 400.rb 28 <==
+$arr[(0..($arr.count - 2))]
+
+==> 401.rb 30 <==
+@@arr[(0..(@@arr.count - 2))]
+
+==> 402.rb 42 <==
+arr.reverse[(0..(arr.reverse.count - 2))]
+
+==> 403.rb 42 <==
+arr.reverse[(2..(arr.reverse.count - 2))]
+
+==> 404.rb 36 <==
+arr.sort[(0..(arr.sort.count - 2))]
+
+==> 405.rb 37 <==
+arr.sort[(2...(arr.sort.count - 2))]
+
+==> 406.rb 42 <==
+arr.shuffle[(0..(arr.shuffle.count - 2))]
+
+==> 407.rb 42 <==
+arr.shuffle[(1..(arr.shuffle.count - 2))]
+
+==> 408.rb 40 <==
+arr.rotate[(0..(arr.rotate.count - 2))]
+
+==> 409.rb 41 <==
+arr.rotate[(3...(arr.rotate.count - 2))]
+
+==> 410.rb 52 <==
+arr.sort.reverse[(0..(arr.sort.reverse.count - 2))]
+
+==> 411.rb 24 <==
+arr[(0..arr.count - 2)]
+
+==> 412.rb 25 <==
+arr[(0...arr.count - 2)]
+
+==> 413.rb 24 <==
+arr[(2..arr.count - 2)]
+
+==> 414.rb 34 <==
+arr.sort[(0..arr.sort.count - 2)]
+
+==> 415.rb 40 <==
+arr.reverse[(0..arr.reverse.count - 2)]
+
+==> 416.rb 37 <==
+count = do_something
+self[count - 1]
 

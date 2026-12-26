@@ -42,10 +42,3 @@ unless foo.present?
   something
 end
 
-==> 008/008.rb 58 <==
-unless foo.present?
-  something
-else
-  something_else
-end
-

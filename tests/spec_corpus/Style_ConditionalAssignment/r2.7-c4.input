@@ -1,0 +1,1467 @@
+==> .rubocop.yml 444 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/ConditionalAssignment:
+  Enabled: true
+  SingleLineConditionsOnly: true
+  IncludeTernaryExpressions: true
+  EnforcedStyle: assign_to_condition
+  SupportedStyles:
+  - assign_to_condition
+  - assign_inside_condition
+Layout/EndAlignment:
+  EnforcedStyleAlignWith: keyword
+  Enabled: true
+Layout/LineLength:
+  Max: 80
+  Enabled: true
+
+==> 000.rb 53 <==
+if foo
+  a == b
+elsif bar
+  a == c
+else
+  a == d
+end
+
+==> 001.rb 38 <==
+unless foo
+  a == b
+else
+  a == d
+end
+
+==> 002.rb 45 <==
+case foo
+when bar
+  a == b
+else
+  a == d
+end
+
+==> 003.rb 43 <==
+case foo
+in bar
+  a == b
+else
+  a == d
+end
+
+==> 004.rb 53 <==
+if foo
+  a != b
+elsif bar
+  a != c
+else
+  a != d
+end
+
+==> 005.rb 38 <==
+unless foo
+  a != b
+else
+  a != d
+end
+
+==> 006.rb 45 <==
+case foo
+when bar
+  a != b
+else
+  a != d
+end
+
+==> 007.rb 43 <==
+case foo
+in bar
+  a != b
+else
+  a != d
+end
+
+==> 008.rb 53 <==
+if foo
+  a =~ b
+elsif bar
+  a =~ c
+else
+  a =~ d
+end
+
+==> 009.rb 38 <==
+unless foo
+  a =~ b
+else
+  a =~ d
+end
+
+==> 010.rb 45 <==
+case foo
+when bar
+  a =~ b
+else
+  a =~ d
+end
+
+==> 011.rb 43 <==
+case foo
+in bar
+  a =~ b
+else
+  a =~ d
+end
+
+==> 012.rb 53 <==
+if foo
+  a !~ b
+elsif bar
+  a !~ c
+else
+  a !~ d
+end
+
+==> 013.rb 38 <==
+unless foo
+  a !~ b
+else
+  a !~ d
+end
+
+==> 014.rb 45 <==
+case foo
+when bar
+  a !~ b
+else
+  a !~ d
+end
+
+==> 015.rb 43 <==
+case foo
+in bar
+  a !~ b
+else
+  a !~ d
+end
+
+==> 016.rb 56 <==
+if foo
+  a <=> b
+elsif bar
+  a <=> c
+else
+  a <=> d
+end
+
+==> 017.rb 40 <==
+unless foo
+  a <=> b
+else
+  a <=> d
+end
+
+==> 018.rb 47 <==
+case foo
+when bar
+  a <=> b
+else
+  a <=> d
+end
+
+==> 019.rb 45 <==
+case foo
+in bar
+  a <=> b
+else
+  a <=> d
+end
+
+==> 020.rb 56 <==
+if foo
+  a === b
+elsif bar
+  a === c
+else
+  a === d
+end
+
+==> 021.rb 40 <==
+unless foo
+  a === b
+else
+  a === d
+end
+
+==> 022.rb 47 <==
+case foo
+when bar
+  a === b
+else
+  a === d
+end
+
+==> 023.rb 45 <==
+case foo
+in bar
+  a === b
+else
+  a === d
+end
+
+==> 024.rb 53 <==
+if foo
+  a <= b
+elsif bar
+  a <= c
+else
+  a <= d
+end
+
+==> 025.rb 38 <==
+unless foo
+  a <= b
+else
+  a <= d
+end
+
+==> 026.rb 45 <==
+case foo
+when bar
+  a <= b
+else
+  a <= d
+end
+
+==> 027.rb 43 <==
+case foo
+in bar
+  a <= b
+else
+  a <= d
+end
+
+==> 028.rb 53 <==
+if foo
+  a >= b
+elsif bar
+  a >= c
+else
+  a >= d
+end
+
+==> 029.rb 38 <==
+unless foo
+  a >= b
+else
+  a >= d
+end
+
+==> 030.rb 45 <==
+case foo
+when bar
+  a >= b
+else
+  a >= d
+end
+
+==> 031.rb 43 <==
+case foo
+in bar
+  a >= b
+else
+  a >= d
+end
+
+==> 032.rb 50 <==
+if foo
+  a < b
+elsif bar
+  a < c
+else
+  a < d
+end
+
+==> 033.rb 36 <==
+unless foo
+  a < b
+else
+  a < d
+end
+
+==> 034.rb 43 <==
+case foo
+when bar
+  a < b
+else
+  a < d
+end
+
+==> 035.rb 41 <==
+case foo
+in bar
+  a < b
+else
+  a < d
+end
+
+==> 036.rb 50 <==
+if foo
+  a > b
+elsif bar
+  a > c
+else
+  a > d
+end
+
+==> 037.rb 36 <==
+unless foo
+  a > b
+else
+  a > d
+end
+
+==> 038.rb 43 <==
+case foo
+when bar
+  a > b
+else
+  a > d
+end
+
+==> 039.rb 41 <==
+case foo
+in bar
+  a > b
+else
+  a > d
+end
+
+==> 040.rb 36 <==
+if foo
+  bar = 1
+else
+  bar = 2
+end
+
+==> 041.rb 47 <==
+case foo
+when "a"
+  bar = 1
+else
+  bar = 2
+end
+
+==> 042.rb 40 <==
+if foo
+  CONST = 1
+else
+  CONST = 2
+end
+
+==> 043.rb 51 <==
+case foo
+when "a"
+  CONST = 1
+else
+  CONST = 2
+end
+
+==> 044.rb 42 <==
+if foo
+  @@cvar = 1
+else
+  @@cvar = 2
+end
+
+==> 045.rb 53 <==
+case foo
+when "a"
+  @@cvar = 1
+else
+  @@cvar = 2
+end
+
+==> 046.rb 40 <==
+if foo
+  @ivar = 1
+else
+  @ivar = 2
+end
+
+==> 047.rb 51 <==
+case foo
+when "a"
+  @ivar = 1
+else
+  @ivar = 2
+end
+
+==> 048.rb 40 <==
+if foo
+  $gvar = 1
+else
+  $gvar = 2
+end
+
+==> 049.rb 51 <==
+case foo
+when "a"
+  $gvar = 1
+else
+  $gvar = 2
+end
+
+==> 050.rb 38 <==
+if foo
+  bar += 1
+else
+  bar += 2
+end
+
+==> 051.rb 49 <==
+case foo
+when "a"
+  bar += 1
+else
+  bar += 2
+end
+
+==> 052.rb 42 <==
+if foo
+  CONST += 1
+else
+  CONST += 2
+end
+
+==> 053.rb 53 <==
+case foo
+when "a"
+  CONST += 1
+else
+  CONST += 2
+end
+
+==> 054.rb 44 <==
+if foo
+  @@cvar += 1
+else
+  @@cvar += 2
+end
+
+==> 055.rb 55 <==
+case foo
+when "a"
+  @@cvar += 1
+else
+  @@cvar += 2
+end
+
+==> 056.rb 42 <==
+if foo
+  @ivar += 1
+else
+  @ivar += 2
+end
+
+==> 057.rb 53 <==
+case foo
+when "a"
+  @ivar += 1
+else
+  @ivar += 2
+end
+
+==> 058.rb 42 <==
+if foo
+  $gvar += 1
+else
+  $gvar += 2
+end
+
+==> 059.rb 53 <==
+case foo
+when "a"
+  $gvar += 1
+else
+  $gvar += 2
+end
+
+==> 060.rb 38 <==
+if foo
+  bar -= 1
+else
+  bar -= 2
+end
+
+==> 061.rb 49 <==
+case foo
+when "a"
+  bar -= 1
+else
+  bar -= 2
+end
+
+==> 062.rb 42 <==
+if foo
+  CONST -= 1
+else
+  CONST -= 2
+end
+
+==> 063.rb 53 <==
+case foo
+when "a"
+  CONST -= 1
+else
+  CONST -= 2
+end
+
+==> 064.rb 44 <==
+if foo
+  @@cvar -= 1
+else
+  @@cvar -= 2
+end
+
+==> 065.rb 55 <==
+case foo
+when "a"
+  @@cvar -= 1
+else
+  @@cvar -= 2
+end
+
+==> 066.rb 42 <==
+if foo
+  @ivar -= 1
+else
+  @ivar -= 2
+end
+
+==> 067.rb 53 <==
+case foo
+when "a"
+  @ivar -= 1
+else
+  @ivar -= 2
+end
+
+==> 068.rb 42 <==
+if foo
+  $gvar -= 1
+else
+  $gvar -= 2
+end
+
+==> 069.rb 53 <==
+case foo
+when "a"
+  $gvar -= 1
+else
+  $gvar -= 2
+end
+
+==> 070.rb 38 <==
+if foo
+  bar *= 1
+else
+  bar *= 2
+end
+
+==> 071.rb 49 <==
+case foo
+when "a"
+  bar *= 1
+else
+  bar *= 2
+end
+
+==> 072.rb 42 <==
+if foo
+  CONST *= 1
+else
+  CONST *= 2
+end
+
+==> 073.rb 53 <==
+case foo
+when "a"
+  CONST *= 1
+else
+  CONST *= 2
+end
+
+==> 074.rb 44 <==
+if foo
+  @@cvar *= 1
+else
+  @@cvar *= 2
+end
+
+==> 075.rb 55 <==
+case foo
+when "a"
+  @@cvar *= 1
+else
+  @@cvar *= 2
+end
+
+==> 076.rb 42 <==
+if foo
+  @ivar *= 1
+else
+  @ivar *= 2
+end
+
+==> 077.rb 53 <==
+case foo
+when "a"
+  @ivar *= 1
+else
+  @ivar *= 2
+end
+
+==> 078.rb 42 <==
+if foo
+  $gvar *= 1
+else
+  $gvar *= 2
+end
+
+==> 079.rb 53 <==
+case foo
+when "a"
+  $gvar *= 1
+else
+  $gvar *= 2
+end
+
+==> 080.rb 40 <==
+if foo
+  bar **= 1
+else
+  bar **= 2
+end
+
+==> 081.rb 51 <==
+case foo
+when "a"
+  bar **= 1
+else
+  bar **= 2
+end
+
+==> 082.rb 44 <==
+if foo
+  CONST **= 1
+else
+  CONST **= 2
+end
+
+==> 083.rb 55 <==
+case foo
+when "a"
+  CONST **= 1
+else
+  CONST **= 2
+end
+
+==> 084.rb 46 <==
+if foo
+  @@cvar **= 1
+else
+  @@cvar **= 2
+end
+
+==> 085.rb 57 <==
+case foo
+when "a"
+  @@cvar **= 1
+else
+  @@cvar **= 2
+end
+
+==> 086.rb 44 <==
+if foo
+  @ivar **= 1
+else
+  @ivar **= 2
+end
+
+==> 087.rb 55 <==
+case foo
+when "a"
+  @ivar **= 1
+else
+  @ivar **= 2
+end
+
+==> 088.rb 44 <==
+if foo
+  $gvar **= 1
+else
+  $gvar **= 2
+end
+
+==> 089.rb 55 <==
+case foo
+when "a"
+  $gvar **= 1
+else
+  $gvar **= 2
+end
+
+==> 090.rb 38 <==
+if foo
+  bar /= 1
+else
+  bar /= 2
+end
+
+==> 091.rb 49 <==
+case foo
+when "a"
+  bar /= 1
+else
+  bar /= 2
+end
+
+==> 092.rb 42 <==
+if foo
+  CONST /= 1
+else
+  CONST /= 2
+end
+
+==> 093.rb 53 <==
+case foo
+when "a"
+  CONST /= 1
+else
+  CONST /= 2
+end
+
+==> 094.rb 44 <==
+if foo
+  @@cvar /= 1
+else
+  @@cvar /= 2
+end
+
+==> 095.rb 55 <==
+case foo
+when "a"
+  @@cvar /= 1
+else
+  @@cvar /= 2
+end
+
+==> 096.rb 42 <==
+if foo
+  @ivar /= 1
+else
+  @ivar /= 2
+end
+
+==> 097.rb 53 <==
+case foo
+when "a"
+  @ivar /= 1
+else
+  @ivar /= 2
+end
+
+==> 098.rb 42 <==
+if foo
+  $gvar /= 1
+else
+  $gvar /= 2
+end
+
+==> 099.rb 53 <==
+case foo
+when "a"
+  $gvar /= 1
+else
+  $gvar /= 2
+end
+
+==> 100.rb 38 <==
+if foo
+  bar %= 1
+else
+  bar %= 2
+end
+
+==> 101.rb 49 <==
+case foo
+when "a"
+  bar %= 1
+else
+  bar %= 2
+end
+
+==> 102.rb 42 <==
+if foo
+  CONST %= 1
+else
+  CONST %= 2
+end
+
+==> 103.rb 53 <==
+case foo
+when "a"
+  CONST %= 1
+else
+  CONST %= 2
+end
+
+==> 104.rb 44 <==
+if foo
+  @@cvar %= 1
+else
+  @@cvar %= 2
+end
+
+==> 105.rb 55 <==
+case foo
+when "a"
+  @@cvar %= 1
+else
+  @@cvar %= 2
+end
+
+==> 106.rb 42 <==
+if foo
+  @ivar %= 1
+else
+  @ivar %= 2
+end
+
+==> 107.rb 53 <==
+case foo
+when "a"
+  @ivar %= 1
+else
+  @ivar %= 2
+end
+
+==> 108.rb 42 <==
+if foo
+  $gvar %= 1
+else
+  $gvar %= 2
+end
+
+==> 109.rb 53 <==
+case foo
+when "a"
+  $gvar %= 1
+else
+  $gvar %= 2
+end
+
+==> 110.rb 38 <==
+if foo
+  bar ^= 1
+else
+  bar ^= 2
+end
+
+==> 111.rb 49 <==
+case foo
+when "a"
+  bar ^= 1
+else
+  bar ^= 2
+end
+
+==> 112.rb 42 <==
+if foo
+  CONST ^= 1
+else
+  CONST ^= 2
+end
+
+==> 113.rb 53 <==
+case foo
+when "a"
+  CONST ^= 1
+else
+  CONST ^= 2
+end
+
+==> 114.rb 44 <==
+if foo
+  @@cvar ^= 1
+else
+  @@cvar ^= 2
+end
+
+==> 115.rb 55 <==
+case foo
+when "a"
+  @@cvar ^= 1
+else
+  @@cvar ^= 2
+end
+
+==> 116.rb 42 <==
+if foo
+  @ivar ^= 1
+else
+  @ivar ^= 2
+end
+
+==> 117.rb 53 <==
+case foo
+when "a"
+  @ivar ^= 1
+else
+  @ivar ^= 2
+end
+
+==> 118.rb 42 <==
+if foo
+  $gvar ^= 1
+else
+  $gvar ^= 2
+end
+
+==> 119.rb 53 <==
+case foo
+when "a"
+  $gvar ^= 1
+else
+  $gvar ^= 2
+end
+
+==> 120.rb 38 <==
+if foo
+  bar &= 1
+else
+  bar &= 2
+end
+
+==> 121.rb 49 <==
+case foo
+when "a"
+  bar &= 1
+else
+  bar &= 2
+end
+
+==> 122.rb 42 <==
+if foo
+  CONST &= 1
+else
+  CONST &= 2
+end
+
+==> 123.rb 53 <==
+case foo
+when "a"
+  CONST &= 1
+else
+  CONST &= 2
+end
+
+==> 124.rb 44 <==
+if foo
+  @@cvar &= 1
+else
+  @@cvar &= 2
+end
+
+==> 125.rb 55 <==
+case foo
+when "a"
+  @@cvar &= 1
+else
+  @@cvar &= 2
+end
+
+==> 126.rb 42 <==
+if foo
+  @ivar &= 1
+else
+  @ivar &= 2
+end
+
+==> 127.rb 53 <==
+case foo
+when "a"
+  @ivar &= 1
+else
+  @ivar &= 2
+end
+
+==> 128.rb 42 <==
+if foo
+  $gvar &= 1
+else
+  $gvar &= 2
+end
+
+==> 129.rb 53 <==
+case foo
+when "a"
+  $gvar &= 1
+else
+  $gvar &= 2
+end
+
+==> 130.rb 38 <==
+if foo
+  bar |= 1
+else
+  bar |= 2
+end
+
+==> 131.rb 49 <==
+case foo
+when "a"
+  bar |= 1
+else
+  bar |= 2
+end
+
+==> 132.rb 42 <==
+if foo
+  CONST |= 1
+else
+  CONST |= 2
+end
+
+==> 133.rb 53 <==
+case foo
+when "a"
+  CONST |= 1
+else
+  CONST |= 2
+end
+
+==> 134.rb 44 <==
+if foo
+  @@cvar |= 1
+else
+  @@cvar |= 2
+end
+
+==> 135.rb 55 <==
+case foo
+when "a"
+  @@cvar |= 1
+else
+  @@cvar |= 2
+end
+
+==> 136.rb 42 <==
+if foo
+  @ivar |= 1
+else
+  @ivar |= 2
+end
+
+==> 137.rb 53 <==
+case foo
+when "a"
+  @ivar |= 1
+else
+  @ivar |= 2
+end
+
+==> 138.rb 42 <==
+if foo
+  $gvar |= 1
+else
+  $gvar |= 2
+end
+
+==> 139.rb 53 <==
+case foo
+when "a"
+  $gvar |= 1
+else
+  $gvar |= 2
+end
+
+==> 140.rb 40 <==
+if foo
+  bar <<= 1
+else
+  bar <<= 2
+end
+
+==> 141.rb 51 <==
+case foo
+when "a"
+  bar <<= 1
+else
+  bar <<= 2
+end
+
+==> 142.rb 44 <==
+if foo
+  CONST <<= 1
+else
+  CONST <<= 2
+end
+
+==> 143.rb 55 <==
+case foo
+when "a"
+  CONST <<= 1
+else
+  CONST <<= 2
+end
+
+==> 144.rb 46 <==
+if foo
+  @@cvar <<= 1
+else
+  @@cvar <<= 2
+end
+
+==> 145.rb 57 <==
+case foo
+when "a"
+  @@cvar <<= 1
+else
+  @@cvar <<= 2
+end
+
+==> 146.rb 44 <==
+if foo
+  @ivar <<= 1
+else
+  @ivar <<= 2
+end
+
+==> 147.rb 55 <==
+case foo
+when "a"
+  @ivar <<= 1
+else
+  @ivar <<= 2
+end
+
+==> 148.rb 44 <==
+if foo
+  $gvar <<= 1
+else
+  $gvar <<= 2
+end
+
+==> 149.rb 55 <==
+case foo
+when "a"
+  $gvar <<= 1
+else
+  $gvar <<= 2
+end
+
+==> 150.rb 40 <==
+if foo
+  bar >>= 1
+else
+  bar >>= 2
+end
+
+==> 151.rb 51 <==
+case foo
+when "a"
+  bar >>= 1
+else
+  bar >>= 2
+end
+
+==> 152.rb 44 <==
+if foo
+  CONST >>= 1
+else
+  CONST >>= 2
+end
+
+==> 153.rb 55 <==
+case foo
+when "a"
+  CONST >>= 1
+else
+  CONST >>= 2
+end
+
+==> 154.rb 46 <==
+if foo
+  @@cvar >>= 1
+else
+  @@cvar >>= 2
+end
+
+==> 155.rb 57 <==
+case foo
+when "a"
+  @@cvar >>= 1
+else
+  @@cvar >>= 2
+end
+
+==> 156.rb 44 <==
+if foo
+  @ivar >>= 1
+else
+  @ivar >>= 2
+end
+
+==> 157.rb 55 <==
+case foo
+when "a"
+  @ivar >>= 1
+else
+  @ivar >>= 2
+end
+
+==> 158.rb 44 <==
+if foo
+  $gvar >>= 1
+else
+  $gvar >>= 2
+end
+
+==> 159.rb 55 <==
+case foo
+when "a"
+  $gvar >>= 1
+else
+  $gvar >>= 2
+end
+
+==> 160.rb 40 <==
+if foo
+  bar ||= 1
+else
+  bar ||= 2
+end
+
+==> 161.rb 51 <==
+case foo
+when "a"
+  bar ||= 1
+else
+  bar ||= 2
+end
+
+==> 162.rb 44 <==
+if foo
+  CONST ||= 1
+else
+  CONST ||= 2
+end
+
+==> 163.rb 55 <==
+case foo
+when "a"
+  CONST ||= 1
+else
+  CONST ||= 2
+end
+
+==> 164.rb 46 <==
+if foo
+  @@cvar ||= 1
+else
+  @@cvar ||= 2
+end
+
+==> 165.rb 57 <==
+case foo
+when "a"
+  @@cvar ||= 1
+else
+  @@cvar ||= 2
+end
+
+==> 166.rb 44 <==
+if foo
+  @ivar ||= 1
+else
+  @ivar ||= 2
+end
+
+==> 167.rb 55 <==
+case foo
+when "a"
+  @ivar ||= 1
+else
+  @ivar ||= 2
+end
+
+==> 168.rb 44 <==
+if foo
+  $gvar ||= 1
+else
+  $gvar ||= 2
+end
+
+==> 169.rb 55 <==
+case foo
+when "a"
+  $gvar ||= 1
+else
+  $gvar ||= 2
+end
+
+==> 170.rb 40 <==
+if foo
+  bar &&= 1
+else
+  bar &&= 2
+end
+
+==> 171.rb 51 <==
+case foo
+when "a"
+  bar &&= 1
+else
+  bar &&= 2
+end
+
+==> 172.rb 44 <==
+if foo
+  CONST &&= 1
+else
+  CONST &&= 2
+end
+
+==> 173.rb 55 <==
+case foo
+when "a"
+  CONST &&= 1
+else
+  CONST &&= 2
+end
+
+==> 174.rb 46 <==
+if foo
+  @@cvar &&= 1
+else
+  @@cvar &&= 2
+end
+
+==> 175.rb 57 <==
+case foo
+when "a"
+  @@cvar &&= 1
+else
+  @@cvar &&= 2
+end
+
+==> 176.rb 44 <==
+if foo
+  @ivar &&= 1
+else
+  @ivar &&= 2
+end
+
+==> 177.rb 55 <==
+case foo
+when "a"
+  @ivar &&= 1
+else
+  @ivar &&= 2
+end
+
+==> 178.rb 44 <==
+if foo
+  $gvar &&= 1
+else
+  $gvar &&= 2
+end
+
+==> 179.rb 55 <==
+case foo
+when "a"
+  $gvar &&= 1
+else
+  $gvar &&= 2
+end
+
+==> 180.rb 38 <==
+if foo
+  bar << 1
+else
+  bar << 2
+end
+
+==> 181.rb 49 <==
+case foo
+when "a"
+  bar << 1
+else
+  bar << 2
+end
+
+==> 182.rb 42 <==
+if foo
+  CONST << 1
+else
+  CONST << 2
+end
+
+==> 183.rb 53 <==
+case foo
+when "a"
+  CONST << 1
+else
+  CONST << 2
+end
+
+==> 184.rb 44 <==
+if foo
+  @@cvar << 1
+else
+  @@cvar << 2
+end
+
+==> 185.rb 55 <==
+case foo
+when "a"
+  @@cvar << 1
+else
+  @@cvar << 2
+end
+
+==> 186.rb 42 <==
+if foo
+  @ivar << 1
+else
+  @ivar << 2
+end
+
+==> 187.rb 53 <==
+case foo
+when "a"
+  @ivar << 1
+else
+  @ivar << 2
+end
+
+==> 188.rb 42 <==
+if foo
+  $gvar << 1
+else
+  $gvar << 2
+end
+
+==> 189.rb 53 <==
+case foo
+when "a"
+  $gvar << 1
+else
+  $gvar << 2
+end
+

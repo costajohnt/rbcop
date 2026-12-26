@@ -1,0 +1,76 @@
+==> offenses exit=1 803 <==
+000.rb:9:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+000.rb:14:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+001.rb:9:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+001.rb:14:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+002.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2 (not 3) spaces for indentation.
+002.rb:5:2: C: [Correctable] Layout/IndentationWidth: Use 2 (not -1) spaces for indented_internal_methods indentation.
+004.rb:8:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+
+==> autocorrect exit=0 789 <==
+000.rb:9:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+000.rb:14:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+001.rb:9:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+001.rb:14:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+002.rb:2:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 3) spaces for indentation.
+002.rb:5:2: C: [Corrected] Layout/IndentationWidth: Use 2 (not -1) spaces for indented_internal_methods indentation.
+004.rb:8:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indented_internal_methods indentation.
+
+==> corrected/000.rb 101 <==
+class Test
+  public
+
+  def e
+  end
+
+  protected
+
+    def f
+    end
+
+  private
+
+    def g
+    end
+end
+
+==> corrected/001.rb 104 <==
+class << self
+  public
+
+  def e
+  end
+
+  protected
+
+    def f
+    end
+
+  private
+
+    def g
+    end
+end
+
+==> corrected/002.rb 66 <==
+module Test
+  def func1
+  end
+  private
+    def func2
+    end
+end
+
+==> corrected/004.rb 112 <==
+concern :Authenticatable do
+  def foo
+    puts "foo"
+  end
+
+  private
+
+    def bar
+      puts "bar"
+    end
+end
+

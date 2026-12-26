@@ -1,0 +1,30 @@
+==> offenses exit=1 528 <==
+000.rb:2:1: C: [Correctable] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+004.rb:3:1: C: [Correctable] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+006.rb:2:1: C: [Correctable] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+007.rb:3:3: C: [Correctable] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+
+==> autocorrect exit=0 520 <==
+000.rb:2:1: C: [Corrected] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+004.rb:3:1: C: [Corrected] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+006.rb:2:1: C: [Corrected] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+007.rb:3:3: C: [Corrected] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+
+==> corrected/000.rb 17 <==
+a =
+  if b ; end
+
+==> corrected/004.rb 20 <==
+a,
+b =
+  if b ; end
+
+==> corrected/006.rb 23 <==
+foo = bar =
+  baz = ''
+
+==> corrected/007.rb 27 <==
+foo =
+  bar =
+    baz = 42
+

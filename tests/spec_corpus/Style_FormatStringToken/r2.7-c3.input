@@ -1,4 +1,4 @@
-==> .rubocop.yml 353 <==
+==> .rubocop.yml 348 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,16 +6,16 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Style/FormatStringToken:
-  EnforcedStyle: :annotated
+  EnforcedStyle: annotated
   SupportedStyles:
-  - :annotated
-  - :template
-  - :unannotated
+  - annotated
+  - template
+  - unannotated
   MaxUnannotatedPlaceholdersAllowed: 0
   AllowedMethods: []
   AllowedPatterns:
   - !ruby/regexp /redirect/
-  Mode: :aggressive
+  Mode: aggressive
 
 ==> 000.rb 19 <==
 redirect("%{foo}")

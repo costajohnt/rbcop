@@ -1,0 +1,10 @@
+==> offenses exit=1 132 <==
+001.rb:2:3: C: [Correctable] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+
+==> autocorrect exit=0 130 <==
+001.rb:2:3: C: [Corrected] Layout/AssignmentIndentation: Indent the first line of the right-hand-side of a multi-line assignment.
+
+==> corrected/001.rb 22 <==
+a =
+       if b ; end
+

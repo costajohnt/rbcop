@@ -1,4 +1,14 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 180 <==
+001/001_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:example` for RSpec hooks.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 176 <==
+001/001_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+002/002_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:example` for RSpec hooks.
+
+==> corrected/001/001_spec.rb 24 <==
+around(:example) { it }
+
+==> corrected/002/002_spec.rb 24 <==
+around(:example) { it }
 

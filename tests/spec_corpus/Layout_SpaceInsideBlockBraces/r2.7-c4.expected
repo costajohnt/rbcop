@@ -1,46 +1,9 @@
-==> offenses exit=1 688 <==
-002.rb:2:3: C: [Correctable] Layout/SpaceInsideBlockBraces: Space inside } detected.
-005.rb:3:2: C: [Correctable] Layout/SpaceInsideBlockBraces: Space inside } detected.
-006.rb:2:6: C: [Correctable] Layout/SpaceInsideBlockBraces: Space inside } detected.
-007.rb:1:7: C: [Correctable] Layout/SpaceInsideBlockBraces: Space inside { detected.
-008.rb:1:11: C: [Correctable] Layout/SpaceInsideBlockBraces: Space inside } detected.
-009.rb:2:7: C: [Correctable] Layout/SpaceInsideBlockBraces: Space inside { detected.
-009.rb:2:12: C: [Correctable] Layout/SpaceInsideBlockBraces: Space inside } detected.
-014.rb:1:6: C: [Correctable] Layout/SpaceInsideBlockBraces: Space between { and | missing.
+==> offenses exit=1 92 <==
+000.rb:1:7: C: [Correctable] Layout/SpaceInsideBlockBraces: Space between { and | detected.
 
-==> autocorrect exit=0 672 <==
-002.rb:2:3: C: [Corrected] Layout/SpaceInsideBlockBraces: Space inside } detected.
-005.rb:3:2: C: [Corrected] Layout/SpaceInsideBlockBraces: Space inside } detected.
-006.rb:2:6: C: [Corrected] Layout/SpaceInsideBlockBraces: Space inside } detected.
-007.rb:1:7: C: [Corrected] Layout/SpaceInsideBlockBraces: Space inside { detected.
-008.rb:1:11: C: [Corrected] Layout/SpaceInsideBlockBraces: Space inside } detected.
-009.rb:2:7: C: [Corrected] Layout/SpaceInsideBlockBraces: Space inside { detected.
-009.rb:2:12: C: [Corrected] Layout/SpaceInsideBlockBraces: Space inside } detected.
-014.rb:1:6: C: [Corrected] Layout/SpaceInsideBlockBraces: Space between { and | missing.
+==> autocorrect exit=0 90 <==
+000.rb:1:7: C: [Corrected] Layout/SpaceInsideBlockBraces: Space between { and | detected.
 
-==> corrected/002.rb 15 <==
-each { |x|
- x}
-
-==> corrected/005.rb 14 <==
-foo
-  .c {
-b}
-
-==> corrected/006.rb 13 <==
-foo {
-  bar}
-
-==> corrected/007.rb 12 <==
-each {puts}
-
-==> corrected/008.rb 12 <==
-each {puts}
-
-==> corrected/009.rb 24 <==
-each {puts}
-each {puts}
-
-==> corrected/014.rb 17 <==
-each { |x| puts}
+==> corrected/000.rb 17 <==
+each {|x| puts }
 

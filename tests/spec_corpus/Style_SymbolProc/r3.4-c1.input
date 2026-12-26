@@ -1,0 +1,19 @@
+==> .rubocop.yml 147 <==
+---
+AllCops:
+  ActiveSupportExtensionsEnabled: true
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+
+==> 000.rb 16 <==
+-> { _1.method }
+==> 001.rb 18 <==
+proc { _1.method }
+==> 002.rb 22 <==
+something { _2.first }
+==> 003.rb 22 <==
+Proc.new { _1.method }
+==> 004.rb 24 <==
+::Proc.new { _1.method }

@@ -1,0 +1,50 @@
+==> offenses exit=1 1847 <==
+000.rb:3:1: C: Style/DocumentationMethod: Missing method documentation comment.
+001.rb:3:1: C: Style/DocumentationMethod: Missing method documentation comment.
+002.rb:1:9: C: Style/DocumentationMethod: Missing method documentation comment.
+003.rb:1:9: C: Style/DocumentationMethod: Missing method documentation comment.
+004.rb:1:22: C: Style/DocumentationMethod: Missing method documentation comment.
+005.rb:3:1: C: Style/DocumentationMethod: Missing method documentation comment.
+006.rb:1:11: C: Style/DocumentationMethod: Missing method documentation comment.
+007.rb:8:1: C: Style/DocumentationMethod: Missing method documentation comment.
+008.rb:4:3: C: Style/DocumentationMethod: Missing method documentation comment.
+009.rb:2:11: C: Style/DocumentationMethod: Missing method documentation comment.
+010.rb:4:3: C: Style/DocumentationMethod: Missing method documentation comment.
+011.rb:2:11: C: Style/DocumentationMethod: Missing method documentation comment.
+012.rb:9:3: C: Style/DocumentationMethod: Missing method documentation comment.
+013.rb:4:3: C: Style/DocumentationMethod: Missing method documentation comment.
+014.rb:2:11: C: Style/DocumentationMethod: Missing method documentation comment.
+015.rb:4:3: C: Style/DocumentationMethod: Missing method documentation comment.
+016.rb:2:11: C: Style/DocumentationMethod: Missing method documentation comment.
+017.rb:9:3: C: Style/DocumentationMethod: Missing method documentation comment.
+018.rb:7:1: C: Style/DocumentationMethod: Missing method documentation comment.
+019.rb:7:1: C: Style/DocumentationMethod: Missing method documentation comment.
+020.rb:5:9: C: Style/DocumentationMethod: Missing method documentation comment.
+021.rb:5:9: C: Style/DocumentationMethod: Missing method documentation comment.
+022.rb:12:1: C: Style/DocumentationMethod: Missing method documentation comment.
+
+==> autocorrect exit=1 1847 <==
+000.rb:3:1: C: Style/DocumentationMethod: Missing method documentation comment.
+001.rb:3:1: C: Style/DocumentationMethod: Missing method documentation comment.
+002.rb:1:9: C: Style/DocumentationMethod: Missing method documentation comment.
+003.rb:1:9: C: Style/DocumentationMethod: Missing method documentation comment.
+004.rb:1:22: C: Style/DocumentationMethod: Missing method documentation comment.
+005.rb:3:1: C: Style/DocumentationMethod: Missing method documentation comment.
+006.rb:1:11: C: Style/DocumentationMethod: Missing method documentation comment.
+007.rb:8:1: C: Style/DocumentationMethod: Missing method documentation comment.
+008.rb:4:3: C: Style/DocumentationMethod: Missing method documentation comment.
+009.rb:2:11: C: Style/DocumentationMethod: Missing method documentation comment.
+010.rb:4:3: C: Style/DocumentationMethod: Missing method documentation comment.
+011.rb:2:11: C: Style/DocumentationMethod: Missing method documentation comment.
+012.rb:9:3: C: Style/DocumentationMethod: Missing method documentation comment.
+013.rb:4:3: C: Style/DocumentationMethod: Missing method documentation comment.
+014.rb:2:11: C: Style/DocumentationMethod: Missing method documentation comment.
+015.rb:4:3: C: Style/DocumentationMethod: Missing method documentation comment.
+016.rb:2:11: C: Style/DocumentationMethod: Missing method documentation comment.
+017.rb:9:3: C: Style/DocumentationMethod: Missing method documentation comment.
+018.rb:7:1: C: Style/DocumentationMethod: Missing method documentation comment.
+019.rb:7:1: C: Style/DocumentationMethod: Missing method documentation comment.
+020.rb:5:9: C: Style/DocumentationMethod: Missing method documentation comment.
+021.rb:5:9: C: Style/DocumentationMethod: Missing method documentation comment.
+022.rb:12:1: C: Style/DocumentationMethod: Missing method documentation comment.
+

@@ -1,0 +1,34 @@
+==> .rubocop.yml 611 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/IndentationWidth:
+  Width: 2
+  EnforcedStyleAlignWith: start_of_line
+  SupportedStylesAlignWith:
+  - start_of_line
+  - relative_to_receiver
+  AllowedPatterns: []
+Layout/AccessModifierIndentation:
+  EnforcedStyle: indent
+Layout/IndentationConsistency:
+  EnforcedStyle: normal
+Layout/EndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: variable
+Layout/DefEndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: start_of_line
+Layout/IndentationStyle:
+  EnforcedStyle: tabs
+  IndentationWidth: 4
+
+==> 000.rb 25 <==
+class A
+def test
+end
+end
+

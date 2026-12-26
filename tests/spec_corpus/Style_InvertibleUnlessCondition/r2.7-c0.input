@@ -1,4 +1,4 @@
-==> .rubocop.yml 304 <==
+==> .rubocop.yml 300 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -7,14 +7,14 @@ AllCops:
   TargetRubyVersion: 2.7
 Style/InvertibleUnlessCondition:
   InverseMethods:
-    :!=: :==
-    :even?: :odd?
-    :odd?: :even?
-    :>=: :<
-    :<: :>=
-    :zero?: :nonzero?
-    :include?: :exclude?
-    :exclude?: :include?
+    "!=": "=="
+    even?: odd?
+    odd?: even?
+    ">=": "<"
+    "<": ">="
+    zero?: nonzero?
+    include?: exclude?
+    exclude?: include?
 
 ==> 000.rb 29 <==
 foo unless !x

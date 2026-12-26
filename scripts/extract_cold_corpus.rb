@@ -494,7 +494,8 @@ def plain(v)
   case v
   when Symbol then v.to_s
   when Array then v.map { |e| plain(e) }
-  when Hash then v.to_h { |k, e| [plain(k), plain(e)] }
+  # A style of nil (a `let` some contexts leave unset) is the default, which RuboCop refuses to read.
+  when Hash then v.reject { |k, e| e.nil? && k.to_s.start_with?("EnforcedStyle") }.to_h { |k, e| [plain(k), plain(e)] }
   else v
   end
 end

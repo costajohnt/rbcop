@@ -1,0 +1,9 @@
+==> offenses exit=1 103 <==
+000.rb:1:4: C: [Correctable] Layout/SpaceAroundOperators: Surrounding space missing for operator `=>`.
+
+==> autocorrect exit=0 101 <==
+000.rb:1:4: C: [Corrected] Layout/SpaceAroundOperators: Surrounding space missing for operator `=>`.
+
+==> corrected/000.rb 17 <==
+{ 1 => 2, a: b }
+

@@ -1,4 +1,4 @@
-==> .rubocop.yml 188 <==
+==> .rubocop.yml 187 <==
 ---
 plugins:
 - rubocop-rspec
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 RSpec/ItBehavesLike:
-  EnforcedStyle: :it_behaves_like
+  EnforcedStyle: it_behaves_like
 
 ==> 000/000_spec.rb 30 <==
 it_should_behave_like 'a foo'

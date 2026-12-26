@@ -1,0 +1,40 @@
+==> .rubocop.yml 197 <==
+---
+AllCops:
+  ActiveSupportExtensionsEnabled: false
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.3
+Layout/LineLength:
+  Max: 5
+  AllowHeredoc: true
+
+==> 000.rb 50 <==
+def foo
+  <<-RUBY2.squish
+  something
+  RUBY2
+end
+
+==> 001.rb 52 <==
+def foo
+  <<-'RUBY2'.squish
+  something
+  RUBY2
+end
+
+==> 002.rb 52 <==
+def foo
+  <<-"RUBY2".squish
+  something
+  RUBY2
+end
+
+==> 003.rb 52 <==
+def foo
+  <<-`RUBY2`.squish
+  something
+  RUBY2
+end
+

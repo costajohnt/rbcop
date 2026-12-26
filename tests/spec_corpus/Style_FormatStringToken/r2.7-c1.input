@@ -1,4 +1,4 @@
-==> .rubocop.yml 327 <==
+==> .rubocop.yml 322 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,15 +6,15 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Style/FormatStringToken:
-  EnforcedStyle: :template
+  EnforcedStyle: template
   SupportedStyles:
-  - :annotated
-  - :template
-  - :unannotated
+  - annotated
+  - template
+  - unannotated
   MaxUnannotatedPlaceholdersAllowed: 0
   AllowedMethods: []
   AllowedPatterns: []
-  Mode: :aggressive
+  Mode: aggressive
 
 ==> 000.rb 24 <==
 format("%<a>s", a: foo)

@@ -1,4 +1,36 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 618 <==
+000/000_spec.rb:2:11: C: [Correctable] RSpec/DescribedClass: Use `MyClass` instead of `described_class`.
+000/000_spec.rb:4:13: C: [Correctable] RSpec/DescribedClass: Use `MyClass` instead of `described_class`.
+000/000_spec.rb:6:12: C: [Correctable] RSpec/DescribedClass: Use `MyClass` instead of `described_class`.
+005/005_spec.rb:1:25: C: [Correctable] RSpec/DescribedClass: Use `Foo` instead of `described_class`.
+005/005_spec.rb:2:25: C: [Correctable] RSpec/DescribedClass: Use `Bar` instead of `described_class`.
+006/006_spec.rb:3:15: C: [Correctable] RSpec/DescribedClass: Use `Bar` instead of `described_class`.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 606 <==
+000/000_spec.rb:2:11: C: [Corrected] RSpec/DescribedClass: Use `MyClass` instead of `described_class`.
+000/000_spec.rb:4:13: C: [Corrected] RSpec/DescribedClass: Use `MyClass` instead of `described_class`.
+000/000_spec.rb:6:12: C: [Corrected] RSpec/DescribedClass: Use `MyClass` instead of `described_class`.
+005/005_spec.rb:1:25: C: [Corrected] RSpec/DescribedClass: Use `Foo` instead of `described_class`.
+005/005_spec.rb:2:25: C: [Corrected] RSpec/DescribedClass: Use `Bar` instead of `described_class`.
+006/006_spec.rb:3:15: C: [Corrected] RSpec/DescribedClass: Use `Bar` instead of `described_class`.
+
+==> corrected/000/000_spec.rb 113 <==
+describe MyClass do
+  include MyClass
+
+  subject { MyClass.do_something }
+
+  before { MyClass.do_something }
+end
+
+==> corrected/005/005_spec.rb 60 <==
+describe(Foo) { include Foo }
+describe(Bar) { include Bar }
+
+==> corrected/006/006_spec.rb 64 <==
+describe Foo do
+  describe Bar do
+    subject { Bar }
+  end
+end
 

@@ -425,14 +425,7 @@ ensure
   nil
 end
 
-==> 063/foo.rb 29 <==
-begin
-  foo
-rescue
-  bar
-end
-
-==> 064.rb 89 <==
+==> 063.rb 89 <==
 def test
   'foo'; rescue; 'baz'
 end
@@ -443,7 +436,7 @@ def test
   end
 end
 
-==> 065.rb 89 <==
+==> 064.rb 89 <==
 def test
   'foo'; ensure; 'baz'
 end
@@ -453,32 +446,4 @@ def test
     'foo'; ensure; 'baz'
   end
 end
-
-==> 066.rb 33 <==
-	begin
-		foo
-  rescue
-		bar
-	end
-
-==> 067.rb 35 <==
-	def foo
-		bar
-		ensure
-		baz
-	end
-
-==> 068.rb 32 <==
-	begin
-		foo
-	rescue
-		bar
-	end
-
-==> 069.rb 39 <==
-	x = [begin
-		foo
-  rescue
-		bar
-	end]
 

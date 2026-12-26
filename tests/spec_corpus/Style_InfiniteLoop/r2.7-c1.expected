@@ -1,0 +1,24 @@
+==> offenses exit=1 174 <==
+000.rb:4:7: C: [Correctable] Style/InfiniteLoop: Use `Kernel#loop` for infinite loops.
+001.rb:4:7: C: [Correctable] Style/InfiniteLoop: Use `Kernel#loop` for infinite loops.
+
+==> autocorrect exit=0 170 <==
+000.rb:4:7: C: [Corrected] Style/InfiniteLoop: Use `Kernel#loop` for infinite loops.
+001.rb:4:7: C: [Corrected] Style/InfiniteLoop: Use `Kernel#loop` for infinite loops.
+
+==> corrected/000.rb 81 <==
+# comment
+loop do
+    something 1, # comment 1
+        # comment 2
+        2
+end
+
+==> corrected/001.rb 81 <==
+# comment
+loop do
+    something 1, # comment 1
+        # comment 2
+        2
+end
+

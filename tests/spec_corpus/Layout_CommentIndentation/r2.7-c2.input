@@ -1,0 +1,56 @@
+==> .rubocop.yml 262 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/CommentIndentation:
+  Enabled: true
+Layout/AccessModifierIndentation:
+  Enabled: true
+  EnforcedStyle: outdent
+Layout/IndentationWidth:
+  Width: 2
+
+==> 000.rb 93 <==
+class A
+  # rubocop:disable
+  def foo
+  end
+  # rubocop:enable
+
+private
+
+  def bar
+  end
+end
+
+==> 001.rb 90 <==
+class A
+  # rubocop:disable
+  def foo
+  end
+# rubocop:enable
+private
+
+  def bar
+  end
+end
+
+==> 002.rb 64 <==
+class A
+  # Explains what bar does.
+  private def bar
+  end
+end
+
+==> 003.rb 63 <==
+class A
+# Explains what bar does.
+private
+
+  def bar
+  end
+end
+

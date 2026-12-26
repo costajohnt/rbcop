@@ -1,4 +1,4 @@
-==> .rubocop.yml 195 <==
+==> .rubocop.yml 194 <==
 ---
 plugins:
 - rubocop-factory_bot
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 FactoryBot/AssociationStyle:
-  EnforcedStyle: :explicit
+  EnforcedStyle: explicit
 
 ==> 000/spec/factories.rb 44 <==
 factory :article do

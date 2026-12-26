@@ -1,4 +1,4 @@
-==> offenses exit=1 4779 <==
+==> offenses exit=1 4647 <==
 000/000.rb:1:1: C: [Correctable] Rails/Presence: Use `a.presence` instead of `a.present? ? a : nil`.
 001/001.rb:1:1: C: [Correctable] Rails/Presence: Use `a.presence` instead of `!a.present? ? nil: a`.
 002/002.rb:1:1: C: [Correctable] Rails/Presence: Use `a.presence` instead of `a.blank? ? nil : a`.
@@ -40,9 +40,8 @@
 047/047.rb:1:10: C: [Correctable] Rails/Presence: Use `(a.presence || b)` instead of `a.present? ? a : b`.
 048/048.rb:1:6: C: [Correctable] Rails/Presence: Use `b.presence || c` instead of `if b.present? ... end`.
 049/049.rb:1:5: C: [Correctable] Rails/Presence: Use `a.presence || b` instead of `a.present? ? a : b`.
-064/20190101010101_add_column_to_table.rb:1:1: C: [Correctable] Rails/Presence: Use `a.presence` instead of `a.present? ? a : nil`.
 
-==> autocorrect exit=0 4695 <==
+==> autocorrect exit=0 4565 <==
 000/000.rb:1:1: C: [Corrected] Rails/Presence: Use `a.presence` instead of `a.present? ? a : nil`.
 001/001.rb:1:1: C: [Corrected] Rails/Presence: Use `a.presence` instead of `!a.present? ? nil: a`.
 002/002.rb:1:1: C: [Corrected] Rails/Presence: Use `a.presence` instead of `a.blank? ? nil : a`.
@@ -84,7 +83,6 @@
 047/047.rb:1:10: C: [Corrected] Rails/Presence: Use `(a.presence || b)` instead of `a.present? ? a : b`.
 048/048.rb:1:6: C: [Corrected] Rails/Presence: Use `b.presence || c` instead of `if b.present? ... end`.
 049/049.rb:1:5: C: [Corrected] Rails/Presence: Use `a.presence || b` instead of `a.present? ? a : b`.
-064/20190101010101_add_column_to_table.rb:1:1: C: [Corrected] Rails/Presence: Use `a.presence` instead of `a.present? ? a : nil`.
 
 ==> corrected/000/000.rb 11 <==
 a.presence
@@ -209,7 +207,4 @@ a || b.presence || c
 
 ==> corrected/049/049.rb 20 <==
 x = a.presence || b
-
-==> corrected/064/20190101010101_add_column_to_table.rb 11 <==
-a.presence
 

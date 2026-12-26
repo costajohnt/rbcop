@@ -1,4 +1,4 @@
-==> .rubocop.yml 195 <==
+==> .rubocop.yml 256 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,13 +6,20 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 3.1
 Layout/HashAlignment:
-  EnforcedHashRocketStyle: table
+  EnforcedHashRocketStyle: key
   EnforcedColonStyle: separator
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_first_argument
 
-==> 000.rb 32 <==
+==> 000.rb 21 <==
 f(
-  a: "x",
-  bbbbb:,
-  c: 1
+  aa:,
+  b: nil
+)
+
+==> 001.rb 23 <==
+f(
+  aaa: nil,
+  bb:
 )
 

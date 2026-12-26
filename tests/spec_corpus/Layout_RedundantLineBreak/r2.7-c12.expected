@@ -1,0 +1,25 @@
+==> offenses exit=1 438 <==
+000.rb:1:14: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+001.rb:1:2: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+001.rb:2:10: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+002.rb:1:2: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+002.rb:2:11: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> autocorrect exit=0 428 <==
+000.rb:1:14: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+001.rb:1:2: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+001.rb:2:10: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+002.rb:1:2: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+002.rb:2:11: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> corrected/000.rb 64 <==
+do_something(foo(a, b) => bar(c,
+                           d))
+
+==> corrected/001.rb 23 <==
+[foo(a, b), bar(c, d)]
+
+==> corrected/002.rb 61 <==
+[fooo(a, b), baar(c, d), baaz(e,
+                        f)]
+

@@ -1202,215 +1202,181 @@ def foo
   top
 end
 
-==> 285.rb 43 <==
-[1,2,3].collect do |n|
-  n.to_s
-end
-"done"
-
-==> 286.rb 36 <==
-[1,2,3].map do
-  _1.to_s
-end
-"done"
-
-==> 287.rb 14 <==
-x.sort
-top(x)
-
-==> 288.rb 22 <==
-x.sort.flatten
-top(x)
-
-==> 289.rb 15 <==
-x&.sort
-top(x)
-
-==> 290.rb 14 <==
-foo = bar
-baz
-
-==> 291.rb 18 <==
-def merge
-end
-
-42
-
-==> 292.rb 37 <==
+==> 285.rb 37 <==
 def something
   [foo, bar]
   baz
 end
 
-==> 293.rb 45 <==
+==> 286.rb 45 <==
 def something
   [1, 2, [foo, bar]]
   baz
 end
 
-==> 294.rb 33 <==
+==> 287.rb 33 <==
 def something
   [1, 2]
   baz
 end
 
-==> 295.rb 38 <==
+==> 288.rb 38 <==
 def something
   [1, 2, [3]]
   baz
 end
 
-==> 296.rb 39 <==
+==> 289.rb 39 <==
 def something
   'foo'.freeze
   baz
 end
 
-==> 297.rb 40 <==
+==> 290.rb 40 <==
 def something
   'foo'&.freeze
   baz
 end
 
-==> 298.rb 37 <==
+==> 291.rb 37 <==
 def something
   foo.freeze
   baz
 end
 
-==> 299.rb 46 <==
+==> 292.rb 46 <==
 def something
   [1, ['foo'.freeze]]
   baz
 end
 
-==> 300.rb 44 <==
+==> 293.rb 44 <==
 def something
   [1, [foo.freeze]]
   baz
 end
 
-==> 301.rb 45 <==
+==> 294.rb 45 <==
 def something
   {k1: foo, k2: bar}
   baz
 end
 
-==> 302.rb 51 <==
+==> 295.rb 51 <==
 def something
   {k0: {k1: foo, k2: bar}}
   baz
 end
 
-==> 303.rb 47 <==
+==> 296.rb 47 <==
 def something
   {foo => 1, bar => 2}
   baz
 end
 
-==> 304.rb 52 <==
+==> 297.rb 52 <==
 def something
   {foo: 1, bar: {baz => 2}}
   baz
 end
 
-==> 305.rb 41 <==
+==> 298.rb 41 <==
 def something
   {k1: 1, k2: 2}
   baz
 end
 
-==> 306.rb 46 <==
+==> 299.rb 46 <==
 def something
   {x: {k1: 1, k2: 2}}
   baz
 end
 
-==> 307.rb 47 <==
+==> 300.rb 47 <==
 def something
   {[foo, bar] => :foo}
   baz
 end
 
-==> 308.rb 43 <==
+==> 301.rb 43 <==
 def something
   {[1, 2] => :foo}
   baz
 end
 
-==> 309.rb 28 <==
+==> 302.rb 28 <==
 def something
   42
   42
 end
 
-==> 310.rb 34 <==
+==> 303.rb 34 <==
 def something
   "#{foo}"
   42
 end
 
-==> 311.rb 37 <==
+==> 304.rb 37 <==
 def something
   [:"#{foo}"]
   42
 end
 
-==> 312.rb 39 <==
+==> 305.rb 39 <==
 def something
   "#{1 + 1; 2}"
   42
 end
 
-==> 313.rb 29 <==
+==> 306.rb 29 <==
 def initialize
   42
   42
 end
 
-==> 314.rb 28 <==
+==> 307.rb 28 <==
 def foo=(rhs)
   42
   42
 end
 
-==> 315.rb 33 <==
+==> 308.rb 33 <==
 def self.foo=(rhs)
   42
   42
 end
 
-==> 316.rb 50 <==
+==> 309.rb 50 <==
 def name=(name)
   @name = name
   reset
   name
 end
 
-==> 317.rb 36 <==
+==> 310.rb 36 <==
 array.each do |_item|
   42
   42
 end
 
-==> 318.rb 34 <==
+==> 311.rb 34 <==
 array.each do |_item|
   CONST
 end
 
-==> 319.rb 31 <==
+==> 312.rb 31 <==
 array.each do |_item|
   42
 end
 
-==> 320.rb 151 <==
+==> 313.rb 151 <==
 enumerator_as_filter.each do |item|
   # The `filter` method is used to filter for matches with `42`.
   # In this case, it's not void.
   item == 42
 end
 
-==> 321.rb 164 <==
+==> 314.rb 164 <==
 enumerator_as_filter.each do |item|
   puts item
 
@@ -1419,7 +1385,7 @@ enumerator_as_filter.each do |item|
   item == 42
 end
 
-==> 322.rb 153 <==
+==> 315.rb 153 <==
 enumerator_as_filter.each do
   puts _1
 
@@ -1428,28 +1394,28 @@ enumerator_as_filter.each do
   _1 == 42
 end
 
-==> 323.rb 25 <==
+==> 316.rb 25 <==
 foo.tap do
   _1
   42
 end
 
-==> 324.rb 23 <==
+==> 317.rb 23 <==
 array.each { |_item| }
 
-==> 325.rb 29 <==
+==> 318.rb 29 <==
 foo.tap do |x|
   42
   42
 end
 
-==> 326.rb 36 <==
+==> 319.rb 36 <==
 for _item in array do
   42
   42
 end
 
-==> 327.rb 35 <==
+==> 320.rb 35 <==
 def foo
 ensure
   bar
@@ -1457,70 +1423,70 @@ ensure
   42
 end
 
-==> 328.rb 39 <==
+==> 321.rb 39 <==
 def foo
   bar
 ensure
   [1, 2, [3]]
 end
 
-==> 329.rb 16 <==
+==> 322.rb 16 <==
 begin
  1
  2
 end
 
-==> 330.rb 15 <==
+==> 323.rb 15 <==
 lambda.(a)
 top
 
-==> 331.rb 14 <==
+==> 324.rb 14 <==
 `touch x`
 nil
 
-==> 332.rb 38 <==
+==> 325.rb 38 <==
 x = if condition
       42
     end
 nil
 
-==> 333.rb 26 <==
+==> 326.rb 26 <==
 x = (42 if condition)
 nil
 
-==> 334.rb 29 <==
+==> 327.rb 29 <==
 x = condition ? 42 : nil
 nil
 
-==> 335.rb 16 <==
+==> 328.rb 16 <==
 %x(touch x)
 nil
 
-==> 336.rb 58 <==
+==> 329.rb 58 <==
 def foo
   1..100.times.each { puts 1 }
   do_something
 end
 
-==> 337.rb 59 <==
+==> 330.rb 59 <==
 def foo
   1...100.times.each { puts 1 }
   do_something
 end
 
-==> 338.rb 32 <==
+==> 331.rb 32 <==
 def foo
   __ENCODING__
   42
 end
 
-==> 339.rb 34 <==
+==> 332.rb 34 <==
 case foo
 when 1 then 2
 end
 puts 3
 
-==> 340.rb 55 <==
+==> 333.rb 55 <==
 case foo
 when 1 then 2
 when 3 then 4
@@ -1528,38 +1494,38 @@ else 5
 end
 puts 6
 
-==> 341.rb 40 <==
+==> 334.rb 40 <==
 x = 1
 case foo
 when 1 then x
 end
 puts 3
 
-==> 342.rb 45 <==
+==> 335.rb 45 <==
 case foo
 when 1 then do_something
 end
 puts 3
 
-==> 343.rb 33 <==
+==> 336.rb 33 <==
 case foo
 when 1
   nil
 end
 puts 3
 
-==> 344.rb 27 <==
+==> 337.rb 27 <==
 case foo
 when 1 then 2
 end
 
-==> 345.rb 29 <==
+==> 338.rb 29 <==
 case foo
 when 1
 end
 puts :ok
 
-==> 346.rb 51 <==
+==> 339.rb 51 <==
 case foo
 in 1 then 2
 in 2 then 3
@@ -1567,36 +1533,36 @@ else 4
 end
 puts 5
 
-==> 347.rb 38 <==
+==> 340.rb 38 <==
 x = 1
 case foo
 in 1 then x
 end
 puts 3
 
-==> 348.rb 43 <==
+==> 341.rb 43 <==
 case foo
 in 1 then do_something
 end
 puts 3
 
-==> 349.rb 25 <==
+==> 342.rb 25 <==
 case foo
 in 1 then 2
 end
 
-==> 350.rb 27 <==
+==> 343.rb 27 <==
 case foo
 in 1
 end
 puts :ok
 
-==> 351.rb 32 <==
+==> 344.rb 32 <==
 if some_condition
 end
 
 puts :ok
 
-==> 352.rb 8 <==
+==> 345.rb 8 <==
 ((); 1)
 

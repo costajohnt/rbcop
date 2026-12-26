@@ -1,4 +1,42 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 870 <==
+001/001_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+001/001_spec.rb:2:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+001/001_spec.rb:3:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+001/001_spec.rb:4:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+002/002_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+002/002_spec.rb:2:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+002/002_spec.rb:3:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+002/002_spec.rb:4:8: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+007/007_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
+008/008_spec.rb:1:1: C: [Correctable] RSpec/HookArgument: Use `:each` for RSpec hooks.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 850 <==
+001/001_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+001/001_spec.rb:2:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+001/001_spec.rb:3:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+001/001_spec.rb:4:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+002/002_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+002/002_spec.rb:2:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+002/002_spec.rb:3:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+002/002_spec.rb:4:8: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+007/007_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+008/008_spec.rb:1:1: C: [Corrected] RSpec/HookArgument: Use `:each` for RSpec hooks.
+
+==> corrected/001/001_spec.rb 98 <==
+before(:each) { true }
+after(:each) { true }
+around(:each) { true }
+config.before(:each) { true }
+
+==> corrected/002/002_spec.rb 98 <==
+before(:each) { true }
+after(:each) { true }
+around(:each) { true }
+config.before(:each) { true }
+
+==> corrected/007/007_spec.rb 21 <==
+around(:each) { _1 }
+
+==> corrected/008/008_spec.rb 21 <==
+around(:each) { _1 }
 

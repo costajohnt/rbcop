@@ -1,0 +1,12 @@
+==> offenses exit=1 112 <==
+000.rb:2:5: C: [Correctable] Layout/SpaceAroundOperators: Operator `=>` should be surrounded by a single space.
+
+==> autocorrect exit=0 110 <==
+000.rb:2:5: C: [Corrected] Layout/SpaceAroundOperators: Operator `=>` should be surrounded by a single space.
+
+==> corrected/000.rb 24 <==
+{
+  1 => 2,
+  11 => 3
+}
+

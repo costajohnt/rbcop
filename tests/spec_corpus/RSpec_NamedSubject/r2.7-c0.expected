@@ -1,4 +1,12 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 432 <==
+002/002_spec.rb:5:12: C: RSpec/NamedSubject: Name your test subject if you need to reference it explicitly.
+002/002_spec.rb:9:12: C: RSpec/NamedSubject: Name your test subject if you need to reference it explicitly.
+003/003_spec.rb:5:12: C: RSpec/NamedSubject: Name your test subject if you need to reference it explicitly.
+003/003_spec.rb:9:12: C: RSpec/NamedSubject: Name your test subject if you need to reference it explicitly.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=1 432 <==
+002/002_spec.rb:5:12: C: RSpec/NamedSubject: Name your test subject if you need to reference it explicitly.
+002/002_spec.rb:9:12: C: RSpec/NamedSubject: Name your test subject if you need to reference it explicitly.
+003/003_spec.rb:5:12: C: RSpec/NamedSubject: Name your test subject if you need to reference it explicitly.
+003/003_spec.rb:9:12: C: RSpec/NamedSubject: Name your test subject if you need to reference it explicitly.
 

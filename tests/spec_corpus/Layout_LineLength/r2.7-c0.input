@@ -1,4 +1,4 @@
-==> .rubocop.yml 156 <==
+==> .rubocop.yml 236 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,8 +6,13 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 80
   AllowedPatterns:
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
 ==> 000.rb 82 <==
 #################################################################################
@@ -26,20 +31,4 @@ do_something
 ######################################################################################################################################################
 __END__
 ########################################################################################################################################################################################################
-
-==> 005.rb 32 <==
-		############################a
-
-==> 006.rb 29 <==
-	############################
-==> 007.rb 38 <==
-		# https://github.com/rubocop/rubocop
-==> 008.rb 29 <==
-		# https://github.com/ruboco
-==> 009.rb 42 <==
-		# See https://github.com/rubocop/rubocop
-==> 010.rb 44 <==
-		# See 'https://github.com/rubocop/rubocop'
-==> 011.rb 84 <==
-          	expect(some_exception_variable) {|e| e.url.should == 'http://host/path'}
 

@@ -1,5 +1,4 @@
-==> offenses exit=1 16759 <==
-092.rb:1:7: C: [Correctable] Style/NegativeArrayIndex: Use `CONST[-2]` instead of `CONST[CONST.length - 2]`.
+==> offenses exit=1 17903 <==
 093.rb:1:6: C: [Correctable] Style/NegativeArrayIndex: Use `@arr[-2]` instead of `@arr[@arr.length - 2]`.
 094.rb:1:5: C: [Correctable] Style/NegativeArrayIndex: Use `arr[-2]` instead of `arr[arr.length - 2]`.
 095.rb:1:12: C: [Correctable] Style/NegativeArrayIndex: Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.length - 2]`.
@@ -23,7 +22,6 @@
 113.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[-2]` instead of `arr[arr.length - 2]`.
 114.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0..-2)]` instead of `arr[(0..(arr.length - 2))]`.
 115.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(-5..-2)]` instead of `arr[(-5..(arr.length - 2))]`.
-116.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(1...-2)]` instead of `arr[(1...(arr.length - 2))]`.
 117.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0..-100)]` instead of `arr[(0..(arr.length - 100))]`.
 118.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...(arr.length - 2))]`.
 119.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..(arr.length - 2))]`.
@@ -46,14 +44,12 @@
 136.rb:1:22: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort.reverse[(0..-2)]` instead of `arr.sort.reverse[(0..(arr.sort.reverse.length - 2))]`.
 137.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0..-2)]` instead of `arr[(0..arr.length - 2)]`.
 138.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...arr.length - 2)]`.
-139.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..arr.length - 2)]`.
 140.rb:1:14: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.length - 2)]`.
 141.rb:1:17: C: [Correctable] Style/NegativeArrayIndex: Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.length - 2)]`.
 143.rb:1:6: C: [Correctable] Style/NegativeArrayIndex: Use `self[-1]` instead of `self[length - 1]`.
 229.rb:1:7: C: [Correctable] Style/NegativeArrayIndex: Use `CONST[-2]` instead of `CONST[CONST.size - 2]`.
 230.rb:1:6: C: [Correctable] Style/NegativeArrayIndex: Use `@arr[-2]` instead of `@arr[@arr.size - 2]`.
 231.rb:1:5: C: [Correctable] Style/NegativeArrayIndex: Use `arr[-2]` instead of `arr[arr.size - 2]`.
-232.rb:1:12: C: [Correctable] Style/NegativeArrayIndex: Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.size - 2]`.
 233.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.size - 2]`.
 234.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.sort.size - 2]`.
 235.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.reverse.size - 2]`.
@@ -76,7 +72,6 @@
 252.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(-5..-2)]` instead of `arr[(-5..(arr.size - 2))]`.
 253.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(1...-2)]` instead of `arr[(1...(arr.size - 2))]`.
 254.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0..-100)]` instead of `arr[(0..(arr.size - 100))]`.
-255.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...(arr.size - 2))]`.
 256.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..(arr.size - 2))]`.
 257.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(2...-2)]` instead of `arr[(2...(arr.size - 2))]`.
 258.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(n..-2)]` instead of `arr[(n..(arr.size - 2))]`.
@@ -99,14 +94,12 @@
 275.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...arr.size - 2)]`.
 276.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..arr.size - 2)]`.
 277.rb:1:14: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.size - 2)]`.
-278.rb:1:17: C: [Correctable] Style/NegativeArrayIndex: Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.size - 2)]`.
 280.rb:1:6: C: [Correctable] Style/NegativeArrayIndex: Use `self[-1]` instead of `self[size - 1]`.
 366.rb:1:7: C: [Correctable] Style/NegativeArrayIndex: Use `CONST[-2]` instead of `CONST[CONST.count - 2]`.
 367.rb:1:6: C: [Correctable] Style/NegativeArrayIndex: Use `@arr[-2]` instead of `@arr[@arr.count - 2]`.
 368.rb:1:5: C: [Correctable] Style/NegativeArrayIndex: Use `arr[-2]` instead of `arr[arr.count - 2]`.
 369.rb:1:12: C: [Correctable] Style/NegativeArrayIndex: Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.count - 2]`.
 370.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.count - 2]`.
-371.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.sort.count - 2]`.
 372.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.reverse.count - 2]`.
 373.rb:1:14: C: [Correctable] Style/NegativeArrayIndex: Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.reverse.count - 2]`.
 374.rb:1:13: C: [Correctable] Style/NegativeArrayIndex: Use `arr.reverse[-2]` instead of `arr.reverse[arr.sort.count - 2]`.
@@ -129,15 +122,29 @@
 391.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0..-100)]` instead of `arr[(0..(arr.count - 100))]`.
 392.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...(arr.count - 2))]`.
 393.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..(arr.count - 2))]`.
-394.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(2...-2)]` instead of `arr[(2...(arr.count - 2))]`.
 395.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(n..-2)]` instead of `arr[(n..(arr.count - 2))]`.
 396.rb:1:16: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(arr.sort..-2)]` instead of `arr[(arr.sort..(arr.count - 2))]`.
 397.rb:1:24: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(arr.sort.reverse..-2)]` instead of `arr[(arr.sort.reverse..(arr.count - 2))]`.
 398.rb:1:11: C: [Correctable] Style/NegativeArrayIndex: Use `CONST[(0..-2)]` instead of `CONST[(0..(CONST.count - 2))]`.
 399.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `@arr[(0..-2)]` instead of `@arr[(0..(@arr.count - 2))]`.
+400.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `$arr[(0..-2)]` instead of `$arr[(0..($arr.count - 2))]`.
+401.rb:1:11: C: [Correctable] Style/NegativeArrayIndex: Use `@@arr[(0..-2)]` instead of `@@arr[(0..(@@arr.count - 2))]`.
+402.rb:1:17: C: [Correctable] Style/NegativeArrayIndex: Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..(arr.reverse.count - 2))]`.
+403.rb:1:17: C: [Correctable] Style/NegativeArrayIndex: Use `arr.reverse[(2..-2)]` instead of `arr.reverse[(2..(arr.reverse.count - 2))]`.
+404.rb:1:14: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..(arr.sort.count - 2))]`.
+405.rb:1:15: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[(2...-2)]` instead of `arr.sort[(2...(arr.sort.count - 2))]`.
+406.rb:1:17: C: [Correctable] Style/NegativeArrayIndex: Use `arr.shuffle[(0..-2)]` instead of `arr.shuffle[(0..(arr.shuffle.count - 2))]`.
+407.rb:1:17: C: [Correctable] Style/NegativeArrayIndex: Use `arr.shuffle[(1..-2)]` instead of `arr.shuffle[(1..(arr.shuffle.count - 2))]`.
+408.rb:1:16: C: [Correctable] Style/NegativeArrayIndex: Use `arr.rotate[(0..-2)]` instead of `arr.rotate[(0..(arr.rotate.count - 2))]`.
+409.rb:1:17: C: [Correctable] Style/NegativeArrayIndex: Use `arr.rotate[(3...-2)]` instead of `arr.rotate[(3...(arr.rotate.count - 2))]`.
+410.rb:1:22: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort.reverse[(0..-2)]` instead of `arr.sort.reverse[(0..(arr.sort.reverse.count - 2))]`.
+411.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0..-2)]` instead of `arr[(0..arr.count - 2)]`.
+412.rb:1:10: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...arr.count - 2)]`.
+413.rb:1:9: C: [Correctable] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..arr.count - 2)]`.
+414.rb:1:14: C: [Correctable] Style/NegativeArrayIndex: Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.count - 2)]`.
+415.rb:1:17: C: [Correctable] Style/NegativeArrayIndex: Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.count - 2)]`.
 
-==> autocorrect exit=0 16487 <==
-092.rb:1:7: C: [Corrected] Style/NegativeArrayIndex: Use `CONST[-2]` instead of `CONST[CONST.length - 2]`.
+==> autocorrect exit=0 17615 <==
 093.rb:1:6: C: [Corrected] Style/NegativeArrayIndex: Use `@arr[-2]` instead of `@arr[@arr.length - 2]`.
 094.rb:1:5: C: [Corrected] Style/NegativeArrayIndex: Use `arr[-2]` instead of `arr[arr.length - 2]`.
 095.rb:1:12: C: [Corrected] Style/NegativeArrayIndex: Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.length - 2]`.
@@ -161,7 +168,6 @@
 113.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[-2]` instead of `arr[arr.length - 2]`.
 114.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0..-2)]` instead of `arr[(0..(arr.length - 2))]`.
 115.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(-5..-2)]` instead of `arr[(-5..(arr.length - 2))]`.
-116.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(1...-2)]` instead of `arr[(1...(arr.length - 2))]`.
 117.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0..-100)]` instead of `arr[(0..(arr.length - 100))]`.
 118.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...(arr.length - 2))]`.
 119.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..(arr.length - 2))]`.
@@ -184,14 +190,12 @@
 136.rb:1:22: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort.reverse[(0..-2)]` instead of `arr.sort.reverse[(0..(arr.sort.reverse.length - 2))]`.
 137.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0..-2)]` instead of `arr[(0..arr.length - 2)]`.
 138.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...arr.length - 2)]`.
-139.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..arr.length - 2)]`.
 140.rb:1:14: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.length - 2)]`.
 141.rb:1:17: C: [Corrected] Style/NegativeArrayIndex: Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.length - 2)]`.
 143.rb:1:6: C: [Corrected] Style/NegativeArrayIndex: Use `self[-1]` instead of `self[length - 1]`.
 229.rb:1:7: C: [Corrected] Style/NegativeArrayIndex: Use `CONST[-2]` instead of `CONST[CONST.size - 2]`.
 230.rb:1:6: C: [Corrected] Style/NegativeArrayIndex: Use `@arr[-2]` instead of `@arr[@arr.size - 2]`.
 231.rb:1:5: C: [Corrected] Style/NegativeArrayIndex: Use `arr[-2]` instead of `arr[arr.size - 2]`.
-232.rb:1:12: C: [Corrected] Style/NegativeArrayIndex: Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.size - 2]`.
 233.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.size - 2]`.
 234.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.sort.size - 2]`.
 235.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.reverse.size - 2]`.
@@ -214,7 +218,6 @@
 252.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(-5..-2)]` instead of `arr[(-5..(arr.size - 2))]`.
 253.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(1...-2)]` instead of `arr[(1...(arr.size - 2))]`.
 254.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0..-100)]` instead of `arr[(0..(arr.size - 100))]`.
-255.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...(arr.size - 2))]`.
 256.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..(arr.size - 2))]`.
 257.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(2...-2)]` instead of `arr[(2...(arr.size - 2))]`.
 258.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(n..-2)]` instead of `arr[(n..(arr.size - 2))]`.
@@ -237,14 +240,12 @@
 275.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...arr.size - 2)]`.
 276.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..arr.size - 2)]`.
 277.rb:1:14: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.size - 2)]`.
-278.rb:1:17: C: [Corrected] Style/NegativeArrayIndex: Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.size - 2)]`.
 280.rb:1:6: C: [Corrected] Style/NegativeArrayIndex: Use `self[-1]` instead of `self[size - 1]`.
 366.rb:1:7: C: [Corrected] Style/NegativeArrayIndex: Use `CONST[-2]` instead of `CONST[CONST.count - 2]`.
 367.rb:1:6: C: [Corrected] Style/NegativeArrayIndex: Use `@arr[-2]` instead of `@arr[@arr.count - 2]`.
 368.rb:1:5: C: [Corrected] Style/NegativeArrayIndex: Use `arr[-2]` instead of `arr[arr.count - 2]`.
 369.rb:1:12: C: [Corrected] Style/NegativeArrayIndex: Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.count - 2]`.
 370.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.count - 2]`.
-371.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.sort.count - 2]`.
 372.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[-2]` instead of `arr.sort[arr.reverse.count - 2]`.
 373.rb:1:14: C: [Corrected] Style/NegativeArrayIndex: Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.reverse.count - 2]`.
 374.rb:1:13: C: [Corrected] Style/NegativeArrayIndex: Use `arr.reverse[-2]` instead of `arr.reverse[arr.sort.count - 2]`.
@@ -267,15 +268,27 @@
 391.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0..-100)]` instead of `arr[(0..(arr.count - 100))]`.
 392.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...(arr.count - 2))]`.
 393.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..(arr.count - 2))]`.
-394.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(2...-2)]` instead of `arr[(2...(arr.count - 2))]`.
 395.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(n..-2)]` instead of `arr[(n..(arr.count - 2))]`.
 396.rb:1:16: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(arr.sort..-2)]` instead of `arr[(arr.sort..(arr.count - 2))]`.
 397.rb:1:24: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(arr.sort.reverse..-2)]` instead of `arr[(arr.sort.reverse..(arr.count - 2))]`.
 398.rb:1:11: C: [Corrected] Style/NegativeArrayIndex: Use `CONST[(0..-2)]` instead of `CONST[(0..(CONST.count - 2))]`.
 399.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `@arr[(0..-2)]` instead of `@arr[(0..(@arr.count - 2))]`.
-
-==> corrected/092.rb 10 <==
-CONST[-2]
+400.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `$arr[(0..-2)]` instead of `$arr[(0..($arr.count - 2))]`.
+401.rb:1:11: C: [Corrected] Style/NegativeArrayIndex: Use `@@arr[(0..-2)]` instead of `@@arr[(0..(@@arr.count - 2))]`.
+402.rb:1:17: C: [Corrected] Style/NegativeArrayIndex: Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..(arr.reverse.count - 2))]`.
+403.rb:1:17: C: [Corrected] Style/NegativeArrayIndex: Use `arr.reverse[(2..-2)]` instead of `arr.reverse[(2..(arr.reverse.count - 2))]`.
+404.rb:1:14: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..(arr.sort.count - 2))]`.
+405.rb:1:15: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[(2...-2)]` instead of `arr.sort[(2...(arr.sort.count - 2))]`.
+406.rb:1:17: C: [Corrected] Style/NegativeArrayIndex: Use `arr.shuffle[(0..-2)]` instead of `arr.shuffle[(0..(arr.shuffle.count - 2))]`.
+407.rb:1:17: C: [Corrected] Style/NegativeArrayIndex: Use `arr.shuffle[(1..-2)]` instead of `arr.shuffle[(1..(arr.shuffle.count - 2))]`.
+408.rb:1:16: C: [Corrected] Style/NegativeArrayIndex: Use `arr.rotate[(0..-2)]` instead of `arr.rotate[(0..(arr.rotate.count - 2))]`.
+409.rb:1:17: C: [Corrected] Style/NegativeArrayIndex: Use `arr.rotate[(3...-2)]` instead of `arr.rotate[(3...(arr.rotate.count - 2))]`.
+410.rb:1:22: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort.reverse[(0..-2)]` instead of `arr.sort.reverse[(0..(arr.sort.reverse.count - 2))]`.
+411.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0..-2)]` instead of `arr[(0..arr.count - 2)]`.
+412.rb:1:10: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(0...-2)]` instead of `arr[(0...arr.count - 2)]`.
+413.rb:1:9: C: [Corrected] Style/NegativeArrayIndex: Use `arr[(2..-2)]` instead of `arr[(2..arr.count - 2)]`.
+414.rb:1:14: C: [Corrected] Style/NegativeArrayIndex: Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.count - 2)]`.
+415.rb:1:17: C: [Corrected] Style/NegativeArrayIndex: Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.count - 2)]`.
 
 ==> corrected/093.rb 9 <==
 @arr[-2]
@@ -346,9 +359,6 @@ arr[(0..-2)]
 ==> corrected/115.rb 14 <==
 arr[(-5..-2)]
 
-==> corrected/116.rb 14 <==
-arr[(1...-2)]
-
 ==> corrected/117.rb 15 <==
 arr[(0..-100)]
 
@@ -415,9 +425,6 @@ arr[(0..-2)]
 ==> corrected/138.rb 14 <==
 arr[(0...-2)]
 
-==> corrected/139.rb 13 <==
-arr[(2..-2)]
-
 ==> corrected/140.rb 18 <==
 arr.sort[(0..-2)]
 
@@ -435,9 +442,6 @@ CONST[-2]
 
 ==> corrected/231.rb 8 <==
 arr[-2]
-
-==> corrected/232.rb 15 <==
-@@arr.sort[-2]
 
 ==> corrected/233.rb 13 <==
 arr.sort[-2]
@@ -505,9 +509,6 @@ arr[(1...-2)]
 ==> corrected/254.rb 15 <==
 arr[(0..-100)]
 
-==> corrected/255.rb 14 <==
-arr[(0...-2)]
-
 ==> corrected/256.rb 13 <==
 arr[(2..-2)]
 
@@ -574,9 +575,6 @@ arr[(2..-2)]
 ==> corrected/277.rb 18 <==
 arr.sort[(0..-2)]
 
-==> corrected/278.rb 21 <==
-arr.reverse[(0..-2)]
-
 ==> corrected/280.rb 9 <==
 self[-1]
 
@@ -593,9 +591,6 @@ arr[-2]
 @@arr.sort[-2]
 
 ==> corrected/370.rb 13 <==
-arr.sort[-2]
-
-==> corrected/371.rb 13 <==
 arr.sort[-2]
 
 ==> corrected/372.rb 13 <==
@@ -664,9 +659,6 @@ arr[(0...-2)]
 ==> corrected/393.rb 13 <==
 arr[(2..-2)]
 
-==> corrected/394.rb 14 <==
-arr[(2...-2)]
-
 ==> corrected/395.rb 13 <==
 arr[(n..-2)]
 
@@ -681,4 +673,52 @@ CONST[(0..-2)]
 
 ==> corrected/399.rb 14 <==
 @arr[(0..-2)]
+
+==> corrected/400.rb 14 <==
+$arr[(0..-2)]
+
+==> corrected/401.rb 15 <==
+@@arr[(0..-2)]
+
+==> corrected/402.rb 21 <==
+arr.reverse[(0..-2)]
+
+==> corrected/403.rb 21 <==
+arr.reverse[(2..-2)]
+
+==> corrected/404.rb 18 <==
+arr.sort[(0..-2)]
+
+==> corrected/405.rb 19 <==
+arr.sort[(2...-2)]
+
+==> corrected/406.rb 21 <==
+arr.shuffle[(0..-2)]
+
+==> corrected/407.rb 21 <==
+arr.shuffle[(1..-2)]
+
+==> corrected/408.rb 20 <==
+arr.rotate[(0..-2)]
+
+==> corrected/409.rb 21 <==
+arr.rotate[(3...-2)]
+
+==> corrected/410.rb 26 <==
+arr.sort.reverse[(0..-2)]
+
+==> corrected/411.rb 13 <==
+arr[(0..-2)]
+
+==> corrected/412.rb 14 <==
+arr[(0...-2)]
+
+==> corrected/413.rb 13 <==
+arr[(2..-2)]
+
+==> corrected/414.rb 18 <==
+arr.sort[(0..-2)]
+
+==> corrected/415.rb 21 <==
+arr.reverse[(0..-2)]
 

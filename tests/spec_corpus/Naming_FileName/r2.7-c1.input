@@ -1,16 +1,23 @@
-==> .rubocop.yml 161 <==
+==> .rubocop.yml 336 <==
 ---
 AllCops:
+  Include:
+  - "**/Gemfile"
   EnabledByDefault: true
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Naming/FileName:
-  Regex: !ruby/regexp /\A[aeiou]\z/
+  IgnoreExecutableScripts: true
+  ExpectMatchingDefinition: false
+  Regex:
+  CheckDefinitionPathHierarchy: true
+  CheckDefinitionPathHierarchyRoots:
+  - lib
+  - spec
+  - test
+  - src
 
-==> 000/a.rb 8 <==
-print 1
-
-==> 001/z.rb 8 <==
+==> 000/Gemfile 8 <==
 print 1
 

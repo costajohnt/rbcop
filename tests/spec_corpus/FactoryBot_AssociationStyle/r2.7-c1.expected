@@ -1,4 +1,50 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 580 <==
+001/spec/factories.rb:2:3: C: [Correctable] FactoryBot/AssociationStyle: Use explicit style to define associations.
+002/spec/factories.rb:2:3: C: [Correctable] FactoryBot/AssociationStyle: Use explicit style to define associations.
+003/spec/factories.rb:2:3: C: [Correctable] FactoryBot/AssociationStyle: Use explicit style to define associations.
+006/spec/factories.rb:3:5: C: [Correctable] FactoryBot/AssociationStyle: Use explicit style to define associations.
+009/spec/factories.rb:9:5: C: [Correctable] FactoryBot/AssociationStyle: Use explicit style to define associations.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 570 <==
+001/spec/factories.rb:2:3: C: [Corrected] FactoryBot/AssociationStyle: Use explicit style to define associations.
+002/spec/factories.rb:2:3: C: [Corrected] FactoryBot/AssociationStyle: Use explicit style to define associations.
+003/spec/factories.rb:2:3: C: [Corrected] FactoryBot/AssociationStyle: Use explicit style to define associations.
+006/spec/factories.rb:3:5: C: [Corrected] FactoryBot/AssociationStyle: Use explicit style to define associations.
+009/spec/factories.rb:9:5: C: [Corrected] FactoryBot/AssociationStyle: Use explicit style to define associations.
+
+==> corrected/001/spec/factories.rb 44 <==
+factory :article do
+  association :user
+end
+
+==> corrected/002/spec/factories.rb 62 <==
+factory :article do
+  association :author, factory: :user
+end
+
+==> corrected/003/spec/factories.rb 71 <==
+factory :article do
+  association :author, factory: %i[user admin]
+end
+
+==> corrected/006/spec/factories.rb 74 <==
+factory :article do
+  trait :with_user do
+    association :user
+  end
+end
+
+==> corrected/009/spec/factories.rb 201 <==
+factory :order do
+  trait :completed do
+    completed_at { 3.days.ago }
+  end
+end
+
+factory :order_with_refund do
+  trait :refunded do
+    association :completed
+    refunded_at { 1.day.ago }
+  end
+end
 

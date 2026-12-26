@@ -1,0 +1,25 @@
+==> offenses exit=1 348 <==
+007.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+011.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+012.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+013.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> autocorrect exit=0 340 <==
+007.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+011.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+012.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+013.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> corrected/007.rb 87 <==
+context 'when the configuration includes an unsafe cop that is 123456789012345' do
+end
+
+==> corrected/011.rb 76 <==
+RSpec.shared_context('ruby 2.4', :ruby24) do let(:ruby_version) { 2.4 } end
+
+==> corrected/012.rb 55 <==
+RSpec.shared_context do let(:ruby_version) { 2.4 } end
+
+==> corrected/013.rb 9 <==
+f do end
+
