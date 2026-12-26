@@ -1,0 +1,9 @@
+a.rb:2:3: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:7:3: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:12:5: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:12:24: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:17:3: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:29:1: C: [Corrected] Style/MultilineMemoization: Wrap multiline memoization blocks in `(` and `)`.
+a.rb:34:7: C: [Corrected] Style/BlockDelimiters: Prefer `{...}` over `do...end` for multi-line chained blocks.
+a.rb:38:7: C: [Corrected] Style/BlockDelimiters: Prefer `{...}` over `do...end` for multi-line chained blocks.
+a.rb:43:7: C: [Corrected] Style/BlockDelimiters: Prefer `{...}` over `do...end` for multi-line chained blocks.
