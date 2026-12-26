@@ -1,0 +1,4 @@
+a.rb:3:12: W: [Corrected] Lint/UnusedMethodArgument: Unused method argument - `line`. If it's necessary, use `_` or `_line` as an argument name to indicate that it won't be used. If it's unnecessary, remove it.
+a.rb:4:19: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:4:23: W: [Corrected] Lint/AmbiguousRegexpLiteral: Ambiguous regexp literal. Parenthesize the method arguments if it's surely a regexp literal, or add a whitespace to the right of the `/` if it should be a division.
+a.rb:4:41: C: [Corrected] Style/MethodCallWithoutArgsParentheses: Do not use parentheses for method calls with no arguments.

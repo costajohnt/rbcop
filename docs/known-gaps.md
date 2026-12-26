@@ -246,6 +246,10 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   the pair is doubled: `!((/a/ =~ x))`, where RuboCop has `!(/a/ =~ x)`.
   Fixtures: tests/autocorrect/not_regexp_match and ambiguous_regexp_not (RuboCop's output in
   `rubocop-output/`).
+- Lint/AmbiguousRegexpLiteral puts parentheses around the match in `not /#{a}/ =~ x` too. RuboCop does
+  that only for a regexp without interpolation; here it adds `()` after `x`, so `x` becomes a method call
+  and Lint/UnusedMethodArgument can rename the parameter. Offenses of the cop are the same.
+  Fixture: tests/autocorrect/ambiguous_regexp_not_interpolated (RuboCop's output in `rubocop-output/`).
 - rubocop-minitest corrections were checked against the same rule: none splices string or symbol
   content into new source (they move the source of whole arguments and receivers, and write method
   names and operators, which are identifiers), so none is withheld.
