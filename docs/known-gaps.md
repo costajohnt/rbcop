@@ -49,7 +49,7 @@ case:
   `AllCops/ProjectIndexIncludesGems` fail the run with exit 2 and `rbcop: --no-ruby: <what> needs
   Ruby, which --no-ruby (or RBCOP_NO_RUBY=1) forbids`.
 
-`--no-ruby` is not in `-h`, which prints RuboCop's help unchanged. `git` (below) is not Ruby and
+`--no-ruby` and `--rbcop-version` (rbcop's own version) are not in `-h`, which prints RuboCop's help unchanged. `git` (below) is not Ruby and
 still runs for `--changed`.
 
 rbcop also runs `git` for `--changed` and the MCP tools' `changed` scope, as RuboCop does. What

@@ -128,6 +128,8 @@ const SPECS: &[(&str, Option<char>, Arg, Use)] = &[
     ("help", Some('h'), Arg::None, Use::Handle),
     // rbcop's own (#771): not in RuboCop's -h, which src/help.txt reproduces.
     ("no-ruby", None, Arg::None, Use::Handle),
+    // rbcop's own: `-v` and `-V` print what RuboCop's do.
+    ("rbcop-version", None, Arg::None, Use::Handle),
 ];
 
 /// A failure before linting starts: (message, how RuboCop words it on stderr).
@@ -211,6 +213,7 @@ struct Cli {
     report_unused_todo: bool,
     version: bool,
     verbose_version: bool,
+    rbcop_version: bool,
     /// `--lsp`, `--mcp`
     lsp: bool,
     mcp: bool,
@@ -498,6 +501,10 @@ fn parse_args(args: Vec<String>) -> Result<Cli, Fail> {
             // Not a RuboCop option, so not one of `@options`' keys.
             if name == "no-ruby" {
                 rbcop::no_ruby::set();
+                continue;
+            }
+            if name == "rbcop-version" {
+                cli.rbcop_version = true;
                 continue;
             }
             if usage == Use::Ruby {
@@ -1035,6 +1042,11 @@ pub fn main() -> ExitCode {
         },
         Err(Fail::Help) => {
             print_help(parse_color && !env::args().any(|a| a == "--no-color"));
+            0
+        }
+        // Before the configuration is loaded, so a broken one is no obstacle to a bug report.
+        Ok(cli) if cli.rbcop_version => {
+            println!("rbcop {} (RuboCop {RUBOCOP_VERSION})", env!("CARGO_PKG_VERSION"));
             0
         }
         // CLI#run: --init runs before the configuration is loaded.
