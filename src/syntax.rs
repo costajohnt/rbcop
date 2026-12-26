@@ -740,24 +740,39 @@ fn regexp_desc(source: &str, binary: bool) -> String {
     out
 }
 
-/// Offsets of the `return`s directly in a singleton class body (`class << self; return; end`),
-/// when Prism reports any `return_invalid` (else empty, no walk). Prism reports them; the parser
-/// gem's check (targets below 3.3) only covers class and module bodies (#640). A tree deeper than
+/// Offsets of the code Prism reports an error on and the parser gem accepts below 3.3, when Prism
+/// reports any such error (else empty, no walk): a `return` directly in a singleton class body
+/// (`class << self; return; end`; the parser gem's check only covers class and module bodies,
+/// #640), and an anonymous argument (`*`, `**`, `&`) anywhere in a block or lambda, which the
+/// parser gem does not check against the parameters around it. A tree deeper than
 /// `runner::MAX_AST_DEPTH` gives none (the walk stops there; the runner skips such a file anyway).
-pub fn sclass_returns(result: &ruby_prism::ParseResult) -> Vec<usize> {
+pub fn accepted_offsets(result: &ruby_prism::ParseResult) -> Vec<usize> {
     use ruby_prism::Visit;
+    #[derive(PartialEq)]
+    enum Scope {
+        /// A def, class or module.
+        Closed,
+        SingletonClass,
+        /// A block or lambda.
+        Block,
+    }
     struct Walk {
-        /// Innermost class-like/def scopes: true for a singleton class.
-        scopes: Vec<bool>,
+        /// Innermost last.
+        scopes: Vec<Scope>,
         depth: usize,
         found: Vec<usize>,
     }
     struct TooDeep;
     impl Walk {
-        fn scoped(&mut self, sclass: bool, f: impl FnOnce(&mut Self)) {
-            self.scopes.push(sclass);
+        fn scoped(&mut self, scope: Scope, f: impl FnOnce(&mut Self)) {
+            self.scopes.push(scope);
             f(self);
             self.scopes.pop();
+        }
+        fn anonymous(&mut self, node: ruby_prism::Location) {
+            if self.scopes.last() == Some(&Scope::Block) {
+                self.found.push(node.start_offset());
+            }
         }
     }
     impl<'pr> Visit<'pr> for Walk {
@@ -772,25 +787,46 @@ pub fn sclass_returns(result: &ruby_prism::ParseResult) -> Vec<usize> {
             self.depth -= 1;
         }
         fn visit_def_node(&mut self, n: &ruby_prism::DefNode<'pr>) {
-            self.scoped(false, |w| ruby_prism::visit_def_node(w, n));
+            self.scoped(Scope::Closed, |w| ruby_prism::visit_def_node(w, n));
         }
         fn visit_class_node(&mut self, n: &ruby_prism::ClassNode<'pr>) {
-            self.scoped(false, |w| ruby_prism::visit_class_node(w, n));
+            self.scoped(Scope::Closed, |w| ruby_prism::visit_class_node(w, n));
         }
         fn visit_module_node(&mut self, n: &ruby_prism::ModuleNode<'pr>) {
-            self.scoped(false, |w| ruby_prism::visit_module_node(w, n));
+            self.scoped(Scope::Closed, |w| ruby_prism::visit_module_node(w, n));
         }
         fn visit_singleton_class_node(&mut self, n: &ruby_prism::SingletonClassNode<'pr>) {
-            self.scoped(true, |w| ruby_prism::visit_singleton_class_node(w, n));
+            self.scoped(Scope::SingletonClass, |w| ruby_prism::visit_singleton_class_node(w, n));
+        }
+        fn visit_block_node(&mut self, n: &ruby_prism::BlockNode<'pr>) {
+            self.scoped(Scope::Block, |w| ruby_prism::visit_block_node(w, n));
+        }
+        fn visit_lambda_node(&mut self, n: &ruby_prism::LambdaNode<'pr>) {
+            self.scoped(Scope::Block, |w| ruby_prism::visit_lambda_node(w, n));
         }
         fn visit_return_node(&mut self, n: &ruby_prism::ReturnNode<'pr>) {
-            if self.scopes.last() == Some(&true) {
+            if self.scopes.last() == Some(&Scope::SingletonClass) {
                 self.found.push(n.location().start_offset());
             }
             ruby_prism::visit_return_node(self, n);
         }
+        fn visit_splat_node(&mut self, n: &ruby_prism::SplatNode<'pr>) {
+            self.anonymous(n.location());
+            ruby_prism::visit_splat_node(self, n);
+        }
+        fn visit_assoc_splat_node(&mut self, n: &ruby_prism::AssocSplatNode<'pr>) {
+            self.anonymous(n.location());
+            ruby_prism::visit_assoc_splat_node(self, n);
+        }
+        fn visit_block_argument_node(&mut self, n: &ruby_prism::BlockArgumentNode<'pr>) {
+            self.anonymous(n.location());
+            ruby_prism::visit_block_argument_node(self, n);
+        }
     }
-    if !result.errors().any(|e| e.type_name() == "return_invalid") {
+    if !result
+        .errors()
+        .any(|e| e.type_name() == "return_invalid" || e.type_name().starts_with("argument_no_forwarding_"))
+    {
         return Vec::new();
     }
     let mut w = Walk { scopes: Vec::new(), depth: 0, found: Vec::new() };

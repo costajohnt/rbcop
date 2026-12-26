@@ -721,7 +721,7 @@ fn first_error_after(
     w.visit(&result.node());
     let p = prefix.len();
     // `return` directly in the class body recovery left open: the builder's error (and yyerror).
-    let sclass = crate::syntax::sclass_returns(&result);
+    let sclass = crate::syntax::accepted_offsets(&result);
     let returns = result
         .errors()
         .filter(|e| {
