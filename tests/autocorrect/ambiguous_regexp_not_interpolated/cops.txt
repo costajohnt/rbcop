@@ -1,0 +1,1 @@
+Lint/AmbiguousRegexpLiteral,Lint/UnusedMethodArgument,Style/MethodCallWithoutArgsParentheses,Style/Not
