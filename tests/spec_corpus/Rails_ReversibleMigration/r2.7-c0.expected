@@ -1,8 +1,40 @@
-==> offenses exit=1 264 <==
-db/animals_migrate/030/20250101010101_remove_animals.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
-db/migrate/032/20250101010101_remove_animals.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
+==> offenses exit=1 1791 <==
+db/002/002.rb:3:5: C: Rails/ReversibleMigration: execute is not reversible.
+db/005/005.rb:4:3: C: Rails/ReversibleMigration: execute is not reversible.
+db/013/013.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
+db/016/016.rb:3:5: C: Rails/ReversibleMigration: change_column is not reversible.
+db/017/017.rb:3:5: C: Rails/ReversibleMigration: change_column is not reversible.
+db/021/021.rb:3:11: C: Rails/ReversibleMigration: change_column_default(without :from and :to) is not reversible.
+db/023/023.rb:3:11: C: Rails/ReversibleMigration: change_table_comment(without :from and :to) is not reversible.
+db/025/025.rb:3:11: C: Rails/ReversibleMigration: change_column_comment(without :from and :to) is not reversible.
+db/028/028.rb:3:5: C: Rails/ReversibleMigration: remove_column(without type) is not reversible.
+db/031/031.rb:3:5: C: Rails/ReversibleMigration: remove_foreign_key(without table) is not reversible.
+db/033/033.rb:4:3: C: Rails/ReversibleMigration: change_table(with change) is not reversible.
+db/035/035.rb:4:3: C: Rails/ReversibleMigration: change_table(with change_default) is not reversible.
+db/036/036.rb:4:3: C: Rails/ReversibleMigration: change_table(with change_default) is not reversible.
+db/040/040.rb:4:3: C: Rails/ReversibleMigration: change_table(with remove_index) is not reversible.
+db/041/041.rb:3:5: C: Rails/ReversibleMigration: remove_columns is not reversible.
+db/044/044.rb:3:5: C: Rails/ReversibleMigration: remove_index(without column) is not reversible.
+db/animals_migrate/046/20250101010101_remove_animals.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
+db/migrate/048/20250101010101_remove_animals.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
 
-==> autocorrect exit=1 264 <==
-db/animals_migrate/030/20250101010101_remove_animals.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
-db/migrate/032/20250101010101_remove_animals.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
+==> autocorrect exit=1 1791 <==
+db/002/002.rb:3:5: C: Rails/ReversibleMigration: execute is not reversible.
+db/005/005.rb:4:3: C: Rails/ReversibleMigration: execute is not reversible.
+db/013/013.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
+db/016/016.rb:3:5: C: Rails/ReversibleMigration: change_column is not reversible.
+db/017/017.rb:3:5: C: Rails/ReversibleMigration: change_column is not reversible.
+db/021/021.rb:3:11: C: Rails/ReversibleMigration: change_column_default(without :from and :to) is not reversible.
+db/023/023.rb:3:11: C: Rails/ReversibleMigration: change_table_comment(without :from and :to) is not reversible.
+db/025/025.rb:3:11: C: Rails/ReversibleMigration: change_column_comment(without :from and :to) is not reversible.
+db/028/028.rb:3:5: C: Rails/ReversibleMigration: remove_column(without type) is not reversible.
+db/031/031.rb:3:5: C: Rails/ReversibleMigration: remove_foreign_key(without table) is not reversible.
+db/033/033.rb:4:3: C: Rails/ReversibleMigration: change_table(with change) is not reversible.
+db/035/035.rb:4:3: C: Rails/ReversibleMigration: change_table(with change_default) is not reversible.
+db/036/036.rb:4:3: C: Rails/ReversibleMigration: change_table(with change_default) is not reversible.
+db/040/040.rb:4:3: C: Rails/ReversibleMigration: change_table(with remove_index) is not reversible.
+db/041/041.rb:3:5: C: Rails/ReversibleMigration: remove_columns is not reversible.
+db/044/044.rb:3:5: C: Rails/ReversibleMigration: remove_index(without column) is not reversible.
+db/animals_migrate/046/20250101010101_remove_animals.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
+db/migrate/048/20250101010101_remove_animals.rb:3:5: C: Rails/ReversibleMigration: drop_table(without block) is not reversible.
 

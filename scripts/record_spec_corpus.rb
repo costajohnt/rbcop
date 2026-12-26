@@ -35,8 +35,7 @@ plugin = ENV["PLUGIN"]
 default_yml = File.join(root, plugin ? "config/plugins/#{plugin}.yml" : "config/default.yml")
 rubocop = Shellwords.split(ENV.fetch("RUBOCOP", "rubocop"))
 jobs = Integer(ENV.fetch("JOBS", Etc.nprocessors))
-# ponytail: per-variant cap on source files, evenly spread by path (the first N of
-# Performance/RegexpMatch have no offense);
+# ponytail: per-variant cap on source files, evenly spread by path so a long spec's last examples count too;
 # lower it if the corpus outgrows the repo.
 MAX_FILES = 400
 

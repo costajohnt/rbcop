@@ -19,3 +19,5 @@ Sorbet_EnforceSignatures/r2.7-c5
 # Style/PreferredHashMethods has no style `long`.
 Performance_InefficientHashSearch/r2.7-c2
 Performance_InefficientHashSearch/r2.7-c3
+# `AutoCorrect: 'true'` is not a value RuboCop accepts.
+Rails_TimeZone/r2.7-c1

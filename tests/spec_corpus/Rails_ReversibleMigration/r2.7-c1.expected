@@ -1,4 +1,8 @@
-==> offenses exit=0 0 <==
+==> offenses exit=1 189 <==
+db/001/001.rb:4:3: C: Rails/ReversibleMigration: t.remove (without type) is not reversible.
+db/003/003.rb:3:5: C: Rails/ReversibleMigration: remove_columns(without type) is not reversible.
 
-==> autocorrect exit=0 0 <==
+==> autocorrect exit=1 189 <==
+db/001/001.rb:4:3: C: Rails/ReversibleMigration: t.remove (without type) is not reversible.
+db/003/003.rb:3:5: C: Rails/ReversibleMigration: remove_columns(without type) is not reversible.
 

@@ -10,5 +10,31 @@ AllCops:
 Rails/SafeNavigation:
   ConvertTry: true
 
-==> 000/000.rb 22 <==
+==> 000/000.rb 18 <==
+[1, 2].try!(:join)
+==> 001/001.rb 23 <==
+[1, 2].try!(:join, ",")
+==> 002/002.rb 39 <==
+[1, 2].try!(:map) { |e| e.some_method }
+==> 003/003.rb 73 <==
+[1, 2].try!(:each_with_object, []) do |e, acc|
+  acc << e.some_method
+end
+==> 004/004.rb 22 <==
+[1, 2].try!(:[], :bar)
+==> 005/005.rb 17 <==
+[1, 2].try(:join)
+==> 006/006.rb 22 <==
+[1, 2].try(:join, ",")
+==> 007/007.rb 38 <==
+[1, 2].try(:map) { |e| e.some_method }
+==> 008/008.rb 72 <==
+[1, 2].try(:each_with_object, []) do |e, acc|
+  acc << e.some_method
+end
+==> 009/009.rb 23 <==
+[1, 2].try(&:something)
+==> 010/010.rb 21 <==
+[1, 2].try(:[], :bar)
+==> 011/011.rb 22 <==
 [1, 2].foo.try(&block)

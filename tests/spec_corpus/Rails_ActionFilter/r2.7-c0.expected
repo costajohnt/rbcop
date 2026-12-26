@@ -1,56 +1,160 @@
-==> offenses exit=1 1599 <==
-app/controllers/013/013.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `after_action` over `after_filter`.
-app/controllers/014/014.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_after_action` over `append_after_filter`.
-app/controllers/015/015.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_around_action` over `append_around_filter`.
-app/controllers/016/016.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_before_action` over `append_before_filter`.
-app/controllers/017/017.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `around_action` over `around_filter`.
-app/controllers/018/018.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `before_action` over `before_filter`.
-app/controllers/019/019.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_after_action` over `prepend_after_filter`.
-app/controllers/020/020.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_around_action` over `prepend_around_filter`.
-app/controllers/021/021.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_before_action` over `prepend_before_filter`.
-app/controllers/022/022.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_after_action` over `skip_after_filter`.
-app/controllers/023/023.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_around_action` over `skip_around_filter`.
-app/controllers/024/024.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_before_action` over `skip_before_filter`.
+==> offenses exit=1 4797 <==
+app/controllers/000/000.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `after_action` over `after_filter`.
+app/controllers/001/001.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `after_action` over `after_filter`.
+app/controllers/002/002.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_after_action` over `append_after_filter`.
+app/controllers/003/003.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_after_action` over `append_after_filter`.
+app/controllers/004/004.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_around_action` over `append_around_filter`.
+app/controllers/005/005.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_around_action` over `append_around_filter`.
+app/controllers/006/006.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_before_action` over `append_before_filter`.
+app/controllers/007/007.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_before_action` over `append_before_filter`.
+app/controllers/008/008.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `around_action` over `around_filter`.
+app/controllers/009/009.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `around_action` over `around_filter`.
+app/controllers/010/010.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `before_action` over `before_filter`.
+app/controllers/011/011.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `before_action` over `before_filter`.
+app/controllers/012/012.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_after_action` over `prepend_after_filter`.
+app/controllers/013/013.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_after_action` over `prepend_after_filter`.
+app/controllers/014/014.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_around_action` over `prepend_around_filter`.
+app/controllers/015/015.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_around_action` over `prepend_around_filter`.
+app/controllers/016/016.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_before_action` over `prepend_before_filter`.
+app/controllers/017/017.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_before_action` over `prepend_before_filter`.
+app/controllers/018/018.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_after_action` over `skip_after_filter`.
+app/controllers/019/019.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_after_action` over `skip_after_filter`.
+app/controllers/020/020.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_around_action` over `skip_around_filter`.
+app/controllers/021/021.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_around_action` over `skip_around_filter`.
+app/controllers/022/022.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_before_action` over `skip_before_filter`.
+app/controllers/023/023.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_before_action` over `skip_before_filter`.
+app/controllers/024/024.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_action_callback` over `skip_filter`.
 app/controllers/025/025.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_action_callback` over `skip_filter`.
+app/controllers/065/065.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `after_action` over `after_filter`.
+app/controllers/066/066.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_after_action` over `append_after_filter`.
+app/controllers/067/067.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_around_action` over `append_around_filter`.
+app/controllers/068/068.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `append_before_action` over `append_before_filter`.
+app/controllers/069/069.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `around_action` over `around_filter`.
+app/controllers/070/070.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `before_action` over `before_filter`.
+app/controllers/071/071.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_after_action` over `prepend_after_filter`.
+app/controllers/072/072.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_around_action` over `prepend_around_filter`.
+app/controllers/073/073.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `prepend_before_action` over `prepend_before_filter`.
+app/controllers/074/074.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_after_action` over `skip_after_filter`.
+app/controllers/075/075.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_around_action` over `skip_around_filter`.
+app/controllers/076/076.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_before_action` over `skip_before_filter`.
+app/controllers/077/077.rb:1:1: C: [Correctable] Rails/ActionFilter: Prefer `skip_action_callback` over `skip_filter`.
 
-==> autocorrect exit=0 1573 <==
-app/controllers/013/013.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `after_action` over `after_filter`.
-app/controllers/014/014.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_after_action` over `append_after_filter`.
-app/controllers/015/015.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_around_action` over `append_around_filter`.
-app/controllers/016/016.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_before_action` over `append_before_filter`.
-app/controllers/017/017.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `around_action` over `around_filter`.
-app/controllers/018/018.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `before_action` over `before_filter`.
-app/controllers/019/019.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_after_action` over `prepend_after_filter`.
-app/controllers/020/020.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_around_action` over `prepend_around_filter`.
-app/controllers/021/021.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_before_action` over `prepend_before_filter`.
-app/controllers/022/022.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_after_action` over `skip_after_filter`.
-app/controllers/023/023.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_around_action` over `skip_around_filter`.
-app/controllers/024/024.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_before_action` over `skip_before_filter`.
+==> autocorrect exit=0 4719 <==
+app/controllers/000/000.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `after_action` over `after_filter`.
+app/controllers/001/001.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `after_action` over `after_filter`.
+app/controllers/002/002.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_after_action` over `append_after_filter`.
+app/controllers/003/003.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_after_action` over `append_after_filter`.
+app/controllers/004/004.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_around_action` over `append_around_filter`.
+app/controllers/005/005.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_around_action` over `append_around_filter`.
+app/controllers/006/006.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_before_action` over `append_before_filter`.
+app/controllers/007/007.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_before_action` over `append_before_filter`.
+app/controllers/008/008.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `around_action` over `around_filter`.
+app/controllers/009/009.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `around_action` over `around_filter`.
+app/controllers/010/010.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `before_action` over `before_filter`.
+app/controllers/011/011.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `before_action` over `before_filter`.
+app/controllers/012/012.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_after_action` over `prepend_after_filter`.
+app/controllers/013/013.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_after_action` over `prepend_after_filter`.
+app/controllers/014/014.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_around_action` over `prepend_around_filter`.
+app/controllers/015/015.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_around_action` over `prepend_around_filter`.
+app/controllers/016/016.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_before_action` over `prepend_before_filter`.
+app/controllers/017/017.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_before_action` over `prepend_before_filter`.
+app/controllers/018/018.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_after_action` over `skip_after_filter`.
+app/controllers/019/019.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_after_action` over `skip_after_filter`.
+app/controllers/020/020.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_around_action` over `skip_around_filter`.
+app/controllers/021/021.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_around_action` over `skip_around_filter`.
+app/controllers/022/022.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_before_action` over `skip_before_filter`.
+app/controllers/023/023.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_before_action` over `skip_before_filter`.
+app/controllers/024/024.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_action_callback` over `skip_filter`.
 app/controllers/025/025.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_action_callback` over `skip_filter`.
+app/controllers/065/065.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `after_action` over `after_filter`.
+app/controllers/066/066.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_after_action` over `append_after_filter`.
+app/controllers/067/067.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_around_action` over `append_around_filter`.
+app/controllers/068/068.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `append_before_action` over `append_before_filter`.
+app/controllers/069/069.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `around_action` over `around_filter`.
+app/controllers/070/070.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `before_action` over `before_filter`.
+app/controllers/071/071.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_after_action` over `prepend_after_filter`.
+app/controllers/072/072.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_around_action` over `prepend_around_filter`.
+app/controllers/073/073.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `prepend_before_action` over `prepend_before_filter`.
+app/controllers/074/074.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_after_action` over `skip_after_filter`.
+app/controllers/075/075.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_around_action` over `skip_around_filter`.
+app/controllers/076/076.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_before_action` over `skip_before_filter`.
+app/controllers/077/077.rb:1:1: C: [Corrected] Rails/ActionFilter: Prefer `skip_action_callback` over `skip_filter`.
 
-==> corrected/app/controllers/013/013.rb 23 <==
+==> corrected/app/controllers/000/000.rb 18 <==
+after_action :name
+==> corrected/app/controllers/001/001.rb 39 <==
+after_action { |controller| something }
+==> corrected/app/controllers/002/002.rb 25 <==
+append_after_action :name
+==> corrected/app/controllers/003/003.rb 46 <==
+append_after_action { |controller| something }
+==> corrected/app/controllers/004/004.rb 26 <==
+append_around_action :name
+==> corrected/app/controllers/005/005.rb 47 <==
+append_around_action { |controller| something }
+==> corrected/app/controllers/006/006.rb 26 <==
+append_before_action :name
+==> corrected/app/controllers/007/007.rb 47 <==
+append_before_action { |controller| something }
+==> corrected/app/controllers/008/008.rb 19 <==
+around_action :name
+==> corrected/app/controllers/009/009.rb 40 <==
+around_action { |controller| something }
+==> corrected/app/controllers/010/010.rb 19 <==
+before_action :name
+==> corrected/app/controllers/011/011.rb 40 <==
+before_action { |controller| something }
+==> corrected/app/controllers/012/012.rb 26 <==
+prepend_after_action :name
+==> corrected/app/controllers/013/013.rb 47 <==
+prepend_after_action { |controller| something }
+==> corrected/app/controllers/014/014.rb 27 <==
+prepend_around_action :name
+==> corrected/app/controllers/015/015.rb 48 <==
+prepend_around_action { |controller| something }
+==> corrected/app/controllers/016/016.rb 27 <==
+prepend_before_action :name
+==> corrected/app/controllers/017/017.rb 48 <==
+prepend_before_action { |controller| something }
+==> corrected/app/controllers/018/018.rb 23 <==
+skip_after_action :name
+==> corrected/app/controllers/019/019.rb 44 <==
+skip_after_action { |controller| something }
+==> corrected/app/controllers/020/020.rb 24 <==
+skip_around_action :name
+==> corrected/app/controllers/021/021.rb 45 <==
+skip_around_action { |controller| something }
+==> corrected/app/controllers/022/022.rb 24 <==
+skip_before_action :name
+==> corrected/app/controllers/023/023.rb 45 <==
+skip_before_action { |controller| something }
+==> corrected/app/controllers/024/024.rb 26 <==
+skip_action_callback :name
+==> corrected/app/controllers/025/025.rb 47 <==
+skip_action_callback { |controller| something }
+==> corrected/app/controllers/065/065.rb 23 <==
 after_action :something
-==> corrected/app/controllers/014/014.rb 30 <==
+==> corrected/app/controllers/066/066.rb 30 <==
 append_after_action :something
-==> corrected/app/controllers/015/015.rb 31 <==
+==> corrected/app/controllers/067/067.rb 31 <==
 append_around_action :something
-==> corrected/app/controllers/016/016.rb 31 <==
+==> corrected/app/controllers/068/068.rb 31 <==
 append_before_action :something
-==> corrected/app/controllers/017/017.rb 24 <==
+==> corrected/app/controllers/069/069.rb 24 <==
 around_action :something
-==> corrected/app/controllers/018/018.rb 24 <==
+==> corrected/app/controllers/070/070.rb 24 <==
 before_action :something
-==> corrected/app/controllers/019/019.rb 31 <==
+==> corrected/app/controllers/071/071.rb 31 <==
 prepend_after_action :something
-==> corrected/app/controllers/020/020.rb 32 <==
+==> corrected/app/controllers/072/072.rb 32 <==
 prepend_around_action :something
-==> corrected/app/controllers/021/021.rb 32 <==
+==> corrected/app/controllers/073/073.rb 32 <==
 prepend_before_action :something
-==> corrected/app/controllers/022/022.rb 28 <==
+==> corrected/app/controllers/074/074.rb 28 <==
 skip_after_action :something
-==> corrected/app/controllers/023/023.rb 29 <==
+==> corrected/app/controllers/075/075.rb 29 <==
 skip_around_action :something
-==> corrected/app/controllers/024/024.rb 29 <==
+==> corrected/app/controllers/076/076.rb 29 <==
 skip_before_action :something
-==> corrected/app/controllers/025/025.rb 31 <==
+==> corrected/app/controllers/077/077.rb 31 <==
 skip_action_callback :something

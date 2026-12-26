@@ -19,3 +19,13 @@ end
   end
 end
 
+==> db/001/001.rb 144 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_table :users do
+  it.change_default :authorized, 1
+end
+
+  end
+end
+

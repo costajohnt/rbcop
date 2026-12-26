@@ -1,5 +1,5 @@
-# Build the "cold" corpus: every expect_offense / expect_no_offenses / expect_correction snippet of
-# the given cops' RuboCop specs, with `#{...}` interpolation, `%{key}` templates, `.each` loops,
+# Build the "cold" corpus: every expect_offense / expect_no_offenses / expect_correction /
+# inspect_source snippet of the given cops' RuboCop specs, with `#{...}` interpolation, `%{key}` templates, `.each` loops,
 # shared examples and `let`s resolved by a small static evaluator (the spec code is parsed with
 # Prism, never executed), grouped by the TargetRubyVersion and cop_config each example runs with.
 #
@@ -109,6 +109,10 @@ class Extractor
     case node
     when Prism::CallNode then visit_call(node, ctx)
     when Prism::LocalVariableWriteNode
+      # `offenses = inspect_source(source)` (Performance/RegexpMatch)
+      call = node.value
+      return record(call, ctx) if call.is_a?(Prism::CallNode) && call.name == :inspect_source && call.receiver.nil?
+
       ctx.env[node.name.to_s] = begin
         value(node.value, ctx)
       rescue Unresolved => e

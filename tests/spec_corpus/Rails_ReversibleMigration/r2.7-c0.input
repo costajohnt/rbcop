@@ -29,7 +29,15 @@ end
   end
 end
 
-==> db/002/002.rb 140 <==
+==> db/002/002.rb 190 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    execute "ALTER TABLE `pages_linked_pages` ADD UNIQUE `page_id_linked_page_id` (`page_id`,`linked_page_id`)"
+
+  end
+end
+
+==> db/003/003.rb 140 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     up_only { execute "UPDATE posts SET published = 'true'" }
@@ -37,7 +45,7 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/003/003.rb 175 <==
+==> db/004/004.rb 175 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     [:users, :articles].each do |table|
@@ -49,7 +57,17 @@ end
   end
 end
 
-==> db/004/004.rb 231 <==
+==> db/005/005.rb 244 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    [:pages_linked_pages, :pages_unlinked_pages].each do |table|
+  execute "ALTER TABLE `table` ADD UNIQUE `page_id_linked_page_id` (`page_id`,`linked_page_id`)"
+end
+
+  end
+end
+
+==> db/006/006.rb 231 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     def change
@@ -63,7 +81,7 @@ end
   end
 end
 
-==> db/005/005.rb 135 <==
+==> db/007/007.rb 135 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     def change
@@ -74,7 +92,7 @@ end
   end
 end
 
-==> db/006/006.rb 340 <==
+==> db/008/008.rb 340 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     reversible do |dir|
@@ -90,7 +108,7 @@ end
   end
 end
 
-==> db/007/007.rb 128 <==
+==> db/009/009.rb 128 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     drop_table :users do |t|
@@ -100,7 +118,7 @@ end
   end
 end
 
-==> db/008/008.rb 125 <==
+==> db/010/010.rb 125 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     drop_table :users do
@@ -110,7 +128,7 @@ end
   end
 end
 
-==> db/009/009.rb 125 <==
+==> db/011/011.rb 125 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     drop_table :users do
@@ -120,7 +138,7 @@ end
   end
 end
 
-==> db/010/010.rb 114 <==
+==> db/012/012.rb 114 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     drop_table :users, &:timestamps
@@ -128,7 +146,15 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/011/011.rb 93 <==
+==> db/013/013.rb 100 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    drop_table :users
+
+  end
+end
+
+==> db/014/014.rb 93 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     drop_table
@@ -136,7 +162,7 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/012/012.rb 133 <==
+==> db/015/015.rb 133 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     up_only { change_column(:posts, :state, :string) }
@@ -144,7 +170,23 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/013/013.rb 150 <==
+==> db/016/016.rb 121 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_column(:posts, :state, :string)
+
+  end
+end
+
+==> db/017/017.rb 134 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_column(:posts, :state, :string, null: false)
+
+  end
+end
+
+==> db/018/018.rb 150 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
           change_column_default(:posts, :state, from: nil, to: "draft")
@@ -152,7 +194,7 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/014/014.rb 150 <==
+==> db/019/019.rb 150 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
           change_column_default(:posts, :state, to: "draft", from: nil)
@@ -160,7 +202,7 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/015/015.rb 173 <==
+==> db/020/020.rb 173 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
           columns = [:foo, :bar]
@@ -169,7 +211,15 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/016/016.rb 141 <==
+==> db/021/021.rb 145 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+          change_column_default(:suppliers, :qualification, 'new')
+
+  end
+end
+
+==> db/022/022.rb 141 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
           change_table_comment(:posts, from: nil, to: "draft")
@@ -177,7 +227,15 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/017/017.rb 150 <==
+==> db/023/023.rb 128 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+          change_table_comment(:suppliers, 'new')
+
+  end
+end
+
+==> db/024/024.rb 150 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
           change_column_comment(:posts, :state, from: nil, to: "draft")
@@ -185,7 +243,15 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/018/018.rb 133 <==
+==> db/025/025.rb 145 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+          change_column_comment(:suppliers, :qualification, 'new')
+
+  end
+end
+
+==> db/026/026.rb 133 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     remove_column(:suppliers, :qualification, :string)
@@ -193,7 +259,7 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/019/019.rb 146 <==
+==> db/027/027.rb 146 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     remove_column(:suppliers, :qualification, :string, null: false)
@@ -201,7 +267,15 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/020/020.rb 122 <==
+==> db/028/028.rb 124 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    remove_column(:suppliers, :qualification)
+
+  end
+end
+
+==> db/029/029.rb 122 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     remove_foreign_key :accounts, :branches
@@ -209,7 +283,7 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/021/021.rb 132 <==
+==> db/030/030.rb 132 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     remove_foreign_key :accounts, to_table: :branches
@@ -217,7 +291,15 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/022/022.rb 185 <==
+==> db/031/031.rb 130 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    remove_foreign_key :accounts, column: :owner_id
+
+  end
+end
+
+==> db/032/032.rb 185 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     change_table :users do |t|
@@ -229,7 +311,17 @@ end
   end
 end
 
-==> db/023/023.rb 180 <==
+==> db/033/033.rb 144 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_table :users do |t|
+  t.change :description, :text
+end
+
+  end
+end
+
+==> db/034/034.rb 180 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
           change_table :users do |t|
@@ -239,7 +331,27 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/024/024.rb 145 <==
+==> db/035/035.rb 147 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_table :users do |t|
+  t.change_default :authorized, 1
+end
+
+  end
+end
+
+==> db/036/036.rb 144 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_table :users do
+  _1.change_default :authorized, 1
+end
+
+  end
+end
+
+==> db/037/037.rb 145 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     change_table :users do |t|
@@ -249,7 +361,7 @@ end
   end
 end
 
-==> db/025/025.rb 137 <==
+==> db/038/038.rb 137 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     change_table :users do |t|
@@ -259,7 +371,7 @@ end
   end
 end
 
-==> db/026/026.rb 154 <==
+==> db/039/039.rb 154 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     change_table :users do |t|
@@ -269,7 +381,25 @@ end
   end
 end
 
-==> db/027/027.rb 118 <==
+==> db/040/040.rb 158 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    change_table :users do |t|
+  t.remove_index name: :index_users_on_email
+end
+
+  end
+end
+
+==> db/041/041.rb 120 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    remove_columns(:posts, :title, :body)
+
+  end
+end
+
+==> db/042/042.rb 118 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     remove_index(:posts, column: :body)
@@ -277,7 +407,7 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/028/028.rb 110 <==
+==> db/043/043.rb 110 <==
 class ExampleMigration < ActiveRecord::Migration[7.0]
   def change
     remove_index(:posts, :body)
@@ -285,28 +415,36 @@ class ExampleMigration < ActiveRecord::Migration[7.0]
   end
 end
 
-==> db/animals_migrate/029/20250101010101_create_animals.rb 100 <==
+==> db/044/044.rb 133 <==
+class ExampleMigration < ActiveRecord::Migration[7.0]
+  def change
+    remove_index(:posts, name: :index_columns_on_body)
+
+  end
+end
+
+==> db/animals_migrate/045/20250101010101_create_animals.rb 100 <==
 class CreateAnimals < ActiveRecord::Migration[7.0]
   def change
     create_table :animals
   end
 end
 
-==> db/animals_migrate/030/20250101010101_remove_animals.rb 98 <==
+==> db/animals_migrate/046/20250101010101_remove_animals.rb 98 <==
 class RemoveAnimals < ActiveRecord::Migration[7.0]
   def change
     drop_table :animals
   end
 end
 
-==> db/animals_migrate/031/20190101010101_remove_animals.rb 98 <==
+==> db/animals_migrate/047/20190101010101_remove_animals.rb 98 <==
 class RemoveAnimals < ActiveRecord::Migration[7.0]
   def change
     drop_table :animals
   end
 end
 
-==> db/migrate/032/20250101010101_remove_animals.rb 100 <==
+==> db/migrate/048/20250101010101_remove_animals.rb 100 <==
 class ::RemoveAnimals < ActiveRecord::Migration[7.0]
   def change
     drop_table :animals
