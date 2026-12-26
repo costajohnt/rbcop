@@ -113,7 +113,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   which a correction that doubles the file never reaches.
 - `-o/--out` pointing at a file being inspected is refused (RuboCop truncates the file).
 - `-o/--out` (or anything that could become it) in a `.rubocop` arguments file is refused.
-- `-a`/`-A` never write a file whose canonical path (symlinks resolved) is outside the canonical
+- `-a`/`-A` never write a file (or make it executable, Lint/ScriptPermission) whose canonical path (symlinks resolved) is outside the canonical
   working directory, a directory given as an argument, or a file given as an argument. RuboCop
   follows symlinked files and directories found while walking and rewrites their targets. Such a
   file is still inspected and reported as without `-a` (no `[Corrected]`), left unchanged, and
