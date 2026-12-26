@@ -46,8 +46,10 @@ for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RS
   # As the sorbet oracles were recorded: rubocop-sorbet's TargetSorbetVersion cops read the
   # sorbet-static version from Bundler.locked_gems, which stops RuboCop in a lockless corpus.
   [ "$plugin" = sorbet ] && export BUNDLE_GEMFILE="$root/config/sorbet-oracle/Gemfile"
+  # rubocop-graphql's cops only inspect **/graphql/** paths, which only graphql-ruby (below) has.
+  [ "$plugin" = graphql ] && export ALLOW_EMPTY_ORACLE=1
   RBCOP_ORACLE=$oracle sh "$root/scripts/check-cops.sh" "$cops" || status=1
-  RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 sh "$root/scripts/check-cops.sh" "$cops" \
+  ALLOW_EMPTY_ORACLE='' RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 sh "$root/scripts/check-cops.sh" "$cops" \
     sidekiq puma devise rspec graphql-ruby solidus || status=1
   CONFIG="$root/config/plugin-$plugin.yml" RBCOP_ORACLE=$oracle \
     sh "$root/scripts/check-autocorrect.sh" "$cops" ${PLUGIN_AC_CORPORA:-specs rails discourse mastodon brew} || status=1
@@ -55,8 +57,8 @@ for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RS
     CONFIG="$root/config/plugin-$plugin.yml" RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 \
       sh "$root/scripts/check-autocorrect.sh" "$cops" rspec graphql-ruby || status=1
   fi
-  # rubocop-graphql's cops only inspect **/graphql/** paths, which graphql-ruby's own tree has.
   if [ "$plugin" = graphql ]; then
+    unset ALLOW_EMPTY_ORACLE
     CONFIG="$root/config/plugin-$plugin.yml" RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 \
       sh "$root/scripts/check-autocorrect.sh" "$cops" graphql-ruby || status=1
   fi

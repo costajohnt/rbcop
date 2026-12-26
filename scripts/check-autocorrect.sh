@@ -5,7 +5,8 @@
 # usage: scripts/check-autocorrect.sh Cop1/Name[,Cop2/Name...] [corpus...]
 #   env: RBCOP_CORPUS, RBCOP_ORACLE (as for check-cops.sh); MODE=-A (default) or -a;
 #        LIMIT=n files per corpus (default all); OUT=scratch dir (default $TMPDIR/rbcop-autocorrect-<worktree name>, so parallel worktrees never share it)
-# Corpus files are only parsed, never executed. Exit 0 only if everything matches.
+#        ALLOW_EMPTY_ORACLE=1: pass though no corpus has a file to correct
+# Corpus files are only parsed, never executed. Exit 0 only if everything matches and something was compared.
 set -eu
 . "$(dirname "$0")/rubocop.sh"
 cops=$1
@@ -30,7 +31,9 @@ only="--only $cops"
 case ",$cops," in *,Lint/RedundantCopDisableDirective,*) only= ;; esac
 
 status=0
+compared=0
 for c in $corpora; do
+  [ -f "$oracle_root/$c.txt" ] || { echo "check-autocorrect: oracle $oracle_root/$c.txt is missing" >&2; exit 1; }
   dir=$out/$c
   rm -rf "$dir"
   mkdir -p "$dir/rubocop" "$dir/rbcop"
@@ -79,6 +82,7 @@ for c in $corpora; do
   diff "$dir/rubocop.norm" "$dir/rbcop.norm" > "$dir/report.diff" || true
   diff -r "$dir/rubocop" "$dir/rbcop" > "$dir/files.diff" || true
   files=$(wc -l < "$dir/files" | tr -d ' ')
+  compared=$((compared + files))
   rd=$(grep -c '^[<>]' "$dir/report.diff" || true)
   # diff -r reports a file only one side has as "Only in" and NUL-containing files as "Binary
   # files ... differ", neither with a "diff " header: count all three, one line per file.
@@ -87,5 +91,9 @@ for c in $corpora; do
     "$c" "$files" "$(wc -l < "$dir/rubocop.norm" | tr -d ' ')" "$rd" "$fd"
   if [ "$rd" != 0 ] || [ "$fd" != 0 ]; then status=1; fi
 done
+if [ "$compared" = 0 ] && [ $status = 0 ] && [ -z "${ALLOW_EMPTY_ORACLE:-}" ]; then
+  echo "check-autocorrect: no corpus has a file to correct: nothing was compared" >&2
+  exit 1
+fi
 [ $status = 0 ] && echo "autocorrect matches" || echo "diffs in $out/<corpus>/{report,files}.diff (< rubocop, > rbcop)"
 exit $status
