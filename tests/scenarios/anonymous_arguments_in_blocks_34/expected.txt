@@ -1,0 +1,2 @@
+both.rb:2:24: F: Lint/Syntax: unexpected `*`; anonymous rest parameter is also used within block (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+inherited.rb:3:3: C: [Correctable] Style/Not: Use `!` instead of `not`.
