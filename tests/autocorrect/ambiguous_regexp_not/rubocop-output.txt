@@ -13,39 +13,3 @@ a.rb:20:28: C: [Corrected] Style/Not: Use `!` instead of `not`.
 a.rb:20:32: W: [Corrected] Lint/AmbiguousRegexpLiteral: Ambiguous regexp literal. Parenthesize the method arguments if it's surely a regexp literal, or add a whitespace to the right of the `/` if it should be a division.
 a.rb:20:32: C: [Corrected] Style/ParenthesesAroundCondition: Don't use parentheses around the condition of an `unless`.
 a.rb:25:8: W: [Corrected] Lint/AmbiguousRegexpLiteral: Ambiguous regexp literal. Parenthesize the method arguments if it's surely a regexp literal, or add a whitespace to the right of the `/` if it should be a division.
-
---- a/a.rb
-+++ b/a.rb
-@@ -1,7 +1,7 @@
- # frozen_string_literal: true
- 
- def comment?(line)
--  if not /^#/ =~ line
-+  if !(/^#/ =~ line)
-     puts 'code'
-   else
-     puts 'comment'
-@@ -9,18 +9,18 @@
- end
- 
- def blank?(line)
--  return false if not /^\s*$/ =~ (line)
-+  return false unless /^\s*$/ =~ (line)
- 
-   true
- end
- 
- def named?(line)
--  puts not(/^(?<name>\w+)/ =~ line)
--  x = (not /a/ =~ line)
--  [1].each { |i| puts i if not /b/ =~ line }
-+  puts !(/^(?:\w+)/ =~ line)
-+  x = (!(/a/ =~ line))
-+  [1].each { |i| puts i unless /b/ =~ line }
-   x
- end
- 
- def chain(line)
--  puts /a/.match(line).pre_match.strip
-+  puts(/a/.match(line).pre_match.strip)
- end

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 def comment?(line)
-  if !(/^#/ =~ line)
+  if !((/^#/ =~ line))
     puts 'code'
   else
     puts 'comment'
@@ -16,7 +16,7 @@ end
 
 def named?(line)
   puts !(/^(?:\w+)/ =~ line)
-  x = (!(/a/ =~ line))
+  x = (!((/a/ =~ line)))
   [1].each { |i| puts i unless /b/ =~ line }
   x
 end
