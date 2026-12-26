@@ -94,6 +94,12 @@ pub fn inspect_binary(bytes: &[u8]) -> String {
     out
 }
 
+/// Symbol#inspect of a symbol from a source that may be binary, where non-ASCII bytes are quoted
+/// and escaped.
+pub fn symbol_inspect_in(binary: bool, name: &[u8]) -> String {
+    if binary && !name.is_ascii() { format!(":{}", inspect_binary(name)) } else { symbol_inspect(name) }
+}
+
 /// Symbol#inspect (`:a`, `:"a-b"`, `:[]=`, `:@x`).
 pub fn symbol_inspect(name: &[u8]) -> String {
     let Ok(s) = std::str::from_utf8(name) else { return format!(":{}", inspect(name)) };

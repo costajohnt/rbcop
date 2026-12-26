@@ -496,11 +496,11 @@ fn exceeds_line_limit(cx: &Cx, node: &Node, assignment: &str) -> bool {
         .map(|l| {
             let l = l.strip_suffix('\n').unwrap_or(l);
             let l = l.strip_suffix('\r').unwrap_or(l);
-            re.replacen(l, 1, "").chars().count()
+            cx.src.char_len(&re.replacen(l, 1, ""))
         })
         .max()
         .unwrap_or(0);
-    (assignment.chars().count() + longest) as f64 > max
+    (cx.src.char_len(assignment) + longest) as f64 > max
 }
 
 /// move_assignment_outside_condition.
