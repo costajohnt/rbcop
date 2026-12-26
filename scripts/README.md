@@ -46,6 +46,7 @@ One line per script; each header documents its arguments. Gates take RuboCop fro
 ## Differential fuzzing (`fuzz/`)
 - `fuzz/round.sh`: one round (mutate, then compare); `fuzz/mutate.rb`: variant generator; `fuzz/run.rb`: compare on variants.
 - `fuzz/config.rb`, `fuzz/matrix.rb`: the option variants and constructs `check-variants.sh` runs.
+- `fuzz/broken.rb`: whether a safe `-a` breaks nested expressions RuboCop corrects properly.
 - `fuzz/ac.rb`, `fuzz/acdiff.sh`: `-A` comparison on variants or one file; `fuzz/cmp1.sh`: compare on single files.
 - `fuzz/minimize.rb`: shrink a disagreeing variant; `fuzz/show.rb`: inspect variants.
 
