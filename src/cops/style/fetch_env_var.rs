@@ -1,4 +1,4 @@
-use crate::helpers::node_equality::{same, same_hash};
+use crate::helpers::node_equality::{is_compound_assignment_target, same, same_hash};
 use crate::helpers::parser_parent::{is_top_const, parser_parent, parser_parent_index};
 use crate::prelude::*;
 use helpers::select_by::plain_send;
@@ -162,6 +162,23 @@ impl Cop for FetchEnvVar {
                 && c.receiver().is_some_and(|r| same(src, range(&r), this))
                 && c.call_operator_loc().is_some_and(|o| matches!(o.as_slice(), b"." | b"&."))
             {
+                return;
+            }
+            // `ENV['X'].y ||= z`: the send in the target, chained with a dot.
+            let written = match p {
+                Node::CallOperatorWriteNode { .. } => p.as_call_operator_write_node().map(|w| (w.receiver(), w.call_operator_loc())),
+                Node::CallOrWriteNode { .. } => p.as_call_or_write_node().map(|w| (w.receiver(), w.call_operator_loc())),
+                Node::CallAndWriteNode { .. } => p.as_call_and_write_node().map(|w| (w.receiver(), w.call_operator_loc())),
+                _ => None,
+            };
+            if let Some((Some(r), Some(o))) = written
+                && matches!(o.as_slice(), b"." | b"&.")
+                && range(&r) == this
+            {
+                return;
+            }
+            // assigned?: `ENV['X'] ||= ENV['X']` (the target itself is no Prism node).
+            if is_compound_assignment_target(src, p, &call) {
                 return;
             }
             // assigned?: a setter send whose receiver is this node.

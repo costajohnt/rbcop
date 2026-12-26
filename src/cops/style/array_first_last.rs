@@ -47,7 +47,11 @@ impl Cop for ArrayFirstLast {
         if call.block().is_none() {
             let start = node.location().start_offset();
             let brace_parent = parser_parent(cx.ancestors).is_some_and(|p| {
-                if plain_send(p, &["[]", "[]="]) {
+                // The parent of a receiver or argument is the send, also when that has a block.
+                if p.as_call_node().is_some_and(|c| !is_csend(&c) && matches!(method_name(&c), "[]" | "[]=")) {
+                    return true;
+                }
+                if helpers::node_equality::is_compound_assignment_target(cx.src, p, &call) {
                     return true;
                 }
                 // `a[i] op= v` / `a[i], b = v`: parser's `send :[]` (op_asgn target) holds receiver and index
