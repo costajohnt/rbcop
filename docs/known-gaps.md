@@ -381,9 +381,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   `else` returns `nil`); likewise Lint/Void misses `1` in `begin; 1; else; 2; end` (#608).
 - `0.. ..3` at TargetRubyVersion 2.6 (the parser gem's `(0..)..3`): rbcop accepts it, but cops see
   Prism's `0..(..3)`; only Layout/SpaceInsideRangeLiteral skips the inner beginless range (#609).
-- `--lsp` and `--mcp` run only the cops rbcop implements: plugin cops it does not implement are
-  not run (the per-file fallback never runs there, `RBCOP_FALLBACK=1` or not) and the skipped-cops
-  notice is not printed. `--mcp` reads a file that is not UTF-8 lossily, and an I/O error other
+- `--lsp` and `--mcp` run only the cops rbcop implements unless `RBCOP_FALLBACK=1` (above), and
+  print no skipped-cops notice. `--mcp` reads a file that is not UTF-8 lossily, and an I/O error other
   than the ones RuboCop turns into a tool error is reported in Errno's words but not always with
   Ruby's exact message; `Kernel#Integer` cursors such as `0x1` are refused. A buffer with
   an encoding magic comment is inspected as UTF-8 text, as RuboCop inspects it, but a corrected one

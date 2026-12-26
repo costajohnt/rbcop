@@ -851,7 +851,7 @@ fn fallback_is_the_default() {
     let out = run(&[], &["--server", "-f", "e"]);
     assert_eq!(text(&out.stderr), notice);
     let refused = "rbcop: --require loads Ruby code, which rbcop cannot run\n";
-    // The language server lints the project natively and never starts RuboCop.
+    // The language server lints the project natively and starts no RuboCop unasked.
     let mut lsp = Vec::new();
     for m in [
         r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"processId":null,"capabilities":{}}}"#.to_string(),
