@@ -1,0 +1,69 @@
+a.rb:2:3: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:7:3: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:12:5: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:12:24: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:17:3: C: [Corrected] Style/RedundantReturn: Redundant `return` detected.
+a.rb:29:1: C: [Corrected] Style/MultilineMemoization: Wrap multiline memoization blocks in `(` and `)`.
+a.rb:34:7: C: [Corrected] Style/BlockDelimiters: Prefer `{...}` over `do...end` for multi-line chained blocks.
+a.rb:38:7: C: [Corrected] Style/BlockDelimiters: Prefer `{...}` over `do...end` for multi-line chained blocks.
+a.rb:43:7: C: [Corrected] Style/BlockDelimiters: Prefer `{...}` over `do...end` for multi-line chained blocks.
+
+--- a/a.rb
++++ b/a.rb
+@@ -1,20 +1,20 @@
+ def one
+-  return foo rescue nil
++  foo rescue nil
+ end
+ 
+ def two
+   bar
+-  return foo rescue nil
++  foo rescue nil
+ end
+ 
+ def three
+   begin
+-    return foo rescue (return 1)
++    foo rescue (1)
+   end
+ end
+ 
+ define_method(:four) do
+-  return foo rescue nil
++  foo rescue nil
+ end
+ 
+ @a ||= begin
+@@ -26,20 +26,22 @@
+   foo rescue nil
+ end
+ 
+-@c ||= begin
++@c ||= (
+   foo
+   bar
++)
++
++x.map { |a|
++  begin
++a.b rescue c
+ end
++}.foo
+ 
+-x.map do |a|
+-  a.b rescue c
+-end.foo
+-
+-x.map do |a|
++x.map { |a|
+   a
+   a.b rescue c
+-end.foo
++}.foo
+ 
+-x.map do |a|
++x.map { |a|
+   a.b
+-end.foo
++}.foo
