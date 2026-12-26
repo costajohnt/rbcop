@@ -96,7 +96,7 @@ runs:
         ARGS: ${{ inputs.args }}
         RBCOP_FALLBACK: ${{ inputs.fallback == 'true' && '1' || inputs.fallback == 'false' && '0' || '' }}
         RBCOP_RUBOCOP: ${{ inputs.rubocop }}
-        RBCOP_NO_RUBY: ${{ inputs['no-ruby'] == 'true' && '1' || '' }}
+        RBCOP_NO_RUBY: ${{ inputs['no-ruby'] != 'false' && inputs['no-ruby'] != '' && '1' || '' }}
         RESULTS: ${{ inputs.cache == 'true' && format('{0}/rbcop-results', runner.temp) || '' }}
       run: |
         set -f

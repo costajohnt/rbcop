@@ -114,6 +114,27 @@ fn config_needing_ruby_fails() {
     );
 }
 
+/// The variable fails closed: only a value that says no leaves Ruby on.
+#[test]
+fn any_value_but_no_turns_ruby_off() {
+    let dir = project("values", "AllCops:\n  NewCops: <%= 'enable' %>\n");
+    for (value, starts) in [
+        ("1", false),
+        ("true", false),
+        ("yes", false),
+        ("1 ", false),
+        ("", true),
+        ("0", true),
+        ("false", true),
+        ("No", true),
+        ("off", true),
+    ] {
+        rbcop(&dir, &[("RBCOP_NO_RUBY", value)], &["-f", "e"]);
+        assert_eq!(!ran(&dir).is_empty(), starts, "RBCOP_NO_RUBY={value:?}");
+    }
+    let _ = fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn ruby_options_fail() {
     for (args, refusal) in [

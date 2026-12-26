@@ -33,8 +33,8 @@ the project being linted (as RuboCop does, since RuboCop runs that same code):
 
 **`--no-ruby`** (or `RBCOP_NO_RUBY=1`; rbcop's own option, #771) guarantees none of the above:
 rbcop then never starts `ruby`, `rubocop` or `bundle`, in any mode (`--lsp`, `--mcp` and the
-server options included). It wins over `RBCOP_FALLBACK` (`=1` too) and `RBCOP_RUBOCOP`. Case by
-case:
+server options included). It wins over `RBCOP_FALLBACK` (`=1` too) and `RBCOP_RUBOCOP`. Any
+value of the variable except an empty one, `0`, `false`, `no` and `off` turns it on. Case by case:
 
 - The RuboCop fallback is skipped and reported, not an error: the stderr notice ends `--no-ruby
   keeps RuboCop from running them`, and `-f json` adds `skipped_cops` and `skipped_ruby_code`
