@@ -146,6 +146,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   deep, not inspected.` and counts it as an error (exit 1). RuboCop dies with SystemStackError on
   such files (10k nested arrays); many cops and helpers recurse over the tree. Prism itself rejects
   10k nested expressions, but left-associative chains (`a.b.b...`, `a + a + ...`) have no limit.
+  `AllCops/UseProjectIndex` leaves a file nested more than 10,000 levels deep out of the index (`MAX_DEPTH`
+  in `vendor/rubydex/src/indexing.rs`); the rubydex gem crashes Ruby on it.
 - Regexps nested more than 1,000 groups or character sets deep are treated as unparsable by
   `helpers::regexp_parser` (the regexp_parser gem parses them), so cops that use it report nothing
   for that regexp. Only interpolated regexps get there: Prism rejects deeper plain literals.
