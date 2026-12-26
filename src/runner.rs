@@ -1124,8 +1124,8 @@ fn parser_gem_errors(
             if e.type_name() == "regexp_parse_error"
                 && let Some(t) = crate::legacy_syntax::invalid_regexp(e.message(), s, tokens, text)
             {
-                actions.push(t.1);
-                return Some(t);
+                actions.extend(t.as_ref().map(|t| t.1));
+                return t;
             }
             let kind = crate::syntax::parser_gem_kind(e.type_name());
             let t = crate::syntax::translate(kind, e.message(), s, end, text);

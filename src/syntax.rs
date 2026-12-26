@@ -666,7 +666,6 @@ fn numbered_walk(
 /// Builders::Default#static_regexp: every regexp literal without interpolation is compiled with
 /// `Regexp.new`, and Onigmo's error (`helpers::onigmo_compile`) is reported on the literal as
 /// `<message>: /source/` (source with line continuations removed). (start, end, message) of each.
-// ponytail: `/x` literals are skipped (free-spacing mode is not modelled).
 pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str) -> Vec<(usize, usize, String)> {
     use ruby_prism::Visit;
     struct Walk<'t> {
@@ -699,13 +698,11 @@ fn regexp_error(
     text: &str,
 ) -> Option<(usize, usize, String)> {
     let flags = text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
-    if flags.contains('x') {
-        return None;
-    }
+    let extended = flags.contains('x');
     let source = text.get(content.start_offset()..content.end_offset())?.replace("\\\n", "");
-    let msg = crate::helpers::onigmo_compile::error(&source)?;
+    let msg = crate::helpers::onigmo_compile::check(&source, extended).ok()??;
     let loc = node.location();
-    Some((loc.start_offset(), loc.end_offset(), format!("{msg}: /{source}/")))
+    Some((loc.start_offset(), loc.end_offset(), format!("{msg}: /{source}/{}", if extended { "x" } else { "" })))
 }
 
 /// Offsets of the `return`s directly in a singleton class body (`class << self; return; end`),
