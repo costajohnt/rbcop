@@ -666,7 +666,6 @@ fn numbered_walk(
 /// Builders::Default#static_regexp: every regexp literal without interpolation is compiled with
 /// `Regexp.new`, and Onigmo's error (`helpers::onigmo_compile`) is reported on the literal as
 /// `<message>: /source/` (source with line continuations removed). (start, end, message) of each.
-// ponytail: `/x` literals are skipped (free-spacing mode is not modelled).
 pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str) -> Vec<(usize, usize, String)> {
     use ruby_prism::Visit;
     struct Walk<'t> {
@@ -699,20 +698,27 @@ fn regexp_error(
     text: &str,
 ) -> Option<(usize, usize, String)> {
     let flags = text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
-    if flags.contains('x') {
-        return None;
-    }
+    let extended = flags.contains('x');
     let source = text.get(content.start_offset()..content.end_offset())?.replace("\\\n", "");
     let binary = !flags.contains('u') && crate::source::binary_encoding(text);
-    let msg = crate::helpers::onigmo_compile::error(&source, binary)?;
+    let msg = crate::helpers::onigmo_compile::check(&source, extended, binary).ok()??;
     let loc = node.location();
+    let desc = regexp_desc(&source, binary);
     // The range ends at the closing delimiter, before the flags.
-    Some((loc.start_offset(), closing.start_offset() + 1, format!("{msg}: /{}/", regexp_desc(&source, binary))))
+    Some((
+        loc.start_offset(),
+        closing.start_offset() + 1,
+        format!("{msg}: /{desc}/{}", if extended { "x" } else { "" }),
+    ))
 }
 
-/// The pattern as Ruby's RegexpError message shows it (rb_reg_expr_str): `/` escaped, and
-/// non-ASCII and control characters as `\u` or, in a binary regexp, `\x` escapes.
+/// The pattern as Ruby's RegexpError message shows it (rb_reg_expr_str), in a UTF-8 locale: as
+/// written, or when it has a `/`, a control character or (binary) a non-ASCII byte, with
+/// `/` escaped, and non-ASCII and control characters as `\u` or, in a binary regexp, `\x` escapes.
 fn regexp_desc(source: &str, binary: bool) -> String {
+    if !source.contains(|c: char| c == '/' || c.is_ascii_control() || (binary && !c.is_ascii())) {
+        return source.to_string();
+    }
     let mut out = String::new();
     let escape = |out: &mut String, c: char| {
         if binary || c.is_ascii() {
@@ -839,6 +845,21 @@ pub fn accepted_offsets(result: &ruby_prism::ParseResult) -> Vec<usize> {
 
 #[cfg(test)]
 mod tests {
+    // From Ruby 4.0.6 `Regexp.new` with LC_ALL=C.UTF-8.
+    #[test]
+    fn regexp_desc_escapes_only_when_something_needs_it() {
+        for (source, binary, want) in [
+            ("é #", false, "é #"),
+            ("é/", false, r"\u00E9\/"),
+            ("é\t", false, "\\u00E9\t"),
+            (r"\/é", false, r"\/\u00E9"),
+            ("é", true, r"\xC3\xA9"),
+            (r"a\/", true, r"a\/"),
+        ] {
+            assert_eq!(super::regexp_desc(source, binary), want, "{source} {binary}");
+        }
+    }
+
     // pre_cop_checks is the runner's depth guard: it must agree with ast::deeper_than at the limit,
     // including under a pattern guard, whose IfNode/UnlessNode it walks by hand (#780).
     #[test]

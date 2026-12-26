@@ -3,42 +3,32 @@
 //! compile every static regexp, so RuboCop reports these as Lint/Syntax at every target.
 //!
 //! Checked: group names and references (`\k<..>`, `\g<..>`, `\1`), repeat ranges (`{3,2}`,
-//! `{100001}`), character class ranges and POSIX bracket names, and look-behind bodies that are not
-//! fixed-length. Messages and their order are Onigmo's (Ruby 4.0): parse errors left to right,
-//! then reference errors, then look-behind.
+//! `{100001}`), character classes (unclosed or empty ones, ranges, POSIX bracket names), unbalanced
+//! parentheses, and look-behind bodies that are not fixed-length. Messages and their order are
+//! Onigmo's (Ruby 4.0): parse errors left to right, then reference errors, then look-behind.
 //!
-//! ponytail: anything this scanner does not model (extended mode, conditionals, `\x{..}`,
+//! ponytail: anything this scanner does not model (`(?x)`, conditionals, `\x{..}`,
 //! `\c`/`\M-`/`\C-` escapes, multi-digit backrefs, `\p{..}` names, alternation inside a
 //! look-behind's groups) is treated as valid, so the check never invents an error; the gaps are in
 //! docs/known-gaps.md.
 
-/// Onigmo's error message for `source` (without the `: /source/` suffix), if it has one this
-/// scanner knows. `None` also when the pattern uses something it does not model.
-pub fn error(source: &str, binary: bool) -> Option<String> {
-    let mut s = Scan { c: source.chars().collect(), i: 0, binary, ..Scan::default() };
+/// The scanner met something it does not model.
+#[derive(Debug, PartialEq)]
+pub struct Unmodelled;
+
+/// Whether Onigmo compiles `source` (`extended`: the literal has the `x` flag): its error message
+/// (without the `: /source/` suffix), or None when it does. `binary`: see `Scan`.
+pub fn check(source: &str, extended: bool, binary: bool) -> Result<Option<String>, Unmodelled> {
+    let mut s = Scan { c: source.chars().collect(), extended, binary, ..Scan::default() };
     match s.alternation(false) {
-        Err(Stop::Error(m)) => return Some(m),
-        Err(Stop::Unknown) => return None,
+        Err(Stop::Error(m)) => return Ok(Some(m)),
+        Err(Stop::Unknown) => return Err(Unmodelled),
         Ok(()) => {}
     }
     if s.i < s.c.len() {
-        // An unbalanced `)`: Prism reports it.
-        return None;
+        return Ok(Some("unmatched close parenthesis".into()));
     }
-    let numbered = s.refs.iter().any(|r| matches!(r, Ref::Num(..) | Ref::Rel(..) | Ref::CallNum(..)));
-    if !s.names.is_empty() && numbered {
-        return Some("numbered backref/call is not allowed. (use name)".into());
-    }
-    for r in &s.refs {
-        match r {
-            Ref::Num(n) if *n > s.groups => return Some("invalid backref number/name".into()),
-            Ref::Rel(k, before) if *k > *before => return Some("invalid backref number/name".into()),
-            Ref::CallNum(n) if *n > s.groups => return Some(format!("undefined group <{n}> reference")),
-            Ref::CallName(name) if !s.names.contains(name) => return Some(format!("undefined name <{name}> reference")),
-            _ => {}
-        }
-    }
-    s.bad_lookbehind.then(|| "invalid pattern in look-behind".into())
+    Ok(s.reference_error())
 }
 
 enum Stop {
@@ -63,11 +53,17 @@ struct Scan {
     /// The regexp is not a Unicode one (a binary source): only the POSIX property names exist.
     binary: bool,
     i: usize,
+    /// The `x` flag: whitespace and `# ..` comments outside classes do not count.
+    extended: bool,
     /// Capture groups opened so far.
     groups: usize,
     /// Group names defined so far.
     names: Vec<String>,
     refs: Vec<Ref>,
+    /// Open groups and nested classes.
+    depth: usize,
+    /// Where `posix_end` last stopped, and its answer.
+    posix_seen: (usize, bool),
     /// Look-behind nesting depth.
     lookbehind: usize,
     /// Negative look-behind nesting depth: no capture group may open under one.
@@ -97,6 +93,15 @@ fn err<T>(m: &str) -> Result<T, Stop> {
     Err(Stop::Error(m.into()))
 }
 
+/// What `Scan::group` read.
+enum Group {
+    Atom,
+    /// `(?i)`
+    Options,
+    /// `(?#..)`
+    Comment,
+}
+
 /// A class item's value: a character, or something that is not one (`\d`, `[:alpha:]`, a set).
 #[derive(Clone, Copy, PartialEq)]
 enum Item {
@@ -108,6 +113,30 @@ enum Item {
 }
 
 impl Scan {
+    /// The errors Onigmo finds once the pattern is parsed.
+    fn reference_error(&self) -> Option<String> {
+        let numbered = self.refs.iter().any(|r| matches!(r, Ref::Num(..) | Ref::Rel(..) | Ref::CallNum(..)));
+        if !self.names.is_empty() && numbered {
+            return Some("numbered backref/call is not allowed. (use name)".into());
+        }
+        for r in &self.refs {
+            match r {
+                Ref::CallNum(n) if *n > self.groups => return Some(format!("undefined group <{n}> reference")),
+                Ref::CallName(name) if !self.names.contains(name) => return Some(format!("undefined name <{name}> reference")),
+                _ => {}
+            }
+        }
+        let missing = |r: &Ref| match r {
+            Ref::Num(n) => *n > self.groups,
+            Ref::Rel(k, before) => k > before,
+            _ => false,
+        };
+        if self.refs.iter().any(missing) {
+            return Some("invalid backref number/name".into());
+        }
+        self.bad_lookbehind.then(|| "invalid pattern in look-behind".into())
+    }
+
     fn peek(&self, k: usize) -> Option<char> {
         self.c.get(self.i + k).copied()
     }
@@ -129,15 +158,27 @@ impl Scan {
 
     /// Alternatives up to `)` (when `group`) or the end.
     fn alternation(&mut self, group: bool) -> R {
-        while let Some(ch) = self.peek(0) {
+        let mut empty = true;
+        loop {
+            self.skip_extended();
+            let Some(ch) = self.peek(0) else { break };
             match ch {
-                ')' if group => return Ok(()),
                 ')' => return Ok(()),
-                '|' => self.i += 1,
-                '(' => {
-                    self.group()?;
-                    self.quantifiers()?;
+                '|' => {
+                    self.i += 1;
+                    empty = true;
+                    continue;
                 }
+                '*' | '+' | '?' if empty => return err("target of repeat operator is not specified"),
+                '(' => match self.group()? {
+                    Group::Atom => self.quantifiers()?,
+                    // What follows is a pattern of its own.
+                    Group::Options => {
+                        empty = true;
+                        continue;
+                    }
+                    Group::Comment => continue,
+                },
                 '[' => {
                     self.i += 1;
                     self.class()?;
@@ -147,19 +188,42 @@ impl Scan {
                     self.escape()?;
                     self.quantifiers()?;
                 }
+                '{' if empty => {
+                    if self.interval()?.is_some() {
+                        return err("target of repeat operator is not specified");
+                    }
+                    self.i += 1;
+                    self.quantifiers()?;
+                }
                 '*' | '+' | '?' | '{' => self.quantifiers()?,
                 _ => {
                     self.i += 1;
                     self.quantifiers()?;
                 }
             }
+            empty = false;
         }
-        if group { Err(Stop::Unknown) } else { Ok(()) }
+        if group { err("end pattern with unmatched parenthesis") } else { Ok(()) }
+    }
+
+    fn skip_extended(&mut self) {
+        while self.extended {
+            match self.peek(0) {
+                Some('#') => {
+                    while self.peek(0).is_some_and(|c| c != '\n') {
+                        self.i += 1;
+                    }
+                }
+                Some(c) if c.is_whitespace() => self.i += 1,
+                _ => return,
+            }
+        }
     }
 
     /// Quantifiers after an atom (`{` that is not an interval is a literal).
     fn quantifiers(&mut self) -> R {
         loop {
+            self.skip_extended();
             match self.peek(0) {
                 Some('*' | '+' | '?') => {
                     self.variable_in_lookbehind();
@@ -171,10 +235,7 @@ impl Scan {
                             self.variable_in_lookbehind();
                         }
                     }
-                    None => {
-                        self.i += 1;
-                        return Ok(());
-                    }
+                    None => self.i += 1,
                 },
                 _ => return Ok(()),
             }
@@ -218,7 +279,13 @@ impl Scan {
         Ok(Some(!comma))
     }
 
-    fn group(&mut self) -> R {
+    /// The scan recurses per group and nested class: deeper than any real pattern is not modelled.
+    fn deeper(&mut self) -> R {
+        self.depth += 1;
+        if self.depth > 500 { Err(Stop::Unknown) } else { Ok(()) }
+    }
+
+    fn group(&mut self) -> Result<Group, Stop> {
         self.i += 1; // (
         let mut lookbehind = false;
         let negative = self.peek(2) == Some('!');
@@ -226,12 +293,13 @@ impl Scan {
             match (self.peek(1), self.peek(2)) {
                 (Some('#'), _) => {
                     while let Some(c) = self.peek(0) {
-                        self.i += 1;
+                        self.i += 1 + usize::from(c == '\\');
                         if c == ')' {
-                            return Ok(());
+                            return Ok(Group::Comment);
                         }
                     }
-                    return Err(Stop::Unknown);
+                    // Ruby removes the comments of an `x` literal itself.
+                    return err(if self.extended { "invalid conditional pattern" } else { "end pattern in group" });
                 }
                 (Some('<'), Some('=' | '!')) => {
                     self.i += 3;
@@ -240,6 +308,9 @@ impl Scan {
                 (Some('<'), _) | (Some('\''), _) => {
                     let close = if self.peek(1) == Some('<') { '>' } else { '\'' };
                     self.i += 2;
+                    if self.peek(0).is_none() && close == '>' {
+                        return err("end pattern with unmatched parenthesis");
+                    }
                     let name = self.name(close)?;
                     if name.is_empty() {
                         return err("group name is empty");
@@ -264,7 +335,7 @@ impl Scan {
                     match self.c.get(j) {
                         Some(')') => {
                             self.i = j + 1;
-                            return Ok(());
+                            return Ok(Group::Options);
                         }
                         Some(':') => self.i = j + 1,
                         _ => return Err(Stop::Unknown),
@@ -278,13 +349,15 @@ impl Scan {
             self.lookbehind += 1;
             self.neg_lookbehind += usize::from(negative);
         }
+        self.deeper()?;
         self.alternation(true)?;
+        self.depth -= 1;
         if lookbehind {
             self.lookbehind -= 1;
             self.neg_lookbehind -= usize::from(negative);
         }
         self.i += 1; // )
-        Ok(())
+        Ok(Group::Atom)
     }
 
     /// A group name up to `close` (consumed).
@@ -299,6 +372,10 @@ impl Scan {
                 Some(c) if c.is_alphanumeric() || c == '_' || c == '-' || c == '+' => {
                     name.push(c);
                     self.i += 1;
+                }
+                None if name.is_empty() => return err("group name is empty"),
+                None if name.chars().all(|c| c.is_alphabetic() || c == '_') => {
+                    return err(&format!("invalid group name <{name}>"));
                 }
                 _ => return Err(Stop::Unknown),
             }
@@ -483,17 +560,14 @@ impl Scan {
     /// One class item at `self.i` (inside `[...]`).
     fn class_item(&mut self) -> Result<Item, Stop> {
         match self.peek(0) {
-            Some('[') if self.peek(1) == Some(':') => {
-                // `[:name:]` or `[:^name:]`, else a nested set.
-                let mut j = self.i + 2;
-                if self.c.get(j) == Some(&'^') {
+            Some('[') if self.peek(1) == Some(':') && self.posix_end() => {
+                // `[:name:]` or `[:^name:]`; anything else up to a later `:]` is a literal `[`.
+                let s = self.i + 2 + usize::from(self.peek(2) == Some('^'));
+                let mut j = s;
+                while self.c.get(j).is_some_and(|c| !matches!(c, ':' | ']')) && j < s + 20 {
                     j += 1;
                 }
-                let s = j;
-                while self.c.get(j).is_some_and(|c| c.is_ascii_alphabetic()) {
-                    j += 1;
-                }
-                if self.c.get(j) == Some(&':') && self.c.get(j + 1) == Some(&']') && j > s {
+                if self.c.get(j) == Some(&':') && self.c.get(j + 1) == Some(&']') {
                     let name: String = self.c[s..j].iter().collect();
                     if !POSIX.contains(&name.as_str()) {
                         return err("invalid POSIX bracket type");
@@ -501,11 +575,14 @@ impl Scan {
                     self.i = j + 2;
                     return Ok(Item::Posix);
                 }
-                Err(Stop::Unknown)
+                self.i += 1;
+                Ok(Item::Char('[' as u32))
             }
             Some('[') => {
                 self.i += 1;
+                self.deeper()?;
                 self.class()?;
+                self.depth -= 1;
                 Ok(Item::Set)
             }
             Some('\\') => self.class_escape(),
@@ -513,8 +590,27 @@ impl Scan {
                 self.i += 1;
                 Ok(Item::Char(c as u32))
             }
-            None => Err(Stop::Unknown),
+            None => err("premature end of char-class"),
         }
+    }
+
+    /// Whether `[:` at `self.i` has its `:]` before any other unescaped `]` (else it is a set).
+    fn posix_end(&mut self) -> bool {
+        let mut j = self.i + 2;
+        // An earlier look got as far: many `[:` stay linear.
+        if j <= self.posix_seen.0 {
+            return self.posix_seen.1;
+        }
+        let found = loop {
+            match self.c.get(j) {
+                Some(':') if self.c.get(j + 1) == Some(&']') => break true,
+                Some(']') | None => break false,
+                Some('\\') => j += 2,
+                Some(_) => j += 1,
+            }
+        };
+        self.posix_seen = (j, found);
+        found
     }
 
     /// A character class after its `[`, through its `]`.
@@ -522,29 +618,31 @@ impl Scan {
         if self.peek(0) == Some('^') {
             self.i += 1;
         }
-        if self.peek(0) == Some(']') {
-            // `[]` / `[]a]`: Prism reports the empty class.
-            return Err(Stop::Unknown);
+        // A `]` right after the `[` is a literal when another one follows, even an escaped one.
+        let mut literal = self.peek(0) == Some(']');
+        if literal && !self.c[self.i + 1..].contains(&']') {
+            return err("empty char-class");
         }
-        let mut first = true;
         loop {
             match self.peek(0) {
-                None => return Err(Stop::Unknown),
-                Some(']') if !first => {
+                Some(']') if !literal => {
                     self.i += 1;
                     return Ok(());
                 }
                 Some('&') if self.peek(1) == Some('&') => {
                     self.i += 2;
-                    first = true;
                     continue;
                 }
                 _ => {}
             }
-            first = false;
+            literal = false;
             let start = self.class_item()?;
             // A range: `-` not followed by `]`.
-            if self.peek(0) != Some('-') || matches!(self.peek(1), Some(']') | None) {
+            if self.peek(0) != Some('-') || self.peek(1) == Some(']') {
+                continue;
+            }
+            if self.peek(1) == Some('&') && self.peek(2) == Some('&') {
+                self.i += 1;
                 continue;
             }
             if self.peek(1) == Some('[') && self.peek(2) != Some(':') {
@@ -570,20 +668,9 @@ impl Scan {
     }
 }
 
-/// Whether Onigmo compiles `source`: `error` and an unbalanced `)` (which Prism reports in a
-/// literal) make it false; None when the scanner does not model something in it.
-pub fn compiles(source: &str) -> Option<bool> {
-    let mut s = Scan { c: source.chars().collect(), i: 0, ..Scan::default() };
-    match s.alternation(false) {
-        Err(Stop::Unknown) => None,
-        Err(Stop::Error(_)) => Some(false),
-        Ok(()) => Some(s.i >= s.c.len() && error(source, false).is_none()),
-    }
-}
-
 #[cfg(test)]
 mod tests {
-    use super::error;
+    use super::{Unmodelled, check};
 
     // Expected messages from Ruby 4.0 `Regexp.new(source)` (Onigmo).
     #[test]
@@ -686,17 +773,88 @@ mod tests {
             (r"[\p{Lu}-a]", Some("unmatched range specifier in char-class")),
             (r"\p{}", Some("invalid character property name {}")),
             (r"\p{^}", Some("invalid character property name {}")),
-            // Unknown names stop the check (Onigmo: invalid character property name {Foo}).
-            (r"\p{Foo}[b-a]", None),
-            (r"[\p{Foo}-a]", None),
+            ("[a-z", Some("premature end of char-class")),
+            ("[", Some("premature end of char-class")),
+            ("[^", Some("premature end of char-class")),
+            ("[a-", Some("premature end of char-class")),
+            ("[a&&", Some("premature end of char-class")),
+            ("[a[b]", Some("premature end of char-class")),
+            (r"[a\]", Some("premature end of char-class")),
+            ("([a)", Some("premature end of char-class")),
+            ("[[:alpha:]", Some("premature end of char-class")),
+            ("[[:a]", Some("premature end of char-class")),
+            ("[[:a]]", None),
+            ("[[]]", Some("premature end of char-class")),
+            ("[]", Some("empty char-class")),
+            ("[^]", Some("empty char-class")),
+            (r"[]\]", Some("premature end of char-class")),
+            ("[[:]", Some("premature end of char-class")),
+            (r"[\w-", Some("unmatched range specifier in char-class")),
+            ("[a-&&b]", None),
+            (r"(?#\))", None),
+            (r"(?#\)", Some("end pattern in group")),
+            ("a(?#b)*", None),
+            ("(?#b)*", Some("target of repeat operator is not specified")),
+            ("a(?i)*", Some("target of repeat operator is not specified")),
+            ("{2}", Some("target of repeat operator is not specified")),
+            ("{", None),
+            (r"\1\g<n>", Some("undefined name <n> reference")),
+            ("[]a]", None),
+            ("[^]a]", None),
+            ("[]-a]", None),
+            ("[a&&]", None),
+            ("a)", Some("unmatched close parenthesis")),
+            ("(a))[b", Some("unmatched close parenthesis")),
+            (r"\1)", Some("unmatched close parenthesis")),
+            ("(?<=a+))", Some("unmatched close parenthesis")),
+            (r"\[a)", Some("unmatched close parenthesis")),
+            (r"[)]\)", None),
+            ("(a", Some("end pattern with unmatched parenthesis")),
+            ("(?#a", Some("end pattern in group")),
+            ("(?<a", Some("invalid group name <a>")),
+            (r"\k<", Some("group name is empty")),
+            ("a|*", Some("target of repeat operator is not specified")),
+            ("a{*", None),
             (r"\A[\w.-]+@[a-z\d-]+\z", None),
             (r"^(\d+)-(\d+)$", None),
         ];
         for (src, want) in cases {
-            assert_eq!(error(src, false).as_deref(), *want, "{src}");
+            assert_eq!(check(src, false, false), Ok(want.map(String::from)), "{src}");
         }
-        assert_eq!(error(r"\p{L}", true).as_deref(), Some("invalid character property name {L}"));
-        assert_eq!(error(r"[\p{Alnum}\p{^M}]", true).as_deref(), Some("invalid character property name {M}"));
-        assert_eq!(error(r"\p{Upper}\p{Word}\p{ASCII}", true), None);
+        // Onigmo rejects the name, which this scanner does not know.
+        for src in [r"\p{Foo}[b-a]", r"[\p{Foo}-a]"] {
+            assert_eq!(check(src, false, false), Err(Unmodelled), "{src}");
+        }
+        // Too deep to recurse into.
+        for open in ["(", "["] {
+            assert_eq!(check(&open.repeat(100_000), false, false), Err(Unmodelled), "{open}");
+        }
+    }
+
+    #[test]
+    fn onigmo_messages_with_the_x_flag() {
+        let cases: &[(&str, Option<&str>)] = &[
+            ("a # )", None),
+            ("a # )\n)", Some("unmatched close parenthesis")),
+            ("a {3,2}", Some("upper is smaller than lower in repeat range")),
+            ("a # {3,2}\n", None),
+            ("[ # ]", None),
+            ("[ # )", Some("premature end of char-class")),
+            (r"a \# )", Some("unmatched close parenthesis")),
+            ("a | *", Some("target of repeat operator is not specified")),
+            ("a *", None),
+            ("(?#a", Some("invalid conditional pattern")),
+        ];
+        for (src, want) in cases {
+            assert_eq!(check(src, true, false), Ok(want.map(String::from)), "{src}");
+        }
+    }
+
+    #[test]
+    fn a_binary_regexp_has_only_the_posix_property_names() {
+        let message = |src| check(src, false, true).unwrap();
+        assert_eq!(message(r"\p{L}").as_deref(), Some("invalid character property name {L}"));
+        assert_eq!(message(r"[\p{Alnum}\p{^M}]").as_deref(), Some("invalid character property name {M}"));
+        assert_eq!(message(r"\p{Upper}\p{Word}\p{ASCII}"), None);
     }
 }

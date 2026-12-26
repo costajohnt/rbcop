@@ -1103,6 +1103,7 @@ fn parser_gem_errors(
             || k == "expression_not_writable_numbered"
             || (k == "parameter_numbered_reserved" && numbered.iter().any(|n| n.0 == e.location().start_offset()))
     };
+    let mut last_regexp = None;
     let mut semantic: Vec<_> = result
         .errors()
         .filter(|e| kept(e) && semantic_kind(e) && !fatal(e) && !numbered_kind(e) && e.location().start_offset() < cut)
@@ -1122,10 +1123,10 @@ fn parser_gem_errors(
                 return None;
             }
             if e.type_name() == "regexp_parse_error"
-                && let Some(t) = crate::legacy_syntax::invalid_regexp(e.message(), s, tokens, text)
+                && let Some(t) = crate::legacy_syntax::invalid_regexp(e.message(), s, tokens, text, &mut last_regexp)
             {
-                actions.push(t.1);
-                return Some(t);
+                actions.extend(t.as_ref().map(|t| t.1));
+                return t;
             }
             let kind = crate::syntax::parser_gem_kind(e.type_name());
             let t = crate::syntax::translate(kind, e.message(), s, end, text);

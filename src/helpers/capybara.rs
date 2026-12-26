@@ -669,10 +669,10 @@ pub fn regexp_from_string(value: &str) -> RegexpExpr {
     if ruby_prism::parse(literal.as_bytes()).errors().next().is_some() || helpers::regexp_parser::parse(source, false).is_none() {
         return RegexpExpr::Uncorrectable;
     }
-    match helpers::onigmo_compile::compiles(source) {
-        Some(true) => RegexpExpr::Literal(literal),
-        Some(false) => RegexpExpr::Uncorrectable,
-        None => RegexpExpr::Withheld,
+    match helpers::onigmo_compile::check(source, false, false) {
+        Ok(None) => RegexpExpr::Literal(literal),
+        Ok(Some(_)) => RegexpExpr::Uncorrectable,
+        Err(_) => RegexpExpr::Withheld,
     }
 }
 
