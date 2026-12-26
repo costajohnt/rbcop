@@ -132,6 +132,11 @@ impl<'a> RubyIndexer<'a> {
             );
         }
 
+        // rbcop patch: too deep for the stack, so the file adds nothing to the graph.
+        if super::too_deep(self.source, &result.node()) {
+            return;
+        }
+
         self.comments = self.parse_comments_into_groups(&result);
         self.visit(&result.node());
     }
