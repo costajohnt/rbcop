@@ -16,6 +16,113 @@
 #[derive(Debug, PartialEq)]
 pub struct Unmodelled;
 
+/// A regexp literal's source as the parser gem has it: without its line continuations.
+pub fn without_continuations(source: &str) -> String {
+    let mut out = String::with_capacity(source.len());
+    let mut chars = source.chars();
+    while let Some(c) = chars.next() {
+        match (c, if c == '\\' { chars.next() } else { None }) {
+            ('\\', Some('\n')) => {}
+            (c, next) => out.extend([Some(c), next].into_iter().flatten()),
+        }
+    }
+    out
+}
+
+/// `check` for a regexp literal with `flags` in the file `text`. Ruby decodes the byte escapes before
+/// Onigmo sees the pattern, so an invalid one is reported first.
+// ponytail: the escapes of an EUC-JP (`e`) or Windows-31J (`s`) regexp are not decoded.
+pub fn check_literal(source: &str, flags: &str, text: &str) -> Result<Option<String>, Unmodelled> {
+    let extended = flags.contains('x');
+    let binary = !flags.contains('u') && crate::source::binary_encoding(text);
+    if !binary
+        && !flags.contains(['n', 'e', 's'])
+        && let Some(message) = invalid_byte_escape(source.as_bytes(), extended)
+    {
+        return Ok(Some(message.into()));
+    }
+    check(source, extended, binary)
+}
+
+/// re.c's unescape_nonascii for a UTF-8 regexp: `\xC3\xA9` and `\303\251` are the bytes of one
+/// character, and must be a whole valid one.
+// ponytail: stops at `(?x)`, which changes what a comment is, and at `\c`, `\C-` and `\M-` escapes.
+fn invalid_byte_escape(b: &[u8], extended: bool) -> Option<&'static str> {
+    let at = |i: usize| b.get(i).copied();
+    // The byte of the escape at `i` and where the escape ends, or the error (None: not modelled).
+    let escaped = |i: usize| -> Result<(u8, usize), Option<&'static str>> {
+        let (from, max, radix) = match at(i + 1).ok_or(None)? {
+            b'x' => (i + 2, 2, 16),
+            b'0'..=b'7' => (i + 1, 3, 8),
+            b'\\' | b'n' | b't' | b'r' | b'f' | b'v' | b'a' | b'e' => return Ok((0, i + 2)),
+            b'c' | b'C' | b'M' => return Err(None),
+            // `\/` is a `/`.
+            b'/' => return Err(Some("too short escaped multibyte character")),
+            _ => return Err(Some("unexpected escape sequence")),
+        };
+        let digits = b[from..].iter().take(max).take_while(|c| (**c as char).is_digit(radix)).count();
+        let digits = std::str::from_utf8(&b[from..from + digits]).unwrap();
+        let value = u32::from_str_radix(digits, radix).map_err(|_| None)?;
+        Ok((value as u8, from + digits.len()))
+    };
+    let (mut i, mut classes) = (0, 0usize);
+    while let Some(c) = at(i) {
+        i += 1;
+        match c {
+            b'\\' if matches!(at(i), Some(b'x' | b'0'..=b'7')) => {
+                let (first, mut end) = match escaped(i - 1) {
+                    Ok(byte) => byte,
+                    Err(e) => return e,
+                };
+                // Below 0x80 it is a character of its own, or a backreference.
+                let mut bytes = vec![first];
+                while let Err(e) = std::str::from_utf8(&bytes) {
+                    if e.error_len().is_some() {
+                        return Some("invalid multibyte escape");
+                    }
+                    if at(end) != Some(b'\\') {
+                        return Some("too short escaped multibyte character");
+                    }
+                    let (byte, next) = match escaped(end) {
+                        Ok(byte) => byte,
+                        Err(e) => return e,
+                    };
+                    bytes.push(byte);
+                    end = next;
+                }
+                i = end;
+            }
+            b'\\' if matches!(at(i), Some(b'c' | b'C' | b'M')) => return None,
+            b'\\' => i += 1,
+            b'[' => classes += 1,
+            b']' => classes = classes.saturating_sub(1),
+            b'#' if extended && classes == 0 => {
+                while at(i).is_some_and(|c| c != b'\n') {
+                    i += 1;
+                }
+            }
+            b'(' if classes == 0 && b[i..].starts_with(b"?#") => {
+                let mut end = i;
+                while let Some(c) = at(end).filter(|c| *c != b')') {
+                    end += if c == b'\\' { 2 } else { 1 };
+                }
+                // One left open is no comment.
+                if end < b.len() {
+                    i = end;
+                }
+            }
+            b'(' if classes == 0 && at(i) == Some(b'?') => {
+                let options = b[i + 1..].iter().take_while(|c| c.is_ascii_lowercase() || **c == b'-');
+                if options.clone().any(|c| *c == b'x') {
+                    return None;
+                }
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
 /// Whether Onigmo compiles `source` (`extended`: the literal has the `x` flag): its error message
 /// (without the `: /source/` suffix), or None when it does. `binary`: see `Scan`.
 pub fn check(source: &str, extended: bool, binary: bool) -> Result<Option<String>, Unmodelled> {
@@ -828,6 +935,45 @@ mod tests {
         // Too deep to recurse into.
         for open in ["(", "["] {
             assert_eq!(check(&open.repeat(100_000), false, false), Err(Unmodelled), "{open}");
+        }
+    }
+
+    #[test]
+    fn line_continuations() {
+        assert_eq!(super::without_continuations("a\\\nb\\\\\nc\\"), "ab\\\\\nc\\");
+    }
+
+    /// Recorded with `Regexp.new` through RuboCop 1.93.0.
+    #[test]
+    fn invalid_byte_escapes() {
+        let (short, invalid) = (Some("too short escaped multibyte character"), Some("invalid multibyte escape"));
+        for (source, flags, expected) in [
+            (r"[\xdfz]+", "", short),
+            (r"\x9F", "", invalid),
+            (r"\xC3\xA9|\303\251|\xF0\x9F\x98\x80", "", None),
+            (r"\xff", "n", None),
+            (r"\xff", "u", invalid),
+            (r"\xC3\n", "", invalid),
+            (r"\xC3\\", "", invalid),
+            (r"\xC3", "", short),
+            (r"\xC3é", "", short),
+            (r"\377", "", invalid),
+            (r"(a)\1\0\x41", "", None),
+            (r"\xE2\x82\x41", "", invalid),
+            (r"\xE2\x82\/", "", short),
+            (r"\xE2\x82\d", "", Some("unexpected escape sequence")),
+            (r"\xED\xA0\x80", "", invalid),
+            (r"(?#\xC3)a", "", None),
+            (r"(?#\))\xff", "", invalid),
+            (r"(?#\xC3", "", short),
+            (r"a # \xC3", "x", None),
+            (r"a [#\xC3]", "x", short),
+            (r"\\xff", "", None),
+            (r"\p{Foo}\xff", "", invalid),
+            (r"(?i)\xff", "", invalid),
+        ] {
+            let message = super::check_literal(source, flags, "").unwrap_or(None);
+            assert_eq!(message.as_deref(), expected, "/{source}/{flags}");
         }
     }
 

@@ -699,9 +699,10 @@ fn regexp_error(
 ) -> Option<(usize, usize, String)> {
     let flags = text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
     let extended = flags.contains('x');
-    let source = text.get(content.start_offset()..content.end_offset())?.replace("\\\n", "");
+    let source =
+        crate::helpers::onigmo_compile::without_continuations(text.get(content.start_offset()..content.end_offset())?);
     let binary = !flags.contains('u') && crate::source::binary_encoding(text);
-    let msg = crate::helpers::onigmo_compile::check(&source, extended, binary).ok()??;
+    let msg = crate::helpers::onigmo_compile::check_literal(&source, flags, text).ok()??;
     let loc = node.location();
     let desc = regexp_desc(&source, binary);
     // The range ends at the closing delimiter, before the flags.
