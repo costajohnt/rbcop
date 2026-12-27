@@ -1,0 +1,3 @@
+def m
+  x = !
+end

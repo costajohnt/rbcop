@@ -668,6 +668,11 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
                 )
         })
     };
+    // `not` without its operand, located at the `not` or at what follows it: fails on the next token.
+    if kind == "not_expression" {
+        let skipped = |k| matches!(k, "KEYWORD_NOT" | "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT" | "EOF");
+        return tokens.iter().find(|t| t.start >= start && !skipped(t.kind)).map_or(eof, |t| t.start);
+    }
     // Most errors sit on the construct missing something; these sit on the token that failed.
     let at_failing_token = kind.contains("unexpected")
         || kind.contains("_term")
@@ -687,8 +692,11 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
         // Located at the `=`, `,`, ... (but `_after_operator` at the failing token); the parser
         // fails on what follows.
         "write_target_unexpected" => end,
+        // `[not]`, `foo(1, not)`: located at the token after the `not`.
+        "expect_lparen_after_not_other" => start,
         // A trailing `,` in parameters: `f_args` shifts it and fails on the `)` / `|` after it.
-        "parameter_wild_loose_comma" => tokens
+        // A unary operator without its operand: fails on the token after it.
+        "parameter_wild_loose_comma" | "unary_receiver" => tokens
             .iter()
             .find(|t| t.start >= end && !matches!(t.kind, "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT"))
             .map_or(end, |t| t.start),
