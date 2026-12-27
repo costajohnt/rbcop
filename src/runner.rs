@@ -1144,10 +1144,12 @@ fn parser_gem_errors(
         semantic.push(e);
     }
     actions.sort_unstable();
-    let diags = crate::legacy_syntax::diagnostics(&result.node(), tokens, text, target_ruby, seed, &actions, &circular);
-    // Where racc gave up (an empty message): the lexer never gets further.
+    let (diags, relexed) =
+        crate::legacy_syntax::diagnostics(&result.node(), tokens, text, target_ruby, seed, &actions, &circular);
+    // Where racc gave up (an empty message): the lexer never gets further. From `relexed` on it reads
+    // other tokens than these.
     let stopped = diags.iter().find(|d| d.2.is_empty()).map(|d| d.0);
-    let lexed = |o: &usize| stopped.is_none_or(|s| *o <= s);
+    let lexed = |o: &usize| stopped.is_none_or(|s| *o <= s) && *o < relexed;
     let (fatal_at, open_string) = (fatal_at.filter(lexed), open_string.filter(lexed));
     // A tolerated `<<''` (ended by the end of the file) counts only on a last line without a
     // newline, where the parser gem never starts the heredoc.

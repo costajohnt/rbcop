@@ -66,7 +66,7 @@ pub fn parse_clean<'t>(
     if crate::ast::deeper_than(&result.node(), crate::runner::MAX_AST_DEPTH) {
         return None;
     }
-    let diags = crate::legacy_syntax::diagnostics(&result.node(), &tokens, text, target, None, &[], &[]);
+    let diags = crate::legacy_syntax::diagnostics(&result.node(), &tokens, text, target, None, &[], &[]).0;
     diags.is_empty().then_some(result)
 }
 
