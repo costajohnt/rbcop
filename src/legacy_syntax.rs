@@ -574,13 +574,12 @@ pub fn invalid_regexp(
         return Some(None);
     }
     let close = tokens[i..].iter().find(|t| t.kind == "REGEXP_END")?;
-    let source = text.get(tokens[i].end..close.start)?.replace("\\\n", "");
+    let source = crate::helpers::onigmo_compile::without_continuations(text.get(tokens[i].end..close.start)?);
     let flags = text.get(close.start..close.end)?.get(1..)?;
     let extended = flags.contains('x');
-    let binary = !flags.contains('u') && crate::source::binary_encoding(text);
     // Prism's check knows less than `onigmo_compile`, whose error `regexp_compile_errors` reports;
     // its `empty char-class` is wrong when a later `]` closes the class (`[]a]`).
-    match crate::helpers::onigmo_compile::check(&source, extended, binary) {
+    match crate::helpers::onigmo_compile::check_literal(&source, flags, text) {
         Ok(Some(_)) => return Some(None),
         Ok(None) if message == "empty char-class" => return Some(None),
         _ => {}

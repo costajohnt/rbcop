@@ -404,13 +404,15 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - Static regexp literals Onigmo rejects (RuboCop compiles each with `Regexp.new` and reports
   Lint/Syntax): `helpers::onigmo_compile` covers group names and references, repeat ranges,
   character classes (unclosed or empty ones, ranges, POSIX bracket names), unbalanced parentheses,
-  `\k<+n>`, and look-behind bodies with quantifiers, backreferences, nested look-arounds or (under a
+  `\k<+n>`, byte escapes that are not whole UTF-8 characters (`/\x9F/`), and look-behind bodies with
+  quantifiers, backreferences, nested look-arounds or (under a
   negative look-behind) capture groups. Not modelled, so not reported: `(?x)`, incomplete `\x`, `\u`
   and `\p{` escapes, `\p{..}` names outside the common ones
   (`onigmo_compile::PROPERTY_NAMES`; an unknown name such as `\p{Foo}` stops the check, so a later
   error in the pattern is not reported either), `\x{..}`, `\c`/`\M-`/`\C-` escapes, multi-digit
   backrefs, relative calls `\g<+n>`, `\g<0>` (never ending recursion), invalid group-name
-  characters, alternation of different lengths inside a look-behind's groups (`(?<=(a|bc))`). A
+  characters, byte escapes in `/e` and `/s` regexps or after `(?x)`, non-ASCII or `\u` characters in
+  an `/n` regexp, alternation of different lengths inside a look-behind's groups (`(?<=(a|bc))`). A
   pattern with both a bad numbered backref and a bad look-behind reports the backref; Onigmo
   reports whichever comes first. Below 3.3 the error does not start racc's
   recovery when nothing else in the file fails, so `if /a{3,2}/ ... end` misses the parser gem's
