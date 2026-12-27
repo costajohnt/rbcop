@@ -1,6 +1,6 @@
 [package]
 name = "rbcop"
-version = "0.7.0"
+version = "0.8.0"
 description = "RuboCop reimplemented in Rust, aiming for byte-identical output"
 repository = "https://github.com/costajohnt/rbcop"
 readme = "README.md"
@@ -23,7 +23,7 @@ ruby-prism = { package = "rbcop-ruby-prism", version = "=1.9.0", path = "vendor/
 ruby-prism-sys = "1.9.0"
 # AllCops/UseProjectIndex (#295): RuboCop builds its project index with the rubydex gem;
 # vendor/rubydex is that gem's Rust core, so the index resolves exactly as RuboCop's does.
-rubydex = { package = "rbcop-rubydex", version = "=0.4.1", path = "vendor/rubydex" }
+rubydex = { package = "rbcop-rubydex", version = "=0.4.101", path = "vendor/rubydex" }
 # The result cache's build digest (src/cli/cache.rs); already built for rubydex.
 xxhash-rust = { version = "0.8.15", features = ["xxh3"] }
 
