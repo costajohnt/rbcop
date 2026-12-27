@@ -528,6 +528,12 @@ impl Server {
             if runs_code_when_loaded(&real) {
                 return Err(refuse_evaluated(file, &real));
             }
+            if bundle_file(&real) {
+                return Err(ToolFail::Rubo(format!(
+                    "{file} resolves to {}, a file Bundler evaluates; pass `path` without `source_code` to correct it; not written",
+                    ruby_path(&real)
+                )));
+            }
             if !self.ruby_target(&real) {
                 return Err(ToolFail::Rubo(format!(
                     "{file} resolves to {}, not an existing file rbcop would inspect as Ruby; not written",
@@ -721,11 +727,25 @@ impl Server {
 /// Deliberate difference: configuration the next tool call would evaluate rather than lint, so a
 /// client (possibly a model following text from the code it reads) cannot turn a write into code
 /// execution: YAML (`.rubocop*.yml` and anything one inherits from, its ERB rendered by `ruby`)
-/// and the `.rubocop` options file. Ruby files, Gemfile and gemspecs included, are linted and
-/// corrected as RuboCop corrects them.
+/// and the `.rubocop` options file. Ruby files are linted and corrected as RuboCop corrects them,
+/// except that a client's own source is not written over a `bundle_file`.
 fn runs_code_when_loaded(path: &Path) -> bool {
     let name = path.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
     name.ends_with(".yml") || name.ends_with(".yaml") || name == ".rubocop"
+}
+
+/// Deliberate difference: a file Bundler evaluates, which any `ruby` rbcop starts under
+/// `bundle exec` does: the bundle's own Gemfile whatever its name, or one named as a Gemfile
+/// (`Gemfile.local`, `rails.gemfile`), gems.rb or a gemspec.
+fn bundle_file(real: &Path) -> bool {
+    let name = real.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
+    name.starts_with("gemfile")
+        || name.ends_with(".gemfile")
+        || name == "gems.rb"
+        || name.ends_with(".gemspec")
+        || std::env::var_os("BUNDLE_GEMFILE")
+            .and_then(|g| file_id(Path::new(&g)))
+            .is_some_and(|id| file_id(real) == Some(id))
 }
 
 /// The file's first line without its line break ("" when unreadable or empty).

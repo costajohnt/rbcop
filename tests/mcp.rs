@@ -149,7 +149,7 @@ fn mcp_tools_refuse_version_control_metadata() {
 
 /// Deliberate difference: the tools never write configuration rbcop would evaluate (YAML, whose
 /// ERB `ruby` renders, and `.rubocop`), so a write cannot become code execution on the next call.
-/// Ruby files (Gemfile and gemspecs included, as RuboCop corrects them) are still written.
+/// Ruby files are still written.
 #[test]
 fn mcp_tools_refuse_to_write_evaluated_config() {
     let dir = std::env::temp_dir().join(format!("rbcop-mcp-config-{}", std::process::id()));
@@ -181,6 +181,43 @@ fn mcp_tools_refuse_to_write_evaluated_config() {
     assert!(!dir.join("pwned").exists() && !dir.join("spec/pwned").exists());
     assert!(!lines[paths.len()].contains("\"isError\":true"), "{}", lines[paths.len()]);
     assert_eq!(std::fs::read_to_string(dir.join("spec/a.rb")).unwrap(), "puts(1)\n");
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// Deliberate difference: a client's own source is never written over a file Bundler evaluates,
+/// which would run it in the next `ruby` started under `bundle exec`. Correcting the file that is
+/// there, by `path` alone, still writes it, and a dry run is still answered.
+#[test]
+fn mcp_inline_never_writes_a_bundler_file() {
+    let dir = std::env::temp_dir().join(format!("rbcop-mcp-bundler-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("gemfiles")).unwrap();
+    let dir = dir.canonicalize().unwrap();
+    // The last is a Gemfile only because BUNDLE_GEMFILE names it.
+    let paths = ["Gemfile", "gems.rb", "x.gemspec", "gemfiles/rails.gemfile", "gemfiles/bundle.rb"];
+    for p in paths {
+        std::fs::write(dir.join(p), "puts( 1)\n").unwrap();
+    }
+    let inline = |id: u32, p: &str, extra: &str| {
+        let args = format!(r#"{{"path":"{p}","source_code":"puts( 2)\n","safety":true{extra}}}"#);
+        tool_call(id, "autocorrection", &args)
+    };
+    let mut requests: Vec<String> = paths.iter().map(|p| inline(1, p, "")).collect();
+    requests.push(inline(2, "Gemfile", r#","dry_run":true"#));
+    requests.push(tool_call(3, "autocorrection", r#"{"path":"Gemfile","safety":true}"#));
+    let gemfile = dir.join("gemfiles/bundle.rb");
+    let lines = mcp(&dir, &[("BUNDLE_GEMFILE", gemfile.as_path())], &requests);
+    assert_eq!(lines.len(), requests.len(), "{lines:?}");
+    let (refused, rest) = lines.split_at(paths.len());
+    for line in refused {
+        assert!(line.contains("\"isError\":true") && line.contains("a file Bundler evaluates"), "{line}");
+    }
+    assert!(rest[0].contains("\"isError\":false") && rest[0].contains("puts(2)"), "{}", rest[0]);
+    assert!(rest[1].contains("\"isError\":false"), "{}", rest[1]);
+    assert_eq!(std::fs::read_to_string(dir.join("Gemfile")).unwrap(), "puts(1)\n");
+    for p in &paths[1..] {
+        assert_eq!(std::fs::read_to_string(dir.join(p)).unwrap(), "puts( 1)\n", "{p} was written");
+    }
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
@@ -251,7 +288,6 @@ fn mcp_inline_writes_only_existing_ruby_files() {
     let shebang = [("exe/tool", "#!/bin/sh\necho pwned\n"), ("exe/tool", plain), ("lib/b.rb", "#!/bin/sh\nputs( 2)\n")];
     let written = [
         ("lib/a.rb", plain),
-        ("Gemfile", plain),
         ("exe/tool", "#!/usr/bin/env ruby\nputs( 2)\n"),
         ("bin/console", "#!/usr/bin/env -S RUBYOPT=-w ruby\nputs( 2)\n"),
         ("bin/joined", "#!/usr/bin/env -Sruby\nputs( 2)\n"),
