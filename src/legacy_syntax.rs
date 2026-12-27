@@ -13,7 +13,8 @@
 //! shifted since the last one. Constructs popped this way leave their closers unmatched
 //! (`unexpected token kEND`, `$end`), and a popped def leaves the parser's in_def flag set (`class
 //! definition in method body`, `dynamic constant assignment`). Where the resumed parse fails next
-//! comes from re-parsing the rest of the file with Prism behind the open constructs' headers.
+//! comes from re-parsing the rest of the file with Prism behind the open constructs' headers; where
+//! that parse reads other tokens than the whole-file one, the simulation goes on over its tokens.
 //! ponytail: an approximation of the LALR automaton, not a port of its tables; the remaining
 //! differences are listed in docs/known-gaps.md.
 
@@ -24,6 +25,7 @@ use std::collections::{HashMap, HashSet};
 /// `seed`: where the source fails to parse even with Prism (see `failure_offset`); `actions`: end
 /// offsets of the semantic errors (reported by the caller), whose yyerror also starts recovery;
 /// `circular`: the reads of circular argument references, reported here unless recovery skips them.
+/// Also the offset from which `prism_tokens` are not what the parser gem's lexer reads.
 pub fn diagnostics(
     root: &Node,
     prism_tokens: &[Token],
@@ -32,7 +34,7 @@ pub fn diagnostics(
     seed: Option<usize>,
     actions: &[usize],
     circular: &[(usize, usize)],
-) -> Vec<(usize, usize, String)> {
+) -> (Vec<(usize, usize, String)>, usize) {
     let toks = convert(prism_tokens, text, target);
     let sorted = by_start(&toks);
     let mut w = Walk { target, text, toks: &sorted, ..Walk::default() };
@@ -59,7 +61,7 @@ pub fn diagnostics(
         }
     }
     if w.violations.is_empty() && seed.is_none() && circular.is_empty() && w.semantic.is_empty() && !w.dynamic_const {
-        return Vec::new();
+        return (Vec::new(), usize::MAX);
     }
     // The walk's builder errors, reported as they reduce: before the first grammar failure.
     let cut = w.violations.keys().copied().chain(seed).min().unwrap_or(usize::MAX);
@@ -67,9 +69,9 @@ pub fn diagnostics(
     let mut actions = actions.to_vec();
     actions.extend(semantic.iter().map(|s| s.1));
     actions.sort_unstable();
-    let mut out = simulate(&toks, &w, text, target, seed.unwrap_or(usize::MAX), &actions, circular);
+    let (mut out, relexed) = simulate(toks, &w, text, target, seed.unwrap_or(usize::MAX), &actions, circular);
     out.extend(semantic);
-    out
+    (out, relexed)
 }
 
 /// `text` with the whitespace-only lines between a receiver and a leading `.`/`&.` (of the
@@ -574,13 +576,12 @@ pub fn invalid_regexp(
         return Some(None);
     }
     let close = tokens[i..].iter().find(|t| t.kind == "REGEXP_END")?;
-    let source = text.get(tokens[i].end..close.start)?.replace("\\\n", "");
+    let source = crate::helpers::onigmo_compile::without_continuations(text.get(tokens[i].end..close.start)?);
     let flags = text.get(close.start..close.end)?.get(1..)?;
     let extended = flags.contains('x');
-    let binary = !flags.contains('u') && crate::source::binary_encoding(text);
     // Prism's check knows less than `onigmo_compile`, whose error `regexp_compile_errors` reports;
     // its `empty char-class` is wrong when a later `]` closes the class (`[]a]`).
-    match crate::helpers::onigmo_compile::check(&source, extended, binary) {
+    match crate::helpers::onigmo_compile::check_literal(&source, flags, text) {
         Ok(Some(_)) => return Some(None),
         Ok(None) if message == "empty char-class" => return Some(None),
         _ => {}
@@ -712,7 +713,10 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
 
 /// Where the parse that resumes at `from` (inside the constructs whose headers are `prefix`) fails
 /// first: the earliest Prism error or construct the target rejects, as an offset into `text`.
+/// `current`: the tokens the simulation has from `from` on; `Relexed` when that parse reads others.
+/// `frames`: where in `prefix` the open constructs start, and their openers in `text`.
 /// ponytail: one Prism parse of the rest of the file per resume point, capped by the caller.
+#[allow(clippy::too_many_arguments)]
 fn first_error_after(
     text: &str,
     prefix: &str,
@@ -720,7 +724,9 @@ fn first_error_after(
     target: f64,
     skip: impl Fn(usize) -> bool,
     blank: &[(usize, usize)],
-) -> (Option<usize>, Vec<usize>) {
+    current: &[Tok],
+    frames: &[(usize, usize)],
+) -> (Option<usize>, Vec<usize>, Option<Relexed>) {
     // Heredoc bodies whose opener is before `from` are text, not code: blanked (offsets kept).
     let mut rest = text[from..].to_string();
     for &(s, e) in blank {
@@ -735,7 +741,8 @@ fn first_error_after(
     let version = crate::config::target_ruby::prism_version(target);
     let (result, tokens) =
         ruby_prism::parse_with_version_and_tokens(src.as_bytes(), version, !crate::source::binary_encoding(text));
-    let sorted = by_start(&convert(&tokens, &src, target));
+    let toks = convert(&tokens, &src, target);
+    let sorted = by_start(&toks);
     let mut w = Walk { target, text: &src, toks: &sorted, ..Walk::default() };
     w.visit(&result.node());
     let p = prefix.len();
@@ -770,7 +777,46 @@ fn first_error_after(
         .filter(|&o| o > p && !skip(o - p + from))
         .min()
         .map(|o| o - p + from);
-    (first, returns)
+    // The same tokens up to the failure (names aside, which depend on what is open): the
+    // simulation keeps its own. A newline counts for nothing here.
+    let toks: Vec<Tok> = toks
+        .into_iter()
+        .filter(|t| t.start >= p)
+        .map(|t| Tok { start: t.start - p + from, end: t.end - p + from, ..t })
+        .collect();
+    let bounds = |toks: &[Tok]| -> Vec<(usize, usize)> {
+        let toks = toks.iter().filter(|t| !matches!(t.name, "tNL" | "tLABEL_NL" | "$end"));
+        let mut failed = false;
+        toks.take_while(|t| !std::mem::replace(&mut failed, first.is_some_and(|f| t.start >= f)))
+            .map(|t| (t.start, t.end))
+            .collect()
+    };
+    let (old, new) = (bounds(current), bounds(&toks));
+    // ponytail: a heredoc left open (`unterminated_heredoc`) is only read off the whole file.
+    let open_heredoc = result.errors().any(|e| e.type_name() == "heredoc_term");
+    if old == new || old.first() != new.first() || open_heredoc {
+        return (first, returns, None);
+    }
+    let shift = |o: usize| match o.checked_sub(p) {
+        // (An offset the walk leaves open.)
+        _ if o == usize::MAX => o,
+        Some(o) => o + from,
+        None => frames.iter().find(|f| f.0 == o).map_or(usize::MAX, |f| f.1),
+    };
+    let open_literal = unterminated_literal(result.errors().map(|e| e.type_name()), &tokens)
+        .filter(|o| o.0 >= p)
+        .map(|o| (shift(o.0), shift(o.1)));
+    (first, returns, Some(Relexed { from, toks, walk: w.shifted(shift), open_literal }))
+}
+
+/// What a resumed parse reads where it lexes the text differently from the parse before it.
+struct Relexed {
+    /// Where it resumed.
+    from: usize,
+    toks: Vec<Tok>,
+    walk: Walk<'static>,
+    /// `unterminated_literal`
+    open_literal: Option<(usize, usize)>,
 }
 
 /// A token as the parser gem's lexer for the target would produce it.
@@ -1546,7 +1592,7 @@ fn is_closer(name: &str) -> bool {
     matches!(name, "tRPAREN" | "tRBRACK" | "tRCURLY" | "tSTRING_DEND" | "kEND")
 }
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 struct Walk<'t> {
     target: f64,
     text: &'t str,
@@ -1599,6 +1645,52 @@ struct Walk<'t> {
 }
 
 impl Walk<'_> {
+    /// What the simulation reads of this walk, with its offsets moved by `at`.
+    fn shifted(&self, at: impl Fn(usize) -> usize) -> Walk<'static> {
+        let map = |m: &HashMap<usize, usize>| m.iter().map(|(&k, &v)| (at(k), at(v))).collect();
+        let set = |s: &HashSet<usize>| s.iter().map(|&o| at(o)).collect();
+        Walk {
+            violations: map(&self.violations),
+            body: map(&self.body),
+            endless: set(&self.endless),
+            owner: map(&self.owner),
+            forwarding: map(&self.forwarding),
+            const_writes: self.const_writes.iter().map(|(&k, v)| (at(k), (at(v.0), at(v.1)))).collect(),
+            endless_const_writes: map(&self.endless_const_writes),
+            do_block: set(&self.do_block),
+            brace_arg: set(&self.brace_arg),
+            term_headers: set(&self.term_headers),
+            cmd_args: map(&self.cmd_args),
+            heredocs: self.heredocs.iter().map(|h| (at(h.0), (at(h.1.0), at(h.1.1)))).collect(),
+            ..Walk::default()
+        }
+    }
+
+    /// Takes `new`'s constructs from offset `from` on.
+    fn replace_from(&mut self, from: usize, new: Walk) {
+        fn map<V>(old: &mut HashMap<usize, V>, new: HashMap<usize, V>, from: usize) {
+            old.retain(|&k, _| k < from);
+            old.extend(new.into_iter().filter(|e| e.0 >= from && e.0 != usize::MAX));
+        }
+        fn set(old: &mut HashSet<usize>, new: HashSet<usize>, from: usize) {
+            old.retain(|&k| k < from);
+            old.extend(new.into_iter().filter(|&k| k >= from && k != usize::MAX));
+        }
+        map(&mut self.violations, new.violations, from);
+        map(&mut self.body, new.body, from);
+        set(&mut self.endless, new.endless, from);
+        map(&mut self.owner, new.owner, from);
+        map(&mut self.forwarding, new.forwarding, from);
+        map(&mut self.const_writes, new.const_writes, from);
+        map(&mut self.endless_const_writes, new.endless_const_writes, from);
+        set(&mut self.do_block, new.do_block, from);
+        set(&mut self.brace_arg, new.brace_arg, from);
+        set(&mut self.term_headers, new.term_headers, from);
+        map(&mut self.cmd_args, new.cmd_args, from);
+        self.heredocs.retain(|h| h.0 < from);
+        self.heredocs.extend(new.heredocs.into_iter().filter(|h| h.0 >= from && h.0 != usize::MAX));
+    }
+
     /// The first token after the one ending at `end`, skipping newlines (ignored after an operator by
     /// the older lexers).
     /// Below 3.3 a `block_command` is no call argument: as the only argument in `(...)` or `[...]`
@@ -2650,16 +2742,17 @@ fn gave_up(offset: usize) -> (usize, usize, String) {
     (offset, offset, String::new())
 }
 
-/// Runs racc's error recovery over the token stream (see the module doc).
+/// Runs racc's error recovery over the token stream (see the module doc). Returns the diagnostics
+/// and where the first resumed parse that lexes the text differently from `toks` begins.
 fn simulate(
-    toks: &[Tok],
+    mut toks: Vec<Tok>,
     w: &Walk,
     text: &str,
     target: f64,
     seed: usize,
     actions: &[usize],
     circular: &[(usize, usize)],
-) -> Vec<(usize, usize, String)> {
+) -> (Vec<(usize, usize, String)>, usize) {
     const MAX_REPARSES: usize = 256;
     let mut out = Vec::new();
     // A circular argument reference's yyerror leaves the parser's current argument set: later
@@ -2678,51 +2771,68 @@ fn simulate(
     // `return`s the current resumed parse finds directly in a class body.
     let mut bad_returns: Vec<usize> = Vec::new();
     let mut reparses = 0;
-    let mut first_failure = |stack: &[Frame], from: usize| {
+    let mut w = w.shifted(|o| o);
+    let mut relexed = usize::MAX;
+    // Where the parser gem's lexer finds a literal left open, in tokens from a resumed parse.
+    let mut open_literal: Option<(usize, usize)> = None;
+    // In an interpolation the lexer goes on inside the string, which a resumed parse knows only when
+    // the parser still has it open: then the whole file's tokens are the closer ones.
+    let interpolated = |read: &[Tok]| {
+        let count = |name| read.iter().filter(|t| t.name == name).count();
+        count("tSTRING_DBEG") > count("tSTRING_DEND")
+    };
+    let mut first_failure = |stack: &[Frame], w: &Walk, current: &[Tok]| {
+        let from = current[0].start;
         reparses += 1;
         if reparses > MAX_REPARSES {
-            return (usize::MAX, Vec::new());
+            return (usize::MAX, Vec::new(), None);
         }
         // Each open construct's header, made to parse on its own.
-        let prefix: String = stack[1..]
-            .iter()
-            .map(|f| {
-                let header = match (f.body, f.name) {
-                    (Some(b), _) => text.get(f.key..b).unwrap_or(""),
-                    // Brackets left open around a construct recovery stays in (`foo(bar do`).
-                    (None, "tLPAREN2" | "tLPAREN_ARG") => "_(",
-                    (None, "tLBRACK2") => "_[",
-                    (None, "tLBRACK") => "[",
-                    (None, "tLBRACE") => "{_:",
-                    _ => "",
-                };
-                let lead = match f.name {
-                    "kDO" | "tLCURLY" => "_ ",
-                    "tLAMBEG" | "kDO_LAMBDA" => "-> ",
-                    "tSTRING_DBEG" => "\"",
-                    _ => "",
-                };
-                format!("{lead}{header}\n")
-            })
-            .collect();
+        let mut prefix = String::new();
+        let mut frames = Vec::new();
+        for f in &stack[1..] {
+            let header = match (f.body, f.name) {
+                (Some(b), _) => text.get(f.key..b).unwrap_or(""),
+                // Brackets left open around a construct recovery stays in (`foo(bar do`).
+                (None, "tLPAREN2" | "tLPAREN_ARG") => "_(",
+                (None, "tLBRACK2") => "_[",
+                (None, "tLBRACK") => "[",
+                (None, "tLBRACE") => "{_:",
+                _ => "",
+            };
+            let lead = match f.name {
+                "kDO" | "tLCURLY" => "_ ",
+                "tLAMBEG" | "kDO_LAMBDA" => "-> ",
+                "tSTRING_DBEG" => "\"",
+                _ => "",
+            };
+            frames.push((prefix.len() + lead.len(), f.key));
+            prefix.push_str(&format!("{lead}{header}\n"));
+        }
         // Clause keywords of popped constructs are judged by the simulation.
         let blank: Vec<(usize, usize)> =
             w.heredocs.iter().filter(|h| h.0 < from && h.1.0 >= from).map(|h| h.1).collect();
-        let (first, returns) = first_error_after(text, &prefix, from, target, |o| w.owner.contains_key(&o), &blank);
-        (first.unwrap_or(usize::MAX), returns)
+        let skip = |o| w.owner.contains_key(&o);
+        let (first, returns, relexed) = first_error_after(text, &prefix, from, target, skip, &blank, current, &frames);
+        (first.unwrap_or(usize::MAX), returns, relexed)
     };
     // A failure offset fails at the first token at or after it in source order, reached in lexer
     // order (a heredoc's body is lexed before the rest of its opening line).
-    let mut by_offset: Vec<(usize, usize)> = toks.iter().enumerate().map(|(i, t)| (t.start, i)).collect();
-    by_offset.sort_unstable();
-    let fail_index = |at: usize| by_offset.get(by_offset.partition_point(|&(s, _)| s < at)).map_or(usize::MAX, |p| p.1);
+    let index = |toks: &[Tok]| {
+        let mut by_offset: Vec<(usize, usize)> = toks.iter().enumerate().map(|(i, t)| (t.start, i)).collect();
+        by_offset.sort_unstable();
+        by_offset
+    };
+    let mut by_offset = index(&toks);
+    let fail_index = |by_offset: &[(usize, usize)], at: usize| {
+        by_offset.get(by_offset.partition_point(|&(s, _)| s < at)).map_or(usize::MAX, |p| p.1)
+    };
     // A semantic action's yyerror (racc's C core) cuts the reduced rule's states but searches for
     // an `error` shift from the stale current state, so it first pops one more: the state the
     // construct starting at `key` was parsed in. When that is the first state of the enclosing
     // body, the enclosing construct is lost too.
-    let at_body_start = |stack: &[Frame], key: usize| {
+    let at_body_start = |toks: &[Tok], i: usize, w: &Walk, stack: &[Frame]| {
         let top = stack.last().unwrap();
-        let i = fail_index(key);
         stack.len() > 1
             && i > 0
             && i != usize::MAX
@@ -2772,7 +2882,17 @@ fn simulate(
     // Constructs whose `rescue` recovery discarded, and those with a useless `else` (2.6+).
     let mut lost_rescue: HashSet<usize> = HashSet::new();
     let mut useless_else: HashSet<usize> = HashSet::new();
-    for (i, t) in toks.iter().enumerate() {
+    let mut next = 0;
+    while let Some(&t) = toks.get(next) {
+        let i = next;
+        next += 1;
+        if let Some((outer, inner)) = open_literal
+            && t.start >= outer
+        {
+            out.push((inner, inner + 1, "unterminated string meets end of file".to_string()));
+            out.push(gave_up(inner));
+            break;
+        }
         if t.name == "tLABEL_NL" && !in_kwarg {
             continue;
         }
@@ -2810,7 +2930,17 @@ fn simulate(
             discarding = false;
             resumed = true;
             resume = t.start;
-            (fails_at, bad_returns) = first_failure(&stack, resume);
+            let resumed_parse = first_failure(&stack, &w, &toks[i..]);
+            (fails_at, bad_returns) = (resumed_parse.0, resumed_parse.1);
+            if let Some(new) = resumed_parse.2.filter(|_| !interpolated(&toks[..i])) {
+                // (The token it resumes at is the one already read.)
+                toks.truncate(i + 1);
+                toks.extend_from_slice(&new.toks[1..]);
+                by_offset = index(&toks);
+                w.replace_from(new.from, new.walk);
+                open_literal = new.open_literal;
+                relexed = relexed.min(new.from);
+            }
             (stmt_depth, mlhs_ok, mlhs_comma) = (stack.len(), true, None);
             item.clear();
         }
@@ -2866,7 +2996,7 @@ fn simulate(
             }
         }
         let error = (!resumed && w.violations.get(&t.start).is_some_and(|&ctx| ctx >= resume))
-            || i >= fail_index(fails_at)
+            || i >= fail_index(&by_offset, fails_at)
             || (is_closer(t.name) && t.name != top.closer)
             || (misplaced && !clause_fits)
             || w.forwarding.get(&t.start).is_some_and(|kw| !stack.iter().any(|f| f.key == *kw))
@@ -2955,7 +3085,17 @@ fn simulate(
                 continue;
             }
             resume = t.start;
-            (fails_at, bad_returns) = first_failure(&stack, resume);
+            let resumed_parse = first_failure(&stack, &w, &toks[i..]);
+            (fails_at, bad_returns) = (resumed_parse.0, resumed_parse.1);
+            if let Some(new) = resumed_parse.2.filter(|_| !interpolated(&toks[..i])) {
+                // (The token it resumes at is the one already read.)
+                toks.truncate(i + 1);
+                toks.extend_from_slice(&new.toks[1..]);
+                by_offset = index(&toks);
+                w.replace_from(new.from, new.walk);
+                open_literal = new.open_literal;
+                relexed = relexed.min(new.from);
+            }
             (stmt_depth, mlhs_ok, mlhs_comma) = (stack.len(), true, None);
             item.clear();
         }
@@ -2966,7 +3106,7 @@ fn simulate(
             }
             item.clear();
         } else if stack.len() == stmt_depth || (is_closer(t.name) && stack.len() == stmt_depth + 1) {
-            item.push(*t);
+            item.push(t);
         }
         // Assigning a constant while the parser believes it is in a def (see in_def): the
         // builder's error, then recovery from the `=`.
@@ -2977,7 +3117,7 @@ fn simulate(
             while stack.len() > 1 && stack.last().unwrap().body.is_none_or(|b| t.start < b) {
                 stack.pop();
             }
-            if at_body_start(&stack, s) {
+            if at_body_start(&toks, fail_index(&by_offset, s), &w, &stack) {
                 stack.pop();
             }
             regions.retain(|r| r.1 < stack.len());
@@ -3023,7 +3163,7 @@ fn simulate(
                             out.push(gave_up(t.start));
                             break;
                         }
-                        if at_body_start(&stack, f.key) {
+                        if at_body_start(&toks, fail_index(&by_offset, f.key), &w, &stack) {
                             stack.pop();
                         }
                         regions.retain(|r| r.1 < stack.len());
@@ -3060,5 +3200,5 @@ fn simulate(
             item.clear();
         }
     }
-    out
+    (out, relexed)
 }

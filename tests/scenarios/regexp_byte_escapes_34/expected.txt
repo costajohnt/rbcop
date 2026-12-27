@@ -1,0 +1,15 @@
+Gemfile:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+binary.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+regexps.rb:10:5: F: Lint/Syntax: too short escaped multibyte character: /a [#\xC3]/x (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:11:5: F: Lint/Syntax: too short escaped multibyte character: /\xC3é/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:13:5: F: Lint/Syntax: invalid multibyte escape: /\p{Foo}\xff/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:14:5: F: Lint/Syntax: invalid multibyte escape: /\xff[b-a]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:15:5: F: Lint/Syntax: unexpected escape sequence: /\xE2\x82\d/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:16:5: F: Lint/Syntax: invalid multibyte escape: /\xC3\xA9\\ \x9F/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:18:5: F: Lint/Syntax: too short escaped multibyte character: /(?#\xC3/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:1:5: F: Lint/Syntax: too short escaped multibyte character: /[\xdfz]+/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:2:5: F: Lint/Syntax: invalid multibyte escape: /\x9F/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:5:5: F: Lint/Syntax: invalid multibyte escape: /\xC3\n/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:6:5: F: Lint/Syntax: too short escaped multibyte character: /\xE2\x82\// (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexps.rb:7:5: F: Lint/Syntax: invalid multibyte escape: /\377(a)\1/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+windows_1252.rb:3:5: F: Lint/Syntax: too short escaped multibyte character: /[\xdfz]+/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
