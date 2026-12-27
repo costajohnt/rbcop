@@ -625,6 +625,17 @@ pub fn unterminated_literal<'a>(mut kinds: impl Iterator<Item = &'a str>, tokens
     Some((*open.first()?, *open.last()?))
 }
 
+/// `@`, `@@` or `$` without a name: the lexer's fatal "unexpected `@'" ends the parse there.
+pub fn bare_variable(kind: &str, start: usize, text: &str) -> bool {
+    // Bytes: Prism can place an error inside a multibyte character (#250).
+    let after = text.as_bytes()[start..].iter().find(|b| !matches!(b, b'@' | b'$'));
+    match kind.trim_end_matches("_3_3") {
+        "incomplete_variable_instance" | "incomplete_variable_class" => !after.is_some_and(|c| c.is_ascii_digit()),
+        "invalid_variable_global" | "instance_variable_bare" | "class_variable_bare" | "global_variable_bare" => true,
+        _ => false,
+    }
+}
+
 /// Prism's `class_name`/`module_name` when the parser gem fails the grammar instead of reporting
 /// it from the builder: Some(offset of the failing token). The gem's `cpath` reaches the builder's
 /// "must be a constant literal" check only for a `tIDENTIFIER` cname (`class foo`, `Foo::bar`,
@@ -812,9 +823,20 @@ fn first_error_after(
         None => frames.iter().find(|f| f.0 == o).map_or(usize::MAX, |f| f.1),
     };
     let open_literal = unterminated_literal(result.errors().map(|e| e.type_name()), &tokens)
-        .filter(|o| o.0 >= p)
-        .map(|o| (shift(o.0), shift(o.1)));
-    (first, returns, Some(Relexed { from, toks, walk: w.shifted(shift), open_literal }))
+        .map(|(outer, inner)| (inner, outer, "unterminated string meets end of file".to_string()));
+    let bare = result
+        .errors()
+        .map(|e| (e.type_name(), e.location().start_offset()))
+        .filter(|&(k, o)| o >= p && bare_variable(k, o, &src))
+        .map(|(_, o)| (o, o, format!("unexpected `{}'", src.get(o..o + 1).unwrap_or(""))))
+        .min();
+    let lexer_error = open_literal
+        .filter(|o| o.1 >= p)
+        .into_iter()
+        .chain(bare)
+        .min_by_key(|e| e.0)
+        .map(|(at, outer, msg)| (shift(at), shift(outer), msg));
+    (first, returns, Some(Relexed { from, toks, walk: w.shifted(shift), lexer_error }))
 }
 
 /// What a resumed parse reads where it lexes the text differently from the parse before it.
@@ -823,8 +845,9 @@ struct Relexed {
     from: usize,
     toks: Vec<Tok>,
     walk: Walk<'static>,
-    /// `unterminated_literal`
-    open_literal: Option<(usize, usize)>,
+    /// Where the parser gem's lexer stops (`unterminated_literal`, `bare_variable`): the offset, the
+    /// one from which other errors are dropped, and the message.
+    lexer_error: Option<(usize, usize, String)>,
 }
 
 /// A token as the parser gem's lexer for the target would produce it.
@@ -2781,8 +2804,8 @@ fn simulate(
     let mut reparses = 0;
     let mut w = w.shifted(|o| o);
     let mut relexed = usize::MAX;
-    // Where the parser gem's lexer finds a literal left open, in tokens from a resumed parse.
-    let mut open_literal: Option<(usize, usize)> = None;
+    // Where the parser gem's lexer stops, in tokens from a resumed parse.
+    let mut lexer_error: Option<(usize, usize, String)> = None;
     // In an interpolation the lexer goes on inside the string, which a resumed parse knows only when
     // the parser still has it open: then the whole file's tokens are the closer ones.
     let interpolated = |read: &[Tok]| {
@@ -2894,11 +2917,10 @@ fn simulate(
     while let Some(&t) = toks.get(next) {
         let i = next;
         next += 1;
-        if let Some((outer, inner)) = open_literal
-            && t.start >= outer
-        {
-            out.push((inner, inner + 1, "unterminated string meets end of file".to_string()));
-            out.push(gave_up(inner));
+        if let Some((at, outer, msg)) = lexer_error.take_if(|e| t.start >= e.1) {
+            out.retain(|d: &(usize, usize, String)| d.0 < outer);
+            out.push((at, at + 1, msg));
+            out.push(gave_up(at));
             break;
         }
         if t.name == "tLABEL_NL" && !in_kwarg {
@@ -2946,7 +2968,7 @@ fn simulate(
                 toks.extend_from_slice(&new.toks[1..]);
                 by_offset = index(&toks);
                 w.replace_from(new.from, new.walk);
-                open_literal = new.open_literal;
+                lexer_error = new.lexer_error;
                 relexed = relexed.min(new.from);
             }
             (stmt_depth, mlhs_ok, mlhs_comma) = (stack.len(), true, None);
@@ -3101,7 +3123,7 @@ fn simulate(
                 toks.extend_from_slice(&new.toks[1..]);
                 by_offset = index(&toks);
                 w.replace_from(new.from, new.walk);
-                open_literal = new.open_literal;
+                lexer_error = new.lexer_error;
                 relexed = relexed.min(new.from);
             }
             (stmt_depth, mlhs_ok, mlhs_comma) = (stack.len(), true, None);
