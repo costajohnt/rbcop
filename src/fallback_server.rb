@@ -51,7 +51,11 @@ module RbcopServer
       super if defined?(super)
     end
   end
-  RubyVM::InstructionSequence.singleton_class.prepend(LoadGuard)
+  LOADERS = RubyVM::InstructionSequence.singleton_class
+  LOADERS.prepend(LoadGuard)
+  # bootsnap, which a project's cop may load, prepends a load_iseq that need not call this one: the
+  # guard goes back in front.
+  LOADERS.singleton_class.prepend(Module.new { def prepend(*) = super.tap { super(LoadGuard.dup) } })
 
   def self.reply(hash)
     REPLIES.write(MARK, JSON.generate(hash), "\n")

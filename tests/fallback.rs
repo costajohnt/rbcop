@@ -2185,7 +2185,11 @@ fn mcp_does_not_run_what_a_client_wrote() {
     let dir = project("mcp-written");
     fs::create_dir_all(dir.join("sub")).unwrap();
     fs::write(dir.join("sub/.rubocop.yml"), "inherit_from: ../.rubocop.yml\nrequire:\n  - ./late.rb\n").unwrap();
-    fs::write(dir.join("sub/late.rb"), "require_relative 'helper'\n").unwrap();
+    // As bootsnap does: a loader in front of any other, which does not call the next one.
+    let loader = "RubyVM::InstructionSequence.singleton_class.prepend(Module.new do
+  def load_iseq(path) = RubyVM::InstructionSequence.compile_file(path)
+end)\n";
+    fs::write(dir.join("sub/late.rb"), format!("{loader}require_relative 'helper'\n")).unwrap();
     fs::write(dir.join("sub/helper.rb"), "File.write('ran', '')\n").unwrap();
     fs::write(dir.join("sub/x.rb"), "foo( 1)\n").unwrap();
     let inspect = ("inspection", r#"{"path":"sub/x.rb"}"#);
