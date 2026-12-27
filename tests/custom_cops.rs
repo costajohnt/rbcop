@@ -182,6 +182,7 @@ fn a_half_ported_gem_runs_on_both_sides() {
         .output()
         .is_ok_and(|o| o.stdout == format!("{}\n", rbcop::config::RUBOCOP_VERSION).as_bytes())
     {
+        assert!(std::env::var_os("RBCOP_REQUIRE_RUBOCOP").is_none(), "RuboCop does not run");
         eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }

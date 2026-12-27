@@ -20,7 +20,7 @@ impl Cop for TrailingWhitespace {
     fn on_file(&self, cx: &mut Cx) {
         let allow_in_heredoc = cx.cfg.bool("AllowInHeredoc").unwrap_or(false);
         for (i, line) in cx.src.lines.iter().enumerate() {
-            let trimmed = line.trim_end_matches(is_blank);
+            let trimmed = line.trim_end_matches(|c: char| is_blank(c) && (!cx.src.binary || c.is_ascii()));
             if trimmed.len() == line.len() {
                 continue;
             }

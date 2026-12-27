@@ -11,6 +11,7 @@ One line per script; each header documents its arguments. Gates take RuboCop fro
 - `check-autocorrect.sh`, `check-autocorrect-all.sh`: `-A` rewrites against RuboCop's, per cop and all cops together.
 - `check-variants.sh`: non-default cop options against live RuboCop, on generated constructs.
 - `check-cache.sh`: result cache parity (cold, warm, warm after edits; ci.sh runs it on mastodon).
+- `check-scaling.sh`: time on a 16,000-line file against a 4,000-line one; run by hand on an idle host.
 - `check-generated.sh`: reruns every generator below (and the vendored gem configs) and fails on a stale file.
 - `compare.sh`: diff rbcop against live RuboCop on one directory.
 - `missing-correctors.sh`: cops marked correctable that never add a fix.
@@ -46,6 +47,7 @@ One line per script; each header documents its arguments. Gates take RuboCop fro
 ## Differential fuzzing (`fuzz/`)
 - `fuzz/round.sh`: one round (mutate, then compare); `fuzz/mutate.rb`: variant generator; `fuzz/run.rb`: compare on variants.
 - `fuzz/config.rb`, `fuzz/matrix.rb`: the option variants and constructs `check-variants.sh` runs.
+- `fuzz/broken.rb`: whether a safe `-a` breaks nested expressions RuboCop corrects properly.
 - `fuzz/ac.rb`, `fuzz/acdiff.sh`: `-A` comparison on variants or one file; `fuzz/cmp1.sh`: compare on single files.
 - `fuzz/minimize.rb`: shrink a disagreeing variant; `fuzz/show.rb`: inspect variants.
 

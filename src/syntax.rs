@@ -666,7 +666,6 @@ fn numbered_walk(
 /// Builders::Default#static_regexp: every regexp literal without interpolation is compiled with
 /// `Regexp.new`, and Onigmo's error (`helpers::onigmo_compile`) is reported on the literal as
 /// `<message>: /source/` (source with line continuations removed). (start, end, message) of each.
-// ponytail: `/x` literals are skipped (free-spacing mode is not modelled).
 pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str) -> Vec<(usize, usize, String)> {
     use ruby_prism::Visit;
     struct Walk<'t> {
@@ -699,33 +698,87 @@ fn regexp_error(
     text: &str,
 ) -> Option<(usize, usize, String)> {
     let flags = text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
-    if flags.contains('x') {
-        return None;
-    }
+    let extended = flags.contains('x');
     let source = text.get(content.start_offset()..content.end_offset())?.replace("\\\n", "");
-    let msg = crate::helpers::onigmo_compile::error(&source)?;
+    let binary = !flags.contains('u') && crate::source::binary_encoding(text);
+    let msg = crate::helpers::onigmo_compile::check(&source, extended, binary).ok()??;
     let loc = node.location();
-    Some((loc.start_offset(), loc.end_offset(), format!("{msg}: /{source}/")))
+    let desc = regexp_desc(&source, binary);
+    // The range ends at the closing delimiter, before the flags.
+    Some((
+        loc.start_offset(),
+        closing.start_offset() + 1,
+        format!("{msg}: /{desc}/{}", if extended { "x" } else { "" }),
+    ))
 }
 
-/// Offsets of the `return`s directly in a singleton class body (`class << self; return; end`),
-/// when Prism reports any `return_invalid` (else empty, no walk). Prism reports them; the parser
-/// gem's check (targets below 3.3) only covers class and module bodies (#640). A tree deeper than
+/// The pattern as Ruby's RegexpError message shows it (rb_reg_expr_str), in a UTF-8 locale: as
+/// written, or when it has a `/`, a control character or (binary) a non-ASCII byte, with
+/// `/` escaped, and non-ASCII and control characters as `\u` or, in a binary regexp, `\x` escapes.
+fn regexp_desc(source: &str, binary: bool) -> String {
+    if !source.contains(|c: char| c == '/' || c.is_ascii_control() || (binary && !c.is_ascii())) {
+        return source.to_string();
+    }
+    let mut out = String::new();
+    let escape = |out: &mut String, c: char| {
+        if binary || c.is_ascii() {
+            c.encode_utf8(&mut [0; 4]).bytes().for_each(|b| out.push_str(&format!("\\x{b:02X}")));
+        } else if u32::from(c) <= 0xffff {
+            out.push_str(&format!("\\u{:04X}", u32::from(c)));
+        } else {
+            out.push_str(&format!("\\u{{{:X}}}", u32::from(c)));
+        }
+    };
+    let mut chars = source.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '\\' => match chars.next_if(char::is_ascii) {
+                Some(next) => out.extend(['\\', next]),
+                None if chars.peek().is_none() => out.push('\\'),
+                // `\é` is `é`
+                None => {}
+            },
+            '/' => out.push_str("\\/"),
+            ' '..='~' | '\t'..='\r' => out.push(c),
+            _ => escape(&mut out, c),
+        }
+    }
+    out
+}
+
+/// Offsets of the code Prism reports an error on and the parser gem accepts below 3.3, when Prism
+/// reports any such error (else empty, no walk): a `return` directly in a singleton class body
+/// (`class << self; return; end`; the parser gem's check only covers class and module bodies,
+/// #640), and an anonymous argument (`*`, `**`, `&`) anywhere in a block or lambda, which the
+/// parser gem does not check against the parameters around it. A tree deeper than
 /// `runner::MAX_AST_DEPTH` gives none (the walk stops there; the runner skips such a file anyway).
-pub fn sclass_returns(result: &ruby_prism::ParseResult) -> Vec<usize> {
+pub fn accepted_offsets(result: &ruby_prism::ParseResult) -> Vec<usize> {
     use ruby_prism::Visit;
+    #[derive(PartialEq)]
+    enum Scope {
+        /// A def, class or module.
+        Closed,
+        SingletonClass,
+        /// A block or lambda.
+        Block,
+    }
     struct Walk {
-        /// Innermost class-like/def scopes: true for a singleton class.
-        scopes: Vec<bool>,
+        /// Innermost last.
+        scopes: Vec<Scope>,
         depth: usize,
         found: Vec<usize>,
     }
     struct TooDeep;
     impl Walk {
-        fn scoped(&mut self, sclass: bool, f: impl FnOnce(&mut Self)) {
-            self.scopes.push(sclass);
+        fn scoped(&mut self, scope: Scope, f: impl FnOnce(&mut Self)) {
+            self.scopes.push(scope);
             f(self);
             self.scopes.pop();
+        }
+        fn anonymous(&mut self, node: ruby_prism::Location) {
+            if self.scopes.last() == Some(&Scope::Block) {
+                self.found.push(node.start_offset());
+            }
         }
     }
     impl<'pr> Visit<'pr> for Walk {
@@ -740,25 +793,46 @@ pub fn sclass_returns(result: &ruby_prism::ParseResult) -> Vec<usize> {
             self.depth -= 1;
         }
         fn visit_def_node(&mut self, n: &ruby_prism::DefNode<'pr>) {
-            self.scoped(false, |w| ruby_prism::visit_def_node(w, n));
+            self.scoped(Scope::Closed, |w| ruby_prism::visit_def_node(w, n));
         }
         fn visit_class_node(&mut self, n: &ruby_prism::ClassNode<'pr>) {
-            self.scoped(false, |w| ruby_prism::visit_class_node(w, n));
+            self.scoped(Scope::Closed, |w| ruby_prism::visit_class_node(w, n));
         }
         fn visit_module_node(&mut self, n: &ruby_prism::ModuleNode<'pr>) {
-            self.scoped(false, |w| ruby_prism::visit_module_node(w, n));
+            self.scoped(Scope::Closed, |w| ruby_prism::visit_module_node(w, n));
         }
         fn visit_singleton_class_node(&mut self, n: &ruby_prism::SingletonClassNode<'pr>) {
-            self.scoped(true, |w| ruby_prism::visit_singleton_class_node(w, n));
+            self.scoped(Scope::SingletonClass, |w| ruby_prism::visit_singleton_class_node(w, n));
+        }
+        fn visit_block_node(&mut self, n: &ruby_prism::BlockNode<'pr>) {
+            self.scoped(Scope::Block, |w| ruby_prism::visit_block_node(w, n));
+        }
+        fn visit_lambda_node(&mut self, n: &ruby_prism::LambdaNode<'pr>) {
+            self.scoped(Scope::Block, |w| ruby_prism::visit_lambda_node(w, n));
         }
         fn visit_return_node(&mut self, n: &ruby_prism::ReturnNode<'pr>) {
-            if self.scopes.last() == Some(&true) {
+            if self.scopes.last() == Some(&Scope::SingletonClass) {
                 self.found.push(n.location().start_offset());
             }
             ruby_prism::visit_return_node(self, n);
         }
+        fn visit_splat_node(&mut self, n: &ruby_prism::SplatNode<'pr>) {
+            self.anonymous(n.location());
+            ruby_prism::visit_splat_node(self, n);
+        }
+        fn visit_assoc_splat_node(&mut self, n: &ruby_prism::AssocSplatNode<'pr>) {
+            self.anonymous(n.location());
+            ruby_prism::visit_assoc_splat_node(self, n);
+        }
+        fn visit_block_argument_node(&mut self, n: &ruby_prism::BlockArgumentNode<'pr>) {
+            self.anonymous(n.location());
+            ruby_prism::visit_block_argument_node(self, n);
+        }
     }
-    if !result.errors().any(|e| e.type_name() == "return_invalid") {
+    if !result
+        .errors()
+        .any(|e| e.type_name() == "return_invalid" || e.type_name().starts_with("argument_no_forwarding_"))
+    {
         return Vec::new();
     }
     let mut w = Walk { scopes: Vec::new(), depth: 0, found: Vec::new() };
@@ -771,6 +845,21 @@ pub fn sclass_returns(result: &ruby_prism::ParseResult) -> Vec<usize> {
 
 #[cfg(test)]
 mod tests {
+    // From Ruby 4.0.6 `Regexp.new` with LC_ALL=C.UTF-8.
+    #[test]
+    fn regexp_desc_escapes_only_when_something_needs_it() {
+        for (source, binary, want) in [
+            ("é #", false, "é #"),
+            ("é/", false, r"\u00E9\/"),
+            ("é\t", false, "\\u00E9\t"),
+            (r"\/é", false, r"\/\u00E9"),
+            ("é", true, r"\xC3\xA9"),
+            (r"a\/", true, r"a\/"),
+        ] {
+            assert_eq!(super::regexp_desc(source, binary), want, "{source} {binary}");
+        }
+    }
+
     // pre_cop_checks is the runner's depth guard: it must agree with ast::deeper_than at the limit,
     // including under a pattern guard, whose IfNode/UnlessNode it walks by hand (#780).
     #[test]

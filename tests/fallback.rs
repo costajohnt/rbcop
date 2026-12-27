@@ -88,7 +88,7 @@ fn rubocop(dir: &Path, args: &[&str]) -> Output {
     command("rubocop").env("HOME", dir).args(args).current_dir(dir).output().unwrap()
 }
 
-/// RBCOP_REQUIRE_RUBOCOP (the Windows CI job): fail rather than skip when RuboCop does not run.
+/// RBCOP_REQUIRE_RUBOCOP (CI): fail rather than skip when RuboCop does not run.
 fn have_rubocop() -> bool {
     let out = command("rubocop").env("HOME", std::env::temp_dir()).arg("-v").output();
     let found = out.as_ref().is_ok_and(|o| text(&o.stdout).trim_end() == rbcop::config::RUBOCOP_VERSION);

@@ -1,0 +1,3 @@
+both.rb:3:3: C: [Correctable] Style/Not: Use `!` instead of `not`.
+outside.rb:2:8: F: Lint/Syntax: no anonymous block parameter (Using Ruby 3.1 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+undeclared.rb:2:1: C: [Correctable] Style/Not: Use `!` instead of `not`.

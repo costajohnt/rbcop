@@ -9,7 +9,7 @@ pub fn first_line_to_last_column(src: &Source, start: usize, end: usize) -> (usi
     let last_column = src.column(end);
     let line_start = src.line_start(src.line_of(start));
     // ponytail: RuboCop raises (cop crash) when last_column < column on a multi-line node; we clamp.
-    let stop = src.text[line_start..].char_indices().nth(last_column).map_or(src.text.len(), |(i, _)| line_start + i);
+    let stop = src.advance(line_start, last_column);
     (start, stop.max(start))
 }
 

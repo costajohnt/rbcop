@@ -53,8 +53,17 @@ impl Cop for RedundantRegexpCharacterClass {
                 if chars.len() >= 2 { chars[1..chars.len() - 1].iter().collect() } else { String::new() }
             };
             let element = if class == "[#]" { format!("\\{inner}") } else { inner };
-            let msg = format!("Redundant single-element character class, `{class}` can be replaced with `{element}`.");
-            cx.add_fix(start, end, msg, |c| c.replace(start, end, &element));
+            let shown = lit.shown_range(cx.src, set.start, len);
+            // In a binary source the message quotes the reported bytes.
+            let bytes = &src.as_bytes()[shown.0..shown.1];
+            let msg = if cx.src.binary && !class.is_ascii() && bytes.len() >= 2 {
+                let quote = String::from_utf8_lossy;
+                (quote(bytes).into_owned(), quote(&bytes[1..bytes.len() - 1]).into_owned())
+            } else {
+                (class.to_string(), element.clone())
+            };
+            let msg = format!("Redundant single-element character class, `{}` can be replaced with `{}`.", msg.0, msg.1);
+            cx.add_fix(shown.0, shown.1, msg, |c| c.replace(start, end, &element));
         }
     }
 }

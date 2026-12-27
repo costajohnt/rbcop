@@ -16,8 +16,12 @@ static NUM_NORMAL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?:[^0-9]|[^_0-9][0-9]+|\A[0-9]+)\z|\A_[0-9]+\z").unwrap());
 static NUM_NON_INTEGER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?:[^0-9]|\A[0-9]+)\z|\A_[0-9]+\z").unwrap());
 
-/// ConfigurableNaming::FORMATS (`snake_case`, `camelCase`).
-pub fn naming_valid(style: &str, name: &str) -> bool {
+/// ConfigurableNaming::FORMATS (`snake_case`, `camelCase`). In a `binary` source the POSIX classes
+/// are ASCII only, so a non-ASCII name has no style.
+pub fn naming_valid(binary: bool, style: &str, name: &str) -> bool {
+    if binary && !name.is_ascii() {
+        return false;
+    }
     match style {
         "camelCase" => NAMING_CAMEL.is_match(name),
         _ => NAMING_SNAKE.is_match(name),
@@ -85,10 +89,12 @@ mod tests {
 
     #[test]
     fn formats() {
-        assert!(naming_valid("snake_case", "@foo_bar?"));
-        assert!(!naming_valid("snake_case", "fooBar"));
-        assert!(naming_valid("camelCase", "fooBar"));
-        assert!(!naming_valid("camelCase", "foo_bar"));
+        assert!(naming_valid(false, "snake_case", "@foo_bar?"));
+        assert!(!naming_valid(false, "snake_case", "fooBar"));
+        assert!(naming_valid(false, "camelCase", "fooBar"));
+        assert!(!naming_valid(false, "camelCase", "foo_bar"));
+        assert!(naming_valid(false, "snake_case", "é"));
+        assert!(!naming_valid(true, "snake_case", "é"));
         assert!(numbering_valid("normalcase", "foo1"));
         assert!(!numbering_valid("normalcase", "foo_1"));
         assert!(numbering_valid("normalcase", "_1"));

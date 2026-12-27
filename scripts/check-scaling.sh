@@ -14,6 +14,7 @@
 set -euo pipefail
 
 bin=$(cd "$(dirname "${1:-target/release/rbcop}")" && pwd)/$(basename "${1:-target/release/rbcop}")
+"$bin" --version >/dev/null || { echo "check-scaling: rbcop does not run as '$bin'" >&2; exit 1; }
 runs=${RUNS:-3}
 max_ratio=${MAX_RATIO:-8}
 dir=$(mktemp -d)

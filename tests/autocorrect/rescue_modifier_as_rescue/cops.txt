@@ -1,0 +1,1 @@
+Style/RedundantReturn,Style/MultilineMemoization,Style/BlockDelimiters

@@ -37,8 +37,8 @@ the project being linted (as RuboCop does, since RuboCop runs that same code):
 
 **`--no-ruby`** (or `RBCOP_NO_RUBY=1`; rbcop's own option, #771) guarantees none of the above:
 rbcop then never starts `ruby`, `rubocop` or `bundle`, in any mode (`--lsp`, `--mcp` and the
-server options included). It wins over `RBCOP_FALLBACK` (`=1` too) and `RBCOP_RUBOCOP`. Case by
-case:
+server options included). It wins over `RBCOP_FALLBACK` (`=1` too) and `RBCOP_RUBOCOP`. Any
+value of the variable except an empty one, `0`, `false`, `no` and `off` turns it on. Case by case:
 
 - The RuboCop fallback is skipped and reported, not an error: the stderr notice ends `--no-ruby
   keeps RuboCop from running them`, and `-f json` adds `skipped_cops` and `skipped_ruby_code`
@@ -53,7 +53,7 @@ case:
   `AllCops/ProjectIndexIncludesGems` fail the run with exit 2 and `rbcop: --no-ruby: <what> needs
   Ruby, which --no-ruby (or RBCOP_NO_RUBY=1) forbids`.
 
-`--no-ruby` is not in `-h`, which prints RuboCop's help unchanged. `git` (below) is not Ruby and
+`--no-ruby` and `--rbcop-version` (rbcop's own version) are not in `-h`, which prints RuboCop's help unchanged. `git` (below) is not Ruby and
 still runs for `--changed`.
 
 rbcop also runs `git` for `--changed` and the MCP tools' `changed` scope, as RuboCop does. What
@@ -117,7 +117,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   which a correction that doubles the file never reaches.
 - `-o/--out` pointing at a file being inspected is refused (RuboCop truncates the file).
 - `-o/--out` (or anything that could become it) in a `.rubocop` arguments file is refused.
-- `-a`/`-A` never write a file whose canonical path (symlinks resolved) is outside the canonical
+- `-a`/`-A` never write a file (or make it executable, Lint/ScriptPermission) whose canonical path (symlinks resolved) is outside the canonical
   working directory, a directory given as an argument, or a file given as an argument. RuboCop
   follows symlinked files and directories found while walking and rewrites their targets. Such a
   file is still inspected and reported as without `-a` (no `[Corrected]`), left unchanged, and
@@ -150,6 +150,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   deep, not inspected.` and counts it as an error (exit 1). RuboCop dies with SystemStackError on
   such files (10k nested arrays); many cops and helpers recurse over the tree. Prism itself rejects
   10k nested expressions, but left-associative chains (`a.b.b...`, `a + a + ...`) have no limit.
+  `AllCops/UseProjectIndex` leaves a file nested more than 10,000 levels deep out of the index (`MAX_DEPTH`
+  in `vendor/rubydex/src/indexing.rs`); the rubydex gem crashes Ruby on it.
 - Regexps nested more than 1,000 groups or character sets deep are treated as unparsable by
   `helpers::regexp_parser` (the regexp_parser gem parses them), so cops that use it report nothing
   for that regexp. Only interpolated regexps get there: Prism rejects deeper plain literals.
@@ -396,9 +398,10 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   followed, so its comments stay plain comments.
 - Static regexp literals Onigmo rejects (RuboCop compiles each with `Regexp.new` and reports
   Lint/Syntax): `helpers::onigmo_compile` covers group names and references, repeat ranges,
-  character class ranges, POSIX bracket names, `\k<+n>`, and look-behind bodies with quantifiers,
-  backreferences, nested look-arounds or (under a negative look-behind) capture groups. Not
-  modelled, so not reported: `/x` literals and `(?x)`, `\p{..}` names outside the common ones
+  character classes (unclosed or empty ones, ranges, POSIX bracket names), unbalanced parentheses,
+  `\k<+n>`, and look-behind bodies with quantifiers, backreferences, nested look-arounds or (under a
+  negative look-behind) capture groups. Not modelled, so not reported: `(?x)`, incomplete `\x`, `\u`
+  and `\p{` escapes, `\p{..}` names outside the common ones
   (`onigmo_compile::PROPERTY_NAMES`; an unknown name such as `\p{Foo}` stops the check, so a later
   error in the pattern is not reported either), `\x{..}`, `\c`/`\M-`/`\C-` escapes, multi-digit
   backrefs, relative calls `\g<+n>`, `\g<0>` (never ending recursion), invalid group-name
@@ -441,9 +444,10 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     report the file as unparseable and run no other cop on it, so the outcome is the same; only
     the Lint/Syntax message text or column differs. Differences in WHETHER code parses (rbcop
     accepting what the parser gem rejects, or the reverse) are bugs, not part of this gap.
-  - Two forms Ruby itself rejects, as Prism does, but the parser gem accepts, so rbcop alone reports
-    Lint/Syntax: a pattern key interpolating only a string, `in "#{ "a" }":` (#881), and a
-    singleton method on a float, rational, imaginary or backtick literal, `def (1.5).foo`.
+  - Three forms Ruby itself rejects, as Prism does, but the parser gem accepts, so rbcop alone reports
+    Lint/Syntax: a pattern key interpolating only a string, `in "#{ "a" }":` (#881), a singleton
+    method on a float, rational, imaginary or backtick literal, `def (1.5).foo`, and a label argument
+    without parentheses after `return`, `break` or `next` (`return a: 1`).
   - Follow-up diagnostics after the first error in a file: recovery is modelled (including the
     lexer's cmdarg stack and in_kwarg flag left set by abandoned constructs, and racc's C core
     popping one state too many after a semantic action's yyerror), not the LALR tables, so some
@@ -625,6 +629,11 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   also counts as 3 bytes in later columns of its line (RuboCop: 1 per byte), e.g. the end of
   Lint/PercentSymbolArray's range on `%i[\xC0 :foo]` (`scripts/cold-skip.txt`).
   Sources that must be UTF-8 and are not get RuboCop's `Lint/Syntax: Invalid byte sequence in utf-8.`
+  In a binary source the regexp cops report RuboCop's ranges (pattern character indexes used as byte
+  offsets, so a range after a multibyte character is off by its extra bytes), but `-a` and `-A` edit
+  the element itself: RuboCop edits at the shifted offset and can cut a character in half.
+  Style/SymbolArray's correction writes non-ASCII elements as they are (`%i[é]`), where RuboCop's
+  has byte escapes (`%I[\xC3\xA9]`).
 - RuboCop's formatters abort the whole run (`invalid byte sequence in UTF-8` from `String#tr`)
   when an offense message quotes invalid UTF-8 (from a non-UTF-8 source); rbcop reports the file and
   goes on.

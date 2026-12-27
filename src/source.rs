@@ -168,8 +168,21 @@ impl<'a> Source<'a> {
 
     /// 0-based character column of byte offset (RuboCop's `column`).
     pub fn column(&self, off: usize) -> usize {
-        let segment = &self.text[self.line_start(self.line_of(off))..off];
-        if self.binary { segment.len() } else { segment.chars().count() }
+        self.char_len(&self.text[self.line_start(self.line_of(off))..off])
+    }
+
+    /// Ruby's `String#length` of a piece of this source: bytes in a binary source.
+    pub fn char_len(&self, s: &str) -> usize {
+        char_len(self.binary, s)
+    }
+
+    /// The byte offset `n` characters after `from`, at most the end of the text. In a binary source
+    /// it may fall inside a UTF-8 character: not one to slice or edit at.
+    pub fn advance(&self, from: usize, n: usize) -> usize {
+        if self.binary {
+            return (from + n).min(self.text.len());
+        }
+        self.text[from..].char_indices().nth(n).map_or(self.text.len(), |(i, _)| from + i)
     }
 
     /// Number of physical lines (a trailing newline starts one more, empty line).
@@ -336,6 +349,11 @@ static ENCODING_RE: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new
     regex::Regex::new(r"[\t\n\x0B\x0C\r #](?:en)?coding[\t\n\x0B\x0C\r ]*[:=][\t\n\x0B\x0C\r ]*(?:(utf8-mac)|([A-Za-z0-9_-]+?)(?:-unix|-dos|-mac)|([A-Za-z0-9_-]+))")
         .unwrap()
 });
+
+/// `String#length`: bytes for a binary string, else characters.
+pub fn char_len(binary: bool, s: &str) -> usize {
+    if binary { s.len() } else { s.chars().count() }
+}
 
 /// Parser::Source::Buffer.recognize_encoding: the magic comment on the first line (the second
 /// after a shebang) names the source encoding. For binary (ASCII-8BIT) sources Ruby's String#length

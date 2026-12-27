@@ -177,7 +177,7 @@ fn indentation_difference(cx: &Cx, line: &str) -> usize {
 
 /// LineLengthHelp#line_length.
 pub fn line_length(cx: &Cx, line: &str) -> usize {
-    line.chars().count() + indentation_difference(cx, line)
+    cx.src.char_len(line) + indentation_difference(cx, line)
 }
 
 /// StatementModifier#modifier_fits_on_single_line?
@@ -334,7 +334,7 @@ pub fn parenthesize(ancestors: &[Node]) -> bool {
 /// LineLengthHelp#find_excessive_range for URIs, in character columns.
 fn uri_range(cx: &Cx, line: &str, max: f64) -> Option<(usize, usize)> {
     let re = uri_regex(&cx.config.for_cop("Layout/LineLength").strings("URISchemes"))?;
-    find_excessive_range(line, last_uri(&re, line), max, indentation_difference(cx, line))
+    find_excessive_range(cx.src.binary, line, last_uri(&re, line), max, indentation_difference(cx, line))
 }
 
 /// StatementModifier#acceptable_line_length? for an existing source line (1-based `line_number`).
@@ -375,7 +375,7 @@ pub fn acceptable_line_length(cx: &Cx, line: &str, line_number: usize) -> bool {
         && crate::directives::parse(cx.src.slice(c.start, c.end)).is_some()
     {
         let before = DIRECTIVE.split(line).next().unwrap_or("");
-        return before.trim_end_matches([' ', '\t', '\n', '\r', '\x0c', '\x0b', '\0']).chars().count() as f64 <= max;
+        return cx.src.char_len(before.trim_end_matches([' ', '\t', '\n', '\r', '\x0c', '\x0b', '\0'])) as f64 <= max;
     }
     if ll.bool("AllowURI") != Some(true) {
         return false;

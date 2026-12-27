@@ -264,10 +264,13 @@ impl GuardClause {
             return;
         }
         if cx.cfg.bool("AllowConsecutiveConditionals") == Some(true) {
-            // the child before the node: the previous statement, or the parent if's condition
+            // consecutive_conditionals?: the child before the first one that equals the node (a
+            // statement, or the parent if's condition)
+            let range = |n: &Node| (n.location().start_offset(), n.location().end_offset());
+            let equal = |n: &Node| helpers::node_equality::same(cx.src, range(n), range(last));
             let prev_if = match stmts.len() {
-                1 => parent_is_if_with_cond.is_some_and(|c| if_parts(c).is_some()),
-                n => if_parts(&stmts[n - 2]).is_some(),
+                1 => parent_is_if_with_cond.is_some_and(|c| if_parts(c).is_some() && !equal(c)),
+                _ => stmts.iter().position(equal).is_some_and(|i| i > 0 && if_parts(&stmts[i - 1]).is_some()),
             };
             if prev_if {
                 return;
@@ -287,7 +290,7 @@ impl GuardClause {
         let max = helpers::alignment::cop_enabled(cx, "Layout/LineLength")
             .then(|| helpers::statement_modifier::line_length_max(&cx.config.for_cop("Layout/LineLength")));
         let mut replacement = None;
-        if max.is_some_and(|m| (cx.src.column(start) + example.chars().count()) as f64 > m) {
+        if max.is_some_and(|m| (cx.src.column(start) + cx.src.char_len(&example)) as f64 > m) {
             let trivial = single(&p.if_branch).is_some_and(|b| {
                 p.else_branch.is_none() && if_parts(&b).is_none() && b.as_parentheses_node().is_none()
             });

@@ -105,6 +105,7 @@ impl Runtime {
     pub fn new(store: Store, pwd_config: Arc<Resolved>, opts: Options, lsp_mode: bool) -> Runtime {
         // However the server was started: no RuboCop unless RBCOP_FALLBACK=1.
         fallback::editor_context();
+        rbcop::helpers::lsp::STDIN_RUNS.store(true, Ordering::Relaxed);
         if lsp_mode {
             rbcop::helpers::lsp::start_serving();
         }

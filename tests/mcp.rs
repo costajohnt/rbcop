@@ -662,3 +662,38 @@ fn mcp_transcripts_match_rubocop() {
         assert_eq!(out.status.code(), status.trim().parse().ok(), "{name}: exit status");
     }
 }
+
+/// RuboCop's MCP runs are stdin runs, in which Lint/ScriptPermission (a chmod) does not run: no
+/// tool call changes a file's mode, `dry_run` or not.
+#[cfg(unix)] // Unix modes
+#[test]
+fn mcp_tools_change_no_file_mode() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = std::env::temp_dir().join(format!("rbcop-mcp-mode-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let dir = dir.canonicalize().unwrap();
+    std::fs::write(dir.join("Gemfile"), "").unwrap();
+    std::fs::write(dir.join("script.rb"), "#!/usr/bin/env ruby\nputs( 1)\n").unwrap();
+    std::fs::write(dir.join(".envrc"), "export A=1\n").unwrap();
+    for f in ["script.rb", ".envrc"] {
+        std::fs::set_permissions(dir.join(f), std::fs::Permissions::from_mode(0o644)).unwrap();
+    }
+    let script = r##""source_code":"#!/usr/bin/env ruby\nputs 1\n""##;
+    let answers = mcp(
+        &dir,
+        &[],
+        &[
+            tool_call(1, "autocorrection", &format!(r#"{{"path":".envrc",{script},"safety":false,"dry_run":true}}"#)),
+            tool_call(2, "autocorrection", r#"{"path":"script.rb","safety":false,"dry_run":true}"#),
+            tool_call(3, "autocorrection", r#"{"path":"script.rb","safety":false}"#),
+        ],
+    );
+    assert_eq!(answers.len(), 3, "{answers:?}");
+    assert!(answers.iter().all(|a| a.contains(r#""isError":false"#)), "{answers:?}");
+    assert!(std::fs::read_to_string(dir.join("script.rb")).unwrap().contains("puts(1)"));
+    for f in ["script.rb", ".envrc"] {
+        assert_eq!(std::fs::metadata(dir.join(f)).unwrap().permissions().mode() & 0o777, 0o644, "{f}");
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}

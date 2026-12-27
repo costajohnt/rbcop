@@ -1,0 +1,1 @@
+t.rb:6:3: C: [Correctable] Style/GuardClause: Use a guard clause (`return unless x`) instead of wrapping the code inside a conditional expression.

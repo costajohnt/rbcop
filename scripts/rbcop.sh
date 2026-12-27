@@ -26,3 +26,15 @@ rbcop_cops() {
   echo "$rbcop_cops_list"
 }
 rbcop_only_cops() { rbcop_cops Lint/RedundantCopDisableDirective; }
+# The cop errors in a run's stderr as "cop<TAB>path", the form of the oracles' .crashes files.
+cop_crashes() { sed -n 's/^An error occurred while \([^ ]*\) cop was inspecting \(.*\):[0-9]*:[0-9]*\.$/\1	\2/p' "$@"; }
+# rbcop_failures <exit status> <stderr file> <crashes file>: what went wrong in an rbcop run that a
+# comparison of offenses does not show; nothing for a clean run. A cop error RuboCop has too (in the
+# crashes file) is no failure, and is why status 2 alone is not one.
+rbcop_failures() {
+  cop_crashes "$2" | sort -u | grep -vxF -f "$3" | sed 's/^/cop error RuboCop does not have: /' || true
+  grep -E 'internal error|panicked|overflowed its stack|nested more than' "$2" || true
+  if [ "$1" -gt 2 ] || { [ "$1" = 2 ] && [ -z "$(cop_crashes "$2")" ]; }; then
+    echo "exit status $1: $(tail -n 1 "$2")"
+  fi
+}

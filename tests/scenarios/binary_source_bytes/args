@@ -1,0 +1,1 @@
+--only Layout/LineLength,Layout/RedundantLineBreak,Layout/TrailingWhitespace,Lint/ArrayLiteralInRegexp,Lint/DuplicateRegexpCharacterClassElement,Lint/SymbolConversion,Lint/Syntax,Naming/MethodName,Naming/VariableName,Style/AsciiComments,Style/IfUnlessModifier,Style/PercentQLiterals,Style/RedundantRegexpEscape,Style/StringHashKeys
