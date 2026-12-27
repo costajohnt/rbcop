@@ -1044,18 +1044,8 @@ fn parser_gem_errors(
         let loc = e.location();
         e.type_name() == "unexpected_token_ignore" && text.get(loc.start_offset()..loc.end_offset()) == Some("\\")
     };
-    // `@`, `@@` or `$` without a name: the lexer's fatal "unexpected `@'" ends the parse there.
     let fatal = |e: &ruby_prism::Diagnostic| {
-        let s = e.location().start_offset();
-        // Bytes: Prism can place an error inside a multibyte character (#250).
-        let after = text.as_bytes()[s..].iter().find(|b| !matches!(b, b'@' | b'$'));
-        match e.type_name().trim_end_matches("_3_3") {
-            "incomplete_variable_instance" | "incomplete_variable_class" => !after.is_some_and(|c| c.is_ascii_digit()),
-            "invalid_variable_global" | "instance_variable_bare" | "class_variable_bare" | "global_variable_bare" => {
-                true
-            }
-            _ => false,
-        }
+        crate::legacy_syntax::bare_variable(e.type_name(), e.location().start_offset(), text)
     };
     let fatal_at = result.errors().filter(|e| kept(e) && fatal(e)).map(|e| e.location().start_offset()).min();
     // A string left open at the end of the file: the lexer's fatal string_eof at its opener,
