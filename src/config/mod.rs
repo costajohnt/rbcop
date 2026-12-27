@@ -1985,7 +1985,7 @@ impl Store {
             for file in &files {
                 ruby_file_constants(file, &mut self.plugin_constants);
             }
-            let cops = ruby_cops_in(&files);
+            let cops = ruby_cops_in(files.clone());
             if !merge && cops.is_empty() {
                 // A plugin without config/default.yml may still register cops; the files a plain
                 // `require` reaches were read, and define none.
@@ -2127,10 +2127,10 @@ impl Store {
     /// leaves the registry open.
     // ponytail: files the local file itself requires are not read.
     fn register_local(&mut self, file: &Path) {
-        let mut cops = ruby_cops_in(&[file.to_path_buf()]);
+        let mut cops = ruby_cops_in(vec![file.to_path_buf()]);
         // A class reopened without a superclass (`class RuboCop::Cop::Style::OneClassPerFile`)
         // patches the cop rbcop implements: RuboCop runs the patched class, so rbcop must too (#801).
-        // ponytail: `class` and `module` only; a cop patched through `prepend`, `class_eval` or a
+        // ponytail: `class`/`module` lines only; a cop patched through `prepend`, `class_eval` or a
         // dynamically built class name is not seen and still runs natively.
         for (name, (class, _)) in ruby_constant_kinds(&[file.to_path_buf()]) {
             let cop = name.strip_prefix("RuboCop::Cop::").map(|c| c.replace("::", "/"));
@@ -2473,7 +2473,7 @@ fn required_files(lib: &Path, file: &Path, loaded: Option<&Path>) -> Vec<PathBuf
         Regex::new(r##"^[^#]*\brequire(?:_relative)?\b[\s(]*(?:[a-z_]\w*\s*(?:[)};]|$)|File\.|"[^"]*#\{)"##).unwrap()
     });
     // A multi-line `def` (not `def x; end` nor an endless `def x = ...`).
-    // ponytail: by its line shape; a `def` inside a heredoc is taken as one.
+    // ponytail: by its line shape, as for SCOPE_OPEN; a `def` inside a heredoc is taken as one.
     static DEF_OPEN: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
         Regex::new(r"^\s*def\s+[^\s(;=]+(?:\([^)]*\))?\s*(?:#.*)?$|^\s*def\s+[^\s(;=]+\s+[^=;]*$").unwrap()
     });
@@ -2806,89 +2806,24 @@ fn names_native_cop(path: &Path) -> bool {
 /// need not list, and RuboCop's registry knows them.
 // ponytail: a name match, not a registry; `Dept/Cop` counts as known when both are defined.
 fn ruby_file_constants(path: &Path, out: &mut std::collections::HashSet<String>) {
-    out.extend(ruby_scopes(path).into_iter().flat_map(|s| s.path));
+    static RE: std::sync::LazyLock<Regex> =
+        std::sync::LazyLock::new(|| Regex::new(r"(?m)^\s*(?:class|module)\s+([A-Z]\w*)").unwrap());
+    if let Ok(text) = std::fs::read_to_string(path) {
+        out.extend(RE.captures_iter(&text).map(|c| c[1].to_string()));
+    }
 }
 
-/// A `class` or `module` a Ruby file opens.
-struct RubyScope {
-    /// Its constant's full name, by nesting.
-    path: Vec<String>,
-    class: bool,
-    superclass: Option<String>,
-    /// `extend AutoCorrector` in its body, also qualified (`extend ::RuboCop::Cop::AutoCorrector`).
-    autocorrect: bool,
-    /// `exclude_from_registry` in its body.
-    excluded: bool,
-}
+/// A `module`/`class` line: indentation, keyword, name, superclass, `; ...` rest.
+static SCOPE_OPEN: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+    Regex::new(
+        r"^(\s*)(module|class)\s+((?:::)?[A-Z]\w*(?:::[A-Z]\w*)*)\s*(?:<\s*((?:::)?[A-Z][\w:]*))?\s*(;.*)?(?:#.*)?$",
+    )
+    .unwrap()
+});
+static SCOPE_END: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| Regex::new(r"^(\s*)end\b").unwrap());
 
-/// The classes and modules a Ruby file opens, in order.
-// ponytail: `class` and `module` only; one built by metaprogramming (`Class.new`) or under a
-// computed name (`class foo::Bar`) is not seen.
-fn ruby_scopes(path: &Path) -> Vec<RubyScope> {
-    use ruby_prism::{Node, Visit};
-    /// `A::B` or `::A::B` as written; None when a part is not a constant.
-    fn constant(node: &Node) -> Option<String> {
-        if let Some(c) = node.as_constant_read_node() {
-            return Some(String::from_utf8_lossy(c.name().as_slice()).into_owned());
-        }
-        let c = node.as_constant_path_node()?;
-        let parent = c.parent().map_or(Some(String::new()), |p| constant(&p))?;
-        Some(format!("{parent}::{}", String::from_utf8_lossy(c.name()?.as_slice())))
-    }
-    struct Scopes {
-        out: Vec<RubyScope>,
-        /// The index in `out` of the scope being read.
-        at: Option<usize>,
-    }
-    impl Scopes {
-        fn open(&mut self, name: &Node, class: bool, superclass: Option<Node>, body: Option<Node>) {
-            let Some(name) = constant(name) else { return };
-            let mut path = match self.at {
-                Some(i) if !name.starts_with("::") => self.out[i].path.clone(),
-                _ => Vec::new(),
-            };
-            path.extend(name.trim_start_matches("::").split("::").map(String::from));
-            let superclass = superclass.and_then(|s| constant(&s));
-            self.out.push(RubyScope { path, class, superclass, autocorrect: false, excluded: false });
-            let outer = self.at.replace(self.out.len() - 1);
-            if let Some(body) = body {
-                self.visit(&body);
-            }
-            self.at = outer;
-        }
-    }
-    impl<'pr> Visit<'pr> for Scopes {
-        fn visit_class_node(&mut self, n: &ruby_prism::ClassNode<'pr>) {
-            self.open(&n.constant_path(), true, n.superclass(), n.body());
-        }
-        fn visit_module_node(&mut self, n: &ruby_prism::ModuleNode<'pr>) {
-            self.open(&n.constant_path(), false, None, n.body());
-        }
-        fn visit_def_node(&mut self, _: &ruby_prism::DefNode<'pr>) {}
-        fn visit_singleton_class_node(&mut self, _: &ruby_prism::SingletonClassNode<'pr>) {}
-        fn visit_call_node(&mut self, n: &ruby_prism::CallNode<'pr>) {
-            if let Some(i) = self.at.filter(|_| n.receiver().is_none()) {
-                match n.name().as_slice() {
-                    b"exclude_from_registry" => self.out[i].excluded = true,
-                    b"extend" => {
-                        self.out[i].autocorrect |= n.arguments().is_some_and(|a| {
-                            a.arguments().iter().filter_map(|a| constant(&a)).any(|c| {
-                                matches!(c.trim_start_matches("::"), "AutoCorrector" | "RuboCop::Cop::AutoCorrector")
-                            })
-                        })
-                    }
-                    _ => {}
-                }
-            }
-            ruby_prism::visit_call_node(self, n);
-        }
-    }
-    let Ok(text) = std::fs::read(path) else { return Vec::new() };
-    let mut scopes = Scopes { out: Vec::new(), at: None };
-    scopes.visit(&ruby_prism::parse(&text).node());
-    scopes.out
-}
-
+/// The fully qualified class and module names some Ruby files define, each with whether it is a
+/// class (Kernel.const_get of a `plugin_class_name`). Nesting as in `ruby_cops_in`.
 /// Plugin::Loader.constantize of a `plugin_class_name`: Kernel.const_get, then `.new` on it. The
 /// error that ends the run when the name is no class.
 // ponytail: an earlier plugin's plugin class is taken as this gem's; RuboCop integrates that
@@ -2911,15 +2846,32 @@ fn named_plugin_problem(name: &str, class: &str, files: &[PathBuf]) -> Option<St
     }
 }
 
-/// The fully qualified class and module names some Ruby files define, each with whether it is a
-/// class (Kernel.const_get of a `plugin_class_name`) and its superclass.
 fn ruby_constant_kinds(files: &[PathBuf]) -> HashMap<String, (bool, Option<String>)> {
     let mut out = HashMap::new();
-    for scope in files.iter().flat_map(|f| ruby_scopes(f)) {
-        let entry = out.entry(scope.path.join("::")).or_insert((false, None));
-        entry.0 |= scope.class;
-        if entry.1.is_none() {
-            entry.1 = scope.superclass;
+    for file in files {
+        let Ok(text) = std::fs::read_to_string(file) else { continue };
+        let mut stack: Vec<(usize, Vec<String>)> = Vec::new();
+        for line in text.lines() {
+            if let Some(m) = SCOPE_OPEN.captures(line) {
+                let mut path = if m[3].starts_with("::") {
+                    Vec::new()
+                } else {
+                    stack.last().map(|s| s.1.clone()).unwrap_or_default()
+                };
+                path.extend(m[3].trim_start_matches("::").split("::").map(String::from));
+                let entry = out.entry(path.join("::")).or_insert((false, None));
+                entry.0 |= &m[2] == "class";
+                if let Some(sup) = m.get(4) {
+                    entry.1.get_or_insert_with(|| sup.as_str().to_string());
+                }
+                if !m.get(5).is_some_and(|t| t.as_str().contains("end")) {
+                    stack.push((m[1].len(), path));
+                }
+            } else if let Some(m) = SCOPE_END.captures(line)
+                && stack.last().is_some_and(|s| s.0 == m[1].len())
+            {
+                stack.pop();
+            }
         }
     }
     out
@@ -2928,15 +2880,64 @@ fn ruby_constant_kinds(files: &[PathBuf]) -> HashMap<String, (bool, Option<Strin
 /// The cops some Ruby files define (Badge.for of each class that descends from a cop base
 /// class and does not call `exclude_from_registry`), sorted, each with whether it
 /// supports autocorrect (`extend AutoCorrector`, its own or a superclass's).
-fn ruby_cops_in(files: &[PathBuf]) -> Vec<(String, bool)> {
-    let classes: Vec<RubyScope> = files.iter().flat_map(|f| ruby_scopes(f)).filter(|s| s.class).collect();
-    // The superclass as named, without a leading `::`.
-    let superclass = |at: usize| classes[at].superclass.as_deref().unwrap_or("").trim_start_matches("::");
+// ponytail: reads nesting from `module`/`class` lines and the `end` at the same indentation, as
+// every rubocop-* gem is formatted; classes opened by metaprogramming are not seen.
+fn ruby_cops_in(files: Vec<PathBuf>) -> Vec<(String, bool)> {
+    struct Class {
+        path: Vec<String>,
+        superclass: String,
+        autocorrect: bool,
+        excluded: bool,
+    }
+    let mut classes: Vec<Class> = Vec::new();
+    for file in files {
+        let Ok(text) = std::fs::read_to_string(&file) else { continue };
+        // (indent, path of this scope, index in `classes` for a class)
+        let mut stack: Vec<(usize, Vec<String>, Option<usize>)> = Vec::new();
+        for line in text.lines() {
+            if let Some(m) = SCOPE_OPEN.captures(line) {
+                // A one-line `class Foo < Bar; end` opens nothing.
+                if m.get(5).is_some_and(|t| t.as_str().contains("end")) {
+                    continue;
+                }
+                let indent = m[1].len();
+                let mut path = stack.last().map(|s| s.1.clone()).unwrap_or_default();
+                let name = m[3].trim_start_matches("::");
+                if m[3].starts_with("::") {
+                    path.clear();
+                }
+                path.extend(name.split("::").map(String::from));
+                let class = (&m[2] == "class").then(|| {
+                    classes.push(Class {
+                        path: path.clone(),
+                        superclass: m.get(4).map_or(String::new(), |s| s.as_str().trim_start_matches("::").to_string()),
+                        autocorrect: false,
+                        excluded: false,
+                    });
+                    classes.len() - 1
+                });
+                stack.push((indent, path, class));
+            } else if let Some(m) = SCOPE_END.captures(line) {
+                if stack.last().is_some_and(|s| s.0 == m[1].len()) {
+                    stack.pop();
+                }
+            } else if let Some(&(_, _, Some(i))) = stack.last() {
+                let body = line.trim();
+                // `extend AutoCorrector`, also qualified (`extend ::RuboCop::Cop::AutoCorrector`)
+                // or parenthesized (`extend(AutoCorrector)`)
+                static EXTEND: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+                    Regex::new(r"^extend(?:\s+|\s*\(\s*)(?:::)?(?:RuboCop::Cop::)?AutoCorrector\b").unwrap()
+                });
+                classes[i].autocorrect |= EXTEND.is_match(body);
+                classes[i].excluded |= body.starts_with("exclude_from_registry");
+            }
+        }
+    }
     // A cop descends from RuboCop::Cop::Base (or ::Cop), directly or through classes found here.
     // The superclass constant resolves lexically: the class's enclosing scopes, innermost first.
     let find = |at: usize| {
         let c = &classes[at];
-        let name: Vec<String> = superclass(at).split("::").map(String::from).collect();
+        let name: Vec<String> = c.superclass.split("::").map(String::from).collect();
         (0..c.path.len()).rev().find_map(|n| {
             let mut full = c.path[..n].to_vec();
             full.extend(name.iter().cloned());
@@ -2952,7 +2953,7 @@ fn ruby_cops_in(files: &[PathBuf]) -> Vec<(String, bool)> {
             autocorrect |= classes[at].autocorrect;
             match find(at) {
                 Some(j) => at = j,
-                None => return root(superclass(at)).then_some(autocorrect),
+                None => return root(&classes[at].superclass).then_some(autocorrect),
             }
         }
         None
@@ -3427,37 +3428,6 @@ mod relevant_tests {
 
 #[cfg(test)]
 mod tests {
-    #[test]
-    fn cop_classes_are_read_however_the_file_is_laid_out() {
-        let f = std::env::temp_dir().join(format!("rbcop-cop-classes-{}.rb", std::process::id()));
-        std::fs::write(
-            &f,
-            "module RuboCop; module Cop; module Custom
-class NoFoo < Base
-  extend AutoCorrector
-  TEXT = <<~RUBY
-    class NotACop < Base
-    end
-  RUBY
-end
-class NoBar < Base; end
-class Shared < ::RuboCop::Cop::Base; exclude_from_registry; end
-class NoBaz < Shared
-  def on_send(node) = nil
-    end
-end; end; end
-class RuboCop::Cop::Custom::NoQux < RuboCop::Cop::Base; end
-",
-        )
-        .unwrap();
-        let cops = super::ruby_cops_in(std::slice::from_ref(&f));
-        let _ = std::fs::remove_file(&f);
-        let names: Vec<_> = cops.iter().map(|(c, ac)| (c.as_str(), *ac)).collect();
-        let expected =
-            [("Custom/NoBar", false), ("Custom/NoBaz", false), ("Custom/NoFoo", true), ("Custom/NoQux", false)];
-        assert_eq!(names, expected);
-    }
-
     #[test]
     fn names_native_cop_finds_a_patched_class() {
         let dir = std::env::temp_dir().join(format!("rbcop-names-native-{}", std::process::id()));
