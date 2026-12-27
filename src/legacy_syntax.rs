@@ -820,7 +820,7 @@ fn first_error_after(
         .errors()
         .map(|e| (e.type_name(), e.location().start_offset()))
         .filter(|&(k, o)| o >= p && bare_variable(k, o, &src))
-        .map(|(_, o)| (o, o, format!("unexpected `{}'", &src[o..o + 1])))
+        .map(|(_, o)| (o, o, format!("unexpected `{}'", src.get(o..o + 1).unwrap_or(""))))
         .min();
     let lexer_error = open_literal
         .filter(|o| o.1 >= p)
