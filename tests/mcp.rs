@@ -199,7 +199,7 @@ fn mcp_inline_never_writes_a_bundler_file() {
         std::fs::write(dir.join(p), "puts( 1)\n").unwrap();
     }
     let inline = |id: u32, p: &str, extra: &str| {
-        let args = format!(r#"{{"path":"{p}","source_code":"puts( 2)\\n","safety":true{extra}}}"#);
+        let args = format!(r#"{{"path":"{p}","source_code":"puts( 2)\n","safety":true{extra}}}"#);
         tool_call(id, "autocorrection", &args)
     };
     let mut requests: Vec<String> = paths.iter().map(|p| inline(1, p, "")).collect();
