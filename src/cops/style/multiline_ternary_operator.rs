@@ -84,6 +84,8 @@ impl Cop for MultilineTernaryOperator {
         }) {
             return;
         }
+        // CommentsHelp#comments_in_range: up to the line the else branch starts on.
+        let else_line = src.line_of(branches[2].as_ref().map_or(end, |b| b.location().start_offset()));
         let [cond, if_src, else_src] = branches.map(|b| b.map_or("", |n| node_text(&n)));
         let replacement = if single_line {
             format!("{cond} ? {if_src} : {else_src}")
@@ -95,9 +97,8 @@ impl Cop for MultilineTernaryOperator {
         }
         let msg = if single_line { MSG_SINGLE_LINE } else { MSG_IF };
         let comments: String = src
-            .comments
+            .comments_in_lines(src.line_of(start), else_line)
             .iter()
-            .filter(|c| c.start >= start && c.end <= end)
             .map(|c| format!("{}\n", &src.text[c.start..c.end]))
             .collect();
         let parent_range = parent.map(|_| {
