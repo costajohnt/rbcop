@@ -3,7 +3,7 @@
 //! response is written as RuboCop's `JSON.generate` writes it, `jsonrpc` last.
 
 use super::serve::{Json, Runtime, uri_path};
-use rbcop::config::{Resolved, Store};
+use rbcop::config::{Options, Resolved, Store};
 use rbcop::formatter::json;
 use std::collections::HashMap;
 use std::io::{BufRead, Read, Write};
@@ -29,9 +29,9 @@ fn log_error(message: &str) {
 
 /// Server#start: read requests until stdin ends. Err is what ends the server early (a request it
 /// cannot read), which RuboCop's CLI reports with status 2.
-pub fn serve(store: Store, pwd_config: Arc<Resolved>) -> Result<u8, String> {
+pub fn serve(store: Store, pwd_config: Arc<Resolved>, opts: Options) -> Result<u8, String> {
     let mut server =
-        Server { runtime: Runtime::new(store, pwd_config, true), safe_autocorrect: true, texts: HashMap::new() };
+        Server { runtime: Runtime::new(store, pwd_config, opts, true), safe_autocorrect: true, texts: HashMap::new() };
     let mut input = std::io::stdin().lock();
     while let Some(request) = read_request(&mut input)? {
         if let Err(e) = server.handle(&request) {

@@ -146,7 +146,7 @@ rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, p
 ## Editors
 
 - Editors that run the `rubocop` executable with `--stdin` (Vim/ALE, Neovim's nvim-lint, Sublime Text's SublimeLinter-rubocop, Emacs flycheck) work with rbcop: point their executable setting at `rbcop` (or `bundle exec rbcop`, or `bin/rubocop` once the binstub runs rbcop). `--stdin` with `-a`/`-A` prints the corrected source as RuboCop does.
-- Editors that start `rubocop --lsp` (vscode-rubocop, Neovim's built-in LSP client, Helix, Zed, Eglot) can start `rbcop --lsp` instead: diagnostics, formatting, quick fixes and the `rubocop.formatAutocorrects` commands answer as RuboCop's server does. ruby-lsp's RuboCop add-on loads RuboCop as a library, so it needs RuboCop.
+- Editors that start `rubocop --lsp` (vscode-rubocop, Neovim's built-in LSP client, Helix, Zed, Eglot) can start `rbcop --lsp` instead: diagnostics, formatting, quick fixes and the `rubocop.formatAutocorrects` commands answer as RuboCop's server does. Plugin and custom cops rbcop does not implement run there only with `RBCOP_FALLBACK=1` in the server's environment: opening a project does not run its Ruby unasked. ruby-lsp's RuboCop add-on loads RuboCop as a library, so it needs RuboCop.
 
 ## Switching back
 

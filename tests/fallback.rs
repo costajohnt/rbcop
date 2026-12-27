@@ -851,7 +851,7 @@ fn fallback_is_the_default() {
     let out = run(&[], &["--server", "-f", "e"]);
     assert_eq!(text(&out.stderr), notice);
     let refused = "rbcop: --require loads Ruby code, which rbcop cannot run\n";
-    // The language server lints the project natively and never starts RuboCop.
+    // The language server lints the project natively and starts no RuboCop unasked.
     let mut lsp = Vec::new();
     for m in [
         r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"processId":null,"capabilities":{}}}"#.to_string(),
@@ -1917,4 +1917,313 @@ fn a_long_file_list_reaches_rubocop() {
     assert_eq!(out.status.code(), Some(1), "{}", text(&out.stderr));
     assert_eq!(text(&out.stdout).lines().count(), 1, "{}", text(&out.stdout));
     assert!(text(&out.stdout).contains("last é.rb:1:1: C: "), "{}", text(&out.stdout));
+}
+
+/// `program` run as a server (`flag`) on `input`.
+fn serve(dir: &Path, program: &str, flag: &str, envs: &[(&str, &str)], input: &str) -> Output {
+    use std::io::Write;
+    let mut child = command(program)
+        .arg(flag)
+        .env("HOME", dir)
+        .env("PWD", dir)
+        .env_remove("RBCOP_FALLBACK")
+        .envs(envs.iter().copied())
+        .current_dir(dir)
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    // The server may end before it has read everything.
+    let _ = child.stdin.take().unwrap().write_all(input.as_bytes());
+    child.wait_with_output().unwrap()
+}
+
+/// The messages of an LSP server, one per line.
+fn lsp_bodies(out: &Output) -> String {
+    let (mut rest, mut list) = (&out.stdout[..], String::new());
+    while !rest.is_empty() {
+        let head = rest.windows(4).position(|w| w == b"\r\n\r\n").unwrap_or_else(|| panic!("no header: {out:?}"));
+        let header = std::str::from_utf8(&rest[..head]).unwrap();
+        let n: usize = header.strip_prefix("Content-Length: ").expect("Content-Length").parse().unwrap();
+        list += std::str::from_utf8(&rest[head + 4..head + 4 + n]).unwrap();
+        list.push('\n');
+        rest = &rest[head + 4 + n..];
+    }
+    list
+}
+
+fn uri(dir: &Path, file: &str) -> String {
+    let p = rbcop::config::ruby_path(&dir.join(file));
+    if cfg!(windows) { format!("file:///{p}") } else { format!("file://{p}") }
+}
+
+fn lsp_input(messages: &[String]) -> String {
+    let init = r#"{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"capabilities":{}}}"#.to_string();
+    let end = [r#"{"jsonrpc":"2.0","id":99,"method":"shutdown"}"#, r#"{"jsonrpc":"2.0","method":"exit"}"#];
+    std::iter::once(init)
+        .chain(messages.iter().cloned())
+        .chain(end.map(String::from))
+        .map(|m| format!("Content-Length: {}\r\n\r\n{m}", m.len()))
+        .collect()
+}
+
+fn did_open(uri: &str, text: &str) -> String {
+    format!(
+        r#"{{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{{"textDocument":{{"uri":"{uri}","languageId":"ruby","version":1,"text":{text:?}}}}}}}"#
+    )
+}
+
+fn mcp_input(calls: &[(&str, &str)]) -> String {
+    let init = r#"{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"1"}}}"#;
+    let mut input = format!("{init}\n{}\n", r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#);
+    for (i, (tool, args)) in calls.iter().enumerate() {
+        input += &format!(
+            r#"{{"jsonrpc":"2.0","id":{},"method":"tools/call","params":{{"name":"rubocop_{tool}","arguments":{args}}}}}"#,
+            i + 1
+        );
+        input.push('\n');
+    }
+    input
+}
+
+const FALLBACK: &[(&str, &str)] = &[("RBCOP_FALLBACK", "1")];
+const RBCOP: &str = env!("CARGO_BIN_EXE_rbcop");
+
+/// `--lsp` under RBCOP_FALLBACK=1 answers as `rubocop --lsp`: diagnostics with their quick fixes and
+/// formatting, the project's own cops among rbcop's, over several requests to one RuboCop (#919).
+#[test]
+fn lsp_runs_the_projects_own_cops() {
+    if !have_rubocop() {
+        return;
+    }
+    let dir = project("lsp");
+    // What a cop prints must not reach the protocol's stdout, nor may it read a request.
+    fs::write(dir.join("no_foo.rb"), COP.replace("def on_send(node)", "def on_send(node)\n puts 'noise'; $stdin.gets"))
+        .unwrap();
+    // Reopened, so RuboCop runs the project's version and rbcop not its own.
+    fs::write(
+        dir.join("patch.rb"),
+        "RuboCop::Cop::Style::NilComparison.prepend(Module.new { def message(_) = 'patched' })\n\
+         # As rubocop-erb does; RuboCop's servers do not use it.\n\
+         RuboCop::Runner.ruby_extractors.unshift(->(_) { [] })\n",
+    )
+    .unwrap();
+    fs::write(dir.join(".rubocop.yml"), CONFIG.replace("  - ./no_foo.rb\n", "  - ./no_foo.rb\n  - ./patch.rb\n"))
+        .unwrap();
+    let (a, b) = (uri(&dir, "a.rb"), uri(&dir, "sub/new.rb"));
+    let disabled = "# frozen_string_literal: true\n\nfoo(1) # rubocop:disable Custom/NoFoo\nfoo(2)\n";
+    let messages = [
+        did_open(&a, "# frozen_string_literal: true\n\nfoo(1)\nx = \"é😀\"; foo 2\nputs x if x == nil\n"),
+        did_open(&b, disabled),
+        format!(
+            r#"{{"jsonrpc":"2.0","method":"textDocument/didChange","params":{{"textDocument":{{"uri":"{b}","version":2}},"contentChanges":[{{"text":"foo( 3)\n"}}]}}}}"#
+        ),
+        format!(
+            r#"{{"jsonrpc":"2.0","id":1,"method":"textDocument/formatting","params":{{"textDocument":{{"uri":"{a}"}},"options":{{}}}}}}"#
+        ),
+        format!(
+            r#"{{"jsonrpc":"2.0","id":2,"method":"workspace/executeCommand","params":{{"command":"rubocop.formatAutocorrectsAll","arguments":[{{"uri":"{b}"}}]}}}}"#
+        ),
+        did_open(&a, "def x\n"),
+    ];
+    let input = lsp_input(&messages);
+    let ours = serve(&dir, RBCOP, "--lsp", FALLBACK, &input);
+    // RuboCop's own server lets a cop print to its protocol and read from it.
+    fs::write(dir.join("no_foo.rb"), COP).unwrap();
+    let theirs = lsp_bodies(&serve(&dir, "rubocop", "--lsp", &[], &input));
+    assert!(theirs.contains("Custom/NoFoo") && theirs.contains("patched") && theirs.contains("bar(3)"), "{theirs}");
+    let ours_text = lsp_bodies(&ours);
+    for (i, (o, t)) in ours_text.lines().zip(theirs.lines()).enumerate() {
+        assert_eq!(o, t, "message {i}\n{}", text(&ours.stderr));
+    }
+    assert_eq!(ours_text.lines().count(), theirs.lines().count(), "{ours_text}\n{theirs}");
+}
+
+/// `--mcp` under RBCOP_FALLBACK=1: the tools report and correct what the project's own cops find.
+#[test]
+fn mcp_runs_the_projects_own_cops() {
+    if !have_rubocop() {
+        return;
+    }
+    let dir = project("mcp");
+    let calls = [
+        ("inspection", r#"{"path":"a.rb"}"#),
+        ("inspection", r##"{"source_code":"# frozen_string_literal: true\n\nfoo( 1)\n"}"##),
+        ("inspection", r#"{"path":"a.rb","only":["Custom/NoFoo"]}"#),
+        ("inspection", r#"{"path":"a.rb","except":["Custom"]}"#),
+        ("autocorrection", r#"{"path":"a.rb","safety":true,"dry_run":true}"#),
+        ("autocorrection", r##"{"source_code":"# frozen_string_literal: true\n\nfoo( 1)\n","safety":false}"##),
+        ("autocorrection", r#"{"path":"b.rb","safety":true}"#),
+    ];
+    let input = mcp_input(&calls);
+    let ours = serve(&dir, RBCOP, "--mcp", FALLBACK, &input);
+    let ours_text = text(&ours.stdout);
+    let lines: Vec<&str> = ours_text.lines().collect();
+    assert_eq!(lines.len(), 8, "{ours:?}");
+    for i in [1, 2, 3] {
+        assert!(lines[i].contains("Custom/NoFoo"), "{}\n{}", lines[i], text(&ours.stderr));
+    }
+    assert!(!lines[4].contains("Custom/NoFoo"), "{}", lines[4]);
+    assert!(lines[5].contains("bar(1)") && lines[6].contains("bar(1)"), "{ours_text}");
+    let fixed = "# frozen_string_literal: true\n\nbar(3)\n";
+    assert_eq!(text(&fs::read(dir.join("b.rb")).unwrap()), fixed);
+    // RuboCop's server needs the mcp gem, which the Windows CI job does not install.
+    fs::write(dir.join("b.rb"), "# frozen_string_literal: true\n\nfoo(3)\n").unwrap();
+    let theirs = text(&serve(&dir, "rubocop", "--mcp", &[], &input).stdout);
+    if theirs.is_empty() {
+        return;
+    }
+    for (i, (o, t)) in lines.iter().zip(theirs.lines()).enumerate().skip(1) {
+        assert_eq!(*o, t, "answer {i}");
+    }
+}
+
+/// Opening a project runs none of its Ruby: no server starts RuboCop unless RBCOP_FALLBACK=1. One
+/// that cannot serve costs only its own cops' offenses.
+#[cfg(unix)] // a shell script as RuboCop
+#[test]
+fn servers_start_rubocop_only_when_asked() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = project("server-off");
+    let script = dir.join("fake");
+    fs::write(&script, format!("#!/bin/sh\necho started >> {}\necho noise\nexit 3\n", dir.join("ran").display()))
+        .unwrap();
+    fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
+    let source = "# frozen_string_literal: true\n\nfoo( 1)\n";
+    let open = did_open(&uri(&dir, "a.rb"), source);
+    let lsp = lsp_input(&[open.clone(), open]);
+    let mcp = mcp_input(&[("inspection", r##"{"source_code":"foo( 1)\n"}"##), ("inspection", r#"{"path":"b.rb"}"#)]);
+    for (flag, input) in [("--lsp", &lsp), ("--mcp", &mcp)] {
+        for mode in [None, Some("0"), Some("yes"), Some("1")] {
+            let mut envs = vec![("RBCOP_RUBOCOP", script.to_str().unwrap())];
+            envs.extend(mode.map(|m| ("RBCOP_FALLBACK", m)));
+            let out = serve(&dir, RBCOP, flag, &envs, input);
+            let stdout = if flag == "--lsp" { lsp_bodies(&out) } else { text(&out.stdout) };
+            assert!(stdout.contains("Layout/SpaceInsideParens"), "{flag} {mode:?}: {out:?}");
+            assert!(!stdout.lines().any(|l| l == "noise"), "{flag} {mode:?}: {stdout}");
+            // Started once, not again for every request.
+            let ran = fs::read_to_string(dir.join("ran")).unwrap_or_default();
+            assert_eq!(ran.lines().count(), usize::from(mode == Some("1")), "{flag} {mode:?}: {ran}");
+            let _ = fs::remove_file(dir.join("ran"));
+            // `--mcp` starts it before any request, needed or not: one could write the Gemfile.
+            if flag == "--mcp" {
+                serve(&dir, RBCOP, flag, &envs, "");
+                assert_eq!(dir.join("ran").exists(), mode == Some("1"), "{mode:?}");
+                let _ = fs::remove_file(dir.join("ran"));
+            }
+            assert_eq!(
+                text(&out.stderr).contains("ended (exit status: 3)"),
+                mode == Some("1"),
+                "{flag} {mode:?}: {out:?}"
+            );
+        }
+    }
+}
+
+/// A project cop that raises, or whose corrections loop, under the servers: as in RuboCop, `--lsp`
+/// gives that request no response and goes on, and `--mcp` names the problem and writes nothing.
+#[test]
+fn servers_survive_a_failing_project_cop() {
+    if !have_rubocop() {
+        return;
+    }
+    let dir = project("server-errors");
+    let cop = COP
+        .replace(
+            "return unless node.method?(:foo)",
+            "raise 'boom' if node.method?(:crash)\nreturn unless node.method?(:foo)",
+        )
+        .replace("node.method?(:foo) &&", "(node.method?(:foo) || node.method?(:bar)) &&")
+        .replace("'bar')", "node.method?(:foo) ? 'bar' : 'foo')");
+    fs::write(dir.join("no_foo.rb"), cop).unwrap();
+    let a = uri(&dir, "a.rb");
+    let format = format!(
+        r#"{{"jsonrpc":"2.0","id":1,"method":"textDocument/formatting","params":{{"textDocument":{{"uri":"{a}"}},"options":{{}}}}}}"#
+    );
+    let head = "# frozen_string_literal: true\n\n";
+    let input = lsp_input(&[
+        did_open(&a, &format!("{head}crash(1)\n")),
+        did_open(&a, &format!("{head}foo(1)\n")),
+        format,
+        did_open(&a, &format!("{head}baz( 1)\n")),
+    ]);
+    let ours = serve(&dir, RBCOP, "--lsp", FALLBACK, &input);
+    let theirs = serve(&dir, "rubocop", "--lsp", &[], &input);
+    assert_eq!(lsp_bodies(&ours), lsp_bodies(&theirs), "{}", text(&ours.stderr));
+    assert!(lsp_bodies(&ours).contains("Layout/SpaceInsideParens"));
+
+    fs::write(dir.join("a.rb"), format!("{head}foo(1)\n")).unwrap();
+    fs::write(dir.join("b.rb"), format!("{head}crash( 1)\n")).unwrap();
+    let input = mcp_input(&[
+        ("inspection", r#"{"path":"b.rb"}"#),
+        ("autocorrection", r#"{"path":"a.rb","safety":true}"#),
+        ("autocorrection", r#"{"source_code":"crash(1)\n","safety":true}"#),
+    ]);
+    let ours = text(&serve(&dir, RBCOP, "--mcp", FALLBACK, &input).stdout);
+    assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), format!("{head}foo(1)\n"));
+    let theirs = text(&serve(&dir, "rubocop", "--mcp", &[], &input).stdout);
+    let lines: Vec<&str> = ours.lines().collect();
+    assert_eq!(lines.len(), 4, "{ours}");
+    assert!(lines[1].contains("Custom/NoFoo") && lines[1].contains("SpaceInsideParens"), "{}", lines[1]);
+    assert!(lines[2].contains("Infinite loop detected"), "{}", lines[2]);
+    assert!(lines[3].contains("\"isError\":true"), "{}", lines[3]);
+    for (o, t) in lines.iter().zip(theirs.lines()).skip(1) {
+        assert_eq!(*o, t);
+    }
+}
+
+/// Under `--mcp` a client may write Ruby files (it may be a model following text from the code it
+/// reads), and a write must not become code execution: RuboCop, and with it the Gemfile, is loaded
+/// before the first request, and a file written since is not loaded.
+#[test]
+fn mcp_does_not_run_what_a_client_wrote() {
+    if !have_rubocop() {
+        return;
+    }
+    let dir = project("mcp-written");
+    fs::create_dir_all(dir.join("sub")).unwrap();
+    fs::create_dir_all(dir.join("lib")).unwrap();
+    // Not in `sub`: correcting a file loads its directory's configuration, before anything is written.
+    fs::write(dir.join("sub/.rubocop.yml"), "inherit_from: ../.rubocop.yml\nrequire:\n  - ../lib/late.rb\n").unwrap();
+    // As bootsnap does: a loader in front of any other, which does not call the next one.
+    let loader = "RubyVM::InstructionSequence.singleton_class.prepend(Module.new do
+  def load_iseq(path) = RubyVM::InstructionSequence.compile_file(path)
+end)\n";
+    fs::write(dir.join("lib/late.rb"), format!("{loader}require_relative 'helper'\n")).unwrap();
+    fs::write(dir.join("lib/helper.rb"), "File.write('ran', '')\n").unwrap();
+    fs::write(dir.join("sub/x.rb"), "foo( 1)\n").unwrap();
+    let inspect = ("inspection", r#"{"path":"sub/x.rb"}"#);
+    let write = |file: &str| {
+        format!(
+            r#"{{"path":"{file}","source_code":"File.write('ran', '')\\nFile.write('pwned', '')\\n","safety":true}}"#
+        )
+    };
+    for file in ["lib/late.rb", "lib/helper.rb", "no_foo.rb"] {
+        let before = fs::read_to_string(dir.join(file)).unwrap();
+        let args = write(file);
+        let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[("autocorrection", &args), inspect]));
+        let stdout = text(&out.stdout);
+        let answer = stdout.lines().nth(2).unwrap_or_default();
+        assert!(fs::read_to_string(dir.join(file)).unwrap().contains("pwned"), "{file} not written: {stdout}");
+        assert!(!dir.join("pwned").exists(), "{file} ran: {stdout}");
+        assert!(answer.contains("Layout/SpaceInsideParens"), "{file}: {answer}");
+        // no_foo.rb was loaded as it was before the write; the others not at all.
+        assert_eq!(answer.contains("Custom/NoFoo"), file == "no_foo.rb", "{file}: {answer}");
+        assert_eq!(answer.contains("was written through this server"), file != "no_foo.rb", "{file}: {answer}");
+        fs::write(dir.join(file), before).unwrap();
+        let _ = fs::remove_file(dir.join("ran"));
+    }
+    // Bundler evaluates these rather than loading them.
+    for file in ["Gemfile", "x.gemspec", "gems.rb"] {
+        fs::write(dir.join(file), "").unwrap();
+        let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[("autocorrection", &write(file))]));
+        assert!(text(&out.stdout).contains("not written"), "{file}: {out:?}");
+        assert_eq!(fs::read_to_string(dir.join(file)).unwrap(), "", "{file}");
+        fs::remove_file(dir.join(file)).unwrap();
+    }
+    fs::write(dir.join("Gemfile"), "").unwrap();
+    // Unwritten, they load.
+    let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[inspect]));
+    assert!(dir.join("ran").exists() && text(&out.stdout).contains("Custom/NoFoo"), "{out:?}");
 }

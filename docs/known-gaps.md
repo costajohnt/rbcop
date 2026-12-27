@@ -15,7 +15,11 @@ the project being linted (as RuboCop does, since RuboCop runs that same code):
   RBCOP_FALLBACK=0 to skip RuboCop` on stderr first (not under `RBCOP_FALLBACK=1`, which asked for
   it). Under `--lsp`, `--mcp`, the server options, `--editor-mode` or `--stdin` (an editor opening
   a project), given anywhere (command line, `.rubocop`, `RUBOCOP_OPTS`, abbreviated), it runs only
-  with `RBCOP_FALLBACK=1`; the language and MCP servers lint natively and never start RuboCop for a file. Turn it off with `RBCOP_FALLBACK=0`: the fallback then starts no Ruby at all,
+  with `RBCOP_FALLBACK=1`. `--lsp` and `--mcp` then keep one RuboCop running (#919), which has the
+  project's Ruby loaded from its start until the server ends: `--mcp` starts it before it reads a
+  request, and it never loads a file that a client had this server write (a subdirectory's
+  configuration may require one later): it reports that file instead, until the server is restarted. A client's source for a Gemfile, gems.rb
+  or gemspec is refused. RuboCop's own server does neither. Turn it off with `RBCOP_FALLBACK=0`: the fallback then starts no Ruby at all,
   and rbcop skips those cops (or refuses those options) with a notice.
 - **ERB in config files** (#650): a `.rubocop.yml` (or inherited file) containing `<%` is rendered
   by `ruby -rerb` in that file's directory, which runs the template's code. Only files with ERB tags
@@ -336,6 +340,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   where RuboCop offers its edit. The server's stderr log carries the same lines, but an error while
   handling a request is logged as `[server] Error <message>` without RuboCop's exception class for
   rbcop's own errors and without the backtrace line; as in RuboCop such a request gets no response.
+  Plugin and custom cops rbcop does not implement run only with `RBCOP_FALLBACK=1` (above). If that
+  RuboCop cannot start or ends, stderr says so once and the server goes on with rbcop's own cops; it
+  is started again after the next save.
 - `--mcp` (#293) answers as RuboCop's MCP server does on the `mcp` gem 0.25.0, line for line
   (tests/mcp, recorded with `scripts/mcp.sh`): the same `rubocop_inspection`,
   `rubocop_autocorrection` and `rubocop_explain` tools, schemas, results and JSON-RPC errors.
@@ -381,9 +388,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   `else` returns `nil`); likewise Lint/Void misses `1` in `begin; 1; else; 2; end` (#608).
 - `0.. ..3` at TargetRubyVersion 2.6 (the parser gem's `(0..)..3`): rbcop accepts it, but cops see
   Prism's `0..(..3)`; only Layout/SpaceInsideRangeLiteral skips the inner beginless range (#609).
-- `--lsp` and `--mcp` run only the cops rbcop implements: plugin cops it does not implement are
-  not run (the per-file fallback never runs there, `RBCOP_FALLBACK=1` or not) and the skipped-cops
-  notice is not printed. `--mcp` reads a file that is not UTF-8 lossily, and an I/O error other
+- `--lsp` and `--mcp` run only the cops rbcop implements unless `RBCOP_FALLBACK=1` (above), and
+  print no skipped-cops notice. `--mcp` reads a file that is not UTF-8 lossily, and an I/O error other
   than the ones RuboCop turns into a tool error is reported in Errno's words but not always with
   Ruby's exact message; `Kernel#Integer` cursors such as `0x1` are refused. A buffer with
   an encoding magic comment is inspected as UTF-8 text, as RuboCop inspects it, but a corrected one

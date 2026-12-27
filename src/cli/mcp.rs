@@ -8,7 +8,7 @@
 use super::serve::{CallOptions, Json, Runtime};
 use rbcop::autocorrect;
 use rbcop::config::validator::smart_path;
-use rbcop::config::{RUBOCOP_VERSION, Resolved, Store, expand_path, ruby_path};
+use rbcop::config::{Options, RUBOCOP_VERSION, Resolved, Store, expand_path, ruby_path};
 use rbcop::formatter::{Off, json};
 use std::io::{BufRead, Read, Write};
 use std::path::{Path, PathBuf};
@@ -62,7 +62,7 @@ impl From<super::serve::Fail> for ToolFail {
 }
 
 /// StdioTransport#open: answer each line until stdin ends (or a line is too long).
-pub fn serve(store: Store, pwd_config: Arc<Resolved>) -> Result<u8, String> {
+pub fn serve(store: Store, pwd_config: Arc<Resolved>, opts: Options) -> Result<u8, String> {
     let roots = autocorrect::write_roots(store.cwd(), &[]);
     // An agent isn't an editor: offenses are located and worded as on the command line, and one
     // cop crashing on one file does not cost the rest of the request.
@@ -70,8 +70,11 @@ pub fn serve(store: Store, pwd_config: Arc<Resolved>) -> Result<u8, String> {
     rbcop::cop::record_edits();
     // The repository the `changed` scope asks, fixed before any request can plant another.
     let repo = rbcop::targets::pin_repository();
-    let mut runtime = Runtime::new(store, pwd_config, false);
+    let mut runtime = Runtime::new(store, pwd_config, opts, false);
     runtime.raise_cop_error = false;
+    // Under RBCOP_FALLBACK=1, before any request: one may write the Gemfile or a cop file, and the
+    // project's Ruby runs as it is now. What is loaded later is checked against `written`.
+    runtime.start_rubocop();
     let metadata: Vec<(PathBuf, Option<(u64, u64)>)> =
         repo.map_or(Vec::new(), |r| [&r.git_dir, &r.common_dir].map(|d| (d.clone(), file_id(d))).to_vec());
     let mut server = Server { runtime, roots, metadata, initialized: false };
@@ -560,6 +563,9 @@ impl Server {
                     ruby_path(&real)
                 )));
             }
+            // The client's own code, unlike what `correct_file` corrects: before the write, so that
+            // one that fails halfway counts.
+            self.runtime.written.push(real);
             self.write_file(path, &corrected)?;
         }
         Ok(corrected)
@@ -736,7 +742,8 @@ fn runs_code_when_loaded(path: &Path) -> bool {
 
 /// Deliberate difference: a file Bundler evaluates, which any `ruby` rbcop starts under
 /// `bundle exec` does: the bundle's own Gemfile whatever its name, or one named as a Gemfile
-/// (`Gemfile.local`, `rails.gemfile`), gems.rb or a gemspec.
+/// (`Gemfile.local`, `rails.gemfile`), gems.rb or a gemspec. The RuboCop child's load guard does not
+/// see it either.
 fn bundle_file(real: &Path) -> bool {
     let name = real.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
     name.starts_with("gemfile")

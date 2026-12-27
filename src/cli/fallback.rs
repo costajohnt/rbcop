@@ -2,6 +2,7 @@
 //! a RuboCop subprocess that runs exactly those cops, whose offenses are merged into rbcop's report,
 //! when a RuboCop is found (`rubocop`); else, or under RBCOP_FALLBACK=0, a notice on stderr.
 
+use super::serve::Json;
 use rbcop::autocorrect::Mode;
 use rbcop::config::{Options, Resolved};
 use rbcop::cop::{Offense, Severity};
@@ -12,6 +13,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
 const FORMATTER: &str = include_str!("../fallback_formatter.rb");
+const SERVER: &str = include_str!("../fallback_server.rb");
 
 /// Loaded through RUBYOPT before RuboCop: the child reads no `.rubocop` arguments file (the prepend
 /// on the singleton class outlives RuboCop's own `def self.read_as_arguments`). In its place come the
@@ -163,6 +165,20 @@ pub fn delegate(program: &str, args: &[String]) -> u8 {
     2
 }
 
+/// The cops rbcop runs itself. A cop whose class a `require:`d local file defines or reopens is not
+/// among them (#801).
+pub fn native() -> Vec<&'static str> {
+    let own = rbcop::plugin::cops().iter().map(|c| c.name);
+    own.filter(|n| !rbcop::helpers::cop_registry::is_custom(n)).chain(["Lint/Syntax"]).collect()
+}
+
+/// RuboCop's --except rejects a native plugin's cops when that plugin is not loaded: only the cops of
+/// `names` some resolved config has an entry for (a plugin's entries come with its default.yml).
+pub fn known<'c>(names: Vec<&'static str>, configs: impl IntoIterator<Item = &'c Resolved>) -> Vec<&'static str> {
+    let known: HashSet<&str> = configs.into_iter().flat_map(|c| c.hash.0.iter().map(|(k, _)| k.as_str())).collect();
+    names.into_iter().filter(|&n| n == "Lint/Syntax" || known.contains(n)).collect()
+}
+
 /// Registered cops (Registry.global, a plugin's cops with or without a default.yml entry) enabled
 /// and selected in any of `configs` that rbcop does not implement. Custom cops are counted as
 /// required code.
@@ -291,51 +307,12 @@ pub fn run(
     c: Child,
     cached: Option<Cached>,
 ) -> Result<Found, String> {
-    let mut out = HashMap::new();
     let mut found = Found::default();
     if files.is_empty() {
         return Ok(found);
     }
     let program = c.program;
     announce(program, c.what);
-    let mut words = program.split_whitespace();
-    let Some(bin) = words.next() else { return Err("rbcop: RBCOP_RUBOCOP is empty".into()) };
-    // A fresh directory (create_dir fails if it exists) so nothing else in the temp dir can choose
-    // the Ruby that runs.
-    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
-    let dir = std::env::temp_dir().join(format!("rbcop-fallback-{}-{nanos}", std::process::id()));
-    std::fs::create_dir(&dir).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", dir.display()))?;
-    struct Remove(PathBuf);
-    impl Drop for Remove {
-        fn drop(&mut self) {
-            let _ = std::fs::remove_dir_all(&self.0);
-        }
-    }
-    let dir = Remove(dir);
-    let write = |name: &str, text: &str| -> Result<PathBuf, String> {
-        let path = dir.0.join(name);
-        std::fs::write(&path, text).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", path.display()))?;
-        Ok(path)
-    };
-    let fmt = write("formatter.rb", FORMATTER)?;
-    let mut pre = write("preload.rb", PRELOAD)?.display().to_string();
-    // RUBYOPT is split on whitespace, with no quoting: a temp directory whose path has some (a
-    // Windows user name) goes to RUBYLIB, and the file is required by name from there.
-    let mut rubylib = None;
-    if pre.contains(char::is_whitespace) {
-        let lib = dir.0.join("lib");
-        pre = "rbcop_fallback_preload".into();
-        std::fs::create_dir(&lib).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", lib.display()))?;
-        write(&format!("lib/{pre}.rb"), PRELOAD)?;
-        let old = std::env::var_os("RUBYLIB").unwrap_or_default();
-        let paths = std::iter::once(lib).chain(std::env::split_paths(&old).filter(|p| !p.as_os_str().is_empty()));
-        rubylib = Some(std::env::join_paths(paths).map_err(|e| format!("rbcop: RBCOP_FALLBACK: RUBYLIB: {e}"))?);
-    }
-    let rubyopt = match std::env::var("RUBYOPT") {
-        Ok(v) if !v.is_empty() => format!("-r{pre} {v}"),
-        _ => format!("-r{pre}"),
-    };
-
     // Lint/Syntax cannot be excluded; the formatter drops its offenses.
     let except: Vec<&str> = implemented
         .iter()
@@ -343,12 +320,10 @@ pub fn run(
         .filter(|&n| n != "Lint/Syntax")
         .chain(c.except.iter().map(String::as_str))
         .collect();
-    let mut cmd = Command::new(resolve_program(bin));
+    let Setup { dir, formatter, mut cmd, mut args } = setup(&c, cwd, FORMATTER)?;
     // The offenses go to a file: what cops print themselves (rubocop-require_tools' notes) reaches
     // stdout as it would from RuboCop.
     let report = dir.0.join("offenses");
-    cmd.args(words);
-    let mut args: Vec<std::ffi::OsString> = Vec::new();
     // RuboCop inspects in parallel only with its result cache on (#831), also when rbcop's is off:
     // the child's lives in this run's directory, so it is always cold (no cached offenses come
     // back) and removed with it. RUBOCOP_CACHE_ROOT wins over the config's CacheRootDirectory;
@@ -362,32 +337,13 @@ pub fn run(
     } else {
         args.extend(["--cache", "false"].map(Into::into));
     }
-    args.extend(["--require".into(), fmt.into(), "--format".into(), "RbcopFallbackFormatter".into()]);
+    args.extend(["--require".into(), formatter.into(), "--format".into(), "RbcopFallbackFormatter".into()]);
     args.extend(["--out".into(), report.clone().into()]);
     if !except.is_empty() {
         args.extend(["--except".into(), except.join(",").into()]);
     }
     if implemented.is_empty() {
         cmd.env("RBCOP_FALLBACK_SYNTAX", "1");
-    }
-    cmd.current_dir(cwd)
-        .env_remove("RBCOP_FALLBACK")
-        // rbcop has applied `.rubocop` and RUBOCOP_OPTS and forwards what the child needs. Read
-        // again, a `--format`, `-o` or `--stderr` there would break the output protocol.
-        .env_remove("RUBOCOP_OPTS")
-        .env("RUBYOPT", rubyopt)
-        .env("RBCOP_REGISTRY", rbcop::helpers::cop_registry::REGISTRY.join(","))
-        .env("RBCOP_NATIVE_GEMS", rbcop::plugin::plugins().map(|p| p.gem).collect::<Vec<_>>().join(","))
-        .stdin(Stdio::null());
-    // A registered plugin's gem need not have every cop its Rust has: RuboCop would refuse their
-    // names in --except and in the config, which rbcop has checked.
-    let registered = rbcop::plugin::registered_cops();
-    if !registered.is_empty() {
-        args.push("--ignore-unrecognized-cops".into());
-        cmd.env("RBCOP_REGISTERED", registered.iter().map(|c| c.name).collect::<Vec<_>>().join(","));
-    }
-    if let Some(paths) = rubylib {
-        cmd.env("RUBYLIB", paths);
     }
     // The handshake's answer goes to the child's fd 3, so its stdin stays RuboCop's.
     #[cfg(not(unix))]
@@ -415,39 +371,6 @@ pub fn run(
         }
         None => None,
     };
-    let o = c.opts;
-    if let Some(cfg) = &o.config_file {
-        args.extend(["--config".into(), cfg.into()]);
-    }
-    if !o.only.is_empty() {
-        args.extend(["--only".into(), o.only.join(",").into()]);
-    }
-    // The pending flags are forwarded only as given: --disable-pending-cops wins over `NewCops:
-    // enable` (Registry#enabled_pending_cop?). The child's pending-cops banner is silenced by the
-    // formatter file; rbcop prints its own.
-    for (on, flag) in [
-        (o.enable_pending_cops, "--enable-pending-cops"),
-        (o.disable_pending_cops, "--disable-pending-cops"),
-        (o.force_default_config, "--force-default-config"),
-        (rbcop::directives::ignoring_disable_comments(), "--ignore-disable-comments"),
-        (rbcop::runner::display_suppressed(), "--display-suppressed"),
-        (rbcop::helpers::lsp::enabled(), "--editor-mode"),
-        (o.ignore_parent_exclusion, "--ignore-parent-exclusion"),
-        (o.ignore_unrecognized_cops && registered.is_empty(), "--ignore-unrecognized-cops"),
-        (o.safe, "--safe"),
-        (o.all_cops == Some(true), "--enable-all-cops"),
-        (o.all_cops == Some(false), "--disable-all-cops"),
-        (o.preview == Some(true), "--preview"),
-        (o.preview == Some(false), "--no-preview"),
-        (c.only_guide, "--only-guide-cops"),
-        (c.force_exclusion, "--force-exclusion"),
-        (c.autocorrect == Some(Mode::Safe), "--autocorrect"),
-        (c.autocorrect == Some(Mode::All), "--autocorrect-all"),
-    ] {
-        if on {
-            args.push(flag.into());
-        }
-    }
     // With --stdin, RuboCop reads the same source on its stdin; under -a/-A the formatter file
     // writes the corrected source to `stdin` rather than printing it.
     let stdin_out = dir.0.join("stdin");
@@ -459,17 +382,7 @@ pub fn run(
         None => args.push("--".into()),
     }
     args.extend(files.iter().map(Into::into));
-    // On Windows `rubocop` is a .bat, and cmd.exe runs at most 8,191 characters: --except alone is
-    // longer. Elsewhere the files of a large project can pass ARG_MAX (1 MiB on macOS, the
-    // environment included). The arguments go to a file then, which PRELOAD reads.
-    if cfg!(windows) || args.iter().map(|a| a.len() + 1).sum::<usize>() > ARGV_BYTES {
-        let bytes: Vec<_> = args.iter().map(|a| a.as_encoded_bytes()).collect();
-        let path = dir.0.join("args");
-        std::fs::write(&path, bytes.join(&0)).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", path.display()))?;
-        cmd.env("RBCOP_FALLBACK_ARGS", path);
-    } else {
-        cmd.args(&args);
-    }
+    pass_args(&mut cmd, &args, &dir)?;
     // Under -a/-A the offsets refer to the source RuboCop read, which it then rewrites.
     let originals: HashMap<&PathBuf, Arc<str>> = if c.autocorrect.is_some() {
         files
@@ -557,6 +470,142 @@ pub fn run(
             "rbcop: RBCOP_FALLBACK: {program} failed ({status}); set RBCOP_FALLBACK=0 to skip the cops rbcop cannot run"
         ));
     };
+    parse_report(body, program, &originals, &mut found)?;
+    Ok(found)
+}
+
+/// A directory removed when dropped.
+struct Remove(PathBuf);
+
+impl Drop for Remove {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+/// The RuboCop command with rbcop's Ruby files preloaded and the options that decide what its
+/// configuration says: `run` and `Server` add their own.
+struct Setup {
+    /// Holds the Ruby files; the child needs it until they are loaded.
+    dir: Remove,
+    formatter: PathBuf,
+    cmd: Command,
+    args: Vec<std::ffi::OsString>,
+}
+
+fn setup(c: &Child, cwd: &Path, formatter: &str) -> Result<Setup, String> {
+    let mut words = c.program.split_whitespace();
+    let Some(bin) = words.next() else { return Err("rbcop: RBCOP_RUBOCOP is empty".into()) };
+    // A fresh directory (create_dir fails if it exists) so nothing else in the temp dir can choose
+    // the Ruby that runs.
+    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
+    let dir = std::env::temp_dir().join(format!("rbcop-fallback-{}-{nanos}", std::process::id()));
+    std::fs::create_dir(&dir).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", dir.display()))?;
+    let dir = Remove(dir);
+    let write = |name: &str, text: &str| -> Result<PathBuf, String> {
+        let path = dir.0.join(name);
+        std::fs::write(&path, text).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", path.display()))?;
+        Ok(path)
+    };
+    let fmt = write("formatter.rb", formatter)?;
+    let mut pre = write("preload.rb", PRELOAD)?.display().to_string();
+    // RUBYOPT is split on whitespace, with no quoting: a temp directory whose path has some (a
+    // Windows user name) goes to RUBYLIB, and the file is required by name from there.
+    let mut rubylib = None;
+    if pre.contains(char::is_whitespace) {
+        let lib = dir.0.join("lib");
+        pre = "rbcop_fallback_preload".into();
+        std::fs::create_dir(&lib).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", lib.display()))?;
+        write(&format!("lib/{pre}.rb"), PRELOAD)?;
+        let old = std::env::var_os("RUBYLIB").unwrap_or_default();
+        let paths = std::iter::once(lib).chain(std::env::split_paths(&old).filter(|p| !p.as_os_str().is_empty()));
+        rubylib = Some(std::env::join_paths(paths).map_err(|e| format!("rbcop: RBCOP_FALLBACK: RUBYLIB: {e}"))?);
+    }
+    let rubyopt = match std::env::var("RUBYOPT") {
+        Ok(v) if !v.is_empty() => format!("-r{pre} {v}"),
+        _ => format!("-r{pre}"),
+    };
+    let mut cmd = Command::new(resolve_program(bin));
+    cmd.args(words);
+    let mut args: Vec<std::ffi::OsString> = Vec::new();
+    cmd.current_dir(cwd)
+        .env_remove("RBCOP_FALLBACK")
+        // rbcop has applied `.rubocop` and RUBOCOP_OPTS and forwards what the child needs. Read
+        // again, a `--format`, `-o` or `--stderr` there would break the output protocol.
+        .env_remove("RUBOCOP_OPTS")
+        .env("RUBYOPT", rubyopt)
+        .env("RBCOP_FALLBACK_PRELOAD", format!("-r{pre}"))
+        .env("RBCOP_REGISTRY", rbcop::helpers::cop_registry::REGISTRY.join(","))
+        .env("RBCOP_NATIVE_GEMS", rbcop::plugin::plugins().map(|p| p.gem).collect::<Vec<_>>().join(","))
+        .stdin(Stdio::null());
+    // A registered plugin's gem need not have every cop its Rust has: RuboCop would refuse their
+    // names in --except and in the config, which rbcop has checked.
+    let registered = rbcop::plugin::registered_cops();
+    if !registered.is_empty() {
+        args.push("--ignore-unrecognized-cops".into());
+        cmd.env("RBCOP_REGISTERED", registered.iter().map(|c| c.name).collect::<Vec<_>>().join(","));
+    }
+    if let Some(paths) = rubylib {
+        cmd.env("RUBYLIB", paths);
+    }
+    let o = c.opts;
+    if let Some(cfg) = &o.config_file {
+        args.extend(["--config".into(), cfg.into()]);
+    }
+    if !o.only.is_empty() {
+        args.extend(["--only".into(), o.only.join(",").into()]);
+    }
+    // The pending flags are forwarded only as given: --disable-pending-cops wins over `NewCops:
+    // enable` (Registry#enabled_pending_cop?). The child's pending-cops banner is silenced by the
+    // formatter file; rbcop prints its own.
+    for (on, flag) in [
+        (o.enable_pending_cops, "--enable-pending-cops"),
+        (o.disable_pending_cops, "--disable-pending-cops"),
+        (o.force_default_config, "--force-default-config"),
+        (rbcop::directives::ignoring_disable_comments(), "--ignore-disable-comments"),
+        (rbcop::runner::display_suppressed(), "--display-suppressed"),
+        (rbcop::helpers::lsp::enabled(), "--editor-mode"),
+        (o.ignore_parent_exclusion, "--ignore-parent-exclusion"),
+        (o.ignore_unrecognized_cops && registered.is_empty(), "--ignore-unrecognized-cops"),
+        (o.safe, "--safe"),
+        (o.all_cops == Some(true), "--enable-all-cops"),
+        (o.all_cops == Some(false), "--disable-all-cops"),
+        (o.preview == Some(true), "--preview"),
+        (o.preview == Some(false), "--no-preview"),
+        (c.only_guide, "--only-guide-cops"),
+        (c.force_exclusion, "--force-exclusion"),
+        (c.autocorrect == Some(Mode::Safe), "--autocorrect"),
+        (c.autocorrect == Some(Mode::All), "--autocorrect-all"),
+    ] {
+        if on {
+            args.push(flag.into());
+        }
+    }
+    Ok(Setup { dir, formatter: fmt, cmd, args })
+}
+
+fn pass_args(cmd: &mut Command, args: &[std::ffi::OsString], dir: &Remove) -> Result<(), String> {
+    // On Windows `rubocop` is a .bat, and cmd.exe runs at most 8,191 characters: --except alone is
+    // longer. Elsewhere the files of a large project can pass ARG_MAX (1 MiB on macOS, the
+    // environment included). The arguments go to a file then, which PRELOAD reads.
+    if cfg!(windows) || args.iter().map(|a| a.len() + 1).sum::<usize>() > ARGV_BYTES {
+        let bytes: Vec<_> = args.iter().map(|a| a.as_encoded_bytes()).collect();
+        let path = dir.0.join("args");
+        std::fs::write(&path, bytes.join(&0)).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", path.display()))?;
+        cmd.env("RBCOP_FALLBACK_ARGS", path);
+    } else {
+        cmd.args(args);
+    }
+    Ok(())
+}
+
+/// Reads the lines RbcopFallbackFormatter wrote into `found`.
+fn parse_report(
+    body: &str,
+    program: &str,
+    originals: &HashMap<&PathBuf, Arc<str>>,
+    found: &mut Found,
+) -> Result<(), String> {
     let mut names: HashMap<String, &'static str> = HashMap::new();
     for line in body.lines() {
         if let Some(path) = line.strip_prefix("rbcop-fallback-uncached\t") {
@@ -608,10 +657,160 @@ pub fn run(
             todo: false,
             edits: (!edits.is_empty()).then(|| edits.split(';').filter_map(parse_edit).collect()),
         };
-        out.entry(path).or_insert_with(Vec::new).push(offense);
+        found.offenses.entry(path).or_default().push(offense);
     }
-    found.offenses = out;
-    Ok(found)
+    Ok(())
+}
+
+/// One buffer for the server's RuboCop to inspect.
+#[derive(Clone, Copy)]
+pub struct Request<'a> {
+    pub path: &'a Path,
+    pub source: &'a str,
+    pub only: &'a [String],
+    pub except: &'a [String],
+    /// The cops rbcop runs itself; empty: RuboCop runs every cop (Store::copless_plugin_file).
+    pub implemented: &'a [&'a str],
+    pub autocorrect: Option<Mode>,
+    /// CallOptions::editing
+    pub editing: bool,
+}
+
+/// What it found there.
+pub struct Reply {
+    pub offenses: Vec<Offense>,
+    /// Runner#errors and #warnings, which it has printed.
+    pub errors: Vec<String>,
+    pub warnings: Vec<String>,
+    /// The corrections looped (Runner::InfiniteCorrectionLoop, among `errors`).
+    pub looped: bool,
+    /// The buffer, corrected under `autocorrect`.
+    pub source: String,
+}
+
+/// Why there is no `Reply`: RuboCop ended, or it could not inspect this buffer.
+pub enum Failure {
+    Ended(String),
+    Request(String),
+}
+
+/// A RuboCop that stays running for `--lsp` and `--mcp` (src/fallback_server.rb), so the project's
+/// configuration and cops load once. It ends when its stdin closes, so also when rbcop is killed.
+/// Its code and configuration are those of its start, as in RuboCop's own servers.
+pub struct Server {
+    program: String,
+    child: std::process::Child,
+    requests: std::process::ChildStdin,
+    replies: std::io::BufReader<std::process::ChildStdout>,
+    /// The next request rebuilds the project index.
+    pub reset_index: bool,
+}
+
+/// What a reply starts with (RbcopServer::MARK).
+const REPLY: &[u8] = b"\x1Erbcop-fallback ";
+
+impl Server {
+    /// Starts RuboCop and waits until it has loaded its configuration.
+    pub fn start(program: &str, opts: &Options, cwd: &Path) -> Result<Server, String> {
+        // The command line's --only is for its own run: a server's cops come with each request.
+        let opts = Options { only: Vec::new(), ..opts.clone() };
+        let c = Child {
+            program,
+            what: "",
+            opts: &opts,
+            except: &[],
+            only_guide: false,
+            force_exclusion: false,
+            autocorrect: None,
+            stdin: None,
+            parallel: false,
+        };
+        let Setup { dir, formatter, mut cmd, mut args } = setup(&c, cwd, &format!("{FORMATTER}\n{SERVER}"))?;
+        args.extend(["--cache".into(), "false".into(), "--require".into(), formatter.into()]);
+        pass_args(&mut cmd, &args, &dir)?;
+        let mut child = cmd
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .map_err(|e| format!("rbcop: RBCOP_FALLBACK: cannot run {program}: {e}"))?;
+        let requests = child.stdin.take().expect("piped");
+        let replies = std::io::BufReader::new(child.stdout.take().expect("piped"));
+        let mut server = Server { program: program.into(), child, requests, replies, reset_index: false };
+        server.reply()?;
+        Ok(server)
+    }
+
+    /// `written`: files it must not load (Runtime::written).
+    pub fn inspect(&mut self, r: &Request, written: &[PathBuf]) -> Result<Reply, Failure> {
+        let list = |l: &mut dyn Iterator<Item = &str>| Json::Arr(l.map(|s| Json::Str(s.into())).collect());
+        let mode = match r.autocorrect {
+            None => Json::Null,
+            Some(Mode::Safe) => Json::Str("safe".into()),
+            Some(Mode::All) => Json::Str("all".into()),
+        };
+        let native = r.implemented.iter().copied().filter(|&n| n != "Lint/Syntax");
+        let request = [
+            ("path", Json::Str(rbcop::config::ruby_path(r.path))),
+            ("source", Json::Str(r.source.into())),
+            ("only", list(&mut r.only.iter().map(String::as_str))),
+            ("except", list(&mut native.chain(r.except.iter().map(String::as_str)))),
+            ("autocorrect", mode),
+            ("editing", Json::Bool(r.editing)),
+            ("lsp", Json::Bool(rbcop::helpers::lsp::enabled())),
+            ("every_cop", Json::Bool(r.implemented.is_empty())),
+            ("written", Json::Arr(written.iter().map(|p| Json::Str(rbcop::config::ruby_path(p))).collect())),
+            ("reset_index", Json::Bool(std::mem::take(&mut self.reset_index))),
+        ];
+        let line = Json::Obj(request.map(|(k, v)| (k.to_string(), v)).into()).text() + "\n";
+        // A child that has ended: `reply` says so.
+        let _ = std::io::Write::write_all(&mut self.requests, line.as_bytes());
+        let reply = self.reply().map_err(Failure::Ended)?;
+        let failed = |why: &str| {
+            Failure::Request(format!("rbcop: RBCOP_FALLBACK: {} failed on {}: {why}", self.program, r.path.display()))
+        };
+        if let Some(e) = reply.get("failed") {
+            return Err(failed(&e.string()));
+        }
+        let report = reply.get("report").map_or(String::new(), Json::string);
+        let body = report.strip_suffix("rbcop-fallback-done\n").ok_or_else(|| failed("it did not finish"))?;
+        let mut found = Found::default();
+        parse_report(body, &self.program, &HashMap::new(), &mut found).map_err(Failure::Request)?;
+        let strings = |key| reply.get(key).map_or(&[][..], Json::items).iter().map(Json::string).collect();
+        Ok(Reply {
+            offenses: found.offenses.into_values().flatten().collect(),
+            errors: strings("errors"),
+            warnings: strings("warnings"),
+            looped: matches!(reply.get("looped"), Some(Json::Bool(true))),
+            source: reply.get("source").map_or(String::new(), Json::string),
+        })
+    }
+
+    /// The next reply. What a wrapper printed before RuboCop took over stdout goes to stderr.
+    fn reply(&mut self) -> Result<Json, String> {
+        use std::io::{BufRead, Write};
+        loop {
+            let mut line = Vec::new();
+            if !matches!(self.replies.read_until(b'\n', &mut line), Ok(1..)) {
+                let _ = self.child.kill();
+                let status = self.child.wait().map_or(String::new(), |s| format!(" ({s})"));
+                return Err(format!("rbcop: RBCOP_FALLBACK: {} ended{status}", self.program));
+            }
+            let at = line.windows(REPLY.len()).position(|w| w == REPLY);
+            let _ = std::io::stderr().write_all(&line[..at.unwrap_or(line.len())]);
+            if let Some(at) = at {
+                return Json::parse(&String::from_utf8_lossy(&line[at + REPLY.len()..]))
+                    .map_err(|e| format!("rbcop: RBCOP_FALLBACK: unexpected output from {}: {e}", self.program));
+            }
+        }
+    }
+}
+
+/// Stopped rather than left to notice its closed stdin: a server drops the one it replaces.
+impl Drop for Server {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
 }
 
 /// One `begin,end,hex(replacement)` correction of the formatter's last field.

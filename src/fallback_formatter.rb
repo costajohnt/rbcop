@@ -172,6 +172,15 @@ module RbcopFiles
     except = Array(options[:except])
     return if except.empty?
 
+    # A server asks for every request: the answer changes only with the Ruby files loaded.
+    seen = [$LOADED_FEATURES.size, except]
+    if @seen == seen
+      options[:except] = except - FOREIGN.map(&:cop_name)
+      return
+    end
+    @seen = seen
+    FOREIGN.clear
+
     native = except.to_set
     gems = %w[rubocop rubocop-ast] + ENV.fetch('RBCOP_NATIVE_GEMS', '').split(',')
     roots = gems.filter_map { |g| Gem.loaded_specs[g]&.full_gem_path }
@@ -242,7 +251,7 @@ RuboCop::Runner.prepend(Module.new do
   # A directive in the file may opt one of the child's cops in (any mode, naming the cop or its
   # department).
   private def rbcop_opted_in?(file)
-    lines = File.binread(file).scan(RbcopFiles::DIRECTIVE)
+    lines = (@options[:stdin]&.b || File.binread(file)).scan(RbcopFiles::DIRECTIVE)
     return false if lines.empty?
 
     @rbcop_names ||= RuboCop::Cop::Registry.global.names - Array(@options[:except]) - ['Lint/Syntax']
