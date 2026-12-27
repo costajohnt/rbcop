@@ -78,8 +78,13 @@ rbcop pins and refuses there (and nothing beyond it):
   case).
 - The MCP tools refuse to write configuration rbcop would evaluate on a later call: any `.yml` or
   `.yaml` file (a `.rubocop.yml`, or anything one inherits from, has its ERB rendered by `ruby`)
-  and the `.rubocop` options file (`tests/mcp.rs`). Ruby files, Gemfile and gemspecs included, are
-  written as RuboCop writes them.
+  and the `.rubocop` options file (`tests/mcp.rs`). Ruby files are written as RuboCop writes
+  them.
+- `rubocop_autocorrection` with `source_code` never writes over a file Bundler evaluates: the
+  `BUNDLE_GEMFILE` in use, a `Gemfile*` or `*.gemfile`, `gems.rb` or a `*.gemspec`. Under
+  `bundle exec`, the next `ruby` rbcop starts would run what the client wrote. Correcting such a
+  file by `path` alone, and a `dry_run`, work as in RuboCop. Ruby files a Gemfile itself loads are
+  not recognised.
 - `rubocop_autocorrection` with `source_code` and a `path` writes the corrected code only over an
   existing regular file that is Ruby by RuboCop's defaults alone: its extension or exact file name
   is in default.yml's `AllCops: Include`, or it has no extension and a `#!` line. A file with a
