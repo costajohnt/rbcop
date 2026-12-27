@@ -52,7 +52,7 @@ index uses. Neither moves unless the new release needs it, but check both:
   `scripts/gen_node_kinds.py` (usage in its header), and bump `PRISM_VERSION` and the `prism` entry of ci.yml `GEMS`.
   At the vendored version, `scripts/prism-patch.sh 1.9.0 $S/prism` reproduces `vendor/ruby-prism`
   exactly (`diff -r` prints nothing).
-- rubydex: `vendor/rubydex/Cargo.toml` names the gem version it came from (0.4.1). If the gem home
+- rubydex: `vendor/rubydex/Cargo.toml` names the gem version it came from (0.4.1) on its first line. If the gem home
   the recordings use holds another rubydex, copy that gem's `rust/rubydex` crate over it, redo the
   `rbcop patch` removals listed at the top of that Cargo.toml, and rerun the project-index tests.
 
