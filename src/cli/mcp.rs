@@ -743,7 +743,9 @@ fn bundle_file(real: &Path) -> bool {
         || name.ends_with(".gemfile")
         || name == "gems.rb"
         || name.ends_with(".gemspec")
-        || std::env::var_os("BUNDLE_GEMFILE").is_some_and(|g| std::fs::canonicalize(g).is_ok_and(|g| g == real))
+        || std::env::var_os("BUNDLE_GEMFILE")
+            .and_then(|g| file_id(Path::new(&g)))
+            .is_some_and(|id| file_id(real) == Some(id))
 }
 
 /// The file's first line without its line break ("" when unreadable or empty).
