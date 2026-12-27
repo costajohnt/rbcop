@@ -717,6 +717,7 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
 /// `current`: the tokens the simulation has from `from` on; `Relexed` when that parse reads others.
 /// `frames`: where in `prefix` the open constructs start, and their openers in `text`.
 /// ponytail: one Prism parse of the rest of the file per resume point, capped by the caller.
+#[allow(clippy::too_many_arguments)]
 fn first_error_after(
     text: &str,
     prefix: &str,
