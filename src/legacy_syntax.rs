@@ -678,6 +678,8 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
         || kind.contains("_term")
         || kind.starts_with("expect_eol")
         || kind == "expect_expression_after_operator"
+        // `[not]`, `foo(1, not)`
+        || kind == "expect_lparen_after_not_other"
         // a second `else` up to 2.5 (`runner::useless_elses` blanks the first)
         || kind == "begin_lonely_else";
     let truncated =
@@ -692,8 +694,6 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
         // Located at the `=`, `,`, ... (but `_after_operator` at the failing token); the parser
         // fails on what follows.
         "write_target_unexpected" => end,
-        // `[not]`, `foo(1, not)`: located at the token after the `not`.
-        "expect_lparen_after_not_other" => start,
         // A trailing `,` in parameters: `f_args` shifts it and fails on the `)` / `|` after it.
         // A unary operator without its operand: fails on the token after it.
         "parameter_wild_loose_comma" | "unary_receiver" => tokens
