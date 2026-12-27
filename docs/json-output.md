@@ -50,7 +50,7 @@ reading RuboCop's source.
 
 | Field | Value |
 |---|---|
-| `rubocop_version` | the RuboCop release rbcop matches (`1.93.0`), not rbcop's own version (`rbcop -V` prints both) |
+| `rubocop_version` | the RuboCop release rbcop matches (`1.93.0`), not rbcop's own version (`rbcop --rbcop-version` prints both) |
 | `ruby_engine` | always `"ruby"` |
 | `ruby_version`, `ruby_patchlevel` | the Ruby RuboCop's recordings were made with (the repository's `.ruby-version`), not a Ruby on the machine: rbcop runs none to lint |
 | `ruby_platform` | `RUBY_PLATFORM` for the running OS and architecture, e.g. `x86_64-linux`, `arm64-darwin25` |

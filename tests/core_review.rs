@@ -2557,3 +2557,14 @@ fn autocorrect_changes_no_mode_outside_project() {
     let _ = fs::remove_dir_all(&dir);
     let _ = fs::remove_dir_all(&outside);
 }
+
+/// `-v` and `-V` print RuboCop's versions, so rbcop's own needs an option; a broken config does not stop it.
+#[test]
+fn rbcop_version_names_the_build() {
+    let dir = scratch("rbcop-version");
+    fs::write(dir.join(".rubocop.yml"), "[").unwrap();
+    let out = rbcop(&dir, &["--rbcop-version"]);
+    let want = format!("rbcop {} (RuboCop {})\n", env!("CARGO_PKG_VERSION"), rbcop::config::RUBOCOP_VERSION);
+    assert_eq!((text(&out.stdout), text(&out.stderr), out.status.code()), (want, String::new(), Some(0)));
+    let _ = fs::remove_dir_all(&dir);
+}
