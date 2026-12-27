@@ -330,10 +330,11 @@ impl Runtime {
         let corrected = corrected.or(corrected_first);
         // What is left after correcting is located in the final source; `--lsp` only wants that.
         if mode.is_some() && found.is_some() {
-            found = if self.raise_cop_error {
-                None
-            } else {
-                self.foreign(&fallback::Request { source: &report.text, ..request })
+            // A loop ends RuboCop's run, with what it had found by then.
+            found = match found {
+                _ if self.raise_cop_error => None,
+                Some(f) if f.looped => Some(f),
+                _ => self.foreign(&fallback::Request { source: &report.text, ..request }),
             };
         }
         self.errors.extend(errors.into_iter().chain(loop_error));

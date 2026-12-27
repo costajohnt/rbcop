@@ -2012,8 +2012,7 @@ fn lsp_runs_the_projects_own_cops() {
     fs::write(dir.join(".rubocop.yml"), CONFIG.replace("  - ./no_foo.rb\n", "  - ./no_foo.rb\n  - ./patch.rb\n"))
         .unwrap();
     let (a, b) = (uri(&dir, "a.rb"), uri(&dir, "sub/new.rb"));
-    let disabled =
-        "# frozen_string_literal: true\n\nfoo(1) # rubocop:disable Custom/NoFoo\nbar # rubocop:disable Custom/NoFoo\n";
+    let disabled = "# frozen_string_literal: true\n\nfoo(1) # rubocop:disable Custom/NoFoo\nfoo(2)\n";
     let messages = [
         did_open(&a, "# frozen_string_literal: true\n\nfoo(1)\nx = \"é😀\"; foo 2\nputs x if x == nil\n"),
         did_open(&b, disabled),
@@ -2068,7 +2067,7 @@ fn mcp_runs_the_projects_own_cops() {
     assert!(!lines[4].contains("Custom/NoFoo"), "{}", lines[4]);
     assert!(lines[5].contains("bar(1)") && lines[6].contains("bar(1)"), "{ours_text}");
     let fixed = "# frozen_string_literal: true\n\nbar(3)\n";
-    assert_eq!(fs::read_to_string(dir.join("b.rb")).unwrap(), fixed);
+    assert_eq!(text(&fs::read(dir.join("b.rb")).unwrap()), fixed);
     // RuboCop's server needs the mcp gem, which the Windows CI job does not install.
     fs::write(dir.join("b.rb"), "# frozen_string_literal: true\n\nfoo(3)\n").unwrap();
     let theirs = text(&serve(&dir, "rubocop", "--mcp", &[], &input).stdout);
@@ -2184,13 +2183,15 @@ fn mcp_does_not_run_what_a_client_wrote() {
     }
     let dir = project("mcp-written");
     fs::create_dir_all(dir.join("sub")).unwrap();
-    fs::write(dir.join("sub/.rubocop.yml"), "inherit_from: ../.rubocop.yml\nrequire:\n  - ./late.rb\n").unwrap();
+    fs::create_dir_all(dir.join("lib")).unwrap();
+    // Not in `sub`: correcting a file loads its directory's configuration, before anything is written.
+    fs::write(dir.join("sub/.rubocop.yml"), "inherit_from: ../.rubocop.yml\nrequire:\n  - ../lib/late.rb\n").unwrap();
     // As bootsnap does: a loader in front of any other, which does not call the next one.
     let loader = "RubyVM::InstructionSequence.singleton_class.prepend(Module.new do
   def load_iseq(path) = RubyVM::InstructionSequence.compile_file(path)
 end)\n";
-    fs::write(dir.join("sub/late.rb"), format!("{loader}require_relative 'helper'\n")).unwrap();
-    fs::write(dir.join("sub/helper.rb"), "File.write('ran', '')\n").unwrap();
+    fs::write(dir.join("lib/late.rb"), format!("{loader}require_relative 'helper'\n")).unwrap();
+    fs::write(dir.join("lib/helper.rb"), "File.write('ran', '')\n").unwrap();
     fs::write(dir.join("sub/x.rb"), "foo( 1)\n").unwrap();
     let inspect = ("inspection", r#"{"path":"sub/x.rb"}"#);
     let write = |file: &str| {
@@ -2198,7 +2199,7 @@ end)\n";
             r#"{{"path":"{file}","source_code":"File.write('ran', '')\\nFile.write('pwned', '')\\n","safety":true}}"#
         )
     };
-    for file in ["sub/late.rb", "sub/helper.rb", "no_foo.rb"] {
+    for file in ["lib/late.rb", "lib/helper.rb", "no_foo.rb"] {
         let before = fs::read_to_string(dir.join(file)).unwrap();
         let args = write(file);
         let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[("autocorrection", &args), inspect]));
