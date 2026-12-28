@@ -698,7 +698,7 @@ fn investigate(
             {
                 fatal = Some(format!("undefined method 'each' for {}", v.receiver()));
             }
-            if on && r.name == crate::cops::rspec_rails::avoid_setup_hook::NAME && fatal.is_none() {
+            if on && r.name == "RSpecRails/AvoidSetupHook" && fatal.is_none() {
                 fatal = crate::helpers::cop_registry::rspec_rails_load_error();
             }
             (on && rails_ok && cfg.relevant(c, path) && native).then_some(Active { name: r.name, cop: r.cop, cfg: c })
