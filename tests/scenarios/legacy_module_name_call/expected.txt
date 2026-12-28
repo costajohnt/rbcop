@@ -1,0 +1,6 @@
+a01.rb:1:11: F: Lint/Syntax: unexpected token tNL (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+a02.rb:3:3: F: Lint/Syntax: unexpected token tNL (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+a03.rb:1:14: F: Lint/Syntax: unexpected token tNL (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+a04.rb:1:12: F: Lint/Syntax: unexpected token tNL (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+a05.rb:1:11: F: Lint/Syntax: unexpected token tNL (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+a06.rb:1:11: F: Lint/Syntax: unexpected token tSEMI (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)

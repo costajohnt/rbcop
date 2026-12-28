@@ -559,7 +559,7 @@ mod tests {
         let text = "x <<-EOT, 1\n  a #{b}\nEOT\ndef f = yield\n%w[a b].map { _1 } # c\n=begin\n=end\n__END__\nd\n";
         let lexed = Source::new("t.rb", text, Vec::new(), None, "3.4");
         let given = Source::new("t.rb", text, Vec::new(), None, "3.4");
-        let (_, tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), "3.4", true);
+        let (_, tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), "3.4", true, false);
         given.set_lex_tokens(&tokens);
         assert_eq!(given.lex_tokens.get().unwrap(), lexed.lex_tokens());
     }

@@ -1,0 +1,7 @@
+plugins: rubocop-sorbet
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+Sorbet/EnforceSignatures:
+  Enabled: true
+  Style: sig

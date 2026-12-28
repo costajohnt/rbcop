@@ -290,7 +290,7 @@ impl Scan<'_> {
 #[cfg(test)]
 mod tests {
     fn first(source: &str, target: f64) -> String {
-        let (result, tokens) = ruby_prism::parse_with_version_and_tokens(source.as_bytes(), "3.3.0", true);
+        let (result, tokens) = ruby_prism::parse_with_version_and_tokens(source.as_bytes(), "3.3.0", true, true);
         let _ = result.errors().count();
         match super::errors(&tokens, source, target) {
             (_, Some((_, super::Stop::Fatal(start, end, message)))) => format!("{start}...{end} {message}"),

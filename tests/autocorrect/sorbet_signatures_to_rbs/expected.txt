@@ -1,0 +1,58 @@
+s00.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s01.rb:3:21: F: Lint/Syntax: unexpected **nil; no keywords marker disallowed after keywords (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s02.rb:2:155: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s02.rb:2:165: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s03.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s04.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s05.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s06.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s07.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s08.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s09.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s10.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s11.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s12.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s13.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s14.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s16.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s17.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s18.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s19.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s20.rb:6:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s21.rb:2:128: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s21.rb:2:138: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s21.rb:2:139: F: Lint/Syntax: unexpected token . (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s22.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s23.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s24.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s25.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s26.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s27.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s28.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s29.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s30.rb:6:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s32.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s33.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s34.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s35.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s36.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s37.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s38.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s41.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s42.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s44.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s45.rb:2:128: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s45.rb:2:140: F: Lint/Syntax: expected a pattern expression after `,` (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s45.rb:2:172: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s46.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s47.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s48.rb:3:21: F: Lint/Syntax: unexpected **nil; no keywords marker disallowed after keywords (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s49.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s50.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s52.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s53.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s54.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s55.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s56.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s57.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s59.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
