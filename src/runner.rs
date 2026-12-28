@@ -897,8 +897,11 @@ fn investigate(
         && cfg.relevant(rcfg, path)
         && (!facts.disabled.is_empty() || !facts.comment_config.detached.is_empty())
     {
-        let mut fixes =
-            Fixes { autocorrect: mode.is_some_and(|m| autocorrect::cop_autocorrects(rcfg, m)), ..Fixes::default() };
+        let mut fixes = Fixes {
+            autocorrect: mode.is_some_and(|m| autocorrect::cop_autocorrects(rcfg, m)),
+            todo: autocorrect::todo(true, rcfg, mode),
+            ..Fixes::default()
+        };
         let (mut found, mut state) = (Vec::new(), None);
         let mut cx = Cx {
             src: &src,
