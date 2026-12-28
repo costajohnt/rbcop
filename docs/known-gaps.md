@@ -810,7 +810,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   - Sorbet/EnforceSignatures translates between sig blocks and RBS comments as Spoom does. Two kinds
     of offense are still reported `[Correctable]` with the correction withheld, on purpose: a
     signature whose quoted name or symbol key is no identifier (Spoom prints it unquoted, which can
-    turn a comment's text into code), and a translation with enough non-ASCII text that RuboCop cuts
+    turn a comment's text into code; RuboCop reports a cop error when the result is no Ruby, and
+    so does rbcop), and a translation with enough non-ASCII text that RuboCop cuts
     off its end (it slices bytes with a character offset and writes the broken signature).
 - rubocop-rspec family:
   - RSpec/SpecFilePathFormat with `EnforcedInflector: active_support` uses

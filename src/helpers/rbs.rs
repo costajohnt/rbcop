@@ -310,8 +310,7 @@ pub fn inner_comments(s: &str) -> Vec<&str> {
 pub enum Fail {
     /// `RBS::ParsingError`.
     Syntax,
-    /// Not followed: nested too deeply, or a quoted name or symbol key that is no identifier. RBI prints names as they
-    /// are, which would make code of a comment's text (``untyped `a: system("x")` ``).
+    /// Nested too deeply to follow.
     Unsupported,
 }
 
@@ -374,9 +373,22 @@ struct Parser<'a> {
     at: usize,
     vars: Vec<String>,
     depth: usize,
+    /// See `Parsed`.
+    odd_name: bool,
 }
 
+/// What a source gives, and whether it has a quoted name or symbol key that is no identifier. RBI
+/// prints names as they are, which would make code of a comment's text
+/// (``untyped `a: system("x")` ``): such a translation is never written.
+pub type Parsed<X> = (X, bool);
+
 impl<'a> Parser<'a> {
+    /// A name RBI prints as it is: noted when it is no identifier.
+    fn printed(&mut self, name: String) -> String {
+        self.odd_name |= !plain(&name);
+        name
+    }
+
     fn new(s: &'a str) -> Parser<'a> {
         let (mut tokens, mut i) = (Vec::new(), 0);
         loop {
@@ -389,7 +401,7 @@ impl<'a> Parser<'a> {
             }
             i = end;
         }
-        Parser { s, tokens, at: 0, vars: Vec::new(), depth: 0 }
+        Parser { s, tokens, at: 0, vars: Vec::new(), depth: 0, odd_name: false }
     }
 
     fn token(&self, ahead: usize) -> (T, usize, usize) {
@@ -659,8 +671,8 @@ impl<'a> Parser<'a> {
             } else {
                 let (t, text) = self.advance();
                 let key = match t {
-                    T::Symbol => Key::Sym(plain(text[1..].to_string())?),
-                    T::QuotedSymbol => Key::Sym(plain(unquote(&text[1..]))?),
+                    T::Symbol => Key::Sym(self.printed(text[1..].to_string())),
+                    T::QuotedSymbol => Key::Sym(self.printed(unquote(&text[1..]))),
                     T::Str => Key::Str(unquote(text)),
                     T::Integer => Key::Other(text.to_string()),
                     T::Keyword if matches!(text, "true" | "false") => Key::Other(text.to_string()),
@@ -692,7 +704,7 @@ impl<'a> Parser<'a> {
         if !Self::name_token(kind) {
             return Err(Fail::Syntax);
         }
-        Ok((t, Some(if kind == T::QIdent { plain(unquote(text))? } else { text.to_string() })))
+        Ok((t, Some(if kind == T::QIdent { self.printed(unquote(text)) } else { text.to_string() })))
     }
 
     /// `parse_params` and the `)`.
@@ -877,20 +889,22 @@ impl<'a> Parser<'a> {
 }
 
 /// `RBS::Parser.parse_method_type`: what follows a complete method type is ignored.
-pub fn parse_method_type(s: &str) -> R<MethodType> {
+pub fn parse_method_type(s: &str) -> R<Parsed<MethodType>> {
     let mut p = Parser::new(s);
     let type_params = p.type_params(false)?;
     let (function, block, _) = p.function(false, Allow { void: false, ..ANY })?;
-    Ok(MethodType { type_params, function, block })
+    Ok((MethodType { type_params, function, block }, p.odd_name))
 }
 
 /// `RBS::Parser.parse_type`: what follows a complete type is ignored.
-pub fn parse_type(s: &str) -> R<Type> {
-    Parser::new(s).union(ANY)
+pub fn parse_type(s: &str) -> R<Parsed<Type>> {
+    let mut p = Parser::new(s);
+    let t = p.union(ANY)?;
+    Ok((t, p.odd_name))
 }
 
 /// A `type name = T` declaration alone in its source: its Sorbet name and type.
-pub fn parse_type_alias(s: &str) -> R<(String, Type)> {
+pub fn parse_type_alias(s: &str) -> R<Parsed<(String, Type)>> {
     let mut p = Parser::new(s);
     if p.keyword() != Some("type") {
         return Err(Fail::Syntax);
@@ -901,7 +915,7 @@ pub fn parse_type_alias(s: &str) -> R<(String, Type)> {
     p.expect(T::Eq)?;
     let t = p.union(PLAIN)?;
     p.expect(T::Eof)?;
-    Ok((alias_name(&name), t))
+    Ok(((alias_name(&name), t), p.odd_name))
 }
 
 /// `name.gsub(/(?:^|_)([a-z\d]*)/i)`, each match capitalized: a type alias's name as a constant.
@@ -946,10 +960,9 @@ fn proc_of(f: Function, this: Option<Type>) -> Type {
     Type::Proc { params, returns: Box::new(f.returns), bind }
 }
 
-/// A quoted name that is an identifier.
-fn plain(name: String) -> R<String> {
-    let end = ident(&name, 0).ok_or(Fail::Unsupported)?;
-    if matches!(&name[end..], "" | "?" | "!") { Ok(name) } else { Err(Fail::Unsupported) }
+/// Whether a quoted name or a symbol key reads as an identifier.
+fn plain(name: &str) -> bool {
+    ident(name, 0).is_some_and(|end| matches!(&name[end..], "" | "?" | "!"))
 }
 
 /// `rbs_unquote_string`: a quoted token's content.
@@ -1023,7 +1036,7 @@ mod tests {
     use super::*;
 
     fn rbi(s: &str) -> String {
-        parse_type(s).map_or_else(|e| format!("{e:?}"), |t| t.to_rbi())
+        parse_type(s).map_or_else(|e| format!("{e:?}"), |(t, odd)| if odd { "odd".to_string() } else { t.to_rbi() })
     }
 
     #[test]
@@ -1043,12 +1056,13 @@ mod tests {
             ("Array[]", "Array"),
             ("_Each[Integer]", "::T.untyped"),
             ("void?", "Syntax"),
-            ("{ :\"a b\" => Integer }", "Unsupported"),
+            ("{ :\"a b\" => Integer }", "odd"),
             ("{ :\"a\" => Integer }", "{ a: Integer }"),
-            ("{ :% => Integer }", "Unsupported"),
-            ("{ :/ => Integer }", "Unsupported"),
-            ("{ :` => Integer }", "Unsupported"),
-            ("^(untyped `a: system(1)`) -> void", "Unsupported"),
+            ("{ :\"a b\" => Integer, 1 }", "Syntax"),
+            ("{ :% => Integer }", "odd"),
+            ("{ :/ => Integer }", "odd"),
+            ("{ :` => Integer }", "odd"),
+            ("^(untyped `a: system(1)`) -> void", "odd"),
         ] {
             assert_eq!(rbi(rbs), sorbet, "{rbs}");
         }

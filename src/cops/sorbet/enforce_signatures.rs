@@ -331,8 +331,11 @@ impl EnforceSignatures {
     fn rbs_to_sigs(&self, cx: &Cx, node: &Node, (s, e): (usize, usize)) -> Result<(usize, usize, String), Tr> {
         let src = cx.src;
         let rbs_source: String = src.slice(s, e).split_inclusive('\n').map(helpers::ruby_string::lstrip).collect();
-        let translated = rbi::rbs_comments_to_sigs(&rbs_source, node)?;
+        let (translated, odd_name) = rbi::rbs_comments_to_sigs(&rbs_source, node)?;
         let replacement = self.prefix(src, &translated, node)?;
+        if odd_name {
+            return Err(Tr::Unsupported);
+        }
         let indent = " ".repeat(src.column(s));
         Ok((s, e, replacement.replace('\n', &format!("\n{indent}"))))
     }

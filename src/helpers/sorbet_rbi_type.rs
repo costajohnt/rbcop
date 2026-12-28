@@ -803,6 +803,8 @@ fn anonymous_name(m: &MethodParam) -> Option<String> {
         MethodParam::Rest(_) => Some("*".to_string()),
         MethodParam::KwRest(_) => Some("**".to_string()),
         MethodParam::Block(_) => Some("&".to_string()),
+        // No name at all, which prints no Ruby.
+        MethodParam::NoKw => Some(String::new()),
         _ => None,
     }
 }
@@ -846,7 +848,7 @@ fn preserve_comments(rbs: &str) -> String {
 
 /// Spoom's RBS comment to sig translation (HumanReadableTranslator) of the comment lines above a
 /// def or accessor (`rbs_source`, one comment per line), as the cop's translated prefix.
-pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<String, Tr> {
+pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<rbs::Parsed<String>, Tr> {
     let lines: Vec<&str> = rbs_source.split('\n').collect();
     let accessor = node.as_call_node();
     // node_rbs_comments, from the last comment to the first: annotations and signatures (a `#: ` line
@@ -890,11 +892,13 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<String, Tr>
         rbs::Fail::Syntax => Ok(()),
         rbs::Fail::Unsupported => Err(Tr::Unsupported),
     };
+    let mut odd_name = false;
     // The lines each translation replaces.
     let mut edits: Vec<(usize, usize, String)> = Vec::new();
     for (start, end, s) in &aliases {
         match rbs::parse_type_alias(s) {
-            Ok((name, t)) => {
+            Ok(((name, t), odd)) => {
+                odd_name |= odd;
                 let text = format!("{}{name} = ::T.type_alias {{ {} }}", preserve_comments(s), t.to_rbi());
                 edits.push((*start, *end, text));
             }
@@ -905,7 +909,10 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<String, Tr>
     for (start, end, s) in &signatures {
         let mut sig = if let Some(c) = &accessor {
             let t = match rbs::parse_type(s) {
-                Ok(t) => t,
+                Ok((t, odd)) => {
+                    odd_name |= odd;
+                    t
+                }
                 Err(f) => {
                     fail(f)?;
                     continue;
@@ -920,7 +927,10 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<String, Tr>
             sig
         } else {
             let mt = match rbs::parse_method_type(s) {
-                Ok(mt) => mt,
+                Ok((mt, odd)) => {
+                    odd_name |= odd;
+                    mt
+                }
                 Err(f) => {
                     fail(f)?;
                     continue;
@@ -970,7 +980,7 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<String, Tr>
         at = end + 1;
     }
     out.extend(&lines[at..]);
-    Ok(out.join("\n") + "\n")
+    Ok((out.join("\n") + "\n", odd_name))
 }
 
 /// SigBuilder: an RBI::Sig from a sig call, with its parameter and return types as written.
