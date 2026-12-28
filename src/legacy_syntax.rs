@@ -2186,6 +2186,13 @@ impl<'pr> Visit<'pr> for Walk<'_> {
 
     fn visit_module_node(&mut self, n: &ruby_prism::ModuleNode<'pr>) {
         let kw = n.module_keyword_loc().start_offset();
+        // `module A.B`, which Prism accepts: the grammar's name is a constant path.
+        if n.constant_path().as_call_node().is_some() {
+            let end = n.constant_path().location().end_offset();
+            if let Some(t) = self.toks.iter().find(|t| t.start >= end) {
+                self.violations.entry(t.start).or_insert(t.start);
+            }
+        }
         let body = self.term_after(n.constant_path().location().end_offset());
         self.with_owner(kw, body, |s| {
             if let Some(b) = n.body().and_then(|b| b.as_begin_node()) {

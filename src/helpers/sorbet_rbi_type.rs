@@ -907,7 +907,7 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<rbs::Parsed
     }
     let method = if signatures.is_empty() { Vec::new() } else { method_params(node).map_err(|_| Tr::Raise)? };
     for (start, end, s) in &signatures {
-        let mut odd_here = false;
+        let odd_here;
         let mut sig = if let Some(c) = &accessor {
             let t = match rbs::parse_type(s) {
                 Ok((t, odd)) => {
