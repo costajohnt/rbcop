@@ -97,9 +97,9 @@ installed; a different installed version is ignored.
   and cop `Exclude` lists are unioned.
 - `Capybara/RSpec` is a nested department: `Capybara/RSpec/HaveSelector` and so on. `--only
   Capybara` does not select them (RuboCop's department of such a cop is `Capybara/RSpec`).
-- rubocop-rspec_rails requires rubocop-rspec (its cops include rubocop-rspec mixins). RuboCop fails
-  to load it alone; rbcop then runs its cops with rubocop-rspec's default `RSpec/Language`
-  (docs/known-gaps.md).
+- rubocop-rspec_rails requires rubocop-rspec: RSpecRails/AvoidSetupHook includes one of its mixins.
+  Without rubocop-rspec a run that enables that cop (`NewCops: enable`) stops as in RuboCop
+  (`uninitialized constant RuboCop::Cop::RSpec::InsideExampleGroup`, exit 2); the other cops run.
 - RSpec/SpecFilePathFormat's `EnforcedInflector: active_support` uses ActiveSupport's default
   inflections (`src/helpers/inflector.rs`); an `InflectorPath` file is not evaluated.
 - rubocop-inflector (a `require:` gem, not a plugin) prepends into RSpec/SpecFilePathFormat's class

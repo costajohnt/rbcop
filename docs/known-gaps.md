@@ -807,11 +807,11 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     ObsoleteStrictMemoization's and BuggyObsoleteStrictMemoization's `relevant_file?` the whole run
     stops (`undefined method 'specs' for nil`, exit 2); rbcop reports a cop error per file there
     instead. A lockfile Bundler cannot parse is read as having no sorbet-static.
-  - Sorbet/EnforceSignatures translates between sig blocks and RBS comments as Spoom does
-    (`Style: sig` with RBS comments, `Style: rbs` with sig blocks) for the common forms only: RBS
-    records, literal types, `boolish`, generic bounds, untyped functions, inner `#` comments and
-    sig blocks with `bind`, `checked`, `on_failure` or `override(...)` arguments are not translated.
-    Those offenses are still reported `[Correctable]`, but rbcop withholds the correction.
+  - Sorbet/EnforceSignatures translates between sig blocks and RBS comments as Spoom does. Two kinds
+    of offense are still reported `[Correctable]` with the correction withheld, on purpose: a
+    signature whose quoted name or symbol key is no identifier (Spoom prints it unquoted, which can
+    turn a comment's text into code), and a translation with enough non-ASCII text that RuboCop cuts
+    off its end (it slices bytes with a character offset and writes the broken signature).
 - rubocop-rspec family:
   - RSpec/SpecFilePathFormat with `EnforcedInflector: active_support` uses
     ActiveSupport's default inflections; the project's `InflectorPath` file is not evaluated.
@@ -826,9 +826,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     per-file error: with rubocop-rails loaded it reports N cop errors where RuboCop reports one
     error and the other files' offenses (checked with RuboCop 1.91, rubocop-rspec 3.10.2 and
     rubocop-rails 2.38.0, #451).
-  - rubocop-rspec_rails loaded without rubocop-rspec: RuboCop fails to load the plugin
-    (`uninitialized constant RuboCop::Cop::RSpec::InsideExampleGroup`); rbcop runs the RSpecRails
-    cops with rubocop-rspec's default `RSpec/Language`.
   - A rubocop-rspec `Language` list set to `~`: a stabby lambda (`-> { }`) is a parser `block`
     whose send part the cops' `(block (send nil? #List ...) ...)` patterns ask the nil list of, so
     RuboCop reports a cop error at each lambda for every block cop that asks it; rbcop's block
