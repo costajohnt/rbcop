@@ -629,41 +629,40 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - On Windows, offenses from the RuboCop fallback are not kept in rbcop's result cache (its
   handshake passes the child a pipe as fd 3), so every run starts RuboCop for them. Files other
   than corrected sources (`.rubocop_todo.yml`, `--out`) are written with LF; RuboCop writes CRLF.
-- `-a --disable-uncorrectable` on a file of only comments: the cop errors are RuboCop's, but a
-  misspelled cop name in a directive also gets its Lint/RedundantCopDisableDirective offense.
-- RuboCop cop crashes on odd input are not reproduced: RuboCop prints `An error occurred while
-  ...` and exits 1 where rbcop's port inspects the file normally (Layout/EmptyLinesAroundMethodBody
-  on `def foo(bar` / `    )end`, Style/NegativeArrayIndex, Style/HashConversion, Style/RequireOrder).
+- RuboCop cop crashes on odd input are not reproduced: RuboCop prints `An error occurred while ...`
+  and exits 1 where rbcop's port inspects the file normally (Layout/EmptyLinesAroundMethodBody on
+  `def foo(bar` / `    )end`, Style/NegativeArrayIndex, Style/HashConversion, Style/RequireOrder).
   Cop errors from config values (MinBodyLength / MinBranchesCount not a positive Integer,
   SafeNavigationChainLength `Max` 0 or less, a zero indentation width with tabs, #114) are
   reproduced, and so are a cop's numeric settings given as a String, Symbol or Float (`Max: "80"`,
-  `Max: :a`, `Max: 1.5`; #610, #620, #621): each cop reads one where and as its RuboCop
-  counterpart does. A bare `cop_config['Max']` that is compared or added raises on anything
-  but a number (`"80"`, `:a`, `~`, `true`, a list; a cop error), and a Float is compared as it is and printed as Ruby prints it (`1.5` in
-  `#{}` / `%s`, truncated by `%d`); `Integer(...)` (Minitest/MultipleAssertions,
-  RSpec/MultipleExpectations, RSpec/NestedGroups, Performance/CollectionLiteralInLoop,
-  Performance/RedundantMerge) takes a numeric String (`"3"`, `"0x3"`, `"1_0"`), truncates a
-  Float and raises on a Symbol or another String; a Float `Layout/LineLength` `Max` makes that cop
-  raise at its first too-long line (a Float range), as in RuboCop, and is compared as a Float by
-  the cops reading it. Exceptions: a String `Metrics/ParameterLists` `Max` makes RuboCop crash
-  (`undefined method 'line' for nil`, exit 2) at the first args node without a location, a cop
-  error at the def or block in rbcop; other cops reading a String or Float
-  `Layout/IndentationWidth` `Width` get the default or the truncated width (RuboCop raises or
-  computes with the Float where they use it); a Float
+  `Max: :a`, `Max: 1.5`; #610, #620, #621): each cop reads one where and as its RuboCop counterpart
+  does. A bare `cop_config['Max']` that is compared or added raises on anything but a number
+  (`"80"`, `:a`, `~`, `true`, a list; a cop error), and a Float is compared as it is and printed as
+  Ruby prints it (`1.5` in `#{}` / `%s`, truncated by `%d`); `Integer(...)`
+  (Minitest/MultipleAssertions, RSpec/MultipleExpectations, RSpec/NestedGroups,
+  Performance/CollectionLiteralInLoop, Performance/RedundantMerge) takes a numeric String (`"3"`,
+  `"0x3"`, `"1_0"`), truncates a Float and raises on a Symbol or another String; a Float
+  `Layout/LineLength` `Max` makes that cop raise at its first too-long line (a Float range), as in
+  RuboCop, and is compared as a Float by the cops reading it. Exceptions: a String
+  `Metrics/ParameterLists` `Max` makes RuboCop crash (`undefined method 'line' for nil`, exit 2) at
+  the first args node without a location, a cop error at the def or block in rbcop; other cops
+  reading a String or Float `Layout/IndentationWidth` `Width` get the default or the truncated width
+  (RuboCop raises or computes with the Float where they use it); a Float
   `Layout/EmptyLineBetweenDefs` `NumberOfEmptyLines` whose difference to the count truncates to 0
-  (`0.5`, one blank line) gives an offense without `[Correctable]`. And so are list settings given as a YAML String (#440, #474): each cop reads one as
-  its RuboCop counterpart does, a substring test where the cop calls `include?` on the bare
-  setting, a cop error where it calls an Array-only method (`map`, `any?`, `each`, `join`, `+`,
-  `-`), a one-element list where it wraps the setting in `Array()`. A list set to `~` (#500) is
-  removed by the merge: a cop that reads it bare (`cop_config[key]`) raises on nil, one that reads
-  it with `fetch(key, default)` or `|| []` gets the default. A String
-  Naming/PredicatePrefix `ForbiddenPrefixes` ends the run (exit 2) with RuboCop's
-  `undefined method 'each' for an instance of String`, without the backtrace. Order of cop errors: rbcop's `N errors occurred:` summary is sorted, RuboCop's is in
-  raise order; and errors printed as they happen come from on_file cops (RuboCop's
-  on_new_investigation) after the node walk's, where RuboCop prints them first. A directive naming
-  a bare cop name two departments share (AmbiguousCopName) ends the run at its file as in RuboCop,
-  with the same cop errors and `no department given` warnings. The VariableForce cops (Lint/UselessAssignment, the unused-argument cops,
-  ...) run as one force in RuboCop, so only the first hook to add an offense errors, without a
+  (`0.5`, one blank line) gives an offense without `[Correctable]`. And so are list settings given
+  as a YAML String (#440, #474): each cop reads one as its RuboCop counterpart does, a substring
+  test where the cop calls `include?` on the bare setting, a cop error where it calls an Array-only
+  method (`map`, `any?`, `each`, `join`, `+`, `-`), a one-element list where it wraps the setting in
+  `Array()`. A list set to `~` (#500) is removed by the merge: a cop that reads it bare
+  (`cop_config[key]`) raises on nil, one that reads it with `fetch(key, default)` or `|| []` gets
+  the default. A String Naming/PredicatePrefix `ForbiddenPrefixes` ends the run (exit 2) with
+  RuboCop's `undefined method 'each' for an instance of String`, without the backtrace. Order of cop
+  errors: rbcop's `N errors occurred:` summary is sorted, RuboCop's is in raise order; and errors
+  printed as they happen come from on_file cops (RuboCop's on_new_investigation) after the node
+  walk's, where RuboCop prints them first. A directive naming a bare cop name two departments share
+  (AmbiguousCopName) ends the run at its file as in RuboCop, with the same cop errors and `no
+  department given` warnings. The VariableForce cops (Lint/UselessAssignment, the unused-argument
+  cops, ...) run as one force in RuboCop, so only the first hook to add an offense errors, without a
   location: rbcop picks that cop by the earliest force event (a declaration for
   Lint/ShadowingOuterLocalVariable, leaving the innermost scope around the offense for the others,
   then team order), which can pick another cop when the flagged variable belongs to an outer scope.

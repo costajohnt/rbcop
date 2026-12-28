@@ -1,8 +1,6 @@
 # Spec examples left out of tests/spec_corpus, one per line: <Dept_Cop>/<variant>[/<file>] # reason.
 # A variant or cop prefix drops everything under it. Re-record after editing.
 #
-# rbcop bugs found by this corpus, filed as issues:
-#
 # RuboCop rejects the config (`AllowRBS` is an obsolete option), so there is nothing to compare.
 Sorbet_EnforceSignatures/r2.7-c5
 # Style/PreferredHashMethods has no style `long`.
