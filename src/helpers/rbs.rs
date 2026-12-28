@@ -461,7 +461,9 @@ impl<'a> Parser<'a> {
 
     /// `name:` or `name?:`: the name, as written.
     fn key(&mut self) -> String {
-        let mut name = self.advance().1.to_string();
+        let text = self.advance().1.to_string();
+        // A name in backticks keeps them here.
+        let mut name = self.printed(text);
         if self.eat(T::Question) {
             name.push('?');
         }
@@ -1063,6 +1065,9 @@ mod tests {
             ("{ :/ => Integer }", "odd"),
             ("{ :` => Integer }", "odd"),
             ("^(untyped `a: system(1)`) -> void", "odd"),
+            ("{ `a`: Integer }", "odd"),
+            ("^(`a`: Integer) -> void", "odd"),
+            ("^(?`a`: Integer) -> void", "odd"),
         ] {
             assert_eq!(rbi(rbs), sorbet, "{rbs}");
         }
