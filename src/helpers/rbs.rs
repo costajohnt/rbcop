@@ -310,8 +310,9 @@ pub fn inner_comments(s: &str) -> Vec<&str> {
 pub enum Fail {
     /// `RBS::ParsingError`.
     Syntax,
-    /// Nested too deeply to follow.
-    Deep,
+    /// Not followed: nested too deeply, or a quoted name that is no identifier. RBI prints names as they
+    /// are, which would make code of a comment's text (``untyped `a: system("x")` ``).
+    Unsupported,
 }
 
 type R<X> = Result<X, Fail>;
@@ -509,7 +510,7 @@ impl<'a> Parser<'a> {
     fn union(&mut self, allow: Allow) -> R<Type> {
         self.depth += 1;
         if self.depth > MAX_DEPTH {
-            return Err(Fail::Deep);
+            return Err(Fail::Unsupported);
         }
         let mut types = vec![self.intersection(allow)?];
         while self.peek(T::Bar) {
@@ -659,7 +660,7 @@ impl<'a> Parser<'a> {
                 let (t, text) = self.advance();
                 let key = match t {
                     T::Symbol => Key::Sym(text[1..].to_string()),
-                    T::QuotedSymbol => Key::Sym(unquote(&text[1..])),
+                    T::QuotedSymbol => Key::Sym(plain(unquote(&text[1..]))?),
                     T::Str => Key::Str(unquote(text)),
                     T::Integer => Key::Other(text.to_string()),
                     T::Keyword if matches!(text, "true" | "false") => Key::Other(text.to_string()),
@@ -691,7 +692,7 @@ impl<'a> Parser<'a> {
         if !Self::name_token(kind) {
             return Err(Fail::Syntax);
         }
-        Ok((t, Some(if kind == T::QIdent { unquote(text) } else { text.to_string() })))
+        Ok((t, Some(if kind == T::QIdent { plain(unquote(text))? } else { text.to_string() })))
     }
 
     /// `parse_params` and the `)`.
@@ -802,7 +803,7 @@ impl<'a> Parser<'a> {
     fn function(&mut self, proc: bool, allow: Allow) -> R<(Function, Option<Block>, Option<Type>)> {
         self.depth += 1;
         if self.depth > MAX_DEPTH {
-            return Err(Fail::Deep);
+            return Err(Fail::Unsupported);
         }
         let mut f = if self.eat(T::LParen) { self.params(allow)? } else { Function::default() };
         let this = if proc { self.self_type(allow)? } else { None };
@@ -945,6 +946,12 @@ fn proc_of(f: Function, this: Option<Type>) -> Type {
     Type::Proc { params, returns: Box::new(f.returns), bind }
 }
 
+/// A quoted name that is an identifier.
+fn plain(name: String) -> R<String> {
+    let end = ident(&name, 0).ok_or(Fail::Unsupported)?;
+    if matches!(&name[end..], "" | "?" | "!") { Ok(name) } else { Err(Fail::Unsupported) }
+}
+
 /// `rbs_unquote_string`: a quoted token's content.
 fn unquote(s: &str) -> String {
     let double = s.starts_with('"');
@@ -1036,11 +1043,14 @@ mod tests {
             ("Array[]", "Array"),
             ("_Each[Integer]", "::T.untyped"),
             ("void?", "Syntax"),
+            ("{ :\"a b\" => Integer }", "Unsupported"),
+            ("{ :\"a\" => Integer }", "{ a: Integer }"),
+            ("^(untyped `a: system(1)`) -> void", "Unsupported"),
         ] {
             assert_eq!(rbi(rbs), sorbet, "{rbs}");
         }
-        assert_eq!(parse_type(&"(".repeat(100_000)), Err(Fail::Deep));
-        assert_eq!(parse_type(&"^() -> ".repeat(100_000)), Err(Fail::Deep));
+        assert_eq!(parse_type(&"(".repeat(100_000)), Err(Fail::Unsupported));
+        assert_eq!(parse_type(&"^() -> ".repeat(100_000)), Err(Fail::Unsupported));
     }
 
     #[test]

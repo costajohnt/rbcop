@@ -226,8 +226,9 @@ impl EnforceSignatures {
                     let (cs, ce) = self.rbs_correction_range(src, &comments);
                     if sig_nodes.is_empty() {
                         match self.rbs_to_sigs(cx, node, (cs, ce)) {
-                            Some((s, e, t)) => cx.add_fix(first.0, first.1, MSG_USE_SIG, |c| c.replace(s, e, &t)),
-                            None => cx.add_withheld_fix(first.0, first.1, MSG_USE_SIG),
+                            Ok((s, e, t)) => cx.add_fix(first.0, first.1, MSG_USE_SIG, |c| c.replace(s, e, &t)),
+                            Err(Tr::Unsupported) => cx.add_withheld_fix(first.0, first.1, MSG_USE_SIG),
+                            Err(Tr::Raise) => crate::runner::cop_error_at(NAME, src, crate::runner::visiting()),
                         }
                     } else {
                         let (s, e) = range_by_whole_lines(src.text, cs, ce, true);
@@ -311,15 +312,25 @@ impl EnforceSignatures {
         }
     }
 
-    /// autocorrect_rbs_to_sigs (Spoom's RBS comments to sigs translation); None: a signature the
-    /// port does not translate (the correction is withheld).
-    fn rbs_to_sigs(&self, cx: &Cx, node: &Node, (s, e): (usize, usize)) -> Option<(usize, usize, String)> {
+    /// translated_signature_prefix: what stands before the method in the translated source, which must
+    /// parse. RuboCop cuts at a character offset counted in bytes, so it loses the end after non-ASCII text.
+    fn prefix(&self, src: &crate::source::Source, translated: &str, node: &Node) -> Result<String, Tr> {
+        let version = if src.target_ruby >= 3.3 { src.version } else { "3.3" };
+        if !helpers::reparsed_equivalence::valid_syntax(&format!("{translated}{}", node_text(node)), version, None) {
+            return Err(Tr::Raise);
+        }
+        let cut = String::from_utf8_lossy(&translated.as_bytes()[..translated.chars().count()]).into_owned();
+        Ok(helpers::ruby_string::rstrip(&cut).to_string())
+    }
+
+    /// autocorrect_rbs_to_sigs (Spoom's RBS comments to sigs translation).
+    fn rbs_to_sigs(&self, cx: &Cx, node: &Node, (s, e): (usize, usize)) -> Result<(usize, usize, String), Tr> {
         let src = cx.src;
         let rbs_source: String = src.slice(s, e).split_inclusive('\n').map(helpers::ruby_string::lstrip).collect();
         let translated = rbi::rbs_comments_to_sigs(&rbs_source, node)?;
-        let replacement = helpers::ruby_string::rstrip(&translated).to_string();
+        let replacement = self.prefix(src, &translated, node)?;
         let indent = " ".repeat(src.column(s));
-        Some((s, e, replacement.replace('\n', &format!("\n{indent}"))))
+        Ok((s, e, replacement.replace('\n', &format!("\n{indent}"))))
     }
 
     /// autocorrect_sigs_to_rbs: Ok(None) when the translation leaves a sig (no correction).
@@ -338,7 +349,7 @@ impl EnforceSignatures {
             }
         }
         let out = rbi::sigs_to_rbs_comments(&source, node)?;
-        Ok(out.map(|t| (s, e, helpers::ruby_string::rstrip(&t).to_string())))
+        out.map(|t| Ok((s, e, self.prefix(src, &t, node)?))).transpose()
     }
 }
 

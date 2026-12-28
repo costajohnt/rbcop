@@ -888,7 +888,7 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<String, Tr>
     }
     let fail = |f: rbs::Fail| match f {
         rbs::Fail::Syntax => Ok(()),
-        rbs::Fail::Deep => Err(Tr::Unsupported),
+        rbs::Fail::Unsupported => Err(Tr::Unsupported),
     };
     // The lines each translation replaces.
     let mut edits: Vec<(usize, usize, String)> = Vec::new();
