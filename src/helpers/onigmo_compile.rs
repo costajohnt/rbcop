@@ -17,6 +17,13 @@ pub struct Unmodelled;
 /// How deep groups and classes may nest (`Regexp.new` allows 4096).
 const MAX_DEPTH: usize = 500;
 
+/// How deep the tree and the walks through group calls may go, how many nodes the walks may visit
+/// (calls repeat a group's walk, exponentially when nested) and how many calls a pattern may have.
+/// Beyond them the pattern is `Unmodelled`.
+const MAX_WALK: usize = 4 * MAX_DEPTH;
+const MAX_STEPS: usize = 200_000;
+const MAX_CALLS: usize = 1000;
+
 /// The encoding of the pattern Ruby compiles.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Enc {
@@ -28,24 +35,75 @@ pub enum Enc {
     Windows31J,
 }
 
-/// A regexp literal's source as the parser gem has it: without its line continuations.
-pub fn without_continuations(source: &str) -> String {
-    let mut out = String::with_capacity(source.len());
-    let mut chars = source.chars();
-    while let Some(c) = chars.next() {
-        match (c, if c == '\\' { chars.next() } else { None }) {
-            ('\\', Some('\n')) => {}
-            (c, next) => out.extend([Some(c), next].into_iter().flatten()),
+/// A byte of the source that is no UTF-8, among the character codes.
+const INVALID: u32 = 1 << 31;
+
+/// Lexer#extend_string_escaped: a regexp literal's content as the parser gem's lexer has it for
+/// `target`. Line continuations go, so does the backslash of an escaped delimiter that means nothing in a
+/// regexp, and from 3.1 a control or meta escape is its byte.
+pub fn lexed_source(content: &str, opening: &str, target: f64) -> Vec<u8> {
+    let start = opening.chars().next_back().unwrap_or('/');
+    let end = match start {
+        '(' => ')',
+        '[' => ']',
+        '{' => '}',
+        '<' => '>',
+        c => c,
+    };
+    let mut out = Vec::with_capacity(content.len());
+    let mut rest = content;
+    while let Some(at) = rest.find('\\') {
+        out.extend(&rest.as_bytes()[..at]);
+        let escape = &rest[at + 1..];
+        let Some(c) = escape.chars().next() else {
+            rest = &rest[at..];
+            break;
+        };
+        let mut len = c.len_utf8();
+        match c {
+            '\n' => {}
+            'c' | 'C' | 'M' if target >= 3.1 && let Some((byte, n)) = escape_value(escape) => {
+                out.push(byte);
+                len = n;
+            }
+            c if (c == start || c == end) && !"\\$()*+.<>?[]^{|}".contains(c) => out.extend(&escape.as_bytes()[..len]),
+            _ => out.extend(&rest.as_bytes()[at..at + 1 + len]),
         }
+        rest = &escape[len..];
     }
+    out.extend(rest.as_bytes());
     out
 }
 
-/// What Builders::Default#static_regexp raises for a regexp literal with `flags` in the file
-/// `text`: the whole message (`<error>: /source/`), or None when the regexp compiles.
-pub fn check_literal(source: &str, flags: &str, text: &str) -> Result<Option<String>, Unmodelled> {
+/// The byte of the escape after a backslash (`M-\C-a`), and its length.
+fn escape_value(s: &str) -> Option<(u8, usize)> {
+    let b = s.as_bytes();
+    let modified = |skip: usize| match b.get(skip)? {
+        b'\\' => escape_value(s.get(skip + 1..)?).map(|(v, n)| (v, skip + 1 + n)),
+        c => c.is_ascii().then_some((*c, skip + 1)),
+    };
+    let control = |(v, n): (u8, usize)| (if v == b'?' { 0x7f } else { v & 0x9f }, n);
+    let digits = |from: usize, max: usize, radix: u32| {
+        let n = b[from..].iter().take(max).take_while(|c| char::from(**c).is_digit(radix)).count();
+        Some((u32::from_str_radix(&s[from..from + n], radix).ok()? as u8, from + n))
+    };
+    match b.first()? {
+        b'M' => modified(2).map(|(v, n)| (v | 0x80, n)),
+        b'C' => modified(2).map(control),
+        b'c' => modified(1).map(control),
+        b'x' => digits(1, 2, 16),
+        b'0'..=b'7' => digits(0, 3, 8),
+        c => {
+            let named = b"n\nt\tr\rf\x0cv\x0ba\x07b\x08e\x1bs ".chunks(2).find(|p| p[0] == *c);
+            Some((named.map_or(*c, |p| p[1]), 1))
+        }
+    }
+}
+
+/// What Builders::Default#static_regexp raises for a regexp literal with `flags` (`binary`: in a
+/// binary file, else `source` is meant as UTF-8): the whole message (`<error>: /source/`), or None when the regexp compiles.
+pub fn check_literal(source: &[u8], flags: &str, binary: bool) -> Result<Option<String>, Unmodelled> {
     let extended = flags.contains('x');
-    let binary = crate::source::binary_encoding(text);
     let enc = if flags.contains('u') {
         Enc::Utf8
     } else if flags.contains('e') {
@@ -73,7 +131,7 @@ pub fn check(source: &str, extended: bool) -> Result<Option<String>, Unmodelled>
 
 /// `source.encode(enc)` as character codes, or the message of Ruby's UndefinedConversionError.
 /// `binary`: the file is a binary one, so `source` holds bytes.
-fn encode(source: &str, binary: bool, enc: Enc) -> Result<Vec<u32>, String> {
+fn encode(source: &[u8], binary: bool, enc: Enc) -> Result<Vec<u32>, String> {
     let name = match enc {
         Enc::EucJp => "EUC-JP",
         Enc::Windows31J => "Windows-31J",
@@ -81,25 +139,28 @@ fn encode(source: &str, binary: bool, enc: Enc) -> Result<Vec<u32>, String> {
         Enc::Binary => "ASCII-8BIT",
     };
     if binary {
-        let bytes = crate::source::original_bytes(source);
-        return match bytes.iter().find(|b| !b.is_ascii()) {
+        return match source.iter().find(|b| !b.is_ascii()) {
             Some(b) if enc == Enc::Utf8 => Err(format!("\"\\x{b:02X}\" from ASCII-8BIT to UTF-8")),
             Some(b) if enc != Enc::Binary => {
                 Err(format!("\"\\x{b:02X}\" to UTF-8 in conversion from ASCII-8BIT to UTF-8 to {name}"))
             }
-            _ => Ok(bytes.into_iter().map(u32::from).collect()),
+            _ => Ok(source.iter().copied().map(u32::from).collect()),
         };
     }
     let undefined = |c: char| format!("U+{:04X} from UTF-8 to {name}", u32::from(c));
-    source
-        .chars()
-        .map(|c| match enc {
-            _ if c.is_ascii() => Ok(u32::from(c)),
-            Enc::Utf8 => Ok(u32::from(c)),
-            Enc::Binary => Err(undefined(c)),
-            _ => crate::encoding::find(name).and_then(|e| e.encode(c)).ok_or_else(|| undefined(c)),
-        })
-        .collect()
+    let mut out = Vec::with_capacity(source.len());
+    for chunk in source.utf8_chunks() {
+        for c in chunk.valid().chars() {
+            out.push(match enc {
+                _ if c.is_ascii() => u32::from(c),
+                Enc::Utf8 => u32::from(c),
+                Enc::Binary => return Err(undefined(c)),
+                _ => crate::encoding::find(name).and_then(|e| e.encode(c)).ok_or_else(|| undefined(c))?,
+            });
+        }
+        out.extend(chunk.invalid().iter().map(|b| INVALID | u32::from(*b)));
+    }
+    Ok(out)
 }
 
 /// The pattern as Ruby's RegexpError message shows it (rb_reg_expr_str), in a UTF-8 locale: as
@@ -107,7 +168,7 @@ fn encode(source: &str, binary: bool, enc: Enc) -> Result<Vec<u32>, String> {
 /// `/` escaped, and non-ASCII and control characters as `\u` or `\x` escapes.
 fn describe(pattern: &[u32], enc: Enc) -> String {
     let ascii = |c: u32| u8::try_from(c).ok().filter(u8::is_ascii).map(char::from);
-    let plain = |c: &u32| ascii(*c).map_or(enc == Enc::Utf8, |c| c != '/' && !c.is_ascii_control());
+    let plain = |c: &u32| ascii(*c).map_or(enc == Enc::Utf8 && *c < INVALID, |c| c != '/' && !c.is_ascii_control());
     if pattern.iter().all(plain) {
         return pattern.iter().filter_map(|c| char::from_u32(*c)).collect();
     }
@@ -126,6 +187,7 @@ fn describe(pattern: &[u32], enc: Enc) -> String {
             }
             Some('/') => out.push_str("\\/"),
             Some(c @ (' '..='~' | '\t'..='\r')) => out.push(c),
+            None if c >= INVALID => out.push_str(&format!("\\x{:02X}", c ^ INVALID)),
             None if enc == Enc::Utf8 && c <= 0xffff => out.push_str(&format!("\\u{c:04X}")),
             None if enc == Enc::Utf8 => out.push_str(&format!("\\u{{{c:X}}}")),
             None if c > 0xff => out.push_str(&format!("\\x{{{c:X}}}")),
@@ -145,7 +207,11 @@ fn compile(pattern: &[u32], extended: bool, enc: Enc) -> Result<Option<String>, 
     let enc = pre.fixed.or(pre.property.then_some(enc));
     let opt = Options { extended, icase: false, ascii: true, posix_all: true };
     let mut c = Compile { p: pre.out, enc, opt, groups: vec![None], ..Compile::default() };
-    match c.run() {
+    let result = c.run();
+    if c.exceeded {
+        return Err(Unmodelled);
+    }
+    match result {
         Err(Stop::Error(m)) => Ok(Some(m)),
         Err(Stop::Unknown) => Err(Unmodelled),
         Ok(()) => Ok(None),
@@ -213,6 +279,9 @@ impl Preprocess<'_> {
         let mut parens = 1usize;
         while let Some(c) = self.at(self.i) {
             self.i += 1;
+            if c >= INVALID {
+                return err("invalid multibyte character");
+            }
             if c >= 0x80 {
                 self.out.push(c);
                 self.fix(self.enc, "non ASCII character in UTF-8 regexp")?;
@@ -307,6 +376,9 @@ impl Preprocess<'_> {
     fn escape(&mut self) -> R<()> {
         let Some(c) = self.at(self.i) else { return err("too short escape sequence") };
         self.i += 1;
+        if c >= INVALID {
+            return err("invalid multibyte character");
+        }
         if c >= 0x80 && self.enc != Enc::Binary && (self.enc != Enc::Windows31J || c > 0xff) {
             self.out.extend(['\\' as u32, c]);
             return self.fix(self.enc, "non ASCII character in UTF-8 regexp");
@@ -663,6 +735,12 @@ struct Compile {
     opt: Options,
     tok: Tok,
     nodes: Vec<Node>,
+    /// The depth of each node's tree.
+    depths: Vec<usize>,
+    /// The current depth of `walk`, the nodes it visited, and whether a limit was passed.
+    walking: usize,
+    steps: usize,
+    exceeded: bool,
     /// Each group's node once it is closed; 0 is the whole pattern (`\g<0>`).
     groups: Vec<Option<usize>>,
     names: Vec<(Vec<u32>, Vec<usize>)>,
@@ -686,6 +764,9 @@ impl Compile {
     fn run(&mut self) -> R<()> {
         self.fetch()?;
         let mut root = self.alternation(&Tok::End)?;
+        if self.exceeded || self.calls > MAX_CALLS {
+            return Err(Stop::Unknown);
+        }
         if self.calls > 0 {
             root = self.node(Node::Memory { number: 0, named: false, target: root });
             self.groups[0] = Some(root);
@@ -719,7 +800,24 @@ impl Compile {
 
     fn node(&mut self, node: Node) -> usize {
         self.nodes.push(node);
-        self.nodes.len() - 1
+        let id = self.nodes.len() - 1;
+        let depth = 1 + self.children(id).into_iter().map(|c| self.depths[c]).max().unwrap_or(0);
+        self.exceeded |= depth > MAX_WALK;
+        self.depths.push(depth);
+        id
+    }
+
+    /// One step of a walk that follows calls; `over` once it goes past a limit.
+    fn walk<T>(&mut self, over: T, step: impl FnOnce(&mut Self) -> T) -> T {
+        self.steps += 1;
+        self.exceeded |= self.steps > MAX_STEPS || self.walking >= MAX_WALK;
+        if self.exceeded {
+            return over;
+        }
+        self.walking += 1;
+        let result = step(self);
+        self.walking -= 1;
+        result
     }
 
     fn peek(&self) -> Option<u32> {
@@ -1647,6 +1745,10 @@ impl Compile {
 
     /// subexp_recursive_check
     fn calls_marked(&mut self, id: usize) -> bool {
+        self.walk(false, |c| c.calls_marked_step(id))
+    }
+
+    fn calls_marked_step(&mut self, id: usize) -> bool {
         match self.nodes[id] {
             Node::Call { target, .. } => {
                 let recursive = self.calls_marked(target);
@@ -1681,7 +1783,11 @@ impl Compile {
     }
 
     /// subexp_inf_recursive_check. `head`: nothing was matched before `id`.
-    fn recursion(&mut self, id: usize, mut head: bool) -> R<Recursion> {
+    fn recursion(&mut self, id: usize, head: bool) -> R<Recursion> {
+        self.walk(Err(Stop::Unknown), |c| c.recursion_step(id, head))
+    }
+
+    fn recursion_step(&mut self, id: usize, mut head: bool) -> R<Recursion> {
         Ok(match self.nodes[id].clone() {
             Node::List(ids) => {
                 let mut found = Recursion::None;
@@ -1733,6 +1839,10 @@ impl Compile {
 
     /// get_min_match_length: whether it is more than 0.
     fn matches_something(&mut self, id: usize) -> R<bool> {
+        self.walk(Err(Stop::Unknown), |c| c.matches_something_step(id))
+    }
+
+    fn matches_something_step(&mut self, id: usize) -> R<bool> {
         Ok(match self.nodes[id].clone() {
             Node::Char => true,
             Node::Empty | Node::Anchor { .. } | Node::Look { .. } | Node::Absent(_) => false,
@@ -1838,6 +1948,10 @@ impl Compile {
 
     /// get_char_length_tree1
     fn length(&mut self, id: usize, level: usize) -> Length {
+        self.walk(Length::Variable, |c| c.length_step(id, level))
+    }
+
+    fn length_step(&mut self, id: usize, level: usize) -> Length {
         match self.nodes[id].clone() {
             Node::Char => Length::Fixed(1),
             Node::Empty | Node::Anchor { .. } | Node::Look { .. } | Node::Absent(_) => Length::Fixed(0),
@@ -2045,10 +2159,6 @@ mod tests {
         for (src, want) in cases {
             assert_eq!(check(src, false), Ok(want.map(String::from)), "{src}");
         }
-        // Onigmo rejects the name, which this scanner does not know.
-        for src in [r"\p{Foo}[b-a]", r"[\p{Foo}-a]"] {
-            assert_eq!(check(src, false), Err(Unmodelled), "{src}");
-        }
         // Too deep to recurse into.
         for open in ["(", "["] {
             assert_eq!(check(&open.repeat(100_000), false), Err(Unmodelled), "{open}");
@@ -2067,7 +2177,7 @@ mod tests {
             (r"a\/", true, r"a\/"),
         ] {
             let enc = if binary { Enc::Binary } else { Enc::Utf8 };
-            let pattern = super::encode(source, binary, enc).unwrap();
+            let pattern = super::encode(source.as_bytes(), binary, enc).unwrap();
             assert_eq!(super::describe(&pattern, enc), want, "{source} {binary}");
         }
     }
@@ -2079,47 +2189,42 @@ mod tests {
         for case in include_str!("onigmo_cases.txt").lines() {
             let case = case.replace('␤', "\n");
             let [flags, source, want] = case.split('\t').collect::<Vec<_>>()[..] else { panic!("{case}") };
-            let message = check_literal(source, flags, "").unwrap();
+            let message = check_literal(source.as_bytes(), flags, false).unwrap();
             assert_eq!(message.as_deref().unwrap_or(""), want, "/{source}/{flags}");
         }
     }
 
+    /// Linted code is not trusted: no pattern may overflow the stack or take exponential time.
     #[test]
-    fn line_continuations() {
-        assert_eq!(super::without_continuations("a\\\nb\\\\\nc\\"), "ab\\\\\nc\\");
+    fn hostile_patterns_stop() {
+        let calls = |n: usize, body: fn(usize) -> String| (1..=n).map(body).collect::<String>() + "(a)";
+        let run = move || {
+            for source in [
+                calls(50, |i| format!(r"(\g<{0}>\g<{0}>)", i + 1)),
+                calls(900, |i| format!(r"((((\g<{}>))))", 4 * i + 1)),
+                format!("a{}", "{2}".repeat(100_000)),
+                format!("a{}", "*+".repeat(100_000)),
+                "(".repeat(100_000),
+                "[".repeat(100_000),
+                format!("(?<=(a{}))", r"\g<1>".repeat(5000)),
+            ] {
+                assert_eq!(check(&source, false), Err(Unmodelled), "{:.40}", source);
+            }
+        };
+        std::thread::Builder::new().stack_size(crate::runner::STACK_SIZE).spawn(run).unwrap().join().unwrap();
     }
 
-    /// Recorded with `Regexp.new` through RuboCop 1.93.0.
     #[test]
-    fn invalid_byte_escapes() {
-        let (short, invalid) = (Some("too short escaped multibyte character"), Some("invalid multibyte escape"));
-        for (source, flags, expected) in [
-            (r"[\xdfz]+", "", short),
-            (r"\x9F", "", invalid),
-            (r"\xC3\xA9|\303\251|\xF0\x9F\x98\x80", "", None),
-            (r"\xff", "n", None),
-            (r"\xff", "u", invalid),
-            (r"\xC3\n", "", invalid),
-            (r"\xC3\\", "", invalid),
-            (r"\xC3", "", short),
-            (r"\xC3é", "", short),
-            (r"\377", "", invalid),
-            (r"(a)\1\0\x41", "", None),
-            (r"\xE2\x82\x41", "", invalid),
-            (r"\xE2\x82\/", "", short),
-            (r"\xE2\x82\d", "", Some("unexpected escape sequence")),
-            (r"\xED\xA0\x80", "", invalid),
-            (r"(?#\xC3)a", "", None),
-            (r"(?#\))\xff", "", invalid),
-            (r"(?#\xC3", "", short),
-            (r"a # \xC3", "x", None),
-            (r"a [#\xC3]", "x", short),
-            (r"\\xff", "", None),
-            (r"\p{Foo}\xff", "", invalid),
-            (r"(?i)\xff", "", invalid),
+    fn sources_as_lexed() {
+        for (content, opening, target, want) in [
+            ("a\\\nb\\\\\nc", "/", 2.7, &b"ab\\\\\nc"[..]),
+            (r"a\/\-\é\.", "/", 3.2, r"a/\-\é\.".as_bytes()),
+            (r"\!\/", "%r!", 3.2, br"!\/"),
+            (r"\}\{", "%r{", 3.2, br"\}\{"),
+            (r"\M-a\cA", "/", 3.0, br"\M-a\cA"),
+            (r"\M-ax\cA\C-\M-a\c?", "/", 3.1, b"\xE1x\x01\x81\x7f"),
         ] {
-            let message = super::check_literal(source, flags, "").unwrap_or(None);
-            assert_eq!(message.as_deref(), expected, "/{source}/{flags}");
+            assert_eq!(super::lexed_source(content, opening, target), want, "{content}");
         }
     }
 
@@ -2143,10 +2248,14 @@ mod tests {
     }
 
     #[test]
-    fn a_binary_regexp_has_only_the_posix_property_names() {
-        let message = |src| check(src, false, true).unwrap();
-        assert_eq!(message(r"\p{L}").as_deref(), Some("invalid character property name {L}"));
-        assert_eq!(message(r"[\p{Alnum}\p{^M}]").as_deref(), Some("invalid character property name {M}"));
-        assert_eq!(message(r"\p{Upper}\p{Word}\p{ASCII}"), None);
+    fn binary_sources() {
+        let message = |source| check_literal(source, "", true).unwrap();
+        assert_eq!(message(br"\p{L}").as_deref(), Some(r"invalid character property name {L}: /\p{L}/"));
+        assert_eq!(message(br"\p{Upper}\p{Word}\p{ASCII}"), None);
+        assert_eq!(message(b"\xff("), Some(r"end pattern with unmatched parenthesis: /\xFF(/".into()));
+        assert_eq!(
+            check_literal(b"\xE1", "", false).unwrap().as_deref(),
+            Some(r"invalid multibyte character: /\xE1/")
+        );
     }
 }

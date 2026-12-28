@@ -126,10 +126,10 @@ impl Map {
         }
     }
 
-    /// `num` for `cop_config['Max']` with no default: a nil or false one raises too.
+    /// `num` for `cop_config['Max']` with no default: a missing (`Max: ~`), nil or false one raises too.
     pub fn limit(&self, key: &str) -> Option<Num> {
         match self.get(key) {
-            Some(Value::Null | Value::Bool(false)) => raise_in_cop("comparison of Integer with nil failed"),
+            None | Some(Value::Null | Value::Bool(false)) => raise_in_cop("comparison of Integer with nil failed"),
             _ => self.num(key),
         }
     }

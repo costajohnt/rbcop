@@ -55,6 +55,7 @@ pub mod formatter;
 #[doc(hidden)]
 pub mod helpers;
 #[doc(hidden)]
+mod legacy_escapes;
 pub mod legacy_syntax;
 #[doc(hidden)]
 pub mod node_kind;

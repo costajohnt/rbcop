@@ -1023,12 +1023,13 @@ fn lint_syntax_offenses(
     let todo = autocorrect::todo(false, cfg.cop("Lint/Syntax"), mode);
     let mut out: Vec<Offense> = errors
         .into_iter()
-        .map(|(start, end, msg)| Offense {
-            start,
-            end,
+        .map(|(start, end, msg)| (start, end, msg, (start, end) == crate::syntax::GLOBAL))
+        .map(|(start, end, msg, global)| Offense {
+            start: if global { 0 } else { start },
+            end: if global { 0 } else { end },
             cop: "Lint/Syntax",
             // Lint/Syntax#add_offense_from_diagnostic: no parser line under LSP (--editor-mode).
-            message: if crate::helpers::lsp::enabled() {
+            message: if global || crate::helpers::lsp::enabled() {
                 msg
             } else {
                 format!(
@@ -1037,7 +1038,7 @@ fn lint_syntax_offenses(
             },
             severity: Severity::Fatal,
             correctable: false,
-            global: false,
+            global,
             corrected: todo,
             source: None,
             disabled: false,
@@ -1119,7 +1120,6 @@ fn parser_gem_errors(
             || k == "expression_not_writable_numbered"
             || (k == "parameter_numbered_reserved" && numbered.iter().any(|n| n.0 == e.location().start_offset()))
     };
-    let mut last_regexp = None;
     let mut semantic: Vec<_> = result
         .errors()
         .filter(|e| kept(e) && semantic_kind(e) && !fatal(e) && !numbered_kind(e) && e.location().start_offset() < cut)
@@ -1138,12 +1138,6 @@ fn parser_gem_errors(
                 circular.push((s, end));
                 return None;
             }
-            if e.type_name() == "regexp_parse_error"
-                && let Some(t) = crate::legacy_syntax::invalid_regexp(e.message(), s, tokens, text, &mut last_regexp)
-            {
-                actions.extend(t.as_ref().map(|t| t.1));
-                return t;
-            }
             let kind = crate::syntax::parser_gem_kind(e.type_name());
             let t = crate::syntax::translate(kind, e.message(), s, end, text);
             actions.push(t.1);
@@ -1154,8 +1148,12 @@ fn parser_gem_errors(
         actions.push(e.1);
         semantic.push(e);
     }
+    let (escapes, bad_escape) = crate::legacy_escapes::errors(tokens, text, target_ruby);
+    let escape_at = bad_escape.as_ref().map_or(usize::MAX, |e| e.offset());
+    semantic.extend(escapes.into_iter().filter(|e| e.0 < cut).map(|(start, end, m)| (start, end, m.to_string())));
     // Onigmo compile errors of static regexps: semantic errors too (the builder's diagnostic).
-    for e in crate::syntax::regexp_compile_errors(&result.node(), text).into_iter().filter(|e| e.0 < cut) {
+    let regexps = crate::syntax::regexp_compile_errors(&result.node(), text, target_ruby);
+    for e in regexps.into_iter().filter(|e| e.0 < cut && e.1 <= escape_at) {
         actions.push(e.1);
         semantic.push(e);
     }
@@ -1183,11 +1181,26 @@ fn parser_gem_errors(
         .chain(semantic)
         .collect();
     // Whichever stops the parser gem's lexer first (an open string before an `@` on its offset).
-    let first = [open_string.map(|s| (s, 0)), fatal_at.map(|f| (f, 1)), heredoc.as_ref().map(|h| (h.0, 2))]
-        .into_iter()
-        .flatten()
-        .min();
+    let first = [
+        open_string.map(|s| (s, 0)),
+        fatal_at.map(|f| (f, 1)),
+        heredoc.as_ref().map(|h| (h.0, 2)),
+        bad_escape.as_ref().map(|e| (e.offset(), 3)).filter(|e| lexed(&e.0)),
+    ]
+    .into_iter()
+    .flatten()
+    .min();
     match first {
+        Some((f, 3)) => {
+            errors.retain(|e| e.0 < f);
+            errors.push(match bad_escape {
+                Some(crate::legacy_escapes::Stop::Fatal(start, end, message)) => (start, end, message.to_string()),
+                Some(crate::legacy_escapes::Stop::Raised(_, message)) => {
+                    (crate::syntax::GLOBAL.0, crate::syntax::GLOBAL.1, message)
+                }
+                None => unreachable!("the escape found first"),
+            });
+        }
         Some((f, 1)) => {
             errors.retain(|e| e.0 < f);
             errors.push((f, f + 1, format!("unexpected `{}'", text.get(f..f + 1).unwrap_or(""))));
@@ -1663,6 +1676,17 @@ fn autocorrect_allowed(cfg: &CopConfig) -> bool {
 const TOLERATED_ERRORS: &[&str] =
     &["invalid_yield", "invalid_retry_without_rescue", "void_expression", "pattern_capture_in_alternative"];
 
+/// What Prism finds wrong in a regexp's content.
+const REGEXP_ERRORS: &[&str] = &[
+    "regexp_encoding_option_mismatch",
+    "regexp_escaped_non_ascii_in_utf8",
+    "regexp_incompat_char_encoding",
+    "regexp_invalid_unicode_range",
+    "regexp_non_escaped_mbc",
+    "regexp_parse_error",
+    "regexp_utf8_char_non_utf8_regexp",
+];
+
 /// Prism errors the parser gem accepts for the target (an `else` without `rescue` up to 2.5 is
 /// blanked out before Prism parses, see `useless_elses`). Before
 /// 2.7 `def m(x = x)` is only a warning (Lint/CircularArgumentReference); before 3.0 `_1 = x` is
@@ -1684,6 +1708,8 @@ pub fn tolerated(
 ) -> bool {
     let kind = e.type_name();
     (parser_gem && TOLERATED_ERRORS.contains(&kind))
+        // The parser gem's own checks are `legacy_escapes` and `syntax::regexp_compile_errors`.
+        || (parser_gem && (kind.starts_with("escape_invalid_") || REGEXP_ERRORS.contains(&kind)))
         || (kind == "return_invalid"
             && (target_ruby < 2.5 || (parser_gem && accepted_offsets.contains(&e.location().start_offset()))))
         || (parser_gem

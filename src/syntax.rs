@@ -104,6 +104,29 @@ pub fn translate(kind: &str, prism_message: &str, start: usize, end: usize, text
     (start, end, msg)
 }
 
+/// The visitor methods that hand each regexp literal, after what is in it, to `Walk::regexp`.
+macro_rules! visit_regexps {
+    () => {
+        fn visit_regular_expression_node(&mut self, n: &ruby_prism::RegularExpressionNode<'pr>) {
+            self.regexp(&n.as_node());
+        }
+        fn visit_match_last_line_node(&mut self, n: &ruby_prism::MatchLastLineNode<'pr>) {
+            self.regexp(&n.as_node());
+        }
+        fn visit_interpolated_regular_expression_node(
+            &mut self,
+            n: &ruby_prism::InterpolatedRegularExpressionNode<'pr>,
+        ) {
+            ruby_prism::visit_interpolated_regular_expression_node(self, n);
+            self.regexp(&n.as_node());
+        }
+        fn visit_interpolated_match_last_line_node(&mut self, n: &ruby_prism::InterpolatedMatchLastLineNode<'pr>) {
+            ruby_prism::visit_interpolated_match_last_line_node(self, n);
+            self.regexp(&n.as_node());
+        }
+    };
+}
+
 static LVAR_NAME: std::sync::LazyLock<regex::Regex> =
     std::sync::LazyLock::new(|| regex::Regex::new(r"\A[\p{Lowercase}_][\p{Alphabetic}\p{Nd}_]*\z").unwrap());
 
@@ -124,8 +147,7 @@ pub fn pre_cop_checks(
         depth: usize,
         in_pattern: bool,
         out: Vec<(usize, usize, String)>,
-        regexps: Option<&'t str>,
-        regexp_out: Vec<(usize, usize, String)>,
+        regexps: Option<Regexps<'t>>,
     }
     struct TooDeep;
     impl Walk<'_> {
@@ -134,9 +156,9 @@ pub fn pre_cop_checks(
             self.visit(node);
             self.in_pattern = outer;
         }
-        fn regexp(&mut self, node: &ruby_prism::Node, content: ruby_prism::Location, closing: ruby_prism::Location) {
-            if let Some(text) = self.regexps {
-                self.regexp_out.extend(regexp_error(node, content, closing, text));
+        fn regexp(&mut self, node: &ruby_prism::Node) {
+            if let Some(r) = &mut self.regexps {
+                r.check(node);
             }
         }
     }
@@ -211,16 +233,18 @@ pub fn pre_cop_checks(
             }
             ruby_prism::visit_def_node(self, n);
         }
-        fn visit_regular_expression_node(&mut self, n: &ruby_prism::RegularExpressionNode<'pr>) {
-            self.regexp(&n.as_node(), n.content_loc(), n.closing_loc());
-        }
-        fn visit_match_last_line_node(&mut self, n: &ruby_prism::MatchLastLineNode<'pr>) {
-            self.regexp(&n.as_node(), n.content_loc(), n.closing_loc());
+        visit_regexps!();
+        fn visit_call_node(&mut self, n: &ruby_prism::CallNode<'pr>) {
+            ruby_prism::visit_call_node(self, n);
+            if let Some(r) = &mut self.regexps {
+                r.matched(n);
+            }
         }
     }
-    let mut w = Walk { depth: 0, in_pattern: false, out: Vec::new(), regexps, regexp_out: Vec::new() };
+    let regexps = regexps.map(|text| Regexps::new(text, None));
+    let mut w = Walk { depth: 0, in_pattern: false, out: Vec::new(), regexps };
     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| w.visit(program))).ok()?;
-    Some((w.out, w.regexp_out))
+    Some((w.out, w.regexps.map_or_else(Vec::new, |r| r.out)))
 }
 
 /// Numbered-parameter errors as the parser gem (2.7 to 3.2) reports them, one per identifier:
@@ -663,46 +687,142 @@ fn numbered_walk(
     (w.out, w.numbered_blocks, mixed)
 }
 
-/// Builders::Default#static_regexp: every regexp literal without interpolation is compiled with
-/// `Regexp.new`, and Onigmo's error (`helpers::onigmo_compile`) is reported on the literal as
-/// `<message>: /source/` (source with line continuations removed). (start, end, message) of each.
-pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str) -> Vec<(usize, usize, String)> {
-    use ruby_prism::Visit;
-    struct Walk<'t> {
-        text: &'t str,
-        out: Vec<(usize, usize, String)>,
+/// Where an error that is a global offense is: RuboCop reports it at 1:1 without the parser note.
+pub const GLOBAL: (usize, usize) = (usize::MAX, usize::MAX);
+
+/// Builders::Default#static_regexp: every regexp literal whose parts are all strings is compiled
+/// with `Regexp.new`, and Onigmo's error (`helpers::onigmo_compile`) is reported on the literal.
+struct Regexps<'t> {
+    text: &'t str,
+    binary: bool,
+    /// The target the parser gem's own lexer reads for (None: the Prism translation, from 3.3).
+    target: Option<f64>,
+    out: Vec<(usize, usize, String)>,
+    /// The Prism translation raised: it goes no further.
+    raised: bool,
+}
+
+impl<'t> Regexps<'t> {
+    fn new(text: &'t str, target: Option<f64>) -> Self {
+        Regexps { text, binary: crate::source::binary_encoding(text), target, out: Vec::new(), raised: false }
     }
+
+    fn check(&mut self, node: &ruby_prism::Node) {
+        if self.raised {
+            return;
+        }
+        if let Some((message, closing)) = self.error(node) {
+            // The range ends at the closing delimiter, before the flags.
+            self.out.push((node.location().start_offset(), closing + 1, message));
+        }
+    }
+
+    /// `/../ =~ x`: from 3.3 Builders::Default#match_op compiles the regexp again, and nothing rescues the error.
+    fn matched(&mut self, call: &ruby_prism::CallNode) {
+        if self.raised || self.target.is_some() || call.name().as_slice() != b"=~" || call.arguments().is_none() {
+            return;
+        }
+        let receiver = call.receiver().filter(|r| r.as_regular_expression_node().is_some());
+        if let Some((message, _)) = receiver.and_then(|r| self.error(&r)) {
+            self.raised = true;
+            // Lint/Syntax#beautify_message
+            let mut chars = message.chars();
+            let mut message: String = chars.next().into_iter().flat_map(char::to_uppercase).collect();
+            message.push_str(&chars.as_str().to_lowercase());
+            if !message.ends_with('.') {
+                message.push('.');
+            }
+            self.out.push((GLOBAL.0, GLOBAL.1, message));
+        }
+    }
+
+    /// The error of one regexp literal, and where its closing delimiter is.
+    fn error(&self, node: &ruby_prism::Node) -> Option<(String, usize)> {
+        let one = |opening: ruby_prism::Location, content: ruby_prism::Location, unescaped: &[u8]| {
+            self.part(&opening, &content, unescaped)
+        };
+        let (source, closing) = if let Some(n) = node.as_regular_expression_node() {
+            (one(n.opening_loc(), n.content_loc(), n.unescaped()), n.closing_loc())
+        } else if let Some(n) = node.as_match_last_line_node() {
+            (one(n.opening_loc(), n.content_loc(), n.unescaped()), n.closing_loc())
+        } else if let Some(n) = node.as_interpolated_regular_expression_node() {
+            (self.parts(n.parts(), &n.opening_loc())?, n.closing_loc())
+        } else {
+            let n = node.as_interpolated_match_last_line_node()?;
+            (self.parts(n.parts(), &n.opening_loc())?, n.closing_loc())
+        };
+        let flags = self.text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
+        let message = crate::helpers::onigmo_compile::check_literal(&source, flags, self.binary).ok()??;
+        Some((message, closing.start_offset()))
+    }
+
+    fn part(&self, opening: &ruby_prism::Location, content: &ruby_prism::Location, unescaped: &[u8]) -> Vec<u8> {
+        let source = match self.target {
+            Some(target) => crate::helpers::onigmo_compile::lexed_source(
+                &self.text[content.start_offset()..content.end_offset()],
+                &self.text[opening.start_offset()..opening.end_offset()],
+                target,
+            ),
+            None => unescaped.to_vec(),
+        };
+        self.bytes(source)
+    }
+
+    /// The file's own bytes: a binary file's text has characters for those that are no UTF-8.
+    fn bytes(&self, source: Vec<u8>) -> Vec<u8> {
+        match std::str::from_utf8(&source) {
+            Ok(s) if self.binary => crate::source::original_bytes(s),
+            _ => source,
+        }
+    }
+
+    /// static_string of an interpolated regexp's parts: None when one is no string.
+    fn parts(&self, parts: ruby_prism::NodeList, opening: &ruby_prism::Location) -> Option<Vec<u8>> {
+        let mut out = Vec::new();
+        for part in parts.iter() {
+            if let Some(s) = part.as_string_node() {
+                out.extend(self.part(opening, &s.content_loc(), s.unescaped()));
+            } else {
+                out.extend(self.static_string(&part)?);
+            }
+        }
+        Some(out)
+    }
+
+    fn static_string(&self, node: &ruby_prism::Node) -> Option<Vec<u8>> {
+        if let Some(s) = node.as_string_node() {
+            return Some(self.bytes(s.unescaped().to_vec()));
+        }
+        let statements = match node.as_embedded_statements_node() {
+            Some(n) => n.statements(),
+            None => match node.as_parentheses_node()?.body() {
+                Some(body) => Some(body.as_statements_node()?),
+                None => None,
+            },
+        };
+        let mut out = Vec::new();
+        for node in statements.iter().flat_map(|s| s.body().iter().collect::<Vec<_>>()) {
+            out.extend(self.static_string(&node)?);
+        }
+        Some(out)
+    }
+}
+
+/// The `Regexps` errors below 3.3: (start, end, message) of each.
+pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str, target: f64) -> Vec<(usize, usize, String)> {
+    use ruby_prism::Visit;
+    struct Walk<'t>(Regexps<'t>);
     impl Walk<'_> {
-        fn check(&mut self, node: &ruby_prism::Node, content: ruby_prism::Location, closing: ruby_prism::Location) {
-            self.out.extend(regexp_error(node, content, closing, self.text));
+        fn regexp(&mut self, node: &ruby_prism::Node) {
+            self.0.check(node);
         }
     }
     impl<'pr> Visit<'pr> for Walk<'_> {
-        fn visit_regular_expression_node(&mut self, n: &ruby_prism::RegularExpressionNode<'pr>) {
-            self.check(&n.as_node(), n.content_loc(), n.closing_loc());
-        }
-        fn visit_match_last_line_node(&mut self, n: &ruby_prism::MatchLastLineNode<'pr>) {
-            self.check(&n.as_node(), n.content_loc(), n.closing_loc());
-        }
+        visit_regexps!();
     }
-    let mut w = Walk { text, out: Vec::new() };
+    let mut w = Walk(Regexps::new(text, Some(target)));
     w.visit(program);
-    w.out
-}
-
-/// One regexp literal's `regexp_compile_errors` entry.
-fn regexp_error(
-    node: &ruby_prism::Node,
-    content: ruby_prism::Location,
-    closing: ruby_prism::Location,
-    text: &str,
-) -> Option<(usize, usize, String)> {
-    let flags = text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
-    let source =
-        crate::helpers::onigmo_compile::without_continuations(text.get(content.start_offset()..content.end_offset())?);
-    let message = crate::helpers::onigmo_compile::check_literal(&source, flags, text).ok()??;
-    // The range ends at the closing delimiter, before the flags.
-    Some((node.location().start_offset(), closing.start_offset() + 1, message))
+    w.0.out
 }
 
 /// Offsets of the code Prism reports an error on and the parser gem accepts below 3.3, when Prism
