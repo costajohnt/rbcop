@@ -833,7 +833,8 @@ pub fn literal_errors(
         fn visit_symbol_node(&mut self, n: &ruby_prism::SymbolNode<'pr>) {
             let (name, start, end) = (n.unescaped(), n.location().start_offset(), n.location().end_offset());
             // One written over several lines is a dsym.
-            let one_line = !self.0.text.as_bytes()[start..end].contains(&b'\n');
+            let source = &self.0.text.as_bytes()[start..end];
+            let one_line = (0..source.len()).all(|i| source[i] != b'\n' || source[i - 1] == b'\\');
             if one_line && std::str::from_utf8(name).is_err() && self.1.as_ref().is_none_or(|s| end < s.0) {
                 let name = crate::helpers::ruby_string::inspect(name).to_lowercase();
                 self.1 = Some((end, format!("Invalid symbol in encoding utf-8 :{name}.")));

@@ -56,7 +56,7 @@ impl Cop for RedundantRegexpCharacterClass {
             let shown = lit.shown_range(cx.src, set.start, len);
             // In a binary source the message quotes the reported bytes.
             let bytes = &src.as_bytes()[shown.0..shown.1];
-            let msg = if cx.src.binary && !class.is_ascii() && bytes.len() >= 2 {
+            let msg = if cx.src.binary && bytes.len() >= 2 {
                 let quote = String::from_utf8_lossy;
                 (quote(bytes).into_owned(), quote(&bytes[1..bytes.len() - 1]).into_owned())
             } else {

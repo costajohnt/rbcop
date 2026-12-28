@@ -105,7 +105,7 @@ impl<'a> Source<'a> {
             parser_gem: false,
             target_ruby: 3.4,
             binary: binary_encoding(text),
-            raw_bytes: binary_encoding(text) && !text.is_ascii() && text.chars().any(|c| raw_byte(c).is_some()),
+            raw_bytes: binary_encoding(text) && !text.is_ascii() && has_raw_byte(text),
             tokens: OnceCell::new(),
             lex_tokens: OnceCell::new(),
             variable_tree: OnceCell::new(),
@@ -382,19 +382,26 @@ fn raw_byte(c: char) -> Option<u8> {
     matches!(c, '\u{f780}'..='\u{f7ff}').then_some(c as u8)
 }
 
+/// A piece of a binary source's text has a byte that is no UTF-8.
+pub fn has_raw_byte(piece: &str) -> bool {
+    piece.chars().any(|c| raw_byte(c).is_some())
+}
+
 /// A source's text. In a binary source each byte that is no UTF-8 becomes a private-use character
 /// (U+F780 to U+F7FF, so three bytes) that counts as one byte; `original` gives the bytes back.
 /// Err (the bytes) for any other source with such a byte, or a text that has one of these characters.
 pub fn lossless(bytes: Vec<u8>) -> Result<String, Vec<u8>> {
-    let bytes = match String::from_utf8(bytes) {
-        Ok(text) => return Ok(text),
-        Err(e) => e.into_bytes(),
-    };
     let lossy = String::from_utf8_lossy(&bytes);
-    if !binary_encoding(&lossy) || lossy.chars().any(|c| raw_byte(c).is_some()) {
+    let binary = binary_encoding(&lossy);
+    let clash = binary && !lossy.is_ascii() && has_raw_byte(&lossy);
+    if clash {
         return Err(bytes);
     }
-    Ok(raw_text(&bytes))
+    match String::from_utf8(bytes) {
+        Ok(text) => Ok(text),
+        Err(e) if binary => Ok(raw_text(e.as_bytes())),
+        Err(e) => Err(e.into_bytes()),
+    }
 }
 
 /// Bytes as a piece of a binary source's text (`lossless`).
@@ -409,7 +416,7 @@ pub fn raw_text(bytes: &[u8]) -> String {
 
 /// The bytes of a `lossless` text.
 pub fn original(text: &str) -> std::borrow::Cow<'_, [u8]> {
-    if !binary_encoding(text) || !text.chars().any(|c| raw_byte(c).is_some()) {
+    if !binary_encoding(text) || !has_raw_byte(text) {
         return text.as_bytes().into();
     }
     original_bytes(text).into()
@@ -516,6 +523,18 @@ pub fn must_be_utf8(text: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bytes_survive_the_round_trip() {
+        for bytes in [&b"# encoding: binary\n'\xE9\xC3\xA9'\n"[..], b"# encoding: binary\n'\xC3\xA9'\n", b"x\n"] {
+            assert_eq!(*original(&lossless(bytes.to_vec()).unwrap()), *bytes);
+        }
+        // A character that stands for a byte is refused, valid as it is.
+        let own = "# encoding: binary\n'\u{f7e9}'\n".as_bytes().to_vec();
+        assert_eq!(lossless(own.clone()), Err(own));
+        assert!(lossless(b"'\xE9'\n".to_vec()).is_err());
+        assert_eq!(lossless("'\u{f7e9}'\n".as_bytes().to_vec()).unwrap(), "'\u{f7e9}'\n");
+    }
 
     #[test]
     fn lexer_order_puts_heredoc_bodies_after_their_opener() {
