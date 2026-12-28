@@ -1,8 +1,8 @@
 # Generate src/encodings.bin: Ruby's transcoding of each source encoding a magic comment can name
 # to UTF-8 (Parser::Source::Buffer.reencode_string), as RuboCop's Ruby (4.0.6) does it, for
 # src/encoding.rs. Every character of each encoding is found by probing String#encode byte by byte.
-# Tables cover the single-byte encodings and the Japanese multibyte ones (MULTIBYTE); the others
-# get kind 0 (see docs/known-gaps.md).
+# An encoding whose conversion is no plain trie of up to three bytes per character gets kind 0
+# (UTF8-MAC, CESU-8, the phone carriers' Shift_JIS), GB18030 its four-byte characters as runs.
 # usage: ruby scripts/encodings.rb > src/encodings.bin
 #
 # Format (integers big-endian):
@@ -12,8 +12,9 @@
 #   u24 code point (0xFFFFFF: an undefined conversion). ASCII bytes mapping to themselves are left out.
 # Kinds: 0 no table (inspected as before: binary, UTF-8, dummy, not tabled), 1 table whose undefined
 # conversions read `X from E to UTF-8`, 2 one whose read `X to UTF-8 in conversion from E to UTF-8`,
-# 3 no converter (`code converter not found (E to UTF-8)`).
-MULTIBYTE = %w[Shift_JIS Windows-31J EUC-JP eucJP-ms CP51932].freeze
+# 3 no converter (`code converter not found (E to UTF-8)`), 4 GB18030: kind 1's table, then u16 run
+# count and per run: u24 first four-byte character (counted from 81308130), u24 code point, u24 length.
+# Four-byte characters in no run are undefined conversions.
 
 # String#encode returns an ASCII-only string as it is, so a lone ASCII byte goes through a Converter.
 def probe(enc, bytes)
@@ -60,7 +61,9 @@ def table(enc)
       when Encoding::InvalidByteSequenceError
         eb = r.error_bytes.bytes
         ra = r.readagain_bytes.to_s.bytes
-        if eb == seq && ra == [0x0a]
+        if enc == Encoding::GB18030 && seq.size == 2 && (0x30..0x39).cover?(b) && eb == seq
+          next # a four-byte character (four_byte_runs)
+        elsif eb == seq && ra == [0x0a]
           return nil if seq.size >= 3
 
           todo << seq
@@ -70,10 +73,23 @@ def table(enc)
       else
         return nil
       end
-      return nil if entries.size > 256 && !MULTIBYTE.include?(enc.name)
     end
   end
   [kind || 1, entries]
+end
+
+def four_byte_runs
+  (0...126 * 10 * 126 * 10).each_with_object([]) do |i, runs|
+    seq = [0x81 + (i / 12_600), 0x30 + (i / 1260 % 10), 0x81 + (i / 10 % 126), 0x30 + (i % 10)]
+    cp = seq.pack('C*').force_encoding(Encoding::GB18030).encode('UTF-8').ord
+    if runs.any? && runs[-1][0] + runs[-1][2] == i && runs[-1][1] + runs[-1][2] == cp
+      runs[-1][2] += 1
+    else
+      runs << [i, cp, 1]
+    end
+  rescue Encoding::UndefinedConversionError
+    next
+  end
 end
 
 out = +''.b
@@ -94,13 +110,19 @@ encs.each do |e|
   t = nil
   t = table(e) if e.ascii_compatible? && !e.dummy? && ![Encoding::UTF_8, Encoding::BINARY].include?(e)
   kind, entries = t || [0, {}]
+  kind = 4 if e == Encoding::GB18030
   out << [e.name.bytesize].pack('C') << e.name << [kind].pack('C')
   warn "#{e.name}: kind #{kind}, #{entries.size} entries"
-  next unless [1, 2].include?(kind)
+  next unless [1, 2, 4].include?(kind)
 
   keys = entries.map { |seq, cp| [seq.inject(0) { |a, b| (a << 8) | b }, cp & 0xFFFFFF] }.sort
   out << [keys.size].pack('N')
   keys.each { |k, cp| out << [k, cp].pack('NN').bytes.values_at(1, 2, 3, 5, 6, 7).pack('C*') }
+  next unless kind == 4
+
+  runs = four_byte_runs
+  out << [runs.size].pack('n')
+  runs.each { |run| run.each { |n| out << [n].pack('N')[1..] } }
 end
 $stdout.binmode
 $stdout.write(out)

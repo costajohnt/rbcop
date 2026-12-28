@@ -104,12 +104,35 @@ pub fn translate(kind: &str, prism_message: &str, start: usize, end: usize, text
     (start, end, msg)
 }
 
+/// The visitor methods that hand each regexp literal, after what is in it, to `Walk::regexp`.
+macro_rules! visit_regexps {
+    () => {
+        fn visit_regular_expression_node(&mut self, n: &ruby_prism::RegularExpressionNode<'pr>) {
+            self.regexp(&n.as_node());
+        }
+        fn visit_match_last_line_node(&mut self, n: &ruby_prism::MatchLastLineNode<'pr>) {
+            self.regexp(&n.as_node());
+        }
+        fn visit_interpolated_regular_expression_node(
+            &mut self,
+            n: &ruby_prism::InterpolatedRegularExpressionNode<'pr>,
+        ) {
+            ruby_prism::visit_interpolated_regular_expression_node(self, n);
+            self.regexp(&n.as_node());
+        }
+        fn visit_interpolated_match_last_line_node(&mut self, n: &ruby_prism::InterpolatedMatchLastLineNode<'pr>) {
+            ruby_prism::visit_interpolated_match_last_line_node(self, n);
+            self.regexp(&n.as_node());
+        }
+    };
+}
+
 static LVAR_NAME: std::sync::LazyLock<regex::Regex> =
     std::sync::LazyLock::new(|| regex::Regex::new(r"\A[\p{Lowercase}_][\p{Alphabetic}\p{Nd}_]*\z").unwrap());
 
 /// The runner's checks before any cop, in one walk (#780): `None` when the tree is nested more than
 /// `runner::MAX_AST_DEPTH` levels deep (as `ast::deeper_than`), else the errors the parser gem's
-/// builder adds (pattern variable names, a singleton method on a hash literal) and, with `regexps` (the text), `regexp_compile_errors`.
+/// builder adds (pattern variable names, a singleton method on a hash literal) and, with `regexps` (the text), those of `Regexps`.
 ///
 /// Pattern variables: the parser gem builder's `check_lvar_name` (`in x`, `in {x:}`, `in [*x]`,
 /// `in a => x`): Ruby's `[[:lower:]]`/`[[:alnum:]]` reject names Prism accepts, such as one starting
@@ -124,8 +147,7 @@ pub fn pre_cop_checks(
         depth: usize,
         in_pattern: bool,
         out: Vec<(usize, usize, String)>,
-        regexps: Option<&'t str>,
-        regexp_out: Vec<(usize, usize, String)>,
+        regexps: Option<Regexps<'t>>,
     }
     struct TooDeep;
     impl Walk<'_> {
@@ -134,9 +156,9 @@ pub fn pre_cop_checks(
             self.visit(node);
             self.in_pattern = outer;
         }
-        fn regexp(&mut self, node: &ruby_prism::Node, content: ruby_prism::Location, closing: ruby_prism::Location) {
-            if let Some(text) = self.regexps {
-                self.regexp_out.extend(regexp_error(node, content, closing, text));
+        fn regexp(&mut self, node: &ruby_prism::Node) {
+            if let Some(r) = &mut self.regexps {
+                r.check(node);
             }
         }
     }
@@ -211,16 +233,18 @@ pub fn pre_cop_checks(
             }
             ruby_prism::visit_def_node(self, n);
         }
-        fn visit_regular_expression_node(&mut self, n: &ruby_prism::RegularExpressionNode<'pr>) {
-            self.regexp(&n.as_node(), n.content_loc(), n.closing_loc());
-        }
-        fn visit_match_last_line_node(&mut self, n: &ruby_prism::MatchLastLineNode<'pr>) {
-            self.regexp(&n.as_node(), n.content_loc(), n.closing_loc());
+        visit_regexps!();
+        fn visit_call_node(&mut self, n: &ruby_prism::CallNode<'pr>) {
+            ruby_prism::visit_call_node(self, n);
+            if let Some(r) = &mut self.regexps {
+                r.matched(n);
+            }
         }
     }
-    let mut w = Walk { depth: 0, in_pattern: false, out: Vec::new(), regexps, regexp_out: Vec::new() };
+    let regexps = regexps.map(|text| Regexps::new(text, None));
+    let mut w = Walk { depth: 0, in_pattern: false, out: Vec::new(), regexps };
     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| w.visit(program))).ok()?;
-    Some((w.out, w.regexp_out))
+    Some((w.out, w.regexps.map_or_else(Vec::new, |r| r.out)))
 }
 
 /// Numbered-parameter errors as the parser gem (2.7 to 3.2) reports them, one per identifier:
@@ -663,88 +687,163 @@ fn numbered_walk(
     (w.out, w.numbered_blocks, mixed)
 }
 
-/// Builders::Default#static_regexp: every regexp literal without interpolation is compiled with
-/// `Regexp.new`, and Onigmo's error (`helpers::onigmo_compile`) is reported on the literal as
-/// `<message>: /source/` (source with line continuations removed). (start, end, message) of each.
-pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str) -> Vec<(usize, usize, String)> {
-    use ruby_prism::Visit;
-    struct Walk<'t> {
-        text: &'t str,
-        out: Vec<(usize, usize, String)>,
+/// Where an error that is a global offense is: RuboCop reports it at 1:1 without the parser note.
+pub const GLOBAL: (usize, usize) = (usize::MAX, usize::MAX);
+
+/// Builders::Default#static_regexp: every regexp literal whose parts are all strings is compiled
+/// with `Regexp.new`, and Onigmo's error (`helpers::onigmo_compile`) is reported on the literal.
+struct Regexps<'t> {
+    text: &'t str,
+    binary: bool,
+    /// The target the parser gem's own lexer reads for (None: the Prism translation, from 3.3).
+    target: Option<f64>,
+    out: Vec<(usize, usize, String)>,
+    /// The Prism translation raised: it goes no further.
+    raised: bool,
+}
+
+impl<'t> Regexps<'t> {
+    fn new(text: &'t str, target: Option<f64>) -> Self {
+        Regexps { text, binary: crate::source::binary_encoding(text), target, out: Vec::new(), raised: false }
     }
+
+    fn check(&mut self, node: &ruby_prism::Node) {
+        if self.raised {
+            return;
+        }
+        if let Some((message, closing)) = self.error(node) {
+            // The range ends at the closing delimiter, before the flags.
+            self.out.push((node.location().start_offset(), closing + 1, message));
+        }
+    }
+
+    /// `/../ =~ x`: from 3.3 Builders::Default#match_op compiles the regexp again, and nothing rescues the error.
+    fn matched(&mut self, call: &ruby_prism::CallNode) {
+        if self.raised || self.target.is_some() || call.name().as_slice() != b"=~" || call.arguments().is_none() {
+            return;
+        }
+        let receiver = call.receiver().filter(|r| r.as_regular_expression_node().is_some());
+        if let Some((message, _)) = receiver.and_then(|r| self.error(&r)) {
+            self.raised = true;
+            // Lint/Syntax#beautify_message
+            let mut chars = message.chars();
+            let mut message: String = chars.next().into_iter().flat_map(char::to_uppercase).collect();
+            message.push_str(&chars.as_str().to_lowercase());
+            if !message.ends_with('.') {
+                message.push('.');
+            }
+            self.out.push((GLOBAL.0, GLOBAL.1, message));
+        }
+    }
+
+    /// The error of one regexp literal, and where its closing delimiter is.
+    fn error(&self, node: &ruby_prism::Node) -> Option<(String, usize)> {
+        let one = |opening: ruby_prism::Location, content: ruby_prism::Location, unescaped: &[u8]| {
+            self.part(&opening, &content, unescaped)
+        };
+        let (source, closing) = if let Some(n) = node.as_regular_expression_node() {
+            (one(n.opening_loc(), n.content_loc(), n.unescaped())?, n.closing_loc())
+        } else if let Some(n) = node.as_match_last_line_node() {
+            (one(n.opening_loc(), n.content_loc(), n.unescaped())?, n.closing_loc())
+        } else if let Some(n) = node.as_interpolated_regular_expression_node() {
+            (self.parts(n.parts(), &n.opening_loc())?, n.closing_loc())
+        } else {
+            let n = node.as_interpolated_match_last_line_node()?;
+            (self.parts(n.parts(), &n.opening_loc())?, n.closing_loc())
+        };
+        let flags = self.text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
+        let message = crate::helpers::onigmo_compile::check_literal(&source, flags, self.binary).ok()??;
+        Some((message, closing.start_offset()))
+    }
+
+    fn part(
+        &self,
+        opening: &ruby_prism::Location,
+        content: &ruby_prism::Location,
+        unescaped: &[u8],
+    ) -> Option<Vec<u8>> {
+        let source = match self.target {
+            Some(target) => crate::helpers::onigmo_compile::lexed_source(
+                self.text.get(content.start_offset()..content.end_offset())?,
+                self.text.get(opening.start_offset()..opening.end_offset())?,
+                target,
+            ),
+            None => unescaped.to_vec(),
+        };
+        Some(self.bytes(source))
+    }
+
+    /// The file's own bytes: a binary file's text has characters for those that are no UTF-8.
+    fn bytes(&self, source: Vec<u8>) -> Vec<u8> {
+        match std::str::from_utf8(&source) {
+            Ok(s) if self.binary => crate::source::original_bytes(s),
+            _ => source,
+        }
+    }
+
+    /// static_string of an interpolated regexp's parts: None when one is no string.
+    fn parts(&self, parts: ruby_prism::NodeList, opening: &ruby_prism::Location) -> Option<Vec<u8>> {
+        let mut out = Vec::new();
+        for part in parts.iter() {
+            if let Some(s) = part.as_string_node() {
+                out.extend(self.part(opening, &s.content_loc(), s.unescaped())?);
+            } else {
+                out.extend(self.static_string(&part)?);
+            }
+        }
+        Some(out)
+    }
+
+    fn static_string(&self, node: &ruby_prism::Node) -> Option<Vec<u8>> {
+        if let Some(s) = node.as_string_node() {
+            return Some(self.bytes(s.unescaped().to_vec()));
+        }
+        let statements = match node.as_embedded_statements_node() {
+            Some(n) => n.statements(),
+            None => match node.as_parentheses_node()?.body() {
+                Some(body) => Some(body.as_statements_node()?),
+                None => None,
+            },
+        };
+        let mut out = Vec::new();
+        for node in statements.iter().flat_map(|s| s.body().iter().collect::<Vec<_>>()) {
+            out.extend(self.static_string(&node)?);
+        }
+        Some(out)
+    }
+}
+
+/// Below 3.3, the `Regexps` errors, (start, end, message) of each, and the exception of the first
+/// symbol that is no UTF-8 (`:"\xff"`), with where it ends.
+#[allow(clippy::type_complexity)]
+pub fn literal_errors(
+    program: &ruby_prism::Node,
+    text: &str,
+    target: f64,
+) -> (Vec<(usize, usize, String)>, Option<(usize, String)>) {
+    use ruby_prism::Visit;
+    struct Walk<'t>(Regexps<'t>, Option<(usize, String)>);
     impl Walk<'_> {
-        fn check(&mut self, node: &ruby_prism::Node, content: ruby_prism::Location, closing: ruby_prism::Location) {
-            self.out.extend(regexp_error(node, content, closing, self.text));
+        fn regexp(&mut self, node: &ruby_prism::Node) {
+            self.0.check(node);
         }
     }
     impl<'pr> Visit<'pr> for Walk<'_> {
-        fn visit_regular_expression_node(&mut self, n: &ruby_prism::RegularExpressionNode<'pr>) {
-            self.check(&n.as_node(), n.content_loc(), n.closing_loc());
-        }
-        fn visit_match_last_line_node(&mut self, n: &ruby_prism::MatchLastLineNode<'pr>) {
-            self.check(&n.as_node(), n.content_loc(), n.closing_loc());
+        visit_regexps!();
+        fn visit_symbol_node(&mut self, n: &ruby_prism::SymbolNode<'pr>) {
+            let (name, start, end) = (n.unescaped(), n.location().start_offset(), n.location().end_offset());
+            // One written over several lines is a dsym.
+            let source = &self.0.text.as_bytes()[start..end];
+            let one_line = (0..source.len()).all(|i| source[i] != b'\n' || source[i - 1] == b'\\');
+            if one_line && std::str::from_utf8(name).is_err() && self.1.as_ref().is_none_or(|s| end < s.0) {
+                let name = crate::helpers::ruby_string::inspect(name).to_lowercase();
+                self.1 = Some((end, format!("Invalid symbol in encoding utf-8 :{name}.")));
+            }
         }
     }
-    let mut w = Walk { text, out: Vec::new() };
+    let mut w = Walk(Regexps::new(text, Some(target)), None);
     w.visit(program);
-    w.out
-}
-
-/// One regexp literal's `regexp_compile_errors` entry.
-fn regexp_error(
-    node: &ruby_prism::Node,
-    content: ruby_prism::Location,
-    closing: ruby_prism::Location,
-    text: &str,
-) -> Option<(usize, usize, String)> {
-    let flags = text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
-    let extended = flags.contains('x');
-    let source =
-        crate::helpers::onigmo_compile::without_continuations(text.get(content.start_offset()..content.end_offset())?);
-    let binary = !flags.contains('u') && crate::source::binary_encoding(text);
-    let msg = crate::helpers::onigmo_compile::check_literal(&source, flags, text).ok()??;
-    let loc = node.location();
-    let desc = regexp_desc(&source, binary);
-    // The range ends at the closing delimiter, before the flags.
-    Some((
-        loc.start_offset(),
-        closing.start_offset() + 1,
-        format!("{msg}: /{desc}/{}", if extended { "x" } else { "" }),
-    ))
-}
-
-/// The pattern as Ruby's RegexpError message shows it (rb_reg_expr_str), in a UTF-8 locale: as
-/// written, or when it has a `/`, a control character or (binary) a non-ASCII byte, with
-/// `/` escaped, and non-ASCII and control characters as `\u` or, in a binary regexp, `\x` escapes.
-fn regexp_desc(source: &str, binary: bool) -> String {
-    if !source.contains(|c: char| c == '/' || c.is_ascii_control() || (binary && !c.is_ascii())) {
-        return source.to_string();
-    }
-    let mut out = String::new();
-    let escape = |out: &mut String, c: char| {
-        if binary || c.is_ascii() {
-            c.encode_utf8(&mut [0; 4]).bytes().for_each(|b| out.push_str(&format!("\\x{b:02X}")));
-        } else if u32::from(c) <= 0xffff {
-            out.push_str(&format!("\\u{:04X}", u32::from(c)));
-        } else {
-            out.push_str(&format!("\\u{{{:X}}}", u32::from(c)));
-        }
-    };
-    let mut chars = source.chars().peekable();
-    while let Some(c) = chars.next() {
-        match c {
-            '\\' => match chars.next_if(char::is_ascii) {
-                Some(next) => out.extend(['\\', next]),
-                None if chars.peek().is_none() => out.push('\\'),
-                // `\é` is `é`
-                None => {}
-            },
-            '/' => out.push_str("\\/"),
-            ' '..='~' | '\t'..='\r' => out.push(c),
-            _ => escape(&mut out, c),
-        }
-    }
-    out
+    (w.0.out, w.1)
 }
 
 /// Offsets of the code Prism reports an error on and the parser gem accepts below 3.3, when Prism
@@ -846,21 +945,6 @@ pub fn accepted_offsets(result: &ruby_prism::ParseResult) -> Vec<usize> {
 
 #[cfg(test)]
 mod tests {
-    // From Ruby 4.0.6 `Regexp.new` with LC_ALL=C.UTF-8.
-    #[test]
-    fn regexp_desc_escapes_only_when_something_needs_it() {
-        for (source, binary, want) in [
-            ("é #", false, "é #"),
-            ("é/", false, r"\u00E9\/"),
-            ("é\t", false, "\\u00E9\t"),
-            (r"\/é", false, r"\/\u00E9"),
-            ("é", true, r"\xC3\xA9"),
-            (r"a\/", true, r"a\/"),
-        ] {
-            assert_eq!(super::regexp_desc(source, binary), want, "{source} {binary}");
-        }
-    }
-
     // pre_cop_checks is the runner's depth guard: it must agree with ast::deeper_than at the limit,
     // including under a pattern guard, whose IfNode/UnlessNode it walks by hand (#780).
     #[test]

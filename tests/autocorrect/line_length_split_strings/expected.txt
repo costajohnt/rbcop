@@ -1,0 +1,20 @@
+a.rb:4:61: C: [Corrected] Layout/LineLength: Line is too long. [115/60]
+a.rb:5:61: C: [Corrected] Layout/LineLength: Line is too long. [118/60]
+a.rb:6:61: C: [Corrected] Layout/LineLength: Line is too long. [115/60]
+a.rb:11:61: C: [Corrected] Layout/LineLength: Line is too long. [65/60]
+a.rb:13:61: C: Layout/LineLength: Line is too long. [92/60]
+a.rb:18:61: C: Layout/LineLength: Line is too long. [79/60]
+a.rb:19:61: C: Layout/LineLength: Line is too long. [76/60]
+a.rb:20:61: C: Layout/LineLength: Line is too long. [76/60]
+a.rb:21:61: C: Layout/LineLength: Line is too long. [77/60]
+a.rb:22:61: C: [Corrected] Layout/LineLength: Line is too long. [86/60]
+a.rb:23:61: C: [Corrected] Layout/LineLength: Line is too long. [84/60]
+a.rb:24:61: C: [Corrected] Layout/LineLength: Line is too long. [78/60]
+a.rb:25:61: C: [Corrected] Layout/LineLength: Line is too long. [71/60]
+a.rb:31:61: C: [Corrected] Layout/LineLength: Line is too long. [80/60]
+a.rb:34:61: C: [Corrected] Layout/LineLength: Line is too long. [85/60]
+a.rb:39:3: W: [Corrected] Lint/Void: Literal `- 1` used in void context.
+a.rb:40:3: W: [Corrected] Lint/Void: Literal `- 0.5` used in void context.
+a.rb:41:3: W: [Corrected] Lint/Void: Literal `[- 1, 2]` used in void context.
+a.rb:42:3: W: [Corrected] Lint/Void: Operator `-@` used in void context.
+a.rb:44:61: C: Layout/LineLength: Line is too long. [78/60]

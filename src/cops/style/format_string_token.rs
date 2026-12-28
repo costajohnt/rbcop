@@ -124,7 +124,7 @@ impl Cop for FormatStringToken {
                 continue;
             }
             if detections.iter().all(|(_, d)| *d == Style::Unannotated)
-                && (detections.len() as i64 <= cx.cfg.int("MaxUnannotatedPlaceholdersAllowed").unwrap_or(1)
+                && (detections.len() as f64 <= cx.cfg.limit("MaxUnannotatedPlaceholdersAllowed").map_or(1.0, |n| n.f64())
                     || detections.iter().any(|(s, _)| !correctable_seq(sequence_parts(s.source).ty)))
             {
                 continue;

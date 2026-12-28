@@ -15,11 +15,11 @@ fn str_content(node: &Node) -> Option<Vec<u8>> {
     node.as_string_node().filter(|_| !is_parser_dstr(node)).map(|s| s.unescaped().to_vec())
 }
 
-fn complex_content(values: &[Node], re: Option<&RubyRegex>) -> bool {
+fn complex_content(src: &crate::source::Source, values: &[Node], re: Option<&RubyRegex>) -> bool {
     values.iter().any(|v| {
         let Some(bytes) = str_content(v) else { return false };
         let Ok(s) = std::str::from_utf8(&bytes) else { return true };
-        re.is_some_and(|re| !re.is_match(s)) || s.contains(' ')
+        (src.binary && crate::source::has_raw_byte(s)) || re.is_some_and(|re| !re.is_match(s)) || s.contains(' ')
     })
 }
 
@@ -54,7 +54,7 @@ impl Cop for WordArray {
                 return;
             }
             let re = word_regex(cx);
-            if complex_content(&els, re.as_ref()) || self.within_matrix(cx, re.as_ref()) {
+            if complex_content(cx.src, &els, re.as_ref()) || self.within_matrix(cx, re.as_ref()) {
                 return;
             }
             if pa::allowed_bracket_array(cx, node) {
@@ -69,7 +69,7 @@ impl Cop for WordArray {
             cx.add_fix(start, end, PERCENT_MSG, |c| c.replace(start, end, &replacement));
         } else if open.starts_with("%w") || open.starts_with("%W") {
             pa::array_style_detected(cx, "percent", els.len());
-            let brackets_required = complex_content(&els, None);
+            let brackets_required = complex_content(cx.src, &els, None);
             if percent_style && !brackets_required {
                 return;
             }
@@ -77,11 +77,11 @@ impl Cop for WordArray {
                 cx.no_acceptable_style();
             }
             // The message mirrors RuboCop exactly; the written code never loses invalid-UTF-8 bytes.
-            let build = |literal: fn(&[u8]) -> String| -> String {
+            let build = |literal: fn(&[u8], bool) -> String| -> String {
                 let words: Vec<String> = els
                     .iter()
                     .map(|w| match str_content(w) {
-                        Some(v) => literal(&v),
+                        Some(v) => literal(&v, cx.src.binary),
                         None => match (w.as_interpolated_string_node(), w.as_string_node()) {
                             (Some(d), _) => interpolated_string_literal(&d.parts()),
                             // A word with an escaped newline is a parser `dstr` of plain text.
@@ -110,7 +110,7 @@ impl WordArray {
         let v = subs.iter().all(|s| s.as_array_node().is_some())
             && subs.iter().any(|s| {
                 let vals: Vec<Node> = s.as_array_node().unwrap().elements().iter().collect();
-                complex_content(&vals, re)
+                complex_content(cx.src, &vals, re)
             });
         cx.state::<MatrixCache>().0.insert(key, v);
         v

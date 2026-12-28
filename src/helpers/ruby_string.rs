@@ -72,6 +72,8 @@ pub fn inspect(bytes: &[u8]) -> String {
 
 /// String#inspect of an ASCII-8BIT (binary) string: bytes >= 0x80 and other non-printables as `\xNN`.
 pub fn inspect_binary(bytes: &[u8]) -> String {
+    let raw = std::str::from_utf8(bytes).map(crate::source::original_bytes);
+    let bytes = raw.as_deref().unwrap_or(bytes);
     let mut out = String::from("\"");
     for (i, &b) in bytes.iter().enumerate() {
         match b {

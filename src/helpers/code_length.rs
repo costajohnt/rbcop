@@ -2,6 +2,7 @@
 //! ClassLength, MethodLength, ModuleLength).
 
 use crate::ast::send_range;
+use crate::config::value::Num;
 use crate::cop::Cx;
 use crate::node_kind as kind;
 use crate::source::Source;
@@ -19,9 +20,9 @@ pub enum Measured<'a, 'pr> {
 /// `check_code_length`: `span` is the measured node's range (for `line_count`), `offense` the
 /// reported range, `msg(length, max)` the message.
 pub fn check(cx: &mut Cx, m: Measured, span: (usize, usize), offense: (usize, usize), msg: impl Fn(usize, i64) -> String) {
-    let max = cx.cfg.int("Max").unwrap_or(0);
+    let max = cx.cfg.limit("Max").unwrap_or(Num::Int(0));
     let line_count = cx.src.line_of(span.1) - cx.src.line_of(span.0) + 1;
-    if line_count as i64 <= max {
+    if line_count as f64 <= max.f64() {
         return;
     }
     let mut folds = Folds::default();
@@ -45,11 +46,11 @@ pub fn check(cx: &mut Cx, m: Measured, span: (usize, usize), offense: (usize, us
         f.visit(root);
         length += f.delta;
     }
-    if length <= max {
+    if length as f64 <= max.f64() {
         return;
     }
     let offense = crate::helpers::lsp::location(root, offense);
-    cx.add_with_limit(offense.0, offense.1, msg(length as usize, max), "Max", length);
+    cx.add_with_limit(offense.0, offense.1, msg(length as usize, max.to_i()), "Max", length);
 }
 
 #[derive(Default, Clone, Copy)]

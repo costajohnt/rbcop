@@ -51,7 +51,7 @@ impl<'pr> Nesting<'_, '_, '_> {
     fn nest(&mut self, range: (usize, usize), counts: bool, walk: impl FnOnce(&mut Self)) {
         let saved = self.level;
         self.level += counts as i64;
-        let max = *self.max.get_or_insert_with(|| self.cx.cfg.num("Max").unwrap_or(Num::Int(0)));
+        let max = *self.max.get_or_insert_with(|| self.cx.cfg.limit("Max").unwrap_or(Num::Int(0)));
         if self.level as f64 > max.f64() {
             // `self.max = current_level`, for every node over the limit.
             self.cx.exclude_limit("Max", self.level);

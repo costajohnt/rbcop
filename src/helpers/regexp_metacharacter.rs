@@ -138,7 +138,7 @@ pub fn delete_affix(
     }
     let good = if bad.ends_with('!') { format!("{good}!") } else { good.to_string() };
     let dot = call.call_operator_loc().map_or("", |d| text(&d));
-    let value = crate::helpers::percent_array::safe_string_literal(&interpret_string_escapes(drop(re_str)));
+    let value = crate::helpers::percent_array::safe_string_literal(&interpret_string_escapes(drop(re_str)), cx.src.binary);
     let new_code = format!("{}{dot}{good}({value})", node_text(&recv));
     let sel = call.message_loc().unwrap();
     let (start, end) = send_range(&call);

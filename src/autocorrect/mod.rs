@@ -491,13 +491,13 @@ pub fn correct_bytes(
             let written = String::from_utf8(bytes).ok().map(Arc::from);
             correct(path, display, Arc::from(text), written, cfg, selected, mode, on_disk)
         }
-        crate::source::Reencoded::AsIs(_) => match String::from_utf8(bytes) {
+        crate::source::Reencoded::AsIs(_) => match crate::source::lossless(bytes) {
             Ok(text) => {
                 let text: Arc<str> = Arc::from(text);
                 correct(path, display, text.clone(), Some(text), cfg, selected, mode, on_disk)
             }
             // ponytail: never rewrite a source that is not valid UTF-8 and has no table; it is only inspected.
-            Err(e) => inspected(e.into_bytes()),
+            Err(bytes) => inspected(bytes),
         },
         crate::source::Reencoded::Error(..) => inspected(bytes),
     }
@@ -525,6 +525,7 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
     use std::fs;
     use std::io::Write;
     use std::os::unix::fs::MetadataExt;
+    let new = &*crate::source::original(new);
     static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     let target = fs::canonicalize(path)?;
     let Some(root) = roots.iter().find(|r| target.starts_with(r)) else {
@@ -565,7 +566,7 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
             if std::os::unix::fs::fchown(&f, None, Some(meta.gid())).is_ok() {
                 let written = (|| {
                     f.set_permissions(meta.permissions())?;
-                    f.write_all(new.as_bytes())?;
+                    f.write_all(new)?;
                     f.sync_all()?;
                     at::rename(&dir, tmp, name)
                 })();
@@ -583,7 +584,7 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
     // In place: the new content over the old before the file is cut to its length, so a full disk
     // or a kill leaves the old content's tail rather than an empty or short file.
     use std::os::unix::fs::FileExt;
-    file.write_all_at(new.as_bytes(), 0)?;
+    file.write_all_at(new, 0)?;
     file.set_len(new.len() as u64)?;
     file.sync_all()?;
     Ok(true)
@@ -712,6 +713,7 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
 pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBuf]) -> std::io::Result<bool> {
     use std::io::{Seek, Write};
     let new = as_written(new);
+    let new = &*crate::source::original(&new);
     let target = std::fs::canonicalize(path)?;
     if outside_roots(&target, roots) {
         let msg = format!(
@@ -733,14 +735,14 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
     if windows::links(&file).is_ok_and(|n| n == 1) {
         // No handle of rbcop's on the file being replaced.
         drop(file);
-        if windows::replace(&target, new.as_bytes())?.is_none() {
+        if windows::replace(&target, new)?.is_none() {
             return Ok(true);
         }
         file = open()?;
     }
     // In place: the new content over the old before the file is cut to its length.
     file.seek(std::io::SeekFrom::Start(0))?;
-    file.write_all(new.as_bytes())?;
+    file.write_all(new)?;
     file.set_len(new.len() as u64)?;
     file.sync_all()?;
     Ok(true)

@@ -1,0 +1,525 @@
+==> .rubocop.yml 277 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/LineLength:
+  URISchemes:
+  - http
+  - https
+  Max: 40
+  AllowedPatterns:
+  AutoCorrect: true
+  SplitStrings: true
+Layout/IndentationStyle:
+  IndentationWidth: 2
+
+==> 000.rb 22 <==
+'aaaaaaaaaaaaaaaaaaa'
+
+==> 001.rb 41 <==
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#{bbbbb}'
+
+==> 002.rb 44 <==
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbb'
+
+==> 003.rb 87 <==
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccc'
+
+==> 004.rb 83 <==
+x = "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13"
+
+==> 005.rb 54 <==
+foo(
+  'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbb'
+)
+
+==> 006.rb 48 <==
+foo
+                                     'aaaa'
+
+==> 007.rb 51 <==
+foo
+                                        'aaaa'
+
+==> 008.rb 55 <==
+foo("aaaaaaaaaaaaaaaaaaaaaaaaa#{b} cc dd " \
+    "ee")
+
+==> 009.rb 92 <==
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' \
+'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccc'
+
+==> 010.rb 44 <==
+x = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbb'
+
+==> 011.rb 45 <==
+x = 'aaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbb'
+
+==> 012.rb 50 <==
+x = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbb'
+
+==> 013.rb 97 <==
+{ x: 'aaaa', y: 'bbbbbbbbbbbbbbbbbbbbbbbbbbb', z: 'cccccccccccccccccccccccccccccccccccccccccc' }
+
+==> 014.rb 63 <==
+'aaaaaaaaaaaaaaaaaaaaa' # this comment makes the line too long
+
+==> 015.rb 47 <==
+'aaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbb'
+
+==> 016.rb 80 <==
+'aaaaaaaaaaaaaaaaaaaaaaaaa bbbbb ccccccccc dddddddddddddddddddddd eeeeeeeeeeee'
+
+==> 017.rb 44 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbb"
+
+==> 018.rb 47 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u0061bbbb"
+
+==> 019.rb 43 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\x61bbbb"
+
+==> 020.rb 43 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\000bbbb"
+
+==> 021.rb 46 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\000bbbb"
+
+==> 022.rb 46 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\M-\C-xbbbb"
+
+==> 023.rb 46 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1F600}bbbb"
+
+==> 024.rb 50 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaa\u{1F600 1F601}bbbb"
+
+==> 025.rb 47 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaあbbbbb"
+
+==> 026.rb 45 <==
+%{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
+
+==> 027.rb 46 <==
+%q[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+
+==> 028.rb 46 <==
+%Q[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+
+==> 029.rb 46 <==
+%i[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+
+==> 030.rb 46 <==
+%I[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+
+==> 031.rb 46 <==
+%w[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+
+==> 032.rb 46 <==
+%W[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+
+==> 033.rb 55 <==
+<<~STR
+  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+STR
+
+==> 034.rb 49 <==
+'aaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbb          ccc'
+
+==> 035.rb 47 <==
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa        '
+
+==> 036.rb 54 <==
+x = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaa      bbbbbbbbbbbb'
+
+==> 037.rb 52 <==
+foo(1,
+       'aaa bbb ccc', dddddddddddd, '_self')
+
+==> 038.rb 48 <==
+x = " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+==> 039.rb 52 <==
+x = " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#{y}"
+
+==> 040.rb 45 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#{bbbb}"
+
+==> 041.rb 55 <==
+"#{bbbb}aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+==> 042.rb 52 <==
+"aaaaaaaaaaaaaaaaaaaaaaaa#{bbbb.map { |c| cc(c) }}"
+
+==> 043.rb 55 <==
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#{bbbb}"
+
+==> 044.rb 76 <==
+a_long_named_method_call
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#{bbbbbbbbb}"
+
+==> 045.rb 55 <==
+"#{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}"
+
+==> 046.rb 51 <==
+x = "#{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} bb"
+
+==> 047.rb 51 <==
+x = " #{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} bb"
+
+==> 048.rb 48 <==
+"#{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}bb cc dd"
+
+==> 049.rb 48 <==
+some_method_name("#{aaaa}bb cc dd ee ff gg hh")
+
+==> 050.rb 61 <==
+some_variable_name = "#{aaaaaaaaaaaaaaaaa}bb cc dd ee ff gg"
+
+==> 051.rb 63 <==
+"#{aaaaa}bbbbbbb#{cccccc}ddddddddddddddddddddd#{eeeeeeeeeeee}"
+
+==> 052.rb 48 <==
+"aaaaaaaaaaaaa#{"#{bbbbbbbbbbbbbbbbbbbbbbbb}"}"
+
+==> 053.rb 19 <==
+{foo: 1, bar: "2"}
+
+==> 054.rb 108 <==
+{ # supersupersupersupersupersupersupersupersupersupersupersuperlongcomment
+  baz: "10000",
+  bar: "10000"}
+
+==> 055.rb 107 <==
+{supersupersupersupersupersupersupersupersupersupersupersuperfirstarg: 10,
+  baz: "10000",
+  bar: "10000"}
+
+==> 056.rb 114 <==
+{
+  baz0: "10000",
+  baz1: "10000",
+  baz2: "10000", baz2: "10000", baz3: "10000", baz4: "10000",
+  bar: "10000"}
+
+==> 057.rb 76 <==
+{abc: "100000", def: "100000", ghi: "100000", jkl: "100000", mno: "100000"}
+
+==> 058.rb 79 <==
+{"abc" => "100000", "def" => "100000", "casd" => "100000", "asdf" => "100000"}
+
+==> 059.rb 73 <==
+{:abc => "100000", :asd => "100000", :asd => "100000", :fds => "100000"}
+
+==> 060.rb 83 <==
+{abc: "100000", def: "100000", ghi: {abc: "100000"}, jkl: "100000", mno: "100000"}
+
+==> 061.rb 138 <==
+get(
+  :index,
+  params: {driver_id: driver.id, from_date: "2017-08-18T15:09:04.000Z", to_date: "2017-09-19T15:09:04.000Z"},
+  xhr: true)
+
+==> 062.rb 31 <==
+def foo(foo: 1, bar: "2"); end
+
+==> 063.rb 87 <==
+def foo(abc: "100000", def: "100000", ghi: "100000", jkl: "100000", mno: "100000")
+end
+
+==> 064.rb 60 <==
+def do_something_with_a_long_method_name foo:, bar: nil
+end
+
+==> 065.rb 36 <==
+def self.foo(foo: 1, bar: "2"); end
+
+==> 066.rb 92 <==
+def self.foo(abc: "100000", def: "100000", ghi: "100000", jkl: "100000", mno: "100000")
+end
+
+==> 067.rb 58 <==
+def self.do_something_with_a_long_name foo:, bar: nil
+end
+
+==> 068.rb 22 <==
+foo(foo: 1, bar: "2")
+
+==> 069.rb 96 <==
+def baz(bar)
+  foo(shipment, actionable_delivery) &&
+    bar(shipment, actionable_delivery)
+end
+
+==> 070.rb 79 <==
+foo(abc: "100000", def: "100000", ghi: "100000", jkl: "100000", mno: "100000")
+
+==> 071.rb 43 <==
+method_call xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+==> 072.rb 46 <==
+method_call xxxxxxxxxxxxxxxxxxxxxxxxxxxx, abc
+
+==> 073.rb 86 <==
+foo(abc: "100000", def: "100000", ghi: {abc: "100000"}, jkl: "100000", mno: "100000")
+
+==> 074.rb 79 <==
+foo(abc: '10000000000000000000000000000000000000000000000000000', def: '1000')
+
+==> 075.rb 83 <==
+foo({ abc: '10000000000000000000000000000000000000000000000000000', def: '1000' })
+
+==> 076.rb 65 <==
+foo abc: '10000000000000000000000000000000000000000000000000000'
+
+==> 077.rb 78 <==
+foo abc: '10000000000000000000000000000000000000000000000000000', ghi: '1000'
+
+==> 078.rb 82 <==
+foo abc: '10000000000000000000000000000000000000000000000000000',
+    ghi: '1000'
+
+==> 079.rb 65 <==
+get(1000000, 30000, foo(44440000, 30000, 39999, 19929120312093))
+
+==> 080.rb 84 <==
+get(1000000,
+foo(44440000, 30000, 39999, 1992), foo(44440000, 30000, 39999, 12093))
+
+==> 081.rb 94 <==
+attr_reader :first_name, :last_name, :email, :username, :country, :state, :city, :postal_code
+
+==> 082.rb 52 <==
+foo(<<~STRING, xxxxxxxxxxxxxxxxxxxxxxxxxxxx)
+STRING
+
+==> 083.rb 51 <==
+foo <<~STRING, xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+STRING
+
+==> 084.rb 51 <==
+[<<~STRING, { key1: value1, key2: value2 }]
+STRING
+
+==> 085.rb 52 <==
+foo(abc, <<~STRING, xxxxxxxxxxxxxxxxxxxxxxx)
+STRING
+
+==> 086.rb 58 <==
+foo(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, <<~STRING)
+STRING
+
+==> 087.rb 59 <==
+foo bar(<<~STRING, 4), baz: /a_long_pattern/
+  text
+STRING
+
+==> 088.rb 57 <==
+foo(abc, bar(<<~STRING, 4), xxxxxxxxxxxxx)
+  text
+STRING
+
+==> 089.rb 56 <==
+h = { key: bar(<<~STRING, 4), zz: /abc/ }
+  text
+STRING
+
+==> 090.rb 27 <==
+foo&.bar(foo: 1, bar: "2")
+
+==> 091.rb 83 <==
+def baz(bar)
+  foo&.bar(shipment, actionable) &&
+    bar(shipment, actionable)
+end
+
+==> 092.rb 84 <==
+foo&.bar(abc: "100000", def: "100000", ghi: "100000", jkl: "100000", mno: "100000")
+
+==> 093.rb 43 <==
+foo&.bar xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+==> 094.rb 43 <==
+foo&.bar xxxxxxxxxxxxxxxxxxxxxxxxxxxx, abc
+
+==> 095.rb 91 <==
+foo&.bar(abc: "100000", def: "100000", ghi: {abc: "100000"}, jkl: "100000", mno: "100000")
+
+==> 096.rb 84 <==
+foo&.bar(abc: '10000000000000000000000000000000000000000000000000000', def: '1000')
+
+==> 097.rb 88 <==
+foo&.bar({ abc: '10000000000000000000000000000000000000000000000000000', def: '1000' })
+
+==> 098.rb 70 <==
+foo&.bar abc: '10000000000000000000000000000000000000000000000000000'
+
+==> 099.rb 83 <==
+foo&.bar abc: '10000000000000000000000000000000000000000000000000000', ghi: '1000'
+
+==> 100.rb 87 <==
+foo&.bar abc: '10000000000000000000000000000000000000000000000000000',
+    ghi: '1000'
+
+==> 101.rb 70 <==
+get(1000000, 30000, foo&.bar(44440000, 30000, 39999, 19929120312093))
+
+==> 102.rb 70 <==
+get&.bar(1000000, 30000, foo(44440000, 30000, 39999, 19929120312093))
+
+==> 103.rb 75 <==
+get&.bar(1000000, 30000, foo&.baz(44440000, 30000, 39999, 19929120312093))
+
+==> 104.rb 94 <==
+get(1000000,
+foo&.bar(44440000, 30000, 39999, 1992), foo&.baz(44440000, 30000, 39999, 12093))
+
+==> 105.rb 99 <==
+get&.foo(1000000,
+foo&.bar(44440000, 30000, 39999, 1992), foo&.baz(44440000, 30000, 39999, 12093))
+
+==> 106.rb 91 <==
+foo&.bar :first_name, :last_name, :email, :username, :country, :state, :city, :postal_code
+
+==> 107.rb 52 <==
+foo&.bar(<<~STRING, xxxxxxxxxxxxxxxxxxxxxxx)
+STRING
+
+==> 108.rb 51 <==
+foo&.bar <<~STRING, xxxxxxxxxxxxxxxxxxxxxxx
+STRING
+
+==> 109.rb 52 <==
+foo&.bar(abc, <<~STRING, xxxxxxxxxxxxxxxxxx)
+STRING
+
+==> 110.rb 58 <==
+foo&.bar(xxxxxxxxxxxxxxxxxxxxxxxxxxxxx, <<~STRING)
+STRING
+
+==> 111.rb 9 <==
+[1, "2"]
+
+==> 112.rb 15 <==
+[1, "2",
+ "3"]
+
+==> 113.rb 59 <==
+["1111", "100000", "100000", "100000", "100000", "100000"]
+
+==> 114.rb 84 <==
+["1111", "100000", "100000", "100000", {abc: "100000", b: "2"}, "100000", "100000"]
+
+==> 115.rb 106 <==
+[1000000, 3912312312999,
+  [44440000, 3912312312999, 3912312312999, 1992912031231232131312093],
+100, 100]
+
+==> 116.rb 47 <==
+{ foo: 1234567890, bar: method_call(x, y, z) }
+
+==> 117.rb 44 <==
+{ foo: 1234567890, bar: foo&.bar(x, y, z) }
+
+==> 118.rb 96 <==
+10000003912312312999
+  # 444400003912312312999391231231299919929120312312321313120933333333
+456
+
+==> 119.rb 71 <==
+foo.select { |bar| 4444000039123123129993912312312999199291203123123 }
+
+==> 120.rb 71 <==
+foo.select do |bar| 4444000039123123129993912312312999199291203123 end
+
+==> 121.rb 65 <==
+foo.select do 4444000039123123129993912312312999199291203123 end
+
+==> 122.rb 71 <==
+foo.select do _1 + 44440000391231231299939123123129991992912031234 end
+
+==> 123.rb 71 <==
+let(:foobar) { BazBazBaz::BazBazBaz::BazBazBaz::BazBazBaz.baz(baz12) }
+
+==> 124.rb 71 <==
+let(:foobar){BazBazBaz::BazBazBaz::BazBazBaz::BazBazBaz.baz(baz12345)}
+
+==> 125.rb 71 <==
+->(x) { fooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo }
+
+==> 126.rb 71 <==
+-> x { foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo }
+
+==> 127.rb 85 <==
+<<~FOO.select { |bar| 4444000039123123129993912312312999199291203123123 }
+  text
+FOO
+
+==> 128.rb 87 <==
+[<<~FOO].select { |bar| 4444000039123123129993912312312999199291203123123 }
+  text
+FOO
+
+==> 129.rb 108 <==
+[<<~FOO, <<~BAR].select { |bar| 4444000039123123129993912312312999199291203123123 }
+  text
+FOO
+  text 2
+BAR
+
+==> 130.rb 93 <==
+<<~FOO.bar.baz.select { |qux| 4444000039123123129993912312312999199291203123123 }
+  text
+FOO
+
+==> 131.rb 94 <==
+bar.baz(<<~FOO).select { |qux| 4444000039123123129993912312312999199291203123123 }
+  text
+FOO
+
+==> 132.rb 88 <==
+<<~FOO.select { |bar| 4444000039123123129993912312312999199291203123123 }
+  #{text}
+FOO
+
+==> 133.rb 87 <==
+<<~`FOO`.select { |bar| 4444000039123123129993912312312999199291203123123 }
+  text
+FOO
+
+==> 134.rb 30 <==
+{foo: 1, bar: "2"}; a = 4 + 5
+
+==> 135.rb 55 <==
+{foo: 1, bar: "2"}; a = 400000000000 + 500000000000000
+
+==> 136.rb 56 <==
+{foo: 1, bar: "2"}; a = 400000000000 + 500000000000000;
+
+==> 137.rb 59 <==
+{foo: 1, bar: "2"}  ;   a = 400000000000 + 500000000000000
+
+==> 138.rb 59 <==
+{foo: 1, bar: "2"}  ;;; a = 400000000000 + 500000000000000
+
+==> 139.rb 42 <==
+a = 400000000000 + 500000000000000000000;
+
+==> 140.rb 48 <==
+a = 400000000000 + 500000000000000000000;;;;;;;
+
+==> 141.rb 68 <==
+FooBar.new(baz: 30, bat: 'publisher_group:123;publisher:456;s:123')
+
+==> 142.rb 67 <==
+"00000000000000000;0000000000000000000'000000;00000'0000;0000;000"
+
+==> 143.rb 54 <==
+# a b c d a b c d a b c d ; a b c d a b c d a b c d a
+
+==> 144.rb 46 <==
+a = fooooooooooooooooooooooooooooooooooooo, b
+

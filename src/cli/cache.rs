@@ -226,7 +226,8 @@ impl Cache {
         // normalised; the saved length and digest tell which. A file transcoded from its magic
         // comment's encoding is neither (a lossy reading can even have the same length, with other
         // characters): a miss, never offsets into the wrong text.
-        let raw = String::from_utf8_lossy(bytes).into_owned();
+        let raw = rbcop::source::lossless(bytes.to_vec())
+            .unwrap_or_else(|bytes| String::from_utf8_lossy(&bytes).into_owned());
         let text = if raw.len() == text_len { raw } else { raw.replace("\r\n", "\n") };
         if text.len() != text_len || text_check(&text) != text_digest {
             return None;

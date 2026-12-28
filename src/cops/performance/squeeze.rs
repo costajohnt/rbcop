@@ -42,7 +42,7 @@ impl Cop for Squeeze {
         let new_code = format!(
             "{}{dot}{good}({})",
             node_text(&recv),
-            helpers::percent_array::safe_string_literal(&value)
+            helpers::percent_array::safe_string_literal(&value, cx.src.binary)
         );
         let (start, end) = send_range(&call);
         cx.add_fix(sel.start_offset(), sel.end_offset(), format!("Use `{good}` instead of `{bad}`."), |c| {

@@ -32,12 +32,12 @@ impl Cop for MultipleMemoizedHelpers {
             }
         }
         let count = names.len() as i64;
-        let max = cx.cfg.int("Max").unwrap_or(5);
-        if count <= max {
+        let max = cx.cfg.limit("Max").unwrap_or(crate::config::value::Num::Int(5));
+        if count as f64 <= max.f64() {
             return;
         }
         let (s, e) = helpers::rspec::node_range(node);
         cx.exclude_limit("Max", count);
-        cx.add(s, e, format!("Example group has too many memoized helpers [{count}/{max}]"));
+        cx.add(s, e, format!("Example group has too many memoized helpers [{count}/{}]", max.to_i()));
     }
 }

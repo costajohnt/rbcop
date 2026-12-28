@@ -559,36 +559,6 @@ pub fn semantic_location(kind: &str, start: usize, end: usize, tokens: &[Token],
     (start, end)
 }
 
-/// Builders::Default#static_regexp: the parser gem compiles a literal regexp with
-/// `Regexp.new(source, EXTENDED if /x)` and reports the RegexpError (`empty char-class: /[]/`) on
-/// the regexp. Prism's regexp_parse_error (at `at`) carries Onigmo's message; the source is the
-/// literal's content with line continuations removed. `Some(None)`: not to be reported from here.
-/// `last` is the literal of the previous error: Onigmo stops at the first, Prism reports each.
-pub fn invalid_regexp(
-    message: &str,
-    at: usize,
-    tokens: &[Token],
-    text: &str,
-    last: &mut Option<usize>,
-) -> Option<Option<(usize, usize, String)>> {
-    let i = tokens.iter().rposition(|t| t.kind == "REGEXP_BEGIN" && t.start <= at)?;
-    if last.replace(tokens[i].start) == Some(tokens[i].start) {
-        return Some(None);
-    }
-    let close = tokens[i..].iter().find(|t| t.kind == "REGEXP_END")?;
-    let source = crate::helpers::onigmo_compile::without_continuations(text.get(tokens[i].end..close.start)?);
-    let flags = text.get(close.start..close.end)?.get(1..)?;
-    let extended = flags.contains('x');
-    // Prism's check knows less than `onigmo_compile`, whose error `regexp_compile_errors` reports;
-    // its `empty char-class` is wrong when a later `]` closes the class (`[]a]`).
-    match crate::helpers::onigmo_compile::check_literal(&source, flags, text) {
-        Ok(Some(_)) => return Some(None),
-        Ok(None) if message == "empty char-class" => return Some(None),
-        _ => {}
-    }
-    Some(Some((tokens[i].start, close.end, format!("{message}: /{source}/{}", if extended { "x" } else { "" }))))
-}
-
 /// Where the parser gem's lexer raises "unterminated string meets end of file": the opener of the
 /// innermost string-like literal (string, symbol, regexp, xstring, %w/%i list) still open at the
 /// end of the input. Prism reports some of these at the end of the file, others with their own
@@ -3057,7 +3027,8 @@ fn simulate(
             if t.name == "kTHEN" {
                 dangling_then = false;
             }
-            if status == 0 && error {
+            // The reduction's error comes first: racc is recovering when it reads the token.
+            if status == 0 && error && !yyerror {
                 let name = match t.name {
                     _ if w.do_block.contains(&t.start) || kdo_block => "kDO_BLOCK",
                     _ if w.brace_arg.contains(&t.start) => "tLBRACE_ARG",

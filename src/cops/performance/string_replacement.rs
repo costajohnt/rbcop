@@ -89,7 +89,7 @@ impl Cop for StringReplacement {
         let end = send_range(&call).1;
         let first_is_str = str_lit(first);
         let first_span = (first.location().start_offset(), first.location().end_offset());
-        let literal = helpers::percent_array::safe_string_literal(&first_source);
+        let literal = helpers::percent_array::safe_string_literal(&first_source, cx.src.binary);
         let suffix = call.closing_loc().map_or(String::new(), |c| text(&c).to_string());
         let msg = format!("Use `{replacement}` instead of `{method}`.");
         cx.add_fix(sel.start_offset(), end, msg, |c| {

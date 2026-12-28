@@ -32,3 +32,13 @@ AllCops:
 ==> 009.rb 17 <==
 %I(foo, bar baz)
 
+==> 010.rb 31 <==
+# encoding: BINARY
+
+%i[À :foo]
+
+==> 011.rb 28 <==
+# encoding: BINARY
+
+%i[À Á]
+

@@ -265,7 +265,8 @@ fn check_void_op(cx: &mut Cx, node: &Node, inside_each_block: bool) {
         };
         node = &node_owned;
     }
-    let Some(call) = node.as_call_node() else { return };
+    // `- 1` is one negative literal
+    let Some(call) = node.as_call_node().filter(|_| helpers::literal_node::folded_numeric(node).is_none()) else { return };
     if call.block().is_some_and(|b| b.as_block_node().is_some()) {
         return;
     }
@@ -506,6 +507,7 @@ fn entirely_literal(node: &Node) -> bool {
                 None => true, // each_key / each_value skip `**kwsplat`
             })
         }
+        Node::CallNode { .. } if helpers::literal_node::folded_numeric(node).is_some() => true,
         Node::CallNode { .. } => {
             let c = node.as_call_node().unwrap();
             method_name(&c) == "freeze"

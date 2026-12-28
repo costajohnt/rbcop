@@ -49,7 +49,7 @@ impl Cop for NumberedParametersLimit {
         reads.visit(node);
         let count = reads.0.len() as i64;
         // `[cop_config.fetch('Max', 1), 9].min`, compared as it is and printed with `%i`
-        let max = match cx.cfg.num("Max").unwrap_or(Num::Int(1)) {
+        let max = match cx.cfg.limit("Max").unwrap_or(Num::Int(1)) {
             n if n.f64() > 9.0 => Num::Int(9),
             n => n,
         };

@@ -171,6 +171,8 @@ struct Positions<'a> {
     /// Characters before every 256th byte.
     chars: Vec<usize>,
     lines: HashMap<usize, Arc<str>>,
+    /// A binary source with bytes that are no UTF-8 (`source::lossless`).
+    raw_bytes: bool,
 }
 
 impl<'a> Positions<'a> {
@@ -182,12 +184,17 @@ impl<'a> Positions<'a> {
             chars.push(chars.last().unwrap() + char_starts(chunk));
         }
         let binary = crate::source::binary_encoding(text);
-        Positions { text, starts, binary, chars, lines: HashMap::new() }
+        let raw_bytes = binary && crate::source::char_len(true, text) != text.len();
+        Positions { text, starts, binary, chars, lines: HashMap::new(), raw_bytes }
     }
 
     /// Columns between two char boundaries.
     fn count(&self, from: usize, to: usize) -> usize {
         let before = |off: usize| self.chars[off / 256] + char_starts(&self.text.as_bytes()[off / 256 * 256..off]);
+        if self.raw_bytes {
+            let part = self.text.get(from..to);
+            return part.map_or(to - from, |s| crate::source::char_len(true, s));
+        }
         if self.binary { to - from } else { before(to) - before(from) }
     }
 
@@ -233,10 +240,10 @@ impl<'a> Positions<'a> {
 
     /// The line starting at `ls`, without its newline; shared by every offense on it.
     fn line(&mut self, ls: usize) -> Arc<str> {
-        let text = self.text;
+        let (text, raw_bytes) = (self.text, self.raw_bytes);
         let line = self.lines.entry(ls).or_insert_with(|| {
             let le = text[ls..].find('\n').map_or(text.len(), |i| ls + i);
-            Arc::from(&text[ls..le])
+            if raw_bytes { Arc::from(crate::source::displayed(&text[ls..le])) } else { Arc::from(&text[ls..le]) }
         });
         line.clone()
     }
@@ -319,7 +326,7 @@ pub fn offenses(text: &str, list: &[Offense], message: impl Fn(&Offense) -> Stri
             Off {
                 severity: o.severity,
                 cop: o.cop,
-                message: message(o),
+                message: if p.raw_bytes { crate::source::displayed(&message(o)) } else { message(o) },
                 status,
                 line,
                 column,

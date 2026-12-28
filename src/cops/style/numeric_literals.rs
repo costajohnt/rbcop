@@ -65,13 +65,17 @@ impl Cop for NumericLiterals {
             return;
         }
         // `int.size >= min_digits`
-        if (int.chars().count() as f64) < cx.cfg.num("MinDigits").map_or(5.0, Num::f64) || line {
+        if (int.chars().count() as f64) < cx.cfg.limit("MinDigits").map_or(5.0, Num::f64) || line {
             return;
         }
         let Some((start, end)) = literal_range(node, cx.ancestors) else { return };
         let source = cx.src.slice(start, end);
         let short = if cx.cfg.bool("Strict") == Some(true) { &SHORT_STRICT } else { &SHORT };
         if DIGITS.is_match(int) || FOUR.is_match(int) || short.is_match(int) {
+            // `Integer("-\\12345")` raises: a sign and its number may have a line continuation between.
+            if source.contains('\\') {
+                return crate::runner::cop_error(NAME, cx.src, start);
+            }
             let formatted = format_number(source);
             // `{ self.min_digits = int.size + 1 }` for plain digits, else `{ Enabled: false }`.
             if crate::autogen::on() && cx.block_runs(start, end) {

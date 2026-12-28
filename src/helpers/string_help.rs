@@ -99,21 +99,9 @@ pub fn correct(c: &mut Corrector, node: &ruby_prism::StringNode, single_quotes: 
     let loc = node.location();
     let content = node.unescaped();
     let text = match (single_quotes, binary) {
-        (true, false) => safe_string_literal(content),
+        (true, _) => safe_string_literal(content, binary),
         (false, false) => inspect(content),
         (false, true) => inspect_binary(content),
-        (true, true) => {
-            // Util#to_string_literal with the binary inspect; invalid UTF-8 stays escaped (see
-            // percent_array::safe_string_literal).
-            let i = inspect_binary(content);
-            let escaped = i[1..i.len() - 1].replace("\\\"", "\"");
-            match std::str::from_utf8(content) {
-                Ok(s) if !double_quotes_required(&escaped) => {
-                    format!("'{}'", s.replace('\\', "\\\\").replace("\\\"", "\""))
-                }
-                _ => i,
-            }
-        }
     };
     c.replace(loc.start_offset(), loc.end_offset(), &text);
 }

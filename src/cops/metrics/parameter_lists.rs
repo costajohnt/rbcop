@@ -1,3 +1,4 @@
+use crate::config::value::Num;
 use crate::helpers::code_length::global_const;
 use crate::prelude::*;
 
@@ -61,10 +62,10 @@ fn struct_initialize(cx: &Cx, def: &ruby_prism::DefNode) -> bool {
 // ponytail: RuboCop then crashes (`undefined method 'line' for nil`) at an args node without a
 // location (a def without parentheses or parameters, a block without `|...|`); that is a cop
 // error at the def or block here.
-fn args_max(cx: &Cx, range: Option<(usize, usize)>) -> Option<i64> {
+fn args_max(cx: &Cx, range: Option<(usize, usize)>) -> Option<Num> {
     let mut max = None;
     crate::runner::own_callback(cx.cop, cx.src, range.map(|r| r.0).or_else(crate::runner::visiting), || {
-        max = Some(cx.cfg.int("Max").unwrap_or(0));
+        max = Some(cx.cfg.limit("Max").unwrap_or(Num::Int(0)));
     });
     max
 }
@@ -81,13 +82,13 @@ impl Cop for ParameterLists {
             // on_def
             crate::runner::own_callback(cop, src, crate::runner::visiting(), || {
                 let optargs = params.as_ref().map_or(0, |p| p.optionals().len()) as i64;
-                let max_opt = cx.cfg.int("MaxOptionalParameters").unwrap_or(0);
-                if optargs > max_opt {
+                let max_opt = cx.cfg.limit("MaxOptionalParameters").unwrap_or(Num::Int(0));
+                if optargs as f64 > max_opt.f64() {
                     let l = node.location();
                     cx.add_with_limit(
                         l.start_offset(),
                         l.end_offset(),
-                        format!("Method has too many optional parameters. [{optargs}/{max_opt}]"),
+                        format!("Method has too many optional parameters. [{optargs}/{}]", max_opt.to_i()),
                         "MaxOptionalParameters",
                         optargs,
                     );
@@ -104,10 +105,10 @@ impl Cop for ParameterLists {
             };
             let count = args_count(cx, params.as_ref(), 0);
             let Some(max) = args_max(cx, range) else { return };
-            let Some(range) = range.filter(|_| count > max) else { return };
+            let Some(range) = range.filter(|_| count as f64 > max.f64()) else { return };
             // The offense is on_args': so is its cop error.
             crate::runner::visit_at(range.0);
-            let msg = format!("Avoid parameter lists longer than {max} parameters. [{count}/{max}]");
+            let msg = format!("Avoid parameter lists longer than {0} parameters. [{count}/{0}]", max.to_i());
             cx.add_with_limit(range.0, range.1, msg, "Max", count);
             return;
         }
@@ -126,7 +127,7 @@ impl Cop for ParameterLists {
         let range = bp.as_ref().map(|b| (b.location().start_offset(), b.location().end_offset()));
         let count = bp.as_ref().map_or(0, |b| args_count(cx, b.parameters().as_ref(), b.locals().len()));
         let Some(max) = args_max(cx, range) else { return };
-        if count <= max {
+        if count as f64 <= max.f64() {
             return;
         }
         // arguments of a lambda literal or a lambda / proc block are exempt
@@ -135,6 +136,6 @@ impl Cop for ParameterLists {
         }
         let (s, e) = range.unwrap();
         crate::runner::visit_at(s);
-        cx.add_with_limit(s, e, format!("Avoid parameter lists longer than {max} parameters. [{count}/{max}]"), "Max", count);
+        cx.add_with_limit(s, e, format!("Avoid parameter lists longer than {0} parameters. [{count}/{0}]", max.to_i()), "Max", count);
     }
 }

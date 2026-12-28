@@ -87,7 +87,7 @@ impl Cop for IndexedLet {
         }
         for (_, lets) in groups {
             // `lets.length > cop_config['Max']`, read for each group of indexed lets
-            if lets.len() as f64 <= cx.cfg.num("Max").map_or(1.0, Num::f64) {
+            if lets.len() as f64 <= cx.cfg.limit("Max").map_or(1.0, Num::f64) {
                 continue;
             }
             for (s, e, name) in lets {
