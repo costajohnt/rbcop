@@ -2546,8 +2546,10 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
             }
             // The cop errors, printed as RuboCop's Team prints them while it inspects the file, with
             // the directive warnings where CommentConfig's analysis printed them (runner::investigate).
-            for (e, _) in &errors {
-                eprintln!("{e}");
+            for (e, warning) in &errors {
+                // Base#custom_severity paints its warning.
+                let painted = *warning && e.starts_with("Warning: Invalid severity ");
+                eprintln!("{}", red(painted && global, e));
             }
             // Runner#collect_problems: the file's cop errors and warnings, for
             // Formatter#file_problems (the directive warnings are neither).
@@ -2735,10 +2737,8 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
             println!("{separator}");
         }
         // Uncorrected: the original bytes as given (a non-UTF-8 source is never corrected).
-        match stdin_corrected.as_deref() {
-            Some(corrected) => print!("{corrected}"),
-            None => std::io::Write::write_all(&mut std::io::stdout(), original).map_err(|e| e.to_string())?,
-        }
+        let printed = stdin_corrected.as_deref().map_or(original.into(), rbcop::source::original);
+        std::io::Write::write_all(&mut std::io::stdout(), &printed).map_err(|e| e.to_string())?;
     }
     // `all_passed || @options[:auto_gen_config]`
     all_passed |= phase.is_some();

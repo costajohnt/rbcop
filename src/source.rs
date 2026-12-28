@@ -41,6 +41,8 @@ pub struct Source<'a> {
     pub target_ruby: f64,
     /// Magic comment says binary/ASCII-8BIT: Ruby counts columns in bytes (see `binary_encoding`).
     pub binary: bool,
+    /// A binary source with bytes that are no UTF-8 (`lossless`).
+    raw_bytes: bool,
     tokens: OnceCell<Vec<Token>>,
     lex_tokens: OnceCell<Vec<Token>>,
     /// variable_force's tree of the program, built once for the cops that walk it.
@@ -103,6 +105,7 @@ impl<'a> Source<'a> {
             parser_gem: false,
             target_ruby: 3.4,
             binary: binary_encoding(text),
+            raw_bytes: binary_encoding(text) && !text.is_ascii() && text.chars().any(|c| raw_byte(c).is_some()),
             tokens: OnceCell::new(),
             lex_tokens: OnceCell::new(),
             variable_tree: OnceCell::new(),
@@ -179,6 +182,17 @@ impl<'a> Source<'a> {
     /// The byte offset `n` characters after `from`, at most the end of the text. In a binary source
     /// it may fall inside a UTF-8 character: not one to slice or edit at.
     pub fn advance(&self, from: usize, n: usize) -> usize {
+        if self.raw_bytes {
+            let mut left = n;
+            for (i, c) in self.text[from..].char_indices() {
+                let len = char_len(true, c.encode_utf8(&mut [0; 4]));
+                if left < len {
+                    return from + i + left;
+                }
+                left -= len;
+            }
+            return self.text.len();
+        }
         if self.binary {
             return (from + n).min(self.text.len());
         }
@@ -352,7 +366,66 @@ static ENCODING_RE: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new
 
 /// `String#length`: bytes for a binary string, else characters.
 pub fn char_len(binary: bool, s: &str) -> usize {
-    if binary { s.len() } else { s.chars().count() }
+    match binary {
+        true if s.is_ascii() => s.len(),
+        true => s.chars().map(|c| if raw_byte(c).is_some() { 1 } else { c.len_utf8() }).sum(),
+        false => s.chars().count(),
+    }
+}
+
+/// The byte a character of a binary source's text stands for (`lossless`).
+fn raw_byte(c: char) -> Option<u8> {
+    matches!(c, '\u{f780}'..='\u{f7ff}').then_some(c as u8)
+}
+
+/// A source's text. In a binary source each byte that is no UTF-8 becomes a private-use character
+/// (U+F780 to U+F7FF, so three bytes) that counts as one byte; `original` gives the bytes back.
+/// Err (the bytes) for any other source with such a byte, or a text that has one of these characters.
+pub fn lossless(bytes: Vec<u8>) -> Result<String, Vec<u8>> {
+    let bytes = match String::from_utf8(bytes) {
+        Ok(text) => return Ok(text),
+        Err(e) => e.into_bytes(),
+    };
+    let lossy = String::from_utf8_lossy(&bytes);
+    if !binary_encoding(&lossy) || lossy.chars().any(|c| raw_byte(c).is_some()) {
+        return Err(bytes);
+    }
+    Ok(raw_text(&bytes))
+}
+
+/// Bytes as a piece of a binary source's text (`lossless`).
+pub fn raw_text(bytes: &[u8]) -> String {
+    let mut text = String::with_capacity(bytes.len());
+    for chunk in bytes.utf8_chunks() {
+        text.push_str(chunk.valid());
+        text.extend(chunk.invalid().iter().map(|&b| char::from_u32(0xF700 + b as u32).unwrap()));
+    }
+    text
+}
+
+/// The bytes of a `lossless` text.
+pub fn original(text: &str) -> std::borrow::Cow<'_, [u8]> {
+    if !binary_encoding(text) || !text.chars().any(|c| raw_byte(c).is_some()) {
+        return text.as_bytes().into();
+    }
+    original_bytes(text).into()
+}
+
+/// `original` for a piece of a binary source's text.
+pub fn original_bytes(piece: &str) -> Vec<u8> {
+    let mut bytes = Vec::with_capacity(piece.len());
+    for c in piece.chars() {
+        match raw_byte(c) {
+            Some(b) => bytes.push(b),
+            None => bytes.extend(c.encode_utf8(&mut [0; 4]).as_bytes()),
+        }
+    }
+    bytes
+}
+
+/// A piece of a binary source's text for display: its invalid bytes read U+FFFD.
+pub fn displayed(piece: &str) -> String {
+    piece.chars().map(|c| if raw_byte(c).is_some() { '\u{fffd}' } else { c }).collect()
 }
 
 /// Parser::Source::Buffer.recognize_encoding: the magic comment on the first line (the second

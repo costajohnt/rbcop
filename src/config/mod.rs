@@ -10,7 +10,7 @@ use regex::Regex;
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
-use value::{Map, Value, parse_yaml, parse_yaml_bytes, parse_yaml_file, ruby_regex};
+use value::{Map, Value, parse_config, parse_yaml, parse_yaml_bytes, parse_yaml_file, ruby_regex};
 
 /// RuboCop's own default.yml, vendored from the release rbcop targets (MIT, see config/LICENSE).
 pub const DEFAULT_YML: &str = include_str!("../../config/default.yml");
@@ -219,6 +219,9 @@ impl CopConfig {
     /// `cop_config[key]` as an Integer or a Float (Map::num).
     pub fn num(&self, key: &str) -> Option<value::Num> {
         self.params.num(key)
+    }
+    pub fn limit(&self, key: &str) -> Option<value::Num> {
+        self.params.limit(key)
     }
     /// `Integer(cop_config.fetch(key, default))` (Map::integer_fetch).
     pub fn integer_fetch(&self, key: &str, default: i64) -> i64 {
@@ -1352,7 +1355,14 @@ impl Store {
             },
             false => text,
         };
-        let parsed = parse_yaml_bytes(&text, &ruby_path(path))?;
+        let parsed = parse_config(&text, &ruby_path(path));
+        // ConfigLoader.check_duplication, before the text is loaded
+        let shown = validator::smart_path(path, &self.cwd);
+        let concealed = value::take_duplicates()
+            .into_iter()
+            .map(|(key, first, second)| (true, format!("{shown}:{first}: `{key}` is concealed by line {second}")));
+        self.emit(&concealed.collect::<Vec<_>>());
+        let (parsed, odd_key) = parsed?;
         // ConfigLoader.load_yaml_configuration
         self.debug(&format!("configuration from {}\n", ruby_path(path)));
         let mut hash = match parsed {
@@ -1538,7 +1548,7 @@ impl Store {
         }
         self.resolve_inheritance(path, &mut hash)?;
         hash.remove("inherit_from");
-        self.add_missing_namespaces(path, &mut hash)?;
+        self.add_missing_namespaces(path, &mut hash, odd_key)?;
         if check {
             // ConfigValidator#validate reads ConfigLoader.default_configuration.
             self.default_configuration();
@@ -1559,17 +1569,9 @@ impl Store {
             // NoMethodError (and a backtrace rbcop does not print) on anything but an Array.
             for (_, section) in &hash.0 {
                 let Some(exclude) = section.as_map().and_then(|m| m.get("Exclude")) else { continue };
-                let receiver = match exclude {
-                    Value::Seq(_) | Value::Null => continue,
-                    Value::Bool(b) => b.to_string(),
-                    Value::Str(_) => "an instance of String".into(),
-                    Value::Sym(_) => "an instance of Symbol".into(),
-                    Value::Int(_) => "an instance of Integer".into(),
-                    Value::Float(_) => "an instance of Float".into(),
-                    Value::Regex(_) => "an instance of Regexp".into(),
-                    Value::Map(_) => "an instance of Hash".into(),
-                };
-                return Err(format!("undefined method 'map!' for {receiver}"));
+                if !matches!(exclude, Value::Seq(_) | Value::Null) {
+                    return Err(format!("undefined method 'map!' for {}", exclude.receiver()));
+                }
             }
         }
         make_excludes_absolute(&mut hash, &base_dir_for(Some(path)));
@@ -1746,12 +1748,15 @@ impl Store {
     /// Registry.qualified_cop_name(key, path), which warns about a bare cop name (`Debugger:`
     /// becomes `Lint/Debugger:`) and a wrong department (`Style/LineLength:` becomes
     /// `Layout/LineLength:`) and raises AmbiguousCopName for a bare name two departments share.
-    /// A requalified key moves to the end (`hash[q] = hash.delete(key)`).
-    fn add_missing_namespaces(&mut self, path: &Path, hash: &mut Map) -> Result<(), String> {
+    /// A requalified key moves to the end (`hash[q] = hash.delete(key)`). A key that is no String
+    /// fails there (`Badge.parse` splits it).
+    fn add_missing_namespaces(&mut self, path: &Path, hash: &mut Map, odd: value::OddKey) -> Result<(), String> {
         let legacy = validator::legacy_cop_names();
         let shown = validator::smart_path(path, &self.cwd);
         let origin = ruby_path(path);
-        let keys: Vec<String> = hash.keys().filter(|k| !legacy.contains(&k.to_string())).map(String::from).collect();
+        let read = odd.as_ref().map_or(usize::MAX, |o| o.0);
+        let keys: Vec<String> =
+            hash.keys().take(read).filter(|k| !legacy.contains(&k.to_string())).map(String::from).collect();
         let mut warnings = Vec::new();
         let mut result = Ok(());
         for key in keys {
@@ -1769,7 +1774,10 @@ impl Store {
         }
         let out: validator::Output = warnings.into_iter().map(|w| (false, w)).collect();
         self.emit(&out);
-        result
+        match odd {
+            Some((_, key)) if result.is_ok() => Err(format!("undefined method 'split' for {}", key.receiver())),
+            _ => result,
+        }
     }
 
     /// ConfigLoader.add_excludes_from_files (§1).

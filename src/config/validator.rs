@@ -635,6 +635,12 @@ impl Validator<'_> {
 /// ConfigValidator#check_target_ruby (validate_after_resolution) for a loaded config file.
 pub fn check_target_ruby(hash: &Map, path: &Path, pwd: &Path) -> Result<(), String> {
     let all = hash.map("AllCops").cloned().unwrap_or_default();
+    if std::env::var_os("RUBOCOP_TARGET_RUBY_VERSION").is_none()
+        && let Some(v @ (Value::Bool(_) | Value::Sym(_) | Value::Regex(_) | Value::Seq(_) | Value::Map(_))) =
+            all.get("TargetRubyVersion")
+    {
+        return Err(format!("undefined method 'to_f' for {}", v.receiver()));
+    }
     let (version, source) = target_ruby::detect_source(&all, &base_dir_for(Some(path)), &smart_path(path, pwd));
     if target_ruby::KNOWN_RUBIES.contains(&version) {
         return Ok(());

@@ -130,7 +130,7 @@ impl Cop for SymbolArray {
                     } else {
                         let v = c.as_symbol_node().map(|s| s.unescaped().to_vec()).unwrap_or_default();
                         let s = String::from_utf8_lossy(&v);
-                        if symbol_without_quote(&s) { format!(":{s}") } else { format!(":{}", pa::to_string_literal(&v)) }
+                        if symbol_without_quote(&s) { format!(":{s}") } else { format!(":{}", pa::to_string_literal(&v, cx.src.binary)) }
                     }
                 })
                 .collect();

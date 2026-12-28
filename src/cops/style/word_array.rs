@@ -77,11 +77,11 @@ impl Cop for WordArray {
                 cx.no_acceptable_style();
             }
             // The message mirrors RuboCop exactly; the written code never loses invalid-UTF-8 bytes.
-            let build = |literal: fn(&[u8]) -> String| -> String {
+            let build = |literal: fn(&[u8], bool) -> String| -> String {
                 let words: Vec<String> = els
                     .iter()
                     .map(|w| match str_content(w) {
-                        Some(v) => literal(&v),
+                        Some(v) => literal(&v, cx.src.binary),
                         None => match (w.as_interpolated_string_node(), w.as_string_node()) {
                             (Some(d), _) => interpolated_string_literal(&d.parts()),
                             // A word with an escaped newline is a parser `dstr` of plain text.

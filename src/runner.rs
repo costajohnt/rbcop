@@ -1,7 +1,7 @@
 //! Run the enabled cops over one file: parse once, walk once, dispatch nodes by kind.
 
 use crate::autocorrect::{self, Mode, corrector::Corrector};
-use crate::config::{CopConfig, Resolved, target_ruby};
+use crate::config::{CopConfig, Resolved, target_ruby, value::Value};
 use crate::cop::{Cop, Cx, Facts, Fixes, Heredoc, Offense, Severity};
 use crate::directives;
 use crate::helpers::comment_config::{StatementBounds, code_lines};
@@ -87,10 +87,10 @@ pub fn inspect_bytes(
             return FileReport { offenses, text, warnings: Vec::new(), abort: None, diffs: Vec::new() };
         }
     };
-    match String::from_utf8(bytes) {
+    match crate::source::lossless(bytes) {
         Ok(text) => inspect(path, display, text, cfg, selected),
-        Err(e) => {
-            let text = String::from_utf8_lossy(e.as_bytes()).into_owned();
+        Err(bytes) => {
+            let text = String::from_utf8_lossy(&bytes).into_owned();
             if !crate::source::must_be_utf8(&text) {
                 return inspect(path, display, text, cfg, selected);
             }
@@ -665,6 +665,7 @@ fn investigate(
         std::sync::LazyLock::new(|| {
             crate::plugin::cops().iter().map(|r| crate::helpers::cop_registry::plugin_of(r.name)).collect()
         });
+    let mut bad_include = None;
     let active: Vec<Active> = crate::plugin::cops()
         .iter()
         .enumerate()
@@ -688,9 +689,23 @@ fn investigate(
             let on = opted_in.contains(&r.name) || (c.enabled && ruby_ok);
             // A cop whose class a `require:`d local file defines or reopens runs in RuboCop (#801).
             let native = !crate::helpers::cop_registry::is_custom(r.name);
+            if on
+                && rails_ok
+                && bad_include.is_none()
+                && let Some(v) = c
+                    .get("Include")
+                    .filter(|v| !matches!(v, Value::Null | Value::Bool(false) | Value::Seq(_) | Value::Map(_)))
+            {
+                bad_include = Some(format!("undefined method 'each' for {}", v.receiver()));
+            }
             (on && rails_ok && cfg.relevant(c, path) && native).then_some(Active { name: r.name, cop: r.cop, cfg: c })
         })
         .collect();
+    // FilePatterns.new over an `Include` that is no list raises outside any cop.
+    if bad_include.is_some() {
+        ABORT.with(|a| *a.borrow_mut() = bad_include);
+        return (Vec::new(), None, Vec::new());
+    }
 
     let program = result.node();
     // Deliberate difference: RuboCop dies with SystemStackError on very deep nesting; rbcop skips the
@@ -931,6 +946,17 @@ fn investigate(
     }
     for o in out.iter_mut().chain(disabled.iter_mut()) {
         let c = cfg.cop(o.cop);
+        // custom_severity warns for each offense
+        if c.severity.is_none()
+            && let Some(name) = c.get("Severity").filter(|v| !matches!(v, Value::Null | Value::Bool(false)))
+        {
+            let name = crate::config::validator::to_s(name);
+            let warning = format!(
+                "Warning: Invalid severity '{name}'. Valid severities are info, refactor, convention, warning, error, \
+                 fatal."
+            );
+            FILE_ERRORS.with(|e| e.borrow_mut().push((None, warning, true)));
+        }
         // find_severity: the configured Severity, else one the cop passed to add_offense (any
         // but the Convention placeholder), else the department default.
         o.severity = c

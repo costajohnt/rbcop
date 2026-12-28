@@ -114,15 +114,23 @@ impl Map {
     }
 
     /// A numeric setting a cop reads bare (`cop_config['Max']`) and compares, adds or formats: an
-    /// Integer or a Float as written; a String or Symbol one (`Max: "80"`) raises there, a cop
-    /// error at the node it was visiting.
-    // ponytail: true / false / a list read as missing (the cop's default), as before.
+    /// Integer or a Float as written; any other (`Max: "80"`, `Max: true`) raises there, a cop
+    /// error at the node it was visiting. nil and false read as missing (`cop_config['Max'] ||
+    /// default`; `limit` is the read without the default).
     pub fn num(&self, key: &str) -> Option<Num> {
         match self.get(key) {
             Some(Value::Int(i)) => Some(Num::Int(*i)),
             Some(Value::Float(f)) => Some(Num::Float(*f)),
-            Some(Value::Str(_) | Value::Sym(_)) => raise_in_cop("comparison of Integer with String failed"),
-            _ => None,
+            None | Some(Value::Null | Value::Bool(false)) => None,
+            Some(_) => raise_in_cop("comparison of Integer with String failed"),
+        }
+    }
+
+    /// `num` for `cop_config['Max']` with no default: a nil or false one raises too.
+    pub fn limit(&self, key: &str) -> Option<Num> {
+        match self.get(key) {
+            Some(Value::Null | Value::Bool(false)) => raise_in_cop("comparison of Integer with nil failed"),
+            _ => self.num(key),
         }
     }
 
@@ -297,7 +305,7 @@ pub fn unsafe_load(text: &str) -> Result<Value, String> {
 
 /// A Psych::Nodes node.
 enum Node {
-    Scalar { value: String, anchor: Option<String>, tag: Option<String>, quoted: bool },
+    Scalar { value: String, anchor: Option<String>, tag: Option<String>, quoted: bool, line: usize },
     Seq { anchor: Option<String>, tag: Option<String>, children: Vec<Node> },
     Map { anchor: Option<String>, tag: Option<String>, children: Vec<Node> },
     Alias(String),
@@ -314,9 +322,60 @@ impl Node {
     }
 }
 
+thread_local! {
+    /// YAMLDuplicationChecker's finds in the last text this thread parsed: the key, and the
+    /// (1-based) lines of the concealed and the concealing one.
+    static DUPLICATES: std::cell::RefCell<Vec<(String, usize, usize)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+impl Value {
+    /// How a NoMethodError names a receiver that is this value.
+    pub fn receiver(&self) -> String {
+        match self {
+            Value::Null => "nil".into(),
+            Value::Bool(b) => b.to_string(),
+            Value::Str(_) => "an instance of String".into(),
+            Value::Sym(_) => "an instance of Symbol".into(),
+            Value::Int(_) => "an instance of Integer".into(),
+            Value::Float(_) => "an instance of Float".into(),
+            Value::Regex(_) => "an instance of Regexp".into(),
+            Value::Seq(_) => "an instance of Array".into(),
+            Value::Map(_) => "an instance of Hash".into(),
+        }
+    }
+}
+
+/// The first top-level key that is no String, with the number of keys before it.
+pub type OddKey = Option<(usize, Value)>;
+
+/// `parse_yaml_bytes`, with the first key a cop name cannot be read from.
+pub fn parse_config(text: &[u8], path: &str) -> Result<(Value, OddKey), String> {
+    let Some(root) = parse_stream(text, path, true)? else { return Ok((Value::Map(Default::default()), None)) };
+    let value = ToRuby::default().accept(&root)?;
+    let mut odd = None;
+    if let Node::Map { children, .. } = &root {
+        for (i, key) in children.iter().step_by(2).enumerate() {
+            let Node::Scalar { value, tag, quoted, .. } = key else { continue };
+            let key = ToRuby::default().deserialize(value, tag.as_deref(), *quoted)?;
+            if !matches!(key, Value::Str(_)) {
+                odd = Some((i, key));
+                break;
+            }
+        }
+    }
+    Ok((value, odd))
+}
+
+/// The duplicate keys of the text parsed last (parsed, or refused: the check comes first).
+pub fn take_duplicates() -> Vec<(String, usize, usize)> {
+    DUPLICATES.with(|d| std::mem::take(&mut *d.borrow_mut()))
+}
+
 /// Psych's TreeBuilder over libyaml's events (the RuboCop handler's end_mapping check included):
-/// the first document's root node. `check_keys`: RuboCop's handler, failing on a non-scalar key.
+/// the first document's root node. `check_keys`: RuboCop's handler, failing on a non-scalar key
+/// and recording the duplicate ones.
 fn parse_stream(text: &[u8], path: &str, check_keys: bool) -> Result<Option<Node>, String> {
+    DUPLICATES.with(|d| d.borrow_mut().clear());
     let mut parser = Parser::new(text);
     let mut open: Vec<Node> = Vec::new();
     let mut first: Option<Node> = None;
@@ -342,14 +401,24 @@ fn parse_stream(text: &[u8], path: &str, check_keys: bool) -> Result<Option<Node
                 let node = open.pop().expect("an open collection");
                 if let Node::Map { children, .. } = &node
                     && check_keys
-                    && let Some(key) = children.iter().step_by(2).find(|k| !matches!(k, Node::Scalar { .. }))
                 {
-                    return Err(format!("undefined method 'value' for an instance of Psych::Nodes::{}", key.class()));
+                    let mut lines = std::collections::HashMap::new();
+                    for key in children.iter().step_by(2) {
+                        let Node::Scalar { value, line, .. } = key else {
+                            return Err(format!(
+                                "undefined method 'value' for an instance of Psych::Nodes::{}",
+                                key.class()
+                            ));
+                        };
+                        if let Some(first) = lines.insert(value, *line) {
+                            DUPLICATES.with(|d| d.borrow_mut().push((value.clone(), first, *line)));
+                        }
+                    }
                 }
                 node
             }
             Event::Scalar { anchor, tag, value, quoted_implicit, .. } => {
-                Node::Scalar { value, anchor, tag, quoted: quoted_implicit }
+                Node::Scalar { value, anchor, tag, quoted: quoted_implicit, line: parser.node_start.line + 1 }
             }
             Event::Alias(a) => Node::Alias(a),
         };
@@ -452,7 +521,9 @@ impl ToRuby {
                     .cloned()
                     .ok_or_else(|| format!("An alias referenced an unknown anchor: {a}"));
             }
-            Node::Scalar { value, anchor, tag, quoted } => (anchor, self.deserialize(value, tag.as_deref(), *quoted)),
+            Node::Scalar { value, anchor, tag, quoted, .. } => {
+                (anchor, self.deserialize(value, tag.as_deref(), *quoted))
+            }
             Node::Seq { anchor, tag, children } => (anchor, self.visit_sequence(tag.as_deref(), children)),
             Node::Map { anchor, tag, children } => (anchor, self.visit_mapping(tag.as_deref(), children)),
         };

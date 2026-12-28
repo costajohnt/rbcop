@@ -91,23 +91,27 @@ fn after_heredoc_opener(cx: &mut Cx, pos: usize) -> bool {
 }
 
 fn max_of(cx: &Cx) -> Num {
-    cx.cfg.num("Max").unwrap_or(Num::Int(120))
+    cx.cfg.limit("Max").unwrap_or(Num::Int(120))
 }
 
 fn settings(cx: &Cx) -> Settings {
-    let indentation_width = cx.config.for_cop("Layout/IndentationStyle").int("IndentationWidth");
-    let width = indentation_width.or_else(|| cx.config.for_cop("Layout/IndentationWidth").int("Width")).unwrap_or(2);
-    Settings { max: max_of(cx), tab_width: width.max(0) as usize, binary: cx.src.binary }
+    let indentation_width = cx.config.for_cop("Layout/IndentationStyle").num("IndentationWidth");
+    let width = indentation_width.or_else(|| cx.config.for_cop("Layout/IndentationWidth").num("Width"));
+    Settings { max: max_of(cx), tab_width: width.map_or(2, |w| w.to_i().max(0) as usize), binary: cx.src.binary }
 }
 
 /// Whether some line is longer than `Max` as on_file measures it. When none is, on_file reads
-/// none of the break points, so on_node and the token pass in `init` are skipped. A String `Max`
-/// (it raises where it is first compared) keeps the full path.
+/// none of the break points, so on_node and the token pass in `init` are skipped. A `Max` or tab
+/// width that is no number (it raises where it is first used) keeps the full path.
 fn any_long_line(cx: &mut Cx) -> bool {
     if let Some(long) = cx.state::<Breakable>().long {
         return long;
     }
-    let long = matches!(cx.cfg.get("Max"), Some(Value::Str(_) | Value::Sym(_))) || {
+    let number = |v: Option<&Value>| matches!(v, None | Some(Value::Int(_) | Value::Float(_)));
+    let long = !number(cx.cfg.get("Max"))
+        || !number(cx.config.for_cop("Layout/IndentationStyle").get("IndentationWidth").filter(|v| **v != Value::Null))
+        || !number(cx.config.for_cop("Layout/IndentationWidth").get("Width"))
+        || {
         let s = settings(cx);
         let max = s.max.f64();
         // bytes >= chars: most lines pass the cheap test.
@@ -396,7 +400,7 @@ fn quote(opening: Option<ruby_prism::Location>) -> Option<char> {
 }
 
 /// The offset `n` characters after `from`, never inside one (`Source::advance` can be, in a binary source).
-fn skip_chars(src: &Source, from: usize, n: usize) -> usize {
+fn skip_chars(src: &crate::source::Source, from: usize, n: usize) -> usize {
     from + src.text[from..].chars().take(n).map(char::len_utf8).sum::<usize>()
 }
 
@@ -528,7 +532,7 @@ fn check_dstr(cx: &mut Cx, node: &Node) {
 
 /// `string_break_ranges`: the first break and those in the rest of the string, each part measured
 /// as a literal at the start of its line.
-fn string_breaks(src: &Source, first: usize, string: &SplitString, max: usize) -> Vec<usize> {
+fn string_breaks(src: &crate::source::Source, first: usize, string: &SplitString, max: usize) -> Vec<usize> {
     let mut breaks = vec![first];
     if let Some(end) = string.end {
         let mut pos = first;
