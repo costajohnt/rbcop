@@ -60,6 +60,9 @@ tag there), then run the workflow on the tag with stage `publish-gems`. Gems go 
 with environment `release` as a trusted publisher for the `rbcop` gem on rubygems.org (a pending
 publisher before the first push), and give the `release` environment a required reviewer.
 
+The `smoke` job runs each macOS and Linux archive on its own kind of runner; the draft is only made
+when all of them work.
+
 The `attest` job runs after `draft-release` and attests every file in `SHA256SUMS` with
 `actions/attest-build-provenance`; wait for it to finish before publishing the draft. Archives
 built and uploaded by hand (steps 2 to 7) get no attestation. Check one with

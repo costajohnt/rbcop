@@ -176,13 +176,50 @@ jobs:
           name: release
           path: release/
 
+  # Each archive runs on the system it is for: the Mac Intel and ARM Linux ones are cross-compiled,
+  # so nothing before this has started them. (The `windows` job starts its own.)
+  smoke:
+    needs: package
+    if: ${{ !cancelled() && needs.package.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-15, targets: aarch64-apple-darwin }
+          - { runner: macos-15-intel, targets: x86_64-apple-darwin }
+          - { runner: ubuntu-24.04, targets: x86_64-unknown-linux-gnu x86_64-unknown-linux-musl }
+          - { runner: ubuntu-24.04-arm, targets: aarch64-unknown-linux-gnu aarch64-unknown-linux-musl }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - env:
+          VERSION: ${{ needs.package.outputs.version }}
+          TARGETS: ${{ matrix.targets }}
+        run: |
+          for t in $TARGETS; do
+            tar -xzf "release/rbcop-$VERSION-$t.tar.gz"
+            rbcop="$PWD/rbcop-$VERSION-$t/rbcop"
+            file "$rbcop"
+            "$rbcop" --rbcop-version | grep -F "rbcop $VERSION ("
+            # It parses, finds an offense and corrects it.
+            mkdir "smoke-$t" && cd "smoke-$t"
+            echo 'puts "a"' > a.rb
+            "$rbcop" -a --only Style/StringLiterals a.rb
+            test "$(cat a.rb)" = "puts 'a'"
+            cd ..
+          done
+
   # The publishing jobs check an explicit allowlist (RELEASE_TARGETS, GEM_PLATFORMS, the version,
   # and WINDOWS_TARGETS exactly when the `windows` job succeeded): the directory holds exactly
   # those files, the checksum file has exactly one `<64 hex>  <bare name>` line for each and
   # nothing else, every file matches, and the upload names the files one by one, never a glob.
   draft-release:
-    needs: [package, windows]
-    if: ${{ !cancelled() && needs.package.result == 'success' }}
+    needs: [package, windows, smoke]
+    if: ${{ !cancelled() && needs.package.result == 'success' && needs.smoke.result == 'success' }}
     runs-on: ubuntu-24.04
     environment: release
     permissions:
