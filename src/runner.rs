@@ -1197,6 +1197,8 @@ fn parser_gem_errors(
     .min();
     match first {
         Some((f, 3)) => {
+            // Prism may have found the literal open.
+            let f = open_literal.map_or(f, |o| f.min(o.0));
             errors.retain(|e| e.0 < f);
             errors.push(match bad_literal {
                 Some((_, crate::legacy_escapes::Stop::Fatal(start, end, message))) => (start, end, message.to_string()),

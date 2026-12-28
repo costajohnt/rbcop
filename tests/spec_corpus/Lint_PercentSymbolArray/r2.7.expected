@@ -1,18 +1,20 @@
-==> offenses exit=1 876 <==
+==> offenses exit=1 1022 <==
 002.rb:1:1: W: [Correctable] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 003.rb:1:1: W: [Correctable] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 004.rb:1:1: W: [Correctable] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 007.rb:1:1: W: [Correctable] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 008.rb:1:1: W: [Correctable] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 009.rb:1:1: W: [Correctable] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
+010.rb:3:1: W: [Correctable] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 
-==> autocorrect exit=0 864 <==
+==> autocorrect exit=0 1008 <==
 002.rb:1:1: W: [Corrected] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 003.rb:1:1: W: [Corrected] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 004.rb:1:1: W: [Corrected] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 007.rb:1:1: W: [Corrected] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 008.rb:1:1: W: [Corrected] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 009.rb:1:1: W: [Corrected] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
+010.rb:3:1: W: [Corrected] Lint/PercentSymbolArray: Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.
 
 ==> corrected/002.rb 16 <==
 %i(foo bar baz)
@@ -31,4 +33,9 @@
 
 ==> corrected/009.rb 16 <==
 %I(foo bar baz)
+
+==> corrected/010.rb 30 <==
+# encoding: BINARY
+
+%i[À foo]
 

@@ -734,12 +734,10 @@ mod tests {
         assert_eq!(lit(r"/users/\d+/edit").as_deref(), Some(r"/\/users\/\d+\/edit/"));
         assert_eq!(lit(r"a/b\/c").as_deref(), Some(r"/a\/b\/c/"));
         assert_eq!(lit("a**").as_deref(), Some("/a**/"));
-        for bad in ["*a", "[", "[]", "(", "a)", "[z-a]", "a\\", "(?<n>a)\\1", "/tags/#{x}", "/tags/#@x"] {
+        for bad in ["*a", "[", "[]", "(", "a)", "[z-a]", "a\\", "(?<n>a)\\1", "/tags/#{x}", "/tags/#@x", r"\p{Foo}"] {
             assert!(matches!(regexp_from_string(bad), RegexpExpr::Uncorrectable), "{bad}");
         }
-        for unknown in ["é", r"\p{Foo}"] {
-            assert!(matches!(regexp_from_string(unknown), RegexpExpr::Withheld), "{unknown}");
-        }
+        assert!(matches!(regexp_from_string("é"), RegexpExpr::Withheld));
     }
 
     #[test]

@@ -183,8 +183,12 @@ impl<'a> Source<'a> {
     /// it may fall inside a UTF-8 character: not one to slice or edit at.
     pub fn advance(&self, from: usize, n: usize) -> usize {
         if self.raw_bytes {
-            let mut left = n;
-            for (i, c) in self.text[from..].char_indices() {
+            // Bytes used as character indexes (`shown_range`) can point inside a character.
+            let (mut from, mut left) = (from, n);
+            while left > 0 && !self.text.is_char_boundary(from) {
+                (from, left) = (from + 1, left - 1);
+            }
+            for (i, c) in self.text.get(from..).unwrap_or("").char_indices() {
                 let len = char_len(true, c.encode_utf8(&mut [0; 4]));
                 if left < len {
                     return from + i + left;

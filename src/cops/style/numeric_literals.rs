@@ -72,6 +72,10 @@ impl Cop for NumericLiterals {
         let source = cx.src.slice(start, end);
         let short = if cx.cfg.bool("Strict") == Some(true) { &SHORT_STRICT } else { &SHORT };
         if DIGITS.is_match(int) || FOUR.is_match(int) || short.is_match(int) {
+            // `Integer("-\\12345")` raises: a sign and its number may have a line continuation between.
+            if source.contains('\\') {
+                return crate::runner::cop_error(NAME, cx.src, start);
+            }
             let formatted = format_number(source);
             // `{ self.min_digits = int.size + 1 }` for plain digits, else `{ Enabled: false }`.
             if crate::autogen::on() && cx.block_runs(start, end) {

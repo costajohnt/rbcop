@@ -111,3 +111,13 @@ AllCops:
 
 ==> 034.rb 8 <==
 %W(\255)
+==> 035.rb 32 <==
+# encoding: BINARY
+
+%W[À "foo"]
+
+==> 036.rb 28 <==
+# encoding: BINARY
+
+%W[À Á]
+

@@ -100,6 +100,9 @@ impl Encoding {
         if self.runs.is_empty() || seq.len() < 4 {
             return self.lookup(key);
         }
+        if !seq[3].is_ascii_digit() {
+            return None;
+        }
         let index = four_byte_index(seq);
         let i = partition(self.runs.len() / 9, |i| u24(&self.runs[i * 9..]) <= index);
         let run = &self.runs[i.checked_sub(1)? * 9..];
