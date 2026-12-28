@@ -305,11 +305,17 @@ pub fn parse_for_target<'t>(
     buf: &'t mut Vec<u8>,
     version: &'static str,
     target_ruby: f64,
-) -> (ruby_prism::ParseResult<'t>, Vec<ruby_prism::Token>, Vec<usize>, ByteEdits) {
+) -> (ruby_prism::ParseResult<'t>, Vec<ruby_prism::Token>, Vec<usize>, ByteEdits, crate::legacy_syntax::Found) {
     let utf8 = !crate::source::binary_encoding(text);
     // Below 3.3 RuboCop parses with the parser gem, which accepts some things Prism rejects.
     if target_ruby >= 3.3 {
-        return (ruby_prism::parse_with_version(text.as_bytes(), version, utf8), Vec::new(), Vec::new(), Vec::new());
+        return (
+            ruby_prism::parse_with_version(text.as_bytes(), version, utf8),
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+        );
     }
     let (mut result, mut tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8, true);
     let mut errors = result.errors().next().is_some();
@@ -332,6 +338,8 @@ pub fn parse_for_target<'t>(
     // written back once parsed, so node text is the user's text (#169).
     let mut copy: Option<Vec<u8>> = None;
     let mut edits: Vec<(usize, u8)> = Vec::new();
+    // What the parser gem's lexer reports and reads on after.
+    let mut lexer_errors = Vec::new();
     let mut stand_ins: Vec<(char, Option<char>)> = Vec::new();
     let mut present: Option<std::collections::HashSet<char>> = None;
     // Heredoc terminators the copy has Prism find past their indentation: (found, line start).
@@ -390,6 +398,9 @@ pub fn parse_for_target<'t>(
             round.extend(crate::legacy_syntax::defs_and_dots(cur, &tokens, target_ruby).into_iter().map(|o| (o, b' ')));
             round.extend(crate::legacy_syntax::ampersand_calls(&tokens).into_iter().map(|o| (o, b'|')));
             round.extend(crate::legacy_syntax::pattern_edits(cur, &pattern_errors));
+            let (bytes, found) = crate::legacy_syntax::lexer_edits(cur, &tokens, &pattern_errors);
+            round.extend(bytes);
+            lexer_errors.extend(found);
         }
         // A NUL, ^D or ^Z ends a heredoc line for the parser gem's lexer: those that make a
         // terminator line become newlines (#247, #543), also where a later terminator closes the
@@ -489,7 +500,7 @@ pub fn parse_for_target<'t>(
             }
         }
     }
-    (result, tokens, fake, edits)
+    (result, tokens, fake, edits, lexer_errors)
 }
 
 /// rubocop-rails MigrationFileSkippable (prepended to every cop's add_offense once the gem loads):
@@ -562,12 +573,12 @@ fn investigate(
         && ["Layout/ExtraSpacing", "Layout/LeadingEmptyLines", "Naming/AsciiIdentifiers"]
             .iter()
             .any(|&c| selected(c) && cfg.cop_enabled(c));
-    let (result, tokens, fake, edits) = if !lexed {
+    let (result, tokens, fake, edits, lexer_errors) = if !lexed {
         parse_for_target(text, &mut buf, version, cfg.target_ruby)
     } else {
         let utf8 = !crate::source::binary_encoding(text);
         let (r, t) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8, false);
-        (r, t, Vec::new(), Vec::new())
+        (r, t, Vec::new(), Vec::new(), Vec::new())
     };
     let accepted_offsets = if parser_gem { crate::syntax::accepted_offsets(&result) } else { Vec::new() };
     // The depth guard is asked up to four times below; the tree is walked for it once (#388), in
@@ -592,7 +603,7 @@ fn investigate(
             file_error(format!("rbcop: {display}: nested more than {MAX_AST_DEPTH} levels deep, not inspected."));
             return (Vec::new(), None, Vec::new());
         }
-        errors = parser_gem_errors(&result, &tokens, text, cfg.target_ruby, &accepted_offsets);
+        errors = parser_gem_errors(&result, &tokens, text, cfg.target_ruby, &accepted_offsets, lexer_errors);
         // The gem's builder gives an empty lonely `else` a nil child, which RuboCop's AST cannot hold.
         if errors.is_empty() && crate::legacy_syntax::empty_lonely_else(text, &tokens, &edits) {
             ABORT.with(|a| *a.borrow_mut() = Some("undefined method 'type' for nil".to_string()));
@@ -1080,12 +1091,32 @@ fn parser_gem_errors(
     text: &str,
     target_ruby: f64,
     accepted_offsets: &[usize],
+    lexer_errors: crate::legacy_syntax::Found,
 ) -> Vec<(usize, usize, String)> {
     let kept = |e: &ruby_prism::Diagnostic| !tolerated(e, true, target_ruby, text, accepted_offsets);
-    // A stray backslash is the parser gem's lexer error: reported, then skipped (no recovery).
-    let bare_backslash = |e: &ruby_prism::Diagnostic| {
-        let loc = e.location();
-        e.type_name() == "unexpected_token_ignore" && text.get(loc.start_offset()..loc.end_offset()) == Some("\\")
+    // `nil = 1`, `self += 1`: the builder's error at the keyword, not Prism's at the operator and
+    // after it.
+    let keyword_targets: Vec<(usize, usize, usize)> = result
+        .errors()
+        .filter_map(|e| crate::legacy_syntax::keyword_target(e.type_name(), e.location().start_offset(), tokens))
+        .collect();
+    let of_keyword_target = |e: &ruby_prism::Diagnostic| {
+        let at = e.location().start_offset();
+        keyword_targets.iter().any(|&(_, operator, after)| {
+            at == operator || (at == after && e.type_name() == "expect_eol_after_statement")
+        })
+    };
+    let class_names: Vec<usize> = result
+        .errors()
+        .filter(|e| matches!(e.type_name(), "class_name" | "module_name"))
+        .map(|e| e.location().start_offset())
+        .collect();
+    let kept = |e: &ruby_prism::Diagnostic| {
+        kept(e)
+            && !of_keyword_target(e)
+            // `class ::foo`: the name is the builder's error, not the grammar's.
+            && !(e.type_name() == "constant_path_colon_colon_constant"
+                && class_names.contains(&e.location().start_offset()))
     };
     let fatal = |e: &ruby_prism::Diagnostic| {
         crate::legacy_syntax::bare_variable(e.type_name(), e.location().start_offset(), text)
@@ -1102,7 +1133,8 @@ fn parser_gem_errors(
             && k != "string_literal_eof"
             && !(k == "begin_lonely_else" && target_ruby < 2.6)
             && crate::legacy_syntax::class_name_failure(k, l.start_offset(), l.end_offset(), tokens).is_none())
-            || bare_backslash(e)
+            // From 3.2 the grammar has a bare `*` argument.
+            || (k == "expect_expression_after_star" && target_ruby >= 3.2)
     };
     let seed = result
         .errors()
@@ -1147,9 +1179,6 @@ fn parser_gem_errors(
                 tokens,
                 text,
             );
-            if bare_backslash(&e) {
-                return Some((s, end, "bare backslash only allowed before newline".to_string()));
-            }
             if e.type_name() == "parameter_circular" {
                 circular.push((s, end));
                 return None;
@@ -1163,6 +1192,11 @@ fn parser_gem_errors(
     for e in numbered.into_iter().filter(|e| e.0 < cut) {
         actions.push(e.1);
         semantic.push(e);
+    }
+    for &(s, operator, _) in keyword_targets.iter().filter(|t| t.0 < cut) {
+        let end = tokens.iter().find(|t| t.start == s).map_or(operator, |t| t.end);
+        actions.push(end);
+        semantic.push((s, end, "cannot assign to a keyword".to_string()));
     }
     let (escapes, bad_escape) = crate::legacy_escapes::errors(tokens, text, target_ruby);
     let (regexps, symbol) = crate::syntax::literal_errors(&result.node(), text, target_ruby);
@@ -1200,6 +1234,7 @@ fn parser_gem_errors(
         .filter(|d| !d.2.is_empty())
         .map(|(s, e, msg)| crate::syntax::translate("", &msg, s, e, text))
         .chain(semantic)
+        .chain(lexer_errors.into_iter().filter(|e| lexed(&e.0)))
         .collect();
     // Whichever stops the parser gem's lexer first (an open string before an `@` on its offset).
     let first = [

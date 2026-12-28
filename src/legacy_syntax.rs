@@ -372,10 +372,14 @@ pub fn ampersand_calls(tokens: &[Token]) -> Vec<usize> {
     out
 }
 
-/// Prism's errors in patterns (kind, start, end) that `pattern_edits` looks at.
+/// Errors found: (start, end, message).
+pub type Found = Vec<(usize, usize, String)>;
+
+/// Prism's errors (kind, start, end) that `pattern_edits` and `lexer_edits` look at.
 pub fn pattern_errors(result: &ruby_prism::ParseResult) -> Vec<(&'static str, usize, usize)> {
     let kind = |k: &str| match k {
         "pattern_hash_key_interpolated" => Some("key"),
+        "unexpected_token_ignore" => Some("token"),
         k if k.starts_with("pattern_expression_after_") => Some("operand"),
         _ => None,
     };
@@ -398,7 +402,7 @@ pub fn pattern_edits(text: &str, errors: &[(&str, usize, usize)]) -> Vec<(usize,
             if text.get(start..end).is_some_and(|key| KEY.is_match(key)) {
                 out.extend((start + 1..end - 2).map(|i| (i, b'x')));
             }
-        } else if matches!(b.get(start), Some(b'-' | b'+')) {
+        } else if kind == "operand" && matches!(b.get(start), Some(b'-' | b'+')) {
             let digits = start + 1 + b[start + 1..].iter().take_while(|c| c.is_ascii_whitespace()).count();
             if digits > start + 1 && b.get(digits).is_some_and(u8::is_ascii_digit) {
                 // `0x1F`: its digits too, or the gap's would end the number at the `x`.
@@ -413,6 +417,103 @@ pub fn pattern_edits(text: &str, errors: &[(&str, usize, usize)]) -> Vec<(usize,
         }
     }
     out
+}
+
+/// What the parser gem's lexer reports and reads on after, and the byte rewrites for a copy without it:
+/// `.5` without a digit before the dot (skipped), a number it cannot read (`0x`, `1_`, `08`), a
+/// variable name that starts with a digit (`@1`) and a stray backslash (skipped).
+pub fn lexer_edits(text: &str, tokens: &[Token], errors: &[(&str, usize, usize)]) -> (Vec<(usize, u8)>, Found) {
+    static NO_INTEGER: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"\A\.[0-9]+(?:_[0-9]+)*(?:[eE][+-]?[0-9]+(?:_[0-9]+)*)?").unwrap());
+    static NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A@@?[0-9]\w*").unwrap());
+    let b = text.as_bytes();
+    let (mut edits, mut found) = (Vec::new(), Vec::new());
+    let blank = |edits: &mut Vec<(usize, u8)>, from: usize, to: usize| edits.extend((from..to).map(|i| (i, b' ')));
+    for t in tokens {
+        let rest = &text[t.start..];
+        if t.kind == "DOT" {
+            if let Some(m) = NO_INTEGER.find(rest) {
+                let end = t.start + m.end();
+                found.push((t.start, end, "no .<digit> floating literal anymore; put 0 before dot".to_string()));
+                blank(&mut edits, t.start, end);
+            }
+        } else if t.kind.starts_with("INTEGER") {
+            let start = t.start + usize::from(rest.starts_with(['-', '+']));
+            if let Some((end, error)) = bad_number(b, start) {
+                found.push(error);
+                edits.push((start, b'1'));
+                blank(&mut edits, start + 1, end);
+            }
+        } else if rest.starts_with('@')
+            && let Some(m) = NAME.find(rest)
+        {
+            let kind = if rest.starts_with("@@") { "a class" } else { "an instance" };
+            let end = t.start + m.end();
+            found.push((t.start, end, format!("`{}' is not allowed as {kind} variable name", m.as_str())));
+            edits.push((t.start + m.as_str().rfind('@').unwrap_or(0) + 1, b'x'));
+        }
+    }
+    for &(_, at, _) in errors.iter().filter(|e| e.0 == "token" && b.get(e.1) == Some(&b'\\')) {
+        found.push((at, at + 1, "bare backslash only allowed before newline".to_string()));
+        blank(&mut edits, at, at + 1);
+    }
+    (edits, found)
+}
+
+/// The integer at `start` when lexer.rl reports it: where it ends, and the error.
+fn bad_number(b: &[u8], start: usize) -> Option<(usize, (usize, usize, String))> {
+    let at = |i: usize| b.get(i).copied().unwrap_or(0);
+    let (digit, digits): (fn(&u8) -> bool, usize) = match (at(start), at(start + 1)) {
+        (b'0', b'x' | b'X') => (u8::is_ascii_hexdigit, start + 2),
+        (b'0', b'b' | b'B') => (|c| matches!(c, b'0' | b'1'), start + 2),
+        (b'0', b'o' | b'O' | b'd' | b'D') => (u8::is_ascii_digit, start + 2),
+        _ => (u8::is_ascii_digit, start),
+    };
+    // (digit+ '_')* digit* '_'?
+    let mut end = digits;
+    loop {
+        let run = end + b[end..].iter().take_while(|c| digit(c)).count();
+        let more = run > end;
+        end = run + usize::from(at(run) == b'_');
+        if !more || end == run {
+            break;
+        }
+    }
+    let octal = at(start) == b'0' && !matches!(at(start + 1), b'x' | b'X' | b'b' | b'B' | b'd' | b'D');
+    let error = if at(end - 1) == b'_' {
+        (end - 1, end, "trailing `_' in number".to_string())
+    } else if end == digits {
+        (start, end, "numeric literal without digits".to_string())
+    } else if octal && let Some(i) = b[digits..end].iter().position(|c| matches!(c, b'8' | b'9')) {
+        (digits + i, digits + i + 1, "invalid octal digit".to_string())
+    } else {
+        return None;
+    };
+    Some((end, error))
+}
+
+/// `nil = 1`, `self += 1`: for Prism's error at the operator, the offsets of the keyword, of the
+/// operator and of what follows it.
+pub fn keyword_target(kind: &str, start: usize, tokens: &[Token]) -> Option<(usize, usize, usize)> {
+    if !kind.starts_with("expression_not_writable_") && !kind.starts_with("expect_expression_after_") {
+        return None;
+    }
+    let i = tokens.iter().position(|t| t.start == start)?;
+    if !matches!(parser_type(tokens[i].kind), Some("tEQL" | "tOP_ASGN")) {
+        return None;
+    }
+    let keyword = tokens.get(i.checked_sub(1)?)?;
+    let value = matches!(
+        keyword.kind,
+        "KEYWORD_SELF"
+            | "KEYWORD_NIL"
+            | "KEYWORD_TRUE"
+            | "KEYWORD_FALSE"
+            | "KEYWORD___FILE__"
+            | "KEYWORD___LINE__"
+            | "KEYWORD___ENCODING__"
+    );
+    value.then(|| (keyword.start, start, tokens.get(i + 1).map_or(start, |t| t.start)))
 }
 
 /// Whether an `else` without `rescue` that the parsed copy has blanked out (`edits`) has no
@@ -659,14 +760,17 @@ pub fn unterminated_literal<'a>(mut kinds: impl Iterator<Item = &'a str>, tokens
             }
             "STRING_BEGIN" | "SYMBOL_BEGIN" | "REGEXP_BEGIN" | "BACKTICK" | "PERCENT_LOWER_X" | "PERCENT_LOWER_W"
             | "PERCENT_UPPER_W" | "PERCENT_LOWER_I" | "PERCENT_UPPER_I" => open.push(t.start),
-            "STRING_END" | "REGEXP_END" | "LABEL_END" => {
+            // Code again: the input ending there is the grammar's error, not the literal's.
+            "EMBEXPR_BEGIN" => open.push(usize::MAX),
+            "STRING_END" | "REGEXP_END" | "LABEL_END" | "EMBEXPR_END" => {
                 open.pop();
             }
             "__END__" => break,
             _ => {}
         }
     }
-    Some((*open.first()?, *open.last()?))
+    let outer = *open.iter().find(|&&o| o != usize::MAX)?;
+    open.last().filter(|&&o| o != usize::MAX).map(|&inner| (outer, inner))
 }
 
 /// `@`, `@@` or `$` without a name: the lexer's fatal "unexpected `@'" ends the parse there.
@@ -728,11 +832,69 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
         let skipped = |k| matches!(k, "KEYWORD_NOT" | "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT" | "EOF");
         return tokens.iter().find(|t| t.start >= start && !skipped(t.kind)).map_or(eof, |t| t.start);
     }
+    let code = |t: &&Token| !matches!(t.kind, "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT");
+    let next_code = |from: usize| tokens.iter().filter(code).find(|t| t.start >= from).map_or(eof, |t| t.start);
+    match kind {
+        // A significant newline right there is a token of its own (tNL).
+        "for_in" | "begin_upcase_brace" | "end_upcase_brace" | "hash_rocket" | "lambda_open" => {
+            // (`->(a` misses its `)` first.)
+            let open_paren = || {
+                let opener = tokens.iter().rposition(|t| t.start < start && t.kind == "MINUS_GREATER");
+                opener.is_some_and(|i| {
+                    let depth = |k: &str| tokens[i..].iter().filter(|t| t.start < start && t.kind == k).count();
+                    let opened =
+                        tokens[i..].iter().filter(|t| t.start < start && t.kind.starts_with("PARENTHESIS_LEFT"));
+                    opened.count() > depth("PARENTHESIS_RIGHT")
+                })
+            };
+            if kind == "lambda_open" && open_paren() {
+                return eof;
+            }
+            if tokens.iter().any(|t| t.kind == "NEWLINE" && t.start == start) {
+                return start;
+            }
+        }
+        // Reported at the opener whatever is wrong inside, which has an error of its own.
+        "pattern_term_brace"
+        | "pattern_term_bracket"
+        | "pattern_term_paren"
+        | "string_interpolated_term"
+        | "block_term_brace"
+        | "lambda_term_brace"
+        | "lambda_term_end"
+        | "begin_upcase_term"
+        | "conditional_term_else" => {
+            return eof;
+        }
+        // Located at the token before the one that fails.
+        "array_expression" | "class_superclass" | "for_index" | "hash_key" => return next_code(end),
+        k if k.starts_with("conditional_") && k.ends_with("_predicate") => return next_code(end),
+        // `case a` without a clause.
+        "case_missing_conditions" => {
+            return tokens.iter().find(|t| t.start >= end && t.kind == "KEYWORD_END").map_or(eof, |t| t.start);
+        }
+        // Nothing but the `)` follows `&` and `...`.
+        "parameter_order" => {
+            let i = tokens.iter().rposition(|t| t.start < start && t.kind == "COMMA");
+            let last = |i: usize| {
+                let before = tokens[..i].iter().rev().filter(code).take(2).map(|t| t.kind).collect::<Vec<_>>();
+                let block = |k: &str| matches!(k, "AMPERSAND" | "UAMPERSAND");
+                before.first().is_some_and(|k| block(k) || k.ends_with("DOT_DOT_DOT"))
+                    || (before.first() == Some(&"IDENTIFIER") && before.get(1).is_some_and(|k| block(k)))
+            };
+            if let Some(i) = i.filter(|&i| last(i)) {
+                return tokens[i].start;
+            }
+        }
+        // `foo() = 1`, `a? = 1`: at the `=`.
+        "write_target_unexpected" if tokens.iter().any(|t| t.start == start && t.kind == "EQUAL") => return start,
+        _ => {}
+    }
     // Most errors sit on the construct missing something; these sit on the token that failed.
     let at_failing_token = kind.contains("unexpected")
         || kind.contains("_term")
         || kind.starts_with("expect_eol")
-        || kind == "expect_expression_after_operator"
+        || matches!(kind, "expect_expression_after_operator" | "expect_message" | "alias_argument" | "hash_value")
         // `[not]`, `foo(1, not)`
         || kind == "expect_lparen_after_not_other"
         // a second `else` up to 2.5 (`runner::useless_elses` blanks the first)
@@ -1345,7 +1507,12 @@ fn convert(tokens: &[Token], text: &str, target: f64) -> Vec<Tok> {
                     i += 1;
                 }
             }
-            // (Not after an operator method name: `alias % {`.)
+            // `a && && b`: two `&` for the lexer where an expression starts.
+            "tANDOP" if t.kind == "AMPERSAND_AMPERSAND" && state_before & EXPR_BEG_ANY != 0 => {
+                (name, end) = ("tAMPER", t.start + 1);
+            }
+            // (Not after an operator method name: `alias % {`. Nor after a dot.)
+            "tLCURLY" if out.last().is_some_and(|p| matches!(p.name, "tDOT" | "tANDDOT")) => {}
             "tLCURLY"
                 if t.state == EXPR_BEG | EXPR_LABEL
                     && !out.len().checked_sub(2).is_some_and(|k| matches!(out[k].name, "kALIAS" | "kUNDEF")) =>

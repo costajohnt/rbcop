@@ -5,7 +5,7 @@
 /// templates below) rather than as a grammar failure (`unexpected token ...`).
 pub fn is_semantic(kind: &str) -> bool {
     kind.starts_with("argument_formal_")
-        || kind.starts_with("argument_no_forwarding")
+        || (kind.starts_with("argument_no_forwarding") && kind != "argument_no_forwarding_ellipses")
         || kind.starts_with("incomplete_variable_")
         || kind.starts_with("invalid_variable_global")
         || kind.starts_with("numbered_parameter_")
@@ -13,7 +13,9 @@ pub fn is_semantic(kind: &str) -> bool {
             kind,
             "argument_block_multi"
                 | "expression_not_writable_numbered"
+                | "alias_argument_numbered_reference"
                 | "begin_lonely_else"
+                | "begin_upcase_toplevel"
                 | "class_name"
                 | "module_name"
                 | "class_in_method"
@@ -21,7 +23,7 @@ pub fn is_semantic(kind: &str) -> bool {
                 | "def_endless_setter"
                 | "embdoc_term"
                 | "parameter_circular"
-                | "parameter_name_repeat"
+                | "parameter_name_duplicated"
                 | "return_invalid"
                 | "parameter_numbered_reserved"
                 | "regexp_parse_error"
@@ -29,12 +31,22 @@ pub fn is_semantic(kind: &str) -> bool {
                 | "singleton_for_literals"
                 | "string_literal_eof"
                 | "write_target_in_method"
+                | "write_target_readonly"
         )
 }
 
 /// The `translate` kind for an error the parser gem itself reports (its own wording throughout).
 pub fn parser_gem_kind(kind: &str) -> &str {
-    if kind == "argument_no_forwarding_ampersand" { "argument_no_forwarding_amp" } else { kind }
+    match kind {
+        "argument_no_forwarding_ampersand" => "argument_no_forwarding_amp",
+        // Only at the target Ruby's grammar level (`runner::parser_gem_errors`).
+        "expect_expression_after_star" => "argument_no_forwarding_star",
+        "parameter_name_duplicated" => "parameter_name_repeat",
+        "alias_argument_numbered_reference" => "gem_nth_ref_alias",
+        "begin_upcase_toplevel" => "gem_begin_in_method",
+        "write_target_readonly" => "gem_backref_assignment",
+        _ => kind,
+    }
 }
 
 /// (start, end, message) of a Prism error after the translation layer's rewrites.
@@ -57,6 +69,9 @@ pub fn translate(kind: &str, prism_message: &str, start: usize, end: usize, text
         "class_name" | "module_name" => (start, end, fixed("class or module name must be a constant literal")),
         "class_in_method" => (start, end, fixed("class definition in method body")),
         "def_endless_setter" => (start, end, fixed("setter method cannot be defined in an endless method definition")),
+        "gem_backref_assignment" => (start, end, fixed("cannot assign to a back-reference variable")),
+        "gem_begin_in_method" => (start, end, fixed("BEGIN in method")),
+        "gem_nth_ref_alias" => (start, end, fixed("cannot define an alias for a back-reference variable")),
         "embdoc_term" => {
             (start, end, fixed("embedded document meets end of file (and they embark on a romantic journey)"))
         }
