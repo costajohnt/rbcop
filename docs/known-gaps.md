@@ -431,7 +431,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     file: rbcop parses with Prism and maps its errors onto the parser gem's racc messages, but the
     two lexers and grammars can fail at different places on arbitrary broken input (`%z(a)`, a
     stray `:` or `?` before a name, a blank line before the `)` of `foo (a`: the parser gem's second
-    tNL, which Prism has no token for). Of 1,000 files of real code with one token changed, 3% had
+    tNL, which Prism has no token for). Of 2,500 files of real code with one token changed, 3% had
     another first error (3.2 and 2.7). Both tools report the file as unparseable and run no other
     cop on it, so the outcome is the same; only the Lint/Syntax message text or column differs.
     Differences in WHETHER code parses (rbcop accepting what the parser gem rejects, or the
