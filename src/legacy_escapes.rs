@@ -7,15 +7,7 @@ use ruby_prism::Token;
 /// What stops the lexer: a fatal diagnostic, or an exception RuboCop reports without a position.
 pub enum Stop {
     Fatal(usize, usize, &'static str),
-    Raised(usize, String),
-}
-
-impl Stop {
-    pub fn offset(&self) -> usize {
-        match self {
-            Stop::Fatal(at, ..) | Stop::Raised(at, _) => *at,
-        }
-    }
+    Raised(String),
 }
 
 pub type Error = (usize, usize, &'static str);
@@ -25,8 +17,8 @@ const UNICODE: &str = "invalid Unicode escape";
 const UNTERMINATED: &str = "unterminated Unicode escape";
 const HEX: &str = "invalid hex escape";
 
-/// The errors that do not stop the lexer, and the one that does.
-pub fn errors(tokens: &[Token], text: &str, target: f64) -> (Vec<Error>, Option<Stop>) {
+/// The errors that do not stop the lexer, and the one that does with the offset of its escape.
+pub fn errors(tokens: &[Token], text: &str, target: f64) -> (Vec<Error>, Option<(usize, Stop)>) {
     let mut s = Scan { text, target, regexp: false, character: false, errors: Vec::new() };
     if !text.contains('\\') {
         return (s.errors, None);
@@ -68,7 +60,7 @@ pub fn errors(tokens: &[Token], text: &str, target: f64) -> (Vec<Error>, Option<
                 while let Some(b) = text.get(at..t.end).and_then(|c| c.find('\\')).map(|b| at + b) {
                     match s.escape(b) {
                         Ok(end) => at = end,
-                        Err(stop) => return (s.errors, Some(stop)),
+                        Err(stop) => return (s.errors, Some((b, stop))),
                     }
                 }
                 done = at;
@@ -119,11 +111,15 @@ impl Scan<'_> {
     /// The escape whose backslash is at `b`: the index after it.
     fn escape(&mut self, b: usize) -> Result<usize, Stop> {
         let i = b + 1;
+        let token = b - usize::from(self.character);
         let fatal = |start, end, message| Err(Stop::Fatal(start, end, message));
         match self.at(i) {
             None => Ok(i),
             Some('x') => match self.digits(i + 1) {
-                0 => fatal(b, b + 5, HEX),
+                0 => {
+                    let end = self.text[b..].char_indices().nth(5).map_or(self.text.len(), |(n, _)| b + n);
+                    fatal(b, end, HEX)
+                }
                 n => Ok(i + 1 + n.min(2)),
             },
             Some('u') if self.is(i + 1, '{') => self.unicode_list(b),
@@ -132,7 +128,7 @@ impl Scan<'_> {
                     let digits = &self.text[i + 1..i + 5];
                     match u32::from_str_radix(digits, 16) {
                         Ok(code @ 0xd800..=0xdfff) => {
-                            Err(Stop::Raised(b, format!("Invalid codepoint 0x{code:x} in utf-8.")))
+                            Err(Stop::Raised(format!("Invalid codepoint 0x{code:x} in utf-8.")))
                         }
                         _ => Ok(i + 5),
                     }
@@ -155,7 +151,7 @@ impl Scan<'_> {
                 } else if self.is(i + 2, '-') {
                     self.control(self.newline(i + 3), b, i + 3)
                 } else {
-                    fatal(b, i + 2, INVALID)
+                    fatal(token, i + 2, INVALID)
                 }
             }
             Some('M') if self.is(i + 1, '-') => {
@@ -166,12 +162,12 @@ impl Scan<'_> {
                 } else if rest.starts_with("\\C-") {
                     self.control(self.newline(i + 3), b, i + 3)
                 } else if rest.starts_with("\\C") {
-                    fatal(b, i + 2, INVALID)
+                    fatal(token, i + 2, INVALID)
                 } else {
-                    self.modified(i, b, b + 3)
+                    self.meta(i, b)
                 }
             }
-            Some('C' | 'M') => fatal(b, b + 1, INVALID),
+            Some('C' | 'M') => fatal(token, b + 1, INVALID),
             Some(_) => Ok(self.after(i)),
         }
     }
@@ -181,9 +177,18 @@ impl Scan<'_> {
         if self.is(i, '?') { Ok(i + 1) } else { self.modified(i, b, token) }
     }
 
+    /// maybe_escaped_char after `\M-`, whose value must fit a byte.
+    fn meta(&self, i: usize, b: usize) -> Result<usize, Stop> {
+        let c = if self.is(i, '\\') { self.at(i + 1) } else { self.at(i) };
+        match c.map(|c| u32::from(c) | 0x80) {
+            Some(code @ 0x100..) => Err(Stop::Raised(format!("{code} out of char range."))),
+            _ => self.modified(i, b, b + 3),
+        }
+    }
+
     /// maybe_escaped_char
     fn modified(&self, i: usize, b: usize, token: usize) -> Result<usize, Stop> {
-        let invalid = Err(Stop::Fatal(b, token, INVALID));
+        let invalid = Err(Stop::Fatal(b - usize::from(self.character), token, INVALID));
         match self.at(i) {
             Some('\\') => match self.at(i + 1) {
                 Some('x') if self.digits(i + 2) > 0 => Ok(i + 2 + self.digits(i + 2).min(2)),
@@ -279,5 +284,47 @@ impl Scan<'_> {
             break;
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    fn first(source: &str, target: f64) -> String {
+        let (result, tokens) = ruby_prism::parse_with_version_and_tokens(source.as_bytes(), "3.3.0", true);
+        let _ = result.errors().count();
+        match super::errors(&tokens, source, target) {
+            (_, Some((_, super::Stop::Fatal(start, end, message)))) => format!("{start}...{end} {message}"),
+            (_, Some((_, super::Stop::Raised(message)))) => message,
+            (errors, None) => errors.iter().map(|e| format!("{}...{} {}", e.0, e.1, e.2)).collect(),
+        }
+    }
+
+    /// Recorded with the parser gem 3.3.12.
+    #[test]
+    fn like_the_parser_gem() {
+        for (source, target, want) in [
+            (r#""a\xgb" + 1"#, 3.2, "2...7 invalid hex escape"),
+            (r#""a\xg"é"#, 3.2, "2...8 invalid hex escape"),
+            (r#""a\u12b""#, 3.2, "2...7 invalid Unicode escape"),
+            (r"/a\u12b/", 3.2, ""),
+            (r"/a\u12b/", 2.7, "2...7 invalid Unicode escape"),
+            (r#""a\u{}b""#, 3.2, "2...6 invalid Unicode escape"),
+            (r"/a\u{}b/", 3.2, ""),
+            (r#""a\u{41 zz}b""#, 3.2, "10...11 unterminated Unicode escape"),
+            (r#""a\u{41,42}b""#, 3.2, "9...10 unterminated Unicode escape"),
+            (r#""a\u{41 D800 110000}b""#, 3.2, "8...12 invalid Unicode escape"),
+            (r#""a\u{41  42}""#, 2.3, "8...9 invalid Unicode escape"),
+            (r#""a\u{41  42}""#, 2.4, ""),
+            (r"?\u{41 42}", 3.2, "8...9 unterminated Unicode escape"),
+            (r#""\uD800""#, 3.2, "Invalid codepoint 0xd800 in utf-8."),
+            (r#""a\Cb""#, 3.2, "2...3 invalid escape character syntax"),
+            (r#""a\M-\u0041b""#, 3.2, "2...5 invalid escape character syntax"),
+            (r#""a\M-\u0041b""#, 2.7, ""),
+            (r#""a\M-éb\cé""#, 3.2, ""),
+            (r#""\M-あ""#, 3.2, "12482 out of char range."),
+            (r"'\x' + %w[\u] + %q(\C)", 3.2, ""),
+        ] {
+            assert_eq!(first(source, target), want, "{source} {target}");
+        }
     }
 }

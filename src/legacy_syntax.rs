@@ -3027,7 +3027,8 @@ fn simulate(
             if t.name == "kTHEN" {
                 dangling_then = false;
             }
-            if status == 0 && error {
+            // The reduction's error comes first: racc is recovering when it reads the token.
+            if status == 0 && error && !yyerror {
                 let name = match t.name {
                     _ if w.do_block.contains(&t.start) || kdo_block => "kDO_BLOCK",
                     _ if w.brace_arg.contains(&t.start) => "tLBRACE_ARG",

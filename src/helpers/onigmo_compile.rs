@@ -75,29 +75,53 @@ pub fn lexed_source(content: &str, opening: &str, target: f64) -> Vec<u8> {
     out
 }
 
-/// The byte of the escape after a backslash (`M-\C-a`), and its length.
+/// The byte of the control or meta escape after a backslash (`M-\C-a`), and its length: the
+/// `escape` machine of the parser gem's lexer, which reads at most one of each. None: it fails.
 fn escape_value(s: &str) -> Option<(u8, usize)> {
-    let b = s.as_bytes();
-    let modified = |skip: usize| match b.get(skip)? {
-        b'\\' => escape_value(s.get(skip + 1..)?).map(|(v, n)| (v, skip + 1 + n)),
-        c => c.is_ascii().then_some((*c, skip + 1)),
+    let newline = |i: usize| if s[i..].starts_with("\\\n") { i + 2 } else { i };
+    let (mut control, mut meta) = (!s.starts_with('M'), s.starts_with('M'));
+    let mut i = if s.starts_with('c') {
+        1
+    } else if s.starts_with("C-") || s.starts_with("M-") {
+        2
+    } else {
+        return None;
     };
-    let control = |(v, n): (u8, usize)| (if v == b'?' { 0x7f } else { v & 0x9f }, n);
-    let digits = |from: usize, max: usize, radix: u32| {
-        let n = b[from..].iter().take(max).take_while(|c| char::from(**c).is_digit(radix)).count();
-        Some((u32::from_str_radix(&s[from..from + n], radix).ok()? as u8, from + n))
-    };
-    match b.first()? {
-        b'M' => modified(2).map(|(v, n)| (v | 0x80, n)),
-        b'C' => modified(2).map(control),
-        b'c' => modified(1).map(control),
-        b'x' => digits(1, 2, 16),
-        b'0'..=b'7' => digits(0, 3, 8),
-        c => {
-            let named = b"n\nt\tr\rf\x0cv\x0ba\x07b\x08e\x1bs ".chunks(2).find(|p| p[0] == *c);
-            Some((named.map_or(*c, |p| p[1]), 1))
+    i = newline(i);
+    let rest = &s[i..];
+    if control && rest.starts_with("\\M-") || meta && rest.starts_with("\\C-") {
+        i = newline(i + 3);
+        (control, meta) = (true, true);
+    } else if meta && rest.starts_with("\\c") {
+        i = newline(i + 2);
+        control = true;
+    }
+    let mut chars = s[i..].chars();
+    let first = chars.next()?;
+    let mut len = first.len_utf8();
+    let mut code = u32::from(first);
+    let question = control && first == '?';
+    if question {
+        code = 0x7f;
+    } else if first == '\\' {
+        let c = chars.next()?;
+        len += c.len_utf8();
+        let digits = s.as_bytes()[i + len..].iter().take(2).take_while(|b| b.is_ascii_hexdigit()).count();
+        if c == 'x' && digits > 0 {
+            code = u32::from_str_radix(&s[i + 2..i + 2 + digits], 16).ok()?;
+            len += digits;
+        } else {
+            let named = b"n\nt\tr\rf\x0cv\x0ba\x07b\x08e\x1bs 0\0".chunks(2).find(|p| char::from(p[0]) == c);
+            code = named.map_or(u32::from(c), |p| p[1].into());
         }
     }
+    if control && !question {
+        code &= 0x9f;
+    }
+    if meta {
+        code |= 0x80;
+    }
+    Some((u8::try_from(code).ok()?, i + len))
 }
 
 /// What Builders::Default#static_regexp raises for a regexp literal with `flags` (`binary`: in a
@@ -2210,6 +2234,7 @@ mod tests {
             ] {
                 assert_eq!(check(&source, false), Err(Unmodelled), "{:.40}", source);
             }
+            super::lexed_source(&r"\M-".repeat(100_000), "/", 3.1);
         };
         std::thread::Builder::new().stack_size(crate::runner::STACK_SIZE).spawn(run).unwrap().join().unwrap();
     }
@@ -2223,6 +2248,8 @@ mod tests {
             (r"\}\{", "%r{", 3.2, br"\}\{"),
             (r"\M-a\cA", "/", 3.0, br"\M-a\cA"),
             (r"\M-ax\cA\C-\M-a\c?", "/", 3.1, b"\xE1x\x01\x81\x7f"),
+            (r"\M-é\cé\M-\é\M-\C-\x41", "/", 3.1, b"\xE9\x89\xE9\x81"),
+            (r"\M-\M-a\c\c\ca\M-あ", "/", 3.1, b"\xCD-a\x03\x01\\M-\xE3\x81\x82"),
         ] {
             assert_eq!(super::lexed_source(content, opening, target), want, "{content}");
         }

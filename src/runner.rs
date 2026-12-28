@@ -1149,11 +1149,13 @@ fn parser_gem_errors(
         semantic.push(e);
     }
     let (escapes, bad_escape) = crate::legacy_escapes::errors(tokens, text, target_ruby);
-    let escape_at = bad_escape.as_ref().map_or(usize::MAX, |e| e.offset());
+    let (regexps, symbol) = crate::syntax::literal_errors(&result.node(), text, target_ruby);
+    let raised = symbol.map(|(at, message)| (at, crate::legacy_escapes::Stop::Raised(message)));
+    let bad_literal = [bad_escape, raised].into_iter().flatten().min_by_key(|e| e.0);
+    let literal_at = bad_literal.as_ref().map_or(usize::MAX, |e| e.0);
     semantic.extend(escapes.into_iter().filter(|e| e.0 < cut).map(|(start, end, m)| (start, end, m.to_string())));
     // Onigmo compile errors of static regexps: semantic errors too (the builder's diagnostic).
-    let regexps = crate::syntax::regexp_compile_errors(&result.node(), text, target_ruby);
-    for e in regexps.into_iter().filter(|e| e.0 < cut && e.1 <= escape_at) {
+    for e in regexps.into_iter().filter(|e| e.0 < cut && e.1 <= literal_at) {
         actions.push(e.1);
         semantic.push(e);
     }
@@ -1164,7 +1166,10 @@ fn parser_gem_errors(
     // other tokens than these.
     let stopped = diags.iter().find(|d| d.2.is_empty()).map(|d| d.0);
     let lexed = |o: &usize| stopped.is_none_or(|s| *o <= s) && *o < relexed;
-    let (fatal_at, open_string) = (fatal_at.filter(lexed), open_string.filter(lexed));
+    let bad_literal = bad_literal.filter(|e| lexed(&e.0));
+    // A string left open is found last, at the end of the file.
+    let open_string = open_string.filter(|s| lexed(s) && bad_literal.is_none());
+    let fatal_at = fatal_at.filter(lexed);
     // A tolerated `<<''` (ended by the end of the file) counts only on a last line without a
     // newline, where the parser gem never starts the heredoc.
     let heredoc_term: Vec<usize> = result
@@ -1185,7 +1190,7 @@ fn parser_gem_errors(
         open_string.map(|s| (s, 0)),
         fatal_at.map(|f| (f, 1)),
         heredoc.as_ref().map(|h| (h.0, 2)),
-        bad_escape.as_ref().map(|e| (e.offset(), 3)).filter(|e| lexed(&e.0)),
+        bad_literal.as_ref().map(|e| (e.0, 3)),
     ]
     .into_iter()
     .flatten()
@@ -1193,12 +1198,12 @@ fn parser_gem_errors(
     match first {
         Some((f, 3)) => {
             errors.retain(|e| e.0 < f);
-            errors.push(match bad_escape {
-                Some(crate::legacy_escapes::Stop::Fatal(start, end, message)) => (start, end, message.to_string()),
-                Some(crate::legacy_escapes::Stop::Raised(_, message)) => {
+            errors.push(match bad_literal {
+                Some((_, crate::legacy_escapes::Stop::Fatal(start, end, message))) => (start, end, message.to_string()),
+                Some((_, crate::legacy_escapes::Stop::Raised(message))) => {
                     (crate::syntax::GLOBAL.0, crate::syntax::GLOBAL.1, message)
                 }
-                None => unreachable!("the escape found first"),
+                None => unreachable!("the literal found first"),
             });
         }
         Some((f, 1)) => {
@@ -1676,8 +1681,10 @@ fn autocorrect_allowed(cfg: &CopConfig) -> bool {
 const TOLERATED_ERRORS: &[&str] =
     &["invalid_yield", "invalid_retry_without_rescue", "void_expression", "pattern_capture_in_alternative"];
 
-/// What Prism finds wrong in a regexp's content.
-const REGEXP_ERRORS: &[&str] = &[
+/// What else Prism finds wrong in the content of a string, symbol or regexp.
+const LITERAL_ERRORS: &[&str] = &[
+    "invalid_escape_character",
+    "invalid_symbol",
     "regexp_encoding_option_mismatch",
     "regexp_escaped_non_ascii_in_utf8",
     "regexp_incompat_char_encoding",
@@ -1708,8 +1715,8 @@ pub fn tolerated(
 ) -> bool {
     let kind = e.type_name();
     (parser_gem && TOLERATED_ERRORS.contains(&kind))
-        // The parser gem's own checks are `legacy_escapes` and `syntax::regexp_compile_errors`.
-        || (parser_gem && (kind.starts_with("escape_invalid_") || REGEXP_ERRORS.contains(&kind)))
+        // The parser gem's own checks are `legacy_escapes` and `syntax::literal_errors`.
+        || (parser_gem && (kind.starts_with("escape_invalid_") || LITERAL_ERRORS.contains(&kind)))
         || (kind == "return_invalid"
             && (target_ruby < 2.5 || (parser_gem && accepted_offsets.contains(&e.location().start_offset()))))
         || (parser_gem

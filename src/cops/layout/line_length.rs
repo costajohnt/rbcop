@@ -108,7 +108,7 @@ fn any_long_line(cx: &mut Cx) -> bool {
         return long;
     }
     let number = |v: Option<&Value>| matches!(v, None | Some(Value::Int(_) | Value::Float(_)));
-    let long = !number(cx.cfg.get("Max"))
+    let long = !matches!(cx.cfg.get("Max"), Some(Value::Int(_) | Value::Float(_)))
         || !number(cx.config.for_cop("Layout/IndentationStyle").get("IndentationWidth").filter(|v| **v != Value::Null))
         || !number(cx.config.for_cop("Layout/IndentationWidth").get("Width"))
         || {

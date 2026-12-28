@@ -132,7 +132,7 @@ static LVAR_NAME: std::sync::LazyLock<regex::Regex> =
 
 /// The runner's checks before any cop, in one walk (#780): `None` when the tree is nested more than
 /// `runner::MAX_AST_DEPTH` levels deep (as `ast::deeper_than`), else the errors the parser gem's
-/// builder adds (pattern variable names, a singleton method on a hash literal) and, with `regexps` (the text), `regexp_compile_errors`.
+/// builder adds (pattern variable names, a singleton method on a hash literal) and, with `regexps` (the text), those of `Regexps`.
 ///
 /// Pattern variables: the parser gem builder's `check_lvar_name` (`in x`, `in {x:}`, `in [*x]`,
 /// `in a => x`): Ruby's `[[:lower:]]`/`[[:alnum:]]` reject names Prism accepts, such as one starting
@@ -742,9 +742,9 @@ impl<'t> Regexps<'t> {
             self.part(&opening, &content, unescaped)
         };
         let (source, closing) = if let Some(n) = node.as_regular_expression_node() {
-            (one(n.opening_loc(), n.content_loc(), n.unescaped()), n.closing_loc())
+            (one(n.opening_loc(), n.content_loc(), n.unescaped())?, n.closing_loc())
         } else if let Some(n) = node.as_match_last_line_node() {
-            (one(n.opening_loc(), n.content_loc(), n.unescaped()), n.closing_loc())
+            (one(n.opening_loc(), n.content_loc(), n.unescaped())?, n.closing_loc())
         } else if let Some(n) = node.as_interpolated_regular_expression_node() {
             (self.parts(n.parts(), &n.opening_loc())?, n.closing_loc())
         } else {
@@ -756,16 +756,21 @@ impl<'t> Regexps<'t> {
         Some((message, closing.start_offset()))
     }
 
-    fn part(&self, opening: &ruby_prism::Location, content: &ruby_prism::Location, unescaped: &[u8]) -> Vec<u8> {
+    fn part(
+        &self,
+        opening: &ruby_prism::Location,
+        content: &ruby_prism::Location,
+        unescaped: &[u8],
+    ) -> Option<Vec<u8>> {
         let source = match self.target {
             Some(target) => crate::helpers::onigmo_compile::lexed_source(
-                &self.text[content.start_offset()..content.end_offset()],
-                &self.text[opening.start_offset()..opening.end_offset()],
+                self.text.get(content.start_offset()..content.end_offset())?,
+                self.text.get(opening.start_offset()..opening.end_offset())?,
                 target,
             ),
             None => unescaped.to_vec(),
         };
-        self.bytes(source)
+        Some(self.bytes(source))
     }
 
     /// The file's own bytes: a binary file's text has characters for those that are no UTF-8.
@@ -781,7 +786,7 @@ impl<'t> Regexps<'t> {
         let mut out = Vec::new();
         for part in parts.iter() {
             if let Some(s) = part.as_string_node() {
-                out.extend(self.part(opening, &s.content_loc(), s.unescaped()));
+                out.extend(self.part(opening, &s.content_loc(), s.unescaped())?);
             } else {
                 out.extend(self.static_string(&part)?);
             }
@@ -808,10 +813,16 @@ impl<'t> Regexps<'t> {
     }
 }
 
-/// The `Regexps` errors below 3.3: (start, end, message) of each.
-pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str, target: f64) -> Vec<(usize, usize, String)> {
+/// Below 3.3, the `Regexps` errors, (start, end, message) of each, and the exception of the first
+/// symbol that is no UTF-8 (`:"\xff"`), with where it ends.
+#[allow(clippy::type_complexity)]
+pub fn literal_errors(
+    program: &ruby_prism::Node,
+    text: &str,
+    target: f64,
+) -> (Vec<(usize, usize, String)>, Option<(usize, String)>) {
     use ruby_prism::Visit;
-    struct Walk<'t>(Regexps<'t>);
+    struct Walk<'t>(Regexps<'t>, Option<(usize, String)>);
     impl Walk<'_> {
         fn regexp(&mut self, node: &ruby_prism::Node) {
             self.0.check(node);
@@ -819,10 +830,17 @@ pub fn regexp_compile_errors(program: &ruby_prism::Node, text: &str, target: f64
     }
     impl<'pr> Visit<'pr> for Walk<'_> {
         visit_regexps!();
+        fn visit_symbol_node(&mut self, n: &ruby_prism::SymbolNode<'pr>) {
+            let (name, end) = (n.unescaped(), n.location().end_offset());
+            if std::str::from_utf8(name).is_err() && self.1.as_ref().is_none_or(|s| end < s.0) {
+                let name = crate::helpers::ruby_string::inspect(name).to_lowercase();
+                self.1 = Some((end, format!("Invalid symbol in encoding utf-8 :{name}.")));
+            }
+        }
     }
-    let mut w = Walk(Regexps::new(text, Some(target)));
+    let mut w = Walk(Regexps::new(text, Some(target)), None);
     w.visit(program);
-    w.0.out
+    (w.0.out, w.1)
 }
 
 /// Offsets of the code Prism reports an error on and the parser gem accepts below 3.3, when Prism
