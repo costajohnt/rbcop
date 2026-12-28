@@ -698,53 +698,11 @@ fn regexp_error(
     text: &str,
 ) -> Option<(usize, usize, String)> {
     let flags = text.get(closing.start_offset() + 1..closing.end_offset()).unwrap_or("");
-    let extended = flags.contains('x');
     let source =
         crate::helpers::onigmo_compile::without_continuations(text.get(content.start_offset()..content.end_offset())?);
-    let binary = !flags.contains('u') && crate::source::binary_encoding(text);
-    let msg = crate::helpers::onigmo_compile::check_literal(&source, flags, text).ok()??;
-    let loc = node.location();
-    let desc = regexp_desc(&source, binary);
+    let message = crate::helpers::onigmo_compile::check_literal(&source, flags, text).ok()??;
     // The range ends at the closing delimiter, before the flags.
-    Some((
-        loc.start_offset(),
-        closing.start_offset() + 1,
-        format!("{msg}: /{desc}/{}", if extended { "x" } else { "" }),
-    ))
-}
-
-/// The pattern as Ruby's RegexpError message shows it (rb_reg_expr_str), in a UTF-8 locale: as
-/// written, or when it has a `/`, a control character or (binary) a non-ASCII byte, with
-/// `/` escaped, and non-ASCII and control characters as `\u` or, in a binary regexp, `\x` escapes.
-fn regexp_desc(source: &str, binary: bool) -> String {
-    if !source.contains(|c: char| c == '/' || c.is_ascii_control() || (binary && !c.is_ascii())) {
-        return source.to_string();
-    }
-    let mut out = String::new();
-    let escape = |out: &mut String, c: char| {
-        if binary || c.is_ascii() {
-            c.encode_utf8(&mut [0; 4]).bytes().for_each(|b| out.push_str(&format!("\\x{b:02X}")));
-        } else if u32::from(c) <= 0xffff {
-            out.push_str(&format!("\\u{:04X}", u32::from(c)));
-        } else {
-            out.push_str(&format!("\\u{{{:X}}}", u32::from(c)));
-        }
-    };
-    let mut chars = source.chars().peekable();
-    while let Some(c) = chars.next() {
-        match c {
-            '\\' => match chars.next_if(char::is_ascii) {
-                Some(next) => out.extend(['\\', next]),
-                None if chars.peek().is_none() => out.push('\\'),
-                // `\é` is `é`
-                None => {}
-            },
-            '/' => out.push_str("\\/"),
-            ' '..='~' | '\t'..='\r' => out.push(c),
-            _ => escape(&mut out, c),
-        }
-    }
-    out
+    Some((node.location().start_offset(), closing.start_offset() + 1, message))
 }
 
 /// Offsets of the code Prism reports an error on and the parser gem accepts below 3.3, when Prism
@@ -846,21 +804,6 @@ pub fn accepted_offsets(result: &ruby_prism::ParseResult) -> Vec<usize> {
 
 #[cfg(test)]
 mod tests {
-    // From Ruby 4.0.6 `Regexp.new` with LC_ALL=C.UTF-8.
-    #[test]
-    fn regexp_desc_escapes_only_when_something_needs_it() {
-        for (source, binary, want) in [
-            ("é #", false, "é #"),
-            ("é/", false, r"\u00E9\/"),
-            ("é\t", false, "\\u00E9\t"),
-            (r"\/é", false, r"\/\u00E9"),
-            ("é", true, r"\xC3\xA9"),
-            (r"a\/", true, r"a\/"),
-        ] {
-            assert_eq!(super::regexp_desc(source, binary), want, "{source} {binary}");
-        }
-    }
-
     // pre_cop_checks is the runner's depth guard: it must agree with ast::deeper_than at the limit,
     // including under a pattern guard, whose IfNode/UnlessNode it walks by hand (#780).
     #[test]

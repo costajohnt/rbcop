@@ -121,6 +121,12 @@ impl Encoding {
         has(key << 8, (key + 1) << 8) || (len == 1 && has(key << 16, (key + 1) << 16))
     }
 
+    /// The bytes (as one number) `c` converts to in an encoding of a table without `runs`.
+    // ponytail: scans the table; only non-ASCII characters of `/e` and `/s` regexps come here
+    pub fn encode(&self, c: char) -> Option<u32> {
+        (0..self.entries.len() / 6).find(|i| u24(&self.entries[i * 6 + 3..]) == u32::from(c)).map(|i| self.key(i))
+    }
+
     /// `bytes.force_encoding(self).encode('UTF-8')`: the text, or the message of Ruby's error
     /// (None: no table, the source is inspected as read). An ASCII-only string is returned as is.
     pub fn decode(&self, bytes: &[u8]) -> Option<Result<String, String>> {

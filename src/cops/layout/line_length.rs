@@ -415,8 +415,15 @@ fn blank(text: &[char]) -> bool {
 }
 
 /// `breakable_string_position`: where to break a `str` node that starts at `column`, as a
-/// character offset into its source. `content` is the part between the quotes the node has.
-fn string_break(text: &[char], column: usize, content: (usize, usize), after_quote: bool, max: usize) -> Option<usize> {
+/// character offset into its source. `content` is the part between the quotes the node has;
+/// `blank_left`: only blanks are between the opening quote and an offset.
+fn string_break(
+    text: &[char],
+    column: usize,
+    content: (usize, usize),
+    blank_left: impl Fn(usize) -> bool,
+    max: usize,
+) -> Option<usize> {
     let last_column = column + text.len();
     if last_column < max {
         return None;
@@ -443,7 +450,7 @@ fn string_break(text: &[char], column: usize, content: (usize, usize), after_quo
         Some(p) => Some(escape_start(&text[..=p]).unwrap_or(p + 1)),
         None => escape_start(largest).or_else(at_limit),
     };
-    if after_quote && pos.is_some_and(|p| p > content.0 && blank(&text[content.0..p])) {
+    if pos.is_some_and(|p| p > content.0 && blank_left(p)) {
         pos = at_limit();
     }
     pos.filter(|&p| p > content.0 && p < content.1 && !blank(&text[p..content.1]))
@@ -487,10 +494,9 @@ fn check_str(cx: &mut Cx, node: &Node) {
     let chars: Vec<char> = src.slice(start, end).chars().collect();
     let column = src.char_len(src.slice(src.line_start(line + 1), start));
     let inner = if own_quotes { (1, chars.len() - 1) } else { (0, chars.len()) };
-    let Some(pos) = string_break(&chars, column, inner, after_quote && (own_quotes || start == node.location().start_offset()), max)
-    else {
-        return;
-    };
+    let after_quote = after_quote && (own_quotes || start == node.location().start_offset());
+    let blank_left = |pos| after_quote && blank(&chars[inner.0..pos]);
+    let Some(pos) = string_break(&chars, column, inner, blank_left, max) else { return };
     let pos = skip_chars(src, start, pos);
     let st = cx.state::<Breakable>();
     st.by_line.insert(line, (pos, skip_chars(src, pos, 1)));
@@ -531,14 +537,16 @@ fn check_dstr(cx: &mut Cx, node: &Node) {
 }
 
 /// `string_break_ranges`: the first break and those in the rest of the string, each part measured
-/// as a literal at the start of its line.
+/// as a literal at the start of its line. RuboCop reparses that part but looks for the blanks after
+/// its quote in the file itself, at the same offsets.
 fn string_breaks(src: &crate::source::Source, first: usize, string: &SplitString, max: usize) -> Vec<usize> {
     let mut breaks = vec![first];
     if let Some(end) = string.end {
         let mut pos = first;
         loop {
             let rest: Vec<char> = std::iter::once(string.delimiter).chain(src.slice(pos, end).chars()).collect();
-            let Some(next) = string_break(&rest, 0, (1, rest.len() - 1), true, max) else { break };
+            let blank_left = |pos| blank(&src.text.chars().take(pos).skip(1).collect::<Vec<_>>());
+            let Some(next) = string_break(&rest, 0, (1, rest.len() - 1), blank_left, max) else { break };
             pos = skip_chars(src, pos, next - 1);
             breaks.push(pos);
         }
