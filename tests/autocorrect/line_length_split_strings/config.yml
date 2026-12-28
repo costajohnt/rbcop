@@ -1,0 +1,7 @@
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+  NewCops: disable
+Layout/LineLength:
+  Max: 60
+  SplitStrings: true

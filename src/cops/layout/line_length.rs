@@ -9,6 +9,11 @@ pub struct LineLength;
 static QUALIFIED_NAME: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\b(?:[A-Z][A-Za-z0-9_]*::)+[A-Za-z_][A-Za-z0-9_]*\b").unwrap());
 static RBS_ANNOTATION: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?:#:|#\[.+\]|#\|)").unwrap());
+/// `ESCAPE_SEQUENCE_TAIL`, its look-behind written as a consumed character.
+static ESCAPE_SEQUENCE_TAIL: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)(?:^|[^\\])(?:\\\\)*(\\(?:(?:[MC]-|c)\\)*(?:u\{[0-9a-f ]*|u[0-9a-f]{0,4}|x[0-9a-f]{0,2}|[0-7]{0,3}|[MC]-?|c)?)$")
+        .unwrap()
+});
 
 struct Settings {
     /// `cop_config['Max']`, an Integer or a Float: compared with lengths and columns as it is.
@@ -60,12 +65,22 @@ struct Breakable {
     init: bool,
     /// 0-based line index to the break range (the line break is inserted before it).
     by_line: std::collections::HashMap<usize, (usize, usize)>,
+    /// 0-based line index to the string broken there (`SplitStrings`).
+    strings: std::collections::HashMap<usize, SplitString>,
     /// 0-based line index of an endless method definition to its multiline rewrite (range, replacement), if correctable.
     endless: std::collections::HashMap<usize, Option<(usize, usize, String)>>,
     /// `heredoc_openers`: (line, offset) of every heredoc opener in the file.
     openers: Vec<(usize, usize)>,
     /// any_long_line, once computed.
     long: Option<bool>,
+}
+
+/// `breakable_string_delimiters` and `breakable_strings`.
+struct SplitString {
+    delimiter: char,
+    /// The end of a literal with its own closing quote: what is left of it after the break is
+    /// broken again until it fits.
+    end: Option<usize>,
 }
 
 /// `after_heredoc_opener?` (1.92.2): a break at `pos` follows a heredoc opener on its line, so
@@ -365,7 +380,166 @@ fn check_block(cx: &mut Cx, start: usize, block: &Node, lambda: bool) {
         return;
     }
     let line = src.line_of(start) - 1;
+    if cx.state::<Breakable>().strings.contains_key(&line) {
+        return;
+    }
     cx.state::<Breakable>().by_line.insert(line, (pos, pos + src.text[pos..].chars().next().map_or(0, char::len_utf8)));
+}
+
+/// The string delimiter in an opening token, if it is a quote.
+fn quote(opening: Option<ruby_prism::Location>) -> Option<char> {
+    match opening?.as_slice() {
+        b"'" => Some('\''),
+        b"\"" => Some('"'),
+        _ => None,
+    }
+}
+
+/// The offset `n` characters after `from`, never inside one (`Source::advance` can be, in a binary source).
+fn skip_chars(src: &Source, from: usize, n: usize) -> usize {
+    from + src.text[from..].chars().take(n).map(char::len_utf8).sum::<usize>()
+}
+
+/// `escape_sequence_start`, in characters.
+fn escape_start(text: &[char]) -> Option<usize> {
+    let text: String = text.iter().collect();
+    ESCAPE_SEQUENCE_TAIL.captures(&text).map(|c| text[..c.get(1).unwrap().start()].chars().count())
+}
+
+fn blank(text: &[char]) -> bool {
+    helpers::ruby_string::strip(&text.iter().collect::<String>()).is_empty()
+}
+
+/// `breakable_string_position`: where to break a `str` node that starts at `column`, as a
+/// character offset into its source. `content` is the part between the quotes the node has.
+fn string_break(text: &[char], column: usize, content: (usize, usize), after_quote: bool, max: usize) -> Option<usize> {
+    let last_column = column + text.len();
+    if last_column < max {
+        return None;
+    }
+    // breakable_string_range_at_limit
+    let at_limit = || {
+        let mut size = (text.len() + max).checked_sub(last_column + 3)?;
+        if size > 0 && text.get(size).is_some_and(|&c| helpers::ruby_string::is_space(c)) {
+            size = text[..size].iter().rposition(|&c| !helpers::ruby_string::is_space(c)).unwrap_or(size);
+        }
+        Some(escape_start(&text[..size]).unwrap_or(size))
+    };
+    // largest_possible_string
+    let largest = &text[..max.saturating_sub(3 + column).min(text.len())];
+    let space_before_word = |len: usize| {
+        (0..len.min(text.len().saturating_sub(1)))
+            .rev()
+            .find(|&i| helpers::ruby_string::is_space(text[i]) && !helpers::ruby_string::is_space(text[i + 1]))
+    };
+    // breakable_space_position
+    let limit = content.1.saturating_sub(1);
+    let space = space_before_word(largest.len()).and_then(|p| if p + 1 > limit { space_before_word(limit) } else { Some(p) });
+    let mut pos = match space {
+        Some(p) => Some(escape_start(&text[..=p]).unwrap_or(p + 1)),
+        None => escape_start(largest).or_else(at_limit),
+    };
+    if after_quote && pos.is_some_and(|p| p > content.0 && blank(&text[content.0..p])) {
+        pos = at_limit();
+    }
+    pos.filter(|&p| p > content.0 && p < content.1 && !blank(&text[p..content.1]))
+}
+
+/// `check_for_breakable_str`, for the parser gem's `str` nodes: a literal, or its last line when it
+/// spans several (parser splits it into one `str` per line, and only the last has no line break).
+fn check_str(cx: &mut Cx, node: &Node) {
+    let str = node.as_string_node().unwrap();
+    let (mut start, mut end) = (node.location().start_offset(), node.location().end_offset());
+    let (src, content) = (cx.src, str.content_loc());
+    let mut own_quotes = str.opening_loc().is_some();
+    let parent = cx.parent();
+    let dstr_quote = parent.and_then(|p| p.as_interpolated_string_node()).and_then(|p| p.opening_loc());
+    let after_quote = own_quotes || dstr_quote.as_ref().is_some_and(|q| q.end_offset() == start);
+    let Some(delimiter) = quote(if own_quotes { str.opening_loc() } else { dstr_quote }) else { return };
+    if src.slice(start, end).contains('\n') {
+        if !is_parser_dstr(node) && own_quotes {
+            return;
+        }
+        start = content.start_offset() + text(&content).rfind('\n').map_or(0, |i| i + 1);
+        end = content.end_offset();
+        // a backslash-newline goes on with the same `str`
+        let continued = src.text[..start - 1].bytes().rev().take_while(|&b| b == b'\\').count() % 2 == 1;
+        if start == end || (continued && delimiter == '"') {
+            return;
+        }
+        own_quotes = false;
+    } else if own_quotes
+        && parent.is_some_and(|p| {
+            matches!(kind::of(p), kind::ASSOC_NODE | kind::OPTIONAL_KEYWORD_PARAMETER_NODE | kind::ARRAY_NODE | kind::RESCUE_NODE)
+        })
+    {
+        return;
+    }
+    let line = src.line_of(start) - 1;
+    if cx.state::<Breakable>().by_line.contains_key(&line) || after_heredoc_opener(cx, start) {
+        return;
+    }
+    let max = max_of(cx).to_i().max(0) as usize;
+    let chars: Vec<char> = src.slice(start, end).chars().collect();
+    let column = src.char_len(src.slice(src.line_start(line + 1), start));
+    let inner = if own_quotes { (1, chars.len() - 1) } else { (0, chars.len()) };
+    let Some(pos) = string_break(&chars, column, inner, after_quote && (own_quotes || start == node.location().start_offset()), max)
+    else {
+        return;
+    };
+    let pos = skip_chars(src, start, pos);
+    let st = cx.state::<Breakable>();
+    st.by_line.insert(line, (pos, skip_chars(src, pos, 1)));
+    st.strings.insert(line, SplitString { delimiter, end: own_quotes.then_some(end) });
+}
+
+/// `check_for_breakable_dstr`: a break before the interpolation that crosses `Max`.
+fn check_dstr(cx: &mut Cx, node: &Node) {
+    let dstr = node.as_interpolated_string_node().unwrap();
+    let (start, end) = (node.location().start_offset(), node.location().end_offset());
+    let src = cx.src;
+    let Some(delimiter) = quote(dstr.opening_loc()) else { return };
+    let line = src.line_of(start) - 1;
+    if src.slice(start, end).contains('\n')
+        || dstr.parts().iter().count() == 1
+        || cx.parent().is_some_and(|p| {
+            matches!(kind::of(p), kind::ASSOC_NODE | kind::OPTIONAL_KEYWORD_PARAMETER_NODE | kind::ARRAY_NODE | kind::RESCUE_NODE)
+        })
+        || cx.state::<Breakable>().by_line.contains_key(&line)
+        || after_heredoc_opener(cx, start)
+    {
+        return;
+    }
+    let max = max_of(cx).to_i().max(0) as usize;
+    let line_start = src.line_start(line + 1);
+    let column = |pos: usize| src.char_len(src.slice(line_start, pos));
+    let opened = start + 1;
+    let pos = dstr.parts().iter().filter(|p| p.as_embedded_statements_node().is_some()).map(|p| p.location()).find(|l| {
+        column(l.start_offset()) < max
+            && column(l.end_offset()) >= max
+            && !helpers::ruby_string::strip(src.slice(opened, l.start_offset())).is_empty()
+    });
+    if let Some(pos) = pos.map(|l| l.start_offset()) {
+        let st = cx.state::<Breakable>();
+        st.by_line.insert(line, (pos, pos + 1));
+        st.strings.insert(line, SplitString { delimiter, end: None });
+    }
+}
+
+/// `string_break_ranges`: the first break and those in the rest of the string, each part measured
+/// as a literal at the start of its line.
+fn string_breaks(src: &Source, first: usize, string: &SplitString, max: usize) -> Vec<usize> {
+    let mut breaks = vec![first];
+    if let Some(end) = string.end {
+        let mut pos = first;
+        loop {
+            let rest: Vec<char> = std::iter::once(string.delimiter).chain(src.slice(pos, end).chars()).collect();
+            let Some(next) = string_break(&rest, 0, (1, rest.len() - 1), true, max) else { break };
+            pos = skip_chars(src, pos, next - 1);
+            breaks.push(pos);
+        }
+    }
+    breaks
 }
 
 fn contains_heredoc(n: &Node) -> bool {
@@ -443,6 +617,8 @@ impl Cop for LineLength {
             kind::HASH_NODE,
             kind::LAMBDA_NODE,
             kind::RESCUE_NODE,
+            kind::STRING_NODE,
+            kind::INTERPOLATED_STRING_NODE,
         ]
     }
 
@@ -504,6 +680,11 @@ impl Cop for LineLength {
                     }
                 });
             }
+            kind::STRING_NODE | kind::INTERPOLATED_STRING_NODE => {
+                if cx.cfg.bool("SplitStrings").unwrap_or(false) {
+                    if kind::of(node) == kind::STRING_NODE { check_str(cx, node) } else { check_dstr(cx, node) }
+                }
+            }
             kind::LAMBDA_NODE => {
                 let loc = node.location();
                 check_block(cx, loc.start_offset(), node, true);
@@ -564,6 +745,7 @@ impl Cop for LineLength {
             init(cx);
         }
         let breaks = std::mem::take(&mut cx.state::<Breakable>().by_line);
+        let strings = std::mem::take(&mut cx.state::<Breakable>().strings);
         let endless = std::mem::take(&mut cx.state::<Breakable>().endless);
         let cfg = cx.cfg;
         // check_line compares `Max` for each line: an empty file (no lines) never reads it (#634)
@@ -606,8 +788,11 @@ impl Cop for LineLength {
             let at = |col: usize| src.advance(start, col);
             // register_offense: insert a line break before the breakable range, if any.
             let break_line = |c: &mut Corrector| {
-                if let Some(&(b, e)) = breaks.get(&i) {
-                    c.insert_before(b, e, "\n");
+                let Some(&(b, e)) = breaks.get(&i) else { return };
+                let Some(string) = strings.get(&i) else { return c.insert_before(b, e, "\n") };
+                let d = string.delimiter;
+                for pos in string_breaks(src, b, string, max.to_i().max(0) as usize) {
+                    c.insert_before(pos, skip_chars(src, pos, 1), &format!("{d} \\\n{d}"));
                 }
             };
             if let Some(rewrite) = endless.get(&i) {
@@ -656,7 +841,6 @@ impl Cop for LineLength {
                 Some((b, e)) if (b as f64) < max.f64() => e,
                 _ => s.highlight_start(line),
             };
-            // ponytail: SplitStrings break points (strings split with a backslash) are not modelled yet.
             limit(cx, at(from), at(len), len);
             cx.add_fix(at(from), at(len), s.message(len), break_line);
         }
