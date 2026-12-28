@@ -429,14 +429,13 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   discourse 2.7 32 (11 of 12609 files), 3.1 1. What remains:
   - The first error's wording, token name or position on invalid code, when both tools reject the
     file: rbcop parses with Prism and maps its errors onto the parser gem's racc messages, but the
-    two lexers and grammars fail at different places on arbitrary broken input (an unclosed `{`
-    or `[` pattern, `BEGIN` inside a def, `a.{}`, `x.0`, a stray `:`, doubled or trailing commas,
-    unary `+`/`-` at end of file, `class ::foo`, Prism's anonymous-parameter errors, a blank or
-    comment line before the `)` of `foo (a` (the parser gem's second tNL, which Prism has no
-    token for: reported at the next token)). Both tools
-    report the file as unparseable and run no other cop on it, so the outcome is the same; only
-    the Lint/Syntax message text or column differs. Differences in WHETHER code parses (rbcop
-    accepting what the parser gem rejects, or the reverse) are bugs, not part of this gap.
+    two lexers and grammars can fail at different places on arbitrary broken input (`%z(a)`, a
+    stray `:` or `?` before a name, a blank line before the `)` of `foo (a`: the parser gem's second
+    tNL, which Prism has no token for). Of 1,000 files of real code with one token changed, 3% had
+    another first error (3.2 and 2.7). Both tools report the file as unparseable and run no other
+    cop on it, so the outcome is the same; only the Lint/Syntax message text or column differs.
+    Differences in WHETHER code parses (rbcop accepting what the parser gem rejects, or the
+    reverse) are bugs, not part of this gap.
   - One form Ruby itself rejects, as Prism does, but the parser gem accepts, so rbcop alone reports
     Lint/Syntax: a pattern key interpolating only a string, `in "#{ "a" }":` (#881). For the others
     (`in - 1`, `a&. &.b`, `def (1.5).foo`, `return a: 1`) cops see the parser gem's code, but a sign

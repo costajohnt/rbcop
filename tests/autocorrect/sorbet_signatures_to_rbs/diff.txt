@@ -1,0 +1,554 @@
+s00.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s01.rb:3:21: F: Lint/Syntax: unexpected **nil; no keywords marker disallowed after keywords (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s02.rb:2:155: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s02.rb:2:165: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s03.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s04.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s05.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s06.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s07.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s08.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s09.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s10.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s11.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s12.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s13.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s14.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s16.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s17.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s18.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s19.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s20.rb:6:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s21.rb:2:128: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s21.rb:2:138: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s21.rb:2:139: F: Lint/Syntax: unexpected token . (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s22.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s23.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s24.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s25.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s26.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s27.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s28.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s29.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s30.rb:6:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s32.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s33.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s34.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s35.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s36.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s37.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s38.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s41.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s42.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s44.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s45.rb:2:128: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s45.rb:2:140: F: Lint/Syntax: expected a pattern expression after `,` (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s45.rb:2:172: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s46.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s47.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s48.rb:3:21: F: Lint/Syntax: unexpected **nil; no keywords marker disallowed after keywords (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s49.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s50.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s52.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s53.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s54.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s55.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s56.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s57.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+s59.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use RBS signature comments rather than sig blocks.
+
+--- a/s00.rb
++++ b/s00.rb
+@@ -1,6 +1,7 @@
+ # typed: true
+ class A
+   self.sig { override(allow_incompatible: true).params(r: T.noreturn, blk: T.nilable(String)).returns(T::Array[Integer]) } # e
++  #: (*untyped) ?{ (?) -> untyped } -> untyped
+   def foo(*r, &blk)
+     1
+   end
+--- a/s03.rb
++++ b/s03.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+-sig { params(a: T.anything, l: T.class_of(Foo)).returns(Foo::Bar) } # e
++#: (top, ?l: singleton(Foo)) -> Foo::Bar # e
+ def self.foo(a, l: 1)
+   1
+ end
+--- a/s04.rb
++++ b/s04.rb
+@@ -1,5 +1,6 @@
+ # typed: true
+ class A
+-  sig { overridable.type_parameters(:U, :V).params(a: ::T::Hash[Symbol, T.untyped], b: String, l: NilClass).returns(Integer) } # e
++  # @overridable
++#: [U, V] (::T::Hash[Symbol, untyped], String, ?l: NilClass) -> Integer # e
+   def self.foo(a, b, l: 1); end
+ end
+--- a/s05.rb
++++ b/s05.rb
+@@ -1,9 +1,11 @@
+ # typed: true
+ class A
+-  T::Sig::WithoutRuntime.sig do
+-    type_parameters(:U, :V)
+-      .params(a: T.anything, b: T.class_of(Foo), r: Foo::Bar, k: T::Array[Integer])
+-      .returns(T::Array[Integer])
+-  end
++  # @without_runtime
++#: [U, V] (
++#|   top,
++#|   singleton(Foo),
++#|   *Foo::Bar,
++#|   k: Array[Integer]
++#| ) -> Array[Integer]
+   def foo(a, b, *r, k:); end
+ end
+--- a/s06.rb
++++ b/s06.rb
+@@ -1,5 +1,7 @@
+ # typed: true
+-sig { abstract.overridable.params(blk: [Integer, String]).void } # e
++# @abstract
++# @overridable
++#: { [Integer, String] } -> void # e
+ def foo(&blk)
+   1
+ end
+--- a/s07.rb
++++ b/s07.rb
+@@ -1,5 +1,6 @@
+ # typed: true
+ class A
+-  ::T::Sig::WithoutRuntime.sig { params(kr: T::Array[Integer]).returns(T.noreturn) } # e
++  # @without_runtime
++#: (**Array[Integer] kr) -> bot # e
+   def foo(**kr); end
+ end
+--- a/s08.rb
++++ b/s08.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ class A
+-  sig { bind(Foo).checked(:never).params(a: T.noreturn, b: T.all(A, B), blk: T.any(Integer, String)).returns(T.nilable(T.proc.bind(Foo).returns(Integer))) }
++  #: (bot, (A & B)) { (Integer | String) } -> (^[self: Foo] -> Integer)?
+   def foo(a, b, &blk); end
+ end
+--- a/s09.rb
++++ b/s09.rb
+@@ -1,3 +1,4 @@
+ # typed: true
+-T::Sig::WithoutRuntime.sig { params(x: T::Boolean).returns(T.untyped) }
++# @without_runtime
++#: untyped
+ attr_writer :x
+--- a/s10.rb
++++ b/s10.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+-T::Sig.sig { params(a: {a: Integer, "b" => String}, l: [Integer, String], blk: NilClass).returns(T.anything) }
++#: ({a: Integer, "b" => String}, ?l: [Integer, String]) -> top
+ def self.foo(a, l: 1, &blk)
+   1
+ end
+--- a/s11.rb
++++ b/s11.rb
+@@ -1,3 +1,5 @@
+ # typed: true
+-sig(:final) { overridable.params(a: T.proc.params(x: Integer).void, b: T.class_of(Foo)).returns(T::Array[Integer]) }
++# @final
++# @overridable
++#: (^(Integer x) -> void, singleton(Foo)) -> Array[Integer]
+ def self.foo(a, b); end
+--- a/s12.rb
++++ b/s12.rb
+@@ -1,9 +1,8 @@
+ # typed: true
+ class A
+-  sig do
+-    void
+-      .override
+-      .params(kr: Foo::Bar)
+-  end
++  # @override
++#: (
++#|   **Foo::Bar kr
++#| ) -> void
+   def self.foo(**kr); end
+ end
+--- a/s13.rb
++++ b/s13.rb
+@@ -1,5 +1,6 @@
+ # typed: true
+-T::Sig::WithoutRuntime.sig { type_parameters(:U).params(a: T.nilable(T.proc.bind(Foo).returns(Integer)), b: T.class_of(Foo), blk: T.attached_class).returns(T.proc.params(x: Integer).void) }
++# @without_runtime
++#: [U] ((^[self: Foo] -> Integer)?, singleton(Foo)) { instance } -> ^(Integer x) -> void
+ def self.foo(a, b, &blk)
+   1
+ end
+--- a/s14.rb
++++ b/s14.rb
+@@ -1,5 +1,7 @@
+ # typed: true
+ class A
+-  T::Sig::WithoutRuntime.sig { type_parameters(:U).overridable.returns(String) } # e
++  # @without_runtime
++# @overridable
++#: [U] -> String # e
+   def self.foo; end
+ end
+--- a/s16.rb
++++ b/s16.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+-sig { params(k: T.untyped, blk: T::Class[Foo]).returns(T.type_parameter(:U)) } # e
++#: (k: untyped) { Class[Foo] } -> U # e
+ def foo(k:, &blk)
+   1
+ end
+--- a/s17.rb
++++ b/s17.rb
+@@ -1,4 +1,6 @@
+ # typed: true
+-sig { params(a: T.self_type, blk: T.proc.params(x: Integer).void).returns(T.self_type) } # e
+-T::Sig::WithoutRuntime.sig { params(a: T.anything, blk: T::Boolean).void }
++# @without_runtime
++#: (self, **nil) { (Integer x) -> void } -> self
++# e
++#: (top, **nil) { bool } -> void
+ def foo(a, **nil, &blk); end
+--- a/s18.rb
++++ b/s18.rb
+@@ -1,10 +1,5 @@
+ # typed: true
+ class A
+-  sig do
+-    bind(Foo)
+-      .type_parameters(:U)
+-      .params(x: {a: Integer, "b" => String})
+-      .void
+-  end
++  #: void
+   attr_reader :x
+ end
+--- a/s19.rb
++++ b/s19.rb
+@@ -1,6 +1,3 @@
+ # typed: true
+-sig do
+-  on_failure(:raise)
+-    .void
+-end
++#: -> void
+ def self.foo; end
+--- a/s20.rb
++++ b/s20.rb
+@@ -3,6 +3,7 @@
+   params(l: T.anything, kr: T.proc.params(x: Integer).void, blk: T.self_type)
+     .void
+ end
++#: (?l: untyped, **untyped kr) ?{ (?) -> untyped } -> untyped
+ def foo(l: 1, **kr, &blk)
+   1
+ end
+--- a/s22.rb
++++ b/s22.rb
+@@ -1,10 +1,10 @@
+ # typed: true
+-sig do
+-  void
+-    .params(l: T::Array[Integer])
+-    .checked(:never)
+-    .override
+-end; ::T::Sig::WithoutRuntime.sig { params(l: T.nilable(T.proc.bind(Foo).returns(Integer))).returns(T.all(A, B)) } # e
++# @without_runtime
++# @override
++#: (
++#|   ?l: Array[Integer]
++#| ) -> void
++ #: (?l: (^[self: Foo] -> Integer)?) -> (A & B) # e
+ def foo(l: 1)
+   1
+ end
+--- a/s23.rb
++++ b/s23.rb
+@@ -1,3 +1,4 @@
+ # typed: true
+ self.sig { params(blk: T::Array[Integer]).void } # e
++#: ?{ (?) -> untyped } -> untyped
+ def self.foo(&blk); end
+--- a/s24.rb
++++ b/s24.rb
+@@ -1,3 +1,3 @@
+ # typed: true
+-sig { params(kr: Foo::Bar).void } # e
++#: (**Foo::Bar kr) -> void # e
+ def foo(**kr); end
+--- a/s25.rb
++++ b/s25.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+-sig { type_parameters(:U).bind(Foo).params(a: T::Class[Foo], blk: T.class_of(Foo)[Bar]).returns(T::Class[Foo]) } # e
++#: [U] (Class[Foo]) { singleton(Foo)[Bar] } -> Class[Foo] # e
+ def self.foo(a, &blk)
+   1
+ end
+--- a/s26.rb
++++ b/s26.rb
+@@ -1,5 +1,7 @@
+ # typed: true
+-::T::Sig::WithoutRuntime.sig { override(allow_incompatible: true).override.params(a: T.self_type, b: NilClass).returns(Integer) } # e
++# @without_runtime
++# @override(allow_incompatible: true)
++#: (self, NilClass) -> Integer # e
+ def self.foo(a, b)
+   1
+ end
+--- a/s27.rb
++++ b/s27.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+-sig { params(a: T.nilable(T.proc.bind(Foo).returns(Integer)), b: T.any(Integer, String)).returns({a: Integer, "b" => String}) } # e
++#: ((^[self: Foo] -> Integer)?, (Integer | String)) -> {a: Integer, "b" => String} # e
+ def self.foo(a, b)
+   1
+ end
+--- a/s28.rb
++++ b/s28.rb
+@@ -1,3 +1,4 @@
+ # typed: true
+-::T::Sig::WithoutRuntime.sig { void }
++# @without_runtime
++#: void
+ attr_reader :x
+--- a/s29.rb
++++ b/s29.rb
+@@ -1,3 +1,3 @@
+ # typed: true
+-sig { bind(Foo).params(x: T.anything).returns(T.nilable(T.proc.bind(Foo).returns(Integer))) } # e
++#: (^[self: Foo] -> Integer)? # e
+ attr_writer :x
+--- a/s30.rb
++++ b/s30.rb
+@@ -3,6 +3,7 @@
+   params(r: NilClass, k: T::Array[Integer], l: T::Array[Integer])
+     .returns(::T::Hash[Symbol, T.untyped])
+ end
++#: (*untyped, k: untyped, ?l: untyped) -> untyped
+ def foo(*r, k:, l: 1)
+   1
+ end
+--- a/s32.rb
++++ b/s32.rb
+@@ -1,5 +1,6 @@
+ # typed: true
+ class A
+-  sig { overridable.params(l: T.class_of(Foo)[Bar], blk: T.nilable(String)).returns(T.untyped) }
++  # @overridable
++#: (?l: singleton(Foo)[Bar]) ?{ (?) -> untyped } -> untyped
+   def foo(l: 1, &blk); end
+ end
+--- a/s33.rb
++++ b/s33.rb
+@@ -1,6 +1,7 @@
+ # typed: true
+ class A
+   self.sig { void } # e
++  #: (*untyped, **nil) -> untyped
+   def self.foo(*r, **nil)
+     1
+   end
+--- a/s34.rb
++++ b/s34.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+-sig { checked(:never).params(r: T.self_type).void } # e
++#: (*self) -> void # e
+ def self.foo(*r)
+   1
+ end
+--- a/s35.rb
++++ b/s35.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ class A
+-  sig { params(a: T::Class[Foo], r: T.attached_class, blk: T::Class[Foo]).void }
++  #: (Class[Foo], *instance) { Class[Foo] } -> void
+   def foo(a, *r, &blk); end
+ end
+--- a/s36.rb
++++ b/s36.rb
+@@ -1,5 +1,7 @@
+ # typed: true
+-T::Sig::WithoutRuntime.sig { override(allow_incompatible: :visibility).bind(Foo).params(a: T.nilable(String), b: T::Class[Foo]).returns(T.class_of(Foo)[Bar]) }
++# @without_runtime
++# @override(allow_incompatible: :visibility)
++#: (String?, Class[Foo]) -> singleton(Foo)[Bar]
+ def foo(a, b)
+   1
+ end
+--- a/s37.rb
++++ b/s37.rb
+@@ -1,4 +1,5 @@
+ # typed: true
+-sig { type_parameters(:U).params(a: T.type_parameter(:U), b: Integer, r: T.any(Integer, String)).returns(String) }
+-T::Sig::WithoutRuntime.sig { params(a: T.type_parameter(:U), b: T.any(Integer, String), r: T::Enumerable[E]).void }
++# @without_runtime
++#: [U] (U, Integer, *(Integer | String)) -> String
++#: (U, (Integer | String), *Enumerable[E]) -> void
+ def self.foo(a, b, *r); end
+--- a/s38.rb
++++ b/s38.rb
+@@ -1,3 +1,3 @@
+ # typed: true
+-sig { returns(T.noreturn) }
++#: -> bot
+ def self.foo; end
+--- a/s41.rb
++++ b/s41.rb
+@@ -1,5 +1,6 @@
+ # typed: true
+ class A
+-  T::Sig::WithoutRuntime.sig { params(x: T.noreturn).void } # e
++  # @without_runtime
++#: void # e
+   attr_accessor :x
+ end
+--- a/s42.rb
++++ b/s42.rb
+@@ -1,6 +1,6 @@
+ # typed: true
+ class A
+-  sig { params(l: T::Array[Integer]).void } # e
++  #: (?l: Array[Integer]) -> void # e
+   def self.foo(l: 1)
+     1
+   end
+--- a/s44.rb
++++ b/s44.rb
+@@ -1,3 +1,4 @@
+ # typed: true
+ self.sig { bind(Foo).checked(:never).params(x: T.untyped).void }
++#: untyped
+ attr_accessor :x
+--- a/s46.rb
++++ b/s46.rb
+@@ -1,5 +1,7 @@
+ # typed: true
+-::T::Sig::WithoutRuntime.sig(:final) { params(r: {a: Integer, "b" => String}).void }
++# @without_runtime
++# @final
++#: (*{a: Integer, "b" => String}) -> void
+ def foo(*r)
+   1
+ end
+--- a/s47.rb
++++ b/s47.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ class A
+-  T::Sig.sig { params(x: {a: Integer, "b" => String}).void }
++  #: void
+   attr_accessor :x
+ end
+--- a/s49.rb
++++ b/s49.rb
+@@ -1,6 +1,7 @@
+ # typed: true
+ class A
+-  ::T::Sig::WithoutRuntime.sig { params(a: T.anything).void }
++  # @without_runtime
++#: (top) -> void
+   def self.foo(a)
+     1
+   end
+--- a/s50.rb
++++ b/s50.rb
+@@ -1,8 +1,9 @@
+ # typed: true
+ class A
+-  T::Sig::WithoutRuntime.sig do
+-    params(a: NilClass, b: T::Enumerable[E], blk: NilClass)
+-      .void
+-  end
++  # @without_runtime
++#: (
++#|   NilClass,
++#|   Enumerable[E]
++#| ) -> void
+   def self.foo(a, b, &blk); end
+ end
+--- a/s52.rb
++++ b/s52.rb
+@@ -1,6 +1,7 @@
+ # typed: true
+ class A
+-  T::Sig::WithoutRuntime.sig { params(a: Foo::Bar, b: T.nilable(T.proc.bind(Foo).returns(Integer)), k: Foo::Bar, kr: T.type_parameter(:U)).void }
++  # @without_runtime
++#: (Foo::Bar, (^[self: Foo] -> Integer)?, k: Foo::Bar, **U kr) -> void
+   def self.foo(a, b, k:, **kr)
+     1
+   end
+--- a/s53.rb
++++ b/s53.rb
+@@ -1,3 +1,3 @@
+ # typed: true
+-sig { params(blk: T.noreturn).void } # e
++#: { bot } -> void # e
+ def foo(&blk); end
+--- a/s54.rb
++++ b/s54.rb
+@@ -1,4 +1,6 @@
+ # typed: true
+-sig { on_failure(:raise).returns(T.class_of(Foo)[Bar]) }
+-sig(:final) { override(allow_incompatible: :visibility).returns(T.noreturn) } # e
++# @final
++# @override(allow_incompatible: :visibility)
++#: singleton(Foo)[Bar]
++#: bot # e
+ attr_accessor :x
+--- a/s55.rb
++++ b/s55.rb
+@@ -1,5 +1,6 @@
+ # typed: true
+ class A
+-  ::T::Sig::WithoutRuntime.sig { returns([Integer, String]) }
++  # @without_runtime
++#: [Integer, String]
+   attr_reader :x
+ end
+--- a/s56.rb
++++ b/s56.rb
+@@ -1,10 +1,8 @@
+ # typed: true
+ class A
+-  sig do
+-    bind(Foo)
+-      .type_parameters(:U, :V)
+-      .params(r: {a: Integer, "b" => String}, l: T.proc.params(x: Integer).void, blk: [Integer, String])
+-      .returns(T.anything)
+-  end
++  #: [U, V] (
++#|   *{a: Integer, "b" => String},
++#|   ?l: ^(Integer x) -> void
++#| ) { [Integer, String] } -> top
+   def foo(*r, l: 1, &blk); end
+ end
+--- a/s57.rb
++++ b/s57.rb
+@@ -1,3 +1,4 @@
+ # typed: true
+-sig { override.void }
++# @override
++#: -> void
+ def self.foo; end
+--- a/s59.rb
++++ b/s59.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ class A
+-  sig { params(a: ::T::Hash[Symbol, T.untyped], r: T.type_parameter(:U), l: T.type_parameter(:U), kr: T.any(Integer, String)).void } # e
++  #: (::T::Hash[Symbol, untyped], *U, ?l: U, **(Integer | String) kr) -> void # e
+   def foo(a, *r, l: 1, **kr); end
+ end

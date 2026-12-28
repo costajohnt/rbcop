@@ -1,0 +1,5 @@
+plugins: rubocop-rspec_rails
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false

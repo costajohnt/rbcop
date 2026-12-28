@@ -424,7 +424,8 @@ pub fn lexer_edits(text: &str, tokens: &[Token], errors: &[(&str, usize, usize)]
     let (mut edits, mut found) = (Vec::new(), Vec::new());
     let blank = |edits: &mut Vec<(usize, u8)>, from: usize, to: usize| edits.extend((from..to).map(|i| (i, b' ')));
     for t in tokens {
-        let rest = &text[t.start..];
+        // Prism can split a character between two tokens (#250).
+        let Some(rest) = text.get(t.start..) else { continue };
         if t.kind == "DOT" {
             if let Some(m) = NO_INTEGER.find(rest) {
                 let end = t.start + m.end();
