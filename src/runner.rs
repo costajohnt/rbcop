@@ -1111,9 +1111,16 @@ fn parser_gem_errors(
         .filter(|e| matches!(e.type_name(), "class_name" | "module_name"))
         .map(|e| e.location().start_offset())
         .collect();
+    let interpolated_keys: Vec<usize> = result
+        .errors()
+        .filter(|e| e.type_name() == "pattern_hash_key_interpolated")
+        .map(|e| e.location().end_offset())
+        .collect();
     let kept = |e: &ruby_prism::Diagnostic| {
         kept(e)
             && !of_keyword_target(e)
+            // Prism gives up on the pattern after an interpolated key; the builder's error is all.
+            && !(e.type_name() == "expect_in_delimiter" && interpolated_keys.contains(&e.location().start_offset()))
             // `class ::foo`: the name is the builder's error, not the grammar's.
             && !(e.type_name() == "constant_path_colon_colon_constant"
                 && class_names.contains(&e.location().start_offset()))

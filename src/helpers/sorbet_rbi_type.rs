@@ -907,10 +907,11 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<rbs::Parsed
     }
     let method = if signatures.is_empty() { Vec::new() } else { method_params(node).map_err(|_| Tr::Raise)? };
     for (start, end, s) in &signatures {
+        let mut odd_here = false;
         let mut sig = if let Some(c) = &accessor {
             let t = match rbs::parse_type(s) {
                 Ok((t, odd)) => {
-                    odd_name |= odd;
+                    odd_here = odd;
                     t
                 }
                 Err(f) => {
@@ -928,7 +929,7 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<rbs::Parsed
         } else {
             let mt = match rbs::parse_method_type(s) {
                 Ok((mt, odd)) => {
-                    odd_name |= odd;
+                    odd_here = odd;
                     mt
                 }
                 Err(f) => {
@@ -966,6 +967,7 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<rbs::Parsed
         {
             sig.without_runtime = true;
         }
+        odd_name |= odd_here;
         edits.push((*start, *end, format!("{}{}", preserve_comments(s), sig_string(&sig))));
     }
     edits.sort();

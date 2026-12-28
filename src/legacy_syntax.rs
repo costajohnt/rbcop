@@ -378,9 +378,8 @@ pub type Found = Vec<(usize, usize, String)>;
 /// Prism's errors (kind, start, end) that `pattern_edits` and `lexer_edits` look at.
 pub fn pattern_errors(result: &ruby_prism::ParseResult) -> Vec<(&'static str, usize, usize)> {
     let kind = |k: &str| match k {
-        "pattern_hash_key_interpolated" => Some("key"),
         "unexpected_token_ignore" => Some("token"),
-        k if k.starts_with("pattern_expression_after_") => Some("operand"),
+        k if k.starts_with("pattern_expression_after_") || k == "expect_in_delimiter" => Some("operand"),
         _ => None,
     };
     result
@@ -389,31 +388,26 @@ pub fn pattern_errors(result: &ruby_prism::ParseResult) -> Vec<(&'static str, us
         .collect()
 }
 
-/// Byte rewrites for the patterns only the parser gem accepts: a number after a sign and whitespace
-/// (`in - 1`, #126; the copy has digits in the gap, `in -11`) and a key that interpolates nothing but
-/// plain strings (`in "#{ "a" }":`, #881; the copy has a plain string of the same length).
+/// Byte rewrites for a number after a sign and whitespace in a pattern, which only the parser gem
+/// accepts (`in - 1`, #126): the copy has digits in the gap, `in -11`.
 pub fn pattern_edits(text: &str, errors: &[(&str, usize, usize)]) -> Vec<(usize, u8)> {
-    static KEY: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r#"^"(?:[^"\\#]|#\{\s*(?:"[^"\\#]*"|'[^'\\]*')\s*\})*":$"#).unwrap());
     let b = text.as_bytes();
+    let code = |from: usize| from + b[from..].iter().take_while(|c| c.is_ascii_whitespace()).count();
     let mut out = Vec::new();
-    for &(kind, start, end) in errors {
-        if kind == "key" {
-            if text.get(start..end).is_some_and(|key| KEY.is_match(key)) {
-                out.extend((start + 1..end - 2).map(|i| (i, b'x')));
-            }
-        } else if kind == "operand" && matches!(b.get(start), Some(b'-' | b'+')) {
-            let digits = start + 1 + b[start + 1..].iter().take_while(|c| c.is_ascii_whitespace()).count();
-            if digits > start + 1 && b.get(digits).is_some_and(u8::is_ascii_digit) {
-                // `0x1F`: its digits too, or the gap's would end the number at the `x`.
-                let radix = b[digits] == b'0' && b.get(digits + 1).is_some_and(|c| c.is_ascii_alphanumeric());
-                let to = if radix {
-                    digits + b[digits..].iter().take_while(|c| c.is_ascii_alphanumeric() || **c == b'_').count()
-                } else {
-                    digits
-                };
-                out.extend((start + 1..to).map(|i| (i, b'1')));
-            }
+    for &(_, start, end) in errors.iter().filter(|e| e.0 == "operand") {
+        // Located at the operand, or (after `..`) at the end of what precedes it.
+        let sign = |i: &usize| matches!(b.get(*i), Some(b'-' | b'+'));
+        let Some(start) = [start, code(end)].into_iter().find(sign) else { continue };
+        let digits = code(start + 1);
+        if digits > start + 1 && b.get(digits).is_some_and(u8::is_ascii_digit) {
+            // `0x1F`: its digits too, or the gap's would end the number at the `x`.
+            let radix = b[digits] == b'0' && b.get(digits + 1).is_some_and(|c| c.is_ascii_alphanumeric());
+            let to = if radix {
+                digits + b[digits..].iter().take_while(|c| c.is_ascii_alphanumeric() || **c == b'_').count()
+            } else {
+                digits
+            };
+            out.extend((start + 1..to).map(|i| (i, b'1')));
         }
     }
     out

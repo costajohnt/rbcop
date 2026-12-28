@@ -24,6 +24,7 @@ pub fn is_semantic(kind: &str) -> bool {
                 | "embdoc_term"
                 | "parameter_circular"
                 | "parameter_name_duplicated"
+                | "pattern_hash_key_interpolated"
                 | "return_invalid"
                 | "parameter_numbered_reserved"
                 | "regexp_parse_error"
@@ -44,6 +45,7 @@ pub fn parser_gem_kind(kind: &str) -> &str {
         "parameter_name_duplicated" => "parameter_name_repeat",
         "alias_argument_numbered_reference" => "gem_nth_ref_alias",
         "begin_upcase_toplevel" => "gem_begin_in_method",
+        "pattern_hash_key_interpolated" => "gem_dsym_key",
         "write_target_readonly" => "gem_backref_assignment",
         _ => kind,
     }
@@ -70,6 +72,7 @@ pub fn translate(kind: &str, prism_message: &str, start: usize, end: usize, text
         "class_in_method" => (start, end, fixed("class definition in method body")),
         "def_endless_setter" => (start, end, fixed("setter method cannot be defined in an endless method definition")),
         "gem_backref_assignment" => (start, end, fixed("cannot assign to a back-reference variable")),
+        "gem_dsym_key" => (start, end, fixed("symbol literal with interpolation is not allowed")),
         "gem_begin_in_method" => (start, end, fixed("BEGIN in method")),
         "gem_nth_ref_alias" => (start, end, fixed("cannot define an alias for a back-reference variable")),
         "embdoc_term" => {

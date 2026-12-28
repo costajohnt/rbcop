@@ -410,12 +410,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   reproduced: a character literal whose escape the gem ends earlier or later than Prism
   (`?\M-é`, `?\c\c\ca`), an escape that takes the literal's closing delimiter in one of the two only
   (`"\c\c"`), and `?D800`, which the gem reads as `?D` and `800`.
-- `in - 1` (a sign, whitespace, a number in a pattern) below 3.3: the parser gem lexes it as
-  `tUNARY_NUM` and accepts it, but Prism (and Ruby's own parse.y) reject it, so rbcop has no tree
-  for the file and reports Prism's failure as Lint/Syntax (#126).
-- `a&. &.b` (`&.` right after `&.`/`.`) below 3.3: the parser gem reads `(a&.&).b`, a call to `&`,
-  and lints the file; Prism lexes `&.` as one token and rejects it (as MRI does), so rbcop
-  reports Lint/Syntax (#232).
 - A `\` line continuation at the end of a heredoc's opening line below 3.3 (`x = <<~E.strip \`):
   the parser gem's lexer starts the heredoc body on the next line and also resumes the code there,
   so the body's first line is lexed twice, as body and as code (`x = <<~E.strip \` + `  a` + `E`
@@ -443,10 +437,10 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     report the file as unparseable and run no other cop on it, so the outcome is the same; only
     the Lint/Syntax message text or column differs. Differences in WHETHER code parses (rbcop
     accepting what the parser gem rejects, or the reverse) are bugs, not part of this gap.
-  - Three forms Ruby itself rejects, as Prism does, but the parser gem accepts, so rbcop alone reports
-    Lint/Syntax: a pattern key interpolating only a string, `in "#{ "a" }":` (#881), a singleton
-    method on a float, rational, imaginary or backtick literal, `def (1.5).foo`, and a label argument
-    without parentheses after `return`, `break` or `next` (`return a: 1`).
+  - One form Ruby itself rejects, as Prism does, but the parser gem accepts, so rbcop alone reports
+    Lint/Syntax: a pattern key interpolating only a string, `in "#{ "a" }":` (#881). For the others
+    (`in - 1`, `a&. &.b`, `def (1.5).foo`, `return a: 1`) cops see the parser gem's code, but a sign
+    and its number in a pattern are one token (Layout/ExtraSpacing misses `-  1`).
   - Follow-up diagnostics after the first error in a file: recovery is modelled (including the
     lexer's cmdarg stack and in_kwarg flag left set by abandoned constructs, and racc's C core
     popping one state too many after a semantic action's yyerror), not the LALR tables, so some
@@ -458,13 +452,11 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     arguments are accepted); no oracle below 2.5 was recorded.
   - A `{` that opens a hash whose contents are invalid (`x == { |i| i }`, `{{#if x ~}}` where `#`
     starts a comment) gets its first error at the `{` instead of the token after it.
-  - Up to 2.5, an `else` without `rescue` whose body is empty (`begin` / `else` / `end`,
-    `def m` / `else` / `end`) makes RuboCop crash (`undefined method 'type' for nil`); rbcop
-    reports Lint/UselessElseWithoutRescue. The parser gem's tree for a non-empty one (the else
-    statements in a `begin` of their own) is Prism's statements with the `else` blanked out
-    (`runner::useless_elses`); Naming/PredicateMethod and
-    Style/ReturnNilInPredicateMethodDefinition take that `begin` as the method's value
-    (`Source::after_lonely_else`), other cops see the flat statements.
+  - Up to 2.5, the parser gem's tree for an `else` without `rescue` (the else statements in a `begin`
+    of their own) is Prism's statements with the `else` blanked out (`runner::useless_elses`);
+    Naming/PredicateMethod and Style/ReturnNilInPredicateMethodDefinition take that `begin` as the
+    method's value (`Source::after_lonely_else`), other cops see the flat statements. An empty one
+    ends the run, as in RuboCop (`undefined method 'type' for nil`).
   - The chef corpus (target 2.7) has five syntax-error files with such differences (a missed
     follow-up `unterminated string meets end of file`; the `{{` template above):
     `scripts/check-skip.txt` leaves them out of check-cops.sh, and they and two RuboCop -A outputs
