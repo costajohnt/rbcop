@@ -665,7 +665,7 @@ fn investigate(
         std::sync::LazyLock::new(|| {
             crate::plugin::cops().iter().map(|r| crate::helpers::cop_registry::plugin_of(r.name)).collect()
         });
-    let mut bad_include = None;
+    let mut fatal = None;
     let active: Vec<Active> = crate::plugin::cops()
         .iter()
         .enumerate()
@@ -691,19 +691,23 @@ fn investigate(
             let native = !crate::helpers::cop_registry::is_custom(r.name);
             if on
                 && rails_ok
-                && bad_include.is_none()
+                && fatal.is_none()
                 && let Some(v) = c
                     .get("Include")
                     .filter(|v| !matches!(v, Value::Null | Value::Bool(false) | Value::Seq(_) | Value::Map(_)))
             {
-                bad_include = Some(format!("undefined method 'each' for {}", v.receiver()));
+                fatal = Some(format!("undefined method 'each' for {}", v.receiver()));
+            }
+            if on && r.name == crate::cops::rspec_rails::avoid_setup_hook::NAME && fatal.is_none() {
+                fatal = crate::helpers::cop_registry::rspec_rails_load_error();
             }
             (on && rails_ok && cfg.relevant(c, path) && native).then_some(Active { name: r.name, cop: r.cop, cfg: c })
         })
         .collect();
-    // FilePatterns.new over an `Include` that is no list raises outside any cop.
-    if bad_include.is_some() {
-        ABORT.with(|a| *a.borrow_mut() = bad_include);
+    // FilePatterns.new over an `Include` that is no list, or a cop class that does not load, raises
+    // outside any cop.
+    if fatal.is_some() {
+        ABORT.with(|a| *a.borrow_mut() = fatal);
         return (Vec::new(), None, Vec::new());
     }
 

@@ -313,14 +313,18 @@ impl EnforceSignatures {
     }
 
     /// translated_signature_prefix: what stands before the method in the translated source, which must
-    /// parse. RuboCop cuts at a character offset counted in bytes, so it loses the end after non-ASCII text.
+    /// parse. RuboCop cuts at a character offset counted in bytes, so non-ASCII text
+    /// costs it the end of the signature: a correction it would break is withheld.
     fn prefix(&self, src: &crate::source::Source, translated: &str, node: &Node) -> Result<String, Tr> {
         let version = if src.target_ruby >= 3.3 { src.version } else { "3.3" };
         if !helpers::reparsed_equivalence::valid_syntax(&format!("{translated}{}", node_text(node)), version, None) {
             return Err(Tr::Raise);
         }
-        let cut = String::from_utf8_lossy(&translated.as_bytes()[..translated.chars().count()]).into_owned();
-        Ok(helpers::ruby_string::rstrip(&cut).to_string())
+        let kept = helpers::ruby_string::rstrip(translated);
+        if translated.chars().count() < kept.len() {
+            return Err(Tr::Unsupported);
+        }
+        Ok(kept.to_string())
     }
 
     /// autocorrect_rbs_to_sigs (Spoom's RBS comments to sigs translation).

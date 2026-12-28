@@ -2811,6 +2811,9 @@ fn handle_exiting_options(
         return Ok(Some(0));
     }
     if let Some(patterns) = &cli.show_cops {
+        if let Some(e) = rbcop::helpers::cop_registry::rspec_rails_load_error() {
+            return Err(e);
+        }
         show_cops(patterns, pwd_config, pwd);
         // Checked after printing; a wildcard is a pattern, not a name.
         explain::validate_cop_names(patterns.iter().map(String::as_str).filter(|p| !p.contains('*')))?;

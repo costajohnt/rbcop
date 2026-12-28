@@ -310,7 +310,7 @@ pub fn inner_comments(s: &str) -> Vec<&str> {
 pub enum Fail {
     /// `RBS::ParsingError`.
     Syntax,
-    /// Not followed: nested too deeply, or a quoted name that is no identifier. RBI prints names as they
+    /// Not followed: nested too deeply, or a quoted name or symbol key that is no identifier. RBI prints names as they
     /// are, which would make code of a comment's text (``untyped `a: system("x")` ``).
     Unsupported,
 }
@@ -659,7 +659,7 @@ impl<'a> Parser<'a> {
             } else {
                 let (t, text) = self.advance();
                 let key = match t {
-                    T::Symbol => Key::Sym(text[1..].to_string()),
+                    T::Symbol => Key::Sym(plain(text[1..].to_string())?),
                     T::QuotedSymbol => Key::Sym(plain(unquote(&text[1..]))?),
                     T::Str => Key::Str(unquote(text)),
                     T::Integer => Key::Other(text.to_string()),
@@ -1045,6 +1045,9 @@ mod tests {
             ("void?", "Syntax"),
             ("{ :\"a b\" => Integer }", "Unsupported"),
             ("{ :\"a\" => Integer }", "{ a: Integer }"),
+            ("{ :% => Integer }", "Unsupported"),
+            ("{ :/ => Integer }", "Unsupported"),
+            ("{ :` => Integer }", "Unsupported"),
             ("^(untyped `a: system(1)`) -> void", "Unsupported"),
         ] {
             assert_eq!(rbi(rbs), sorbet, "{rbs}");

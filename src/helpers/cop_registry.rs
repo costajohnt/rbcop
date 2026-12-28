@@ -421,6 +421,14 @@ pub fn loaded_plugins() -> Vec<&'static NativePlugin> {
     loaded(|l| l.plugins.read().unwrap().1.iter().filter_map(|g| native_plugin(g)).collect())
 }
 
+/// The error Ruby raises when it loads RSpecRails/AvoidSetupHook, which includes a rubocop-rspec
+/// mixin, and only rubocop-rspec_rails is loaded. Its other cops load without one.
+pub fn rspec_rails_load_error() -> Option<String> {
+    let has = |gem: &str| loaded_plugins().iter().any(|p| p.gem == gem);
+    (has("rubocop-rspec_rails") && !has("rubocop-rspec"))
+        .then(|| "uninitialized constant RuboCop::Cop::RSpec::InsideExampleGroup".to_string())
+}
+
 /// Records that a native plugin's default.yml joined the default configuration.
 pub fn add_plugin_default(plugin: &'static NativePlugin) {
     loaded(|l| l.configured.write().unwrap().get_or_insert_default().extend(plugin_cop_names(plugin.default_yml)));
