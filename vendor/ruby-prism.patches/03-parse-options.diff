@@ -1,6 +1,6 @@
 --- a/src/lib.rs
 +++ b/src/lib.rs
-@@ -983,6 +983,141 @@
+@@ -983,6 +983,150 @@
      }
  }
  
@@ -54,15 +54,19 @@
 +    pub state: u32,
 +}
 +
-+/// rbcop patch: `parse_with_version` that also returns every token lexed, in order.
++/// rbcop patch: `parse_with_version` that also returns every token lexed, in order. `jump_labels`:
++/// a label right after `return`, `break` or `next` starts an argument (`return a: 1`), as in the
++/// parser gem's lexer; Ruby's reads an identifier there.
 +#[must_use]
 +pub fn parse_with_version_and_tokens<'a>(
 +    source: &'a [u8],
 +    version: &str,
 +    encoding_locked: bool,
++    jump_labels: bool,
 +) -> (ParseResult<'a>, Vec<Token>) {
 +    // SAFETY: prism only reads the buffer, which `source` keeps alive and unchanged for 'a.
-+    let (parser, node, tokens) = unsafe { parse_tokens_raw(source.as_ptr(), source.len(), version, encoding_locked) };
++    let (parser, node, tokens) =
++        unsafe { parse_tokens_raw(source.as_ptr(), source.len(), version, encoding_locked, jump_labels) };
 +    (ParseResult { source, parser, node }, tokens)
 +}
 +
@@ -77,6 +81,7 @@
 +    source: &'a mut [u8],
 +    version: &str,
 +    encoding_locked: bool,
++    jump_labels: bool,
 +    restore: &[(usize, u8)],
 +) -> (ParseResult<'a>, Vec<Token>) {
 +    let len = source.len();
@@ -84,7 +89,7 @@
 +    let ptr = source.as_mut_ptr();
 +    // SAFETY: prism keeps raw pointers derived from `ptr`; the writes go through `ptr` as well,
 +    // before any shared reference to the buffer exists.
-+    let (parser, node, tokens) = unsafe { parse_tokens_raw(ptr, len, version, encoding_locked) };
++    let (parser, node, tokens) = unsafe { parse_tokens_raw(ptr, len, version, encoding_locked, jump_labels) };
 +    for &(i, b) in restore {
 +        unsafe { *ptr.add(i) = b };
 +    }
@@ -97,13 +102,14 @@
 +    len: usize,
 +    version: &str,
 +    encoding_locked: bool,
++    jump_labels: bool,
 +) -> (NonNull<pm_parser_t>, NonNull<pm_node_t>, Vec<Token>) {
 +    extern "C" {
 +        fn pm_token_type_name(token_type: ruby_prism_sys::pm_token_type_t) -> *const c_char;
 +    }
 +    unsafe extern "C" fn collect(data: *mut std::ffi::c_void, parser: *mut pm_parser_t, token: *mut ruby_prism_sys::pm_token_t) {
 +        unsafe {
-+            let tokens = &mut *data.cast::<Vec<Token>>();
++            let (tokens, jump_labels) = &mut *data.cast::<(Vec<Token>, bool)>();
 +            let base = (*parser).start;
 +            let name = CStr::from_ptr(pm_token_type_name((*token).type_)).to_str().unwrap_or("");
 +            tokens.push(Token {
@@ -112,6 +118,9 @@
 +                end: (*token).end.offset_from(base) as usize,
 +                state: (*parser).lex_state.try_into().unwrap_or(0), // an i32 enum under MSVC
 +            });
++            if *jump_labels && matches!(name, "KEYWORD_RETURN" | "KEYWORD_BREAK" | "KEYWORD_NEXT") {
++                (*parser).lex_state |= ruby_prism_sys::PM_LEX_STATE_LABEL;
++            }
 +        }
 +    }
 +    unsafe {
@@ -123,9 +132,9 @@
 +        let uninit = Box::into_raw(Box::new(MaybeUninit::<pm_parser_t>::uninit()));
 +        pm_parser_init((*uninit).as_mut_ptr(), source, len, &options);
 +        let parser = (*uninit).assume_init_mut();
-+        let mut tokens: Box<Vec<Token>> = Box::default();
++        let mut tokens: Box<(Vec<Token>, bool)> = Box::new((Vec::new(), jump_labels));
 +        let mut callback = Box::new(ruby_prism_sys::pm_lex_callback_t {
-+            data: std::ptr::from_mut::<Vec<Token>>(&mut tokens).cast(),
++            data: std::ptr::from_mut::<(Vec<Token>, bool)>(&mut tokens).cast(),
 +            callback: Some(collect),
 +        });
 +        parser.lex_callback = &mut *callback;
@@ -135,7 +144,7 @@
 +        (*parser.as_ptr()).lex_callback = std::ptr::null_mut();
 +        pm_options_free(&mut options);
 +
-+        (parser, node, *tokens)
++        (parser, node, tokens.0)
 +    }
 +}
 +

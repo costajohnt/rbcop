@@ -18,8 +18,10 @@
 //! ponytail: an approximation of the LALR automaton, not a port of its tables; the remaining
 //! differences are listed in docs/known-gaps.md.
 
+use regex::Regex;
 use ruby_prism::{Node, Token, Visit};
 use std::collections::{HashMap, HashSet};
+use std::sync::LazyLock;
 
 /// (start, end, message) of each parser-gem diagnostic, before Lint/Syntax's location adjustment.
 /// `seed`: where the source fails to parse even with Prism (see `failure_offset`); `actions`: end
@@ -354,6 +356,78 @@ pub fn defs_and_dots(text: &str, tokens: &[Token], target: f64) -> Vec<usize> {
 }
 
 const LEX_SPACE: &[u8] = b" \t\r\x0b\x0c";
+
+/// The `&` of each `&.` after a `.`, `&.` or `::`: a method name for the parser gem (`a&. &.b` is
+/// `(a&.&).b`), where Prism reads one token. Parse a copy with another operator, `|`, there (#232).
+pub fn ampersand_calls(tokens: &[Token]) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut after_dot = false;
+    for t in tokens.iter().filter(|t| !matches!(t.kind, "COMMENT" | "IGNORED_NEWLINE")) {
+        let name = after_dot && t.kind == "AMPERSAND_DOT";
+        if name {
+            out.push(t.start);
+        }
+        after_dot = !name && matches!(t.kind, "DOT" | "AMPERSAND_DOT" | "COLON_COLON");
+    }
+    out
+}
+
+/// Prism's errors in patterns (kind, start, end) that `pattern_edits` looks at.
+pub fn pattern_errors(result: &ruby_prism::ParseResult) -> Vec<(&'static str, usize, usize)> {
+    let kind = |k: &str| match k {
+        "pattern_hash_key_interpolated" => Some("key"),
+        k if k.starts_with("pattern_expression_after_") => Some("operand"),
+        _ => None,
+    };
+    result
+        .errors()
+        .filter_map(|e| Some((kind(e.type_name())?, e.location().start_offset(), e.location().end_offset())))
+        .collect()
+}
+
+/// Byte rewrites for the patterns only the parser gem accepts: a number after a sign and whitespace
+/// (`in - 1`, #126; the copy has digits in the gap, `in -11`) and a key that interpolates nothing but
+/// plain strings (`in "#{ "a" }":`, #881; the copy has a plain string of the same length).
+pub fn pattern_edits(text: &str, errors: &[(&str, usize, usize)]) -> Vec<(usize, u8)> {
+    static KEY: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r#"^"(?:[^"\\#]|#\{\s*(?:"[^"\\#]*"|'[^'\\]*')\s*\})*":$"#).unwrap());
+    let b = text.as_bytes();
+    let mut out = Vec::new();
+    for &(kind, start, end) in errors {
+        if kind == "key" {
+            if text.get(start..end).is_some_and(|key| KEY.is_match(key)) {
+                out.extend((start + 1..end - 2).map(|i| (i, b'x')));
+            }
+        } else if matches!(b.get(start), Some(b'-' | b'+')) {
+            let digits = start + 1 + b[start + 1..].iter().take_while(|c| c.is_ascii_whitespace()).count();
+            if digits > start + 1 && b.get(digits).is_some_and(u8::is_ascii_digit) {
+                // `0x1F`: its digits too, or the gap's would end the number at the `x`.
+                let radix = b[digits] == b'0' && b.get(digits + 1).is_some_and(|c| c.is_ascii_alphanumeric());
+                let to = if radix {
+                    digits + b[digits..].iter().take_while(|c| c.is_ascii_alphanumeric() || **c == b'_').count()
+                } else {
+                    digits
+                };
+                out.extend((start + 1..to).map(|i| (i, b'1')));
+            }
+        }
+    }
+    out
+}
+
+/// Whether an `else` without `rescue` that the parsed copy has blanked out (`edits`) has no
+/// statement after it.
+pub fn empty_lonely_else(text: &str, tokens: &[Token], edits: &[(usize, u8)]) -> bool {
+    edits.iter().filter(|&&(o, _)| text.as_bytes()[o..].starts_with(b"else")).any(|&(o, _)| {
+        let next = tokens.iter().filter(|t| t.start >= o + 4).find(|t| {
+            !matches!(
+                t.kind,
+                "NEWLINE" | "SEMICOLON" | "COMMENT" | "IGNORED_NEWLINE" | "EMBDOC_BEGIN" | "EMBDOC_LINE" | "EMBDOC_END"
+            )
+        });
+        next.is_some_and(|t| matches!(t.kind, "KEYWORD_END" | "KEYWORD_ENSURE"))
+    })
+}
 
 /// lexer.rl after an expression: the offset in `b` past spaces, `\` newlines and a comment.
 fn skip_trivia(b: &[u8], mut i: usize) -> usize {
@@ -729,7 +803,7 @@ fn first_error_after(
     let src = format!("{prefix}{rest}");
     let version = crate::config::target_ruby::prism_version(target);
     let (result, tokens) =
-        ruby_prism::parse_with_version_and_tokens(src.as_bytes(), version, !crate::source::binary_encoding(text));
+        ruby_prism::parse_with_version_and_tokens(src.as_bytes(), version, !crate::source::binary_encoding(text), true);
     let toks = convert(&tokens, &src, target);
     let sorted = by_start(&toks);
     let mut w = Walk { target, text: &src, toks: &sorted, ..Walk::default() };

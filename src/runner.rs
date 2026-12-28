@@ -311,8 +311,9 @@ pub fn parse_for_target<'t>(
     if target_ruby >= 3.3 {
         return (ruby_prism::parse_with_version(text.as_bytes(), version, utf8), Vec::new(), Vec::new(), Vec::new());
     }
-    let (mut result, mut tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8);
+    let (mut result, mut tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8, true);
     let mut errors = result.errors().next().is_some();
+    let mut pattern_errors = crate::legacy_syntax::pattern_errors(&result);
     // Up to 2.5 an `else` without `rescue` in a body is the parser gem's warning: the copy has it
     // blanked out (a `;` where nothing separates it from the statement before), so Prism parses
     // the body around it as the parser gem does instead of recovering from its error (#625).
@@ -387,6 +388,8 @@ pub fn parse_for_target<'t>(
         // `def self&.foo` is a singleton method for the parser gem: the copy has `def self .foo` (#492).
         if errors {
             round.extend(crate::legacy_syntax::defs_and_dots(cur, &tokens, target_ruby).into_iter().map(|o| (o, b' ')));
+            round.extend(crate::legacy_syntax::ampersand_calls(&tokens).into_iter().map(|o| (o, b'|')));
+            round.extend(crate::legacy_syntax::pattern_edits(cur, &pattern_errors));
         }
         // A NUL, ^D or ^Z ends a heredoc line for the parser gem's lexer: those that make a
         // terminator line become newlines (#247, #543), also where a later terminator closes the
@@ -419,8 +422,9 @@ pub fn parse_for_target<'t>(
             bytes[o] = b;
         }
         edits.extend(round);
-        let (r, t) = ruby_prism::parse_with_version_and_tokens(bytes, version, utf8);
+        let (r, t) = ruby_prism::parse_with_version_and_tokens(bytes, version, utf8, true);
         (errors, tokens) = (r.errors().next().is_some(), t);
+        pattern_errors = crate::legacy_syntax::pattern_errors(&r);
     }
     let mut restore: Vec<(usize, u8)> = edits.iter().map(|&(o, _)| (o, text.as_bytes()[o])).collect();
     let mut fake = Vec::new();
@@ -438,7 +442,7 @@ pub fn parse_for_target<'t>(
     }
     if let Some(c) = copy {
         *buf = c;
-        (result, tokens) = ruby_prism::parse_with_version_and_tokens_restoring(buf, version, utf8, &restore);
+        (result, tokens) = ruby_prism::parse_with_version_and_tokens_restoring(buf, version, utf8, true, &restore);
         if !heredoc_ends.is_empty() {
             heredoc_ends.sort_unstable();
             result.move_heredoc_ends(&heredoc_ends);
@@ -562,7 +566,7 @@ fn investigate(
         parse_for_target(text, &mut buf, version, cfg.target_ruby)
     } else {
         let utf8 = !crate::source::binary_encoding(text);
-        let (r, t) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8);
+        let (r, t) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8, false);
         (r, t, Vec::new(), Vec::new())
     };
     let accepted_offsets = if parser_gem { crate::syntax::accepted_offsets(&result) } else { Vec::new() };
@@ -589,6 +593,11 @@ fn investigate(
             return (Vec::new(), None, Vec::new());
         }
         errors = parser_gem_errors(&result, &tokens, text, cfg.target_ruby, &accepted_offsets);
+        // The gem's builder gives an empty lonely `else` a nil child, which RuboCop's AST cannot hold.
+        if errors.is_empty() && crate::legacy_syntax::empty_lonely_else(text, &tokens, &edits) {
+            ABORT.with(|a| *a.borrow_mut() = Some("undefined method 'type' for nil".to_string()));
+            return (Vec::new(), None, Vec::new());
+        }
     }
     // Pattern variable names the parser gem's builder rejects, only reached when Prism found no
     // error (a tree walk, so only on trees the depth check below accepts).
@@ -1735,6 +1744,15 @@ pub fn tolerated(
         || (matches!(kind, "argument_no_forwarding_star" | "argument_no_forwarding_star_star") && target_ruby < 3.2)
         || (parser_gem
             && matches!(kind, "argument_conflict_ampersand" | "argument_conflict_star" | "argument_conflict_star_star"))
+        // The gem's builder rejects int, string, symbol, regexp, array and hash literals only.
+        || (parser_gem && kind == "singleton_for_literals" && {
+            let source = &text[e.location().start_offset()..e.location().end_offset()];
+            let number = source.trim_start_matches(['-', '+']);
+            source.starts_with(['`']) || source.starts_with("%x") || source.starts_with("<<") && source.ends_with('`')
+                || number.starts_with(|c: char| c.is_ascii_digit())
+                    && (number.ends_with(['r', 'i'])
+                        || !number.starts_with("0x") && !number.starts_with("0X") && number.contains(['.', 'e', 'E']))
+        })
         || (kind == "parameter_circular" && target_ruby < 2.7)
         || (kind == "parameter_numbered_reserved" && target_ruby < 3.0)
         || ((kind.starts_with("numbered_parameter_") || kind == "expression_not_writable_numbered")
