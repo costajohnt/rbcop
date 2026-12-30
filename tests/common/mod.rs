@@ -34,6 +34,8 @@ pub fn command(program: impl AsRef<OsStr>) -> Command {
     cmd.env("HOME", "/nonexistent-rbcop-test-home");
     // Recorded on Linux: LF is the native line ending. Tests of the platform's own remove this.
     cmd.env("RBCOP_TEST_LF", "1");
+    // RuboCop writes corrections that break the syntax, and the recordings hold them.
+    cmd.env("RBCOP_TEST_KEEP_BROKEN", "1");
     // The RuboCop fallback runs by default when a RuboCop is found; tests opt in (tests/fallback.rs).
     cmd.env("RBCOP_FALLBACK", "0");
     cmd
