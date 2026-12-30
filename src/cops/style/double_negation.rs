@@ -188,6 +188,18 @@ fn last_child_of(node: &Node) -> Option<Child> {
         }
         return Some(child(&n.predicate()));
     }
+    // parser's `kwbegin` holds one `rescue`/`ensure` node, or the statements themselves; `begin`
+    // (parentheses) holds the statements.
+    if let Some(b) = node.as_begin_node() {
+        if b.rescue_clause().is_some() || b.ensure_clause().is_some() {
+            let (start, end) = crate::ast::begin_contents_range(&b);
+            return Some(Child { start, end, pair_or_hash: false });
+        }
+        return b.statements().and_then(|s| s.body().iter().last()).map(|n| child(&n));
+    }
+    if let Some(s) = node.as_parentheses_node().and_then(|p| p.body()).and_then(|b| b.as_statements_node()) {
+        return s.body().iter().last().map(|n| child(&n));
+    }
     let mut v = Children { depth: 0, stack: Vec::new(), out: Vec::new() };
     v.visit(node);
     v.out.iter().max_by_key(|n| n.location().end_offset()).map(child)
