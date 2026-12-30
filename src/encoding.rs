@@ -242,6 +242,14 @@ mod tests {
         assert_eq!(decode("gb18030", b"\xe3\x32\x9a\x35"), Ok("\u{10ffff}".into()));
     }
 
+    /// They once followed the locale of the shell that ran scripts/encodings.rb.
+    #[test]
+    fn process_encodings_are_utf8() {
+        for name in ["locale", "external", "filesystem"] {
+            assert!(find(name).unwrap().is_utf8(), "{name}");
+        }
+    }
+
     #[test]
     fn errors_word_like_ruby() {
         assert_eq!(decode("euc-jp", b"s = \"\xa4\"\n"), Err(r#""\xA4" followed by "\"" on EUC-JP"#.into()));

@@ -944,6 +944,8 @@ pub struct Store {
     /// class was found. Where cop classes were found, they are the registry.
     open_custom: bool,
     open_constants: std::collections::HashSet<String>,
+    /// Cops only a newer RuboCop or plugin release has (see admit_newer_cops).
+    newer_cops: std::collections::HashSet<String>,
     dir_to_file: HashMap<PathBuf, Option<PathBuf>>,
     /// inherit_from files being loaded (outermost first), to detect cycles.
     loading: Vec<PathBuf>,
@@ -1023,6 +1025,7 @@ impl Store {
             plugin_constants: Default::default(),
             open_custom: false,
             open_constants: Default::default(),
+            newer_cops: Default::default(),
             dir_to_file: HashMap::new(),
             loading: Vec::new(),
             remote: HashMap::new(),
@@ -1552,6 +1555,7 @@ impl Store {
         if check {
             // ConfigValidator#validate reads ConfigLoader.default_configuration.
             self.default_configuration();
+            self.admit_newer_cops(&hash);
             let mut out = Vec::new();
             let checked = validator::Validator {
                 default: &self.default,
@@ -1579,6 +1583,65 @@ impl Store {
         let printed = replayable(&debug_out()[printed_from..]);
         self.files.insert(path.to_path_buf(), (hash.clone(), out, printed));
         Ok(hash)
+    }
+
+    /// Cops of a RuboCop or native plugin release newer than the one rbcop implements: the config
+    /// may name them when the project's lockfile has that release, so they are not unrecognized.
+    /// Unless the config disables them they go to RuboCop, as cops from required code do.
+    fn admit_newer_cops(&mut self, hash: &Map) {
+        let mut unknown: Vec<(&str, bool)> = Vec::new();
+        for (cop, section) in hash.0.iter().filter(|(k, _)| k.contains('/') && !self.default.contains(k)) {
+            let disabled = section.as_map().and_then(|m| m.get("Enabled")) == Some(&Value::Bool(false));
+            if self.newer_cops.contains(cop.as_str()) {
+                // Another config file named it, and maybe disabled it there.
+                self.custom_cops |= !disabled;
+            } else if !cop.split('/').all(|p| self.plugin_constants.contains(p)) {
+                unknown.push((cop.as_str(), disabled));
+            }
+        }
+        if unknown.is_empty() {
+            return;
+        }
+        // From the working directory, where Bundler looks: the config may be another gem's.
+        let lockfile = ["Gemfile.lock", "gems.locked"]
+            .iter()
+            .find_map(|n| self.cwd.ancestors().map(|d| d.join(n)).find(|f| f.is_file()));
+        let Some(text) = lockfile.and_then(|f| std::fs::read_to_string(f).ok()) else { return };
+        let locked = locked_gem_versions(&text);
+        let mut newer: Vec<(&str, &str, &str, Vec<&str>)> = Vec::new();
+        for (cop, disabled) in unknown {
+            let department = cop.rsplit_once('/').map_or("", |(d, _)| d);
+            let plugin = self
+                .loaded_plugins
+                .iter()
+                .filter_map(|gem| crate::helpers::cop_registry::native_plugin(gem))
+                .find(|p| p.departments.contains(&department));
+            let (gem, ours) = match plugin {
+                Some(p) => (p.gem, p.version),
+                None if is_core_department(department) => ("rubocop", RUBOCOP_VERSION),
+                None => continue,
+            };
+            let Some(theirs) = locked.get(gem).filter(|v| *v != ours && gem_version_at_least(v, ours)) else {
+                continue;
+            };
+            self.custom_cops |= !disabled;
+            self.newer_cops.insert(cop.to_string());
+            self.plugin_constants.extend(cop.split('/').map(String::from));
+            self.open_constants.extend(cop.split('/').map(String::from));
+            match newer.iter_mut().find(|n| n.0 == gem) {
+                Some(n) => n.3.push(cop),
+                None => newer.push((gem, theirs, ours, vec![cop])),
+            }
+        }
+        for (gem, theirs, ours, cops) in &newer {
+            self.warnings.push(format!(
+                "rbcop: the lockfile has {gem} {theirs}, rbcop implements {ours}: it does not know {}",
+                cops.join(", ")
+            ));
+        }
+        if !newer.is_empty() {
+            crate::helpers::cop_registry::set_open(self.open_custom, &self.open_constants);
+        }
     }
 
     fn resolve_inheritance(&mut self, path: &Path, hash: &mut Map) -> Result<(), String> {
@@ -3199,6 +3262,15 @@ fn ruby_to_f(s: &str) -> f64 {
     static RE: std::sync::LazyLock<regex::Regex> =
         std::sync::LazyLock::new(|| regex::Regex::new(r"^\s*[-+]?\d+(?:\.\d+)?").unwrap());
     RE.find(s).and_then(|m| m.as_str().trim().parse().ok()).unwrap_or(0.0)
+}
+
+/// A department of RuboCop's own cops.
+fn is_core_department(name: &str) -> bool {
+    static CORE: std::sync::LazyLock<std::collections::HashSet<&str>> = std::sync::LazyLock::new(|| {
+        let cops = DEFAULT_YML.lines().filter_map(|l| l.strip_suffix(':').filter(|l| !l.starts_with([' ', '#'])));
+        cops.filter_map(|c| Some(c.rsplit_once('/')?.0)).collect()
+    });
+    CORE.contains(name)
 }
 
 /// Bundler::LockfileParser specs as `Lockfile#gem_versions` returns them: every `    name (version)`

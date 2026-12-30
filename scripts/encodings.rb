@@ -96,8 +96,11 @@ out = +''.b
 names = Encoding.name_list.map(&:downcase).uniq.sort
 encs = []
 aliases = []
+# Names for the running process's encodings, not for one encoding: UTF-8 here, whatever locale this
+# script runs under (docs/known-gaps.md).
+PROCESS = %w[external filesystem locale].freeze
 names.each do |n|
-  e = Encoding.find(n)
+  e = PROCESS.include?(n) ? Encoding::UTF_8 : Encoding.find(n)
   next unless e
 
   encs << e unless encs.include?(e)

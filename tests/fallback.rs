@@ -160,6 +160,66 @@ fn required_ruby_code_is_named_on_stderr() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// A lockfile with a newer plugin or RuboCop than rbcop implements: the config may name that
+/// release's cops. Enabled ones are RuboCop's to run; any other unknown name stays an error.
+#[test]
+fn cops_of_newer_releases_are_not_unrecognized() {
+    let dir = project("newer");
+    let setup = |gem: &str, version: &str, config: &str| {
+        let lock = format!("GEM\n  remote: https://rubygems.org/\n  specs:\n    {gem} ({version})\n");
+        fs::write(dir.join("Gemfile.lock"), lock).unwrap();
+        let all = "plugins:\n  - rubocop-minitest\nAllCops:\n  NewCops: disable\n  SuggestExtensions: false\n";
+        fs::write(dir.join(".rubocop.yml"), format!("{all}{config}")).unwrap();
+    };
+    fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1 # rubocop:disable Minitest/Zzz\n").unwrap();
+    let run = |args: &[&str]| {
+        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        cmd.env("HOME", &*dir).env("RBCOP_FALLBACK", "0").args(["-f", "e", "a.rb"]).args(args);
+        let out = cmd.current_dir(&dir).output().unwrap();
+        (out.status.code(), text(&out.stdout), text(&out.stderr))
+    };
+    let pin = rbcop::helpers::cop_registry::native_plugin("rubocop-minitest").unwrap().version;
+    let known = |gem: &str, ours: &str, cop: &str| {
+        format!("Warning: rbcop: the lockfile has {gem} 99.1.0, rbcop implements {ours}: it does not know {cop}\n")
+    };
+    let notice = "rbcop: not running cops from Ruby code the config requires; set RBCOP_FALLBACK=1 to run them with \
+                  RuboCop\n";
+    let minitest = known("rubocop-minitest", pin, "Minitest/Zzz");
+
+    // Disabled: nothing to run. The directive naming it is not judged.
+    setup("rubocop-minitest", "99.1.0", "Minitest/Zzz:\n  Enabled: false\n");
+    assert_eq!(run(&[]), (Some(0), String::new(), minitest.clone()));
+    // Enabled: left to RuboCop.
+    setup("rubocop-minitest", "99.1.0", "Minitest/Zzz:\n  Enabled: true\n");
+    assert_eq!(run(&[]), (Some(0), String::new(), format!("{minitest}{notice}")));
+    // Disabled in an inherited file, enabled in the one that inherits it.
+    fs::write(dir.join("todo.yml"), "Minitest/Zzz:\n  Enabled: false\n").unwrap();
+    setup("rubocop-minitest", "99.1.0", "inherit_from: todo.yml\nMinitest/Zzz:\n  Enabled: true\n");
+    let (code, _, err) = run(&[]);
+    assert_eq!(code, Some(0), "{err}");
+    assert_eq!((err.matches("it does not know").count(), err.contains(notice)), (1, true), "{err}");
+    // A newer RuboCop.
+    setup("rubocop", "99.1.0", "Style/Zzz:\n  Enabled: false\n");
+    let core = known("rubocop", rbcop::config::RUBOCOP_VERSION, "Style/Zzz");
+    assert_eq!(
+        run(&["--except", "Lint/CopDirectiveSyntax,Lint/RedundantCopDisableDirective"]),
+        (Some(0), String::new(), core)
+    );
+    // The version rbcop implements, an older one, and a department the newer gem does not have.
+    for (gem, version, cop) in [
+        ("rubocop-minitest", pin, "Minitest/Zzz"),
+        ("rubocop-minitest", "0.1.0", "Minitest/Zzz"),
+        ("rubocop-minitest", "99.1.0", "Minitezt/Zzz"),
+        ("rubocop-minitest", "99.1.0", "Style/Zzz"),
+        ("rubocop-graphql", "99.1.0", "GraphQL/Zzz"),
+    ] {
+        setup(gem, version, &format!("{cop}:\n  Enabled: false\n"));
+        let (code, _, err) = run(&[]);
+        assert_eq!(code, Some(2), "{gem} {version} {cop}: {err}");
+        assert!(err.contains(&format!("unrecognized cop or department {cop}")), "{gem} {version} {cop}: {err}");
+    }
+}
+
 /// A `require:` entry RuboCop cannot load (FeatureLoader's LoadError) stops the run with exit 2
 /// before anything is inspected, whether a gem, a `./` path or a bare relative path (a $LOAD_PATH
 /// feature, not a project file).
