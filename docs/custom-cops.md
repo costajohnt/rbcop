@@ -19,6 +19,8 @@ edition = "2024"
 rbcop = "=0.8.1" # exact: see "What may change"
 
 # rbcop's own binary uses it on Linux; the system allocators slow the worker threads down.
+# Keep it on the version line your rbcop release uses: 0.1 up to rbcop 0.8.1, 3.7 after that.
+# Cargo cannot link two, so it falls back to a very old mimalloc that needs cmake to build.
 [target.'cfg(target_os = "linux")'.dependencies]
 mimalloc = { version = "0.1", default-features = false }
 
