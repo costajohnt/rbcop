@@ -173,7 +173,7 @@ fn cops_of_newer_releases_are_not_unrecognized() {
     };
     fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1 # rubocop:disable Minitest/Zzz\n").unwrap();
     let run = |args: &[&str]| {
-        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
+        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
         cmd.env("HOME", &*dir).env("RBCOP_FALLBACK", "0").args(["-f", "e", "a.rb"]).args(args);
         let out = cmd.current_dir(&dir).output().unwrap();
         (out.status.code(), text(&out.stdout), text(&out.stderr))
