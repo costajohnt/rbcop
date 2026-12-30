@@ -4,6 +4,15 @@ rbcop's output has to match RuboCop's, byte for byte, at the version it targets 
 `src/config/mod.rs`). RuboCop decides what is right, even where its answer looks odd. A difference is
 a bug, unless [docs/known-gaps.md](docs/known-gaps.md) lists it as deliberate.
 
+## Finding something to work on
+
+- [`good first issue`](https://github.com/costajohnt/rbcop/labels/good%20first%20issue): small, with the
+  file, the cause and the expected result written down.
+- [`help wanted`](https://github.com/costajohnt/rbcop/labels/help%20wanted): larger, or needs some digging.
+
+Comment on the issue before you start, so two people don't do the same work. If part of it is unclear, ask
+there. For something larger that has no issue yet, open one first.
+
 ## Reporting a difference
 
 Open an issue with the config, the source, and what each tool prints. The smallest source that shows
@@ -13,6 +22,8 @@ Please open an issue before you start on something large: a new formatter, a cha
 library API, a parser upgrade, or a new plugin.
 
 ## Setup
+
+Fork the repository and clone your fork. You need:
 
 - Rust: `rustup` reads the toolchain from `rust-toolchain.toml`.
 - A C compiler and libclang (`libclang-dev` on Debian and Ubuntu).
