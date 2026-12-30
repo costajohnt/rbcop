@@ -1,0 +1,106 @@
+a.rb:33:5: C: [Corrected] Style/DoubleNegation: Avoid the use of double negation (`!!`).
+a.rb:47:10: C: [Corrected] Style/DoubleNegation: Avoid the use of double negation (`!!`).
+a.rb:52:4: C: [Corrected] Style/DoubleNegation: Avoid the use of double negation (`!!`).
+a.rb:73:7: C: [Corrected] Style/DoubleNegation: Avoid the use of double negation (`!!`).
+a.rb:126:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 4) spaces for indentation.
+a.rb:128:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indentation.
+a.rb:146:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+a.rb:153:7: C: [Corrected] Layout/IndentationWidth: Use 2 (not 0) spaces for indentation.
+a.rb:160:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 4) spaces for indentation.
+a.rb:168:1: C: [Corrected] Layout/IndentationWidth: Use 2 (not 6) spaces for indentation.
+
+--- a/a.rb
++++ b/a.rb
+@@ -30,7 +30,7 @@
+ 
+ def four
+   begin
+-    !!foo
++    !foo.nil?
+     bar
+   end
+ end
+@@ -44,12 +44,12 @@
+ 
+ def six
+   begin
+-    { a: !!foo }
++    { a: !foo.nil? }
+   end
+ end
+ 
+ def seven
+-  (!!foo
++  (!foo.nil?
+    bar)
+ end
+ 
+@@ -70,7 +70,7 @@
+ def ten
+   begin
+     if foo
+-      !!bar
++      !bar.nil?
+     end
+   rescue StandardError
+     !!baz
+@@ -123,7 +123,7 @@
+ end
+ 
+ data = fetch rescue begin
+-    one
++  one
+ rescue Foo
+   two
+ end
+@@ -143,31 +143,31 @@
+   two)
+ 
+ fetch rescue
++        begin
++          one
++        rescue Foo
++          two
++        end
++
++fetch rescue
++        begin
++          one
++        rescue Foo
++          two
++        end
++
++while foo
+   begin
+     one
+   rescue Foo
+     two
+   end
+-
+-fetch rescue
+-      begin
+-        one
+-      rescue Foo
+-        two
+-      end
+-
+-while foo
+-    begin
+-      one
+-    rescue Foo
+-      two
+-    end
+ end
+ 
+ items.each do |i|
+-      begin
+-        one
+-      ensure
+-        two
+-      end
++  begin
++    one
++  ensure
++    two
++  end
+ end
