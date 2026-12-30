@@ -35,7 +35,10 @@ fn corrections_that_break_the_syntax_are_not_saved() {
     assert_eq!(status, Some(1), "{stdout}{stderr}");
     assert!(stdout.contains("C: [Correctable] Style/ExplicitBlockArgument"), "{stdout}");
     assert!(!stdout.contains("[Corrected]") && !stdout.contains("Lint/Syntax"), "{stdout}");
-    assert!(stderr.contains("was not saved: it would leave a syntax error (caused by Style/ExplicitBlockArgument)"), "{stderr}");
+    assert!(
+        stderr.contains("was not saved: it would leave a syntax error (caused by Style/ExplicitBlockArgument)"),
+        "{stderr}"
+    );
     // What RuboCop does with it: the correction above really breaks the file.
     let (_, stdout, _) = run(true);
     assert!(stdout.contains("Lint/Syntax"), "{stdout}");
