@@ -425,7 +425,7 @@ fn inspection_loop(
                     error = Some(infinite_loop(path, &by_iteration[by_iteration.len() - 1..]));
                     by_iteration.truncate(1);
                     by_iteration[0].iter_mut().for_each(|o| o.corrected = false);
-                    (written, view) = first;
+                    (written, view) = first.clone();
                     changed = false;
                     break;
                 }
