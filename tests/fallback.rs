@@ -208,7 +208,7 @@ fn cops_of_newer_releases_are_not_unrecognized() {
         ("rubocop-minitest", "0.1.0", "Minitest/Zzz"),
         ("rubocop-minitest", "99.1.0", "Minitezt/Zzz"),
         ("rubocop-minitest", "99.1.0", "Style/Zzz"),
-        ("rubocop-rails", "99.1.0", "Rails/Zzz"),
+        ("rubocop-graphql", "99.1.0", "GraphQL/Zzz"),
     ] {
         setup(gem, version, &format!("{cop}:\n  Enabled: false\n"));
         let (code, _, err) = run(&[]);
