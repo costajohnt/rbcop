@@ -1,7 +1,7 @@
 # Releasing
 
 Releases are built by `.github/workflows/release.yml` (see the end of this file). The manual steps
-below run the same scripts by hand; nothing below publishes anything until step 7.
+below run the same scripts by hand; nothing below publishes anything until step 8.
 
 The GitHub Action and `scripts/dist/install.sh` only run an archive whose SHA-256 is listed in
 `packaging/checksums/X.Y.Z.sha256` at the tag, so that file is committed before the tag exists,
@@ -45,7 +45,9 @@ rebuild between committing the checksums and uploading.
 
    Commit the file, then tag that commit and push the tag: `git tag vX.Y.Z <sha> && git push origin
    vX.Y.Z`.
-7. Publish (after review): `gh release create vX.Y.Z --verify-tag dist/*.tar.gz dist/*.zip
+7. In the release notes, thank everyone outside the project whose change is in the release, by GitHub
+   handle and pull request number. v0.5.0 shows the form.
+8. Publish (after review): `gh release create vX.Y.Z --verify-tag dist/*.tar.gz dist/*.zip
    dist/rbcop.rb dist/gems/*.gem` (`--verify-tag` refuses to run without the pushed tag; otherwise gh would create
    it from the default branch's tip, not the checksums commit), `gem push` each gem, and copy
    `dist/rbcop.rb` into the tap.
@@ -65,7 +67,7 @@ when all of them work.
 
 The `attest` job runs after `draft-release` and attests every file in `SHA256SUMS` with
 `actions/attest-build-provenance`; wait for it to finish before publishing the draft. Archives
-built and uploaded by hand (steps 2 to 7) get no attestation. Check one with
+built and uploaded by hand (steps 2 to 8) get no attestation. Check one with
 
     gh attestation verify rbcop-X.Y.Z-<target>.tar.gz -R costajohnt/rbcop \
       --signer-workflow costajohnt/rbcop/.github/workflows/release.yml
