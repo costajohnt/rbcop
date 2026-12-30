@@ -201,7 +201,7 @@ fn cops_of_newer_releases_are_not_unrecognized() {
     // A newer RuboCop.
     setup("rubocop", "99.1.0", "Style/Zzz:\n  Enabled: false\n");
     let core = known("rubocop", rbcop::config::RUBOCOP_VERSION, "Style/Zzz");
-    assert_eq!(run(&["--except", "Lint/RedundantCopDisableDirective"]), (Some(0), String::new(), core));
+    assert_eq!(run(&["--except", "Lint/CopDirectiveSyntax,Lint/RedundantCopDisableDirective"]), (Some(0), String::new(), core));
     // The version rbcop implements, an older one, and a department the newer gem does not have.
     for (gem, version, cop) in [
         ("rubocop-minitest", pin, "Minitest/Zzz"),
