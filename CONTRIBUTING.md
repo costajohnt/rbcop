@@ -4,6 +4,15 @@ rbcop's output has to match RuboCop's, byte for byte, at the version it targets 
 `src/config/mod.rs`). RuboCop decides what is right, even where its answer looks odd. A difference is
 a bug, unless [docs/known-gaps.md](docs/known-gaps.md) lists it as deliberate.
 
+## Finding something to work on
+
+- [`good first issue`](https://github.com/costajohnt/rbcop/labels/good%20first%20issue): small, with the
+  file, the cause and the expected result written down.
+- [`help wanted`](https://github.com/costajohnt/rbcop/labels/help%20wanted): larger, or needs some digging.
+
+Comment on the issue before you start, so two people don't do the same work. If part of it is unclear, ask
+there. For something larger that has no issue yet, open one first.
+
 ## Reporting a difference
 
 Open an issue with the config, the source, and what each tool prints. The smallest source that shows
@@ -14,13 +23,16 @@ library API, a parser upgrade, or a new plugin.
 
 ## Setup
 
+Fork the repository and clone your fork. You need:
+
 - Rust: `rustup` reads the toolchain from `rust-toolchain.toml`.
 - A C compiler and libclang (`libclang-dev` on Debian and Ubuntu).
 - To record fixtures: the Ruby in `.ruby-version`, and the exact gems in `GEMS` in
   [ci.yml](.github/workflows/ci.yml). Install each one with
   `gem install --ignore-dependencies <name> -v <version>`; a plain `gem install rubocop` brings in
-  newer dependencies. The scripts stop if a version is wrong. Set `RUBOCOP` if the right `rubocop`
-  isn't the one on your `PATH`.
+  newer dependencies. The scripts stop if RuboCop, its parsers or a plugin has the wrong version. Scenarios
+  about the project index or `--mcp` also need `FIXTURE_GEMS` from the same file; without them RuboCop
+  records a different result. Set `RUBOCOP` if the right `rubocop` isn't the one on your `PATH`.
 
 You don't need Ruby to build rbcop, but a few scenarios in `cargo test` fail without those gems.
 
@@ -42,7 +54,8 @@ formatters in `tests/formatters/` (`scripts/formatters.sh <name>`).
 ## Before you push
 
 Run `scripts/ci.sh`: formatting, clippy, build and tests. CI runs the same on Linux, builds and tests
-on Windows, checks the minimum Rust version, and records the fixtures again.
+on Windows, checks the minimum Rust version and the dependencies for known vulnerabilities, and records the
+fixtures again.
 
 - On your first pull request CI waits until a maintainer approves the run.
 - The larger comparison, on real projects such as rails and discourse, runs on the maintainer's
