@@ -30,8 +30,9 @@ Fork the repository and clone your fork. You need:
 - To record fixtures: the Ruby in `.ruby-version`, and the exact gems in `GEMS` in
   [ci.yml](.github/workflows/ci.yml). Install each one with
   `gem install --ignore-dependencies <name> -v <version>`; a plain `gem install rubocop` brings in
-  newer dependencies. The scripts stop if a version is wrong. Set `RUBOCOP` if the right `rubocop`
-  isn't the one on your `PATH`.
+  newer dependencies. The scripts stop if RuboCop, its parsers or a plugin has the wrong version. Scenarios
+  about the project index or `--mcp` also need `FIXTURE_GEMS` from the same file; without them RuboCop
+  records a different result. Set `RUBOCOP` if the right `rubocop` isn't the one on your `PATH`.
 
 You don't need Ruby to build rbcop, but a few scenarios in `cargo test` fail without those gems.
 
@@ -53,7 +54,8 @@ formatters in `tests/formatters/` (`scripts/formatters.sh <name>`).
 ## Before you push
 
 Run `scripts/ci.sh`: formatting, clippy, build and tests. CI runs the same on Linux, builds and tests
-on Windows, checks the minimum Rust version, and records the fixtures again.
+on Windows, checks the minimum Rust version and the dependencies for known vulnerabilities, and records the
+fixtures again.
 
 - On your first pull request CI waits until a maintainer approves the run.
 - The larger comparison, on real projects such as rails and discourse, runs on the maintainer's
