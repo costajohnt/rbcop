@@ -2012,6 +2012,60 @@ fn ci_gems_match_the_pinned_versions() {
     assert_eq!(ruby.trim(), RUBY_VERSION);
 }
 
+/// The corpus tier of ci.sh judges a commit, so it refuses a checkout with uncommitted changes:
+/// check-generated.sh once repaired a stale file in the nightly's checkout, and the next night
+/// passed the commit that had failed.
+#[cfg(unix)] // Unix modes or shell-script stubs
+#[test]
+fn ci_corpus_tier_refuses_uncommitted_changes() {
+    let dir = scratch("ci-dirty");
+    fs::create_dir_all(dir.join("scripts")).unwrap();
+    fs::create_dir_all(dir.join("bin")).unwrap();
+    fs::copy(Path::new(env!("CARGO_MANIFEST_DIR")).join("scripts/ci.sh"), dir.join("scripts/ci.sh")).unwrap();
+    // Reaching cargo is as far as this test goes.
+    fs::write(dir.join("bin/cargo"), "#!/bin/sh\necho reached cargo\nexit 7\n").unwrap();
+    fs::set_permissions(dir.join("bin/cargo"), fs::Permissions::from_mode(0o755)).unwrap();
+    fs::write(dir.join("table.bin"), "old").unwrap();
+    let git = |args: &[&str]| {
+        let out = std::process::Command::new("git")
+            .args(["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"])
+            .args(["-c", "core.hooksPath=/dev/null"])
+            .args(args)
+            .current_dir(&dir)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", text(&out.stderr));
+    };
+    git(&["init", "-q"]);
+    git(&["add", "."]);
+    git(&["commit", "-q", "-m", "x"]);
+    let path = format!("{}:{}", dir.join("bin").display(), std::env::var("PATH").unwrap_or_default());
+    let run = |corpus: bool, allow: bool| {
+        let mut cmd = std::process::Command::new("sh");
+        cmd.arg("scripts/ci.sh").current_dir(&dir).env("PATH", &path);
+        for name in ["RBCOP_CORPUS", "RBCOP_ORACLE", "ALLOW_DIRTY"] {
+            cmd.env_remove(name);
+        }
+        if corpus {
+            cmd.env("RBCOP_CORPUS", &dir).env("RBCOP_ORACLE", &dir);
+        }
+        if allow {
+            cmd.env("ALLOW_DIRTY", "1");
+        }
+        let out = cmd.output().unwrap();
+        (out.status.code(), text(&out.stdout), text(&out.stderr))
+    };
+    let reached = (Some(7), "reached cargo\n".to_string(), String::new());
+    assert_eq!(run(true, false), reached);
+    fs::write(dir.join("table.bin"), "new").unwrap();
+    let (code, out, err) = run(true, false);
+    assert_eq!((code, out.as_str()), (Some(1), ""), "{err}");
+    assert!(err.contains("uncommitted changes") && err.contains("table.bin"), "{err}");
+    assert_eq!(run(true, true), reached);
+    assert_eq!(run(false, false), reached);
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// Deliberate difference: -a/-A never writes a file that resolves outside the project (the working
 /// directory and the command-line paths). The file is reported as without -a, with one warning.
 fn assert_refused(dir: &Path, outside_file: &Path, shown: &str, args: &[&str]) {

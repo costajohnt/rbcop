@@ -108,6 +108,11 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 
 ## Deliberate differences from RuboCop
 
+- A source whose magic comment names `locale`, `external` or `filesystem` is read as UTF-8. Ruby takes
+  those from the environment, so RuboCop rejects such a file's non-ASCII text under `LC_ALL=C`.
+- A config that names a cop of a newer release than rbcop implements, with that release in the
+  lockfile, is accepted ([plugins.md](plugins.md)); RuboCop at the version rbcop implements would call
+  it an unrecognized cop.
 - The JSON formatter's `metadata` names Ruby 4.0.6 (`ruby_version`, `ruby_patchlevel` 0), the Ruby
   rbcop's RuboCop recordings use (`.ruby-version`): rbcop runs no Ruby to ask. `ruby_platform` is
   the running OS's.

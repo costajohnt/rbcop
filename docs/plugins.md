@@ -33,7 +33,11 @@ too, at the versions in .github/workflows/ci.yml; rubocop-packaging 0.6.0 requir
 rubocop-rake 0.7.1 requires `rubocop >= 1.72.1`, released 2025-02-16; rubocop-graphql 1.9.0
 requires `rubocop >= 1.89, < 2`, released 2026-11-07). The gem's `config/default.yml` is vendored
 as `config/plugins/<gem>.yml` (MIT, `config/plugins/LICENSE-<gem>`), so the gem need not be
-installed; a different installed version is ignored.
+installed; a different installed version is ignored. When the project's lockfile has a newer release
+of one (or of RuboCop), the config may name cops rbcop does not know yet: rbcop says so on stderr
+(`the lockfile has rubocop-minitest 0.42.1, rbcop implements 0.41.0: it does not know ...`) and leaves
+the ones the config does not disable to RuboCop, as it does custom cops. New cops the config does not
+name, and changes to cops rbcop implements, are not noticed.
 
 ## How it works
 
