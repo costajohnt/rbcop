@@ -203,7 +203,8 @@ pub struct Corrected {
     pub report: FileReport,
     /// The new file content, if any correction was made.
     pub source: Option<String>,
-    /// `Infinite loop detected in <path> and caused by <cops>`, if the loop gave up.
+    /// `Infinite loop detected in <path> and caused by <cops>`, if the loop gave up, or that the
+    /// corrections would leave a syntax error; the file is not to be written then.
     pub error: Option<String>,
     /// With a correction from `correct_file`: the bytes read, for `write_source` to check that the
     /// file still holds them.
@@ -382,6 +383,7 @@ fn inspection_loop(
     let mut error = None;
     let first = (written.clone(), view.clone());
     let limit = growth_limit(view.as_ref().map_or(0, |v| v.len()));
+    let mut first_found = (Vec::new(), Vec::new());
     loop {
         // check_for_infinite_loop, then the iteration limit.
         if let Some(start) = seen.iter().position(|s| s.is_some() && *s == written) {
@@ -427,12 +429,31 @@ fn inspection_loop(
                     changed = false;
                     break;
                 }
+                if !changed {
+                    first_found = (by_iteration[0].clone(), disabled.clone());
+                }
                 view = reread(&w, on_disk);
                 written = Some(w);
                 changed = true;
             }
             None => break,
         }
+    }
+    // Nothing is corrected in a file with a syntax error, so one found after a correction is the
+    // corrections' own. RuboCop leaves the broken file; here the source stays as it was given.
+    let broken = |offenses: &Vec<Offense>| offenses.iter().any(|o| o.cop == "Lint/Syntax");
+    if changed && error.is_none() && by_iteration.last().is_some_and(broken) && !keep_broken_corrections() {
+        let cause = by_iteration.len().checked_sub(2).map_or(String::new(), |i| cop_names(&by_iteration[i]));
+        error = Some(format!(
+            "Autocorrection of {} was not saved: it would leave a syntax error (caused by {cause})",
+            crate::config::ruby_path(path)
+        ));
+        let mut found;
+        (found, disabled) = first_found;
+        found.iter_mut().chain(disabled.iter_mut()).for_each(|o| o.corrected = false);
+        by_iteration = vec![found];
+        (written, view) = first;
+        changed = false;
     }
     Pass { offenses: by_iteration.concat(), written, view, changed, error, disabled }
 }
@@ -995,19 +1016,24 @@ pub fn set_mode(path: &Path, mode: u32) {
 }
 
 fn infinite_loop(path: &Path, iterations: &[Vec<Offense>]) -> String {
-    let cause: Vec<String> = iterations
-        .iter()
-        .map(|offenses| {
-            // InfiniteCorrectionLoop maps the team's offenses to cop names: the team reports per
-            // cop, in registry (registration) order; Registry#sort! only runs for --show-cops, so
-            // cop/style.rb lists Style/MissingElse after Style/RedundantAssignment.
-            let mut names: Vec<&str> = offenses.iter().map(|o| o.cop).collect();
-            names.sort_by_key(|n| (registry_index(n), *n));
-            names.dedup();
-            names.join(", ")
-        })
-        .collect();
+    let cause: Vec<String> = iterations.iter().map(|offenses| cop_names(offenses)).collect();
     format!("Infinite loop detected in {} and caused by {}", crate::config::ruby_path(path), cause.join(" -> "))
+}
+
+/// The offenses' cops, comma separated.
+fn cop_names(offenses: &[Offense]) -> String {
+    // InfiniteCorrectionLoop maps the team's offenses to cop names: the team reports per
+    // cop, in registry (registration) order; Registry#sort! only runs for --show-cops, so
+    // cop/style.rb lists Style/MissingElse after Style/RedundantAssignment.
+    let mut names: Vec<&str> = offenses.iter().map(|o| o.cop).collect();
+    names.sort_by_key(|n| (registry_index(n), *n));
+    names.dedup();
+    names.join(", ")
+}
+
+/// The tests and gates that compare corrected files with RuboCop's keep the broken ones too.
+fn keep_broken_corrections() -> bool {
+    std::env::var_os("RBCOP_TEST_KEEP_BROKEN").is_some()
 }
 
 /// Line/column lookups for offenses of a file's sources (one per -A iteration), with each

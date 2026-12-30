@@ -125,6 +125,10 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   infinite loop (#851): the file is left as it was, its offenses are reported as not corrected, and
   the run ends with the `Infinite loop detected in ...` error. RuboCop goes on for up to 200 passes,
   which a correction that doubles the file never reaches.
+- `-a`/`-A` never save corrections that leave a syntax error. The last pass finds the error; the file
+  then stays as it was, its offenses are reported as not corrected, and the run ends with an
+  `Autocorrection of ... was not saved` error naming the cops. RuboCop writes the broken file. The
+  parity tests and gates set `RBCOP_TEST_KEEP_BROKEN` to compare those files too.
 - `-o/--out` pointing at a file being inspected is refused (RuboCop truncates the file).
 - `-o/--out` (or anything that could become it) in a `.rubocop` arguments file is refused.
 - `-a`/`-A` never write a file (or make it executable, Lint/ScriptPermission) whose canonical path (symlinks resolved) is outside the canonical

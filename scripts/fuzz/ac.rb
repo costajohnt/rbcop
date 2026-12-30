@@ -6,6 +6,7 @@ require 'open3'
 require 'shellwords'
 
 # RuboCop is $RUBOCOP (default `rubocop` on PATH), word-split like scripts/rubocop.sh.
+ENV['RBCOP_TEST_KEEP_BROKEN'] = '1' # write corrections that break the syntax, as RuboCop does
 RUBOCOP = Shellwords.split(ENV.fetch('RUBOCOP', 'rubocop'))
 
 dir = File.expand_path(ARGV[0])
