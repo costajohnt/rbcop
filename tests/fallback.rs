@@ -180,7 +180,7 @@ fn cops_of_newer_releases_are_not_unrecognized() {
     };
     let pin = rbcop::helpers::cop_registry::native_plugin("rubocop-minitest").unwrap().version;
     let known = |gem: &str, ours: &str, cop: &str| {
-        format!("rbcop: the lockfile has {gem} 99.1.0, rbcop implements {ours}: it does not know {cop}\n")
+        format!("Warning: rbcop: the lockfile has {gem} 99.1.0, rbcop implements {ours}: it does not know {cop}\n")
     };
     let notice = "rbcop: not running cops from Ruby code the config requires; set RBCOP_FALLBACK=1 to run them with \
                   RuboCop\n";
