@@ -29,7 +29,7 @@ enum Body<'a, 'pr> {
     Single(Node<'pr>),
     /// `begin` (several statements)
     Begin(Vec<Node<'pr>>),
-    /// `rescue` / `ensure` (implicit or explicit BeginNode): first body statement and range.
+    /// `rescue` / `ensure` (implicit BeginNode): first body statement and range.
     Wrapped { node: BeginNode<'pr>, first: Option<Node<'pr>>, range: (usize, usize) },
 }
 
@@ -45,10 +45,11 @@ impl<'a, 'pr> Body<'a, 'pr> {
             };
         }
         if let Some(b) = body.as_begin_node() {
-            if b.rescue_clause().is_some() || b.ensure_clause().is_some() {
-                return Some(Self::wrapped(b));
-            }
+            // With its own `begin` keyword it is parser's `kwbegin`, a node like any other.
             if b.begin_keyword_loc().is_none() {
+                if b.rescue_clause().is_some() || b.ensure_clause().is_some() {
+                    return Some(Self::wrapped(b));
+                }
                 return Self::of(b.statements().map(|s| s.as_node()));
             }
         }

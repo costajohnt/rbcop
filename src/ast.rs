@@ -235,9 +235,16 @@ pub fn send_args<'pr>(call: &CallNode<'pr>) -> Vec<Node<'pr>> {
 /// node spans the body statements and clauses only.
 pub fn body_range(body: &Node) -> (usize, usize) {
     let loc = body.location();
-    let Some(b) = body.as_begin_node().filter(|b| b.begin_keyword_loc().is_none()) else {
-        return (loc.start_offset(), loc.end_offset());
-    };
+    match body.as_begin_node().filter(|b| b.begin_keyword_loc().is_none()) {
+        Some(b) => begin_contents_range(&b),
+        None => (loc.start_offset(), loc.end_offset()),
+    }
+}
+
+/// Parser-gem source range of the `rescue`/`ensure` node a BeginNode with such a clause holds, also
+/// when it has its own `begin` keyword (parser's `kwbegin` has that node as its only child).
+pub fn begin_contents_range(b: &ruby_prism::BeginNode) -> (usize, usize) {
+    let loc = b.location();
     let start = [
         b.statements().map(|s| s.location().start_offset()),
         b.rescue_clause().map(|r| r.location().start_offset()),
@@ -256,7 +263,7 @@ pub fn body_range(body: &Node) -> (usize, usize) {
         while let Some(next) = r.subsequent() {
             r = next;
         }
-        resbody_end(&b, &r)
+        resbody_end(b, &r)
     } else {
         b.statements().map_or(loc.end_offset(), |s| s.location().end_offset())
     };
