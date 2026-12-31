@@ -91,11 +91,19 @@ pub mod no_ruby {
     use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
     static FLAG: AtomicBool = AtomicBool::new(false);
+    static CLIENT_WROTE: AtomicBool = AtomicBool::new(false);
     const PREFIX: &str = "rbcop: --no-ruby: ";
+    const MCP_PREFIX: &str = "rbcop: --mcp: ";
 
     /// `--no-ruby` was given.
     pub fn set() {
         FLAG.store(true, Relaxed);
+    }
+
+    /// An `--mcp` client is about to write code of its own: a config not read yet may load that file
+    /// (ERB with a `require`), so no more Ruby starts in this process.
+    pub fn client_wrote() {
+        CLIENT_WROTE.store(true, Relaxed);
     }
 
     pub fn on() -> bool {
@@ -109,14 +117,20 @@ pub mod no_ruby {
 
     /// Err when Ruby is off, for what would start it (`what` names it).
     pub fn refuse(what: &str) -> Result<(), String> {
-        match on() {
-            true => Err(format!("{PREFIX}{what} needs Ruby, which --no-ruby (or RBCOP_NO_RUBY=1) forbids")),
-            false => Ok(()),
+        if on() {
+            return Err(format!("{PREFIX}{what} needs Ruby, which --no-ruby (or RBCOP_NO_RUBY=1) forbids"));
         }
+        if CLIENT_WROTE.load(Relaxed) {
+            return Err(format!(
+                "{MCP_PREFIX}{what} needs Ruby, which could load the code this server wrote for its client; \
+                 restart the server to allow it"
+            ));
+        }
+        Ok(())
     }
 
     /// `e` is `refuse`'s error.
     pub fn refused(e: &str) -> bool {
-        e.starts_with(PREFIX)
+        e.starts_with(PREFIX) || e.starts_with(MCP_PREFIX)
     }
 }

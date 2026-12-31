@@ -1161,7 +1161,7 @@ impl Store {
             return None;
         }
         // ponytail: not reached under --no-ruby, where no gem plugin loads (Store::feature).
-        if crate::no_ruby::on() {
+        if crate::no_ruby::refuse(gem).is_err() {
             return None;
         }
         let out = std::process::Command::new("ruby")

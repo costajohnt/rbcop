@@ -566,6 +566,7 @@ impl Server {
             // The client's own code, unlike what `correct_file` corrects: before the write, so that
             // one that fails halfway counts.
             self.runtime.written.push(real);
+            rbcop::no_ruby::client_wrote();
             self.write_file(path, &corrected)?;
         }
         Ok(corrected)

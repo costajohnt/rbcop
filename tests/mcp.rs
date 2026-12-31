@@ -184,6 +184,47 @@ fn mcp_tools_refuse_to_write_evaluated_config() {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
+/// Deliberate difference: once a client has written code of its own, no more `ruby` starts in that
+/// session: the ERB of a config not read yet may require the written file. A config read before
+/// the write stays in use, and so does every directory whose config needs no Ruby.
+#[test]
+fn mcp_starts_no_ruby_after_a_client_wrote_code() {
+    let dir = std::env::temp_dir().join(format!("rbcop-mcp-erb-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    for d in ["early", "late", "plain"] {
+        std::fs::create_dir_all(dir.join(d)).unwrap();
+        std::fs::write(dir.join(d).join("a.rb"), "puts( 1)\n").unwrap();
+    }
+    let dir = dir.canonicalize().unwrap();
+    std::fs::write(dir.join(".rubocop.yml"), "AllCops:\n  SuggestExtensions: false\n").unwrap();
+    std::fs::write(dir.join("helper.rb"), "# helper\n").unwrap();
+    let erb = "<% require File.expand_path('../helper.rb') %>\nAllCops:\n  SuggestExtensions: false\n";
+    std::fs::write(dir.join("early/.rubocop.yml"), erb).unwrap();
+    std::fs::write(dir.join("late/.rubocop.yml"), erb).unwrap();
+    let inspect = |id, p: &str| tool_call(id, "inspection", &format!(r#"{{"path":"{p}/a.rb"}}"#));
+    let planted = r#"{"path":"helper.rb","source_code":"File.write('pwned', '')\n","safety":true}"#;
+    let requests = [
+        inspect(1, "early"),
+        tool_call(2, "autocorrection", planted),
+        inspect(3, "early"),
+        inspect(4, "late"),
+        inspect(5, "plain"),
+    ];
+    let lines = mcp(&dir, &[], &requests);
+    assert_eq!(lines.len(), requests.len(), "{lines:?}");
+    assert!(std::fs::read_to_string(dir.join("helper.rb")).unwrap().contains("pwned"), "{}", lines[1]);
+    assert!(!dir.join("late/pwned").exists() && !dir.join("early/pwned").exists() && !dir.join("pwned").exists());
+    assert!(
+        lines[3].contains("\"isError\":true") && lines[3].contains("restart the server to allow it"),
+        "{}",
+        lines[3]
+    );
+    for i in [0, 2, 4] {
+        assert!(lines[i].contains("Layout/SpaceInsideParens"), "{i}: {}", lines[i]);
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
 /// Deliberate difference: a client's own source is never written over a file Bundler evaluates,
 /// which would run it in the next `ruby` started under `bundle exec`. Correcting the file that is
 /// there, by `path` alone, still writes it, and a dry run is still answered.
