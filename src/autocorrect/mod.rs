@@ -588,14 +588,13 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
                 let written = (|| {
                     f.set_permissions(meta.permissions())?;
                     f.write_all(new)?;
-                    f.sync_all()?;
                     at::rename(&dir, tmp, name)
                 })();
                 if written.is_err() {
                     let _ = at::unlink(&dir, tmp);
                 }
                 written?;
-                WRITTEN_DIRS.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(parent.to_path_buf());
+                WRITTEN.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(target);
                 return Ok(true);
             }
             drop(f);
@@ -635,24 +634,58 @@ pub fn unchanged(real: &Path, read: &[u8]) -> bool {
     }
 }
 
-/// Directories `write_source` renamed a file in, not yet synced.
-static WRITTEN_DIRS: std::sync::Mutex<std::collections::BTreeSet<PathBuf>> =
+/// Files `write_source` renamed into place, not yet synced.
+static WRITTEN: std::sync::Mutex<std::collections::BTreeSet<PathBuf>> =
     std::sync::Mutex::new(std::collections::BTreeSet::new());
 
-/// Syncs, when dropped, each directory `write_source` renamed a file in, once (a sync per file made
-/// `-a` on thousands of files several times slower), so the renames survive a power loss.
-// ponytail: best effort: a directory that cannot be opened or synced is skipped.
-pub struct SyncWrittenDirs;
+/// Syncs, when dropped, the files `write_source` renamed into place and then each of their
+/// directories once, so the corrections survive a power loss after the run. Waiting for the disk
+/// at each file made `-a` on hundreds of files several times slower; together the filesystem
+/// commits many of them at once.
+// ponytail: best effort: what cannot be opened or synced is skipped. A power loss during the run can
+// leave a file just corrected empty on a filesystem that does not write data before a rename
+// (RuboCop never syncs); a crash of rbcop or a full disk cannot.
+pub struct SyncWritten;
 
-impl Drop for SyncWrittenDirs {
+impl Drop for SyncWritten {
     fn drop(&mut self) {
-        let dirs = std::mem::take(&mut *WRITTEN_DIRS.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
-        for d in dirs {
-            if let Ok(f) = std::fs::File::open(&d) {
-                let _ = f.sync_all();
-            }
-        }
+        let files = std::mem::take(&mut *WRITTEN.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
+        let dirs: std::collections::BTreeSet<&Path> = files.iter().filter_map(|f| f.parent()).collect();
+        sync_each(&files.iter().map(PathBuf::as_path).collect::<Vec<_>>(), false);
+        sync_each(&dirs.into_iter().collect::<Vec<_>>(), true);
     }
+}
+
+/// Syncs `paths`, up to 16 at a time. `flush`: also the drive's own cache, where that is a request
+/// of its own (macOS); asked for the directories, it covers the files synced before them.
+fn sync_each(paths: &[&Path], flush: bool) {
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    std::thread::scope(|s| {
+        for _ in 0..paths.len().min(16) {
+            s.spawn(|| {
+                while let Some(p) = paths.get(next.fetch_add(1, std::sync::atomic::Ordering::Relaxed)) {
+                    let Ok(f) = open_to_sync(p) else { continue };
+                    #[cfg(unix)]
+                    if !flush {
+                        use std::os::fd::AsRawFd;
+                        // SAFETY: fsync on a descriptor `f` owns.
+                        let _ = unsafe { libc::fsync(f.as_raw_fd()) };
+                        continue;
+                    }
+                    let _ = f.sync_all();
+                }
+            });
+        }
+    });
+}
+
+/// Never follows a symlink or blocks on a FIFO put there since.
+fn open_to_sync(path: &Path) -> std::io::Result<std::fs::File> {
+    let mut options = std::fs::OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, libc::O_NOFOLLOW | libc::O_NONBLOCK);
+    options.open(path)
 }
 
 /// Create or replace (`append`: append to) `path` with `content`, refusing a file whose directory
