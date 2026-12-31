@@ -321,7 +321,13 @@ impl Tree {
         });
         for (i, n) in tree.nodes.iter().enumerate().filter(|_| looping) {
             if n.t == T::Lvasgn {
-                tree.lvasgn_shapes.insert(i, crate::helpers::node_equality::shape(src, n.start, n.end));
+                // `(lvasgn :x)`: the target of `x += 1` has no Prism node, that of `x, y = foo` has.
+                let shape = if src.slice(n.start, n.end) == n.name {
+                    vec![n.name.clone()]
+                } else {
+                    crate::helpers::node_equality::shape(src, n.start, n.end)
+                };
+                tree.lvasgn_shapes.insert(i, shape);
             }
         }
         tree
