@@ -214,11 +214,7 @@ fn mcp_starts_no_ruby_after_a_client_wrote_code() {
     assert_eq!(lines.len(), requests.len(), "{lines:?}");
     assert!(std::fs::read_to_string(dir.join("helper.rb")).unwrap().contains("pwned"), "{}", lines[1]);
     assert!(!dir.join("late/pwned").exists() && !dir.join("early/pwned").exists() && !dir.join("pwned").exists());
-    assert!(
-        lines[3].contains("\"isError\":true") && lines[3].contains("restart the server to allow it"),
-        "{}",
-        lines[3]
-    );
+    assert!(lines[3].contains("\"error\":") && lines[3].contains("restart the server to allow it"), "{}", lines[3]);
     for i in [0, 2, 4] {
         assert!(lines[i].contains("Layout/SpaceInsideParens"), "{i}: {}", lines[i]);
     }
