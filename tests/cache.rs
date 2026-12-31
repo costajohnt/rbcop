@@ -340,6 +340,38 @@ fn pruning_keeps_the_entries_a_run_reads() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// With the RuboCop fallback a file has a second entry, which MaxFilesInCache does not count: a tree
+/// of more than half the limit lost half its entries on every run.
+#[test]
+fn fallback_entries_do_not_fill_the_cache() {
+    let dir = std::env::temp_dir().join(format!("rbcop-cache-pairs-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    let dir = dir.canonicalize().unwrap();
+    fs::write(
+        dir.join(".rubocop.yml"),
+        "AllCops:\n  NewCops: enable\n  SuggestExtensions: false\n  MaxFilesInCache: 3\n",
+    )
+    .unwrap();
+    for f in ["u1.rb", "u2.rb", "u3.rb"] {
+        fs::write(dir.join(f), "puts 1\n").unwrap();
+    }
+    rbcop(&dir, &[]);
+    let own = below(&dir.join("cache-root/rbcop_cache")).iter().flat_map(|d| below(d)).flat_map(|d| below(&d)).collect::<Vec<_>>();
+    assert_eq!(own.len(), 3);
+    for f in &own {
+        fs::copy(f, format!("{}-fallback", f.display())).unwrap();
+    }
+    rbcop(&dir, &[]);
+    assert_eq!(entries(&dir), 6);
+    // A fourth file is past the limit: 8 / 2 + 1 = 5 entries go.
+    fs::write(dir.join("u4.rb"), "puts 1\n").unwrap();
+    fs::copy(&own[0], format!("{}x-fallback", own[0].display())).unwrap();
+    rbcop(&dir, &[]);
+    assert_eq!(entries(&dir), 3);
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// ResultCache::NON_CHANGING: `-d` and `--color` change no offense, so a run with either reads
 /// the entries a plain run saved (RuboCop prints `Loading cache from` for each).
 #[test]

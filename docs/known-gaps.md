@@ -320,7 +320,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   `$XDG_CACHE_HOME/<uid>`, then `~/.cache`), symlink refusal, `MaxFilesInCache` pruning and its
   warnings, with these differences:
   - Entries live in `<root>/rbcop_cache`, in rbcop's own format, so the two tools never read or
-    prune each other's entries.
+    prune each other's entries. With the RuboCop fallback a file has two entries, one for its
+    offenses; `MaxFilesInCache` counts them as one.
   - The key also covers what RuboCop's leaves out: the target Ruby version (from `.ruby-version`,
     `Gemfile.lock`, ...), the locked gem versions, the plugins loaded and the cop registry a file
     sees. Where RuboCop serves a stale result after such a change, rbcop inspects the file again.

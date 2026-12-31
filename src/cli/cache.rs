@@ -106,6 +106,10 @@ fn encode_edits(edits: &Option<Vec<(usize, usize, String)>>) -> String {
     }
 }
 
+/// Ends the name of an entry with the offenses of the RuboCop child (#805): with the fallback a file
+/// has two entries, which `cleanup` counts as one.
+pub const FALLBACK: &str = "-fallback";
+
 pub struct Cache {
     /// `<root>/rbcop_cache`, what MaxFilesInCache counts.
     top: PathBuf,
@@ -406,7 +410,11 @@ impl Cache {
         };
         let mut files: Vec<PathBuf> =
             below(&self.top, true).iter().flat_map(|a| below(a, true)).flat_map(|b| below(&b, false)).collect();
-        if files.len() <= 1 || files.len() as i64 <= max {
+        // RuboCop has one entry per file. Counting both of rbcop's, a tree of half the limit was
+        // pruned on every run, so no run ever found all of its entries.
+        let child = files.iter().filter(|f| f.as_os_str().as_encoded_bytes().ends_with(FALLBACK.as_bytes())).count();
+        let count = child.max(files.len() - child);
+        if count <= 1 || count as i64 <= max {
             return;
         }
         let remove = files.len() / 2 + 1;
