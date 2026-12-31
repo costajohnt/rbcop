@@ -136,6 +136,28 @@ name, and changes to cops rbcop implements, are not noticed.
   heredoc together with the line's newline, which leaves a syntax error; rbcop does not save that
   (docs/known-gaps.md).
 
+## Plugins left to the fallback
+
+rubocop-require_tools 0.3.0 (MIT, the newest release; fastlane requires it) has one cop,
+Require/MissingRequireStatement, and rbcop does not port it (#1002): its offenses are not a function
+of the source and the config. For every file the cop forks the RuboCop process, runs
+`Kernel.require` and `Kernel.require_relative` there on what the file requires, and asks
+`Object.const_get` for the constants the file names. So the answer depends on
+
+- the Ruby version, and which gems and files its load path finds, at which versions;
+- what the RuboCop process has loaded by then: the constants of RuboCop's dependencies, the other
+  plugins and the `require:`d files count as found. With `csv` and `pp` loaded first, a file that uses
+  them without a `require` loses its `CSV` and `PP` offenses;
+- what the required code does when it runs: it can define constants dynamically, autoload them,
+  raise, or write files.
+
+The cop also prints `Note: Could not load <file>:`, Ruby's own message for the exception and a third line
+to stdout. None of this can be reproduced without running that Ruby, so the cop goes to the RuboCop
+fallback, which is close but not exact for the same reason: on fastlane (1,448 files) RuboCop
+reports 1,564 offenses and the fallback 1,563. The one missing is a `Timeout::Error` in
+fastlane_core/lib/fastlane_core/project.rb, a constant the fallback's RuboCop process has loaded and a
+plain one has not.
+
 ## standard's directive comments
 
 standard (the `standardrb` gem) is not a plugin rbcop implements, but the setup its README gives
