@@ -2,7 +2,7 @@
 
 <p align="center"><img src="docs/rbcop.jpg" alt="rbcop logo: a rust-colored shield with a ruby" width="480"></p>
 
-Drop-in replacement for RuboCop 1.93.0. Same config, same command line, same output, [2.4x to 25x faster](#speed) than `rubocop --parallel` in CI (20x to 25x when rbcop implements every enabled cop).
+Drop-in replacement for RuboCop 1.93.0. Same config, same command line, same output, [2.3x to 20x faster](#speed) than `rubocop --parallel` in CI (17x to 20x when rbcop implements every enabled cop).
 
 `gem "rbcop", require: false`, then `bundle exec rbcop`.
 
@@ -128,18 +128,18 @@ Counts are from the gate run on 2026-12-24 at commit 22b9e265 against RuboCop 1.
 
 ## Speed
 
-CI-shaped runs (Linux container, 4 vCPUs, each project's own config, RuboCop 1.92.2 with an empty result cache, median of 3): rbcop is 20x to 25x faster than `rubocop --parallel` where it implements every enabled cop (rails, brew). Where the config enables cops rbcop does not implement, rbcop runs them with RuboCop (on by default, see [Plugins and custom cops](#plugins-and-custom-cops)), and that RuboCop child takes most of the time: 2.4x to 6.4x. With `RBCOP_FALLBACK=0` (those cops skipped) it is 16x to 21x there.
+CI-shaped runs (Linux container, 4 CPU cores, each project's own config, rbcop 0.9.0 and RuboCop 1.93.0 with an empty result cache, median of 3): rbcop is 17x to 20x faster than `rubocop --parallel` where it implements every enabled cop (rails, brew). Where the config enables cops rbcop does not implement, rbcop runs them with RuboCop (on by default, see [Plugins and custom cops](#plugins-and-custom-cops)), and that RuboCop child takes most of the time: 2.3x to 6.3x. With `RBCOP_FALLBACK=0` (those cops skipped) it is 15x to 18x there.
 
 | Codebase | Files | `rubocop --parallel` | rbcop | Speedup | rbcop, `RBCOP_FALLBACK=0` | Speedup |
 |---|---:|---:|---:|---:|---:|---:|
-| rails | 3,476 | 51.2 s | 2.02 s | 25x | | |
-| discourse | 12,441 | 142.4 s | 48.67 s | 2.9x | 6.80 s | 21x |
-| mastodon | 3,297 | 61.8 s | 9.73 s | 6.4x | 3.91 s | 16x |
-| brew | 1,977 | 71.1 s | 3.51 s | 20x | | |
-| solidus | 2,171 | 28.5 s | 9.78 s | 2.9x | 1.53 s | 19x |
-| fastlane | 1,355 | 30.6 s | 12.93 s | 2.4x | 1.57 s | 19x |
+| rails | 3,476 | 28.4 s | 1.39 s | 20x | | |
+| discourse | 12,441 | 79.7 s | 28.89 s | 2.8x | 4.72 s | 17x |
+| mastodon | 3,297 | 40.6 s | 6.48 s | 6.3x | 2.74 s | 15x |
+| brew | 1,977 | 42.7 s | 2.58 s | 17x | | |
+| solidus | 2,171 | 17.4 s | 6.14 s | 2.8x | 1.00 s | 17x |
+| fastlane | 1,355 | 18.1 s | 7.72 s | 2.3x | 1.02 s | 18x |
 
-rbcop with a warm result cache (an unchanged tree, as RuboCop's cache serves it) takes about 3% of the CPU time of an uncached run: 0.9 s of CPU instead of 27 s on rails, 3.0 s instead of 82 s on discourse. Method, 2 vCPU numbers and raw data: [docs/benchmarks.md](docs/benchmarks.md).
+With a warm result cache (an unchanged tree) rbcop takes 0.2 to 1.4 s on these projects and RuboCop 1.5 to 3.9 s, except on discourse: there 0.9.0 takes 26 s and RuboCop 5.2 s, because rbcop's entries go over the cache's size limit (#1000). Method, 2-core numbers and raw data: [docs/benchmarks.md](docs/benchmarks.md).
 
 ## Gates
 
