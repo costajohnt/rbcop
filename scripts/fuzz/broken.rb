@@ -17,13 +17,16 @@ bin = File.expand_path(ENV.fetch('RBCOP', File.join(__dir__, '../../target/relea
 
 def parse(source) = Prism.parse(source, version: '3.4.0')
 
+# What a node keeps in its flags and the code depends on: `x&.b`, `1...2`, `begin ... end while x`, /a/i.
+FLAGS = %i[safe_navigation? exclude_end? begin_modifier? ignore_case? extended? multi_line? once?].freeze
+
 # The tree without locations, so two layouts of one program are equal.
 def tree(node)
   case node
   when Prism::Location then nil
   when Prism::Node
     fields = node.deconstruct_keys(nil).reject { |k, _| k.end_with?('_loc', 'location', 'flags', 'node_id') }
-    [node.class.name, fields.map { |k, v| [k, tree(v)] }]
+    [node.class.name, FLAGS.select { node.respond_to?(_1) && node.public_send(_1) }, fields.map { |k, v| [k, tree(v)] }]
   when Array then node.map { tree(_1) }
   else node
   end

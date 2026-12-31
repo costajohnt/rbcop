@@ -78,10 +78,10 @@ runs:
     # oldest entries as usual (tar keeps their mtimes). Restore and save are separate steps so a
     # run with offenses (a failing step) still saves.
     # Only <root>/rbcop_cache is kept: <root>/rubocop_cache holds remote inherit_from downloads and
-    # the fallback RuboCop's own cache, which must not be restored into a later run. Nothing is
-    # saved from pull_request_target or workflow_run, which run in the base branch's cache scope
-    # and are where PR code is most often linted, so a PR cannot plant entries the default branch
-    # later reads.
+    # the fallback RuboCop's own cache, which must not be restored into a later run. Saved only from
+    # the events that lint the code of their own cache scope. Others (pull_request_target,
+    # workflow_run, issue_comment) run in the default branch's scope and may have checked out a
+    # PR's code, which could plant entries the default branch later reads.
     - id: results
       if: inputs.args != '' && inputs.cache == 'true'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -106,7 +106,7 @@ runs:
     - if: >-
         !cancelled() && inputs.args != '' && inputs.cache == 'true'
         && steps.results.outputs.cache-hit != 'true'
-        && github.event_name != 'pull_request_target' && github.event_name != 'workflow_run'
+        && contains(fromJSON('["push", "pull_request", "merge_group", "schedule", "workflow_dispatch"]'), github.event_name)
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/rbcop-results/rbcop_cache
