@@ -3,11 +3,11 @@
 use crate::prelude::*;
 use crate::source::Source;
 
-/// The parser body: from the first statement, or `ast::body_range` for rescue/ensure bodies.
-fn body_start(body: &Node) -> usize {
+/// The parser body's first statement, or `ast::body_range` for rescue/ensure bodies.
+fn first_statement(body: &Node) -> (usize, usize) {
     match body.as_statements_node().and_then(|s| s.body().iter().next()) {
-        Some(first) => first.location().start_offset(),
-        None => body_range(body).0,
+        Some(first) => (first.location().start_offset(), first.location().end_offset()),
+        None => body_range(body),
     }
 }
 
@@ -33,7 +33,7 @@ pub fn trailing_body(src: &Source, node: &Node, body: Option<&Node>) -> bool {
     let Some(body) = body else { return false };
     let l = node.location();
     let first = src.line_of(l.start_offset());
-    first != src.line_of(l.end_offset()) && first == src.line_of(body_start(body))
+    first != src.line_of(l.end_offset()) && first == src.line_of(first_statement(body).0)
 }
 
 /// LineBreakCorrector.break_line_before: newline plus `keyword column + steps * width` spaces.
@@ -52,16 +52,18 @@ pub fn move_comment(c: &mut Corrector, src: &Source, node: (usize, usize), keywo
 
 /// LineBreakCorrector.correct_trailing_body for a class/module/sclass/def `node` whose keyword
 /// starts at `keyword` and whose Prism body is `body`.
+///
+/// Deliberate difference: a body in parentheses moves whole. RuboCop breaks the line inside them
+/// (`first_part_of`), again in every pass (`class A; (a)`), or into invalid code (`def a; (b; c)`).
 pub fn correct_trailing_body(c: &mut Corrector, src: &Source, node: &Node, keyword: usize, body: &Node, width: i64) {
     let l = node.location();
     let range = (l.start_offset(), l.end_offset());
     let col = src.column(keyword);
-    let first = first_part_of(body);
+    let first = first_statement(body);
     break_line_before(c, first, col, width, 1);
     move_comment(c, src, range, col);
     // remove_semicolon: a `;` after the node start, on the body's line, left of the body.
-    let start = body_start(body);
-    let (body_line, body_col) = (src.line_of(start), src.column(start));
+    let (body_line, body_col) = (src.line_of(first.0), src.column(first.0));
     let semi = src.tokens().iter().find(|t| {
         t.kind == sys::PM_TOKEN_SEMICOLON
             && t.end > range.0

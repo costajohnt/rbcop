@@ -1,4 +1,4 @@
 # c
-def foo (
-  a) 
+def foo 
+  a 
 end

@@ -1,4 +1,3 @@
-def self.foo (
-  
-  a)
+def self.foo 
+  a
 end

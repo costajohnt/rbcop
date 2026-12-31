@@ -1,2 +1,2 @@
-class A; (a; b)
+class A; a; b
 end

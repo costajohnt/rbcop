@@ -1,3 +1,3 @@
-def foo(x) (a
- b)
+def foo(x) a
+ b
 end

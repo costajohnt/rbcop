@@ -1,2 +1,2 @@
-def foo; (a) # c
+def foo; a # c
 end

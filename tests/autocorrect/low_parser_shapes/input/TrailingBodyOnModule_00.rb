@@ -1,2 +1,2 @@
-module A; (a; b)
+module A; a; b
 end

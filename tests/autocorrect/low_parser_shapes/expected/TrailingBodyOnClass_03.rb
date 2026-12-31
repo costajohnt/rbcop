@@ -1,3 +1,3 @@
-class << self (
-  a)
+class << self 
+  a
 end
