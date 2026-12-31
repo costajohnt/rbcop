@@ -12,6 +12,7 @@ backslash_cr_lf.rb:1:1: C: Layout/EndOfLine: Carriage return character detected.
 backslash_cr_lf.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 backslash_cr_lf.rb:1:9: C: [Correctable] Style/RedundantLineContinuation: Redundant line continuation.
 backslash_cr_lf.rb:2:3: C: [Correctable] Layout/MultilineOperationIndentation: Align the operands of an expression in an assignment spanning multiple lines.
+endless_break.rb:1:18: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_call_do.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions with multiple lines.
 endless_call_do.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 endless_call_parens_do.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions with multiple lines.
@@ -20,15 +21,20 @@ endless_call_parens_do.rb:1:7: C: Naming/MethodParameterName: Method parameter m
 endless_command.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_braces.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_do.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_command_do_chain.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_do_receiver.rb:1:21: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_nested_do.rb:1:23: F: Lint/Syntax: unexpected token kDO_BLOCK (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_rescue.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_next.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_operator.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 endless_operator.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+endless_rescue_command.rb:1:26: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_return.rb:1:19: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_return_command_do.rb:1:19: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_self_yield.rb:1:23: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_setter.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 endless_setter.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+endless_setter_command.rb:1:26: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_super.rb:1:18: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_super_do.rb:1:18: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_yield.rb:1:18: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
@@ -67,3 +73,8 @@ keyword_capital_required.rb:2:3: C: Naming/AsciiIdentifiers: Use only ascii symb
 keyword_capital_required.rb:2:3: C: Naming/VariableName: Use snake_case for variable names.
 keyword_capital_required.rb:2:7: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
 keyword_capital_required.rb:2:7: C: Naming/VariableName: Use snake_case for variable names.
+keyword_lowercase_def.rb:1:13: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+keyword_lowercase_def.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+keyword_lowercase_def.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+keyword_lowercase_def.rb:2:4: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+keyword_lowercase_def.rb:2:7: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.

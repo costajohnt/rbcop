@@ -358,7 +358,12 @@ pub fn parse_for_target<'t>(
         // a CONSTANT's first character becomes, for Prism, a lowercase stand-in the file does not use
         // (#219, #259); each capital keeps its own (or none, when every candidate is in the file).
         // So does a label's (`def a(Ж: 1)`), whose keyword parameter those constants read.
-        for t in tokens.iter().filter(|t| matches!(t.kind, "CONSTANT" | "LABEL")) {
+        let capital = |t: &&ruby_prism::Token| match t.kind {
+            "CONSTANT" => true,
+            "LABEL" => cur[t.start..].starts_with(char::is_uppercase),
+            _ => false,
+        };
+        for t in tokens.iter().filter(capital) {
             let Some(c) = crate::legacy_syntax::non_ascii_constant_start(&cur[t.start..]) else { continue };
             let l = match stand_ins.iter().find(|&&(k, _)| k == c) {
                 Some(&(_, l)) => l,

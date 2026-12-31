@@ -12,6 +12,8 @@ backslash_cr_lf.rb:1:1: C: Layout/EndOfLine: Carriage return character detected.
 backslash_cr_lf.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 backslash_cr_lf.rb:1:9: C: [Correctable] Style/RedundantLineContinuation: Redundant line continuation.
 backslash_cr_lf.rb:2:3: C: [Correctable] Layout/MultilineOperationIndentation: Align the operands of an expression in an assignment spanning multiple lines.
+endless_break.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_break.rb:1:19: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_call_do.rb:1:7: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_call_parens_do.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_call_parens_do.rb:3:4: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
@@ -21,6 +23,8 @@ endless_command_braces.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Rub
 endless_command_braces.rb:1:24: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_do.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_do.rb:3:4: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_command_do_chain.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_command_do_chain.rb:3:8: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_do_receiver.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_do_receiver.rb:3:4: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_nested_do.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
@@ -28,14 +32,22 @@ endless_command_nested_do.rb:1:23: F: Lint/Syntax: unexpected token kDO_BLOCK (U
 endless_command_nested_do.rb:3:4: F: Lint/Syntax: unexpected token tRPAREN (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_rescue.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_command_rescue.rb:1:27: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_next.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_next.rb:1:18: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_operator.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_operator.rb:1:17: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_rescue_command.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_rescue_command.rb:1:27: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_return.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_return.rb:1:20: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_return_command_do.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_return_command_do.rb:3:4: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_self_yield.rb:1:15: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_self_yield.rb:1:24: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_setter.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_setter.rb:1:22: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_setter_command.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_setter_command.rb:1:27: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_super.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_super.rb:1:19: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_super_do.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
@@ -77,3 +89,8 @@ keyword_capital_required.rb:2:3: C: Naming/AsciiIdentifiers: Use only ascii symb
 keyword_capital_required.rb:2:3: C: Naming/VariableName: Use snake_case for variable names.
 keyword_capital_required.rb:2:7: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
 keyword_capital_required.rb:2:7: C: Naming/VariableName: Use snake_case for variable names.
+keyword_lowercase_def.rb:1:13: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+keyword_lowercase_def.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+keyword_lowercase_def.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+keyword_lowercase_def.rb:2:4: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+keyword_lowercase_def.rb:2:7: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
