@@ -1,0 +1,26 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 239 <==
+Zip::File.open(path) { |zf| zf.entries }
+::Zip::File.open(path)
+Zip::File.foreach(path) { |entry| entry.name }
+Zip::File.new(path)
+Zip::File.open_buffer(io)
+Zip::InputStream.open(path) { |io| io.get_next_entry }
+::Zip::InputStream.new(io)
+
+==> 001/001.rb 260 <==
+Compression::SafeZipReader.open(path, max_entries: 100) { |reader| reader.entries }
+Zip::File.count_entries(path)
+Zip::File.open(output_path, create: true) { |zf| zf.add("a.txt", src) }
+::Zip::File.open(output_path, create: true) { |zf| zf.add("a.txt", src) }
+

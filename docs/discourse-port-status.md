@@ -1,7 +1,7 @@
 # rubocop-discourse port status
 
 rubocop-discourse 4.6.0 (https://github.com/discourse/rubocop-discourse, tag v4.6.0) runs as a native
-plugin: 8 of 31 cops are ported. Cops not ported go to the RuboCop fallback like any unimplemented cop
+plugin: 16 of 31 cops are ported. Cops not ported go to the RuboCop fallback like any unimplemented cop
 (`src/cli/fallback.rs`). The wiring follows rubocop-graphql's: vendored
 `config/plugins/rubocop-discourse.yml` and its MIT license, `NATIVE_PLUGINS`, registry.tsv,
 cop_docs.txt, `config/all-cops-discourse.yml`, `config/plugin-discourse.yml`, a `discourse` iteration
@@ -76,7 +76,7 @@ As for rubocop-graphql, before this merges the CI host needs:
 | Batch | Cops | Status |
 |---|---:|---|
 | D1 | 8 | ported |
-| D2 | 8 | not ported |
+| D2 | 8 | ported |
 | D3 | 7 | not ported |
 | D4 | 8 | not ported |
 
@@ -92,14 +92,14 @@ As for rubocop-graphql, before this merges the CI host needs:
 | Discourse/NoTimeNewWithoutArgs | D1 | no | 0 | ported |
 | Discourse/NoURIEscapeEncode | D1 | no | 0 | ported |
 | Discourse/NoUnsandboxedPdfReader | D1 | no | 1 | ported |
-| Discourse/NoAddReferenceOrAliasesActiveRecordMigration | D2 | no | 1 | not ported (fallback) |
-| Discourse/NoJsonParseResponse | D2 | no | 0 | not ported (fallback) |
-| Discourse/Plugins/NamespaceConstants | D2 | no | 1 | not ported (fallback) |
-| Discourse/Plugins/NamespaceMethods | D2 | no | 1 | not ported (fallback) |
-| Discourse/Plugins/NoMonkeyPatching | D2 | no | 1 | not ported (fallback) |
-| Discourse/Plugins/UsePluginInstanceOn | D2 | no | 1 | not ported (fallback) |
-| Discourse/Plugins/UseRequireRelative | D2 | no | 1 | not ported (fallback) |
-| Discourse/UseSafeZipReader | D2 | no | 1 | not ported (fallback) |
+| Discourse/NoAddReferenceOrAliasesActiveRecordMigration | D2 | no | 1 | ported |
+| Discourse/NoJsonParseResponse | D2 | no | 0 | ported |
+| Discourse/Plugins/NamespaceConstants | D2 | no | 1 | ported |
+| Discourse/Plugins/NamespaceMethods | D2 | no | 1 | ported |
+| Discourse/Plugins/NoMonkeyPatching | D2 | no | 1 | ported |
+| Discourse/Plugins/UsePluginInstanceOn | D2 | no | 1 | ported |
+| Discourse/Plugins/UseRequireRelative | D2 | no | 1 | ported |
+| Discourse/UseSafeZipReader | D2 | no | 1 | ported |
 | Discourse/NoDynamicGsubReplacement | D3 | no | 1 | not ported (fallback) |
 | Discourse/NoMixingMultisiteAndStandardSpecs | D3 | no | 1 | not ported (fallback) |
 | Discourse/NoNetHttpSettingsInStartBlock | D3 | no | 1 | not ported (fallback) |
