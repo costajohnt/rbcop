@@ -1,0 +1,73 @@
+==> .rubocop.yml 136 <==
+---
+plugins:
+- rubocop-minitest
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> test/000_test.rb 51 <==
+_(actual).must_respond_to(:foo, include_all: true)
+
+==> test/001_test.rb 27 <==
+_(actual).wont_equal(a: 1)
+
+==> test/002_test.rb 33 <==
+_(actual).must_equal(**expected)
+
+==> test/003_test.rb 32 <==
+_(actual).must_be_same_as(a: 1)
+
+==> test/004_test.rb 29 <==
+_(actual).must_equal({a: 1})
+
+==> test/005_test.rb 35 <==
+value(actual).must_equal('a' => 1)
+
+==> test/006_test.rb 31 <==
+_(actual).must_equal(expected)
+
+==> test/007_test.rb 32 <==
+_(actual).must_equal a: 1, b: 2
+
+==> test/008_test.rb 32 <==
+_(actual).wont_equal **expected
+
+==> test/009_test.rb 35 <==
+_(actual).must_equal(a: 1, &block)
+
+==> test/010_test.rb 28 <==
+_(actual)&.must_equal(a: 1)
+
+==> test/011_test.rb 37 <==
+_(actual).must_equal(expected, a: 1)
+
+==> test/012_test.rb 37 <==
+_(actual).must_equal(**one, **other)
+
+==> test/013_test.rb 39 <==
+_(actual).must_equal(
+  a: 1,
+  b: 2
+)
+
+==> test/014_test.rb 24 <==
+actual.must_equal(a: 1)
+
+==> test/015_test.rb 32 <==
+_(actual).wont_be_same_as(a: 1)
+
+==> test/016_test.rb 38 <==
+expect(actual).must_equal(a: 1, b: 2)
+
+==> test/017_test.rb 36 <==
+_(actual).must_equal(a: 1, **other)
+
+==> test/018_test.rb 27 <==
+_(actual).must_equal(a: 1)
+
+==> test/019_test.rb 17 <==
+must_equal(a: 1)
+

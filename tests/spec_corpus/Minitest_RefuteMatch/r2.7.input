@@ -8,27 +8,27 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 
-==> test/000_test.rb 97 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    refute(object.=~(/regexp/))
-  end
-end
-
-==> test/001_test.rb 107 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    refute(matcher.=~(object), 'message')
-  end
-end
-
-==> test/002_test.rb 143 <==
+==> test/000_test.rb 143 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute(matcher.match?(object), <<~MESSAGE
       message
     MESSAGE
     )
+  end
+end
+
+==> test/001_test.rb 97 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute(/regexp/.=~(object))
+  end
+end
+
+==> test/002_test.rb 100 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute(matcher.match?(object))
   end
 end
 
@@ -49,10 +49,10 @@ class FooTest < Minitest::Test
   end
 end
 
-==> test/005_test.rb 96 <==
+==> test/005_test.rb 107 <==
 class FooTest < Minitest::Test
   def test_do_something
-    refute(matcher.=~(object))
+    refute_operator(matcher, :=~, object)
   end
 end
 
@@ -91,73 +91,73 @@ class FooTest < Minitest::Test
   end
 end
 
-==> test/011_test.rb 108 <==
+==> test/011_test.rb 91 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute match?(a: "A")
+  end
+end
+
+==> test/012_test.rb 107 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute(matcher.=~(object), 'message')
+  end
+end
+
+==> test/013_test.rb 108 <==
 class FooTest < Minitest::Test
   def test_do_something
     assert_operator(matcher, :=~, :object)
   end
 end
 
-==> test/012_test.rb 108 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    refute_operator(matcher, :!~, :object)
-  end
-end
-
-==> test/013_test.rb 100 <==
+==> test/014_test.rb 100 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute(/regexp/.match(object))
   end
 end
 
-==> test/014_test.rb 98 <==
+==> test/015_test.rb 98 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute((matcher.=~(string)))
   end
 end
 
-==> test/015_test.rb 100 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    refute(matcher.match?(object))
-  end
-end
-
 ==> test/016_test.rb 99 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    refute_match(matcher, object)
-  end
-end
-
-==> test/017_test.rb 99 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute(matcher.match(object))
   end
 end
 
-==> test/018_test.rb 100 <==
+==> test/017_test.rb 99 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute_match(matcher, object)
+  end
+end
+
+==> test/018_test.rb 97 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute(object.=~(/regexp/))
+  end
+end
+
+==> test/019_test.rb 100 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute(object.match(/regexp/))
   end
 end
 
-==> test/019_test.rb 110 <==
+==> test/020_test.rb 110 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute(matcher.match(object), 'message')
-  end
-end
-
-==> test/020_test.rb 107 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    refute_operator(matcher, :=~, object)
   end
 end
 
@@ -168,10 +168,10 @@ class FooTest < Minitest::Test
   end
 end
 
-==> test/022_test.rb 97 <==
+==> test/022_test.rb 108 <==
 class FooTest < Minitest::Test
   def test_do_something
-    refute(/regexp/.=~(object))
+    refute_operator(matcher, :!~, :object)
   end
 end
 
@@ -185,7 +185,14 @@ class FooTest < Minitest::Test
   end
 end
 
-==> test/024_test.rb 92 <==
+==> test/024_test.rb 96 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute(matcher.=~(object))
+  end
+end
+
+==> test/025_test.rb 92 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute(matcher&.match)

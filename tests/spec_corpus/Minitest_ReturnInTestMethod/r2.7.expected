@@ -1,12 +1,14 @@
-==> offenses exit=1 200 <==
-test/000_test.rb:3:5: C: [Correctable] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+==> offenses exit=1 300 <==
 test/003_test.rb:3:5: C: [Correctable] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/008_test.rb:3:5: C: [Correctable] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/009_test.rb:6:5: C: [Correctable] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
 
-==> autocorrect exit=0 196 <==
-test/000_test.rb:3:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+==> autocorrect exit=0 294 <==
 test/003_test.rb:3:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/008_test.rb:3:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/009_test.rb:6:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
 
-==> corrected/test/000_test.rb 105 <==
+==> corrected/test/003_test.rb 105 <==
 class FooTest < Minitest::Test
   def test_foo
     skip if something?
@@ -14,11 +16,22 @@ class FooTest < Minitest::Test
   end
 end
 
-==> corrected/test/003_test.rb 105 <==
+==> corrected/test/008_test.rb 105 <==
 class FooTest < Minitest::Test
   def test_foo
     skip if something?
     assert_equal foo, bar
+  end
+end
+
+==> corrected/test/009_test.rb 141 <==
+class FooTest < Minitest::Test
+  def test_foo
+    def obj.foo
+      42
+    end
+    skip if something?
+    assert_equal 42, obj.foo
   end
 end
 

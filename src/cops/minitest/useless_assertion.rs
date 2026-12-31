@@ -47,10 +47,7 @@ impl Cop for UselessAssertion {
                 _ => false,
             },
             "assert_includes" | "refute_includes" => expected.is_some_and(empty_composite),
-            "assert_silent" => match call.block().and_then(|b| b.as_block_node()) {
-                Some(b) => b.body().is_none(),
-                None => helpers::parser_parent::parser_parent(cx.ancestors).is_none(),
-            },
+            "assert_silent" => call.block().and_then(|b| b.as_block_node()).is_some_and(|b| b.body().is_none()),
             _ => false,
         };
         if offense {
