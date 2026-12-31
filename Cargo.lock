@@ -449,7 +449,7 @@ dependencies = [
 
 [[package]]
 name = "rbcop"
-version = "0.8.1"
+version = "0.9.0"
 dependencies = [
  "fancy-regex",
  "libc",
@@ -463,7 +463,7 @@ dependencies = [
 
 [[package]]
 name = "rbcop-ruby-prism"
-version = "1.9.0"
+version = "1.9.100"
 dependencies = [
  "ruby-prism-sys",
  "serde",
@@ -472,7 +472,7 @@ dependencies = [
 
 [[package]]
 name = "rbcop-rubydex"
-version = "0.4.101"
+version = "0.4.102"
 dependencies = [
  "bitflags",
  "bytecount",

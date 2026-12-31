@@ -12,7 +12,7 @@
 [package]
 edition = "2021"
 name = "rbcop-ruby-prism"
-version = "1.9.0"
+version = "1.9.100"
 authors = [
     "Steve Loveless <steve.loveless@gmail.com>",
     "Ian Ker-Seymer <hello@ianks.com>",

@@ -5,8 +5,9 @@
  [package]
  edition = "2021"
 -name = "ruby-prism"
+-version = "1.9.0"
 +name = "rbcop-ruby-prism"
- version = "1.9.0"
++version = "1.9.100"
  authors = [
      "Steve Loveless <steve.loveless@gmail.com>",
 @@ -31,7 +31,7 @@
