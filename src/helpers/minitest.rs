@@ -542,6 +542,14 @@ pub fn test_case(node: &Node, ancestors: &[Node]) -> bool {
     ok && nearest_class(ancestors).is_some_and(|c| test_class(&c))
 }
 
+/// MinitestCopRule#single_positional_argument?: neither a splat, a block pass nor bare keywords.
+fn single_positional_argument(args: &[Node]) -> bool {
+    matches!(args, [a] if !matches!(
+        a,
+        Node::SplatNode { .. } | Node::BlockArgumentNode { .. } | Node::KeywordHashNode { .. }
+    ))
+}
+
 /// MinitestCopRule#define_rule's on_send (`targets` empty: AssertEmpty/RefuteEmpty's own on_send,
 /// whose inner call takes no arguments and is `empty?`).
 pub fn cop_rule(cx: &mut Cx, node: &Node, assertion: &str, targets: &[&str], preferred: &str, inverse: bool) {
@@ -581,7 +589,7 @@ pub fn cop_rule(cx: &mut Cx, node: &Node, assertion: &str, targets: &[&str], pre
         if name != "empty?" || !inner_args.is_empty() {
             return;
         }
-    } else if inner_args.is_empty() || !targets.contains(&name) {
+    } else if !targets.contains(&name) || !single_positional_argument(&inner_args) {
         return;
     }
     let mut new_args: Vec<&str> = vec![receiver_source(&inner)];

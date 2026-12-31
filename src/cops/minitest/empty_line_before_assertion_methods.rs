@@ -87,7 +87,7 @@ impl Cop for EmptyLineBeforeAssertionMethods {
 }
 
 enum Sibling<'pr> {
-    /// Not a node (a method name), an `args` node, or the assertion's parent is a conditional.
+    /// Not a node (a method name), an `args` node, or the assertion's parent is a conditional or a call.
     Accept,
     Node(Node<'pr>),
 }
@@ -141,9 +141,19 @@ fn left_sibling<'pr>(anc: &[Node<'pr>], node: &Node<'pr>) -> Option<Sibling<'pr>
         Node::ArgumentsNode { .. } => {
             let args: Vec<Node> = parent.as_arguments_node().unwrap().arguments().iter().collect();
             let i = args.iter().position(|a| range(a) == me)?;
+            // node.parent.call_type?: also the subscript of an index write, a send of its own.
+            if matches!(
+                anc.get(anc.len().checked_sub(2)?)?,
+                Node::CallNode { .. }
+                    | Node::IndexOperatorWriteNode { .. }
+                    | Node::IndexOrWriteNode { .. }
+                    | Node::IndexAndWriteNode { .. }
+                    | Node::IndexTargetNode { .. }
+            ) {
+                return Some(Sibling::Accept);
+            }
             if i == 0 {
-                // A call's method name (a symbol child) precedes its first argument.
-                return anc.get(anc.len().checked_sub(2)?)?.as_call_node().map(|_| Sibling::Accept);
+                return None;
             }
             Some(Sibling::Node(args.into_iter().nth(i - 1).unwrap()))
         }

@@ -825,6 +825,7 @@ Minitest/AssertTruthy	1
 Minitest/DuplicateTestRun	0
 Minitest/EmptyLineBeforeAssertionMethods	1
 Minitest/Focus	1
+Minitest/ImplicitExpectationHash	1
 Minitest/NonExecutableTestMethod	0
 Minitest/RedundantMessageArgument	1
 Minitest/ReturnInTestMethod	1
