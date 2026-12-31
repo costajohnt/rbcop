@@ -2137,6 +2137,22 @@ fn lsp_runs_the_projects_own_cops() {
     assert_eq!(ours_text.lines().count(), theirs.lines().count(), "{ours_text}\n{theirs}");
 }
 
+/// rbcop's `--mcp` answers are RuboCop's, after the first (`initialize`, which names the server).
+/// RuboCop's server needs the mcp gem: without it nothing is compared, which RBCOP_REQUIRE_RUBOCOP
+/// allows only on Windows, whose CI job does not install the gem.
+fn same_answers(ours: &[&str], rubocop: &Output) {
+    let theirs = text(&rubocop.stdout);
+    if theirs.is_empty() {
+        assert!(cfg!(windows) || std::env::var_os("RBCOP_REQUIRE_RUBOCOP").is_none(), "rubocop --mcp: {rubocop:?}");
+        eprintln!("skipped: rubocop --mcp does not run (no mcp gem)");
+        return;
+    }
+    assert_eq!(ours.len(), theirs.lines().count(), "{ours:?}\n{theirs}");
+    for (i, (o, t)) in ours.iter().zip(theirs.lines()).enumerate().skip(1) {
+        assert_eq!(*o, t, "answer {i}");
+    }
+}
+
 /// `--mcp` under RBCOP_FALLBACK=1: the tools report and correct what the project's own cops find.
 #[test]
 fn mcp_runs_the_projects_own_cops() {
@@ -2165,15 +2181,8 @@ fn mcp_runs_the_projects_own_cops() {
     assert!(lines[5].contains("bar(1)") && lines[6].contains("bar(1)"), "{ours_text}");
     let fixed = "# frozen_string_literal: true\n\nbar(3)\n";
     assert_eq!(text(&fs::read(dir.join("b.rb")).unwrap()), fixed);
-    // RuboCop's server needs the mcp gem, which the Windows CI job does not install.
     fs::write(dir.join("b.rb"), "# frozen_string_literal: true\n\nfoo(3)\n").unwrap();
-    let theirs = text(&serve(&dir, "rubocop", "--mcp", &[], &input).stdout);
-    if theirs.is_empty() {
-        return;
-    }
-    for (i, (o, t)) in lines.iter().zip(theirs.lines()).enumerate().skip(1) {
-        assert_eq!(*o, t, "answer {i}");
-    }
+    same_answers(&lines, &serve(&dir, "rubocop", "--mcp", &[], &input));
 }
 
 /// Opening a project runs none of its Ruby: no server starts RuboCop unless RBCOP_FALLBACK=1. One
@@ -2259,15 +2268,13 @@ fn servers_survive_a_failing_project_cop() {
     ]);
     let ours = text(&serve(&dir, RBCOP, "--mcp", FALLBACK, &input).stdout);
     assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), format!("{head}foo(1)\n"));
-    let theirs = text(&serve(&dir, "rubocop", "--mcp", &[], &input).stdout);
+    let theirs = serve(&dir, "rubocop", "--mcp", &[], &input);
     let lines: Vec<&str> = ours.lines().collect();
     assert_eq!(lines.len(), 4, "{ours}");
     assert!(lines[1].contains("Custom/NoFoo") && lines[1].contains("SpaceInsideParens"), "{}", lines[1]);
     assert!(lines[2].contains("Infinite loop detected"), "{}", lines[2]);
     assert!(lines[3].contains("\"isError\":true"), "{}", lines[3]);
-    for (o, t) in lines.iter().zip(theirs.lines()).skip(1) {
-        assert_eq!(*o, t);
-    }
+    same_answers(&lines, &theirs);
 }
 
 /// Under `--mcp` a client may write Ruby files (it may be a model following text from the code it
