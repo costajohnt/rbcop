@@ -82,13 +82,15 @@ pub fn diagnostics(
 /// the statement there too, so a dot after one keeps its error. Parse the copy with
 /// `parse_with_version_and_tokens_restoring` so no slice of the AST reads a `#` (#169).
 pub fn continue_over_blank_lines(text: &str, dots: &[usize]) -> Option<(Vec<u8>, Vec<usize>)> {
+    // The gem's `c_space`.
+    const SPACE: [char; 5] = [' ', '\t', '\r', '\x0c', '\x0b'];
     let mut fake = Vec::new();
     for &dot in dots {
         if !text[dot..].starts_with('.') && !text[dot..].starts_with("&.") {
             continue;
         }
         // Walk back over the indentation only: an rfind per dot is quadratic on one long line (#316).
-        let mut line_start = text[..dot].trim_end_matches([' ', '\t']).len();
+        let mut line_start = text[..dot].trim_end_matches(SPACE).len();
         if line_start > 0 && text.as_bytes()[line_start - 1] != b'\n' {
             continue;
         }
@@ -100,7 +102,7 @@ pub fn continue_over_blank_lines(text: &str, dots: &[usize]) -> Option<(Vec<u8>,
                 blank.clear();
                 break;
             }
-            let rest = line.trim_start_matches([' ', '\t']);
+            let rest = line.trim_start_matches(SPACE);
             if rest.is_empty() {
                 blank.push(prev);
             } else if !rest.starts_with('#') {
