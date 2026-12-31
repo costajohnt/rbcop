@@ -1,0 +1,69 @@
+backslash_cr_cr_lf.rb:1:11: F: Lint/Syntax: unexpected token tNL (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+backslash_cr_cr_lf.rb:1:9: F: Lint/Syntax: bare backslash only allowed before newline (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+backslash_cr_cr_lf_args.rb:1:10: F: Lint/Syntax: unexpected token tNL (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+backslash_cr_cr_lf_args.rb:1:8: F: Lint/Syntax: bare backslash only allowed before newline (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+backslash_cr_cr_lf_comment.rb:1:1: C: Layout/EndOfLine: Carriage return character detected.
+backslash_cr_cr_lf_comment.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+backslash_cr_cr_lf_string.rb:1:1: C: Layout/EndOfLine: Carriage return character detected.
+backslash_cr_cr_lf_string.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+backslash_cr_cr_lf_string.rb:1:9: C: [Correctable] Style/RedundantStringEscape: Redundant escape of  inside string literal.
+backslash_cr_cr_lf_strings.rb:1:9: F: Lint/Syntax: bare backslash only allowed before newline (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+backslash_cr_lf.rb:1:1: C: Layout/EndOfLine: Carriage return character detected.
+backslash_cr_lf.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+backslash_cr_lf.rb:1:9: C: [Correctable] Style/RedundantLineContinuation: Redundant line continuation.
+backslash_cr_lf.rb:2:3: C: [Correctable] Layout/MultilineOperationIndentation: Align the operands of an expression in an assignment spanning multiple lines.
+endless_call_do.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions with multiple lines.
+endless_call_do.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+endless_call_parens_do.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions with multiple lines.
+endless_call_parens_do.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+endless_call_parens_do.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+endless_command.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_command_braces.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_command_do.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_command_do_receiver.rb:1:21: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_command_nested_do.rb:1:23: F: Lint/Syntax: unexpected token kDO_BLOCK (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_command_rescue.rb:1:17: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_operator.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+endless_operator.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+endless_return.rb:1:19: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_self_yield.rb:1:23: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_setter.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+endless_setter.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+endless_super.rb:1:18: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_super_do.rb:1:18: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_yield.rb:1:18: F: Lint/Syntax: unexpected token tIDENTIFIER (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+endless_yield_parens.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+endless_yield_parens.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+keyword_capital_ascii.rb:1:7: F: Lint/Syntax: formal argument cannot be a constant (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+keyword_capital_block.rb:1:11: C: Naming/BlockParameterName: Only use lowercase characters for block parameter.
+keyword_capital_block.rb:1:11: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_block.rb:1:19: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+keyword_capital_block.rb:1:19: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_block.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+keyword_capital_call.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+keyword_capital_def.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+keyword_capital_def.rb:1:7: C: Naming/MethodParameterName: Only use lowercase characters for method parameter.
+keyword_capital_def.rb:1:7: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_def.rb:2:3: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+keyword_capital_def.rb:2:3: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_lambda.rb:1:12: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+keyword_capital_lambda.rb:1:12: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_lambda.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+keyword_capital_lambda.rb:1:4: C: Naming/BlockParameterName: Only use lowercase characters for block parameter.
+keyword_capital_lambda.rb:1:4: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_no_parens.rb:1:11: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+keyword_capital_no_parens.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+keyword_capital_no_parens.rb:1:7: C: Naming/MethodParameterName: Only use lowercase characters for method parameter.
+keyword_capital_no_parens.rb:1:7: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_no_parens.rb:1:7: C: [Correctable] Style/MethodDefParentheses: Use def with parentheses when there are parameters.
+keyword_capital_no_parens.rb:2:4: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+keyword_capital_no_parens.rb:2:4: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_required.rb:1:11: C: Naming/MethodParameterName: Only use lowercase characters for method parameter.
+keyword_capital_required.rb:1:11: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_required.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+keyword_capital_required.rb:1:7: C: Naming/MethodParameterName: Only use lowercase characters for method parameter.
+keyword_capital_required.rb:1:7: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_required.rb:2:3: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+keyword_capital_required.rb:2:3: C: Naming/VariableName: Use snake_case for variable names.
+keyword_capital_required.rb:2:7: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+keyword_capital_required.rb:2:7: C: Naming/VariableName: Use snake_case for variable names.
