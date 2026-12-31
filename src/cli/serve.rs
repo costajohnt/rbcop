@@ -136,11 +136,16 @@ impl Runtime {
         }
     }
 
-    /// Starts the RuboCop child, if there is one to run and it has not been started.
+    /// Starts the RuboCop child, if there is one to run and it has not been started. Never after a
+    /// client had `--mcp` write a file: the project's configuration could load it as Ruby code.
     pub fn start_rubocop(&mut self) {
         if let Fallback::Idle = self.rubocop {
             self.rubocop = match fallback::rubocop() {
                 None => Fallback::Off,
+                Some(program) if !self.written.is_empty() => self.fallback_failed(format!(
+                    "rbcop: RBCOP_FALLBACK: {program} ended and is not started again: it could load the code this \
+                     server wrote for its client; restart the server to run it"
+                )),
                 Some(program) => match fallback::Server::start(&program, &self.opts, &self.cwd) {
                     Ok(server) => Fallback::Running(Box::new(server)),
                     Err(e) => self.fallback_failed(e),
@@ -175,8 +180,8 @@ impl Runtime {
                     let answered = server.answered;
                     self.rubocop = self.fallback_failed(e.clone());
                     // One that worked is started again for the next request (`--mcp` never resets the
-                    // index), unless that would load code a client had `--mcp` write.
-                    if answered && self.written.is_empty() {
+                    // index), if `start_rubocop` still may.
+                    if answered {
                         self.rubocop = Fallback::Idle;
                     }
                     if !self.raise_cop_error {
