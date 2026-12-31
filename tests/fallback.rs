@@ -842,6 +842,43 @@ fn fallback_autocorrect_matches_rubocop() {
     let _ = fs::remove_dir_all(&theirs);
 }
 
+/// Deliberate difference: the RuboCop child does not correct a file that resolves outside the
+/// project either; it is reported as without -a/-A. RuboCop writes through the symlink.
+#[cfg(unix)] // symlinks
+#[test]
+fn fallback_autocorrect_stays_inside_the_project() {
+    if !have_rubocop() {
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
+        return;
+    }
+    const OUTSIDE: &str = "# frozen_string_literal: true\n\nfoo(9)\n";
+    for args in [&["-A", "-f", "e"][..], &["-A", "-F", "--fail-level", "F", "-f", "e"]] {
+        let dir = project("symlink");
+        let away = dir.with_extension("away");
+        let _ = fs::remove_dir_all(&away);
+        fs::create_dir_all(&away).unwrap();
+        fs::write(away.join("file.rb"), OUTSIDE).unwrap();
+        fs::write(away.join("in_dir.rb"), OUTSIDE).unwrap();
+        std::os::unix::fs::symlink(away.join("file.rb"), dir.join("link.rb")).unwrap();
+        std::os::unix::fs::symlink(&away, dir.join("linked")).unwrap();
+        let out = rbcop(&dir, true, args);
+        let (stdout, stderr) = (text(&out.stdout), text(&out.stderr));
+        for f in ["file.rb", "in_dir.rb"] {
+            assert_eq!(fs::read_to_string(away.join(f)).unwrap(), OUTSIDE, "{args:?} {f}: {stdout}{stderr}");
+        }
+        assert!(fs::read_to_string(dir.join("b.rb")).unwrap().contains("bar(3)"), "{args:?}: {stdout}{stderr}");
+        for f in ["link.rb", "linked/in_dir.rb"] {
+            assert!(stdout.contains(&format!("{f}:3:1: C: [Correctable] Custom/NoFoo")), "{args:?}: {stdout}{stderr}");
+            assert!(stderr.contains(&format!("rbcop: not autocorrecting {f}: it resolves to ")), "{args:?}: {stderr}");
+        }
+        // A file named on the command line may be written, wherever it is.
+        let out = rbcop(&dir, true, &["-A", "link.rb"]);
+        let now = fs::read_to_string(away.join("file.rb")).unwrap();
+        assert!(now.contains("bar(9)"), "{now}{}{}", text(&out.stdout), text(&out.stderr));
+        let _ = fs::remove_dir_all(&away);
+    }
+}
+
 const MISSING: &str = "rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, put rubocop \
                        on PATH, or set RBCOP_RUBOCOP\n";
 

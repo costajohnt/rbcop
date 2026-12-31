@@ -2116,6 +2116,8 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     // The child's copy (fallback_per_file keeps it for the whole loop).
     let stdin_given = stdin_text.clone();
     let usable = config_error.is_none() && team_error.is_none();
+    let write_roots = rbcop::autocorrect::write_roots(&cwd, &cli.paths);
+    rbcop::autocorrect::allow_modes_in(&write_roots);
     // Looked up only when needed: a project that needs nothing never starts Ruby.
     let program = if usable && (unrunnable || !copless.is_empty()) { fallback::rubocop() } else { None };
     let what = fallback::what(&skipped, store.requires_ruby_code(), &copless);
@@ -2141,6 +2143,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                 stdin: stdin_given.as_deref(),
                 // CLI#validate_options_vs_config refuses -P with `AllCops: UseCache: false`.
                 parallel: cli.parallel != Some(false) && pwd_config.all_cops().truthy("UseCache"),
+                roots: &write_roots,
             };
             // (One file with --stdin: the whole run is that file's.)
             if cli.fail_fast && cli.autocorrect.is_some() && stdin_text.is_none() {
@@ -2225,8 +2228,6 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     let stdin_text = &stdin_text;
     // --stdin with -a/-A: the corrected source, printed after the report.
     let mut stdin_corrected: Option<String> = None;
-    let write_roots = rbcop::autocorrect::write_roots(&cwd, &cli.paths);
-    rbcop::autocorrect::allow_modes_in(&write_roots);
     // One file: (report, corrected source to write back, infinite-loop error), or a read error.
     // -a/-A: read, correct until stable; offenses from every iteration come back (fixed ones marked
     // corrected). The file is written in the reporting loop below, in file order, as RuboCop does.
@@ -2478,6 +2479,14 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                         }
                         _ => None,
                     }
+                }
+                // Nothing of rbcop's to correct, but the RuboCop child may have been held back.
+                _ if cli.autocorrect.is_some()
+                    && stdin_text.is_none()
+                    && fallback_offenses.get(path).is_some_and(|found| found.iter().any(|o| o.correctable)) =>
+                {
+                    fallback::resolves_outside(path, &write_roots)
+                        .map(|real| format!("it resolves to {}, outside the project", rbcop::config::ruby_path(&real)))
                 }
                 _ => None,
             };

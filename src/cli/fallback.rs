@@ -293,6 +293,8 @@ pub struct Child<'a> {
     pub stdin: Option<&'a [u8]>,
     /// RuboCop's worker processes may inspect the files: not under --no-parallel (#831).
     pub parallel: bool,
+    /// Where corrections may be written (autocorrect::write_roots).
+    pub roots: &'a [PathBuf],
 }
 
 /// Runs RuboCop (`c.program`) on `files` with every cop rbcop implements excluded (the child
@@ -300,7 +302,36 @@ pub struct Child<'a> {
 /// what it reports (`Found`). With `implemented` empty RuboCop runs every cop,
 /// Lint/Syntax included: the files rbcop leaves wholly to it (Store::copless_plugin_file). Under -a/-A RuboCop corrects (and writes) first, so
 /// rbcop then inspects the result; its offenses refer to the source before correction.
+///
+/// Deliberate difference: RuboCop would write a file that resolves outside the project (`c.roots`)
+/// through its symlink, so those files go to a child without -a/-A.
 pub fn run(
+    files: &[PathBuf],
+    cwd: &Path,
+    implemented: &[&str],
+    c: Child,
+    cached: Option<Cached>,
+) -> Result<Found, String> {
+    if c.autocorrect.is_none() || c.stdin.is_some() {
+        return run_child(files, cwd, implemented, c, cached);
+    }
+    let (outside, inside): (Vec<PathBuf>, Vec<PathBuf>) =
+        files.iter().cloned().partition(|p| resolves_outside(p, c.roots).is_some());
+    let mut found = run_child(&inside, cwd, implemented, c, cached)?;
+    let rest = run_child(&outside, cwd, implemented, Child { autocorrect: None, ..c }, None)?;
+    found.offenses.extend(rest.offenses);
+    found.uncached.extend(rest.uncached);
+    found.external_dependency |= rest.external_dependency;
+    Ok(found)
+}
+
+/// Where `path` really is, when that is outside every one of `roots`.
+pub fn resolves_outside(path: &Path, roots: &[PathBuf]) -> Option<PathBuf> {
+    std::fs::canonicalize(path).ok().filter(|real| rbcop::autocorrect::outside_roots(real, roots))
+}
+
+/// One RuboCop process for `run`.
+fn run_child(
     files: &[PathBuf],
     cwd: &Path,
     implemented: &[&str],
