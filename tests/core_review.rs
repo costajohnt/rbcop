@@ -2634,6 +2634,49 @@ fn autocorrect_changes_no_mode_outside_project() {
     let _ = fs::remove_dir_all(&outside);
 }
 
+/// Lint/ScriptPermission looks at no file for a source from stdin, however the option is written, and
+/// `--diff` changes no mode (a deliberate difference: RuboCop's does).
+#[cfg(unix)] // Unix modes
+#[test]
+fn stdin_and_diff_make_nothing_executable() {
+    let dir = scratch("mode-stdin");
+    let file = dir.join("a.rb");
+    let source = "#!/usr/bin/env ruby\n";
+    fs::write(&file, source).unwrap();
+    fs::set_permissions(&file, fs::Permissions::from_mode(0o644)).unwrap();
+    for args in [&["-A", "-sa.rb"][..], &["-A", "--stdi", "a.rb"], &["-A", "--stdin=a.rb"], &["-A", "--diff"]] {
+        let mut child = common::command(env!("CARGO_BIN_EXE_rbcop"))
+            .args(["--only", "Lint/ScriptPermission", "--cache", "false"])
+            .args(args)
+            .current_dir(&dir)
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        // --diff reads no stdin and may be gone already.
+        let _ = std::io::Write::write_all(&mut child.stdin.take().unwrap(), source.as_bytes());
+        let out = child.wait_with_output().unwrap();
+        assert_eq!(fs::metadata(&file).unwrap().permissions().mode() & 0o777, 0o644, "{args:?}");
+        let reported = text(&out.stdout).contains("doesn't have execute permission");
+        assert!(!reported || args.contains(&"--diff"), "{args:?}: {}", text(&out.stdout));
+    }
+    let _ = fs::remove_dir_all(&dir);
+}
+
+/// A required Ruby file nested deeper than rbcop inspects is not searched for cops.
+#[test]
+fn a_deeply_nested_required_file_does_not_overflow_the_stack() {
+    let dir = scratch("deep-require");
+    // `default_configuration =`: read a second time, for the defaults it injects.
+    let chain = ".a".repeat(300_000);
+    fs::write(dir.join("deep.rb"), format!("default_configuration = 1\nx{chain}\n")).unwrap();
+    fs::write(dir.join(".rubocop.yml"), "require: ./deep.rb\nAllCops:\n  NewCops: disable\n").unwrap();
+    fs::write(dir.join("a.rb"), "binding.pry\n").unwrap();
+    let out = rbcop(&dir, &["--only", "Lint/Debugger", "-f", "emacs", "a.rb"]);
+    assert_eq!(out.status.code(), Some(1), "{}", text(&out.stderr));
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// `-v` and `-V` print RuboCop's versions, so rbcop's own needs an option; a broken config does not stop it.
 #[test]
 fn rbcop_version_names_the_build() {

@@ -5,21 +5,15 @@ pub const NAME: &str = "Lint/ScriptPermission";
 pub static COP: ScriptPermission = ScriptPermission;
 pub struct ScriptPermission;
 
-/// `@options.key?(:stdin)`: the cop is skipped for `-s/--stdin` (and `--lsp` and `--mcp`, whose runs are stdin runs).
-/// ponytail: read from argv because Cx does not carry CLI options; misses a combined `-sX` flag.
-fn stdin_mode() -> bool {
-    std::env::args().any(|a| a == "-s" || a == "--stdin" || a.starts_with("--stdin="))
-}
-
 impl Cop for ScriptPermission {
     fn correctable(&self) -> bool {
         true
     }
 
     fn on_file(&self, cx: &mut Cx) {
-        let stdin = || !cx.config.embedded() && stdin_mode();
         // `return if Platform.windows?`: no execute bit to check there.
-        if cfg!(windows) || !cx.src.text.starts_with("#!") || stdin() || crate::helpers::lsp::STDIN_RUNS.load(Relaxed) {
+        // `@options.key?(:stdin)`: nor for a source that was not read from the file.
+        if cfg!(windows) || !cx.src.text.starts_with("#!") || crate::helpers::lsp::STDIN_RUNS.load(Relaxed) {
             return;
         }
         #[cfg(unix)]
