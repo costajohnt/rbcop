@@ -4,7 +4,28 @@ pub const NAME: &str = "RSpec/DescribeClass";
 pub static COP: DescribeClass = DescribeClass;
 pub struct DescribeClass;
 
-static STRING_CONSTANT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^(?:(?:::)?[A-Z][A-Za-z0-9_]*)+$").unwrap());
+static CONSTANT_PART: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^[A-Z][A-Za-z0-9_]*$").unwrap());
+
+/// string_constant?: every `::`-separated part of the value is a constant name (a leading `::` allowed).
+fn string_constant(value: &str) -> bool {
+    if value.is_empty() {
+        return false;
+    }
+    // String#split drops trailing empty parts
+    let mut parts: Vec<&str> = value.split("::").collect();
+    while parts.last().is_some_and(|p| p.is_empty()) {
+        parts.pop();
+    }
+    // `parts.shift if parts.first.empty?`: only colons leave no part at all
+    match parts.first() {
+        None => panic!("undefined method 'empty?' for nil"),
+        Some(&"") => {
+            parts.remove(0);
+        }
+        _ => {}
+    }
+    parts.iter().all(|p| CONSTANT_PART.is_match(p))
+}
 
 impl Cop for DescribeClass {
     fn kinds(&self) -> &'static [usize] {
@@ -36,7 +57,7 @@ impl Cop for DescribeClass {
             let Some(first) = args.first() else { return };
             let is_const = matches!(kind::of(first), kind::CONSTANT_READ_NODE | kind::CONSTANT_PATH_NODE);
             let string_constant = helpers::rspec::is_str(first)
-                && STRING_CONSTANT.is_match(&String::from_utf8_lossy(first.as_string_node().unwrap().unescaped()));
+                && string_constant(&String::from_utf8_lossy(first.as_string_node().unwrap().unescaped()));
             if !is_const && !string_constant {
                 let (s, e) = helpers::rspec::node_range(first);
                 cx.add(s, e, "The first argument to describe should be the class or module being tested.");

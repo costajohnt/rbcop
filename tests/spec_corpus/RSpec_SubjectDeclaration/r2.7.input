@@ -21,77 +21,109 @@ let(:subject) { 'some subject' }
 let(:subject, &block)
 
 ==> 004/004_spec.rb 37 <==
+let :subject do
+  'some subject'
+end
+
+==> 005/005_spec.rb 21 <==
+let :subject, &block
+
+==> 006/006_spec.rb 37 <==
 subject(:subject) { 'some subject' }
 
-==> 005/005_spec.rb 38 <==
+==> 007/007_spec.rb 38 <==
 subject!(:subject) { 'some subject' }
 
-==> 006/006_spec.rb 35 <==
+==> 008/008_spec.rb 35 <==
 let!("subject") { 'some subject' }
 
-==> 007/007_spec.rb 24 <==
+==> 009/009_spec.rb 24 <==
 let!("subject", &block)
 
-==> 008/008_spec.rb 34 <==
+==> 010/010_spec.rb 34 <==
 let("subject") { 'some subject' }
 
-==> 009/009_spec.rb 23 <==
+==> 011/011_spec.rb 23 <==
 let("subject", &block)
 
-==> 010/010_spec.rb 38 <==
+==> 012/012_spec.rb 38 <==
+let "subject" do
+  'some subject'
+end
+
+==> 013/013_spec.rb 22 <==
+let "subject", &block
+
+==> 014/014_spec.rb 38 <==
 subject("subject") { 'some subject' }
 
-==> 011/011_spec.rb 39 <==
+==> 015/015_spec.rb 39 <==
 subject!("subject") { 'some subject' }
 
-==> 012/012_spec.rb 35 <==
+==> 016/016_spec.rb 35 <==
 let!(:subject!) { 'some subject' }
 
-==> 013/013_spec.rb 24 <==
+==> 017/017_spec.rb 24 <==
 let!(:subject!, &block)
 
-==> 014/014_spec.rb 34 <==
+==> 018/018_spec.rb 34 <==
 let(:subject!) { 'some subject' }
 
-==> 015/015_spec.rb 23 <==
+==> 019/019_spec.rb 23 <==
 let(:subject!, &block)
 
-==> 016/016_spec.rb 38 <==
+==> 020/020_spec.rb 38 <==
+let :subject! do
+  'some subject'
+end
+
+==> 021/021_spec.rb 22 <==
+let :subject!, &block
+
+==> 022/022_spec.rb 38 <==
 subject(:subject!) { 'some subject' }
 
-==> 017/017_spec.rb 39 <==
+==> 023/023_spec.rb 39 <==
 subject!(:subject!) { 'some subject' }
 
-==> 018/018_spec.rb 36 <==
+==> 024/024_spec.rb 36 <==
 let!("subject!") { 'some subject' }
 
-==> 019/019_spec.rb 25 <==
+==> 025/025_spec.rb 25 <==
 let!("subject!", &block)
 
-==> 020/020_spec.rb 35 <==
+==> 026/026_spec.rb 35 <==
 let("subject!") { 'some subject' }
 
-==> 021/021_spec.rb 24 <==
+==> 027/027_spec.rb 24 <==
 let("subject!", &block)
 
-==> 022/022_spec.rb 39 <==
+==> 028/028_spec.rb 39 <==
+let "subject!" do
+  'some subject'
+end
+
+==> 029/029_spec.rb 23 <==
+let "subject!", &block
+
+==> 030/030_spec.rb 39 <==
 subject("subject!") { 'some subject' }
 
-==> 023/023_spec.rb 40 <==
+==> 031/031_spec.rb 40 <==
 subject!("subject!") { 'some subject' }
 
-==> 024/024_spec.rb 24 <==
+==> 032/032_spec.rb 24 <==
 subject(:foo) { 'bar' }
 
-==> 025/025_spec.rb 25 <==
+==> 033/033_spec.rb 25 <==
 subject!(:foo) { 'bar' }
 
-==> 026/026_spec.rb 27 <==
+==> 034/034_spec.rb 27 <==
 subject { 'some subject' }
 
-==> 027/027_spec.rb 20 <==
+==> 035/035_spec.rb 20 <==
 let(:foo) { 'bar' }
 
-==> 028/028_spec.rb 21 <==
+==> 036/036_spec.rb 21 <==
 let!(:foo) { 'bar' }
 

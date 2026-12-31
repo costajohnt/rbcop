@@ -1,1 +1,1 @@
-it "fooes" do x end
+it "should foo \ " do x end

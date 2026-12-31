@@ -60,3 +60,23 @@ it do
     .by(0)
 end
 
+==> 004/004_spec.rb 165 <==
+it do
+  expect { foo }.to change(Foo, :bar).by(0) & change(Foo, :baz).by(0)
+  expect { foo }
+    .to change { Foo.bar }.by(0) |
+        change { Foo.baz }.by(0)
+end
+
+==> 005/005_spec.rb 174 <==
+it do
+  expect { foo }
+    .to change {
+      Foo.bar
+    }.by(0)
+    .and change { Foo.baz }
+  expect { foo }
+    .to change(Foo, :bar)
+    .by(0).and change(Foo, :baz)
+end
+

@@ -1,0 +1,356 @@
+be_spec.rb:3:20: C: RSpec/Be: Don't use `be` without an argument.
+be_spec.rb:4:27: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:5:27: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:6:20: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:7:20: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:9:38: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:10:20: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:10:34: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:11:36: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:12:40: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:13:28: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:14:28: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:17:20: C: RSpec/Be: Don't use `be` without an argument.
+be_spec.rb:18:20: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:22:28: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+be_spec.rb:26:20: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+change_by_zero_spec.rb:3:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:4:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:5:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:7:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:8:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:8:51: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:9:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:9:49: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:10:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:10:49: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:11:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:13:11: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:14:12: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:16:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:16:49: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:17:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:19:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `a_block_changing.by(0)`.
+change_by_zero_spec.rb:19:61: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `changing.by(0)`.
+change_by_zero_spec.rb:20:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:21:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:21:49: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:21:75: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:22:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+describe_class_colons_spec.rb:1:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:4:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:5:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:6:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:7:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:10:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:11:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:12:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:13:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:14:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+describe_class_spec.rb:15:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+eq_spec.rb:3:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:4:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:5:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:7:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:8:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:9:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:10:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:11:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:12:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:13:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:14:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:15:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:16:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:17:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:20:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:23:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:24:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:26:24: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:27:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:28:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+eq_spec.rb:29:20: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+excessive_docstring_spacing_spec.rb:1:16: C: RSpec/DescribeClass: The first argument to describe should be the class or module being tested.
+excessive_docstring_spacing_spec.rb:1:17: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:2:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:3:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:4:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:5:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:6:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:7:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:9:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:10:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:11:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:12:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:14:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:15:12: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:16:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:17:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:18:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:19:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:20:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:21:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+hooks_before_examples_spec.rb:3:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+hooks_before_examples_spec.rb:4:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+hooks_before_examples_spec.rb:4:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+hooks_before_examples_spec.rb:9:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+hooks_before_examples_spec.rb:10:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+hooks_before_examples_spec.rb:10:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 9).
+hooks_before_examples_spec.rb:11:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `after` above the examples in the group.
+hooks_before_examples_spec.rb:16:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 15).
+hooks_before_examples_spec.rb:17:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+hooks_before_examples_spec.rb:20:5: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+instance_variable_scopes_spec.rb:2:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:4:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:5:20: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:6:18: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:7:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:8:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:9:9: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:10:9: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:11:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:12:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:13:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:14:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:15:18: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:19:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:21:24: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:24:29: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:26:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:27:23: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:28:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:29:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:30:27: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:31:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:31:34: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:39:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:42:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:43:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:45:34: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:46:33: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:48:23: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:55:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:60:5: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:66:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:67:12: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:68:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:68:37: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:68:50: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:72:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:74:8: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:75:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:9:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 8).
+instance_variable_spec.rb:13:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `around` above the examples in the group.
+instance_variable_spec.rb:13:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:14:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:15:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:16:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:17:18: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:20:5: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:41:22: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:42:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:43:19: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:45:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:46:12: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:47:21: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:48:21: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:49:18: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:66:24: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:68:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:73:7: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:78:26: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:79:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:81:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+instance_variable_spec.rb:82:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:83:29: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:84:32: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:89:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:90:33: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:95:6: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:100:5: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:105:20: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:113:12: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:113:31: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+metadata_pairs_spec.rb:2:11: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:3:6: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:5:15: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:8:13: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:12:13: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:14:15: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_pairs_spec.rb:16:6: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:18:11: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:19:13: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:20:15: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_pairs_spec.rb:23:6: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_pairs_spec.rb:26:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_pairs_spec.rb:27:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:2:3: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:6:3: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:10:3: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_spec.rb:14:3: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_spec.rb:18:3: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_spec.rb:22:3: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_spec.rb:23:3: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_spec.rb:32:15: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_spec.rb:33:19: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_spec.rb:39:19: F: Lint/Syntax: unexpected 'end'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:40:3: F: Lint/Syntax: unexpected 'end'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:40:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+metadata_spec.rb:41:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+metadata_spec.rb:41:16: F: Lint/Syntax: unexpected 'do'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:41:18: F: Lint/Syntax: unexpected token \  (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:41:20: F: Lint/Syntax: unexpected 'do'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:43:1: F: Lint/Syntax: unexpected token end (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:45:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:48:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:51:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:58:5: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:59:27: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+output_spec.rb:6:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+output_spec.rb:7:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+output_spec.rb:9:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+output_spec.rb:10:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+output_spec.rb:11:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+output_spec.rb:12:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+output_spec.rb:19:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+output_spec.rb:20:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+output_spec.rb:21:8: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
+receive_never_spec.rb:3:34: C: [Corrected] RSpec/ReceiveNever: Use `not_to receive` instead of `never`.
+receive_never_spec.rb:4:42: C: [Corrected] RSpec/ReceiveNever: Use `not_to receive` instead of `never`.
+receive_never_spec.rb:5:50: C: [Corrected] RSpec/ReceiveNever: Use `not_to receive` instead of `never`.
+receive_never_spec.rb:6:34: C: [Corrected] RSpec/ReceiveNever: Use `not_to receive` instead of `never`.
+receive_never_spec.rb:9:34: C: [Corrected] RSpec/ReceiveNever: Use `not_to receive` instead of `never`.
+receive_never_spec.rb:13:29: C: [Corrected] RSpec/ReceiveNever: Use `not_to receive` instead of `never`.
+receive_never_spec.rb:14:34: C: [Corrected] RSpec/ReceiveNever: Use `not_to receive` instead of `never`.
+redundant_predicate_matcher_spec.rb:3:20: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+redundant_predicate_matcher_spec.rb:4:20: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+redundant_predicate_matcher_spec.rb:5:24: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+redundant_predicate_matcher_spec.rb:6:20: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `exist` instead of `be_exist`.
+redundant_predicate_matcher_spec.rb:7:20: C: RSpec/RedundantPredicateMatcher: Use `all` instead of `be_all`.
+redundant_predicate_matcher_spec.rb:8:20: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `include` instead of `be_include`.
+redundant_predicate_matcher_spec.rb:9:20: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `start_with` instead of `be_start_with`.
+redundant_predicate_matcher_spec.rb:9:40: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+redundant_predicate_matcher_spec.rb:10:20: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `exist` instead of `be_exists`.
+repeated_include_example_spec.rb:2:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [3, 7]
+repeated_include_example_spec.rb:3:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [2, 7]
+repeated_include_example_spec.rb:5:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [6]
+repeated_include_example_spec.rb:6:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [5]
+repeated_include_example_spec.rb:7:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [2, 3]
+repeated_include_example_spec.rb:10:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [11]
+repeated_include_example_spec.rb:11:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [10]
+repeated_include_example_spec.rb:12:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [13]
+repeated_include_example_spec.rb:13:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [12]
+repeated_include_example_spec.rb:14:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'b' on line(s) [15]
+repeated_include_example_spec.rb:15:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'b' on line(s) [14]
+repeated_include_example_spec.rb:16:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'b' on line(s) [17]
+repeated_include_example_spec.rb:17:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'b' on line(s) [16]
+repeated_include_example_spec.rb:27:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'e' on line(s) [28]
+repeated_include_example_spec.rb:28:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'e' on line(s) [27]
+repeated_include_example_spec.rb:36:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'h' on line(s) [37]
+repeated_include_example_spec.rb:37:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'h' on line(s) [36]
+repeated_include_example_spec.rb:45:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a' on line(s) [46, 46]
+repeated_include_example_spec.rb:46:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a' on line(s) [45]
+repeated_include_example_spec.rb:46:43: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a' on line(s) [45]
+return_from_stub_spec.rb:3:33: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
+return_from_stub_spec.rb:4:53: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
+return_from_stub_spec.rb:7:56: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
+return_from_stub_spec.rb:9:41: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
+return_from_stub_spec.rb:14:58: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
+return_from_stub_spec.rb:15:49: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
+return_from_stub_spec.rb:18:23: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+scattered_setup_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 4).
+scattered_setup_spec.rb:4:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+scattered_setup_spec.rb:8:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 10).
+scattered_setup_spec.rb:10:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 8).
+scattered_setup_spec.rb:14:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 16, 17).
+scattered_setup_spec.rb:16:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 14, 17).
+scattered_setup_spec.rb:17:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 14, 16).
+scattered_setup_spec.rb:18:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+scattered_setup_spec.rb:25:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 22).
+scattered_setup_spec.rb:26:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+scattered_setup_spec.rb:26:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 22).
+scattered_setup_spec.rb:35:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 30).
+scattered_setup_spec.rb:39:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 42).
+scattered_setup_spec.rb:42:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 39).
+scattered_setup_spec.rb:47:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 46, 50).
+scattered_setup_spec.rb:50:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 46, 47).
+scattered_setup_spec.rb:62:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 54).
+scattered_setup_spec.rb:69:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 71).
+scattered_setup_spec.rb:71:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 69).
+scattered_setup_spec.rb:75:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 78).
+scattered_setup_spec.rb:75:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 74, 77).
+scattered_setup_spec.rb:78:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 75).
+scattered_setup_spec.rb:83:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 81, 82, 84).
+scattered_setup_spec.rb:84:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 81, 82, 83).
+scattered_setup_spec.rb:85:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 82).
+scattered_setup_spec.rb:89:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 90).
+scattered_setup_spec.rb:90:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 89).
+scattered_setup_spec.rb:95:5: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 99).
+scattered_setup_spec.rb:99:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 95).
+scattered_setup_spec.rb:104:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 102).
+scattered_setup_spec.rb:105:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+scattered_setup_spec.rb:110:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 112).
+scattered_setup_spec.rb:112:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 110).
+scattered_setup_spec.rb:117:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 115).
+scattered_setup_spec.rb:123:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `after` hooks in the same example group (also defined on line 121).
+single_argument_message_chain_spec.rb:3:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:4:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:5:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:7:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:8:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:9:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:10:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:12:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:13:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:14:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:17:19: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
+single_argument_message_chain_spec.rb:18:19: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
+single_argument_message_chain_spec.rb:19:19: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
+single_argument_message_chain_spec.rb:20:19: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
+single_argument_message_chain_spec.rb:21:19: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
+single_argument_message_chain_spec.rb:26:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:26:50: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
+single_argument_message_chain_spec.rb:27:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:28:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:31:9: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
+single_argument_message_chain_spec.rb:32:9: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
+single_argument_message_chain_spec.rb:33:9: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
+single_argument_message_chain_spec.rb:34:9: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `stub_chain` instead of wrapping them in an array.
+single_argument_message_chain_spec.rb:37:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:38:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:40:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+single_argument_message_chain_spec.rb:41:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+subject_declaration_spec.rb:2:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:3:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:4:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:5:3: C: [Corrected] RSpec/SubjectDeclaration: Ambiguous declaration of subject
+subject_declaration_spec.rb:6:3: C: [Corrected] RSpec/SubjectDeclaration: Ambiguous declaration of subject
+subject_declaration_spec.rb:7:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:7:7: C: [Corrected] RSpec/VariableDefinition: Use symbols for variable names.
+subject_declaration_spec.rb:8:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:9:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:10:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:11:3: C: [Corrected] RSpec/SubjectDeclaration: Ambiguous declaration of subject
+subject_declaration_spec.rb:11:12: C: [Corrected] RSpec/VariableDefinition: Use symbols for variable names.
+subject_declaration_spec.rb:12:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:13:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+subject_declaration_spec.rb:14:3: C: [Corrected] RSpec/SubjectDeclaration: Use subject explicitly rather than using let
+variable_spec.rb:1:1: C: RSpec/MultipleMemoizedHelpers: Example group has too many memoized helpers [14/5]
+variable_spec.rb:2:7: C: [Corrected] RSpec/VariableDefinition: Use symbols for variable names.
+variable_spec.rb:4:7: C: RSpec/VariableName: Use snake_case for variable names.
+variable_spec.rb:7:11: C: RSpec/VariableName: Use snake_case for variable names.
+variable_spec.rb:11:8: C: [Corrected] RSpec/VariableDefinition: Use symbols for variable names.
+variable_spec.rb:12:11: C: [Corrected] RSpec/VariableDefinition: Use symbols for variable names.
+variable_spec.rb:12:11: C: RSpec/VariableName: Use snake_case for variable names.
+verified_double_reference_spec.rb:3:21: C: [Corrected] RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:4:21: C: [Corrected] RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:5:21: C: [Corrected] RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:6:21: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:7:21: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:8:21: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:9:21: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:10:21: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:11:18: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:12:18: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:13:19: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:14:18: C: [Corrected] RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+verified_double_reference_spec.rb:15:21: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.

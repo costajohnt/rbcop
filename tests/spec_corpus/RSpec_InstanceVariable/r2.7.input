@@ -77,14 +77,152 @@ describe MyConcern do
   end
 end
 
-==> 008/source_code.rb 36 <==
+==> 008/008_spec.rb 88 <==
+describe "Webserver plugin" do
+  let(:context) { Module.new { attr_reader @name } }
+end
+
+==> 009/009_spec.rb 47 <==
+describe MyClass do
+  before { @foo << 1 }
+end
+
+==> 010/010_spec.rb 72 <==
+describe MyClass do
+  let(:name) { @user.name }
+  subject { @user }
+end
+
+==> 011/011_spec.rb 56 <==
+describe MyClass do
+  it { expect(@foo).to eq(_1) }
+end
+
+==> 012/012_spec.rb 53 <==
+describe MyClass do
+  def helper
+    @user
+  end
+end
+
+==> 013/013_spec.rb 58 <==
+describe MyClass do
+  def self.helper
+    @user
+  end
+end
+
+==> 014/014_spec.rb 102 <==
+describe MyClass do
+  it do
+    object = Object.new
+    def object.name
+      @name
+    end
+  end
+end
+
+==> 015/015_spec.rb 85 <==
+describe MyClass do
+  let(:user) { create(:user) }
+
+  def helper
+    @user
+  end
+end
+
+==> 016/016_spec.rb 106 <==
+describe MyClass do
+  include_context 'with a user' do
+    def current_user
+      @user
+    end
+  end
+end
+
+==> 017/017_spec.rb 144 <==
+describe MyController do
+  controller do
+    before_action { head :forbidden unless @resource }
+
+    def index
+      head :ok
+    end
+  end
+end
+
+==> 018/018_spec.rb 96 <==
+describe MyMailer do
+  mailer do
+    def welcome
+      mail(from: @signature)
+    end
+  end
+end
+
+==> 019/019_spec.rb 77 <==
+describe MyClass do
+  class Dummy
+    def name
+      @name
+    end
+  end
+end
+
+==> 020/020_spec.rb 74 <==
+describe MyClass do
+  %i[a b].each do |name|
+    @names << name
+  end
+end
+
+==> 021/021_spec.rb 117 <==
+describe MyClass do
+  [1, 2].each do
+    def helper
+      :ok
+    end
+
+    it { expect(@foo).to be_empty }
+  end
+end
+
+==> 022/022_spec.rb 123 <==
+describe MyClass do
+  before do
+    @controller.instance_eval do
+      def index
+        super
+      end
+    end
+  end
+end
+
+==> 023/023_spec.rb 95 <==
+describe User do
+  it do
+    expect { @user.destroy }.to change(User, :count).by(-1)
+  end
+end
+
+==> 024/024_spec.rb 87 <==
+describe MyClass do
+  let(:klass) { Class.new(Base) { self.table_name = @table } }
+end
+
+==> 025/025_spec.rb 85 <==
+describe MyClass do
+  let(:klass) { Class.new(Base) { _1.table_name = @table } }
+end
+
+==> 026/source_code.rb 36 <==
 feature do
   @foo = bar
 
   @foo
 end
 
-==> 009/009_spec.rb 230 <==
+==> 027/027_spec.rb 230 <==
 describe MyClass do
   matcher :have_color do
     match do |object|
@@ -98,7 +236,7 @@ describe MyClass do
   end
 end
 
-==> 010/010_spec.rb 206 <==
+==> 028/028_spec.rb 206 <==
 describe MyClass do
   matcher :have_color do
     match do |object|
@@ -110,7 +248,7 @@ describe MyClass do
   it { expect(color: 1).to @matcher }
 end
 
-==> 011/011_spec.rb 229 <==
+==> 029/029_spec.rb 229 <==
 describe MyClass do
   RSpec::Matchers.define :be_bigger_than do |first|
     match do |actual|

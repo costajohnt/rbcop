@@ -1,10 +1,28 @@
-==> offenses exit=1 213 <==
+==> offenses exit=1 959 <==
 000/000_spec.rb:1:21: C: RSpec/Be: Don't use `be` without an argument.
 001/001_spec.rb:1:25: C: RSpec/Be: Don't use `be` without an argument.
 001/001_spec.rb:2:25: C: RSpec/Be: Don't use `be` without an argument.
+003/003_spec.rb:1:18: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+003/003_spec.rb:2:22: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+004/004_spec.rb:1:23: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+004/004_spec.rb:2:23: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:1:18: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:2:3: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:4:35: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:5:23: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:6:18: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
 
-==> autocorrect exit=1 213 <==
+==> autocorrect exit=1 959 <==
 000/000_spec.rb:1:21: C: RSpec/Be: Don't use `be` without an argument.
 001/001_spec.rb:1:25: C: RSpec/Be: Don't use `be` without an argument.
 001/001_spec.rb:2:25: C: RSpec/Be: Don't use `be` without an argument.
+003/003_spec.rb:1:18: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+003/003_spec.rb:2:22: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+004/004_spec.rb:1:23: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+004/004_spec.rb:2:23: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:1:18: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:2:3: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:4:35: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:5:23: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
+005/005_spec.rb:6:18: C: RSpec/Be: `be` ignores this block. Use `satisfy` instead.
 
