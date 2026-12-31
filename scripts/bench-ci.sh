@@ -16,13 +16,15 @@
 #   CPUS_2 / CPUS_4: CPU lists for the 2- and 4-vCPU runs (default 1,7 and 1,7,2,8: one and two
 #   physical cores with both hyperthreads, like Azure's vCPUs).
 #   RUBOCOP: the RuboCop command (default `rubocop`).
+#   RBCOP: the rbcop binary to time, such as a published release (default: build this checkout).
 # Rows appended to out.tsv: rep, corpus, vcpus, tool, wall s, user s, sys s, exit, load1, contaminated,
 # start (epoch s, to line runs up with host-side CPU logs).
-# A run is redone (up to 3 tries) when a gate (ci-run.sh) ran meanwhile; other benchmarks on the
-# box serialize on ~/scratch/BENCH.lock.
+# A run starts once the box has been quiet for 5 s, and is redone (up to 3 tries) when a gate
+# (ci-run.sh) ran or other processes used more than 0.3 CPUs meanwhile; a row whose last try was
+# disturbed too says contaminated 1. Other benchmarks on the box serialize on ~/scratch/BENCH.lock.
 set -u
 root=$(cd "$(dirname "$0")/.." && pwd)
-. "$root/scripts/rbcop.sh"
+if [ -n "${RBCOP:-}" ]; then bin=$RBCOP; "$bin" --version >/dev/null || exit 1; else . "$root/scripts/rbcop.sh"; fi
 out=$1 reps=$2 tools=$3
 shift 3
 read -ra rubocop <<< "${RUBOCOP:-rubocop}"
@@ -31,8 +33,22 @@ cfg=--force-default-config
 [ "${PROJECT_CONFIG:-0}" = 1 ] && cfg=
 lock=${BENCH_LOCK:-$HOME/scratch/BENCH.lock}
 mkdir -p "$(dirname "$lock")"
-quiet() { while pgrep -f ci-run.sh >/dev/null; do sleep 20; done; }
+# CPU seconds used so far by everything in this container (or on this machine).
+busy() {
+  awk '/^usage_usec/ {printf "%.2f", $2 / 1e6; f = 1} END {exit !f}' /sys/fs/cgroup/cpu.stat 2>/dev/null ||
+    awk -v hz="$(getconf CLK_TCK)" '/^cpu / {printf "%.2f", ($2 + $3 + $4 + $7 + $8) / hz}' /proc/stat
+}
+quiet() {
+  local b
+  while :; do
+    b=$(busy)
+    sleep 5
+    pgrep -f ci-run.sh >/dev/null || ! awk "BEGIN {exit !($(busy) - $b < 1.5)}" || return 0
+    sleep 15
+  done
+}
 # time_one DIR VCPUS LABEL CMD...: wall/user/sys of CMD pinned to VCPUS, recorded as LABEL.
+# $cold: a cache root to empty before every try, so that a redone cold run is cold again.
 time_one() {
   local dir=$1 cpus=$2 label=$3
   shift 3
@@ -40,24 +56,31 @@ time_one() {
     exec 9>"$lock"
     flock 9
     quiet
+    [ -n "${cold:-}" ] && find "$cold" -mindepth 1 -delete
     local flag
     flag=$(mktemp -u)
     (while :; do pgrep -f ci-run.sh >/dev/null && touch "$flag"; sleep 5; done) &
-    local mon=$! load t0 t1 times st cont=0
+    local mon=$! load t0 t1 b0 b1 times st cont=0
     load=$(cut -d' ' -f1 /proc/loadavg)
+    b0=$(busy)
     t0=$(date +%s.%N)
     times=$({ cd "$dir" && TIMEFORMAT='%U %S' && time taskset -c "${cpuset[$cpus]}" "$@" >/dev/null 2>&1; } 2>&1)
     st=$?
     t1=$(date +%s.%N)
+    b1=$(busy)
     kill $mon 2>/dev/null
     wait $mon 2>/dev/null
     [ -e "$flag" ] && cont=1
+    # 0.2 s covers this script's own processes.
+    awk -v used="${times}" "BEGIN {split(used, u); exit !($b1 - $b0 - u[1] - u[2] > 0.3 * ($t1 - $t0) + 0.2)}" && cont=1
     rm -f "$flag"
     exec 9>&-
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$rep" "$(basename "$dir")" "$cpus" "$label" \
-      "$(python3 -c "print(f'{$t1 - $t0:.2f}')")" "${times// /$'\t'}" "$st" "$load" "$cont" "${t0%.*}" >> "$out"
-    [ "$cont" = 0 ] && return
+      "$(python3 -c "print(f'{$t1 - $t0:.2f}')")" "${times// /$'\t'}" "$st" "$load" "$cont" "${t0%.*}" > "$out.row"
+    [ "$cont" = 0 ] && break
   done
+  cat "$out.row" >> "$out"
+  rm -f "$out.row"
 }
 for rep in $(seq 1 "$reps"); do
   for dir in "$@"; do
@@ -67,7 +90,7 @@ for rep in $(seq 1 "$reps"); do
         rubocop-par)
           for n in 2 4; do
             cache=$(mktemp -d)
-            time_one "$dir" $n "$tool" "${rubocop[@]}" $cfg --cache true --cache-root "$cache" --parallel --format quiet .
+            cold=$cache time_one "$dir" $n "$tool" "${rubocop[@]}" $cfg --cache true --cache-root "$cache" --parallel --format quiet .
             time_one "$dir" $n rubocop-par-warm "${rubocop[@]}" $cfg --cache true --cache-root "$cache" --parallel --format quiet .
             rm -rf "$cache"
           done ;;
@@ -76,7 +99,7 @@ for rep in $(seq 1 "$reps"); do
         rbcop-cache)
           for n in 2 4; do
             cache=$(mktemp -d)
-            time_one "$dir" $n rbcop-cold "$bin" $cfg --cache-root "$cache" --format quiet .
+            cold=$cache time_one "$dir" $n rbcop-cold "$bin" $cfg --cache-root "$cache" --format quiet .
             time_one "$dir" $n rbcop-warm "$bin" $cfg --cache-root "$cache" --format quiet .
             rm -rf "$cache"
           done ;;
@@ -86,7 +109,7 @@ for rep in $(seq 1 "$reps"); do
           time_one "$dir" 2 rbcop-version "$bin" --version ;;
         file)
           cache=$(mktemp -d)
-          time_one "$dir" 2 rubocop-file "${rubocop[@]}" $cfg --cache true --cache-root "$cache" --format quiet "$FILE"
+          cold=$cache time_one "$dir" 2 rubocop-file "${rubocop[@]}" $cfg --cache true --cache-root "$cache" --format quiet "$FILE"
           rm -rf "$cache"
           time_one "$dir" 2 rbcop-file env -u RBCOP_FALLBACK "$bin" $cfg --cache false --format quiet "$FILE"
           time_one "$dir" 2 rbcop-file-nofallback env RBCOP_FALLBACK=0 "$bin" $cfg --cache false --format quiet "$FILE" ;;
