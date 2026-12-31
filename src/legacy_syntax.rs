@@ -461,7 +461,8 @@ pub fn heredoc_end_indents(text: &str, tokens: &[Token]) -> Vec<(usize, u8)> {
     let mut edits = Vec::new();
     for t in tokens.iter().filter(|t| t.kind == "HEREDOC_END") {
         let line = text[..t.start].rfind('\n').map_or(0, |n| n + 1);
-        let indent = text.as_bytes()[line..t.end].iter().take_while(|b| matches!(b, b' ' | b'\t' | 0x0b | 0x0c | b'\r'));
+        let indent =
+            text.as_bytes()[line..t.end].iter().take_while(|b| matches!(b, b' ' | b'\t' | 0x0b | 0x0c | b'\r'));
         if let Some(i) = indent.enumerate().find(|(_, b)| !matches!(b, b' ' | b'\t')).map(|(i, _)| line + i) {
             edits.push((i, b'x'));
         }
