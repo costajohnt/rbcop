@@ -408,6 +408,9 @@ pub fn parse_for_target<'t>(
             round.extend(bytes);
             lexer_errors.extend(found);
         }
+        if cur.contains(['\x0b', '\x0c', '\r']) {
+            round.extend(crate::legacy_syntax::heredoc_end_indents(cur, &tokens));
+        }
         if cur.contains("\\\r\n") {
             let (bytes, found) = crate::legacy_syntax::backslash_before_cr(cur, &tokens);
             round.extend(bytes);

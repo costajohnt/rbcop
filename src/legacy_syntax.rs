@@ -455,6 +455,20 @@ pub fn lexer_edits(text: &str, tokens: &[Token], errors: &[(&str, usize, usize)]
     (edits, found)
 }
 
+/// Heredoc terminators Prism finds after a vertical tab, form feed or CR (`<<~A` closed by `\fA`): the
+/// parser gem takes only spaces and tabs before one. The copy has a letter there, so the body goes on.
+pub fn heredoc_end_indents(text: &str, tokens: &[Token]) -> Vec<(usize, u8)> {
+    let mut edits = Vec::new();
+    for t in tokens.iter().filter(|t| t.kind == "HEREDOC_END") {
+        let line = text[..t.start].rfind('\n').map_or(0, |n| n + 1);
+        let indent = text.as_bytes()[line..t.end].iter().take_while(|b| matches!(b, b' ' | b'\t' | 0x0b | 0x0c | b'\r'));
+        if let Some(i) = indent.enumerate().find(|(_, b)| !matches!(b, b' ' | b'\t')).map(|(i, _)| line + i) {
+            edits.push((i, b'x'));
+        }
+    }
+    edits
+}
+
 /// Backslashes before CR CR LF (`\r\n` here: `text` has CRLF made LF), where Prism continues the line and
 /// the parser gem's lexer reports a stray backslash. It then ends the line even where an operand must
 /// follow (`1 + \`): the copy has a `;` for that newline, which `convert` names tNL. As `lexer_edits`.

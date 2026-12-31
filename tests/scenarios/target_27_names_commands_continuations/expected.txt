@@ -56,6 +56,12 @@ endless_yield.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 par
 endless_yield.rb:1:19: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_yield_parens.rb:1:10: F: Lint/Syntax: unexpected token tEQL (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 endless_yield_parens.rb:1:20: F: Lint/Syntax: unexpected token $end (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+heredoc_form_feed_end.rb:1:5: F: Lint/Syntax: unterminated string meets end of file (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+heredoc_form_feed_then_end.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+heredoc_tab_end.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+heredoc_tab_end.rb:3:1: C: [Correctable] Layout/IndentationStyle: Tab detected in indentation.
+heredoc_vertical_tab_then_end.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+heredoc_vertical_tab_then_end.rb:5:1: C: [Correctable] Layout/ClosingHeredocIndentation: `SQL` is not aligned with `x = <<-SQL`.
 keyword_capital_ascii.rb:1:7: F: Lint/Syntax: formal argument cannot be a constant (Using Ruby 2.7 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 keyword_capital_block.rb:1:11: C: Naming/BlockParameterName: Only use lowercase characters for block parameter.
 keyword_capital_block.rb:1:11: C: Naming/VariableName: Use snake_case for variable names.
