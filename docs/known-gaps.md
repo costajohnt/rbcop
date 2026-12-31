@@ -133,6 +133,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   then stays as it was, its offenses are reported as not corrected, and the run ends with an
   `Autocorrection of ... was not saved` error naming the cops. RuboCop writes the broken file. The
   parity tests and gates set `RBCOP_TEST_KEEP_BROKEN` to compare those files too.
+- Style/TrailingBodyOnClass, TrailingBodyOnModule and TrailingBodyOnMethodDefinition move a body in
+  parentheses (`class A; (a)`) whole. RuboCop reports the same offense but breaks the line inside the
+  parentheses: the offense is found again on every pass, or (`def a; (b; c)`) the file no longer parses.
 - `-o/--out` pointing at a file being inspected is refused (RuboCop truncates the file).
 - `-o/--out` (or anything that could become it) in a `.rubocop` arguments file is refused.
 - `-a`/`-A` never write a file (or make it executable, Lint/ScriptPermission) whose canonical path (symlinks resolved) is outside the canonical

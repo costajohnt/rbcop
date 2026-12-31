@@ -8,10 +8,14 @@ pub struct UselessAssignment;
 
 type Id = usize;
 
-/// rubocop-ast `assignment?`.
+/// rubocop-ast `assignment?`, for a send `setter_method?` (`foo.bar = 1`, `foo[0] = 1`).
 fn is_assignment(tree: &Tree, n: Id) -> bool {
     match tree.t(n) {
         T::Lvasgn | T::Masgn | T::OpAsgn | T::OrAsgn | T::AndAsgn => true,
+        T::Send => {
+            let name = tree.nodes[n].name.as_str();
+            name.ends_with('=') && !matches!(name, "==" | "===" | "!=" | "<=" | ">=")
+        }
         T::Other => matches!(
             tree.nodes[n].kind,
             kind::INSTANCE_VARIABLE_WRITE_NODE
