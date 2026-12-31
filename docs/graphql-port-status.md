@@ -41,7 +41,9 @@ cops `src/cops` implements, so each batch extends the gate by landing its cops.
   source and config as another GraphqlName example, so the recorder writes it once.
 - Field::CONFLICT_FIELD_NAMES is built from `Object.instance_methods` when the gem loads, so it
   depends on what was required first. `src/helpers/graphql_conflict_names.txt` is the set with only
-  RuboCop loaded. Of the native plugins only rubocop-sorbet changes it: it loads `pp`, which adds
+  RuboCop loaded. Of the native plugins rubocop-sorbet and rubocop-discourse change it. The latter
+  loads ActiveSupport's core extensions, whose `blank?`, `duplicable?`, `presence` and `present?`
+  count when it is loaded before rubocop-graphql. rubocop-sorbet loads `pp`, which adds
   `pretty_inspect`, `pretty_print`, `pretty_print_cycle`, `pretty_print_inspect` and
   `pretty_print_instance_variables`, so those count when rubocop-sorbet is loaded before
   rubocop-graphql (`cop_registry::loaded_before`; scenarios `graphql_conflict_sorbet_first` and

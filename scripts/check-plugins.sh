@@ -19,6 +19,7 @@
 # The rspec family (rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara)
 # shares one oracle set (config/all-cops-rspec.yml loads all four) and also changes
 # Metrics/BlockLength's Exclude.
+# rubocop-discourse's oracle and -A configs load rubocop-rspec too (docs/discourse-port-status.md).
 # Exit 0 only if every plugin matches everywhere.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)

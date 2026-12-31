@@ -1,0 +1,38 @@
+==> offenses exit=1 387 <==
+001/001.rb:4:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+002/002.rb:5:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+003/003.rb:5:5: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+
+==> autocorrect exit=0 381 <==
+001/001.rb:4:3: C: [Corrected] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+002/002.rb:5:3: C: [Corrected] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+003/003.rb:5:5: C: [Corrected] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+
+==> corrected/001/001.rb 91 <==
+class MyService
+  include Service::Base
+
+  model :user
+  policy :allowed?
+  step :save
+end
+
+==> corrected/002/002.rb 99 <==
+class MyService
+  include Service::Base
+
+  model :user
+  policy :allowed?
+  try { step :save }
+end
+
+==> corrected/003/003.rb 97 <==
+class MyService
+  include Service::Base
+
+  transaction do
+    step :save
+    step :log
+  end
+end
+

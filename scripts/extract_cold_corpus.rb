@@ -540,12 +540,13 @@ cops.each do |cop|
   snake = underscore.call(name)
   # Plugin departments: RSpecRails -> rspec_rails, Capybara/RSpec -> capybara/rspec, GraphQL -> graphql.
   dept_dir = dept.split("/").map { |d| underscore.call(d.sub("RSpec", "Rspec").sub("GraphQL", "Graphql")) }.join("/")
-  # rubocop-discourse: specs in plugins/, discourse/services/ and, for the rest, the root; two are
-  # not named after their cop.
+  # rubocop-discourse: specs in plugins/, discourse/services/ and, for the rest, the root; three are
+  # not named as their cop's name underscores.
   if dept.start_with?("Discourse")
     dept_dir = { "Discourse" => "", "Discourse/Plugins" => "plugins" }.fetch(dept, dept_dir)
     snake = { "NoAddReferenceOrAliasesActiveRecordMigration" => "no_add_reference_active_record_migrations",
-              "NoResetColumnInformationInMigrations" => "no_reset_column_information_migrations" }.fetch(name, snake)
+              "NoResetColumnInformationInMigrations" => "no_reset_column_information_migrations",
+              "NoIterationOverRSpecDefinitions" => "no_iteration_over_rspec_definitions" }.fetch(name, snake)
   end
   spec = File.join(spec_root, dept_dir, "#{snake}_spec.rb")
   # Some cops split their spec (conditional_assignment_assign_in_condition_spec.rb, ...).

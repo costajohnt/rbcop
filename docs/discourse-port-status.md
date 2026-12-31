@@ -1,7 +1,7 @@
 # rubocop-discourse port status
 
 rubocop-discourse 4.6.0 (https://github.com/discourse/rubocop-discourse, tag v4.6.0) runs as a native
-plugin: 23 of 31 cops are ported. Cops not ported go to the RuboCop fallback like any unimplemented cop
+plugin: all 31 cops are ported. Cops not ported go to the RuboCop fallback like any unimplemented cop
 (`src/cli/fallback.rs`). The wiring follows rubocop-graphql's: vendored
 `config/plugins/rubocop-discourse.yml` and its MIT license, `NATIVE_PLUGINS`, registry.tsv,
 cop_docs.txt, `config/all-cops-discourse.yml`, `config/plugin-discourse.yml`, a `discourse` iteration
@@ -59,8 +59,10 @@ in `scripts/check-plugins.sh` and the ci.yml `GEMS` pins (the gem and rubocop-di
 ## Spec corpus
 
 `PLUGIN=rubocop-discourse scripts/record-spec-corpus.sh <clone at v4.6.0>` (it loads rubocop-rspec
-too). The gem keeps its specs in `spec/lib/rubocop/cop`; seven cops have none, and are covered by the
-`discourse_cops` scenario. Examples that read the gem's fixture controllers are not extracted.
+too). The gem keeps its specs in `spec/lib/rubocop/cop`; six cops have none, and are covered by the
+`discourse_cops` scenario. Eight examples are not extracted: CallRequiresPlugin's four that read the
+gem's fixture controllers and RequestSpecStructure's four with message templates. The scenario covers
+both cops with controllers on disk.
 
 ## Pending on the CI host (owner)
 
@@ -80,7 +82,7 @@ As for rubocop-graphql, before this merges the CI host needs:
 | D1 | 8 | ported |
 | D2 | 8 | ported |
 | D3 | 7 | ported |
-| D4 | 8 | not ported |
+| D4 | 8 | ported |
 
 ## Cops
 
@@ -109,11 +111,11 @@ As for rubocop-graphql, before this merges the CI host needs:
 | Discourse/OnlyTopLevelMultisiteSpecs | D3 | no | 1 | ported |
 | Discourse/TimeEqMatcher | D3 | no | 1 | ported |
 | Discourse/UseSafeHttpClient | D3 | no | 1 | ported |
-| Discourse/FabricatorShorthand | D4 | yes | 1 | not ported (fallback) |
-| Discourse/NoIterationOverRSpecDefinitions | D4 | no | 0 | not ported (fallback) |
-| Discourse/NoSystemSpecMetadata | D4 | yes | 1 | not ported (fallback) |
-| Discourse/Plugins/CallRequiresPlugin | D4 | no | 1 | not ported (fallback) |
-| Discourse/RequestSpecStructure | D4 | no | 1 | not ported (fallback) |
-| Discourse/Services/EmptyLinesAroundBlocks | D4 | yes | 1 | not ported (fallback) |
-| Discourse/Services/GroupKeywords | D4 | yes | 1 | not ported (fallback) |
-| Discourse/Services/MutableAttributeDefault | D4 | yes | 1 | not ported (fallback) |
+| Discourse/FabricatorShorthand | D4 | yes | 1 | ported |
+| Discourse/NoIterationOverRSpecDefinitions | D4 | no | 1 | ported |
+| Discourse/NoSystemSpecMetadata | D4 | yes | 1 | ported |
+| Discourse/Plugins/CallRequiresPlugin | D4 | no | 1 | ported |
+| Discourse/RequestSpecStructure | D4 | no | 1 | ported |
+| Discourse/Services/EmptyLinesAroundBlocks | D4 | yes | 1 | ported |
+| Discourse/Services/GroupKeywords | D4 | yes | 1 | ported |
+| Discourse/Services/MutableAttributeDefault | D4 | yes | 1 | ported |
