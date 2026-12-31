@@ -11,19 +11,21 @@ impl Cop for EmptyLineBeforeAssertionMethods {
     }
 
     fn kinds(&self) -> &'static [usize] {
-        &[kind::CALL_NODE]
+        &[kind::CALL_NODE, kind::LAMBDA_NODE]
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        let call = node.as_call_node().unwrap();
-        if is_csend(&call) {
+        let call = node.as_call_node();
+        if call.as_ref().is_some_and(is_csend) {
             return;
         }
         let anc = cx.ancestors;
-        let block = call.block().and_then(|b| b.as_block_node());
+        // The send of `-> {}` is `lambda`.
+        let assertion_send = call.as_ref().is_some_and(send_is_assertion);
+        let test_block = call.as_ref().is_some_and(|c| method_name(c) == "test");
         // assertion_method(node): the send itself, or the block it starts whose body is one.
         if as_send(node).is_some() {
-            if !send_is_assertion(&call) {
+            if !assertion_send {
                 return;
             }
             // return if node.parent.resbody_type?
@@ -31,12 +33,11 @@ impl Cop for EmptyLineBeforeAssertionMethods {
                 return;
             }
         } else {
-            let Some(b) = &block else { return };
             // The send of a block is its first child: an assertion send has no left sibling.
-            if send_is_assertion(&call) || block_call(node).is_none() || method_name(&call) == "test" {
+            if assertion_send || test_block {
                 return;
             }
-            if !parser_body(b.body()).is_some_and(|body| assertion_method(Some(&body))) {
+            if !block_body(node).is_some_and(|body| assertion_method(Some(&body))) {
                 return;
             }
         }
@@ -55,9 +56,7 @@ impl Cop for EmptyLineBeforeAssertionMethods {
             _ => prev,
         };
         // use_assertion_method_at_last_of_block?
-        if let Some(b) = block_call(&prev).and_then(|c| c.block()).and_then(|b| b.as_block_node())
-            && let Some(body) = parser_body(b.body())
-        {
+        if let Some(body) = block_body(&prev) {
             let last = match body.as_statements_node() {
                 Some(s) => s.body().last(),
                 None => Some(body),
@@ -81,9 +80,26 @@ impl Cop for EmptyLineBeforeAssertionMethods {
                 helpers::whole_lines::range_by_whole_lines(cx.src.text, r.0, r.1, true)
             }
         };
-        let (s, e) = if block.is_some() { target } else { send_range(&call) };
+        let (s, e) = match &call {
+            Some(c) if c.block().is_none_or(|b| b.as_block_node().is_none()) => send_range(c),
+            _ => target,
+        };
         cx.add_fix(s, e, "Add empty line before assertion.", |c| c.insert_after(at.0, at.1, "\n"));
     }
+}
+
+/// The body of a parser `block` (not numblock/itblock).
+fn block_body<'pr>(node: &Node<'pr>) -> Option<Node<'pr>> {
+    let block = match node {
+        Node::LambdaNode { .. } => {
+            let l = node.as_lambda_node().unwrap();
+            return helpers::node_types::plain_block_params(l.parameters()).then(|| parser_body(l.body()))?;
+        }
+        Node::SuperNode { .. } => node.as_super_node().unwrap().block()?.as_block_node()?,
+        Node::ForwardingSuperNode { .. } => node.as_forwarding_super_node().unwrap().block()?,
+        _ => node.as_call_node()?.block()?.as_block_node()?,
+    };
+    helpers::node_types::plain_block_params(block.parameters()).then(|| parser_body(block.body()))?
 }
 
 enum Sibling<'pr> {
@@ -137,6 +153,15 @@ fn left_sibling<'pr>(anc: &[Node<'pr>], node: &Node<'pr>) -> Option<Sibling<'pr>
         }
         Node::IfNode { .. } | Node::UnlessNode { .. } | Node::WhileNode { .. } | Node::UntilNode { .. } => {
             Some(Sibling::Accept)
+        }
+        Node::ArrayNode { .. } => {
+            let elements: Vec<Node> = parent.as_array_node().unwrap().elements().iter().collect();
+            let i = elements.iter().position(|e| range(e) == me)?;
+            elements.into_iter().nth(i.checked_sub(1)?).map(Sibling::Node)
+        }
+        Node::AssocNode { .. } => {
+            let pair = parent.as_assoc_node().unwrap();
+            (range(&pair.value()) == me).then(|| Sibling::Node(pair.key()))
         }
         Node::ArgumentsNode { .. } => {
             let args: Vec<Node> = parent.as_arguments_node().unwrap().arguments().iter().collect();

@@ -502,6 +502,34 @@ pub fn multiple_assertions_count(node: &Node) -> usize {
         fn visit_lambda_node(&mut self, n: &ruby_prism::LambdaNode<'pr>) {
             self.0 += count(n.body().as_ref());
         }
+        // An assignment counts its value only, not the target's receiver and arguments.
+        fn visit_index_operator_write_node(&mut self, n: &ruby_prism::IndexOperatorWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_index_or_write_node(&mut self, n: &ruby_prism::IndexOrWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_index_and_write_node(&mut self, n: &ruby_prism::IndexAndWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_call_operator_write_node(&mut self, n: &ruby_prism::CallOperatorWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_call_or_write_node(&mut self, n: &ruby_prism::CallOrWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_call_and_write_node(&mut self, n: &ruby_prism::CallAndWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_constant_path_operator_write_node(&mut self, n: &ruby_prism::ConstantPathOperatorWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_constant_path_or_write_node(&mut self, n: &ruby_prism::ConstantPathOrWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_constant_path_and_write_node(&mut self, n: &ruby_prism::ConstantPathAndWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
         fn visit_multi_write_node(&mut self, n: &ruby_prism::MultiWriteNode<'pr>) {
             let rhs = n.value();
             let inner = match &rhs {
