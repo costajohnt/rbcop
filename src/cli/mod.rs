@@ -2421,7 +2421,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     if error.is_none() {
         let mut cop_notes = Some((cop_warnings, cop_error));
         // The directories of the files written below are synced once, at the end of the run.
-        let _synced = rbcop::autocorrect::SyncWrittenDirs;
+        let _synced = rbcop::autocorrect::SyncWritten;
         let mut stopped = false;
         let mut similar_view: Option<Option<usize>> = None;
         for (idx, ((path, cfg), linted)) in jobs.iter().zip(reports.iter_mut()).enumerate() {
