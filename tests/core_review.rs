@@ -2667,7 +2667,9 @@ fn stdin_and_diff_make_nothing_executable() {
 #[test]
 fn a_deeply_nested_required_file_does_not_overflow_the_stack() {
     let dir = scratch("deep-require");
-    fs::write(dir.join("deep.rb"), format!("x{}\n", ".a".repeat(300_000))).unwrap();
+    // `default_configuration =`: read a second time, for the defaults it injects.
+    let chain = ".a".repeat(300_000);
+    fs::write(dir.join("deep.rb"), format!("default_configuration = 1\nx{chain}\n")).unwrap();
     fs::write(dir.join(".rubocop.yml"), "require: ./deep.rb\nAllCops:\n  NewCops: disable\n").unwrap();
     fs::write(dir.join("a.rb"), "binding.pry\n").unwrap();
     let out = rbcop(&dir, &["--only", "Lint/Debugger", "-f", "emacs", "a.rb"]);

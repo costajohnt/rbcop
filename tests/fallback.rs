@@ -2356,7 +2356,7 @@ fn server_ending_after(dir: &Path, answers: usize) -> String {
 fn mcp_restarts_a_rubocop_that_ended() {
     let dir = project("mcp-restart");
     let inspect = ("inspection", r#"{"path":"a.rb"}"#);
-    let write = ("autocorrection", r#"{"source_code":"x = 1\n","path":"new.rb","safety":true}"#);
+    let write = ("autocorrection", r#"{"source_code":"x = 1\n","path":"b.rb","safety":true}"#);
     for (answers, calls, starts) in [
         (1, vec![inspect; 5], 3),
         (0, vec![inspect; 3], 1),
@@ -2364,7 +2364,7 @@ fn mcp_restarts_a_rubocop_that_ended() {
         (2, vec![inspect, write, inspect, inspect, inspect], 1),
         (1, vec![inspect, inspect, write, inspect, inspect], 2),
     ] {
-        let _ = fs::remove_file(dir.join("new.rb"));
+        fs::write(dir.join("b.rb"), "foo(3)\n").unwrap();
         let _ = fs::remove_file(dir.join("starts"));
         let program = server_ending_after(&dir, answers);
         let envs = [("RBCOP_FALLBACK", "1"), ("RBCOP_RUBOCOP", program.as_str())];
@@ -2372,7 +2372,8 @@ fn mcp_restarts_a_rubocop_that_ended() {
         let log = fs::read_to_string(dir.join("starts")).unwrap();
         assert_eq!(log.lines().count(), starts, "{answers}: {}{}", text(&out.stdout), text(&out.stderr));
         assert_eq!(text(&out.stdout).lines().count(), calls.len() + 1, "{}", text(&out.stdout));
-        assert_eq!(dir.join("new.rb").exists(), calls.contains(&write), "{}", text(&out.stdout));
+        let written = fs::read_to_string(dir.join("b.rb")).unwrap() != "foo(3)\n";
+        assert_eq!(written, calls.contains(&write), "{}", text(&out.stdout));
     }
     let _ = fs::remove_dir_all(&dir);
 }
