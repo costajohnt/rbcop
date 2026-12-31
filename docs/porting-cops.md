@@ -613,6 +613,8 @@ and `slow.txt` (files rbcop needed over 5 s for). To follow up a difference:
   entry and source.
 - `scripts/fuzz/minimize.rb <file> <Cop/Name>` (or `--autocorrect`) shrinks it to `<file>.min` while
   the tools still disagree; `scripts/fuzz/cmp1.sh` and `scripts/fuzz/acdiff.sh` re-compare one file.
+- `scripts/fuzz/targets.rb <batch-dir>...` checks that both tools reject the same variants under target
+  Rubies 2.7 and 3.2, where RuboCop parses with the parser gem.
 - `scripts/fuzz/ac.rb <batch-dir> [sample-size] [seed]` runs the `-A` comparison on a sample of a batch.
 
 The Ruby scripts run with `RBENV_VERSION=4.0.6 rbenv exec ruby` (usage in each header) and take
