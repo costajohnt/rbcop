@@ -1,0 +1,8 @@
+plugins:
+  - rubocop-rspec
+AllCops:
+  SuggestExtensions: false
+  NewCops: enable
+  TargetRubyVersion: 3.4
+RSpec/ChangeByZero:
+  NegatedMatcher: not_change

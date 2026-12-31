@@ -1,6 +1,6 @@
 control_space_spec.rb:1:5: C: [Correctable] RSpec/ExampleWording: Do not use should when describing your tests.
-escaped_last_space_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
-escaped_last_space_spec.rb:1:5: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+escaped_last_space_spec.rb:1:5: C: [Correctable] RSpec/ExampleWording: Do not use should when describing your tests.
+escaped_last_space_spec.rb:1:5: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 escaped_quotes_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
 factories.rb:3:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
 factories.rb:4:5: C: [Corrected] FactoryBot/AssociationStyle: Use implicit style to define associations.
@@ -17,11 +17,11 @@ multiline_match_spec.rb:2:16: C: [Corrected] RSpec/MatchWithSimpleRegex: Prefer 
 nested_parens_spec.rb:1:6: C: [Correctable] RSpec/ExampleWording: Do not use should when describing your tests.
 plain_interpolation_spec.rb:1:5: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
 space_delimited_spec.rb:1:6: C: [Correctable] RSpec/ExampleWording: Do not use should when describing your tests.
-spacing_beside_heredoc_spec.rb:1:5: C: [Correctable] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+spacing_beside_heredoc_spec.rb:1:5: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 untrusted_spec.rb:2:7: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
 untrusted_spec.rb:9:7: C: [Corrected] RSpec/ExampleWording: Do not use should when describing your tests.
 untrusted_spec.rb:13:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
-untrusted_spec.rb:15:7: C: [Correctable] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+untrusted_spec.rb:15:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 untrusted_spec.rb:18:7: C: RSpec/ExampleWording: Your example description is insufficient.
 untrusted_spec.rb:18:15: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
 untrusted_spec.rb:19:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
@@ -37,7 +37,7 @@ untrusted_spec.rb:36:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `r
 untrusted_spec.rb:37:19: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 untrusted_spec.rb:40:19: C: [Corrected] RSpec/SharedExamples: Prefer 'plain' over `:plain` to titleize shared examples.
 untrusted_spec.rb:41:19: C: [Corrected] RSpec/SharedExamples: Prefer "it's" over `:"it's"` to titleize shared examples.
-untrusted_spec.rb:44:21: C: [Correctable] RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
+untrusted_spec.rb:44:21: C: RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
 untrusted_spec.rb:45:21: C: [Corrected] RSpec/VerifiedDoubleReference: Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.
 untrusted_spec.rb:49:5: C: [Correctable] FactoryBot/CreateList: Prefer create_list.
 untrusted_spec.rb:50:5: C: [Corrected] FactoryBot/CreateList: Prefer create_list.

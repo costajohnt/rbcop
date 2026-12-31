@@ -290,7 +290,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   RSpec/ExcessiveDocstringSpacing, and RSpec/ExampleWording on a `'a' \ 'b'` concatenation: the
   docstring text written back between its delimiters has no backslash, none of the delimiter's
   characters and (when it interpolates) no `#{`/`#@`/`#$`; a concatenation is made of plain quoted
-  literals with one quote; no heredoc is opened on its lines.
+  literals with one quote; no heredoc is opened on its lines. (Since rubocop-rspec 3.12.0
+  RSpec/ExcessiveDocstringSpacing itself corrects only a docstring whose source is its value, so
+  escapes, percent literals and concatenations are reported without `[Correctable]` in both.)
   RSpec/ExampleWording on one literal: the rewritten literal still parses as one string with the
   same delimiters and the same interpolated code (rubocop-rspec 3.11.0 edits the literal's source),
   and where a heredoc is opened on its lines neither it nor the original has a line break (the
@@ -301,8 +303,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   RSpec/MatchWithSimpleRegex and RSpec/SharedExamples: the literal they write (escaped since
   rubocop-rspec 3.11.0) parses as one string and is not a heredoc's, and where a heredoc is opened on
   its lines neither it nor the code it replaces has a line break.
-  RSpec/SingleArgumentMessageChain: the symbol key is a plain name.
-  RSpec/VerifiedDoubleReference (constant style): the string is a constant name.
   FactoryBot/AssociationStyle (implicit style): the association name, keys and factory names are
   plain names.
   FactoryBot/CreateList (block form): the factory name is a plain name.

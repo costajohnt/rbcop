@@ -16,24 +16,21 @@ impl Cop for RepeatedIncludeExample {
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let Some(stmts) = helpers::rspec::begin_statements(cx, node) else { return };
         let l = helpers::rspec::lang(cx);
-        // include_examples?: (send nil? #Includes.examples ...)
+        // include_call: {$(send nil? #Includes.examples _ ...) (any_block $(send nil? #Includes.examples _ ...) ...)}
+        // NodePattern checks the arity before it calls the predicate.
         let includes: Vec<ruby_prism::CallNode> = stmts
             .iter()
-            .filter_map(helpers::rspec::send_call)
-            .filter(|c| c.receiver().is_none() && l.inc_examples.has(method_name(c)))
+            .filter_map(|s| s.as_call_node())
+            .filter(|c| c.receiver().is_none() && !send_args(c).is_empty() && l.inc_examples.has(method_name(c)))
             .collect();
-        if includes.len() < 2 {
-            return;
-        }
         let src = cx.src;
         let items: Vec<Item> = includes
             .iter()
             .filter(|c| send_args(c).iter().all(|a| helpers::rspec::recursive_literal_or_const(a)))
             .map(|c| {
                 let args = send_args(c);
-                // shared_examples_name: the first argument (RuboCop raises without one)
-                let name = args.first().map(|a| node_text(a).to_string()).unwrap_or_default();
-                (helpers::rspec::skeys(src, &args), (send_range(c), name))
+                let name = node_text(&args[0]).to_string();
+                (format!("{}|{}", helpers::rspec::skeys(src, &args), block_key(src, c)), (send_range(c), name))
             })
             .collect();
         for group in helpers::rspec::repeated_groups(items) {
@@ -45,5 +42,24 @@ impl Cop for RepeatedIncludeExample {
                 cx.add(*s, *e, msg);
             }
         }
+    }
+}
+
+/// signature's `call.block_node&.children&.drop(1)`: a structural key of the customization
+/// block's parameters and body (`nil` without a block). The block's s-expression holds its send
+/// on the second line (`  (send nil :name`), which is not part of the key.
+fn block_key(src: &crate::source::Source, call: &ruby_prism::CallNode) -> String {
+    if helpers::rspec::block_of(call).is_none() {
+        return "nil".to_string();
+    }
+    match helpers::parser_sexp::sexp(&call.as_node(), src) {
+        Some(sexp) => {
+            let mut lines = sexp.split('\n');
+            let head = lines.next().unwrap_or_default();
+            lines.next();
+            format!("{head}\n{}", lines.collect::<Vec<_>>().join("\n"))
+        }
+        // a subtree the printer does not know: the block's text
+        None => format!("?{}", src.slice(send_range(call).1, helpers::rspec::node_range(&call.as_node()).1)),
     }
 }

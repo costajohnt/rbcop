@@ -1,10 +1,16 @@
-==> offenses exit=1 87 <==
+==> offenses exit=1 174 <==
 002/002_spec.rb:1:23: C: [Correctable] RSpec/EmptyMetadata: Avoid empty metadata hash.
+003/003_spec.rb:2:10: C: [Correctable] RSpec/EmptyMetadata: Avoid empty metadata hash.
 
-==> autocorrect exit=0 85 <==
+==> autocorrect exit=0 170 <==
 002/002_spec.rb:1:23: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+003/003_spec.rb:2:10: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
 
 ==> corrected/002/002_spec.rb 28 <==
+describe 'Something' do
+end
+
+==> corrected/003/003_spec.rb 28 <==
 describe 'Something' do
 end
 

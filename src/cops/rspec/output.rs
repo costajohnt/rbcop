@@ -41,7 +41,11 @@ impl Cop for Output {
         let name = method_name(&call);
         let output = match call.receiver() {
             // (send nil? KERNEL_METHODS ...)
-            None => matches!(name, "ap" | "p" | "pp" | "pretty_print" | "print" | "puts"),
+            // [(send nil? KERNEL_METHODS ...) !(send nil? :p)]
+            None => {
+                matches!(name, "ap" | "p" | "pp" | "pretty_print" | "print" | "puts")
+                    && !(name == "p" && send_args(&call).is_empty())
+            }
             // (send {(gvar #match_gvar?) (const {nil? cbase} {:STDOUT :STDERR})} IO_METHODS ...)
             Some(r) => {
                 matches!(name, "binwrite" | "syswrite" | "write" | "write_nonblock")

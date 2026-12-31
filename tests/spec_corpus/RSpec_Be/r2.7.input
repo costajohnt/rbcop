@@ -15,11 +15,37 @@ it { expect(foo).to be }
 it { expect(foo).not_to be }
 it { expect(foo).to_not be }
 
-==> 002/002_spec.rb 60 <==
+==> 002/002_spec.rb 94 <==
 it { expect(foo).to be(1) }
 it { expect(foo).not_to be(0) }
+it { expect([42]).to all be(42) }
 
-==> 003/003_spec.rb 67 <==
+==> 003/003_spec.rb 83 <==
+expect(value).to be(&:positive?)
+expect(value).not_to be { |item| item.positive? }
+
+==> 004/004_spec.rb 92 <==
+expect(values).to all be(&:positive?)
+expect(values).to all(be { |value| value.positive? })
+
+==> 005/005_spec.rb 237 <==
+expect(value).to be(&:positive?).and(
+  be { |item| item.positive? }
+)
+expect(value).to be_a(Integer).or(be(&:positive?))
+expect(values).to all(be(&:positive?)) & be_a(Array)
+expect(value).to be { |item| item.positive? } | be_a(Integer)
+
+==> 006/006_spec.rb 123 <==
+expect(values).to all satisfy(&:positive?)
+expect(values).to all(satisfy do |value|
+  be(&:positive?).matches?(value)
+end)
+
+==> 007/007_spec.rb 42 <==
+it { expect(-1).to self.be(&:positive?) }
+
+==> 008/008_spec.rb 67 <==
 it { expect(foo).to be_truthy }
 it { expect(foo).not_to be_falsy }
 

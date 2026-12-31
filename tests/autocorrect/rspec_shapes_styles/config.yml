@@ -1,0 +1,16 @@
+plugins:
+  - rubocop-rspec
+AllCops:
+  SuggestExtensions: false
+  NewCops: enable
+  TargetRubyVersion: 3.4
+RSpec/MetadataStyle:
+  EnforcedStyle: hash
+RSpec/ReturnFromStub:
+  EnforcedStyle: block
+RSpec/InstanceVariable:
+  AssignmentOnly: true
+RSpec/VariableDefinition:
+  EnforcedStyle: strings
+RSpec/VariableName:
+  EnforcedStyle: camelCase

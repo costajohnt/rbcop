@@ -93,7 +93,7 @@ impl Cop for ReturnFromStub {
         let Some(block) = helpers::rspec::plain_block_call(node).and_then(|c| helpers::rspec::block_of(&c)) else { return };
         let mut s = StubIn(false);
         visit_send(&mut s, &call);
-        if !(s.0 || (call.receiver().is_none() && method_name(&call) == "receive" && send_args(&call).len() == 1)) {
+        if !(s.0 || is_stub(&call)) {
             return;
         }
         let body = helpers::rspec::parser_body(block.body());
@@ -119,10 +119,20 @@ impl Cop for ReturnFromStub {
     }
 }
 
+/// contains_stub?: `{(send nil? :receive (...)) (send nil? :receive_message_chain ...)}`
+fn is_stub(n: &CallNode) -> bool {
+    n.receiver().is_none()
+        && match method_name(n) {
+            "receive" => send_args(n).len() == 1,
+            "receive_message_chain" => true,
+            _ => false,
+        }
+}
+
 struct StubIn(bool);
 impl<'pr> Visit<'pr> for StubIn {
     fn visit_call_node(&mut self, n: &CallNode<'pr>) {
-        self.0 |= n.receiver().is_none() && method_name(n) == "receive" && send_args(n).len() == 1;
+        self.0 |= is_stub(n);
         ruby_prism::visit_call_node(self, n);
     }
 }
