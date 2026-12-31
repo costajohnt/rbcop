@@ -19,7 +19,8 @@ impl Cop for ReturnInTestMethod {
         if anc.iter().any(|a| matches!(a, Node::BlockNode { .. } | Node::LambdaNode { .. })) {
             return;
         }
-        if !(0..anc.len()).any(|i| test_case(&anc[i], &anc[..i])) {
+        // The nearest method definition.
+        if !anc.iter().rposition(|a| a.as_def_node().is_some()).is_some_and(|i| test_case(&anc[i], &anc[..i])) {
             return;
         }
         let (s, e) = range(node);

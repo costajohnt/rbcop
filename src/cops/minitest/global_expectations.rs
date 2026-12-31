@@ -46,47 +46,37 @@ impl Cop for GlobalExpectations {
         }
         let (rs, re) = range(&receiver);
         let block_matcher = is_block_matcher(name);
-        // receiver.lambda? (`({block numblock itblock} (send nil? :lambda) ...)`) and its body.
-        let lambda_body = match &receiver {
-            Node::LambdaNode { .. } => Some(receiver.as_lambda_node().unwrap().body()),
-            Node::CallNode { .. } => {
-                let c = receiver.as_call_node().unwrap();
-                match c.block().and_then(|b| b.as_block_node()) {
-                    Some(b) if method_name(&c) == "lambda" && c.receiver().is_none() => Some(b.body()),
-                    _ => None,
-                }
-            }
-            _ => None,
-        };
-        let lambda_src = match &lambda_body {
-            Some(Some(b)) => Some(body_source(b)),
-            Some(None) if block_matcher && method.is_none() => return,
-            _ => None,
+        // lambda_or_proc_block?: its body and where its `{` or `do` starts. A block with numbered
+        // parameters or `it` is no parser `block`.
+        let proc_block = if !helpers::node_types::lambda_or_proc(&receiver) {
+            None
+        } else if let Some(l) = receiver.as_lambda_node() {
+            helpers::node_types::plain_block_params(l.parameters()).then(|| (l.body(), l.opening_loc().start_offset()))
+        } else {
+            block_call(&receiver)
+                .and_then(|c| c.block()?.as_block_node())
+                .map(|b| (b.body(), b.opening_loc().start_offset()))
         };
         let shown = match method {
             Some(_) => preferred.to_string(),
             None if block_matcher => {
-                let body = lambda_src.unwrap_or(&cx.src.text[rs..re]);
-                format!("{preferred} {{ {body} }}")
+                match &proc_block {
+                    Some((None, _)) => format!("{preferred} {{}}"),
+                    Some((Some(body), _)) => format!("{preferred} {{ {} }}", body_source(body)),
+                    None => format!("{preferred} {{ {} }}", &cx.src.text[rs..re]),
+                }
             }
             None => format!("{preferred}({})", &cx.src.text[rs..re]),
         };
         let message = format!("Use `{shown}` instead.");
-        // `receiver.block_type?` excludes numblock/itblock lambdas, which get wrapped instead.
-        let numbered = match &receiver {
-            Node::LambdaNode { .. } => matches!(
-                receiver.as_lambda_node().unwrap().parameters(),
-                Some(Node::NumberedParametersNode { .. }) | Some(Node::ItParametersNode { .. })
-            ),
-            _ => block_call(&receiver).is_none(),
-        };
         cx.add_fix(rs, re, message, |c| {
             if let Some(sel) = dsl_selector {
                 c.replace(sel.start_offset(), sel.end_offset(), preferred);
             } else if block_matcher {
-                match &lambda_src {
-                    Some(body) if !numbered => c.replace(rs, re, &format!("{preferred} {{ {body} }}")),
-                    _ => c.wrap(rs, re, &format!("{preferred} {{ "), " }"),
+                match proc_block {
+                    // The arrow, `lambda` or `proc` with its parameters.
+                    Some((_, open)) => c.replace(rs, open, &format!("{preferred} ")),
+                    None => c.wrap(rs, re, &format!("{preferred} {{ "), " }"),
                 }
             } else {
                 c.wrap(rs, re, &format!("{preferred}("), ")");

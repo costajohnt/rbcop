@@ -8,7 +8,7 @@ running the pinned plugin version below.
 |---|---|---|---|---|
 | rubocop-performance | 1.27.0 | Performance | all 52 | #283 |
 | rubocop-rails | 2.38.0 | Rails | all 138 | #284 |
-| rubocop-minitest | 0.41.0 | Minitest | all 55 | #286 |
+| rubocop-minitest | 0.42.1 | Minitest | all 56 | #286, #987 |
 | rubocop-rspec | 3.11.0 | RSpec | all 116 | #285 |
 | rubocop-rspec_rails | 2.34.0 | RSpecRails | all 11 | #285 |
 | rubocop-factory_bot | 2.28.0 | FactoryBot | all 11 | #285 |
@@ -22,7 +22,7 @@ running the pinned plugin version below.
 Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
 `rubocop >= 1.89.0, < 2.0`, released 2026-09-20;
-rubocop-minitest 0.41.0 requires `rubocop >= 1.89.0, < 2.0`, released 2026-10-02;
+rubocop-minitest 0.42.1 requires `rubocop >= 1.89.0, < 2.0`, released 2026-12-30;
 rubocop-rspec 3.11.0 requires `rubocop ~> 1.92`, released 2026-11-27; rubocop-rspec_rails 2.34.0 requires
 `rubocop ~> 1.89` and `rubocop-rspec ~> 3.5`, released 2026-12-22; rubocop-factory_bot 2.28.0
 requires `rubocop ~> 1.72, >= 1.72.1`; rubocop-capybara 3.1.0 requires `rubocop ~> 1.89`, released
@@ -35,7 +35,7 @@ requires `rubocop >= 1.89, < 2`, released 2026-11-07). The gem's `config/default
 as `config/plugins/<gem>.yml` (MIT, `config/plugins/LICENSE-<gem>`), so the gem need not be
 installed; a different installed version is ignored. When the project's lockfile has a newer release
 of one (or of RuboCop), the config may name cops rbcop does not know yet: rbcop says so on stderr
-(`Warning: rbcop: the lockfile has rubocop-minitest 0.42.1, rbcop implements 0.41.0: it does not know ...`) and leaves
+(`Warning: rbcop: the lockfile has rubocop-minitest 0.43.0, rbcop implements 0.42.1: it does not know ...`) and leaves
 the ones the config does not disable to RuboCop, as it does custom cops. New cops the config does not
 name, and changes to cops rbcop implements, are not noticed.
 

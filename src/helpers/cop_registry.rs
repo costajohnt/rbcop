@@ -42,7 +42,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
     },
     NativePlugin {
         gem: "rubocop-minitest",
-        version: "0.41.0",
+        version: "0.42.1",
         plugin_class: "RuboCop::Minitest::Plugin",
         departments: &["Minitest"],
         default_yml: include_str!("../../config/plugins/rubocop-minitest.yml"),

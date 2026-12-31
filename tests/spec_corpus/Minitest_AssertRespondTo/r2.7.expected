@@ -1,16 +1,30 @@
 ==> offenses exit=1 507 <==
-test/000_test.rb:3:5: C: [Correctable] Minitest/AssertRespondTo: Prefer using `assert_respond_to(self, :do_something, <<~MESSAGE)`.
 test/001_test.rb:3:5: C: [Correctable] Minitest/AssertRespondTo: Prefer using `assert_respond_to(object, :do_something)`.
-test/002_test.rb:3:5: C: [Correctable] Minitest/AssertRespondTo: Prefer using `assert_respond_to(self, :do_something)`.
 test/004_test.rb:3:5: C: [Correctable] Minitest/AssertRespondTo: Prefer using `assert_respond_to(object, :do_something, 'message')`.
+test/005_test.rb:3:5: C: [Correctable] Minitest/AssertRespondTo: Prefer using `assert_respond_to(self, :do_something, <<~MESSAGE)`.
+test/006_test.rb:3:5: C: [Correctable] Minitest/AssertRespondTo: Prefer using `assert_respond_to(self, :do_something)`.
 
 ==> autocorrect exit=0 499 <==
-test/000_test.rb:3:5: C: [Corrected] Minitest/AssertRespondTo: Prefer using `assert_respond_to(self, :do_something, <<~MESSAGE)`.
 test/001_test.rb:3:5: C: [Corrected] Minitest/AssertRespondTo: Prefer using `assert_respond_to(object, :do_something)`.
-test/002_test.rb:3:5: C: [Corrected] Minitest/AssertRespondTo: Prefer using `assert_respond_to(self, :do_something)`.
 test/004_test.rb:3:5: C: [Corrected] Minitest/AssertRespondTo: Prefer using `assert_respond_to(object, :do_something, 'message')`.
+test/005_test.rb:3:5: C: [Corrected] Minitest/AssertRespondTo: Prefer using `assert_respond_to(self, :do_something, <<~MESSAGE)`.
+test/006_test.rb:3:5: C: [Corrected] Minitest/AssertRespondTo: Prefer using `assert_respond_to(self, :do_something)`.
 
-==> corrected/test/000_test.rb 151 <==
+==> corrected/test/001_test.rb 110 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    assert_respond_to(object, :do_something)
+  end
+end
+
+==> corrected/test/004_test.rb 121 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    assert_respond_to(object, :do_something, 'message')
+  end
+end
+
+==> corrected/test/005_test.rb 151 <==
 class FooTest < Minitest::Test
   def test_do_something
     assert_respond_to(self, :do_something, <<~MESSAGE
@@ -20,24 +34,10 @@ class FooTest < Minitest::Test
   end
 end
 
-==> corrected/test/001_test.rb 110 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    assert_respond_to(object, :do_something)
-  end
-end
-
-==> corrected/test/002_test.rb 108 <==
+==> corrected/test/006_test.rb 108 <==
 class FooTest < Minitest::Test
   def test_do_something
     assert_respond_to(self, :do_something)
-  end
-end
-
-==> corrected/test/004_test.rb 121 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    assert_respond_to(object, :do_something, 'message')
   end
 end
 
