@@ -357,7 +357,11 @@ fn fallback_entries_do_not_fill_the_cache() {
         fs::write(dir.join(f), "puts 1\n").unwrap();
     }
     rbcop(&dir, &[]);
-    let own = below(&dir.join("cache-root/rbcop_cache")).iter().flat_map(|d| below(d)).flat_map(|d| below(&d)).collect::<Vec<_>>();
+    let own = below(&dir.join("cache-root/rbcop_cache"))
+        .iter()
+        .flat_map(|d| below(d))
+        .flat_map(|d| below(&d))
+        .collect::<Vec<_>>();
     assert_eq!(own.len(), 3);
     for f in &own {
         fs::copy(f, format!("{}-fallback", f.display())).unwrap();

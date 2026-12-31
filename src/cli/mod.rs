@@ -2169,9 +2169,10 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                         format!("{}|fallback|{program}|{loaded}", signatures[&(std::sync::Arc::as_ptr(c) as usize)])
                     };
                     let hits = std::cell::RefCell::new(std::collections::HashMap::new());
-                    let child_key = |cache: &cache::Cache, p: &Path, c: &std::sync::Arc<Resolved>, loaded: &str, b: &[u8]| {
-                        cache.key(p, &signature(c, loaded), b).map(|k| k + cache::FALLBACK)
-                    };
+                    let child_key =
+                        |cache: &cache::Cache, p: &Path, c: &std::sync::Arc<Resolved>, loaded: &str, b: &[u8]| {
+                            cache.key(p, &signature(c, loaded), b).map(|k| k + cache::FALLBACK)
+                        };
                     // The key of each file the child is about to inspect, as it is now.
                     let misses = std::cell::RefCell::new(std::collections::HashMap::new());
                     let lookup = |loaded: &str| {
