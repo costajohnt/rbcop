@@ -455,6 +455,20 @@ pub fn lexer_edits(text: &str, tokens: &[Token], errors: &[(&str, usize, usize)]
     (edits, found)
 }
 
+/// Backslashes before CR CR LF (`\r\n` here: `text` has CRLF made LF), where Prism continues the line and
+/// the parser gem's lexer reports a stray backslash and ends it. As `lexer_edits`.
+pub fn backslash_before_cr(text: &str, tokens: &[Token]) -> (Vec<(usize, u8)>, Found) {
+    let (mut edits, mut found) = (Vec::new(), Vec::new());
+    for (at, _) in text.match_indices("\\\r\n") {
+        // In a string, comment or heredoc body it belongs to a token.
+        if !tokens.iter().any(|t| t.start <= at && at < t.end) {
+            found.push((at, at + 1, "bare backslash only allowed before newline".to_string()));
+            edits.push((at, b' '));
+        }
+    }
+    (edits, found)
+}
+
 /// The integer at `start` when lexer.rl reports it: where it ends, and the error.
 fn bad_number(b: &[u8], start: usize) -> Option<(usize, (usize, usize, String))> {
     let at = |i: usize| b.get(i).copied().unwrap_or(0);
@@ -2112,15 +2126,14 @@ impl<'pr> Visit<'pr> for Walk<'_> {
         let params = n.parameters();
         if n.equal_loc().is_some() && self.target >= 3.0 {
             self.endless.insert(kw);
-            // 3.0 takes only an `arg` as the body: a command call fails at its first argument.
-            if (3.0..3.1).contains(&self.target) {
-                let body = n.body().and_then(|b| b.as_statements_node()).and_then(|s| s.body().iter().next());
-                if let Some(c) = body.as_ref().and_then(|b| b.as_call_node()) {
-                    let name = String::from_utf8_lossy(c.name().as_slice()).into_owned();
-                    let command = c.opening_loc().is_none() && !crate::helpers::node_types::is_operator_method(&name);
-                    if let Some(a) = c.arguments().and_then(|a| a.arguments().iter().next()).filter(|_| command) {
-                        self.violation(a.location().start_offset(), 3.1);
-                    }
+            let body = n.body().and_then(|b| b.as_statements_node()).and_then(|s| s.body().iter().next());
+            if let Some((arg, block)) = body.as_ref().and_then(command_parts) {
+                // 3.0 takes only an `arg` as the body: a command fails at its first argument. 3.1 and
+                // 3.2 take a command, but not its `do` block.
+                if self.target < 3.1 {
+                    self.violation(arg, 3.1);
+                } else if let Some(at) = block {
+                    self.violation(at, 3.3);
                 }
             }
         } else {
@@ -2883,6 +2896,30 @@ fn command_asgn(node: &Node) -> bool {
 fn setter_value<'pr>(node: &Node<'pr>) -> Option<Node<'pr>> {
     let setter = node.as_call_node().filter(|c| c.equal_loc().is_some())?;
     setter.arguments()?.arguments().last()
+}
+
+/// The first argument of `node` when it is a command (a call, `super`, `yield` or `return` whose
+/// arguments have no parentheses; also before a modifier `rescue`), and its `do` block's start.
+fn command_parts(node: &Node) -> Option<(usize, Option<usize>)> {
+    if let Some(r) = node.as_rescue_modifier_node() {
+        return command_parts(&r.expression());
+    }
+    let (args, block) = if let Some(c) = node.as_call_node() {
+        let name = String::from_utf8_lossy(c.name().as_slice()).into_owned();
+        if c.opening_loc().is_some() || crate::helpers::node_types::is_operator_method(&name) {
+            return None;
+        }
+        (c.arguments(), c.block())
+    } else if let Some(s) = node.as_super_node().filter(|s| s.lparen_loc().is_none()) {
+        (s.arguments(), s.block())
+    } else if let Some(y) = node.as_yield_node().filter(|y| y.lparen_loc().is_none()) {
+        (y.arguments(), None)
+    } else {
+        (node.as_return_node()?.arguments(), None)
+    };
+    let first = args?.arguments().iter().next()?.location().start_offset();
+    let block = block.and_then(|b| b.as_block_node()).map(|b| b.opening_loc()).filter(|o| o.as_slice() == b"do");
+    Some((first, block.map(|o| o.start_offset())))
 }
 
 /// `command_asgn`'s command (a call, `super`, `yield`, `return`, `break`, `next` with arguments
