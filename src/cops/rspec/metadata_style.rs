@@ -41,44 +41,46 @@ impl Cop for MetadataStyle {
                     }
                     let value = helpers::rails::sym_value(symbol).unwrap_or_default();
                     let pair = format!("{value}: true");
-                    // remove_symbol
-                    let (rs, re) = helpers::rails::left_space_and_comma(text, s, e);
-                    // insert_pair
-                    let insert: (usize, usize, String, bool) = match last_hash {
-                        None => match owner.closing_loc() {
-                            Some(c) => (c.start_offset(), c.end_offset(), format!(", {pair}"), false),
-                            None => {
-                                let end = send_range(&owner).1;
-                                (end, end, format!(", {pair}"), false)
-                            }
-                        },
+                    // The symbol's text becomes a `name:` label: only a plain one is written.
+                    let plain = LABEL.is_match(&value);
+                    // the last argument is rewritten in place
+                    if all.last().is_some_and(|l| helpers::rspec::node_range(l) == (s, e)) {
+                        if !plain {
+                            cx.add_withheld_fix(s, e, msg.clone());
+                            continue;
+                        }
+                        cx.add_fix(s, e, msg.clone(), |c| c.replace(s, e, &pair));
+                        continue;
+                    }
+                    // remove_with_preceding_comma
+                    let (rs, re) = helpers::rspec::with_preceding_comma(text, s, e);
+                    // insert_pair: (range, text), inserted after the range
+                    let insert: (usize, usize, String) = match last_hash {
+                        None => {
+                            let (ls, le) = helpers::rspec::node_range(all.last().unwrap());
+                            (ls, le, format!(", {pair}"))
+                        }
                         Some(h) => {
                             let elems = helpers::rails::hash_elements(h).unwrap();
                             if elems.iter().any(|e| e.as_assoc_node().is_some()) {
                                 let (ls, le) = helpers::rspec::node_range(elems.last().unwrap());
-                                (ls, le, format!(", {pair}"), true)
+                                (ls, le, format!(", {pair}"))
                             } else if let Some(hn) = h.as_hash_node() {
                                 let open = hn.opening_loc();
-                                (open.start_offset(), open.end_offset(), format!(" {pair} "), true)
+                                (open.start_offset(), open.end_offset(), format!(" {pair} "))
                             } else {
                                 // `loc.begin` of a hash without braces is nil: RuboCop raises
                                 continue;
                             }
                         }
                     };
-                    // The symbol's text becomes a `name:` label: only a plain one is written.
-                    if !LABEL.is_match(&value) {
+                    if !plain {
                         cx.add_withheld_fix(s, e, msg.clone());
                         continue;
                     }
                     cx.add_fix(s, e, msg.clone(), |c| {
                         c.remove(rs, re);
-                        let (is, ie, ref t, after) = insert;
-                        if after {
-                            c.insert_after(is, ie, t);
-                        } else {
-                            c.insert_before(is, ie, t);
-                        }
+                        c.insert_after(insert.0, insert.1, &insert.2);
                     });
                 }
             } else if style == "symbol" {
@@ -98,7 +100,7 @@ impl Cop for MetadataStyle {
                     }
                     let (s, e) = helpers::rspec::node_range(el);
                     let remove = if !braces || i > 0 {
-                        helpers::rails::left_space_and_comma(text, s, e)
+                        helpers::rspec::with_preceding_comma(text, s, e)
                     } else if i + 1 < elems.len() {
                         let (cs, ce) = helpers::rails::range_with_surrounding_comma(text, s, e, false, true);
                         range_with_surrounding_space(text, cs, ce, Surrounding { side: Side::Right, ..Default::default() })

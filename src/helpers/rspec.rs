@@ -1460,6 +1460,15 @@ pub fn metadata_lists<'pr>(l: &Language, node: &Node<'pr>) -> Vec<(CallNode<'pr>
     out
 }
 
+/// Metadata#remove_with_preceding_comma's range: the node with the whitespace before it (line
+/// breaks and the spaces before them included) and the comma before that.
+pub fn with_preceding_comma(src: &str, start: usize, end: usize) -> (usize, usize) {
+    use helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
+    let opts = Surrounding { side: Side::Left, whitespace: true, ..Default::default() };
+    let (s, e) = range_with_surrounding_space(src, start, end, opts);
+    helpers::rails::range_with_surrounding_comma(src, s, e, true, false)
+}
+
 /// Metadata#on_metadata_arguments: (leading arguments, trailing hash).
 pub fn split_metadata<'a, 'pr>(args: &'a [Node<'pr>]) -> (&'a [Node<'pr>], Option<&'a Node<'pr>>) {
     match args.last() {
