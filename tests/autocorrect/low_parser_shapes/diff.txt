@@ -1,0 +1,2462 @@
+ImplicitStringConcatenation_00.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_01.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_02.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_03.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_03.rb:1:15: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+ImplicitStringConcatenation_04.rb:1:11: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+ImplicitStringConcatenation_05.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_06.rb:1:12: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+ImplicitStringConcatenation_07.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_08.rb:1:6: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate array elements, separate them with a comma.
+ImplicitStringConcatenation_09.rb:1:9: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+ImplicitStringConcatenation_10.rb:1:1: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+ImplicitStringConcatenation_10.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+ImplicitStringConcatenation_11.rb:1:9: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_12.rb:1:8: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_12.rb:1:21: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'c' and 'd' into a single string literal, rather than using implicit string concatenation.
+MemoizedInstanceVariableName_00.rb:4:3: C: [Corrected] Naming/MemoizedInstanceVariableName: Memoized variable `@baz` does not match method name `foo`. Use `@foo` instead.
+MemoizedInstanceVariableName_01.rb:6:3: C: [Corrected] Naming/MemoizedInstanceVariableName: Memoized variable `@baz` does not match method name `foo`. Use `@foo` instead.
+MemoizedInstanceVariableName_05.rb:8:3: C: [Corrected] Naming/MemoizedInstanceVariableName: Memoized variable `@baz` does not match method name `foo`. Use `@foo` instead.
+MemoizedInstanceVariableName_08.rb:4:3: C: [Corrected] Naming/MemoizedInstanceVariableName: Memoized variable `@baz` does not match method name `foo`. Use `@foo` instead.
+RedundantAssignment_00.rb:3:5: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_01.rb:2:4: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_02.rb:2:15: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_03.rb:2:3: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_04.rb:3:5: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_04.rb:6:5: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_05.rb:3:6: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RegexpAsCondition_00.rb:1:4: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_05.rb:1:9: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_08.rb:1:4: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_09.rb:1:5: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_11.rb:2:4: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_12.rb:1:5: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_13.rb:1:1: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_15.rb:4:13: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_16.rb:1:6: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_16.rb:1:13: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_18.rb:1:8: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_19.rb:1:6: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_20.rb:1:4: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_21.rb:1:9: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+TrailingBodyOnClass_00.rb:1:11: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:2:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:3:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:4:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:5:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:6:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:7:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:8:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:9:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:10:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:11:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:12:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:13:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:14:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:15:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:16:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:17:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:18:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:19:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:20:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:21:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:22:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:23:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:24:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:25:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:26:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:27:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:28:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:29:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:30:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:31:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:32:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:33:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:34:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:35:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:36:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:37:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:38:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:39:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:40:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:41:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:42:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:43:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:44:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:45:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:46:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:47:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:48:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:49:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:50:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:51:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:52:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:53:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:54:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:55:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:56:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:57:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:58:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:59:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:60:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:61:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:62:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:63:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:64:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:65:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:66:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:67:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:68:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:69:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:70:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:71:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:72:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:73:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:74:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:75:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:76:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:77:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:78:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:79:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:80:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:81:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:82:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:83:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:84:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:85:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:86:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:87:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:88:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:89:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:90:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:91:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:92:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:93:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:94:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:95:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:96:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:97:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:98:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:99:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:100:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:101:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:102:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:103:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:104:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:105:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:106:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:107:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:108:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:109:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:110:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:111:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:112:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:113:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:114:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:115:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:116:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:117:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:118:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:119:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:120:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:121:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:122:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:123:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:124:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:125:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:126:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:127:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:128:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:129:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:130:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:131:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:132:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:133:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:134:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:135:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:136:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:137:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:138:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:139:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:140:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:141:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:142:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:143:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:144:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:145:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:146:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:147:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:148:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:149:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:150:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:151:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:152:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:153:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:154:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:155:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:156:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:157:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:158:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:159:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:160:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:161:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:162:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:163:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:164:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:165:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:166:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:167:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:168:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:169:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:170:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:171:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:172:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:173:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:174:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:175:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:176:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:177:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:178:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:179:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:180:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:181:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:182:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:183:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:184:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:185:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:186:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:187:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:188:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:189:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:190:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:191:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:192:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:193:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:194:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:195:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:196:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:197:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:198:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:199:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_00.rb:200:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:1:11: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:2:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:3:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:4:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:5:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:6:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:7:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:8:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:9:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:10:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:11:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:12:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:13:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:14:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:15:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:16:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:17:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:18:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:19:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:20:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:21:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:22:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:23:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:24:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:25:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:26:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:27:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:28:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:29:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:30:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:31:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:32:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:33:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:34:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:35:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:36:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:37:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:38:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:39:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:40:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:41:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:42:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:43:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:44:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:45:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:46:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:47:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:48:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:49:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:50:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:51:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:52:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:53:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:54:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:55:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:56:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:57:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:58:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:59:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:60:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:61:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:62:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:63:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:64:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:65:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:66:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:67:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:68:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:69:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:70:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:71:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:72:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:73:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:74:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:75:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:76:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:77:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:78:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:79:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:80:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:81:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:82:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:83:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:84:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:85:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:86:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:87:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:88:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:89:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:90:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:91:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:92:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:93:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:94:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:95:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:96:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:97:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:98:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:99:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:100:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:101:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:102:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:103:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:104:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:105:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:106:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:107:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:108:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:109:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:110:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:111:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:112:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:113:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:114:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:115:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:116:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:117:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:118:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:119:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:120:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:121:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:122:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:123:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:124:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:125:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:126:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:127:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:128:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:129:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:130:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:131:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:132:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:133:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:134:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:135:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:136:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:137:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:138:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:139:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:140:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:141:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:142:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:143:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:144:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:145:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:146:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:147:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:148:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:149:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:150:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:151:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:152:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:153:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:154:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:155:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:156:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:157:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:158:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:159:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:160:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:161:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:162:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:163:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:164:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:165:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:166:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:167:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:168:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:169:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:170:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:171:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:172:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:173:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:174:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:175:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:176:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:177:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:178:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:179:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:180:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:181:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:182:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:183:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:184:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:185:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:186:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:187:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:188:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:189:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:190:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:191:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:192:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:193:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:194:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:195:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:196:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:197:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:198:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:199:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:200:3: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_02.rb:1:10: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_03.rb:1:15: F: Lint/Syntax: unexpected '('; expected a newline or a ';' after the singleton class (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+TrailingBodyOnClass_03.rb:1:17: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnMethodDefinition_00.rb:1:11: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_00.rb:2:4: F: Lint/Syntax: unexpected ';'; expected a `)` to close the parameters (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+TrailingBodyOnMethodDefinition_00.rb:2:7: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+TrailingBodyOnMethodDefinition_01.rb:1:11: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_02.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_03.rb:1:13: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:1:13: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:2:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:3:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:4:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:5:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:6:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:7:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:8:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:9:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:10:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:11:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:12:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:13:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:14:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:15:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:16:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:17:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:18:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:19:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:20:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:21:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:22:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:23:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:24:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:25:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:26:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:27:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:28:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:29:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:30:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:31:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:32:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:33:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:34:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:35:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:36:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:37:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:38:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:39:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:40:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:41:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:42:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:43:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:44:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:45:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:46:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:47:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:48:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:49:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:50:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:51:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:52:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:53:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:54:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:55:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:56:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:57:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:58:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:59:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:60:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:61:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:62:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:63:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:64:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:65:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:66:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:67:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:68:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:69:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:70:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:71:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:72:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:73:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:74:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:75:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:76:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:77:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:78:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:79:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:80:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:81:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:82:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:83:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:84:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:85:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:86:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:87:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:88:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:89:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:90:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:91:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:92:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:93:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:94:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:95:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:96:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:97:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:98:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:99:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:100:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:101:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:102:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:103:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:104:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:105:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:106:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:107:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:108:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:109:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:110:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:111:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:112:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:113:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:114:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:115:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:116:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:117:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:118:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:119:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:120:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:121:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:122:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:123:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:124:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:125:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:126:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:127:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:128:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:129:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:130:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:131:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:132:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:133:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:134:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:135:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:136:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:137:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:138:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:139:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:140:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:141:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:142:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:143:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:144:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:145:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:146:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:147:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:148:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:149:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:150:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:151:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:152:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:153:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:154:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:155:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:156:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:157:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:158:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:159:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:160:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:161:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:162:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:163:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:164:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:165:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:166:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:167:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:168:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:169:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:170:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:171:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:172:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:173:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:174:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:175:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:176:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:177:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:178:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:179:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:180:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:181:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:182:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:183:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:184:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:185:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:186:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:187:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:188:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:189:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:190:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:191:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:192:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:193:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:194:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:195:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:196:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:197:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:198:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:199:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:200:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_05.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_06.rb:1:11: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_07.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_08.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_09.rb:2:3: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_10.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnModule_00.rb:1:12: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:2:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:3:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:4:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:5:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:6:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:7:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:8:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:9:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:10:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:11:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:12:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:13:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:14:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:15:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:16:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:17:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:18:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:19:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:20:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:21:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:22:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:23:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:24:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:25:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:26:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:27:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:28:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:29:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:30:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:31:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:32:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:33:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:34:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:35:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:36:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:37:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:38:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:39:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:40:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:41:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:42:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:43:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:44:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:45:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:46:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:47:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:48:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:49:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:50:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:51:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:52:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:53:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:54:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:55:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:56:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:57:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:58:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:59:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:60:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:61:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:62:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:63:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:64:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:65:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:66:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:67:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:68:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:69:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:70:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:71:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:72:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:73:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:74:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:75:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:76:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:77:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:78:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:79:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:80:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:81:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:82:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:83:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:84:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:85:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:86:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:87:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:88:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:89:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:90:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:91:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:92:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:93:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:94:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:95:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:96:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:97:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:98:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:99:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:100:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:101:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:102:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:103:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:104:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:105:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:106:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:107:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:108:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:109:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:110:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:111:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:112:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:113:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:114:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:115:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:116:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:117:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:118:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:119:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:120:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:121:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:122:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:123:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:124:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:125:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:126:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:127:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:128:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:129:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:130:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:131:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:132:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:133:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:134:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:135:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:136:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:137:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:138:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:139:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:140:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:141:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:142:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:143:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:144:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:145:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:146:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:147:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:148:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:149:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:150:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:151:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:152:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:153:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:154:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:155:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:156:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:157:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:158:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:159:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:160:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:161:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:162:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:163:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:164:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:165:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:166:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:167:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:168:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:169:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:170:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:171:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:172:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:173:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:174:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:175:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:176:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:177:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:178:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:179:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:180:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:181:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:182:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:183:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:184:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:185:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:186:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:187:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:188:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:189:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:190:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:191:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:192:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:193:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:194:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:195:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:196:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:197:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:198:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:199:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_00.rb:200:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:1:12: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:2:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:3:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:4:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:5:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:6:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:7:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:8:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:9:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:10:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:11:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:12:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:13:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:14:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:15:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:16:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:17:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:18:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:19:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:20:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:21:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:22:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:23:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:24:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:25:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:26:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:27:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:28:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:29:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:30:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:31:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:32:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:33:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:34:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:35:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:36:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:37:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:38:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:39:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:40:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:41:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:42:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:43:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:44:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:45:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:46:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:47:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:48:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:49:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:50:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:51:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:52:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:53:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:54:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:55:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:56:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:57:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:58:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:59:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:60:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:61:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:62:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:63:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:64:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:65:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:66:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:67:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:68:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:69:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:70:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:71:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:72:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:73:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:74:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:75:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:76:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:77:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:78:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:79:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:80:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:81:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:82:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:83:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:84:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:85:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:86:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:87:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:88:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:89:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:90:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:91:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:92:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:93:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:94:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:95:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:96:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:97:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:98:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:99:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:100:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:101:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:102:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:103:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:104:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:105:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:106:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:107:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:108:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:109:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:110:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:111:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:112:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:113:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:114:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:115:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:116:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:117:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:118:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:119:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:120:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:121:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:122:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:123:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:124:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:125:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:126:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:127:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:128:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:129:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:130:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:131:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:132:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:133:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:134:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:135:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:136:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:137:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:138:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:139:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:140:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:141:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:142:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:143:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:144:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:145:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:146:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:147:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:148:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:149:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:150:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:151:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:152:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:153:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:154:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:155:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:156:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:157:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:158:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:159:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:160:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:161:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:162:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:163:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:164:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:165:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:166:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:167:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:168:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:169:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:170:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:171:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:172:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:173:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:174:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:175:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:176:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:177:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:178:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:179:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:180:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:181:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:182:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:183:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:184:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:185:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:186:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:187:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:188:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:189:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:190:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:191:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:192:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:193:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:194:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:195:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:196:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:197:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:198:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:199:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:200:3: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+UselessAssignment_00.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_01.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_02.rb:2:3: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_03.rb:2:3: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_04.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_05.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_06.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_07.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_08.rb:2:3: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_09.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_10.rb:2:3: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+
+--- a/ImplicitStringConcatenation_00.rb
++++ b/ImplicitStringConcatenation_00.rb
+@@ -1 +1 @@
+-foo['a' 'b'] += 1
++foo['a' + 'b'] += 1
+--- a/ImplicitStringConcatenation_01.rb
++++ b/ImplicitStringConcatenation_01.rb
+@@ -1 +1 @@
+-foo['a' 'b'] ||= 1
++foo['a' + 'b'] ||= 1
+--- a/ImplicitStringConcatenation_02.rb
++++ b/ImplicitStringConcatenation_02.rb
+@@ -1 +1 @@
+-foo['a' 'b'] &&= 1
++foo['a' + 'b'] &&= 1
+--- a/ImplicitStringConcatenation_03.rb
++++ b/ImplicitStringConcatenation_03.rb
+@@ -1 +1 @@
+-foo['a' 'b'], x = 1, 2
++foo['a' + 'b'], _ = 1, 2
+--- a/ImplicitStringConcatenation_04.rb
++++ b/ImplicitStringConcatenation_04.rb
+@@ -1 +1 @@
+-foo[1] += 'a' 'b'
++foo[1] += 'a' + 'b'
+--- a/ImplicitStringConcatenation_05.rb
++++ b/ImplicitStringConcatenation_05.rb
+@@ -1 +1 @@
+-foo['a' 'b'] = 1
++foo['a' + 'b'] = 1
+--- a/ImplicitStringConcatenation_06.rb
++++ b/ImplicitStringConcatenation_06.rb
+@@ -1 +1 @@
+-foo.bar += 'a' 'b'
++foo.bar += 'a' + 'b'
+--- a/ImplicitStringConcatenation_07.rb
++++ b/ImplicitStringConcatenation_07.rb
+@@ -1 +1 @@
+-foo['a' 'b']
++foo['a' + 'b']
+--- a/ImplicitStringConcatenation_08.rb
++++ b/ImplicitStringConcatenation_08.rb
+@@ -1 +1 @@
+-foo[['a' 'b']] += 1
++foo[['a' + 'b']] += 1
+--- a/ImplicitStringConcatenation_09.rb
++++ b/ImplicitStringConcatenation_09.rb
+@@ -1 +1 @@
+-foo&.[]('a' 'b')
++foo&.[]('a' + 'b')
+--- a/ImplicitStringConcatenation_10.rb
++++ b/ImplicitStringConcatenation_10.rb
+@@ -1 +1 @@
+-x = 'a' 'b'
++'a' + 'b'
+--- a/ImplicitStringConcatenation_11.rb
++++ b/ImplicitStringConcatenation_11.rb
+@@ -1,2 +1,2 @@
+-for foo['a' 'b'] in y
++for foo['a' + 'b'] in y
+ end
+--- a/ImplicitStringConcatenation_12.rb
++++ b/ImplicitStringConcatenation_12.rb
+@@ -1 +1 @@
+-foo[x, 'a' 'b'] ||= 'c' 'd'
++foo[x, 'a' + 'b'] ||= 'c' + 'd'
+--- a/MemoizedInstanceVariableName_00.rb
++++ b/MemoizedInstanceVariableName_00.rb
+@@ -1,5 +1,5 @@
+ def foo
+   bar
+ ensure
+-  @baz ||= 1
++  @foo ||= 1
+ end
+--- a/MemoizedInstanceVariableName_01.rb
++++ b/MemoizedInstanceVariableName_01.rb
+@@ -3,5 +3,5 @@
+ rescue
+   1
+ else
+-  @baz ||= 1
++  @foo ||= 1
+ end
+--- a/MemoizedInstanceVariableName_05.rb
++++ b/MemoizedInstanceVariableName_05.rb
+@@ -5,5 +5,5 @@
+ else
+   2
+ ensure
+-  @baz ||= 1
++  @foo ||= 1
+ end
+--- a/MemoizedInstanceVariableName_08.rb
++++ b/MemoizedInstanceVariableName_08.rb
+@@ -1,5 +1,5 @@
+ define_method(:foo) do
+   bar
+ ensure
+-  @baz ||= 1
++  @foo ||= 1
+ end
+--- a/RedundantAssignment_00.rb
++++ b/RedundantAssignment_00.rb
+@@ -1,6 +1,6 @@
+ def a
+   begin
+-    x = 1
+-    x
++    1
++    
+   end rescue nil
+ end
+--- a/RedundantAssignment_01.rb
++++ b/RedundantAssignment_01.rb
+@@ -1,3 +1,3 @@
+ def a
+-  (x = 1; x) rescue nil
++  (1; ) rescue nil
+ end
+--- a/RedundantAssignment_02.rb
++++ b/RedundantAssignment_02.rb
+@@ -1,3 +1,3 @@
+ def a
+-  foo rescue (x = 1; x)
++  foo rescue (1; )
+ end
+--- a/RedundantAssignment_03.rb
++++ b/RedundantAssignment_03.rb
+@@ -1,4 +1,4 @@
+ def a
+-  x = 1 rescue 2
+-  x
++  1 rescue 2
++  
+ end
+--- a/RedundantAssignment_04.rb
++++ b/RedundantAssignment_04.rb
+@@ -1,9 +1,9 @@
+ def a
+   begin
+-    x = 1
+-    x
++    1
++    
+   rescue
+-    y = 2
+-    y
++    2
++    
+   end
+ end
+--- a/RedundantAssignment_05.rb
++++ b/RedundantAssignment_05.rb
+@@ -1,5 +1,5 @@
+ def self.a
+   if b
+-    (x = 1; x) rescue 2
++    (1; ) rescue 2
+   end
+ end
+--- a/RegexpAsCondition_00.rb
++++ b/RegexpAsCondition_00.rb
+@@ -1,3 +1,3 @@
+-if /a/
++if /a/ =~ $_
+   1
+ end
+--- a/RegexpAsCondition_05.rb
++++ b/RegexpAsCondition_05.rb
+@@ -1 +1 @@
+-x while /a/
++x while /a/ =~ $_
+--- a/RegexpAsCondition_08.rb
++++ b/RegexpAsCondition_08.rb
+@@ -1,3 +1,3 @@
+-if /a/ && b
++if /a/ =~ $_ && b
+   1
+ end
+--- a/RegexpAsCondition_09.rb
++++ b/RegexpAsCondition_09.rb
+@@ -1,3 +1,3 @@
+-if !/a/
++if !(/a/ =~ $_)
+   1
+ end
+--- a/RegexpAsCondition_11.rb
++++ b/RegexpAsCondition_11.rb
+@@ -1,3 +1,3 @@
+ if x
+-  !/a/
++  !(/a/ =~ $_)
+ end
+--- a/RegexpAsCondition_12.rb
++++ b/RegexpAsCondition_12.rb
+@@ -1,3 +1,3 @@
+-if (/a/)
++if (/a/ =~ $_)
+   1
+ end
+--- a/RegexpAsCondition_13.rb
++++ b/RegexpAsCondition_13.rb
+@@ -1 +1 @@
+-/a/ ? 1 : 2
++/a/ =~ $_ ? 1 : 2
+--- a/RegexpAsCondition_15.rb
++++ b/RegexpAsCondition_15.rb
+@@ -1,5 +1,5 @@
+ if x
+   begin
+     1
+-  end while /a/
++  end while /a/ =~ $_
+ end
+--- a/RegexpAsCondition_16.rb
++++ b/RegexpAsCondition_16.rb
+@@ -1 +1 @@
+-x if /a/ .. /b/
++x if /a/ =~ $_ .. /b/ =~ $_
+--- a/RegexpAsCondition_18.rb
++++ b/RegexpAsCondition_18.rb
+@@ -1,3 +1,3 @@
+-if not(/a/)
++if !(/a/ =~ $_)
+  1
+ end
+--- a/RegexpAsCondition_19.rb
++++ b/RegexpAsCondition_19.rb
+@@ -1,3 +1,3 @@
+-if (!/a/ rescue 1)
++if (!(/a/ =~ $_) rescue 1)
+   2
+ end
+--- a/RegexpAsCondition_20.rb
++++ b/RegexpAsCondition_20.rb
+@@ -1,3 +1,3 @@
+-if /a#{b}/
++if /a#{b}/ =~ $_
+   1
+ end
+--- a/RegexpAsCondition_21.rb
++++ b/RegexpAsCondition_21.rb
+@@ -1,3 +1,3 @@
+-if foo(!/a/)
++if foo(!(/a/ =~ $_))
+   1
+ end
+--- a/TrailingBodyOnClass_00.rb
++++ b/TrailingBodyOnClass_00.rb
+@@ -1,2 +1,202 @@
+-class A; (a; b)
++class A (
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  a; b)
+ end
+--- a/TrailingBodyOnClass_01.rb
++++ b/TrailingBodyOnClass_01.rb
+@@ -1,2 +1,202 @@
+-class A; (a)
++class A (
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  a)
+ end
+--- a/TrailingBodyOnClass_02.rb
++++ b/TrailingBodyOnClass_02.rb
+@@ -1,2 +1,3 @@
+-class A; a
++class A 
++  a
+ end
+--- a/TrailingBodyOnClass_03.rb
++++ b/TrailingBodyOnClass_03.rb
+@@ -1,2 +1,3 @@
+-class << self; (a)
++class << self (
++  a)
+ end
+--- a/TrailingBodyOnMethodDefinition_00.rb
++++ b/TrailingBodyOnMethodDefinition_00.rb
+@@ -1,2 +1,3 @@
+-def foo; (a; b)
++def foo (
++  a; b)
+ end
+--- a/TrailingBodyOnMethodDefinition_01.rb
++++ b/TrailingBodyOnMethodDefinition_01.rb
+@@ -1,2 +1,3 @@
+-def foo; (a)
++def foo (
++  a)
+ end
+--- a/TrailingBodyOnMethodDefinition_02.rb
++++ b/TrailingBodyOnMethodDefinition_02.rb
+@@ -1,2 +1,3 @@
+-def foo; (a; b); c
++def foo 
++  (a; b); c
+ end
+--- a/TrailingBodyOnMethodDefinition_03.rb
++++ b/TrailingBodyOnMethodDefinition_03.rb
+@@ -1,2 +1,3 @@
+-  def foo; ((a))
++  def foo (
++    (a))
+   end
+--- a/TrailingBodyOnMethodDefinition_04.rb
++++ b/TrailingBodyOnMethodDefinition_04.rb
+@@ -1,3 +1,203 @@
+-def foo(x) (a
++def foo(x) (
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  a
+  b)
+ end
+--- a/TrailingBodyOnMethodDefinition_05.rb
++++ b/TrailingBodyOnMethodDefinition_05.rb
+@@ -1,2 +1,3 @@
+-def foo; a
++def foo 
++  a
+ end
+--- a/TrailingBodyOnMethodDefinition_06.rb
++++ b/TrailingBodyOnMethodDefinition_06.rb
+@@ -1,2 +1,4 @@
+-def foo; (a) # c
++# c
++def foo (
++  a) 
+ end
+--- a/TrailingBodyOnMethodDefinition_07.rb
++++ b/TrailingBodyOnMethodDefinition_07.rb
+@@ -1,2 +1,3 @@
+-def foo; a rescue b
++def foo 
++  a rescue b
+ end
+--- a/TrailingBodyOnMethodDefinition_08.rb
++++ b/TrailingBodyOnMethodDefinition_08.rb
+@@ -1,3 +1,4 @@
+-def foo; ()
++def foo 
++  ()
+   1
+ end
+--- a/TrailingBodyOnMethodDefinition_09.rb
++++ b/TrailingBodyOnMethodDefinition_09.rb
+@@ -1,3 +1,4 @@
+-def self.foo; (
++def self.foo (
++  
+   a)
+ end
+--- a/TrailingBodyOnMethodDefinition_10.rb
++++ b/TrailingBodyOnMethodDefinition_10.rb
+@@ -1,2 +1,3 @@
+-def foo; (a).b
++def foo 
++  (a).b
+ end
+--- a/TrailingBodyOnModule_00.rb
++++ b/TrailingBodyOnModule_00.rb
+@@ -1,2 +1,202 @@
+-module A; (a; b)
++module A (
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  a; b)
+ end
+--- a/TrailingBodyOnModule_01.rb
++++ b/TrailingBodyOnModule_01.rb
+@@ -1,2 +1,202 @@
+-module A; (a)
++module A (
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  
++  a)
+ end
+--- a/UselessAssignment_02.rb
++++ b/UselessAssignment_02.rb
+@@ -1,3 +1,3 @@
+ def a(job)
+-  x = job.name, (job == 1)
++  [job.name, (job == 1)]
+ end
+--- a/UselessAssignment_03.rb
++++ b/UselessAssignment_03.rb
+@@ -1,3 +1,3 @@
+ def a(job)
+-  x = 1, 2
++  [1, 2]
+ end
+--- a/UselessAssignment_08.rb
++++ b/UselessAssignment_08.rb
+@@ -1,3 +1,3 @@
+ def a(job)
+-  x = job, (job >= 1)
++  [job, (job >= 1)]
+ end
+--- a/UselessAssignment_10.rb
++++ b/UselessAssignment_10.rb
+@@ -1,3 +1,3 @@
+ def a(job)
+-  x = job, (job !~ 1)
++  [job, (job !~ 1)]
+ end

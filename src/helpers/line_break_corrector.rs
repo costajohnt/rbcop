@@ -3,14 +3,29 @@
 use crate::prelude::*;
 use crate::source::Source;
 
-/// TrailingBody#first_part_of on a Prism class/module/def `body()`: the first statement of a
-/// parser `begin`, otherwise the parser body range (`ast::body_range` for rescue/ensure bodies).
-pub fn first_part_of(body: &Node) -> (usize, usize) {
-    if let Some(first) = body.as_statements_node().and_then(|s| s.body().iter().next()) {
-        let l = first.location();
-        return (l.start_offset(), l.end_offset());
+/// The parser body: from the first statement, or `ast::body_range` for rescue/ensure bodies.
+fn body_start(body: &Node) -> usize {
+    match body.as_statements_node().and_then(|s| s.body().iter().next()) {
+        Some(first) => first.location().start_offset(),
+        None => body_range(body).0,
     }
-    body_range(body)
+}
+
+/// TrailingBody#first_part_of on a Prism class/module/def `body()`: the first statement of a
+/// parser `begin` (several statements, or one in parentheses), otherwise the parser body range.
+pub fn first_part_of(body: &Node) -> (usize, usize) {
+    let at = |n: &Node| (n.location().start_offset(), n.location().end_offset());
+    let Some(statements) = body.as_statements_node() else { return body_range(body) };
+    let Some(first) = statements.body().iter().next() else { return body_range(body) };
+    if statements.body().len() == 1
+        && let Some(inner) = first.as_parentheses_node().and_then(|p| p.body())
+    {
+        return match inner.as_statements_node() {
+            Some(s) => s.body().iter().next().map_or_else(|| at(&first), |n| at(&n)),
+            None => at(&inner),
+        };
+    }
+    at(&first)
 }
 
 /// TrailingBody#trailing_body?: a body, a multi-line node, and the body starting on its first line.
@@ -18,7 +33,7 @@ pub fn trailing_body(src: &Source, node: &Node, body: Option<&Node>) -> bool {
     let Some(body) = body else { return false };
     let l = node.location();
     let first = src.line_of(l.start_offset());
-    first != src.line_of(l.end_offset()) && first == src.line_of(first_part_of(body).0)
+    first != src.line_of(l.end_offset()) && first == src.line_of(body_start(body))
 }
 
 /// LineBreakCorrector.break_line_before: newline plus `keyword column + steps * width` spaces.
@@ -45,7 +60,8 @@ pub fn correct_trailing_body(c: &mut Corrector, src: &Source, node: &Node, keywo
     break_line_before(c, first, col, width, 1);
     move_comment(c, src, range, col);
     // remove_semicolon: a `;` after the node start, on the body's line, left of the body.
-    let (body_line, body_col) = (src.line_of(first.0), src.column(first.0));
+    let start = body_start(body);
+    let (body_line, body_col) = (src.line_of(start), src.column(start));
     let semi = src.tokens().iter().find(|t| {
         t.kind == sys::PM_TOKEN_SEMICOLON
             && t.end > range.0

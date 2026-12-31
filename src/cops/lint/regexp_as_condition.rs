@@ -14,11 +14,21 @@ impl Cop for RegexpAsCondition {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        let conditional = cx.ancestors.iter().any(|a| {
-            matches!(
-                kind::of(a),
-                kind::IF_NODE | kind::UNLESS_NODE | kind::WHILE_NODE | kind::UNTIL_NODE | kind::CASE_NODE | kind::CASE_MATCH_NODE
-            )
+        // `if (/a/ rescue b)`: the parser gem has a plain regexp there.
+        let anc = cx.ancestors;
+        let direct = anc.iter().rev().find(|a| {
+            !matches!(kind::of(a), kind::PARENTHESES_NODE | kind::STATEMENTS_NODE | kind::AND_NODE | kind::OR_NODE)
+        });
+        if direct.is_some_and(|a| kind::of(a) == kind::RESCUE_MODIFIER_NODE) {
+            return;
+        }
+        // Node#conditional?: neither `begin ... end while` (while_post) nor a pattern's guard.
+        let conditional = anc.iter().enumerate().any(|(i, a)| match kind::of(a) {
+            kind::IF_NODE | kind::UNLESS_NODE => !is_pattern_guard(a, &anc[..i]),
+            kind::WHILE_NODE => !a.as_while_node().unwrap().is_begin_modifier(),
+            kind::UNTIL_NODE => !a.as_until_node().unwrap().is_begin_modifier(),
+            kind::CASE_NODE | kind::CASE_MATCH_NODE => true,
+            _ => false,
         });
         if !conditional {
             return;
