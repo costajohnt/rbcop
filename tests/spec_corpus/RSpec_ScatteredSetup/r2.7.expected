@@ -1,4 +1,4 @@
-==> offenses exit=1 2203 <==
+==> offenses exit=1 4135 <==
 000/000_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 3).
 000/000_spec.rb:3:3: C: [Correctable] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
 001/001_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `after` hooks in the same example group (also defined on lines 3, 4).
@@ -14,8 +14,22 @@
 011/011_spec.rb:3:3: C: [Correctable] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
 012/012_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 3).
 012/012_spec.rb:3:3: C: [Correctable] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+013/013_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 7).
+013/013_spec.rb:7:3: C: [Correctable] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+014/014_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 5).
+014/014_spec.rb:5:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+015/015_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 4).
+015/015_spec.rb:4:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+016/016_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 4).
+016/016_spec.rb:4:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+017/017_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 4).
+017/017_spec.rb:4:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+018/018_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 6).
+018/018_spec.rb:6:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+019/019_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 5).
+019/019_spec.rb:5:3: C: [Correctable] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
 
-==> autocorrect exit=0 1359 <==
+==> autocorrect exit=1 3015 <==
 000/000_spec.rb:3:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
 001/001_spec.rb:3:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `after` hooks in the same example group (also defined on lines 2, 4).
 001/001_spec.rb:4:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `after` hooks in the same example group (also defined on lines 2, 3).
@@ -25,6 +39,18 @@
 010/010_spec.rb:5:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on lines 2, 3, 4).
 011/011_spec.rb:3:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
 012/012_spec.rb:3:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+013/013_spec.rb:7:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+014/014_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 5).
+014/014_spec.rb:5:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+015/015_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 4).
+015/015_spec.rb:4:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+016/016_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 4).
+016/016_spec.rb:4:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+017/017_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 4).
+017/017_spec.rb:4:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+018/018_spec.rb:2:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 6).
+018/018_spec.rb:6:3: C: RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
+019/019_spec.rb:5:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
 
 ==> corrected/000/000_spec.rb 42 <==
 describe Foo do
@@ -67,5 +93,24 @@ bar(<<~'TEXT')
       Hello World!
     TEXT
    }
+end
+
+==> corrected/013/013_spec.rb 87 <==
+describe Foo do
+  before do
+    foo <<~TEXT
+      Hello World!
+    TEXT
+bar 
+  end
+end
+
+==> corrected/019/019_spec.rb 127 <==
+describe Foo do
+  before { foo
+baz  }
+  let(:bar) { create(:bar) }
+  it_behaves_like 'a bar'
+  let!(:qux) { create(:qux) }
 end
 

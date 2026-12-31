@@ -38,9 +38,10 @@ it do
   allow(Foo).to receive(:bar).and_return("You called #{bar}")
 end
 
-==> 005/005_spec.rb 63 <==
+==> 005/005_spec.rb 132 <==
 it do
   allow(Foo).to receive(:bar).and_return(42, 43, 44)
+  allow(Foo).to receive_message_chain(:bar, :baz).and_return(42, 43)
 end
 
 ==> 006/006_spec.rb 159 <==
@@ -58,6 +59,26 @@ allow(Foo).to receive(:bar).and_return(nil)
 allow(Foo).to receive(:bar).and_return('You called ' \
   'me')
 
-==> 009/009_spec.rb 31 <==
+==> 009/009_spec.rb 75 <==
+it do
+  allow(Foo).to receive_message_chain(:bar, :baz).and_return(42)
+end
+
+==> 010/010_spec.rb 63 <==
+it do
+  allow(Foo).to receive_message_chain(:bar, baz: 42)
+end
+
+==> 011/011_spec.rb 60 <==
+it do
+  allow(Foo).to receive_message_chain(:bar, :baz)
+end
+
+==> 012/012_spec.rb 52 <==
+it do
+  allow(Foo).to receive_messages(bar: 42)
+end
+
+==> 013/013_spec.rb 31 <==
 library.visit.and_return(book)
 

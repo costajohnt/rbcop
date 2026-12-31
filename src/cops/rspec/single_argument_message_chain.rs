@@ -61,9 +61,12 @@ impl Cop for SingleArgumentMessageChain {
             let key_text = if helpers::rspec::is_sym(cx, &key) {
                 helpers::ruby_string::symbol_inspect(key.as_symbol_node().unwrap().unescaped())
             } else {
-                node_text(&key).to_string()
+                // a `"#{x}": v` label key ends before its colon
+                let label = key.as_interpolated_symbol_node().and_then(|k| k.closing_loc()).is_some_and(|c| c.as_slice() == b"\":");
+                let text = node_text(&key);
+                if label { text.strip_suffix(':').unwrap_or(text).to_string() } else { text.to_string() }
             };
-            (send_range(&call).1, format!("({key_text}).and_return({})", node_text(&pair.value())))
+            (send_range(&call).1, format!("({key_text}).and_return({})", helpers::rails::pair_value_source(&pair)))
         });
         cx.add_fix(ss, se, msg, |c| {
             c.replace(ss, se, replacement);

@@ -1,4 +1,4 @@
-==> offenses exit=1 706 <==
+==> offenses exit=1 796 <==
 000/000_spec.rb:2:31: C: [Correctable] RSpec/ReturnFromStub: Use block for static values.
 001/001_spec.rb:2:39: C: [Correctable] RSpec/ReturnFromStub: Use block for static values.
 002/002_spec.rb:2:31: C: RSpec/ReturnFromStub: Use block for static values.
@@ -7,8 +7,9 @@
 006/006_spec.rb:3:29: C: [Correctable] RSpec/ReturnFromStub: Use block for static values.
 007/007_spec.rb:1:29: C: [Correctable] RSpec/ReturnFromStub: Use block for static values.
 008/008_spec.rb:1:29: C: [Correctable] RSpec/ReturnFromStub: Use block for static values.
+009/009_spec.rb:2:51: C: [Correctable] RSpec/ReturnFromStub: Use block for static values.
 
-==> autocorrect exit=1 692 <==
+==> autocorrect exit=1 780 <==
 000/000_spec.rb:2:31: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
 001/001_spec.rb:2:39: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
 002/002_spec.rb:2:31: C: RSpec/ReturnFromStub: Use block for static values.
@@ -17,6 +18,7 @@
 006/006_spec.rb:3:29: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
 007/007_spec.rb:1:29: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
 008/008_spec.rb:1:29: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
+009/009_spec.rb:2:51: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
 
 ==> corrected/000/000_spec.rb 47 <==
 it do
@@ -40,4 +42,9 @@ allow(Foo).to receive(:bar) { nil }
 ==> corrected/008/008_spec.rb 55 <==
 allow(Foo).to receive(:bar) { 'You called ' \
   'me' }
+
+==> corrected/009/009_spec.rb 67 <==
+it do
+  allow(Foo).to receive_message_chain(:bar, :baz) { 42 }
+end
 

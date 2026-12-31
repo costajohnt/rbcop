@@ -20,7 +20,12 @@ end
 describe 'Something', {} do
 end
 
-==> 003/003_spec.rb 40 <==
+==> 003/003_spec.rb 42 <==
+describe 'Something', 
+         {} do
+end
+
+==> 004/004_spec.rb 40 <==
 describe 'Something', **{ a: b } do
 end
 

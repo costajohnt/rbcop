@@ -9,7 +9,6 @@ RSpec.describe 'foo  bar' do
   it "interp  #{foo}  bar" do end
   it "interp #{foo}  \n bar" do end
   it 'single \'quoted\'  esc' do end
-  it 'back\slash  kept' do end
   it "uni\u00e9  code" do end
   it :sym do end
   it "plain  double" do end

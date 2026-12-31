@@ -70,19 +70,27 @@ describe '2Thing' do
   subject { Object.const_get(self.class.description) }
 end
 
-==> 013/013_spec.rb 74 <==
+==> 013/013_spec.rb 50 <==
+describe 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA!' do
+end
+
+==> 014/014_spec.rb 74 <==
 describe '' do
   subject { Object.const_get(self.class.description) }
 end
 
-==> 014/014_spec.rb 39 <==
+==> 015/015_spec.rb 39 <==
 RSpec.describe do
 end
 
 describe do
 end
 
-==> 015/015_spec.rb 137 <==
+==> 016/016_spec.rb 38 <==
+describe :this_is_not_a_string do
+end
+
+==> 017/017_spec.rb 137 <==
 shared_examples 'Common::Interface' do
   describe '#public_interface' do
     it 'conforms to interface' do
@@ -91,7 +99,7 @@ shared_examples 'Common::Interface' do
   end
 end
 
-==> 016/016_spec.rb 142 <==
+==> 018/018_spec.rb 142 <==
 RSpec.shared_context 'Common::Interface' do
   describe '#public_interface' do
     it 'conforms to interface' do
@@ -100,7 +108,7 @@ RSpec.shared_context 'Common::Interface' do
   end
 end
 
-==> 017/017_spec.rb 116 <==
+==> 019/019_spec.rb 116 <==
 shared_context do
   describe '#public_interface' do
     it 'conforms to interface' do
@@ -109,19 +117,19 @@ shared_context do
   end
 end
 
-==> 018/018_spec.rb 45 <==
+==> 020/020_spec.rb 45 <==
 describe 'widgets/index', type: :view do
 end
 
-==> 019/019_spec.rb 37 <==
+==> 021/021_spec.rb 37 <==
 describe 'foo bar', foo: :bar do
 end
 
-==> 020/020_spec.rb 67 <==
+==> 022/022_spec.rb 67 <==
 describe 'my new feature', :test, foo: :bar, type: :feature do
 end
 
-==> 021/021_spec.rb 40 <==
+==> 023/023_spec.rb 40 <==
 describe 'wow', blah, type: :wow do
 end
 

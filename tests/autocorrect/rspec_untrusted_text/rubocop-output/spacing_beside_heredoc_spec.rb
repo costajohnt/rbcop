@@ -1,3 +1,4 @@
-it 'a bc', <<~A do x end
+it 'a  b' \
+   'c', <<~A do x end
   body
 A

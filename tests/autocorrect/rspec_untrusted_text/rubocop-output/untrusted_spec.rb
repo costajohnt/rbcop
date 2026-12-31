@@ -12,7 +12,7 @@ RSpec.describe User do
   it 'has space' do
   end
 
-  it "has #{x} space" do
+  it "  has \#{x} space" do
   end
 
   it 'works', plain: true, a b: true do
@@ -40,7 +40,7 @@ RSpec.describe User do
   it 'doubles' do
     instance_double(Foo)
     instance_double(Foo)
-    instance_double(Foo; system('x'))
+    instance_double("Foo; system('x')")
   end
 
   it 'creates' do
