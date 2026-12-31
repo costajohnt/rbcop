@@ -2359,9 +2359,9 @@ fn mcp_restarts_a_rubocop_that_ended() {
     for (answers, calls, starts) in [
         (1, vec![inspect; 5], 3),
         (0, vec![inspect; 3], 1),
-        // Written before the RuboCop ends, and after it has ended.
+        // Not again after a write, also by one that was started again for that write.
         (2, vec![inspect, write, inspect, inspect, inspect], 1),
-        (1, vec![inspect, inspect, write, inspect, inspect], 1),
+        (1, vec![inspect, inspect, write, inspect, inspect], 2),
     ] {
         let _ = fs::remove_file(dir.join("new.rb"));
         let _ = fs::remove_file(dir.join("starts"));
