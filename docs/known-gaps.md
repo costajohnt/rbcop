@@ -80,6 +80,10 @@ rbcop pins and refuses there (and nothing beyond it):
   `.yaml` file (a `.rubocop.yml`, or anything one inherits from, has its ERB rendered by `ruby`)
   and the `.rubocop` options file (`tests/mcp.rs`). Ruby files are written as RuboCop writes
   them.
+- Once `rubocop_autocorrection` has written a client's `source_code`, `--mcp` starts no more `ruby`
+  until it is restarted: a config not read yet could load that file (ERB with a `require`). What
+  still needs Ruby then (ERB, a gem lookup, a remote `inherit_from`) fails the call with `rbcop:
+  --mcp: <what> needs Ruby, ...`. Configs already read stay in use. RuboCop has no such limit.
 - `rubocop_autocorrection` with `source_code` never writes over a file Bundler evaluates: the
   `BUNDLE_GEMFILE` in use, a `Gemfile*` or `*.gemfile`, `gems.rb` or a `*.gemspec`. Under
   `bundle exec`, the next `ruby` rbcop starts would run what the client wrote. Correcting such a
