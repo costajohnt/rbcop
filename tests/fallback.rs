@@ -2332,45 +2332,41 @@ end)\n";
     assert!(dir.join("ran").exists() && text(&out.stdout).contains("Custom/NoFoo"), "{out:?}");
 }
 
-/// A stand-in RuboCop for `serve`: it answers `answers` requests, then ends at the next one. Each
-/// start is a line in `starts`.
-#[cfg(unix)]
-fn server_ending_after(dir: &Path, answers: usize) -> String {
-    let child = dir.join("server.sh");
-    let reply =
-        r#"printf '\036rbcop-fallback {"report":"rbcop-fallback-done\\n","source":"","errors":[],"warnings":[]}\n'"#;
-    let script = format!(
-        "#!/bin/sh\necho start >> '{}'\nprintf '\\036rbcop-fallback {{}}\\n'\n\
-         for i in $(seq {answers}); do read -r r || exit 0; {reply}; done\nread -r r\n",
-        dir.join("starts").display()
-    );
-    fs::write(&child, script).unwrap();
-    Command::new("chmod").arg("755").arg(&child).status().unwrap();
-    child.display().to_string()
-}
-
 /// `--mcp` starts a RuboCop that ended again for the next request, but not one that never answered,
 /// nor after a client wrote a file, which the new one could load.
 #[cfg(unix)]
 #[test]
 fn mcp_restarts_a_rubocop_that_ended() {
     let dir = project("mcp-restart");
+    // A stand-in RuboCop that ends when asked about end.rb. Each start is a line in `starts`.
+    let child = dir.join("server.sh");
+    let script = r#"#!/bin/sh
+echo start >> "$(dirname "$0")/starts"
+printf '\036rbcop-fallback {}\n'
+while read -r request; do
+  case $request in *end.rb*) exit 0 ;; esac
+  printf '\036rbcop-fallback {"report":"rbcop-fallback-done\\n","source":"","errors":[],"warnings":[]}\n'
+done
+"#;
+    fs::write(&child, script).unwrap();
+    Command::new("chmod").arg("755").arg(&child).status().unwrap();
+    fs::write(dir.join("end.rb"), "foo(1)\n").unwrap();
     let inspect = ("inspection", r#"{"path":"a.rb"}"#);
+    let end = ("inspection", r#"{"path":"end.rb"}"#);
     let write = ("autocorrection", r#"{"source_code":"x = 1\n","path":"b.rb","safety":true}"#);
-    for (answers, calls, starts) in [
-        (1, vec![inspect; 5], 3),
-        (0, vec![inspect; 3], 1),
+    for (calls, starts) in [
+        (vec![inspect, end, inspect, end, inspect], 3),
+        (vec![end, inspect, inspect], 1),
         // Not again after a write, also by one that was started again for that write.
-        (2, vec![inspect, write, inspect, inspect, inspect], 1),
-        (1, vec![inspect, inspect, write, inspect, inspect], 2),
+        (vec![inspect, write, end, inspect, inspect], 1),
+        (vec![inspect, end, write, end, inspect], 2),
     ] {
         fs::write(dir.join("b.rb"), "foo(3)\n").unwrap();
         let _ = fs::remove_file(dir.join("starts"));
-        let program = server_ending_after(&dir, answers);
-        let envs = [("RBCOP_FALLBACK", "1"), ("RBCOP_RUBOCOP", program.as_str())];
+        let envs = [("RBCOP_FALLBACK", "1"), ("RBCOP_RUBOCOP", child.to_str().unwrap())];
         let out = serve(&dir, RBCOP, "--mcp", &envs, &mcp_input(&calls));
         let log = fs::read_to_string(dir.join("starts")).unwrap();
-        assert_eq!(log.lines().count(), starts, "{answers}: {}{}", text(&out.stdout), text(&out.stderr));
+        assert_eq!(log.lines().count(), starts, "{calls:?}: {}{}", text(&out.stdout), text(&out.stderr));
         assert_eq!(text(&out.stdout).lines().count(), calls.len() + 1, "{}", text(&out.stdout));
         let written = fs::read_to_string(dir.join("b.rb")).unwrap() != "foo(3)\n";
         assert_eq!(written, calls.contains(&write), "{}", text(&out.stdout));
