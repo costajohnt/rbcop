@@ -91,11 +91,10 @@ pub fn announce(program: &str, what: &str) {
 /// The notice's second line when no RuboCop was found; None under RBCOP_FALLBACK=0, --no-ruby or
 /// in an editor.
 pub fn missing() -> Option<&'static str> {
-    (!turned_off() && !EDITOR.load(Relaxed) && !rbcop::no_ruby::on())
-        .then_some(
-            "rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, put rubocop on PATH, or \
+    (!turned_off() && !EDITOR.load(Relaxed) && !rbcop::no_ruby::on()).then_some(
+        "rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, put rubocop on PATH, or \
          set RBCOP_RUBOCOP",
-        )
+    )
 }
 
 /// Bundler's Gemfile lookup (BUNDLE_GEMFILE, else Gemfile or gems.rb in the working directory or a
@@ -788,7 +787,8 @@ impl Server {
             .map_err(|e| format!("rbcop: RBCOP_FALLBACK: cannot run {program}: {e}"))?;
         let requests = child.stdin.take().expect("piped");
         let replies = std::io::BufReader::new(child.stdout.take().expect("piped"));
-        let mut server = Server { program: program.into(), child, requests, replies, reset_index: false, answered: false };
+        let mut server =
+            Server { program: program.into(), child, requests, replies, reset_index: false, answered: false };
         server.reply()?;
         Ok(server)
     }

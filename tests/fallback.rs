@@ -2337,7 +2337,8 @@ end)\n";
 #[cfg(unix)]
 fn server_ending_after(dir: &Path, answers: usize) -> String {
     let child = dir.join("server.sh");
-    let reply = r#"printf '\036rbcop-fallback {"report":"rbcop-fallback-done\\n","source":"","errors":[],"warnings":[]}\n'"#;
+    let reply =
+        r#"printf '\036rbcop-fallback {"report":"rbcop-fallback-done\\n","source":"","errors":[],"warnings":[]}\n'"#;
     let script = format!(
         "#!/bin/sh\necho start >> '{}'\nprintf '\\036rbcop-fallback {{}}\\n'\n\
          for i in $(seq {answers}); do read -r r || exit 0; {reply}; done\nread -r r\n",
