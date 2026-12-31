@@ -27,7 +27,7 @@ end
 
 CRASH = /^An error occurred while (\S+) cop was inspecting (.*):\d+:\d+\.$/
 def crashes(err) = err.scan(CRASH).to_set { |cop, file| [cop, File.basename(file)] }
-def cop_of(line) = line[/: [CWEFRI]: (?:\[Correctable\] )?([A-Za-z]+\/[A-Za-z0-9\/]+)/, 1] || line[/: [CWEFRI]: ([^:]+)/, 1]
+def cop_of(line) = line[/: [CWEFRI]: (?:\[Correctable\] )?([A-Za-z0-9]+\/[A-Za-z0-9\/]+)/, 1] || line[/: [CWEFRI]: ([^:]+)/, 1]
 def file_of(line) = line[/\A(.*?\.rb):\d+:/, 1]
 
 # `a - b` counting repeats: Array#- would hide an offense one side reports twice.

@@ -1,0 +1,44 @@
+==> offenses exit=1 3000 <==
+005/005.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+006/006.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+007/007.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+008/008.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+009/009.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+014/014.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+015/015.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+016/016.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+017/017.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+018/018.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+023/023.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+024/024.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+025/025.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+026/026.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+027/027.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+032/032.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+033/033.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+034/034.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+035/035.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+036/036.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+
+==> autocorrect exit=1 3000 <==
+005/005.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+006/006.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+007/007.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+008/008.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+009/009.rb:1:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+014/014.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+015/015.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+016/016.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+017/017.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+018/018.rb:1:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+023/023.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+024/024.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+025/025.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+026/026.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+027/027.rb:1:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+032/032.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+033/033.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+034/034.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+035/035.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+036/036.rb:1:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+

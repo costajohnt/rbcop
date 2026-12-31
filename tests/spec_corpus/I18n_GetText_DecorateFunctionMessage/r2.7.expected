@@ -1,0 +1,42 @@
+==> offenses exit=1 1789 <==
+000/000.rb:1:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+002/002.rb:1:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+004/004.rb:1:17: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+006/006.rb:1:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+007/007.rb:1:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should not be a concatenated string. 
+008/008.rb:1:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+011/011.rb:1:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should be decorated. 
+072/072.rb:1:6: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+074/074.rb:1:6: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+076/076.rb:1:16: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+078/078.rb:1:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+079/079.rb:1:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should use correctly formatted interpolation. 
+143/143.rb:1:27: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+
+==> autocorrect exit=1 1777 <==
+000/000.rb:1:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+002/002.rb:1:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+004/004.rb:1:17: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+006/006.rb:1:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+007/007.rb:1:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should not be a concatenated string. 
+008/008.rb:1:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+011/011.rb:1:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should be decorated. 
+072/072.rb:1:6: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+074/074.rb:1:6: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+076/076.rb:1:16: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+078/078.rb:1:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+079/079.rb:1:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should use correctly formatted interpolation. 
+143/143.rb:1:27: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+
+==> corrected/000/000.rb 20 <==
+raise(_("a string"))
+==> corrected/002/002.rb 20 <==
+raise(_('a string'))
+==> corrected/004/004.rb 30 <==
+raise(CONSTANT, _('a string'))
+==> corrected/072/072.rb 19 <==
+fail(_("a string"))
+==> corrected/074/074.rb 19 <==
+fail(_('a string'))
+==> corrected/076/076.rb 29 <==
+fail(CONSTANT, _('a string'))

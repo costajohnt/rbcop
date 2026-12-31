@@ -66,6 +66,12 @@ GraphQL/UnnecessaryFieldAlias
 GraphQL/UnnecessaryFieldCamelize
 GraphQL/UnusedArgument
 GraphQL/UselessMethodOption
+I18n/GetText/DecorateFunctionMessage
+I18n/GetText/DecorateString
+I18n/GetText/DecorateStringFormattingUsingInterpolation
+I18n/GetText/DecorateStringFormattingUsingPercent
+I18n/RailsI18n/DecorateString
+I18n/RailsI18n/DecorateStringFormattingUsingInterpolation
 Layout/AccessModifierIndentation
 Layout/ArgumentAlignment
 Layout/ArrayAlignment

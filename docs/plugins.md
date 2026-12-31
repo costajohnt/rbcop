@@ -18,6 +18,7 @@ running the pinned plugin version below.
 | rubocop-packaging | 0.6.0 | Packaging | all 4 | |
 | rubocop-rake | 0.7.1 | Rake | all 5 | |
 | rubocop-graphql | 1.9.0 | GraphQL | all 32 (docs/graphql-port-status.md) | #838 |
+| rubocop-i18n | 3.3.0 | I18n/GetText, I18n/RailsI18n | all 6 | #1002 |
 
 Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
@@ -31,8 +32,9 @@ rubocop-sorbet 0.17.2 declares no rubocop dependency and refuses to load below `
 released 2026-10-20; it needs rbi, rbs and spoom, so the oracle host and GitHub CI install those
 too, at the versions in .github/workflows/ci.yml; rubocop-packaging 0.6.0 requires `rubocop >= 1.72.1, < 2.0`, released 2025-03-23;
 rubocop-rake 0.7.1 requires `rubocop >= 1.72.1`, released 2025-02-16; rubocop-graphql 1.9.0
-requires `rubocop >= 1.89, < 2`, released 2026-11-07). The gem's `config/default.yml` is vendored
-as `config/plugins/<gem>.yml` (MIT, `config/plugins/LICENSE-<gem>`), so the gem need not be
+requires `rubocop >= 1.89, < 2`, released 2026-11-07; rubocop-i18n 3.3.0 requires
+`rubocop >= 1.72.1`, released 2026-04-10). The gem's `config/default.yml` is vendored
+as `config/plugins/<gem>.yml` (MIT, rubocop-i18n Apache-2.0; `config/plugins/LICENSE-<gem>`), so the gem need not be
 installed; a different installed version is ignored. When the project's lockfile has a newer release
 of one (or of RuboCop), the config may name cops rbcop does not know yet: rbcop says so on stderr
 (`Warning: rbcop: the lockfile has rubocop-minitest 0.43.0, rbcop implements 0.42.1: it does not know ...`) and leaves
@@ -116,6 +118,23 @@ name, and changes to cops rbcop implements, are not noticed.
 - The four plugins share one oracle set (`oracle-rspec`, recorded with `config/all-cops-rspec.yml`)
   and one `scripts/check-plugins.sh` iteration (`rspec`), which also checks Metrics/BlockLength
   (rubocop-rspec's config adds spec files to its Exclude) and mastodon under its own `.rubocop.yml`.
+
+## rubocop-i18n specifics
+
+- Its cops live in two nested departments, `I18n/GetText` and `I18n/RailsI18n`. The gem's default.yml
+  has an `Enabled: false` entry for each department and an `Enabled: true` one for each cop.
+- Shared code is in `src/helpers/i18n.rs`: the decorator lists, the sentence search of the two
+  DecorateString cops and the string search of the formatting cops.
+- `[[:upper:]]`, `[[:alpha:]]` and `[[:blank:]]` are Unicode classes in Ruby, whose tables are Unicode 17's;
+  the regex crate's are Unicode 16's, so `i18n.rs` adds the difference. I18n/RailsI18n/DecorateString's
+  own `Regexp` setting gets the same classes.
+- I18n/GetText/DecorateFunctionMessage looks for `:str` in the message node's `inspect`, so a method or
+  variable whose name starts with `str` (`raise foo.strip`) counts as a string, as in the gem.
+- Where the gem raises (a string passed to `foo.()`, a binary file's string with bytes above 127, a
+  `Regexp` that does not compile) rbcop reports the same cop error and no offense.
+- I18n/GetText/DecorateString ships with `AutoCorrect: false`. Turned on, it can wrap a line of a shell
+  heredoc together with the line's newline, which leaves a syntax error; rbcop does not save that
+  (docs/known-gaps.md).
 
 ## standard's directive comments
 

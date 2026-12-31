@@ -1,0 +1,301 @@
+==> .rubocop.yml 132 <==
+---
+plugins:
+- rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 17 <==
+raise("a string")
+==> 001/001.rb 20 <==
+raise(_("a string"))
+==> 002/002.rb 17 <==
+raise('a string')
+==> 003/003.rb 20 <==
+raise(_('a string'))
+==> 004/004.rb 27 <==
+raise(CONSTANT, 'a string')
+==> 005/005.rb 30 <==
+raise(CONSTANT, _('a string'))
+==> 006/006.rb 23 <==
+raise 'multi '\
+ 'line'
+==> 007/007.rb 46 <==
+fail 'this' + 'string' + 'is' + 'concatenated'
+==> 008/008.rb 24 <==
+raise("a string #{var}")
+==> 009/009.rb 49 <==
+raise(_("a string %{value0}")) % { value0: var, }
+==> 010/010.rb 24 <==
+raise(N_("a string %s"))
+==> 011/011.rb 21 <==
+fail print('kittens')
+==> 012/012.rb 21 <==
+raise(n_("a string"))
+==> 013/013.rb 21 <==
+raise(n_('a string'))
+==> 014/014.rb 31 <==
+raise(CONSTANT, n_('a string'))
+==> 015/015.rb 50 <==
+raise(n_("a string %{value0}")) % { value0: var, }
+==> 016/016.rb 22 <==
+raise(np_("a string"))
+==> 017/017.rb 22 <==
+raise(np_('a string'))
+==> 018/018.rb 32 <==
+raise(CONSTANT, np_('a string'))
+==> 019/019.rb 51 <==
+raise(np_("a string %{value0}")) % { value0: var, }
+==> 020/020.rb 22 <==
+raise(ns_("a string"))
+==> 021/021.rb 22 <==
+raise(ns_('a string'))
+==> 022/022.rb 32 <==
+raise(CONSTANT, ns_('a string'))
+==> 023/023.rb 51 <==
+raise(ns_("a string %{value0}")) % { value0: var, }
+==> 024/024.rb 21 <==
+raise(N_("a string"))
+==> 025/025.rb 21 <==
+raise(N_('a string'))
+==> 026/026.rb 31 <==
+raise(CONSTANT, N_('a string'))
+==> 027/027.rb 50 <==
+raise(N_("a string %{value0}")) % { value0: var, }
+==> 028/028.rb 22 <==
+raise(Nn_("a string"))
+==> 029/029.rb 22 <==
+raise(Nn_('a string'))
+==> 030/030.rb 32 <==
+raise(CONSTANT, Nn_('a string'))
+==> 031/031.rb 51 <==
+raise(Nn_("a string %{value0}")) % { value0: var, }
+==> 032/032.rb 21 <==
+raise(D_("a string"))
+==> 033/033.rb 21 <==
+raise(D_('a string'))
+==> 034/034.rb 31 <==
+raise(CONSTANT, D_('a string'))
+==> 035/035.rb 50 <==
+raise(D_("a string %{value0}")) % { value0: var, }
+==> 036/036.rb 22 <==
+raise(Dn_("a string"))
+==> 037/037.rb 22 <==
+raise(Dn_('a string'))
+==> 038/038.rb 32 <==
+raise(CONSTANT, Dn_('a string'))
+==> 039/039.rb 51 <==
+raise(Dn_("a string %{value0}")) % { value0: var, }
+==> 040/040.rb 22 <==
+raise(Ds_("a string"))
+==> 041/041.rb 22 <==
+raise(Ds_('a string'))
+==> 042/042.rb 32 <==
+raise(CONSTANT, Ds_('a string'))
+==> 043/043.rb 51 <==
+raise(Ds_("a string %{value0}")) % { value0: var, }
+==> 044/044.rb 23 <==
+raise(Dns_("a string"))
+==> 045/045.rb 23 <==
+raise(Dns_('a string'))
+==> 046/046.rb 33 <==
+raise(CONSTANT, Dns_('a string'))
+==> 047/047.rb 52 <==
+raise(Dns_("a string %{value0}")) % { value0: var, }
+==> 048/048.rb 21 <==
+raise(d_("a string"))
+==> 049/049.rb 21 <==
+raise(d_('a string'))
+==> 050/050.rb 31 <==
+raise(CONSTANT, d_('a string'))
+==> 051/051.rb 50 <==
+raise(d_("a string %{value0}")) % { value0: var, }
+==> 052/052.rb 22 <==
+raise(dn_("a string"))
+==> 053/053.rb 22 <==
+raise(dn_('a string'))
+==> 054/054.rb 32 <==
+raise(CONSTANT, dn_('a string'))
+==> 055/055.rb 51 <==
+raise(dn_("a string %{value0}")) % { value0: var, }
+==> 056/056.rb 22 <==
+raise(ds_("a string"))
+==> 057/057.rb 22 <==
+raise(ds_('a string'))
+==> 058/058.rb 32 <==
+raise(CONSTANT, ds_('a string'))
+==> 059/059.rb 51 <==
+raise(ds_("a string %{value0}")) % { value0: var, }
+==> 060/060.rb 23 <==
+raise(dns_("a string"))
+==> 061/061.rb 23 <==
+raise(dns_('a string'))
+==> 062/062.rb 33 <==
+raise(CONSTANT, dns_('a string'))
+==> 063/063.rb 52 <==
+raise(dns_("a string %{value0}")) % { value0: var, }
+==> 064/064.rb 21 <==
+raise(p_("a string"))
+==> 065/065.rb 21 <==
+raise(p_('a string'))
+==> 066/066.rb 31 <==
+raise(CONSTANT, p_('a string'))
+==> 067/067.rb 50 <==
+raise(p_("a string %{value0}")) % { value0: var, }
+==> 068/068.rb 21 <==
+raise(s_("a string"))
+==> 069/069.rb 21 <==
+raise(s_('a string'))
+==> 070/070.rb 31 <==
+raise(CONSTANT, s_('a string'))
+==> 071/071.rb 50 <==
+raise(s_("a string %{value0}")) % { value0: var, }
+==> 072/072.rb 16 <==
+fail("a string")
+==> 073/073.rb 19 <==
+fail(_("a string"))
+==> 074/074.rb 16 <==
+fail('a string')
+==> 075/075.rb 19 <==
+fail(_('a string'))
+==> 076/076.rb 26 <==
+fail(CONSTANT, 'a string')
+==> 077/077.rb 29 <==
+fail(CONSTANT, _('a string'))
+==> 078/078.rb 22 <==
+fail 'multi '\
+ 'line'
+==> 079/079.rb 23 <==
+fail("a string #{var}")
+==> 080/080.rb 48 <==
+fail(_("a string %{value0}")) % { value0: var, }
+==> 081/081.rb 23 <==
+fail(N_("a string %s"))
+==> 082/082.rb 20 <==
+fail(n_("a string"))
+==> 083/083.rb 20 <==
+fail(n_('a string'))
+==> 084/084.rb 30 <==
+fail(CONSTANT, n_('a string'))
+==> 085/085.rb 49 <==
+fail(n_("a string %{value0}")) % { value0: var, }
+==> 086/086.rb 21 <==
+fail(np_("a string"))
+==> 087/087.rb 21 <==
+fail(np_('a string'))
+==> 088/088.rb 31 <==
+fail(CONSTANT, np_('a string'))
+==> 089/089.rb 50 <==
+fail(np_("a string %{value0}")) % { value0: var, }
+==> 090/090.rb 21 <==
+fail(ns_("a string"))
+==> 091/091.rb 21 <==
+fail(ns_('a string'))
+==> 092/092.rb 31 <==
+fail(CONSTANT, ns_('a string'))
+==> 093/093.rb 50 <==
+fail(ns_("a string %{value0}")) % { value0: var, }
+==> 094/094.rb 20 <==
+fail(N_("a string"))
+==> 095/095.rb 20 <==
+fail(N_('a string'))
+==> 096/096.rb 30 <==
+fail(CONSTANT, N_('a string'))
+==> 097/097.rb 49 <==
+fail(N_("a string %{value0}")) % { value0: var, }
+==> 098/098.rb 21 <==
+fail(Nn_("a string"))
+==> 099/099.rb 21 <==
+fail(Nn_('a string'))
+==> 100/100.rb 31 <==
+fail(CONSTANT, Nn_('a string'))
+==> 101/101.rb 50 <==
+fail(Nn_("a string %{value0}")) % { value0: var, }
+==> 102/102.rb 20 <==
+fail(D_("a string"))
+==> 103/103.rb 20 <==
+fail(D_('a string'))
+==> 104/104.rb 30 <==
+fail(CONSTANT, D_('a string'))
+==> 105/105.rb 49 <==
+fail(D_("a string %{value0}")) % { value0: var, }
+==> 106/106.rb 21 <==
+fail(Dn_("a string"))
+==> 107/107.rb 21 <==
+fail(Dn_('a string'))
+==> 108/108.rb 31 <==
+fail(CONSTANT, Dn_('a string'))
+==> 109/109.rb 50 <==
+fail(Dn_("a string %{value0}")) % { value0: var, }
+==> 110/110.rb 21 <==
+fail(Ds_("a string"))
+==> 111/111.rb 21 <==
+fail(Ds_('a string'))
+==> 112/112.rb 31 <==
+fail(CONSTANT, Ds_('a string'))
+==> 113/113.rb 50 <==
+fail(Ds_("a string %{value0}")) % { value0: var, }
+==> 114/114.rb 22 <==
+fail(Dns_("a string"))
+==> 115/115.rb 22 <==
+fail(Dns_('a string'))
+==> 116/116.rb 32 <==
+fail(CONSTANT, Dns_('a string'))
+==> 117/117.rb 51 <==
+fail(Dns_("a string %{value0}")) % { value0: var, }
+==> 118/118.rb 20 <==
+fail(d_("a string"))
+==> 119/119.rb 20 <==
+fail(d_('a string'))
+==> 120/120.rb 30 <==
+fail(CONSTANT, d_('a string'))
+==> 121/121.rb 49 <==
+fail(d_("a string %{value0}")) % { value0: var, }
+==> 122/122.rb 21 <==
+fail(dn_("a string"))
+==> 123/123.rb 21 <==
+fail(dn_('a string'))
+==> 124/124.rb 31 <==
+fail(CONSTANT, dn_('a string'))
+==> 125/125.rb 50 <==
+fail(dn_("a string %{value0}")) % { value0: var, }
+==> 126/126.rb 21 <==
+fail(ds_("a string"))
+==> 127/127.rb 21 <==
+fail(ds_('a string'))
+==> 128/128.rb 31 <==
+fail(CONSTANT, ds_('a string'))
+==> 129/129.rb 50 <==
+fail(ds_("a string %{value0}")) % { value0: var, }
+==> 130/130.rb 22 <==
+fail(dns_("a string"))
+==> 131/131.rb 22 <==
+fail(dns_('a string'))
+==> 132/132.rb 32 <==
+fail(CONSTANT, dns_('a string'))
+==> 133/133.rb 51 <==
+fail(dns_("a string %{value0}")) % { value0: var, }
+==> 134/134.rb 20 <==
+fail(p_("a string"))
+==> 135/135.rb 20 <==
+fail(p_('a string'))
+==> 136/136.rb 30 <==
+fail(CONSTANT, p_('a string'))
+==> 137/137.rb 49 <==
+fail(p_("a string %{value0}")) % { value0: var, }
+==> 138/138.rb 20 <==
+fail(s_("a string"))
+==> 139/139.rb 20 <==
+fail(s_('a string'))
+==> 140/140.rb 30 <==
+fail(CONSTANT, s_('a string'))
+==> 141/141.rb 49 <==
+fail(s_("a string %{value0}")) % { value0: var, }
+==> 142/142.rb 23 <==
+Object.method(:to_s).()
+==> 143/143.rb 105 <==
+raise(Puppet::ParseError, "mysql_password(): Wrong number of arguments " \
+ "given (#{args.size} for 1)")

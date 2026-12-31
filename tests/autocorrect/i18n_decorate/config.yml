@@ -1,0 +1,8 @@
+plugins:
+  - rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+I18n/GetText/DecorateString:
+  AutoCorrect: true
