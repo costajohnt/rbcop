@@ -19,7 +19,7 @@ fn string_constant(value: &str) -> bool {
     // `parts.shift if parts.first.empty?`: only colons leave no part at all
     match parts.first() {
         None => panic!("undefined method 'empty?' for nil"),
-        Some(p) if p.is_empty() => {
+        Some(&"") => {
             parts.remove(0);
         }
         _ => {}
