@@ -1,0 +1,5 @@
+# The condition of `in PATTERN if (COND)` is the only child of the parser gem's if_guard.
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false

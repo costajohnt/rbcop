@@ -1,0 +1,8 @@
+# The attribute of an op-assign, multiple assignment, `for` or `rescue =>` on its own line
+# (`foo\n.bar += 1`) is a send for the parser gem; Prism has a node type for each.
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Layout/MultilineMethodCallIndentation:
+  EnforcedStyle: aligned
