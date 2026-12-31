@@ -357,7 +357,13 @@ pub fn parse_for_target<'t>(
         // The parser gem's lexer starts a constant only at ASCII `A`-`Z` (`Ж = 1` is a local): such
         // a CONSTANT's first character becomes, for Prism, a lowercase stand-in the file does not use
         // (#219, #259); each capital keeps its own (or none, when every candidate is in the file).
-        for t in tokens.iter().filter(|t| t.kind == "CONSTANT") {
+        // So does a label's (`def a(Ж: 1)`), whose keyword parameter those constants read.
+        let capital = |t: &&ruby_prism::Token| match t.kind {
+            "CONSTANT" => true,
+            "LABEL" => cur[t.start..].starts_with(char::is_uppercase),
+            _ => false,
+        };
+        for t in tokens.iter().filter(capital) {
             let Some(c) = crate::legacy_syntax::non_ascii_constant_start(&cur[t.start..]) else { continue };
             let l = match stand_ins.iter().find(|&&(k, _)| k == c) {
                 Some(&(_, l)) => l,
@@ -399,6 +405,14 @@ pub fn parse_for_target<'t>(
             round.extend(crate::legacy_syntax::ampersand_calls(&tokens).into_iter().map(|o| (o, b'|')));
             round.extend(crate::legacy_syntax::pattern_edits(cur, &pattern_errors));
             let (bytes, found) = crate::legacy_syntax::lexer_edits(cur, &tokens, &pattern_errors);
+            round.extend(bytes);
+            lexer_errors.extend(found);
+        }
+        if cur.contains(['\x0b', '\x0c', '\r']) {
+            round.extend(crate::legacy_syntax::heredoc_end_indents(cur, &tokens));
+        }
+        if cur.contains("\\\r\n") {
+            let (bytes, found) = crate::legacy_syntax::backslash_before_cr(cur, &tokens);
             round.extend(bytes);
             lexer_errors.extend(found);
         }

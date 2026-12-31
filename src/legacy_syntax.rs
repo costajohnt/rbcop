@@ -455,6 +455,40 @@ pub fn lexer_edits(text: &str, tokens: &[Token], errors: &[(&str, usize, usize)]
     (edits, found)
 }
 
+/// Heredoc terminators Prism finds after a vertical tab, form feed or CR (`<<~A` closed by `\fA`): the
+/// parser gem takes only spaces and tabs before one. The copy has a letter there, so the body goes on.
+pub fn heredoc_end_indents(text: &str, tokens: &[Token]) -> Vec<(usize, u8)> {
+    let mut edits = Vec::new();
+    for t in tokens.iter().filter(|t| t.kind == "HEREDOC_END") {
+        let line = text[..t.start].rfind('\n').map_or(0, |n| n + 1);
+        let indent =
+            text.as_bytes()[line..t.end].iter().take_while(|b| matches!(b, b' ' | b'\t' | 0x0b | 0x0c | b'\r'));
+        if let Some(i) = indent.enumerate().find(|(_, b)| !matches!(b, b' ' | b'\t')).map(|(i, _)| line + i) {
+            edits.push((i, b'x'));
+        }
+    }
+    edits
+}
+
+/// Backslashes before CR CR LF (`\r\n` here: `text` has CRLF made LF), where Prism continues the line and
+/// the parser gem's lexer reports a stray backslash. It then ends the line even where an operand must
+/// follow (`1 + \`): the copy has a `;` for that newline, which `convert` names tNL. As `lexer_edits`.
+pub fn backslash_before_cr(text: &str, tokens: &[Token]) -> (Vec<(usize, u8)>, Found) {
+    let (mut edits, mut found) = (Vec::new(), Vec::new());
+    for (at, _) in text.match_indices("\\\r\n") {
+        // In a string, comment or heredoc body it belongs to a token.
+        if tokens.iter().any(|t| t.start <= at && at < t.end) {
+            continue;
+        }
+        found.push((at, at + 1, "bare backslash only allowed before newline".to_string()));
+        edits.push((at, b' '));
+        if tokens.iter().rfind(|t| t.end <= at).is_some_and(|t| t.state & NEWLINE_IGNORED != 0) {
+            edits.push((at + 2, b';'));
+        }
+    }
+    (edits, found)
+}
+
 /// The integer at `start` when lexer.rl reports it: where it ends, and the error.
 fn bad_number(b: &[u8], start: usize) -> Option<(usize, (usize, usize, String))> {
     let at = |i: usize| b.get(i).copied().unwrap_or(0);
@@ -1539,6 +1573,8 @@ fn convert(tokens: &[Token], text: &str, target: f64) -> Vec<Tok> {
             {
                 name = "tIDENTIFIER"
             }
+            // See `backslash_before_cr`.
+            "tSEMI" if text.as_bytes()[t.start] == b'\n' => name = "tNL",
             "kDO" => {
                 let lambda = out.iter().rev().find(|p| matches!(p.name, "kDO_LAMBDA" | "tLAMBDA" | "tLAMBEG"));
                 if lambda.is_some_and(|p| p.name == "tLAMBDA") {
@@ -2112,15 +2148,14 @@ impl<'pr> Visit<'pr> for Walk<'_> {
         let params = n.parameters();
         if n.equal_loc().is_some() && self.target >= 3.0 {
             self.endless.insert(kw);
-            // 3.0 takes only an `arg` as the body: a command call fails at its first argument.
-            if (3.0..3.1).contains(&self.target) {
-                let body = n.body().and_then(|b| b.as_statements_node()).and_then(|s| s.body().iter().next());
-                if let Some(c) = body.as_ref().and_then(|b| b.as_call_node()) {
-                    let name = String::from_utf8_lossy(c.name().as_slice()).into_owned();
-                    let command = c.opening_loc().is_none() && !crate::helpers::node_types::is_operator_method(&name);
-                    if let Some(a) = c.arguments().and_then(|a| a.arguments().iter().next()).filter(|_| command) {
-                        self.violation(a.location().start_offset(), 3.1);
-                    }
+            let body = n.body().and_then(|b| b.as_statements_node()).and_then(|s| s.body().iter().next());
+            if let Some((arg, block)) = body.as_ref().and_then(command_parts) {
+                // 3.0 takes only an `arg` as the body: a command fails at its first argument. 3.1 and
+                // 3.2 take a command, but not its `do` block.
+                if self.target < 3.1 {
+                    self.violation(arg, 3.1);
+                } else if let Some(at) = block {
+                    self.violation(at, 3.3);
                 }
             }
         } else {
@@ -2529,6 +2564,10 @@ impl<'pr> Visit<'pr> for Walk<'_> {
             self.sole_block_command(n.arguments());
         } else {
             self.command_args(n.arguments(), n.block().filter(|b| b.as_block_argument_node().is_some()));
+            // As a command call's `do`.
+            if let Some(b) = n.block().and_then(|b| b.as_block_node()).filter(|b| b.opening_loc().as_slice() == b"do") {
+                self.do_block.insert(b.opening_loc().start_offset());
+            }
         }
         self.in_ctx(n.keyword_loc().start_offset(), |s| ruby_prism::visit_super_node(s, n));
     }
@@ -2883,6 +2922,40 @@ fn command_asgn(node: &Node) -> bool {
 fn setter_value<'pr>(node: &Node<'pr>) -> Option<Node<'pr>> {
     let setter = node.as_call_node().filter(|c| c.equal_loc().is_some())?;
     setter.arguments()?.arguments().last()
+}
+
+/// The first argument of `node` when it is a command (a call, `super`, `yield`, `return`, `break` or
+/// `next` whose arguments have no parentheses; also before a modifier `rescue`, or before a call on
+/// its `do` block), and that block's start.
+fn command_parts(node: &Node) -> Option<(usize, Option<usize>)> {
+    if let Some(r) = node.as_rescue_modifier_node() {
+        return command_parts(&r.expression());
+    }
+    let (args, block) = if let Some(c) = node.as_call_node() {
+        // `puts x do ... end.foo`
+        if let Some(parts) = c.receiver().and_then(|r| command_parts(&r)).filter(|p| p.1.is_some()) {
+            return Some(parts);
+        }
+        let name = String::from_utf8_lossy(c.name().as_slice());
+        if c.opening_loc().is_some() || crate::helpers::node_types::is_operator_method(&name) || name.ends_with('=') {
+            return None;
+        }
+        (c.arguments(), c.block())
+    } else if let Some(s) = node.as_super_node() {
+        (s.arguments().filter(|_| s.lparen_loc().is_none()), s.block())
+    } else if let Some(y) = node.as_yield_node() {
+        (y.arguments().filter(|_| y.lparen_loc().is_none()), None)
+    } else {
+        let args = (node.as_return_node().map(|n| n.arguments()))
+            .or_else(|| node.as_break_node().map(|n| n.arguments()))
+            .or_else(|| node.as_next_node().map(|n| n.arguments()))??;
+        let first = args.arguments().iter().next()?;
+        // `return foo x do ... end`
+        return Some((first.location().start_offset(), command_parts(&first).and_then(|p| p.1)));
+    };
+    let first = args?.arguments().iter().next()?.location().start_offset();
+    let block = block.and_then(|b| b.as_block_node()).map(|b| b.opening_loc()).filter(|o| o.as_slice() == b"do");
+    Some((first, block.map(|o| o.start_offset())))
 }
 
 /// `command_asgn`'s command (a call, `super`, `yield`, `return`, `break`, `next` with arguments
