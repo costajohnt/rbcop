@@ -14,17 +14,21 @@ impl Cop for RegexpAsCondition {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        // `if (/a/ rescue b)`: the parser gem has a plain regexp there.
+        // `if (/a/ rescue b)` and a pattern's guard: the parser gem has a plain regexp there.
         let anc = cx.ancestors;
-        let direct = anc.iter().rev().find(|a| {
+        let direct = anc.iter().rposition(|a| {
             !matches!(kind::of(a), kind::PARENTHESES_NODE | kind::STATEMENTS_NODE | kind::AND_NODE | kind::OR_NODE)
         });
-        if direct.is_some_and(|a| kind::of(a) == kind::RESCUE_MODIFIER_NODE) {
+        if direct.is_some_and(|i| match kind::of(&anc[i]) {
+            kind::RESCUE_MODIFIER_NODE => true,
+            kind::IF_NODE | kind::UNLESS_NODE => is_pattern_guard(&anc[i], &anc[..i]),
+            _ => false,
+        }) {
             return;
         }
-        // Node#conditional?: neither `begin ... end while` (while_post) nor a pattern's guard.
-        let conditional = anc.iter().enumerate().any(|(i, a)| match kind::of(a) {
-            kind::IF_NODE | kind::UNLESS_NODE => !is_pattern_guard(a, &anc[..i]),
+        // Node#conditional?: not `begin ... end while` (while_post).
+        let conditional = anc.iter().any(|a| match kind::of(a) {
+            kind::IF_NODE | kind::UNLESS_NODE => true,
             kind::WHILE_NODE => !a.as_while_node().unwrap().is_begin_modifier(),
             kind::UNTIL_NODE => !a.as_until_node().unwrap().is_begin_modifier(),
             kind::CASE_NODE | kind::CASE_MATCH_NODE => true,
