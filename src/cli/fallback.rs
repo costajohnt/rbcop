@@ -205,12 +205,15 @@ pub fn unimplemented<'c>(
 }
 
 /// `rbcop: not running 3 cops it does not implement (Rails: 2, RSpec: 1); set RBCOP_FALLBACK=1 ...`
-pub fn notice(skipped: &BTreeSet<String>, required_code: bool, copless_plugins: &[&str]) -> String {
-    let hint = match rbcop::no_ruby::on() {
-        true => "--no-ruby keeps RuboCop from running them",
-        false => "set RBCOP_FALLBACK=1 to run them with RuboCop",
+pub fn notice(what: &str, diff: bool) -> String {
+    let hint = if rbcop::no_ruby::on() {
+        "--no-ruby keeps RuboCop from running them"
+    } else if diff {
+        "--diff keeps RuboCop from running them"
+    } else {
+        "set RBCOP_FALLBACK=1 to run them with RuboCop"
     };
-    format!("rbcop: not running {}; {hint}", what(skipped, required_code, copless_plugins))
+    format!("rbcop: not running {what}; {hint}")
 }
 
 /// `3 cops it does not implement (Rails: 2, RSpec: 1) or cops from Ruby code the config requires`
@@ -880,16 +883,16 @@ mod tests {
     fn notice_groups_by_department() {
         let cops: BTreeSet<String> = ["Rails/A", "Rails/B", "RSpec/C"].iter().map(|s| s.to_string()).collect();
         assert_eq!(
-            notice(&cops, true, &[]),
+            notice(&what(&cops, true, &[]), false),
             "rbcop: not running 3 cops it does not implement (RSpec: 1, Rails: 2) or cops from Ruby code the \
              config requires; set RBCOP_FALLBACK=1 to run them with RuboCop"
         );
         assert_eq!(
-            notice(&BTreeSet::new(), true, &[]),
+            notice(&what(&BTreeSet::new(), true, &[]), false),
             "rbcop: not running cops from Ruby code the config requires; set RBCOP_FALLBACK=1 to run them with RuboCop"
         );
         assert_eq!(
-            notice(&BTreeSet::new(), false, &["rubocop-erb"]),
+            notice(&what(&BTreeSet::new(), false, &["rubocop-erb"]), false),
             "rbcop: not running the Ruby code of plugin rubocop-erb; set RBCOP_FALLBACK=1 to run them with RuboCop"
         );
     }

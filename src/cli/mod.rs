@@ -2216,8 +2216,8 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                 child_stdin = child_stdin.or(found.stdin);
             }
         } else {
-            eprintln!("{}", fallback::notice(&skipped, store.requires_ruby_code(), &copless));
-            if let Some(m) = fallback::missing().filter(|_| usable && program.is_none()) {
+            eprintln!("{}", fallback::notice(&what, cli.diff));
+            if let Some(m) = fallback::missing().filter(|_| !cli.diff && usable && program.is_none()) {
                 eprintln!("{m}");
             }
         }
