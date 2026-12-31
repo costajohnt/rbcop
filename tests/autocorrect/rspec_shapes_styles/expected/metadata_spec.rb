@@ -37,8 +37,6 @@ RSpec.describe Foo, :a, :b do
      :d do
   end
   it 'ambiguous', :c, foo do end
-  it 'quoted', :'a b', :c do end
-  it 'q2', :c, :'a b' do end
   it 't', :c do
   end
   it 'comment', :c, # why do

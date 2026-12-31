@@ -34,7 +34,8 @@ RSpec.describe Foo do
   it_behaves_like('g') { |a| a }
   it_behaves_like('g') { |b| b }
   it_behaves_like('h') { _1 + _2 }
-  it_behaves_like('h') { |_1, _2| 1 }
+  it_behaves_like('h') { _1 + _2 }
+  it_behaves_like('h') { _1 }
 end
 
 RSpec.describe Foo do

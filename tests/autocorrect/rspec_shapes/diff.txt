@@ -80,16 +80,15 @@ excessive_docstring_spacing_spec.rb:7:7: C: RSpec/ExcessiveDocstringSpacing: Exc
 excessive_docstring_spacing_spec.rb:9:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 excessive_docstring_spacing_spec.rb:10:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 excessive_docstring_spacing_spec.rb:11:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
-excessive_docstring_spacing_spec.rb:12:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
-excessive_docstring_spacing_spec.rb:13:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
-excessive_docstring_spacing_spec.rb:15:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
-excessive_docstring_spacing_spec.rb:16:12: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:12:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:14:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:15:12: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:16:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 excessive_docstring_spacing_spec.rb:17:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 excessive_docstring_spacing_spec.rb:18:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 excessive_docstring_spacing_spec.rb:19:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 excessive_docstring_spacing_spec.rb:20:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
-excessive_docstring_spacing_spec.rb:21:7: C: [Corrected] RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
-excessive_docstring_spacing_spec.rb:22:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
+excessive_docstring_spacing_spec.rb:21:7: C: RSpec/ExcessiveDocstringSpacing: Excessive whitespace.
 hooks_before_examples_spec.rb:3:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
 hooks_before_examples_spec.rb:4:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
 hooks_before_examples_spec.rb:4:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 2).
@@ -100,6 +99,45 @@ hooks_before_examples_spec.rb:11:3: C: [Corrected] RSpec/HooksBeforeExamples: Mo
 hooks_before_examples_spec.rb:16:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 15).
 hooks_before_examples_spec.rb:17:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
 hooks_before_examples_spec.rb:20:5: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+instance_variable_scopes_spec.rb:2:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:4:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:5:20: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:6:18: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:7:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:8:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:9:9: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:10:9: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:11:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:12:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:13:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:14:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:15:18: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:19:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:21:24: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:24:29: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:26:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:27:23: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:28:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:29:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:30:27: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:31:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:31:34: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:39:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:42:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:43:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:45:34: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:46:33: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:48:23: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:55:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:60:5: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:66:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:67:12: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:68:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:68:37: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:68:50: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:72:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:74:8: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:75:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
 instance_variable_spec.rb:9:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 8).
 instance_variable_spec.rb:13:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `around` above the examples in the group.
 instance_variable_spec.rb:13:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
@@ -132,6 +170,19 @@ instance_variable_spec.rb:100:5: C: RSpec/InstanceVariable: Avoid instance varia
 instance_variable_spec.rb:105:20: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
 instance_variable_spec.rb:113:12: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
 instance_variable_spec.rb:113:31: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+metadata_pairs_spec.rb:2:11: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:3:6: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:5:15: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:8:13: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:12:13: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:14:15: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_pairs_spec.rb:16:6: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:18:11: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:19:13: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
+metadata_pairs_spec.rb:20:15: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_pairs_spec.rb:23:6: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_pairs_spec.rb:26:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_pairs_spec.rb:27:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
 metadata_spec.rb:2:3: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
 metadata_spec.rb:6:3: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
 metadata_spec.rb:10:3: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
@@ -141,19 +192,19 @@ metadata_spec.rb:22:3: C: [Corrected] RSpec/MetadataStyle: Use symbol style for 
 metadata_spec.rb:23:3: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
 metadata_spec.rb:32:15: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
 metadata_spec.rb:33:19: C: [Corrected] RSpec/MetadataStyle: Use symbol style for metadata.
-metadata_spec.rb:41:19: F: Lint/Syntax: unexpected 'end'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-metadata_spec.rb:42:3: F: Lint/Syntax: unexpected 'end'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-metadata_spec.rb:42:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
-metadata_spec.rb:43:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
-metadata_spec.rb:43:16: F: Lint/Syntax: unexpected 'do'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-metadata_spec.rb:43:18: F: Lint/Syntax: unexpected token \  (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-metadata_spec.rb:43:20: F: Lint/Syntax: unexpected 'do'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-metadata_spec.rb:45:1: F: Lint/Syntax: unexpected token end (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-metadata_spec.rb:47:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
-metadata_spec.rb:50:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
-metadata_spec.rb:53:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
-metadata_spec.rb:60:5: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
-metadata_spec.rb:61:27: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_spec.rb:39:19: F: Lint/Syntax: unexpected 'end'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:40:3: F: Lint/Syntax: unexpected 'end'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:40:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+metadata_spec.rb:41:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+metadata_spec.rb:41:16: F: Lint/Syntax: unexpected 'do'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:41:18: F: Lint/Syntax: unexpected token \  (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:41:20: F: Lint/Syntax: unexpected 'do'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:43:1: F: Lint/Syntax: unexpected token end (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:45:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:48:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:51:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:58:5: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:59:27: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
 output_spec.rb:6:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
 output_spec.rb:7:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
 output_spec.rb:9:5: C: [Corrected] RSpec/Output: Do not write to stdout in specs.
@@ -179,8 +230,26 @@ redundant_predicate_matcher_spec.rb:8:20: C: [Corrected] RSpec/RedundantPredicat
 redundant_predicate_matcher_spec.rb:9:20: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `start_with` instead of `be_start_with`.
 redundant_predicate_matcher_spec.rb:9:40: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
 redundant_predicate_matcher_spec.rb:10:20: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `exist` instead of `be_exists`.
-repeated_include_example_spec.rb:37:27: F: Lint/Syntax: _1 is reserved for numbered parameter (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-repeated_include_example_spec.rb:37:31: F: Lint/Syntax: _2 is reserved for numbered parameter (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+repeated_include_example_spec.rb:2:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [3, 7]
+repeated_include_example_spec.rb:3:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [2, 7]
+repeated_include_example_spec.rb:5:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [6]
+repeated_include_example_spec.rb:6:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [5]
+repeated_include_example_spec.rb:7:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [2, 3]
+repeated_include_example_spec.rb:10:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [11]
+repeated_include_example_spec.rb:11:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [10]
+repeated_include_example_spec.rb:12:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [13]
+repeated_include_example_spec.rb:13:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a duck' on line(s) [12]
+repeated_include_example_spec.rb:14:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'b' on line(s) [15]
+repeated_include_example_spec.rb:15:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'b' on line(s) [14]
+repeated_include_example_spec.rb:16:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'b' on line(s) [17]
+repeated_include_example_spec.rb:17:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'b' on line(s) [16]
+repeated_include_example_spec.rb:27:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'e' on line(s) [28]
+repeated_include_example_spec.rb:28:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'e' on line(s) [27]
+repeated_include_example_spec.rb:36:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'h' on line(s) [37]
+repeated_include_example_spec.rb:37:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'h' on line(s) [36]
+repeated_include_example_spec.rb:45:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a' on line(s) [46, 46]
+repeated_include_example_spec.rb:46:3: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a' on line(s) [45]
+repeated_include_example_spec.rb:46:43: C: RSpec/RepeatedIncludeExample: Repeated include of shared_examples 'a' on line(s) [45]
 return_from_stub_spec.rb:3:33: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
 return_from_stub_spec.rb:4:53: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
 return_from_stub_spec.rb:7:56: C: [Corrected] RSpec/ReturnFromStub: Use `and_return` for static values.
@@ -391,7 +460,7 @@ verified_double_reference_spec.rb:15:21: C: RSpec/VerifiedDoubleReference: Use a
  end
 --- a/excessive_docstring_spacing_spec.rb
 +++ b/excessive_docstring_spacing_spec.rb
-@@ -1,23 +1,23 @@
+@@ -1,22 +1,22 @@
 -RSpec.describe 'foo  bar' do
 -  it '  leading' do end
 +RSpec.describe 'foo bar' do
@@ -406,8 +475,6 @@ verified_double_reference_spec.rb:15:21: C: RSpec/VerifiedDoubleReference: Use a
 +  it "interp #{foo} bar" do end
    it "interp #{foo}  \n bar" do end
    it 'single \'quoted\'  esc' do end
--  it 'back\slash  kept' do end
-+  it 'back\slash kept' do end
    it "uni\u00e9  code" do end
    it :sym do end
 -  it "plain  double" do end
@@ -492,9 +559,51 @@ verified_double_reference_spec.rb:15:21: C: RSpec/VerifiedDoubleReference: Use a
    begin
      def in_kwbegin; @foo; end
    end
+--- a/metadata_pairs_spec.rb
++++ b/metadata_pairs_spec.rb
+@@ -1,29 +1,20 @@
+ RSpec.describe Foo do
+-  it 'a', a: true, 
+-     b: true do
++  it 'a', :a, :b do
+   end
+-  it 'b', :x, a: true, 
++  it 'b', :x, :a, 
+      b: 1 do
+   end
+-  it 'c', { a: true, 
+-            b: 1 } do
++  it 'c', :a, {             b: 1 } do
+   end
+-  it 'd', { b: 1, 
+-            a: true } do
++  it 'd', :a, { b: 1 } do
+   end
+-  it 'e', b: 1,   
+-   
+-     a: true do
++  it 'e', :a, b: 1 do
+   end
+-  it 'f', a: true do end
+-  it 'g', { a: true } do end
+-  it 'h', :a, {} do end
+-  it 'i', :a, 
+-
+-     {} do
++  it 'f', :a do end
++  it 'g', :a do end
++  it 'h', :a do end
++  it 'i', :a do
+   end
+-  it 'j', :a, :b, 
+-     :a, 
+-     :b do
++  it 'j', :a, :b do
+   end
+ end
 --- a/metadata_spec.rb
 +++ b/metadata_spec.rb
-@@ -1,36 +1,33 @@
+@@ -1,61 +1,50 @@
 -RSpec.describe Foo, :a,
 -  :a do
 +RSpec.describe Foo, :a do
@@ -543,10 +652,9 @@ verified_double_reference_spec.rb:15:21: C: RSpec/VerifiedDoubleReference: Use a
    it('u', :c, :d) { }
    it 'last own line',
       :c,
-@@ -39,25 +36,17 @@
+      :d do
+   end
    it 'ambiguous', :c, foo do end
-   it 'quoted', :'a b', :c do end
-   it 'q2', :c, :'a b' do end
 -  before(:each, :m) { }
 -  before :each, :m, 
 -         :n do
