@@ -2,14 +2,26 @@ Gemfile:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen s
 block.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 block.rb:4:1: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
 block.rb:5:9: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+carriage_return.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+carriage_return.rb:2:3: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
 comment_after.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 comment_after.rb:2:1: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
 comment_first.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 comment_first.rb:3:1: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
+crlf_empty_line.rb:3:3: F: Lint/Syntax: unexpected token tDOT (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+crlf_spaces.rb:1:1: C: Layout/EndOfLine: Carriage return character detected.
+crlf_spaces.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+crlf_spaces.rb:2:1: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
 empty_line.rb:4:3: F: Lint/Syntax: unexpected token tDOT (Using Ruby 3.0 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+form_feed.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+form_feed_indent.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+form_feed_indent.rb:2:2: C: [Correctable] Layout/MultilineMethodCallIndentation: Use 2 (not 1) spaces for indenting an expression spanning multiple lines.
 spaces.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 spaces.rb:2:1: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
 tabs.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
 tabs.rb:2:1: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
 tabs.rb:3:1: C: [Correctable] Layout/IndentationStyle: Tab detected in indentation.
 tabs.rb:3:1: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
+two_carriage_returns.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+two_carriage_returns.rb:2:1: C: Layout/EndOfLine: Carriage return character detected.
+vertical_tab.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
