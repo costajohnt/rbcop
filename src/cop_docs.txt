@@ -13559,6 +13559,30 @@ L   # good
 L   value(musts).must_equal expected_musts
 L   value(wonts).wont_match expected_wonts
 L   value { musts }.must_raise TypeError
+C Minitest/ImplicitExpectationHash
+S Details
+L Checks for expectations whose only argument is a hash without braces.
+L 
+L The behavior of braceless hash arguments to expectations changed in Minitest 6.1. Prior to the change,
+L `_(actual).must_equal(a: 1)` compared `actual` with `{a: 1}`. From Minitest 6.1 onwards, `a: 1` is treated as
+L keyword arguments, and the expected value becomes `nil`. As a result, `must_equal` fails with
+L "Use assert_nil if expecting nil." and `wont_equal` passes silently.
+L 
+L Only the expectations that pass their argument as the expected value of an equality or identity assertion are
+L checked: `must_equal`, `wont_equal`, `must_be_same_as`, and `wont_be_same_as`.
+S Safety
+L   This cop's autocorrection is unsafe because it changes how the expectation behaves on Minitest 6.1 and later:
+L   an expectation that used to pass (e.g. `wont_equal`) may start failing.
+S Example
+L   # bad
+L   _(actual).must_equal(a: 1)
+L   _(actual).wont_equal(a: 1, **other)
+L   _(actual).must_equal(**expected)
+L 
+L   # good
+L   _(actual).must_equal({a: 1})
+L   _(actual).wont_equal({a: 1, **other})
+L   _(actual).must_equal(expected)
 C Minitest/LifecycleHooksOrder
 S Details
 L Checks that lifecycle hooks are declared in the order in which they will be executed.

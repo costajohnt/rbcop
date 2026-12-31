@@ -1,0 +1,290 @@
+test/count_test.rb:2:3: C: Minitest/MultipleAssertions: Test case has too many assertions [5/3].
+test/count_test.rb:4:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:5:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:6:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:7:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:11:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:13:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:14:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:15:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:19:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:20:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:22:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:23:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:24:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:28:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:31:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:32:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:33:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:36:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:40:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:41:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:42:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:44:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:46:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:49:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:50:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:51:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:52:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:55:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:58:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:59:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:60:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:60:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:64:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:67:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:68:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:68:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:69:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:73:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:75:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/count_test.rb:76:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:76:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:77:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:78:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:83:5: W: [Corrected] Minitest/GlobalExpectations: Use `_(foo)` instead.
+test/count_test.rb:83:5: C: Minitest/SkipWithoutReason: Add a reason explaining why the test is skipped.
+test/count_test.rb:85:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:86:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:87:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:91:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:92:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:93:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:94:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:95:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:99:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:102:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:103:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:104:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:108:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:108:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:110:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:111:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:112:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:119:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:120:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:121:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:125:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:127:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:128:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:129:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:132:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:133:3: C: Minitest/MultipleAssertions: Test case has too many assertions [5/3].
+test/count_test.rb:134:24: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:135:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:136:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:137:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:141:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:144:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:145:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:146:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:150:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:152:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:153:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:154:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:158:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:160:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:161:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:162:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:166:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:168:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:169:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:170:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:174:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:176:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:177:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:178:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:182:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:184:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:185:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:186:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:190:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:192:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:193:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:194:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:198:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:200:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:201:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:202:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:204:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:206:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:208:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:209:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:210:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:217:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:218:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:219:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:223:3: C: Minitest/MultipleAssertions: Test case has too many assertions [5/3].
+test/count_test.rb:225:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:226:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:227:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:228:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:231:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:233:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:234:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:235:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:236:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/count_test.rb:239:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:242:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:243:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:244:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:248:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:251:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:252:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:253:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:257:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:259:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:260:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:261:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:265:3: C: Minitest/MultipleAssertions: Test case has too many assertions [5/3].
+test/count_test.rb:266:22: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:266:33: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:267:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:268:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:269:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:273:3: C: Minitest/MultipleAssertions: Test case has too many assertions [4/3].
+test/count_test.rb:274:26: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:275:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:276:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:277:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:281:3: C: Minitest/MultipleAssertions: Test case has too many assertions [5/3].
+test/count_test.rb:283:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:284:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/count_test.rb:285:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:4:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:5:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:6:3: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/ensure_test.rb:11:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:13:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:17:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:20:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:21:3: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/ensure_test.rb:26:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:30:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:33:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:38:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:40:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:46:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:47:3: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/ensure_test.rb:47:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:54:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:54:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:55:3: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/ensure_test.rb:62:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:63:3: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/ensure_test.rb:68:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:68:7: C: Minitest/NoAssertions: Test case has no assertions.
+test/ensure_test.rb:77:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/ensure_test.rb:77:9: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/ensure_test.rb:78:3: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/ensure_test.rb:87:9: C: Minitest/UselessAssertion: Useless assertion detected.
+test/global_test.rb:3:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:4:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:5:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ {}` instead.
+test/global_test.rb:6:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:9:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:10:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ {}` instead.
+test/global_test.rb:11:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a       b }` instead.
+test/global_test.rb:15:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:16:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ {}` instead.
+test/global_test.rb:17:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:18:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:19:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ {}` instead.
+test/global_test.rb:20:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { -> { _1 } }` instead.
+test/global_test.rb:21:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { lambda { it } }` instead.
+test/global_test.rb:22:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { proc { _1 } }` instead.
+test/global_test.rb:23:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { foo { a } }` instead.
+test/global_test.rb:24:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:25:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { lambda(&x) }` instead.
+test/global_test.rb:26:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a rescue b }` instead.
+test/global_test.rb:27:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a     rescue       b }` instead.
+test/global_test.rb:32:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/global_test.rb:35:5: W: [Corrected] Minitest/GlobalExpectations: Use `_(-> { a })` instead.
+test/global_test.rb:36:5: W: [Corrected] Minitest/GlobalExpectations: Use `_(a)` instead.
+test/global_test.rb:37:5: W: [Corrected] Minitest/GlobalExpectations: Use `_(a)` instead.
+test/global_test.rb:39:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/global_test.rb:41:5: W: [Corrected] Minitest/GlobalExpectations: Use `_ { a }` instead.
+test/hash_test.rb:3:21: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:4:21: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:5:23: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:6:21: W: [Corrected] Minitest/ImplicitExpectationHash: Pass the expected hash without `**`; with it, it is passed as keyword arguments.
+test/hash_test.rb:7:21: W: [Corrected] Minitest/ImplicitExpectationHash: Pass the expected hash without `**`; with it, it is passed as keyword arguments.
+test/hash_test.rb:8:21: W: [Corrected] Minitest/ImplicitExpectationHash: Pass the expected hash without `**`; with it, it is passed as keyword arguments.
+test/hash_test.rb:9:21: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:10:26: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:11:26: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:12:22: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:13:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/hash_test.rb:18:21: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:20:7: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:24:21: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:26:7: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/hash_test.rb:28:34: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/line_test.rb:2:3: C: Minitest/MultipleAssertions: Test case has too many assertions [19/3].
+test/line_test.rb:4:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:6:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:23:6: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:25:11: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:27:11: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:28:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/line_test.rb:29:12: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:30:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:30:5: W: [Corrected] Minitest/GlobalExpectations: Use `_(foo)` instead.
+test/line_test.rb:33:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/line_test.rb:33:5: C: Minitest/SkipWithoutReason: Add a reason explaining why the test is skipped.
+test/line_test.rb:38:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:42:6: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:44:9: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/line_test.rb:46:14: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:2:3: C: Minitest/MultipleAssertions: Test case has too many assertions [12/3].
+test/more_test.rb:4:9: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:6:9: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:8:9: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:15:7: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:19:10: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:22:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:24:6: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:27:7: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:35:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:37:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:39:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:41:3: C: Minitest/MultipleAssertions: Test case has too many assertions [21/3].
+test/more_test.rb:57:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:61:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:62:10: C: Minitest/UselessAssertion: Useless assertion detected.
+test/more_test.rb:63:6: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/more_test.rb:67:5: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.
+test/return_test.rb:2:7: C: Minitest/NoAssertions: Test case has no assertions.
+test/return_test.rb:3:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/return_test.rb:3:5: C: Minitest/SkipWithoutReason: Add a reason explaining why the test is skipped.
+test/return_test.rb:6:7: C: Minitest/NoAssertions: Test case has no assertions.
+test/return_test.rb:10:5: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/return_test.rb:21:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/return_test.rb:26:7: C: [Corrected] Minitest/ReturnInTestMethod: Use `skip` instead of `return`.
+test/return_test.rb:26:7: C: Minitest/SkipWithoutReason: Add a reason explaining why the test is skipped.
+test/return_test.rb:30:3: C: Minitest/NoAssertions: Test case has no assertions.
+test/rule_test.rb:2:3: C: Minitest/MultipleAssertions: Test case has too many assertions [15/3].
+test/rule_test.rb:7:5: C: [Corrected] Minitest/AssertIncludes: Prefer using `assert_includes(a, { b: 1 })`.
+test/rule_test.rb:9:5: C: [Corrected] Minitest/AssertIncludes: Prefer using `assert_includes(a, b, 'msg')`.
+test/rule_test.rb:11:5: C: [Corrected] Minitest/AssertRespondTo: Prefer using `assert_respond_to(a, :b)`.
+test/rule_test.rb:12:5: C: [Corrected] Minitest/AssertKindOf: Prefer using `assert_kind_of(B, a)`.
+test/rule_test.rb:13:5: C: [Corrected] Minitest/RefuteKindOf: Prefer using `refute_kind_of(B, a)`.
+test/rule_test.rb:15:5: C: [Corrected] Minitest/AssertIncludes: Prefer using `assert_includes(self, b)`.
+test/rule_test.rb:17:5: C: [Corrected] Minitest/AssertIncludes: Prefer using `assert_includes(a, b)`.
+test/rule_test.rb:20:3: C: Minitest/MultipleAssertions: Test case has too many assertions [17/3].
+test/rule_test.rb:21:5: C: [Corrected] Minitest/AssertNil: Prefer using `assert_nil(a)`.
+test/rule_test.rb:22:5: C: [Corrected] Minitest/AssertNil: Prefer using `assert_nil(self)`.
+test/rule_test.rb:22:5: C: [Corrected] Minitest/AssertPredicate: Prefer using `assert_predicate(self, :nil?)`.
+test/rule_test.rb:23:5: C: [Corrected] Minitest/RefuteNil: Prefer using `refute_nil(self)`.
+test/rule_test.rb:23:5: C: [Corrected] Minitest/RefutePredicate: Prefer using `refute_predicate(self, :nil?)`.
+test/rule_test.rb:24:5: C: [Corrected] Minitest/AssertNil: Prefer using `assert_nil(a)`.
+test/rule_test.rb:24:5: C: [Corrected] Minitest/AssertPredicate: Prefer using `assert_predicate(a, :nil?)`.
+test/rule_test.rb:27:5: C: [Corrected] Minitest/AssertInstanceOf: Prefer using `assert_instance_of(A, self)`.
+test/rule_test.rb:28:5: C: [Corrected] Minitest/AssertInstanceOf: Prefer using `assert_instance_of(A, b)`.
+test/rule_test.rb:34:5: C: [Corrected] Minitest/AssertSame: Prefer using `assert_same(a, b)`.
+test/silent_test.rb:2:3: C: Minitest/MultipleAssertions: Test case has too many assertions [8/3].
+test/silent_test.rb:3:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/silent_test.rb:7:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/silent_test.rb:8:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/silent_test.rb:9:5: C: Minitest/UselessAssertion: Useless assertion detected.
+test/silent_test.rb:14:1: C: [Corrected] Minitest/EmptyLineBeforeAssertionMethods: Add empty line before assertion.

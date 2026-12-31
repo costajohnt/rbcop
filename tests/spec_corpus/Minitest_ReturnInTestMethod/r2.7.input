@@ -8,15 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 
-==> test/000_test.rb 111 <==
-class FooTest < Minitest::Test
-  def test_foo
-    return baz if something?
-    assert_equal foo, bar
-  end
-end
-
-==> test/001_test.rb 193 <==
+==> test/000_test.rb 193 <==
 class FooTest < Minitest::Test
   def test_foo
     Foo.class_eval do
@@ -29,10 +21,22 @@ class FooTest < Minitest::Test
   end
 end
 
-==> test/002_test.rb 163 <==
+==> test/001_test.rb 162 <==
+class FooTest < Minitest::Test
+  def test_foo
+    def helper(value)
+      return if value.nil?
+      value.to_s
+    end
+    assert_equal '1', helper(1)
+  end
+end
+
+==> test/002_test.rb 193 <==
 class FooTest < Minitest::Test
   def test_foo
     Foo.class_eval do
+      _1.extend(ClassMethods)
       def foo
         return 100
       end
@@ -49,19 +53,10 @@ class FooTest < Minitest::Test
   end
 end
 
-==> test/004_test.rb 21 <==
-return if something?
-
-==> test/005_test.rb 35 <==
-def foo
-  return if something?
-end
-
-==> test/006_test.rb 193 <==
+==> test/004_test.rb 163 <==
 class FooTest < Minitest::Test
   def test_foo
     Foo.class_eval do
-      _1.extend(ClassMethods)
       def foo
         return 100
       end
@@ -70,11 +65,50 @@ class FooTest < Minitest::Test
   end
 end
 
+==> test/005_test.rb 193 <==
+class FooTest < Minitest::Test
+  def test_foo
+    coder = Object.new
+    def coder.dump(value)
+      return if value.nil?
+      value.to_s
+    end
+    assert_equal '1', coder.dump(1)
+  end
+end
+
+==> test/006_test.rb 21 <==
+return if something?
+
 ==> test/007_test.rb 105 <==
 class FooTest < Minitest::Test
   def test_foo
     skip if something?
     assert_equal foo, bar
   end
+end
+
+==> test/008_test.rb 111 <==
+class FooTest < Minitest::Test
+  def test_foo
+    return baz if something?
+    assert_equal foo, bar
+  end
+end
+
+==> test/009_test.rb 143 <==
+class FooTest < Minitest::Test
+  def test_foo
+    def obj.foo
+      42
+    end
+    return if something?
+    assert_equal 42, obj.foo
+  end
+end
+
+==> test/010_test.rb 35 <==
+def foo
+  return if something?
 end
 
