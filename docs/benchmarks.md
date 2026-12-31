@@ -1,179 +1,134 @@
 # Benchmarks
 
-How fast rbcop is against RuboCop 1.92.2 in the setting most users care about: a CI step on a
-GitHub-hosted runner, which starts with no RuboCop result cache unless the workflow restores one.
+How fast rbcop is against RuboCop 1.93.0 in the setting most users care about: a CI step, which
+starts with no RuboCop result cache unless the workflow restores one.
 Tracking issues: #388, #808.
 
 ## CI-shaped runs (Linux container)
 
-rbcop at e2804db7 against RuboCop 1.92.2, each corpus linted with its own `.rubocop.yml` (brew:
-default config), pinned to 2 and 4 vCPUs, RuboCop with an empty result cache. Median of 3 runs,
-wall seconds. rbcop runs as users get it: `RBCOP_FALLBACK` unset, so cops it does not implement
-run in a RuboCop child (README, "Plugins and custom cops"). The rbcop rows of discourse, mastodon,
-solidus and fastlane and the one-file rows were rerun at 1a576635, where that child inspects in
-parallel (#831); the RuboCop rows are from the e2804db7 run on the same machine. Raw rows:
-[benchmarks/ci.tsv](benchmarks/ci.tsv), [benchmarks/boot.tsv](benchmarks/boot.tsv),
-[benchmarks/file.tsv](benchmarks/file.tsv).
+The published rbcop 0.9.0 binary (x86_64-unknown-linux-gnu) against RuboCop 1.93.0, measured on
+2026-12-31. Each corpus is linted with its own `.rubocop.yml` (brew: default config), pinned to 2 and
+4 CPU cores, RuboCop with an empty result cache. Median of 3 runs, wall seconds. rbcop runs as users
+get it: `RBCOP_FALLBACK` unset, so cops it does not implement run in a RuboCop child (README, "Plugins
+and custom cops"). Raw rows: [benchmarks/ci.tsv](benchmarks/ci.tsv),
+[benchmarks/boot.tsv](benchmarks/boot.tsv), [benchmarks/file.tsv](benchmarks/file.tsv).
 
-| corpus | files | RuboCop, 1 process, 2 vCPU | RuboCop `--parallel`, 2 vCPU | rbcop, 2 vCPU | speedup, 2 vCPU | RuboCop `--parallel`, 4 vCPU | rbcop, 4 vCPU | speedup, 4 vCPU |
+| corpus | files | RuboCop, 1 process | RuboCop `--parallel`, 2 cores | rbcop, 2 cores | speedup, 2 cores | RuboCop `--parallel`, 4 cores | rbcop, 4 cores | speedup, 4 cores |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rails | 3,476 | 109.6 | 99.0 | 3.78 | 26.2x | 51.2 | 2.02 | 25.4x |
-| discourse | 12,441 | 306.8 | 274.9 | 92.34 | 3.0x | 142.4 | 48.67 | 2.9x |
-| mastodon | 3,297 | 138.5 | 118.3 | 17.65 | 6.7x | 61.8 | 9.73 | 6.4x |
-| brew (default config) | 1,977 | 156.6 | 138.8 | 6.50 | 21.4x | 71.1 | 3.51 | 20.3x |
-| solidus | 2,171 | 60.4 | 54.0 | 18.25 | 3.0x | 28.5 | 9.78 | 2.9x |
-| fastlane | 1,355 | 66.4 | 58.3 | 24.08 | 2.4x | 30.6 | 12.93 | 2.4x |
+| rails | 3,476 | 100.6 | 53.4 | 2.43 | 22.0x | 28.4 | 1.39 | 20.4x |
+| discourse | 12,441 | 280.7 | 148.9 | 52.88 | 2.8x | 79.7 | 28.89 | 2.8x |
+| mastodon | 3,297 | 131.6 | 70.2 | 11.19 | 6.3x | 40.6 | 6.48 | 6.3x |
+| brew (default config) | 1,977 | 146.5 | 79.5 | 4.43 | 17.9x | 42.7 | 2.58 | 16.6x |
+| solidus | 2,171 | 58.3 | 31.8 | 10.62 | 3.0x | 17.4 | 6.14 | 2.8x |
+| fastlane | 1,355 | 62.1 | 33.6 | 14.24 | 2.4x | 18.1 | 7.72 | 2.3x |
 
-Speedup is RuboCop `--parallel` over rbcop at the same vCPU count. Against single-process RuboCop
-at 2 vCPUs it is 2.8x (fastlane) to 29.0x (rails). Files are those `rubocop -L` lists.
+Speedup is RuboCop `--parallel` over rbcop on the same cores. Against single-process RuboCop, rbcop on
+2 cores is 4.4x (fastlane) to 41x (rails) faster. Files are those `rubocop -L` lists.
 
 On rails and brew rbcop implements every enabled cop and starts no RuboCop. discourse, mastodon,
-solidus and fastlane enable cops rbcop does not implement (21 rubocop-discourse cops on
-discourse; on the other three the cops of the Ruby files their configs `require:`), so rbcop
-starts RuboCop for them. That child parses every file one of those cops may inspect, in
-RuboCop's parallel worker processes (`--parallel` with a cold result cache of its own, #831),
-and it is most of rbcop's time there. At 2 vCPUs its two workers share one physical core, so it
-gains up to 7% over the single process it was before #831 (mastodon none); at 4 vCPUs it halves rbcop's wall time
-(discourse 90.27 s to 48.67 s, fastlane 24.13 s to 12.93 s). The same runs with
-`RBCOP_FALLBACK=0` (those cops skipped, with a notice on stderr):
+solidus and fastlane enable cops rbcop does not implement (21 rubocop-discourse cops on discourse,
+I18n/RailsI18n on mastodon, and on mastodon, solidus and fastlane the cops of the Ruby files their
+configs `require:`), so rbcop starts RuboCop for them. That child parses every file one of those cops may
+inspect, in RuboCop's parallel worker processes (#831), and it is most of rbcop's time there. The same
+runs with `RBCOP_FALLBACK=0` (those cops skipped, with a notice on stderr):
 
-| corpus | rbcop, 2 vCPU | `RBCOP_FALLBACK=0`, 2 vCPU | speedup, 2 vCPU | rbcop, 4 vCPU | `RBCOP_FALLBACK=0`, 4 vCPU | speedup, 4 vCPU |
+| corpus | rbcop, 2 cores | `RBCOP_FALLBACK=0`, 2 cores | speedup, 2 cores | rbcop, 4 cores | `RBCOP_FALLBACK=0`, 4 cores | speedup, 4 cores |
 |---|---:|---:|---:|---:|---:|---:|
-| discourse | 92.34 | 11.92 | 23.1x | 48.67 | 6.80 | 20.9x |
-| mastodon | 17.65 | 7.30 | 16.2x | 9.73 | 3.91 | 15.8x |
-| solidus | 18.25 | 2.75 | 19.6x | 9.78 | 1.53 | 18.6x |
-| fastlane | 24.08 | 2.92 | 20.0x | 12.93 | 1.57 | 19.5x |
+| discourse | 52.88 | 7.76 | 19.2x | 28.89 | 4.72 | 16.9x |
+| mastodon | 11.19 | 5.01 | 14.0x | 6.48 | 2.74 | 14.8x |
+| solidus | 10.62 | 1.74 | 18.3x | 6.14 | 1.00 | 17.4x |
+| fastlane | 14.24 | 1.82 | 18.5x | 7.72 | 1.02 | 17.7x |
 
 The speedup columns here are RuboCop `--parallel` over rbcop with `RBCOP_FALLBACK=0`. On these
 trees the skipped cops report no offenses, so the output is the same either way (see Method);
 on another tree they may.
 
-CPU time (user) per run, which does not depend on the pinning: rails 194 s RuboCop `--parallel`
-vs 7.2 s rbcop, discourse 538 s vs 177 s (22 s with `RBCOP_FALLBACK=0`), mastodon 232 s vs 33 s
-(14 s), brew 273 s vs 12 s, solidus 105 s vs 34 s (5.2 s), fastlane 114 s vs 46 s (5.6 s) (2
-vCPU rows). The fallback child's parallel workers cost about 65% more CPU time than its single
-process did (discourse 107 s, mastodon 24 s, solidus 21 s, fastlane 28 s before #831): each
-worker builds its own cop teams, and hyperthread pairs run slower per thread. RuboCop's `--parallel` user time is about 1.8x its single-process time because its
-two workers share one physical core; wall time improves 10 to 15% over a single process at 2
-vCPUs.
+CPU time (user) per run on 2 cores: rails 104 s RuboCop `--parallel` vs 4.6 s rbcop, discourse 287 s
+vs 99 s (14 s with `RBCOP_FALLBACK=0`), mastodon 137 s vs 20 s (9.6 s), brew 155 s vs 8.0 s, solidus
+61 s vs 19 s (3.3 s), fastlane 64 s vs 26 s (3.4 s).
 
-A RuboCop run with a warm cache (the same `--cache-root` again on the unchanged tree, the
-`rubocop-par-warm` rows) took 2.1 s (rails), 6.8 s (discourse), 3.5 s (mastodon), 5.5 s (brew),
-2.7 s (solidus) and 2.1 s (fastlane) at 4 vCPUs. That is not what the tables above measure (see
-Caveats).
+### Result cache
 
-Start-up and one file (2 vCPUs, median of 3):
+The same corpora on 4 cores with a result cache: rbcop without one (`--cache false`), with a fresh
+`--cache-root` (cold), and both tools with the same root again on the unchanged tree (warm).
+
+| corpus | rbcop, no cache | rbcop, cold | rbcop, warm | RuboCop, warm | user s: rbcop, no cache | rbcop, warm | RuboCop, warm |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| rails | 1.39 | 1.60 | 0.22 | 1.71 | 4.9 | 0.2 | 2.5 |
+| discourse | 28.89 | 30.69 | 26.33 | 5.16 | 104.3 | 89.9 | 6.6 |
+| mastodon | 6.48 | 7.07 | 1.41 | 2.60 | 21.3 | 1.3 | 5.5 |
+| brew (default config) | 2.58 | 2.62 | 0.45 | 3.91 | 8.2 | 0.5 | 6.9 |
+| solidus | 6.14 | 6.36 | 1.30 | 1.98 | 20.2 | 1.5 | 3.7 |
+| fastlane | 7.72 | 7.67 | 1.12 | 1.53 | 26.4 | 1.1 | 2.8 |
+
+On five corpora a warm rbcop is faster than a warm RuboCop. On discourse 0.9.0 is not: with the
+fallback on it keeps two entries per file, 24,882 here, which is over the default `MaxFilesInCache` of
+20,000, so every run removes half of them and the next one inspects those files again. #1000 counts
+the two as one.
+
+### Start-up and one file
+
+2 cores, median of 3:
 
 | run | wall s |
 |---|---:|
-| `rubocop --version` | 0.69 |
-| `bundle exec rubocop --version` (Gemfile with rubocop, -performance, -rails, -rspec) | 0.93 |
-| `rbcop --version` | 0.07 |
-| RuboCop on mastodon's `app/models/account.rb` (mastodon's config, 6 plugins), empty cache | 2.44 |
-| rbcop on the same file | 1.17 |
-| rbcop on the same file, `RBCOP_FALLBACK=0` | 0.24 |
+| `rubocop --version` | 0.60 |
+| `bundle exec rubocop --version` (Gemfile with rubocop, -performance, -rails, -rspec) | 0.86 |
+| `rbcop --version` | 0.03 |
+| RuboCop on mastodon's `app/models/account.rb` (mastodon's config, 6 plugins), empty cache | 2.27 |
+| rbcop on the same file | 1.02 |
+| rbcop on the same file, `RBCOP_FALLBACK=0` | 0.18 |
 
 ### Method
 
-- Machine: CT 440, a Linux container on an Intel Core i9-8950HK host (6 cores / 12 threads; the
-  container sees CPUs 0-9), Debian 13.7, kernel 7.0.14-30-pve, x86_64. Ruby 4.0.6 with
-  RuboCop 1.92.2 (Parser 3.3.12.0, rubocop-ast 1.50.0), rubocop-performance 1.27.0,
-  rubocop-rails 2.38.0, rubocop-rspec 3.10.2, rubocop-rspec_rails 2.33.0, rubocop-capybara 3.1.0,
-  rubocop-factory_bot 2.28.0, rubocop-minitest 0.41.0, rubocop-i18n 3.3.0, rubocop-packaging
-  0.6.0 (the versions docs/plugins.md pins), and for discourse rubocop-discourse 3.20.0 with
-  rubocop-discourse-base 1.0.0 (the versions discourse's Gemfile.lock has). rbcop release build
-  of e2804db7, built fresh for the run, and of 1a576635 for the #831 rerun (rbcop rows of
-  discourse, mastodon, solidus, fastlane and the one-file rows).
-- RuboCop invocation: rails, mastodon, brew, solidus and fastlane ran RuboCop from a gem home
-  that holds RuboCop 1.92.2 and the plugins above (a wrapper that sets `GEM_HOME`/`GEM_PATH` and
-  runs `ruby .../bin/rubocop`). discourse needs rubocop-discourse, which that gem home lacks, so
-  it ran `bundle exec rubocop` (Bundler 4.0.16) with a Gemfile that pins the same versions plus
-  rubocop-discourse. rbcop's fallback ran the same RuboCop as the corpus (`RBCOP_RUBOCOP`). The
-  `--version` rows ran the gem home wrapper and, for `bundle exec`, a Gemfile with rubocop,
-  rubocop-performance, rubocop-rails and rubocop-rspec at the versions above.
-- `scripts/bench-ci.sh` with `PROJECT_CONFIG=1` (brew without it), 3 reps. Each rep runs every
-  corpus and tool in turn, so slow drift spreads over all rows (the script ran once per corpus
-  and rep, to give each corpus its RuboCop). 2 vCPUs are CPUs 1,7 (one physical core, both
-  hyperthreads), 4 vCPUs are 1,7,2,8 (two cores), on the assumption that a hosted runner's
-  vCPUs are hyperthreads. Single-process RuboCop ran at 2 vCPUs only; it uses one thread, so 4
-  vCPUs would not change it.
-- RuboCop `--parallel` got a fresh `--cache-root` per run (cold cache, as on a runner without a
-  restored cache), then a second run on the same root (warm); single-process RuboCop ran with
-  `--cache false`. rbcop ran with `--cache false`; its RuboCop child then still inspects in parallel, with a cold
-  result cache in a directory of its own. The corpus
-  files were in the OS page cache for every run.
-- Plugins each config loads: rails: minitest, packaging, performance, rails (`DisabledByDefault`,
-  so only the cops it lists run). discourse: rubocop-discourse's `stree-compat.yml`, which loads
-  capybara, factory_bot, rspec, rails and rubocop-discourse's own cops (`DisabledByDefault`).
-  mastodon: capybara, i18n, performance, rails, rspec, rspec_rails, plus a local cop
-  (Style/MiddleDot). solidus: performance, rails, plus a local cop. fastlane: performance, plus
-  three local cops. brew ran with the default config (see below).
-- The corpora were copied, and three configs edited so that RuboCop loads them on this box:
-  rails without rubocop-md (not installed; rbcop does not lint Markdown) and its `Markdown:`
-  section; fastlane without rubocop-require_tools (not installed) and its
-  `Require/MissingRequireStatement` section; solidus without `storefront/.rubocop.yml`, which RuboCop
-  1.92.2 rejects (`Metrics/LineLength` moved to `Layout/LineLength`). discourse and mastodon ran unedited. brew is
-  `Library/Homebrew` only, whose config inherits `../.rubocop.yml`, which the corpus does not
-  have, so it ran with `--force-default-config`.
-- Output was compared before timing: each corpus linted once by RuboCop, by rbcop and by rbcop
-  with `RBCOP_FALLBACK=0`, with the same config (`--format emacs`). Offenses were identical in all
-  three (rails 0, discourse 57, mastodon 17, brew 113,506, solidus 4,172, fastlane 0) and so were
-  the exit statuses; every timed run's exit status also matches between the tools (see the
-  TSVs).
-- Spread: the 3 runs of each corpus row were within 4% of each other, except RuboCop's warm runs
-  at 4 vCPUs (solidus 2.59 to 2.93 s, discourse 6.78 to 7.15 s); one-file and `--version` rows
-  are below a second and vary more (`rbcop --version` 0.03 to 0.09 s).
-
-### Load and contamination
-
-The box was reserved for this benchmark. No gate (`ci-run.sh`) ran during any run: the
-contaminated column is 0 in all 168 rows. Before the runs no other process was busy on the box
-(`ps`), and no cargo, RuboCop, RSpec or gate process other than the benchmark's own showed up in
-`ps` samples taken every 10 s through the runs. The load average recorded before each run (0.56
-to 4.38) is mostly the previous run decaying, since runs follow each other; the container sees
-the host's load average. The other containers on the host were not sampled this time.
-
-The #831 rerun ran on the same box, idle inside the container before it started (`ps`; no
-`ps` sampling during it), with no gate during any run (contaminated 0 in every row), each run
-interleaved with the same run of ae3ca215 (the commit before) as the before. Before timing, both
-printed byte-identical stdout, stderr and exit status on the four corpora (`--format emacs`,
-cold cache, warm cache and `--cache false`), the same as RuboCop's but for one rbenv warning on
-mastodon's stderr from both builds (its `.ruby-version` names a Ruby the box does not have).
+- Machine: a Linux container (Debian 13.8, kernel 7.0.14-35-pve, x86_64) limited to 5 CPUs on an Intel
+  Core i5-9500 host: 6 cores, no hyperthreading, turbo off, 3.0 GHz. Ruby 4.0.6 without YJIT enabled
+  (its default), RuboCop 1.93.0 with Parser 3.3.12.0, Prism 1.9.0, rubocop-ast 1.54.0, rubocop-performance
+  1.27.0, rubocop-rails 2.38.0, rubocop-rspec 3.11.0, rubocop-rspec_rails 2.34.0, rubocop-capybara 3.1.0,
+  rubocop-factory_bot 2.28.0, rubocop-minitest 0.42.1, rubocop-i18n 3.3.0, rubocop-packaging 0.6.0, and
+  for discourse rubocop-discourse 3.20.0 with rubocop-discourse-base 1.0.0. rbcop 0.9.0 implements
+  these versions, except rubocop-minitest (it has 0.41.0) and rubocop-discourse (left to the fallback).
+- RuboCop ran from a gem home with those gems, through a wrapper that sets `GEM_HOME`/`GEM_PATH` and
+  runs `ruby .../bin/rubocop`. For discourse the wrapper activates Rack 2.2.24, the version its lockfile
+  has: RSpecRails/HttpStatus reads the status names from the installed Rack, and Rack 3 renamed some.
+  rbcop's fallback ran the same RuboCop (`RBCOP_RUBOCOP`). The `bundle exec` row used a Gemfile with
+  rubocop, rubocop-performance, rubocop-rails and rubocop-rspec at the versions above.
+- `scripts/bench-ci.sh` with `PROJECT_CONFIG=1` (brew without it) and `RBCOP` naming the published
+  binary, 3 rounds. Each round runs every corpus and tool in turn, so slow drift spreads over all rows.
+  2 cores are CPUs 1,3 and 4 cores are 0,1,3,4. Single-process RuboCop ran on the 2-core set only; it
+  uses one thread.
+- RuboCop `--parallel` got a fresh `--cache-root` per run, then a second run on the same root (warm);
+  single-process RuboCop ran with `--cache false`. The `rbcop` rows ran with `--cache false`; the
+  RuboCop child then still inspects in parallel, with a cold result cache in a directory of its own. The
+  corpus files were in the OS page cache for every run.
+- Corpora: rails 48dc419, discourse 7d3d93e0, mastodon 9e3fab2, fastlane 511c072, solidus, and brew's
+  `Library/Homebrew`, whose config inherits `../.rubocop.yml`, which the corpus does not have, so it ran
+  with `--force-default-config`. Three configs were edited so that RuboCop loads them: rails without
+  rubocop-md (not installed; rbcop does not lint Markdown) and its `Markdown:` section; fastlane without
+  rubocop-require_tools (not installed) and its `Require/MissingRequireStatement` section; solidus without
+  `storefront/.rubocop.yml`, which RuboCop rejects (`Metrics/LineLength` moved to `Layout/LineLength`).
+- Output was compared before timing, on the same machine: each corpus linted by RuboCop, by rbcop and
+  by rbcop with `RBCOP_FALLBACK=0`, with the same config (`--format emacs`). Output and exit status
+  were identical in all three (offenses: rails 1, discourse 0, mastodon 17, brew 113,506, solidus 4,172,
+  fastlane 0), and every timed run's exit status matches between the tools.
+- Load: a run started only after the container had been quiet for 5 seconds, and would have been redone
+  if other processes in it had used more than 0.3 CPUs meanwhile. The contaminated column is 0 in all
+  240 rows. The host's other containers stayed on: they used at most 1.4 CPUs on average during any run
+  over 5 seconds.
+- Spread: the 3 runs of a row are mostly within 5% of each other. The exceptions are single slower
+  runs, which the median leaves out: at most 20% above the median for runs over 5 s (rbcop on fastlane
+  with 2 cores, 17.15 s against 14.24 s), and more for some runs of a few seconds; see the TSVs.
 
 ### Caveats
 
-- This is not a GitHub runner. It is a container on a 2018 laptop CPU; hosted runners use other
-  (server) CPUs, so absolute times there will differ. The ratios are more likely to carry over,
-  but that is not verified.
-- The 2- and 4-vCPU shapes assume a vCPU is one hyperthread and that a runner's vCPUs pair up on
-  physical cores. If a runner's vCPUs are on separate cores, RuboCop `--parallel` gains more from
-  its second worker than it does here (10 to 15%), and the 2-vCPU speedups shrink.
+- This is not a GitHub runner. Hosted runners use server CPUs whose vCPUs are usually hyperthreads, two
+  to a physical core; here each CPU is a whole core. Absolute times will differ, and the ratios may.
+- The table this replaces (rbcop e2804db7 and 1a576635 against RuboCop 1.92.2, 2.4x to 25x at 4 vCPUs) is
+  in git history. It was measured on another machine with hyperthreads, so comparing
+  the two tables says nothing about a change in rbcop's speed.
 - Only lint time is measured: not checkout, Ruby setup or `bundle install`, which a CI job pays
   for RuboCop and its plugins and which the rbcop binary (action or gem) does not need unless
   the fallback runs.
-- RuboCop's cache is cold, as on a runner without a restored cache. A workflow that restores
-  RuboCop's cache from an earlier run on the same files is not what the tables measure: on these
-  trees such a run took 2 to 7 s, faster than rbcop with the fallback on discourse, mastodon,
-  solidus and fastlane.
-- The 1.91.0 numbers this replaces (rbcop at 4b08150, RBCOP_FALLBACK off) are in git history:
-  rbcop at 4 vCPUs was 2.64 s (rails), 10.16 s (discourse), 6.10 s (mastodon), 4.39 s (brew),
-  2.12 s (solidus) and 2.02 s (fastlane).
-
-## Result cache (#281)
-
-rbcop at 88c23816, each corpus with its own `.rubocop.yml`, pinned to 4 vCPUs (CPUs 1,7,2,8),
-median of 3: `--cache false`, then a fresh `--cache-root` (cold), then the same root again on the
-unchanged tree (warm). Raw rows: [benchmarks/cache.tsv](benchmarks/cache.tsv).
-
-| corpus | `--cache false` wall s | cold wall s | warm wall s | `--cache false` user s | cold user s | warm user s |
-|---|---:|---:|---:|---:|---:|---:|
-| rails | 8.94 | 9.57 | 1.09 | 27.1 | 27.7 | 0.86 |
-| discourse | 27.66 | 26.65 | 3.72 | 81.8 | 78.0 | 3.03 |
-
-The machine was shared with other jobs (load average about 20 on 10 cores for every run), so the
-wall times are about 3x the quiet-machine numbers in the table above; user time does not depend
-on that. A cold run costs what an uncached one does (within the noise); a warm run reads each
-file, hashes it and loads its entry, about 3% of the CPU time of inspecting it.
 
 ## Where rbcop's time went (#388)
 
@@ -242,7 +197,7 @@ by default) reparses and re-serializes the enclosing scope per offense and domin
 
 ### Second round: each corpus with its own config
 
-Profiled on the Linux box of the CI-shaped runs (no `perf` in the container, so an in-process
+Profiled in a Linux container on an Intel Core i9-8950HK (no `perf` in the container, so an in-process
 sampler, pprof-rs, in a scratch build), rbcop at 64b4a66f linting rails, discourse and mastodon
 with their own `.rubocop.yml`. With a project config, choosing each file's cops cost more than
 any cop: every one of the ~800 cops matched its Include/Exclude globs against the file, though
@@ -278,7 +233,7 @@ the walker's dispatch.
 
 ## Hashers, allocator and release profile (#781)
 
-Linux box of the CI-shaped runs, shared with other jobs (host load average 4 to 10), mastodon
+The same i9-8950HK container, shared with other jobs (host load average 4 to 10), mastodon
 with its own config, `--cache false`, pinned to 4 CPUs (`taskset -c 2-5`; unpinned runs of one
 build varied 3x in CPU time). Builds interleaved in alternating order, 20 rounds; user+sys CPU
 seconds, min (p25 within 0.3 points of it). Output identical in every run.
@@ -305,17 +260,18 @@ local builds, and `scripts/dist/build.sh` builds the archives with fat LTO. `pan
 
 ## Reproducing
 
-CI-shaped runs (Linux, needs `taskset` and RuboCop 1.92.2 with the plugins the corpus loads;
+CI-shaped runs (Linux, needs `taskset` and RuboCop 1.93.0 with the plugins the corpus loads;
 `RUBOCOP` names it, `RBCOP_RUBOCOP` the one rbcop's fallback runs):
 
-    PROJECT_CONFIG=1 scripts/bench-ci.sh ci.tsv 3 rubocop-par,rbcop,rbcop-nofallback,rubocop-single <corpus dir>...
+    PROJECT_CONFIG=1 scripts/bench-ci.sh ci.tsv 3 rubocop-par,rbcop,rbcop-nofallback,rbcop-cache,rubocop-single <corpus dir>...
     scripts/bench-ci.sh boot.tsv 3 boot <dir with a Gemfile that has rubocop>
     PROJECT_CONFIG=1 FILE=app/models/account.rb scripts/bench-ci.sh file.tsv 3 file <mastodon>
 
-It times each tool pinned to an emulated runner (`CPUS_2`, `CPUS_4` override the CPU lists), with
-a fresh RuboCop cache root per run, and redoes a run when a CI gate ran meanwhile. `rbcop` runs
+It times each tool pinned to CPUs (`CPUS_2`, `CPUS_4` override the lists; `RBCOP` names a prebuilt
+binary), with a fresh RuboCop cache root per run. It waits for a quiet machine and redoes a run when
+a CI gate or other work ran meanwhile. `rbcop` runs
 with `RBCOP_FALLBACK` unset, `rbcop-nofallback` with `RBCOP_FALLBACK=0`. Without
-`PROJECT_CONFIG=1` both tools run with `--force-default-config`. Rows are rep, corpus, vCPUs,
+`PROJECT_CONFIG=1` both tools run with `--force-default-config`. Rows are rep, corpus, CPUs,
 tool, wall, user, sys, exit status, load average, contaminated, start time (epoch seconds).
 
 Per-PR comparisons used `/usr/bin/time -l` on macOS (instructions retired, cycles elapsed) with
