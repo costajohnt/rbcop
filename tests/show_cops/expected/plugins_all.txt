@@ -1,4 +1,4 @@
-# Available cops (868) + config for <project>: 
+# Available cops (899) + config for <project>: 
 # Department 'Bundler' (7):
 Bundler/DuplicatedGem:
   Description: Checks for duplicate gem entries in Gemfile.
@@ -291,6 +291,159 @@ Capybara/RSpec/VisibilityMatcher:
   VersionAdded: '1.39'
   VersionChanged: "<<next>>"
   Reference: https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/RSpec/VisibilityMatcher
+
+# Department 'Discourse' (22):
+# Supports --autocorrect
+Discourse/FabricatorShorthand:
+  Enabled: true
+
+Discourse/NoAddReferenceOrAliasesActiveRecordMigration:
+  Enabled: true
+  Include:
+  - "**/db/migrate/*"
+  - "**/db/post_migrate/*"
+
+Discourse/NoChdir:
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+
+Discourse/NoDirectMultisiteManipulation:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoDynamicGsubReplacement:
+  Description: Use block form for `gsub`, `gsub!`, `sub`, and `sub!` with dynamic replacements
+    to prevent regex backreference injection.
+  Enabled: true
+
+Discourse/NoIterationOverRSpecDefinitions:
+  Description: Do not generate RSpec examples or groups with iterators.
+  Enabled: false
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoJsonParseResponse:
+  Enabled: false
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoMixingMultisiteAndStandardSpecs:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoMockingJobs:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoNetHttpSettingsInStartBlock:
+  Description: Do not assign connection settings inside the block given to `Net::HTTP.start`.
+  Enabled: true
+
+Discourse/NoNokogiriHtmlFragment:
+  Enabled: true
+
+Discourse/NoResetColumnInformationInMigrations:
+  Enabled: false
+  Include:
+  - "**/db/migrate/*"
+  - "**/db/post_migrate/*"
+
+# Supports --autocorrect
+Discourse/NoSystemSpecMetadata:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoTimeNewWithoutArgs:
+  Enabled: true
+
+Discourse/NoTlsVerificationBypass:
+  Description: Do not disable TLS certificate or hostname verification.
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+
+Discourse/NoURIEscapeEncode:
+  Enabled: true
+
+Discourse/NoUnsandboxedPdfReader:
+  Description: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+  Enabled: true
+
+Discourse/OnlyTopLevelMultisiteSpecs:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/RequestSpecStructure:
+  Description: Test one controller per request spec file, at the matching path, with
+    one group per action.
+  Enabled: false
+  Include:
+  - "**/spec/requests/**/*_spec.rb"
+
+Discourse/TimeEqMatcher:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/UseSafeHttpClient:
+  Description: Use `FinalDestination::HTTP` for outbound HTTP requests.
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+  - "<project>/script/**/*"
+  - "<project>/bin/**/*"
+
+Discourse/UseSafeZipReader:
+  Description: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+  Enabled: true
+
+# Department 'Discourse/Plugins' (6):
+Discourse/Plugins/CallRequiresPlugin:
+  Enabled: true
+  Include:
+  - app/controllers/**/*
+
+Discourse/Plugins/NamespaceConstants:
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+  - "<project>/**/tasks/**/*.rake"
+  - "<project>/**/db/fixtures/**/*"
+
+Discourse/Plugins/NamespaceMethods:
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+  - "<project>/**/tasks/**/*.rake"
+  - "<project>/**/db/fixtures/**/*"
+
+Discourse/Plugins/NoMonkeyPatching:
+  Enabled: true
+
+Discourse/Plugins/UsePluginInstanceOn:
+  Enabled: true
+
+Discourse/Plugins/UseRequireRelative:
+  Enabled: true
+
+# Department 'Discourse/Services' (3):
+# Supports --autocorrect
+Discourse/Services/EmptyLinesAroundBlocks:
+  Enabled: true
+
+# Supports --autocorrect
+Discourse/Services/GroupKeywords:
+  Enabled: true
+
+# Supports --autocorrect
+Discourse/Services/MutableAttributeDefault:
+  Enabled: true
 
 # Department 'Gemspec' (10):
 # Supports --autocorrect
