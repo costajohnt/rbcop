@@ -479,6 +479,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     tokens than the whole-file one the walk goes on over its tokens (#753). Not when recovery
     resumes inside a `#{...}`, or with a heredoc left open further on: there the whole file's
     tokens are used, and the follow-ups can differ.
+- rbcop is compared with RuboCop 1.93.0 on Prism 1.9.0. A fresh install of RuboCop can resolve a later
+  Prism, which reads a few forms differently (`x = foo 1 or c` under 2.3.0), so its offenses there
+  can differ from rbcop's until rbcop moves to that Prism (#864).
 - `-d/--debug` (#297, tests/debug.rs) prints RuboCop's lines: each config file as it loads
   (`For <dir>: `, `configuration from`, `Inheriting `, `AllCops/Exclude `, `Plugin `, `Ignoring
   AllCops/Exclude from parent folders`), a setting an inherited file's overrides, `Use parallel by
@@ -610,7 +613,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   `ruby` the entry is skipped with a warning.
 - ERB in a config file is rendered by `ruby` on PATH (from the file's directory), not inside
   RuboCop: the template sees the standard library and `Gem.loaded_specs["rubocop"]` (version
-  1.91.0), but not RuboCop's own constants (`RuboCop::Version`). A template that raises prints its
+  1.93.0), but not RuboCop's own constants (`RuboCop::Version`). A template that raises prints its
   message and its `(erb)` frames, not RuboCop's backtrace. Without a runnable `ruby` the file is
   parsed as plain YAML with a warning.
 - Sources whose magic comment names another encoding (`# encoding: iso-8859-1`) are transcoded to
