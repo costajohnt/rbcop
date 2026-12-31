@@ -1,0 +1,8 @@
+==> offenses exit=1 332 <==
+spec/000/000.rb:4:1: C: Discourse/NoMixingMultisiteAndStandardSpecs: Do not mix multisite and standard specs. Consider moving multisite describes to a separate file.
+spec/001/001.rb:7:1: C: Discourse/NoMixingMultisiteAndStandardSpecs: Do not mix multisite and standard specs. Consider moving multisite describes to a separate file.
+
+==> autocorrect exit=1 332 <==
+spec/000/000.rb:4:1: C: Discourse/NoMixingMultisiteAndStandardSpecs: Do not mix multisite and standard specs. Consider moving multisite describes to a separate file.
+spec/001/001.rb:7:1: C: Discourse/NoMixingMultisiteAndStandardSpecs: Do not mix multisite and standard specs. Consider moving multisite describes to a separate file.
+

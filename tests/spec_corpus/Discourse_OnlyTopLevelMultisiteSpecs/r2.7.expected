@@ -1,0 +1,12 @@
+==> offenses exit=1 464 <==
+spec/000/000.rb:2:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/001/001.rb:2:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/002/002.rb:5:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/003/003.rb:2:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+
+==> autocorrect exit=1 464 <==
+spec/000/000.rb:2:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/001/001.rb:2:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/002/002.rb:5:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/003/003.rb:2:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+

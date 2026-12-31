@@ -18,7 +18,7 @@ running the pinned plugin version below.
 | rubocop-packaging | 0.6.0 | Packaging | all 4 | |
 | rubocop-rake | 0.7.1 | Rake | all 5 | |
 | rubocop-graphql | 1.9.0 | GraphQL | all 32 (docs/graphql-port-status.md) | #838 |
-| rubocop-discourse | 4.6.0 | Discourse, Discourse/Plugins, Discourse/Services | 16 of 31 (docs/discourse-port-status.md) | |
+| rubocop-discourse | 4.6.0 | Discourse, Discourse/Plugins, Discourse/Services | 23 of 31 (docs/discourse-port-status.md) | |
 
 Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires

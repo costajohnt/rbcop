@@ -1,7 +1,7 @@
 # rubocop-discourse port status
 
 rubocop-discourse 4.6.0 (https://github.com/discourse/rubocop-discourse, tag v4.6.0) runs as a native
-plugin: 16 of 31 cops are ported. Cops not ported go to the RuboCop fallback like any unimplemented cop
+plugin: 23 of 31 cops are ported. Cops not ported go to the RuboCop fallback like any unimplemented cop
 (`src/cli/fallback.rs`). The wiring follows rubocop-graphql's: vendored
 `config/plugins/rubocop-discourse.yml` and its MIT license, `NATIVE_PLUGINS`, registry.tsv,
 cop_docs.txt, `config/all-cops-discourse.yml`, `config/plugin-discourse.yml`, a `discourse` iteration
@@ -32,6 +32,8 @@ in `scripts/check-plugins.sh` and the ci.yml `GEMS` pins (the gem and rubocop-di
 - Discourse/Services/GroupKeywords replaces the text between two steps even when that changes
   nothing (a trailing comment before the blank line). The offense is then `[Correctable]` and stays.
 - Discourse/Plugins/CallRequiresPlugin reads the parent controller's file, and that one's parents.
+  A parent file with the text `rubocop` anywhere in it always counts as calling `requires_plugin`: the
+  nested check raises on it in RuboCop, which drops the error.
   As with RuboCop's own result cache, a cached result does not notice an edit to such a file.
   Discourse/RequestSpecStructure's result depends on which controllers exist: their paths are part of
   the cache key, as in the cop's `external_dependency_checksum`.
@@ -77,7 +79,7 @@ As for rubocop-graphql, before this merges the CI host needs:
 |---|---:|---|
 | D1 | 8 | ported |
 | D2 | 8 | ported |
-| D3 | 7 | not ported |
+| D3 | 7 | ported |
 | D4 | 8 | not ported |
 
 ## Cops
@@ -100,13 +102,13 @@ As for rubocop-graphql, before this merges the CI host needs:
 | Discourse/Plugins/UsePluginInstanceOn | D2 | no | 1 | ported |
 | Discourse/Plugins/UseRequireRelative | D2 | no | 1 | ported |
 | Discourse/UseSafeZipReader | D2 | no | 1 | ported |
-| Discourse/NoDynamicGsubReplacement | D3 | no | 1 | not ported (fallback) |
-| Discourse/NoMixingMultisiteAndStandardSpecs | D3 | no | 1 | not ported (fallback) |
-| Discourse/NoNetHttpSettingsInStartBlock | D3 | no | 1 | not ported (fallback) |
-| Discourse/NoTlsVerificationBypass | D3 | no | 1 | not ported (fallback) |
-| Discourse/OnlyTopLevelMultisiteSpecs | D3 | no | 1 | not ported (fallback) |
-| Discourse/TimeEqMatcher | D3 | no | 1 | not ported (fallback) |
-| Discourse/UseSafeHttpClient | D3 | no | 1 | not ported (fallback) |
+| Discourse/NoDynamicGsubReplacement | D3 | no | 1 | ported |
+| Discourse/NoMixingMultisiteAndStandardSpecs | D3 | no | 1 | ported |
+| Discourse/NoNetHttpSettingsInStartBlock | D3 | no | 1 | ported |
+| Discourse/NoTlsVerificationBypass | D3 | no | 1 | ported |
+| Discourse/OnlyTopLevelMultisiteSpecs | D3 | no | 1 | ported |
+| Discourse/TimeEqMatcher | D3 | no | 1 | ported |
+| Discourse/UseSafeHttpClient | D3 | no | 1 | ported |
 | Discourse/FabricatorShorthand | D4 | yes | 1 | not ported (fallback) |
 | Discourse/NoIterationOverRSpecDefinitions | D4 | no | 0 | not ported (fallback) |
 | Discourse/NoSystemSpecMetadata | D4 | yes | 1 | not ported (fallback) |

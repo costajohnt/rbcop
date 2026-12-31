@@ -1,0 +1,41 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 164 <==
+Net::HTTP.start(host, port, use_ssl: true) do |http|
+  http.open_timeout = 5
+  if secure
+    http.verify_mode = OpenSSL::SSL::VERIFY_PEER
+  end
+  http.get("/")
+end
+
+==> 001/001.rb 152 <==
+FinalDestination::HTTP.start(host, port) { |http| http.ca_file = path }
+Net::HTTP.new(host, port).start do |connection|
+  connection.use_ssl = true
+end
+
+==> 002/002.rb 162 <==
+Net::HTTP.start(host, port, use_ssl: true, open_timeout: 5) do |http|
+  http.read_timeout = 5
+  http.write_timeout = 5
+  http.max_retries = 0
+  http.get("/")
+end
+
+==> 003/003.rb 202 <==
+http = Net::HTTP.new(host, port)
+http.use_ssl = true
+http.verify_mode = OpenSSL::SSL::VERIFY_PEER
+http.start { |connection| connection.get("/") }
+Server.start(port) { |server| server.open_timeout = 5 }
+
