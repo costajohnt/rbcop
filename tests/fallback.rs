@@ -103,6 +103,23 @@ fn text(b: &[u8]) -> String {
 }
 
 #[test]
+fn diff_does_not_suggest_the_rubocop_fallback() {
+    let dir = project("diff-notice");
+    for (args, flag) in [(&["--diff"][..], "--diff"), (&["--diff", "--no-ruby"], "--no-ruby")] {
+        let mut cmd = command(env!("CARGO_BIN_EXE_rbcop"));
+        // No RuboCop on PATH: installing one would not help either.
+        cmd.env_remove("RBCOP_FALLBACK").env("PATH", dir.join("empty")).env("HOME", &dir);
+        let out = cmd.args(args).args(["-a", "a.rb"]).current_dir(&dir).output().unwrap();
+        assert_eq!(
+            text(&out.stderr),
+            format!(
+                "rbcop: not running cops from Ruby code the config requires; {flag} keeps RuboCop from running them\n"
+            )
+        );
+    }
+}
+
+#[test]
 fn required_ruby_code_is_named_on_stderr() {
     let dir = project("notice");
     let out = rbcop(&dir, false, &["-f", "e"]);
