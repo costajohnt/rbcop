@@ -1,0 +1,77 @@
+==> offenses exit=1 2193 <==
+test/001_test.rb:1:22: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/002_test.rb:1:22: W: [Correctable] Minitest/ImplicitExpectationHash: Pass the expected hash without `**`; with it, it is passed as keyword arguments.
+test/003_test.rb:1:27: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/005_test.rb:1:26: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/007_test.rb:1:22: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/008_test.rb:1:22: W: [Correctable] Minitest/ImplicitExpectationHash: Pass the expected hash without `**`; with it, it is passed as keyword arguments.
+test/010_test.rb:1:23: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/012_test.rb:1:22: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/013_test.rb:2:3: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/014_test.rb:1:19: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/015_test.rb:1:27: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/016_test.rb:1:27: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/017_test.rb:1:22: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/018_test.rb:1:22: W: [Correctable] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+
+==> autocorrect exit=0 2165 <==
+test/001_test.rb:1:22: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/002_test.rb:1:22: W: [Corrected] Minitest/ImplicitExpectationHash: Pass the expected hash without `**`; with it, it is passed as keyword arguments.
+test/003_test.rb:1:27: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/005_test.rb:1:26: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/007_test.rb:1:22: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/008_test.rb:1:22: W: [Corrected] Minitest/ImplicitExpectationHash: Pass the expected hash without `**`; with it, it is passed as keyword arguments.
+test/010_test.rb:1:23: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/012_test.rb:1:22: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/013_test.rb:2:3: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/014_test.rb:1:19: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/015_test.rb:1:27: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/016_test.rb:1:27: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/017_test.rb:1:22: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+test/018_test.rb:1:22: W: [Corrected] Minitest/ImplicitExpectationHash: Wrap the expected hash in braces; without them, it is passed as keyword arguments.
+
+==> corrected/test/001_test.rb 29 <==
+_(actual).wont_equal({a: 1})
+
+==> corrected/test/002_test.rb 31 <==
+_(actual).must_equal(expected)
+
+==> corrected/test/003_test.rb 34 <==
+_(actual).must_be_same_as({a: 1})
+
+==> corrected/test/005_test.rb 37 <==
+value(actual).must_equal({'a' => 1})
+
+==> corrected/test/007_test.rb 35 <==
+_(actual).must_equal({a: 1, b: 2})
+
+==> corrected/test/008_test.rb 30 <==
+_(actual).wont_equal expected
+
+==> corrected/test/010_test.rb 30 <==
+_(actual)&.must_equal({a: 1})
+
+==> corrected/test/012_test.rb 39 <==
+_(actual).must_equal({**one, **other})
+
+==> corrected/test/013_test.rb 41 <==
+_(actual).must_equal(
+  {a: 1,
+  b: 2}
+)
+
+==> corrected/test/014_test.rb 26 <==
+actual.must_equal({a: 1})
+
+==> corrected/test/015_test.rb 34 <==
+_(actual).wont_be_same_as({a: 1})
+
+==> corrected/test/016_test.rb 40 <==
+expect(actual).must_equal({a: 1, b: 2})
+
+==> corrected/test/017_test.rb 38 <==
+_(actual).must_equal({a: 1, **other})
+
+==> corrected/test/018_test.rb 29 <==
+_(actual).must_equal({a: 1})
+

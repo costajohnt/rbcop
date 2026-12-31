@@ -2691,7 +2691,7 @@ fn injected_configs(files: &[PathBuf]) -> Vec<String> {
     }
     let mut scan = Scan::default();
     for t in &texts {
-        scan.visit(&ruby_prism::parse(t.as_bytes()).node());
+        walk_ruby(t.as_bytes(), |program| scan.visit(program));
     }
     // the config files a self method reads, through the self methods it calls
     fn reads(scan: &Scan, m: &str, seen: &mut Vec<String>) -> Vec<String> {
@@ -2956,8 +2956,25 @@ fn ruby_scopes(path: &Path) -> Vec<RubyScope> {
     }
     let Ok(text) = std::fs::read(path) else { return Vec::new() };
     let mut scopes = Scopes { out: Vec::new(), at: None };
-    scopes.visit(&ruby_prism::parse(&text).node());
+    walk_ruby(&text, |program| scopes.visit(program));
     scopes.out
+}
+
+/// `walk` on the parsed `text` of a file the config requires. As for a file rbcop inspects: one
+/// nested too deep is skipped, and the stack is a worker's, since Prism itself recurses.
+fn walk_ruby(text: &[u8], walk: impl FnOnce(&ruby_prism::Node) + Send) {
+    let run = || {
+        let parsed = ruby_prism::parse(text);
+        if !crate::ast::deeper_than(&parsed.node(), crate::runner::MAX_AST_DEPTH) {
+            walk(&parsed.node());
+        }
+    };
+    std::thread::scope(|s| {
+        let thread = std::thread::Builder::new().stack_size(crate::runner::STACK_SIZE);
+        if let Err(panic) = thread.spawn_scoped(s, run).expect("a thread").join() {
+            std::panic::resume_unwind(panic);
+        }
+    });
 }
 
 /// Plugin::Loader.constantize of a `plugin_class_name`: Kernel.const_get, then `.new` on it. The

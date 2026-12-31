@@ -98,7 +98,7 @@ Minitest/AssertRaisesWithRegexpArgument:
 
 Minitest/AssertRespondTo:
   Description: 'This cop enforces the test to use `assert_respond_to(object, :do_something)` over `assert(object.respond_to?(:do_something))`.'
-  StyleGuide: 'https://minitest.rubystyle.guide#assert-responds-to-method'
+  StyleGuide: 'https://minitest.rubystyle.guide#assert-respond-to'
   Enabled: true
   VersionAdded: '0.3'
 
@@ -170,6 +170,18 @@ Minitest/GlobalExpectations:
     - value
   VersionAdded: '0.7'
   VersionChanged: '0.26'
+
+Minitest/ImplicitExpectationHash:
+  Description: 'Use braces around the expected hash in expectations.'
+  Enabled: pending
+  Severity: warning
+  SafeAutoCorrect: false
+  Include:
+    - '**/test/**/*'
+    - '**/*_test.rb'
+    - '**/spec/**/*'
+    - '**/*_spec.rb'
+  VersionAdded: '0.42'
 
 Minitest/LifecycleHooksOrder:
   Description: 'Checks that lifecycle hooks are declared in the order in which they will be executed.'

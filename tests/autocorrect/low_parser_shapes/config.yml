@@ -1,0 +1,6 @@
+# Nodes the parser gem shapes otherwise than Prism: a modifier `rescue`, an index op-assign's subscript,
+# a pattern's guard, `ensure` and `else` branches, setter calls.
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false

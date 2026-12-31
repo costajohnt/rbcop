@@ -17,6 +17,7 @@ impl Cop for SkipEnsure {
         if begin.rescue_clause().is_some() {
             return;
         }
+        let Some(ensure_body) = parser_body(ensure.statements().map(|s| s.as_node())) else { return };
         let Some(stmts) = begin.statements() else { return };
         let body = stmts.as_node();
         // body.descendants: a single-statement body is not its own descendant.
@@ -26,11 +27,9 @@ impl Cop for SkipEnsure {
         if rescue_inside || outer_rescue(cx.ancestors, node) {
             return;
         }
-        let ensure_body = parser_body(ensure.statements().map(|s| s.as_node()));
-        if let Some((branch_kw, branch_cond)) = ensure_body.as_ref().and_then(if_parts) {
-            // the skip's nearest if ancestor (none raises: no offense)
-            let skip_if = if_inside.or_else(|| cx.ancestors.iter().rev().find_map(if_parts));
-            let Some((kw, cond)) = skip_if else { return };
+        // The skip's nearest `if` ancestor with the condition of the ensure body's.
+        let skip_if = if_inside.or_else(|| cx.ancestors.iter().rev().find_map(if_parts));
+        if let (Some((branch_kw, branch_cond)), Some((kw, cond))) = (if_parts(&ensure_body), skip_if) {
             let matched = if branch_kw == "if" { kw == "if" } else { kw == "unless" };
             if matched && helpers::node_equality::same(cx.src, branch_cond, cond) {
                 return;

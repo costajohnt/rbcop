@@ -107,10 +107,14 @@ fn first_child(anc: &[Node], j: usize) -> Result<Option<(usize, usize)>, ()> {
 /// Documentation#nodoc_comment? for a node whose `children.first` is `first` and whose first
 /// line starts at `start`.
 fn nodoc_here(src: &Source, ranges: &[(usize, usize)], first: (usize, usize), start: usize, all: bool) -> bool {
-    associated(src, ranges, first).first().is_some_and(|c| {
+    let line = src.line_of(start);
+    let nodoc = |c: &Comment| {
         let text = src.slice(c.start, c.end);
-        src.line_of(c.start) == src.line_of(start) && if all { NODOC_ALL.is_match(text) } else { NODOC.is_match(text) }
-    })
+        src.line_of(c.start) == line && if all { NODOC_ALL.is_match(text) } else { NODOC.is_match(text) }
+    };
+    // `associated` reads every node of the file: only for a line that ends in such a comment.
+    src.comment_on_line(line).is_some_and(nodoc)
+        && associated(src, ranges, first).first().is_some_and(|c| nodoc(c))
 }
 
 /// The recursion of nodoc_comment? over the parser ancestors from `anc[..i]` upwards.

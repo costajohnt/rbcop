@@ -1,0 +1,208 @@
+v00.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v00.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v00.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v00.rb:4:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v01.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v01.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v01.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v01.rb:6:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v02.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v02.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v02.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v02.rb:4:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v03.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v03.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v03.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v03.rb:4:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v03.rb:6:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `d`. Use `_` or `_d` as a variable name to indicate that it won't be used.
+v04.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v04.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v04.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v05.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v05.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v05.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v05.rb:3:5: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+v06.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v06.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v06.rb:1:1: R: Metrics/MethodLength: Method has too many lines. [11/10]
+v06.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v06.rb:5:14: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `y`. Use `_` or `_y` as a variable name to indicate that it won't be used.
+v06.rb:5:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v07.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v07.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v07.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v07.rb:4:7: C: [Correctable] Style/For: Prefer `each` over `for`.
+v08.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v08.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v08.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v08.rb:6:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v09.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v09.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v09.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v09.rb:8:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v10.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v10.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v10.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v10.rb:6:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v11.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v11.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v11.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v11.rb:6:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v11.rb:8:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `d`. Use `_` or `_d` as a variable name to indicate that it won't be used.
+v12.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v12.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v12.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v13.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v13.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v13.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v13.rb:5:5: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+v14.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v14.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v14.rb:1:1: R: Metrics/MethodLength: Method has too many lines. [12/10]
+v14.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v14.rb:7:14: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `y`. Use `_` or `_y` as a variable name to indicate that it won't be used.
+v14.rb:7:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v15.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v15.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v15.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v15.rb:6:7: C: [Correctable] Style/For: Prefer `each` over `for`.
+v16.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v16.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v16.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v16.rb:5:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v17.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v17.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v17.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v17.rb:7:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v18.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v18.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v18.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v18.rb:5:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v19.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v19.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v19.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v19.rb:2:3: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v19.rb:5:10: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v19.rb:5:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v19.rb:7:10: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v19.rb:7:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `d`. Use `_` or `_d` as a variable name to indicate that it won't be used.
+v20.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v20.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v20.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v21.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v21.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v21.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v21.rb:4:5: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+v22.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v22.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v22.rb:1:1: R: Metrics/MethodLength: Method has too many lines. [11/10]
+v22.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v22.rb:6:14: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `y`. Use `_` or `_y` as a variable name to indicate that it won't be used.
+v22.rb:6:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v23.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v23.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v23.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v23.rb:5:7: C: [Correctable] Style/For: Prefer `each` over `for`.
+v24.rb:9:5: F: Lint/Syntax: Invalid retry without rescue (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+v25.rb:9:5: F: Lint/Syntax: Invalid retry without rescue (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+v26.rb:9:5: F: Lint/Syntax: Invalid retry without rescue (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+v27.rb:9:5: F: Lint/Syntax: Invalid retry without rescue (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+v28.rb:9:5: F: Lint/Syntax: Invalid retry without rescue (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+v29.rb:9:5: F: Lint/Syntax: Invalid retry without rescue (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+v30.rb:12:5: F: Lint/Syntax: Invalid retry without rescue (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+v31.rb:9:5: F: Lint/Syntax: Invalid retry without rescue (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+v32.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v32.rb:1:10: W: [Correctable] Lint/UnusedMethodArgument: Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it.
+v32.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v32.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v32.rb:4:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v32.rb:4:8: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v32.rb:6:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v33.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v33.rb:1:10: W: [Correctable] Lint/UnusedMethodArgument: Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it.
+v33.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v33.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v33.rb:4:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v33.rb:6:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v33.rb:6:8: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v34.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v34.rb:1:10: W: [Correctable] Lint/UnusedMethodArgument: Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it.
+v34.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v34.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v34.rb:4:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v34.rb:4:8: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v34.rb:6:5: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+v35.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v35.rb:1:10: W: [Correctable] Lint/UnusedMethodArgument: Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it.
+v35.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v35.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v35.rb:2:3: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v35.rb:4:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v35.rb:4:8: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v35.rb:6:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `d`. Use `_` or `_d` as a variable name to indicate that it won't be used.
+v35.rb:6:8: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v36.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v36.rb:1:10: W: [Correctable] Lint/UnusedMethodArgument: Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it.
+v36.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v36.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v36.rb:4:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v36.rb:6:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v37.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v37.rb:1:10: W: [Correctable] Lint/UnusedMethodArgument: Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it.
+v37.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v37.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v37.rb:3:3: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+v37.rb:4:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v37.rb:6:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v38.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v38.rb:1:10: W: [Correctable] Lint/UnusedMethodArgument: Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it.
+v38.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v38.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v38.rb:5:12: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `y`. Use `_` or `_y` as a variable name to indicate that it won't be used.
+v38.rb:5:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v38.rb:5:9: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v38.rb:7:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v38.rb:9:5: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+v39.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v39.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v39.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v39.rb:4:5: C: [Correctable] Style/For: Prefer `each` over `for`.
+v39.rb:4:9: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v39.rb:6:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v40.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v40.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v40.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v40.rb:5:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v41.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v41.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v41.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v41.rb:7:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v42.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v42.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v42.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v42.rb:5:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v43.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v43.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v43.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v43.rb:2:3: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`.
+v43.rb:5:10: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v43.rb:5:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v43.rb:7:10: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+v43.rb:7:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `d`. Use `_` or `_d` as a variable name to indicate that it won't be used.
+v44.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v44.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v44.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v45.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v45.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v45.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v45.rb:4:5: C: [Correctable] Style/ConditionalAssignment: Use the return of the conditional for variable assignment and comparison.
+v46.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v46.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v46.rb:1:1: R: Metrics/MethodLength: Method has too many lines. [11/10]
+v46.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v46.rb:6:14: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `y`. Use `_` or `_y` as a variable name to indicate that it won't be used.
+v46.rb:6:7: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `c`. Use `_` or `_c` as a variable name to indicate that it won't be used.
+v47.rb:1:10: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v47.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+v47.rb:1:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+v47.rb:5:7: C: [Correctable] Style/For: Prefer `each` over `for`.

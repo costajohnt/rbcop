@@ -133,6 +133,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   then stays as it was, its offenses are reported as not corrected, and the run ends with an
   `Autocorrection of ... was not saved` error naming the cops. RuboCop writes the broken file. The
   parity tests and gates set `RBCOP_TEST_KEEP_BROKEN` to compare those files too.
+- Style/TrailingBodyOnClass, TrailingBodyOnModule and TrailingBodyOnMethodDefinition move a body in
+  parentheses (`class A; (a)`) whole. RuboCop reports the same offense but breaks the line inside the
+  parentheses: the offense is found again on every pass, or (`def a; (b; c)`) the file no longer parses.
 - `-o/--out` pointing at a file being inspected is refused (RuboCop truncates the file).
 - `-o/--out` (or anything that could become it) in a `.rubocop` arguments file is refused.
 - `-a`/`-A` never write a file (or make it executable, Lint/ScriptPermission) whose canonical path (symlinks resolved) is outside the canonical
@@ -144,6 +147,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   no symlink after it (directories are opened one by one, relative to the last). `--stdin` is unaffected.
   The RuboCop fallback corrects only the files inside too: the others go to a RuboCop without `-a`. A
   run handed to RuboCop as a whole (`-r`, `--plugin`, a custom formatter class) follows RuboCop's rule.
+- `--diff` changes no file mode: Lint/ScriptPermission's correction makes the file executable under
+  RuboCop's `-a --diff`.
 - The result cache keeps a run's offenses with their corrections (RuboCop 1.92.2's
   Offense#corrections, printed by the JSON formatter) only when a JSON formatter is in use, and
   those entries live apart from the others: switching between `-f json` and another formatter is a

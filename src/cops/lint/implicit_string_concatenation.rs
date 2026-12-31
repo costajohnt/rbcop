@@ -1,3 +1,4 @@
+use crate::helpers::node_types::range;
 use crate::prelude::*;
 use ruby_prism::Visit;
 
@@ -29,6 +30,21 @@ fn is_string(n: &Node) -> bool {
     n.as_string_node().is_some() || n.as_interpolated_string_node().is_some()
 }
 
+fn within(inner: (usize, usize), outer: (usize, usize)) -> bool {
+    outer.0 <= inner.0 && inner.1 <= outer.1
+}
+
+/// The subscript of an index op-assign or assignment target.
+fn index_arguments<'pr>(n: &Node<'pr>) -> Option<ruby_prism::ArgumentsNode<'pr>> {
+    match kind::of(n) {
+        kind::INDEX_OPERATOR_WRITE_NODE => n.as_index_operator_write_node()?.arguments(),
+        kind::INDEX_OR_WRITE_NODE => n.as_index_or_write_node()?.arguments(),
+        kind::INDEX_AND_WRITE_NODE => n.as_index_and_write_node()?.arguments(),
+        kind::INDEX_TARGET_NODE => n.as_index_target_node()?.arguments(),
+        _ => None,
+    }
+}
+
 impl Cop for ImplicitStringConcatenation {
     fn correctable(&self) -> bool {
         true
@@ -47,6 +63,10 @@ impl Cop for ImplicitStringConcatenation {
                 " Or, if they were intended to be separate array elements, separate them with a comma."
             }
             Some(p) if p.as_call_node().is_some_and(|c| !is_csend(&c)) => {
+                " Or, if they were intended to be separate method arguments, separate them with a comma."
+            }
+            // `foo['a' 'b'] += 1`: the parser gem has the subscript in a send of its own.
+            Some(p) if index_arguments(p).is_some_and(|a| within(range(node), range(&a.as_node()))) => {
                 " Or, if they were intended to be separate method arguments, separate them with a comma."
             }
             _ => "",
