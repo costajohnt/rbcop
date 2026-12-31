@@ -116,7 +116,8 @@ struct Config {
 /// building the library.
 ///
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let prism_dir = format!("prism-{}", env!("CARGO_PKG_VERSION"));
+    // rbcop patch: this package's version is not the bundled Prism's.
+    let prism_dir = "prism-1.9.0";
     let config_path = Path::new(env!("CARGO_MANIFEST_DIR")).join("vendor").join(prism_dir).join("config.json");
 
     let config_file = std::fs::File::open(&config_path)?;
