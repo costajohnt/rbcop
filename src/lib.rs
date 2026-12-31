@@ -111,7 +111,7 @@ pub mod no_ruby {
     }
 
     /// Any other value turns Ruby off: a typo must not leave it running.
-    fn says_off(v: &std::ffi::OsStr) -> bool {
+    pub fn says_off(v: &std::ffi::OsStr) -> bool {
         ["", "0", "false", "no", "off"].iter().any(|off| v.eq_ignore_ascii_case(off))
     }
 

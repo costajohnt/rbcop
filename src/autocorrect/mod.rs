@@ -1038,10 +1038,16 @@ pub fn allow_modes_in(roots: &[PathBuf]) {
     *MODE_ROOTS.write().unwrap_or_else(|e| e.into_inner()) = roots.to_vec();
 }
 
+/// `--diff`: files keep their modes too.
+pub static KEEP_MODES: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 /// chmod for a correction that is not a source edit. As `write_source`, never outside the project.
 #[cfg(unix)]
 pub fn set_mode(path: &Path, mode: u32) {
     use std::os::unix::fs::PermissionsExt;
+    if KEEP_MODES.load(std::sync::atomic::Ordering::Relaxed) {
+        return;
+    }
     let Ok(real) = std::fs::canonicalize(path) else { return };
     if !outside_roots(&real, &MODE_ROOTS.read().unwrap_or_else(|e| e.into_inner())) {
         let _ = std::fs::set_permissions(&real, std::fs::Permissions::from_mode(mode));

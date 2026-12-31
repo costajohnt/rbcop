@@ -2348,3 +2348,79 @@ end)\n";
     let out = serve(&dir, RBCOP, "--mcp", FALLBACK, &mcp_input(&[inspect]));
     assert!(dir.join("ran").exists() && text(&out.stdout).contains("Custom/NoFoo"), "{out:?}");
 }
+
+/// `--mcp` starts a RuboCop that ended again for the next request, but not one that never answered,
+/// nor after a client wrote a file, which the new one could load.
+#[cfg(unix)]
+#[test]
+fn mcp_restarts_a_rubocop_that_ended() {
+    let dir = project("mcp-restart");
+    // A stand-in RuboCop that ends when asked about end.rb. Each start is a line in `starts`.
+    let child = dir.join("server.sh");
+    let script = r#"#!/bin/sh
+echo start >> "$(dirname "$0")/starts"
+printf '\036rbcop-fallback {}\n'
+while read -r request; do
+  case $request in *end.rb*) exit 0 ;; esac
+  printf '\036rbcop-fallback {"report":"rbcop-fallback-done\\n","source":"","errors":[],"warnings":[]}\n'
+done
+"#;
+    fs::write(&child, script).unwrap();
+    Command::new("chmod").arg("755").arg(&child).status().unwrap();
+    fs::write(dir.join("end.rb"), "foo(1)\n").unwrap();
+    let inspect = ("inspection", r#"{"path":"a.rb"}"#);
+    let end = ("inspection", r#"{"path":"end.rb"}"#);
+    let write = ("autocorrection", r#"{"source_code":"x = 1\n","path":"b.rb","safety":true}"#);
+    for (calls, starts) in [
+        (vec![inspect, end, inspect, end, inspect], 3),
+        (vec![end, inspect, inspect], 1),
+        // Not again after a write, also by one that was started again for that write.
+        (vec![inspect, write, end, inspect, inspect], 1),
+        (vec![inspect, end, write, end, inspect], 2),
+    ] {
+        fs::write(dir.join("b.rb"), "foo(3)\n").unwrap();
+        let _ = fs::remove_file(dir.join("starts"));
+        let envs = [("RBCOP_FALLBACK", "1"), ("RBCOP_RUBOCOP", child.to_str().unwrap())];
+        let out = serve(&dir, RBCOP, "--mcp", &envs, &mcp_input(&calls));
+        let log = fs::read_to_string(dir.join("starts")).unwrap();
+        assert_eq!(log.lines().count(), starts, "{calls:?}: {}{}", text(&out.stdout), text(&out.stderr));
+        assert_eq!(text(&out.stdout).lines().count(), calls.len() + 1, "{}", text(&out.stdout));
+        let written = fs::read_to_string(dir.join("b.rb")).unwrap() != "foo(3)\n";
+        assert_eq!(written, calls.contains(&write), "{}", text(&out.stdout));
+    }
+    let _ = fs::remove_dir_all(&dir);
+}
+
+/// RBCOP_FALLBACK reads the words RBCOP_NO_RUBY does, and RuboCop's temporary directory is private.
+/// A process the child leaves behind with its stderr does not hold rbcop up.
+#[cfg(unix)]
+#[test]
+fn fallback_off_by_word_private_directory_and_leftover_process() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = project("off-words");
+    let child = dir.join("child.sh");
+    fs::write(
+        &child,
+        "#!/bin/sh\nwhile [ $# -gt 0 ]; do [ \"$1\" = --out ] && o=$2; shift; done\n\
+         cp -Rp \"$(dirname \"$o\")\" \"$(dirname \"$0\")/seen\"\necho note >&2\nsleep 20 &\n\
+         printf 'rbcop-fallback-done\\n' > \"$o\"\n",
+    )
+    .unwrap();
+    Command::new("chmod").arg("755").arg(&child).status().unwrap();
+    let run = |mode: &str| {
+        let mut cmd = command(RBCOP);
+        cmd.env("RBCOP_RUBOCOP", &child).env("RBCOP_FALLBACK", mode).args(["--cache", "false"]);
+        cmd.current_dir(&dir).stdout(std::process::Stdio::null());
+        cmd.output().unwrap()
+    };
+    for off in ["0", "false", "no", "OFF"] {
+        run(off);
+        assert!(!dir.join("seen").exists(), "{off}");
+    }
+    let start = std::time::Instant::now();
+    let out = run("1");
+    assert!(start.elapsed() < std::time::Duration::from_secs(15), "{:?}", start.elapsed());
+    assert!(text(&out.stderr).contains("note"), "{}", text(&out.stderr));
+    assert_eq!(fs::metadata(dir.join("seen")).unwrap().permissions().mode() & 0o777, 0o700);
+    let _ = fs::remove_dir_all(&dir);
+}

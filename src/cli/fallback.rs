@@ -9,8 +9,8 @@ use rbcop::cop::{Offense, Severity};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::sync::{Arc, Mutex};
 
 const FORMATTER: &str = include_str!("../fallback_formatter.rb");
 const SERVER: &str = include_str!("../fallback_server.rb");
@@ -43,8 +43,7 @@ pub fn rubocop() -> Option<String> {
     if rbcop::no_ruby::on() {
         return None;
     }
-    let mode = std::env::var("RBCOP_FALLBACK").unwrap_or_default();
-    if mode == "0" || (mode != "1" && EDITOR.load(Relaxed)) {
+    if turned_off() || (!forced() && EDITOR.load(Relaxed)) {
         return None;
     }
     if let Some(cmd) = std::env::var("RBCOP_RUBOCOP").ok().filter(|v| !v.trim().is_empty()) {
@@ -53,7 +52,17 @@ pub fn rubocop() -> Option<String> {
     if bundle_has_rubocop() && on_path("bundle") {
         return Some("bundle exec rubocop".into());
     }
-    (mode == "1" || on_path("rubocop")).then(|| "rubocop".into())
+    (forced() || on_path("rubocop")).then(|| "rubocop".into())
+}
+
+/// RBCOP_FALLBACK=1.
+pub fn forced() -> bool {
+    std::env::var_os("RBCOP_FALLBACK").is_some_and(|v| v == "1")
+}
+
+/// RBCOP_FALLBACK=0, or `false`, `no` or `off` (as RBCOP_NO_RUBY reads them). Set but empty is unset.
+fn turned_off() -> bool {
+    std::env::var_os("RBCOP_FALLBACK").is_some_and(|v| !v.is_empty() && rbcop::no_ruby::says_off(&v))
 }
 
 static EDITOR: AtomicBool = AtomicBool::new(false);
@@ -74,7 +83,7 @@ pub fn editor_context() {
 
 /// Once per run, unless RBCOP_FALLBACK=1 asked for it: which RuboCop runs the project's Ruby.
 pub fn announce(program: &str, what: &str) {
-    if std::env::var_os("RBCOP_FALLBACK").is_none_or(|v| v != "1") && !ANNOUNCED.swap(true, Relaxed) {
+    if !forced() && !ANNOUNCED.swap(true, Relaxed) {
         eprintln!("rbcop: running {program} for {what}; set RBCOP_FALLBACK=0 to skip RuboCop");
     }
 }
@@ -82,11 +91,10 @@ pub fn announce(program: &str, what: &str) {
 /// The notice's second line when no RuboCop was found; None under RBCOP_FALLBACK=0, --no-ruby or
 /// in an editor.
 pub fn missing() -> Option<&'static str> {
-    (std::env::var_os("RBCOP_FALLBACK").is_none_or(|v| v != "0") && !EDITOR.load(Relaxed) && !rbcop::no_ruby::on())
-        .then_some(
-            "rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, put rubocop on PATH, or \
+    (!turned_off() && !EDITOR.load(Relaxed) && !rbcop::no_ruby::on()).then_some(
+        "rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, put rubocop on PATH, or \
          set RBCOP_RUBOCOP",
-        )
+    )
 }
 
 /// Bundler's Gemfile lookup (BUNDLE_GEMFILE, else Gemfile or gems.rb in the working directory or a
@@ -450,12 +458,16 @@ fn run_child(
     });
     let mut pipe = child.stderr.take().expect("piped");
     let (ready, at_loaded) = std::sync::mpsc::channel();
-    let reader = std::thread::spawn(move || {
+    let err = Arc::new(Mutex::new(Vec::new()));
+    let (closed, at_closed) = std::sync::mpsc::channel::<()>();
+    let written = Arc::clone(&err);
+    std::thread::spawn(move || {
         use std::io::Read;
-        let mut err = Vec::new();
+        let _closed = closed;
         let mut buf = [0; 1 << 14];
         let mut told = false;
         while let Ok(n @ 1..) = pipe.read(&mut buf) {
+            let mut err = written.lock().unwrap_or_else(|e| e.into_inner());
             err.extend_from_slice(&buf[..n]);
             if !told && let Some(at) = err.windows(LOADED.len()).position(|w| w == LOADED) {
                 err.drain(at..at + LOADED.len());
@@ -463,7 +475,6 @@ fn run_child(
                 let _ = ready.send(());
             }
         }
-        err
     });
     // The child stops after `loaded` until it reads the cached files (to the end of fd 3); a
     // child that ends before (a config error) never says it is ready.
@@ -487,7 +498,9 @@ fn run_child(
     if let Some(feeder) = feeder {
         let _ = feeder.join();
     }
-    let err = reader.join().unwrap_or_default();
+    // Until its stderr ends, but not for a process it left running with it.
+    let _ = at_closed.recv_timeout(std::time::Duration::from_secs(1));
+    let err = std::mem::take(&mut *err.lock().unwrap_or_else(|e| e.into_inner()));
     let _ = std::io::Write::write_all(&mut std::io::stderr(), &err);
     let report = std::fs::read(&report).unwrap_or_default();
     found.stdin = std::fs::read(&stdin_out).ok();
@@ -534,7 +547,12 @@ fn setup(c: &Child, cwd: &Path, formatter: &str) -> Result<Setup, String> {
     // the Ruby that runs.
     let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
     let dir = std::env::temp_dir().join(format!("rbcop-fallback-{}-{nanos}", std::process::id()));
-    std::fs::create_dir(&dir).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", dir.display()))?;
+    #[cfg_attr(not(unix), allow(unused_mut))]
+    let mut builder = std::fs::DirBuilder::new();
+    // It gets a copy of the project's source.
+    #[cfg(unix)]
+    std::os::unix::fs::DirBuilderExt::mode(&mut builder, 0o700);
+    builder.create(&dir).map_err(|e| format!("rbcop: RBCOP_FALLBACK: {}: {e}", dir.display()))?;
     let dir = Remove(dir);
     let write = |name: &str, text: &str| -> Result<PathBuf, String> {
         let path = dir.0.join(name);
@@ -738,6 +756,8 @@ pub struct Server {
     replies: std::io::BufReader<std::process::ChildStdout>,
     /// The next request rebuilds the project index.
     pub reset_index: bool,
+    /// It has answered a request.
+    pub answered: bool,
 }
 
 /// What a reply starts with (RbcopServer::MARK).
@@ -770,7 +790,8 @@ impl Server {
             .map_err(|e| format!("rbcop: RBCOP_FALLBACK: cannot run {program}: {e}"))?;
         let requests = child.stdin.take().expect("piped");
         let replies = std::io::BufReader::new(child.stdout.take().expect("piped"));
-        let mut server = Server { program: program.into(), child, requests, replies, reset_index: false };
+        let mut server =
+            Server { program: program.into(), child, requests, replies, reset_index: false, answered: false };
         server.reply()?;
         Ok(server)
     }
@@ -800,6 +821,7 @@ impl Server {
         // A child that has ended: `reply` says so.
         let _ = std::io::Write::write_all(&mut self.requests, line.as_bytes());
         let reply = self.reply().map_err(Failure::Ended)?;
+        self.answered = true;
         let failed = |why: &str| {
             Failure::Request(format!("rbcop: RBCOP_FALLBACK: {} failed on {}: {why}", self.program, r.path.display()))
         };

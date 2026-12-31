@@ -147,6 +147,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   no symlink after it (directories are opened one by one, relative to the last). `--stdin` is unaffected.
   The RuboCop fallback corrects only the files inside too: the others go to a RuboCop without `-a`. A
   run handed to RuboCop as a whole (`-r`, `--plugin`, a custom formatter class) follows RuboCop's rule.
+- `--diff` changes no file mode: Lint/ScriptPermission's correction makes the file executable under
+  RuboCop's `-a --diff`.
 - The result cache keeps a run's offenses with their corrections (RuboCop 1.92.2's
   Offense#corrections, printed by the JSON formatter) only when a JSON formatter is in use, and
   those entries live apart from the others: switching between `-f json` and another formatter is a
