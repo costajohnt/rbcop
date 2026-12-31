@@ -716,7 +716,7 @@ impl Server {
         if real.is_file() && std::fs::read(&real).is_ok_and(|b| b == autocorrect::as_written(content).as_bytes()) {
             return Ok(());
         }
-        let _synced = autocorrect::SyncWrittenDirs;
+        let _synced = autocorrect::SyncWritten;
         autocorrect::write_source(&real, content, None, &self.roots).map(drop).map_err(
             |e| match super::cache::os_errno(&e) {
                 Some(libc::EPERM) => ToolFail::Rubo(format!("Operation not permitted: {path}")),
