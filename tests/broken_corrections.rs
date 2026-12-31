@@ -77,10 +77,8 @@ fn stdin_and_diff_keep_the_source_too() {
 #[test]
 fn a_trailing_body_in_parentheses_moves_whole() {
     let dir = project("trailing_body");
-    let cases = [
-        ("class A; (a)\nend\n", "class A \n  (a)\nend\n"),
-        ("def foo; (a; b)\nend\n", "def foo \n  (a; b)\nend\n"),
-    ];
+    let cases =
+        [("class A; (a)\nend\n", "class A \n  (a)\nend\n"), ("def foo; (a; b)\nend\n", "def foo \n  (a; b)\nend\n")];
     for (source, corrected) in cases {
         fs::write(dir.join("a.rb"), source).unwrap();
         let out = common::command(env!("CARGO_BIN_EXE_rbcop"))
