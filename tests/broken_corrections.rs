@@ -71,3 +71,23 @@ fn stdin_and_diff_keep_the_source_too() {
     assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), SOURCE);
     fs::remove_dir_all(&dir).unwrap();
 }
+
+/// RuboCop breaks the line inside the parentheses: again in every pass for the first, into a syntax
+/// error for the second (docs/known-gaps.md).
+#[test]
+fn a_trailing_body_in_parentheses_moves_whole() {
+    let dir = project("trailing_body");
+    let cases =
+        [("class A; (a)\nend\n", "class A \n  (a)\nend\n"), ("def foo; (a; b)\nend\n", "def foo \n  (a; b)\nend\n")];
+    for (source, corrected) in cases {
+        fs::write(dir.join("a.rb"), source).unwrap();
+        let out = common::command(env!("CARGO_BIN_EXE_rbcop"))
+            .current_dir(&dir)
+            .args(["--cache", "false", "-a", "a.rb"])
+            .args(["--only", "Style/TrailingBodyOnClass,Style/TrailingBodyOnMethodDefinition"])
+            .output()
+            .unwrap();
+        assert_eq!(fs::read_to_string(dir.join("a.rb")).unwrap(), corrected, "{out:?}");
+    }
+    fs::remove_dir_all(&dir).unwrap();
+}

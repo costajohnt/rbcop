@@ -70,6 +70,12 @@ fn check_branch(cx: &mut Cx, node: &Node) {
                 check_begin(cx, &stmts);
             }
         }
+        // check_rescue_node on `a rescue b`
+        kind::RESCUE_MODIFIER_NODE => {
+            let r = node.as_rescue_modifier_node().unwrap();
+            check_branch(cx, &r.expression());
+            check_branch(cx, &r.rescue_expression());
+        }
         kind::CASE_NODE => {
             let n = node.as_case_node().unwrap();
             for w in n.conditions().iter() {

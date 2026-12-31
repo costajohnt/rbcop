@@ -1,0 +1,69 @@
+ImplicitStringConcatenation_00.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_01.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_02.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_03.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_03.rb:1:15: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`. Use `_` or `_x` as a variable name to indicate that it won't be used.
+ImplicitStringConcatenation_04.rb:1:11: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+ImplicitStringConcatenation_05.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_06.rb:1:12: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+ImplicitStringConcatenation_07.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_08.rb:1:6: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate array elements, separate them with a comma.
+ImplicitStringConcatenation_09.rb:1:9: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+ImplicitStringConcatenation_10.rb:1:1: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+ImplicitStringConcatenation_10.rb:1:5: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+ImplicitStringConcatenation_11.rb:1:9: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_12.rb:1:8: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.
+ImplicitStringConcatenation_12.rb:1:21: W: [Corrected] Lint/ImplicitStringConcatenation: Combine 'c' and 'd' into a single string literal, rather than using implicit string concatenation.
+MemoizedInstanceVariableName_00.rb:4:3: C: [Corrected] Naming/MemoizedInstanceVariableName: Memoized variable `@baz` does not match method name `foo`. Use `@foo` instead.
+MemoizedInstanceVariableName_01.rb:6:3: C: [Corrected] Naming/MemoizedInstanceVariableName: Memoized variable `@baz` does not match method name `foo`. Use `@foo` instead.
+MemoizedInstanceVariableName_05.rb:8:3: C: [Corrected] Naming/MemoizedInstanceVariableName: Memoized variable `@baz` does not match method name `foo`. Use `@foo` instead.
+MemoizedInstanceVariableName_08.rb:4:3: C: [Corrected] Naming/MemoizedInstanceVariableName: Memoized variable `@baz` does not match method name `foo`. Use `@foo` instead.
+RedundantAssignment_00.rb:3:5: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_01.rb:2:4: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_02.rb:2:15: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_03.rb:2:3: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_04.rb:3:5: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_04.rb:6:5: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RedundantAssignment_05.rb:3:6: C: [Corrected] Style/RedundantAssignment: Redundant assignment before returning detected.
+RegexpAsCondition_00.rb:1:4: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_05.rb:1:9: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_08.rb:1:4: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_09.rb:1:5: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_11.rb:2:4: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_12.rb:1:5: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_13.rb:1:1: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_15.rb:4:13: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_16.rb:1:6: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_16.rb:1:13: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_18.rb:1:8: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_19.rb:1:6: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_20.rb:1:4: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+RegexpAsCondition_21.rb:1:9: W: [Corrected] Lint/RegexpAsCondition: Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.
+TrailingBodyOnClass_00.rb:1:10: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_01.rb:1:10: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_02.rb:1:10: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnClass_03.rb:1:16: C: [Corrected] Style/TrailingBodyOnClass: Place the first line of class body on its own line.
+TrailingBodyOnMethodDefinition_00.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_01.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_02.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_03.rb:1:12: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_04.rb:1:12: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_05.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_06.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_07.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_08.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_09.rb:1:15: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnMethodDefinition_10.rb:1:10: C: [Corrected] Style/TrailingBodyOnMethodDefinition: Place the first line of a multi-line method definition's body on its own line.
+TrailingBodyOnModule_00.rb:1:11: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+TrailingBodyOnModule_01.rb:1:11: C: [Corrected] Style/TrailingBodyOnModule: Place the first line of module body on its own line.
+UselessAssignment_00.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_01.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_02.rb:2:3: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_03.rb:2:3: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_04.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_05.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_06.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_07.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_08.rb:2:3: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_09.rb:2:3: W: Lint/UselessAssignment: Useless assignment to variable - `x`.
+UselessAssignment_10.rb:2:3: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `x`.
