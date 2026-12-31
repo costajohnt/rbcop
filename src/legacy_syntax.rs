@@ -97,9 +97,7 @@ pub fn continue_over_blank_lines(text: &str, dots: &[usize]) -> Option<(Vec<u8>,
         let mut blank = Vec::new();
         while line_start > 0 {
             let prev = text[..line_start - 1].rfind('\n').map_or(0, |i| i + 1);
-            // The gem reads CRLF as LF.
             let line = &text[prev..line_start - 1];
-            let line = line.strip_suffix('\r').unwrap_or(line);
             if line.is_empty() {
                 blank.clear();
                 break;
