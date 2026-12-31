@@ -1969,6 +1969,28 @@ fn gate_scripts_fail_without_a_binary_or_cops() {
     let (code, out, err) = run("check-cold.sh", &[]);
     assert_eq!(code, Some(1), "{out}{err}");
     assert!(err.contains("Style_Foo/v: -A: rubocop exited 2, rbcop 2"), "{out}{err}");
+    // Both tools reject the config: nothing was compared, not "identical". Then a run that works.
+    let rubocop = fs::read_to_string(&stub_rubocop).unwrap();
+    let cops = "[ \"$1\" = --show-cops ] && printf 'Style/Foo:\\n' && exit 0";
+    let rejects = "case \" $* \" in *\" --format \"*) echo 'Error: bad config' >&2; exit 2;; esac";
+    fs::write(&stub_rubocop, rubocop.replacen('\n', &format!("\n{rejects}\n"), 1)).unwrap();
+    stub(&format!("{cops}\necho 'Error: bad config' >&2\nexit 2"));
+    for args in [&["."][..], &["--project-config", "."]] {
+        let (code, out, err) = run("compare.sh", args);
+        assert_eq!(code, Some(1), "{out}{err}");
+        assert!(!out.contains("identical"), "{out}{err}");
+        for tool in ["rubocop: exit status 2: Error: bad config", "rbcop: exit status 2: Error: bad config"] {
+            assert!(err.contains(tool), "{out}{err}");
+        }
+    }
+    let found = format!("echo '{shown}/a.rb:1:1: C: Style/Foo: Bar.'\nexit 1");
+    let works = format!("case \" $* \" in *\" --format \"*) {};; esac", found.replace('\n', "; "));
+    fs::write(&stub_rubocop, rubocop.replacen('\n', &format!("\n{works}\n"), 1)).unwrap();
+    stub(&format!("{cops}\n{found}"));
+    let (code, out, err) = run("compare.sh", &["."]);
+    assert_eq!(code, Some(0), "{out}{err}");
+    assert!(out.contains("1 offenses   rbcop: 1 offenses") || out.contains("identical"), "{out}{err}");
+    fs::write(&stub_rubocop, rubocop).unwrap();
     // A RuboCop whose plugin (or Parser, Prism, rubocop-ast) differs from the pins (#726).
     write_verbose(Some("2.37.0"));
     let (code, _, err) = run("compare.sh", &["."]);

@@ -41,6 +41,8 @@ env:
     uri:1.1.1 erubi:1.13.1 rbi:0.5.0 rbs:4.2.0 rexml:3.4.4 sorbet:0.6.13680
     sorbet-runtime:0.6.13680 sorbet-static:0.6.13680 sorbet-static-and-runtime:0.6.13680
     spoom:1.8.13 thor:1.5.0 tsort:0.2.0
+  # RuboCop's --mcp server (tests/fallback.rs compares with it).
+  MCP_GEMS: hana:1.3.7 simpleidn:0.3.0 json_schemer:2.5.0 mcp:0.25.0
 
 jobs:
   fast-tier:
@@ -58,10 +60,10 @@ jobs:
           sudo apt-get install -y libclang-dev
           rustup toolchain install
           rustc --version
-      - name: RuboCop 1.93.0 and plugin pins
+      - name: RuboCop 1.93.0, plugin pins and mcp
         run: |
           set -eu
-          for g in $GEMS; do
+          for g in $GEMS $MCP_GEMS; do
             gem install --no-document --ignore-dependencies "${g%%:*}" -v "${g#*:}"
           done
           rubocop --version
@@ -156,14 +158,12 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
       - name: RuboCop 1.93.0, plugin pins, mcp and rubydex
-        env:
-          FIXTURE_GEMS: hana:1.3.7 simpleidn:0.3.0 json_schemer:2.5.0 mcp:0.25.0 rubydex:0.4.1
         run: |
           set -eu
           for g in $GEMS; do
             gem install --no-document --ignore-dependencies "${g%%:*}" -v "${g#*:}"
           done
-          for g in $FIXTURE_GEMS; do
+          for g in $MCP_GEMS rubydex:0.4.1; do
             gem install --no-document --ignore-dependencies --install-dir "$RUNNER_TEMP/fixture-gems" "${g%%:*}" -v "${g#*:}"
           done
       # rubocop-graphql's conflict names come from Object.instance_methods on this Ruby.
