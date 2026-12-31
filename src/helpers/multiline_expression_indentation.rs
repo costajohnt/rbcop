@@ -4,7 +4,7 @@ use crate::ast::*;
 use crate::cop::Cx;
 use crate::helpers::node_types::range as span;
 use crate::node_kind as kind;
-use ruby_prism::{CallNode, Node};
+use ruby_prism::{BlockNode, CallNode, Location, Node};
 
 /// Parser node types the mixin asks about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -48,6 +48,82 @@ pub struct PAnc {
 
 pub const SELF: usize = usize::MAX;
 
+/// A parser `send`/`csend`: a Prism call, or the attribute an op-assign reads (`foo.bar += 1`) or a
+/// multiple assignment, `for` or `rescue =>` writes (`foo.bar, x = 1, 2`), which Prism has as nodes
+/// of their own.
+pub struct AnyCall<'pr> {
+    pub receiver: Option<Node<'pr>>,
+    pub dot: Option<Location<'pr>>,
+    pub message: Option<Location<'pr>>,
+    pub opening: Option<Location<'pr>>,
+    pub block: Option<BlockNode<'pr>>,
+    /// The parser method name (`bar` in `foo.bar += 1`, `bar=` in `foo.bar, x = 1, 2`).
+    pub name: String,
+    /// Parser source range.
+    pub range: (usize, usize),
+    /// The node is a whole op-assign, whose parser node is the parent of this send.
+    pub op_asgn: bool,
+}
+
+impl<'pr> AnyCall<'pr> {
+    pub fn of(node: &Node<'pr>) -> Option<Self> {
+        macro_rules! attribute {
+            ($n:expr, $name:expr, $op_asgn:expr) => {{
+                let (receiver, message) = ($n.receiver(), $n.message_loc());
+                let start = receiver.as_ref().map(|r| r.location().start_offset());
+                let end = message.as_ref().map(|m| m.end_offset());
+                let (s, e) = span(node);
+                Some(AnyCall {
+                    receiver,
+                    dot: $n.call_operator_loc(),
+                    message,
+                    opening: None,
+                    block: None,
+                    name: String::from_utf8_lossy($name.as_slice()).into_owned(),
+                    range: (start.unwrap_or(s), end.unwrap_or(e)),
+                    op_asgn: $op_asgn,
+                })
+            }};
+        }
+        match kind::of(node) {
+            kind::CALL_NODE => {
+                let c = node.as_call_node()?;
+                Some(AnyCall {
+                    receiver: c.receiver(),
+                    dot: c.call_operator_loc(),
+                    message: c.message_loc(),
+                    opening: c.opening_loc(),
+                    block: block_of(&c),
+                    name: method_name(&c).to_string(),
+                    range: send_range(&c),
+                    op_asgn: false,
+                })
+            }
+            kind::CALL_OPERATOR_WRITE_NODE => {
+                let n = node.as_call_operator_write_node()?;
+                attribute!(n, n.read_name(), true)
+            }
+            kind::CALL_OR_WRITE_NODE => {
+                let n = node.as_call_or_write_node()?;
+                attribute!(n, n.read_name(), true)
+            }
+            kind::CALL_AND_WRITE_NODE => {
+                let n = node.as_call_and_write_node()?;
+                attribute!(n, n.read_name(), true)
+            }
+            kind::CALL_TARGET_NODE => {
+                let n = node.as_call_target_node()?;
+                attribute!(n, n.name(), false)
+            }
+            _ => None,
+        }
+    }
+
+    pub fn csend(&self) -> bool {
+        self.dot.as_ref().is_some_and(|d| d.as_slice() == b"&.")
+    }
+}
+
 fn block_kind(block: &Node) -> PK {
     match block.as_block_node().and_then(|b| b.parameters()).map(|p| kind::of(&p)) {
         Some(kind::NUMBERED_PARAMETERS_NODE | kind::IT_PARAMETERS_NODE) => PK::OtherBlock,
@@ -56,7 +132,7 @@ fn block_kind(block: &Node) -> PK {
 }
 
 /// The call's `{}`/`do end` block, if any (not a `&blk` argument).
-pub fn block_of<'pr>(call: &CallNode<'pr>) -> Option<ruby_prism::BlockNode<'pr>> {
+pub fn block_of<'pr>(call: &CallNode<'pr>) -> Option<BlockNode<'pr>> {
     call.block().and_then(|b| b.as_block_node())
 }
 
@@ -68,6 +144,11 @@ pub fn pancestors(ancestors: &[Node], node: &Node) -> Vec<PAnc> {
     {
         let (s, e) = span(node);
         out.push(PAnc { kind: block_kind(&b), idx: SELF, start: s, end: e });
+    }
+    // `foo.bar += 1` inspected as its `foo.bar`: the parent is the op-assign.
+    if node.as_call_node().is_none() && AnyCall::of(node).is_some_and(|c| c.op_asgn) {
+        let (s, e) = span(node);
+        out.push(PAnc { kind: PK::Asgn, idx: SELF, start: s, end: e });
     }
     let mut i = ancestors.len();
     while i > 0 {
@@ -116,6 +197,22 @@ pub fn pancestors(ancestors: &[Node], node: &Node) -> Vec<PAnc> {
                     out.push(PAnc { kind: block_kind(&b), idx: i, start: s, end: e });
                 }
                 continue;
+            }
+            kind::CALL_OPERATOR_WRITE_NODE
+            | kind::CALL_OR_WRITE_NODE
+            | kind::CALL_AND_WRITE_NODE
+            | kind::CALL_TARGET_NODE => {
+                let call = AnyCall::of(a).unwrap();
+                let inner = ancestors.get(i + 1).map_or_else(|| span(node), span);
+                // The value of an op-assign is not below its send.
+                if within(inner, call.range) {
+                    let k = if call.csend() { PK::Csend } else { PK::Send };
+                    out.push(PAnc { kind: k, idx: i, start: call.range.0, end: call.range.1 });
+                }
+                if !call.op_asgn {
+                    continue;
+                }
+                PK::Asgn
             }
             kind::SUPER_NODE | kind::FORWARDING_SUPER_NODE => {
                 let block = match a.as_super_node() {
