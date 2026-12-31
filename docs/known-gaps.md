@@ -471,10 +471,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     Naming/PredicateMethod and Style/ReturnNilInPredicateMethodDefinition take that `begin` as the
     method's value (`Source::after_lonely_else`), other cops see the flat statements. An empty one
     ends the run, as in RuboCop (`undefined method 'type' for nil`).
-  - The chef corpus (target 2.7) has five syntax-error files with such differences (a missed
-    follow-up `unterminated string meets end of file`; the `{{` template above):
-    `scripts/check-skip.txt` leaves them out of check-cops.sh, and they and two RuboCop -A outputs
-    with the same differences are in `scripts/autocorrect-skip.txt`.
+  - One syntax-error file of the chef corpus (target 2.7) has such a difference (the `{{` template
+    above): it is in `scripts/check-skip.txt`, which check-cops.sh leaves out, and in
+    `scripts/autocorrect-skip.txt`.
   - After recovery resumes, the rest of the file is parsed again, and where that parse reads other
     tokens than the whole-file one the walk goes on over its tokens (#753). Not when recovery
     resumes inside a `#{...}`, or with a heredoc left open further on: there the whole file's
