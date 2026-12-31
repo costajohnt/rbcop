@@ -19,8 +19,7 @@ running the pinned plugin version below.
 | rubocop-rake | 0.7.1 | Rake | all 5 | |
 | rubocop-graphql | 1.9.0 | GraphQL | all 32 (docs/graphql-port-status.md) | #838 |
 
-Each version is the newest release that supports RuboCop 1.93.0, except that rubocop-minitest 0.42.1
-came out on 2026-12-30 (rubocop-performance 1.27.0
+Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
 `rubocop >= 1.89.0, < 2.0`, released 2026-09-20;
 rubocop-minitest 0.42.1 requires `rubocop >= 1.89.0, < 2.0`, released 2026-12-30;
