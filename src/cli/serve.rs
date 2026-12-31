@@ -43,7 +43,8 @@ enum Fallback {
     /// None to run (`fallback::rubocop`).
     Off,
     Running(Box<fallback::Server>),
-    /// It ended, for this reason: started again only after `reset_project_index`, not at every key.
+    /// It did not start, or ended without an answer, for this reason: started again only after
+    /// `reset_project_index`, not at every key.
     Failed(String),
 }
 
@@ -171,7 +172,13 @@ impl Runtime {
                     None
                 }
                 Err(fallback::Failure::Ended(e)) => {
+                    let answered = server.answered;
                     self.rubocop = self.fallback_failed(e.clone());
+                    // One that worked is started again for the next request (`--mcp` never resets the
+                    // index), unless that would load code a client had `--mcp` write.
+                    if answered && self.written.is_empty() {
+                        self.rubocop = Fallback::Idle;
+                    }
                     if !self.raise_cop_error {
                         self.errors.push(e);
                     }

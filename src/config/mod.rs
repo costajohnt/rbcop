@@ -2956,7 +2956,11 @@ fn ruby_scopes(path: &Path) -> Vec<RubyScope> {
     }
     let Ok(text) = std::fs::read(path) else { return Vec::new() };
     let mut scopes = Scopes { out: Vec::new(), at: None };
-    scopes.visit(&ruby_prism::parse(&text).node());
+    let parsed = ruby_prism::parse(&text);
+    // As a file rbcop inspects: one nested that deep would overflow the stack.
+    if !crate::ast::deeper_than(&parsed.node(), crate::runner::MAX_AST_DEPTH) {
+        scopes.visit(&parsed.node());
+    }
     scopes.out
 }
 

@@ -2118,6 +2118,10 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     let usable = config_error.is_none() && team_error.is_none();
     let write_roots = rbcop::autocorrect::write_roots(&cwd, &cli.paths);
     rbcop::autocorrect::allow_modes_in(&write_roots);
+    if cli.stdin.is_some() {
+        rbcop::helpers::lsp::STDIN_RUNS.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+    rbcop::autocorrect::KEEP_MODES.store(cli.diff, std::sync::atomic::Ordering::Relaxed);
     // Looked up only when needed: a project that needs nothing never starts Ruby.
     let program = if usable && (unrunnable || !copless.is_empty()) { fallback::rubocop() } else { None };
     let what = fallback::what(&skipped, store.requires_ruby_code(), &copless);
@@ -2125,7 +2129,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         cx.skipped = Some((skipped.iter().cloned().collect(), store.requires_ruby_code() || !copless.is_empty()));
     }
     if unrunnable || !copless.is_empty() {
-        let forced = env::var_os("RBCOP_FALLBACK").is_some_and(|v| v == "1");
+        let forced = fallback::forced();
         // Deliberate difference: the RuboCop child corrects by writing the files, which `--diff`
         // promises not to do. Refused under RBCOP_FALLBACK=1; otherwise the notice is printed.
         if let Some(program) = program.as_deref().filter(|_| !cli.diff || forced) {
