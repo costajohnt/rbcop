@@ -755,6 +755,7 @@ impl Server {
             autocorrect: None,
             stdin: None,
             parallel: false,
+            roots: &[],
         };
         let Setup { dir, formatter, mut cmd, mut args } = setup(&c, cwd, &format!("{FORMATTER}\n{SERVER}"))?;
         args.extend(["--cache".into(), "false".into(), "--require".into(), formatter.into()]);
