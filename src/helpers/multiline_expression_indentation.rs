@@ -69,13 +69,15 @@ impl<'pr> AnyCall<'pr> {
     pub fn of(node: &Node<'pr>) -> Option<Self> {
         macro_rules! attribute {
             ($n:expr, $name:expr, $op_asgn:expr) => {{
-                let (receiver, message) = ($n.receiver(), $n.message_loc());
+                // (A target's are not optional.)
+                let receiver: Option<Node<'pr>> = $n.receiver().into();
+                let message: Option<Location<'pr>> = $n.message_loc().into();
                 let start = receiver.as_ref().map(|r| r.location().start_offset());
                 let end = message.as_ref().map(|m| m.end_offset());
                 let (s, e) = span(node);
                 Some(AnyCall {
                     receiver,
-                    dot: $n.call_operator_loc(),
+                    dot: $n.call_operator_loc().into(),
                     message,
                     opening: None,
                     block: None,

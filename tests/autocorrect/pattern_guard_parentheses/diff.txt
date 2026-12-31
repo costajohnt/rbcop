@@ -1,0 +1,323 @@
+guard_if.rb:3:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:7:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a variable.
+guard_if.rb:11:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:19:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:23:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:27:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a logical expression.
+guard_if.rb:39:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:43:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:51:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a literal.
+guard_if.rb:63:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a one-line pattern matching.
+guard_if.rb:71:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a keyword.
+guard_if.rb:83:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a keyword.
+guard_if.rb:87:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:95:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around an expression.
+guard_if.rb:99:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a variable.
+guard_if.rb:103:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a constant.
+guard_if.rb:107:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:111:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a unary operation.
+guard_other.rb:2:15: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:4:4: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a constant.
+guard_other.rb:7:11: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:7:12: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:9:9: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:14:9: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:15:9: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:20:14: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:3:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:7:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a variable.
+guard_unless.rb:11:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:19:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:23:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:27:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a logical expression.
+guard_unless.rb:39:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:43:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:51:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a literal.
+guard_unless.rb:63:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a one-line pattern matching.
+guard_unless.rb:71:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a keyword.
+guard_unless.rb:83:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a keyword.
+guard_unless.rb:87:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:95:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around an expression.
+guard_unless.rb:99:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a variable.
+guard_unless.rb:103:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a constant.
+guard_unless.rb:107:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:111:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a unary operation.
+
+--- a/guard_if.rb
++++ b/guard_if.rb
+@@ -1,14 +1,14 @@
+ def m(foo, val)
+   case val
+-  in { a: } if (foo == bar)
++  in { a: } if foo == bar
+     a
+   end
+   case val
+-  in { a: } if (foo)
++  in { a: } if foo
+     a
+   end
+   case val
+-  in { a: } if (foo?)
++  in { a: } if foo?
+     a
+   end
+   case val
+@@ -16,15 +16,15 @@
+     a
+   end
+   case val
+-  in { a: } if (foo.bar(1))
++  in { a: } if foo.bar(1)
+     a
+   end
+   case val
+-  in { a: } if (foo.bar 1)
++  in { a: } if foo.bar 1
+     a
+   end
+   case val
+-  in { a: } if (foo && baz)
++  in { a: } if foo && baz
+     a
+   end
+   case val
+@@ -36,11 +36,11 @@
+     a
+   end
+   case val
+-  in { a: } if (foo.bar = 1)
++  in { a: } if foo.bar = 1
+     a
+   end
+   case val
+-  in { a: } if (foo.any? { |x| x })
++  in { a: } if foo.any? { |x| x }
+     a
+   end
+   case val
+@@ -48,7 +48,7 @@
+     a
+   end
+   case val
+-  in { a: } if (1)
++  in { a: } if 1
+     a
+   end
+   case val
+@@ -60,7 +60,7 @@
+     a
+   end
+   case val
+-  in { a: } if (a in b)
++  in { a: } if a in b
+     a
+   end
+   case val
+@@ -68,7 +68,7 @@
+     a
+   end
+   case val
+-  in { a: } if (yield)
++  in { a: } if yield
+     a
+   end
+   case val
+@@ -80,11 +80,11 @@
+     a
+   end
+   case val
+-  in { a: } if (defined?(foo))
++  in { a: } if defined?(foo)
+     a
+   end
+   case val
+-  in { a: } if (foo[1])
++  in { a: } if foo[1]
+     a
+   end
+   case val
+@@ -92,23 +92,23 @@
+     a
+   end
+   case val
+-  in { a: } if (-> { 1 })
++  in { a: } if -> { 1 }
+     a
+   end
+   case val
+-  in { a: } if (@a)
++  in { a: } if @a
+     a
+   end
+   case val
+-  in { a: } if (A)
++  in { a: } if A
+     a
+   end
+   case val
+-  in { a: } if (foo < 1)
++  in { a: } if foo < 1
+     a
+   end
+   case val
+-  in { a: } if (!foo.bar(1))
++  in { a: } if !foo.bar(1)
+     a
+   end
+   case val
+--- a/guard_other.rb
++++ b/guard_other.rb
+@@ -1,21 +1,21 @@
+ case val
+-in (1 | 2) if (foo == bar)
++in (1 | 2) if foo == bar
+   1
+-in (Integer) unless (foo == bar) && baz
++in Integer unless (foo == bar) && baz
+   2
+ in ({ a: }) then 3
+-in [x] if ((foo == bar))
++in [x] if foo == bar
+   4
+-in y if (foo ==
+-  bar)
++in y if foo ==
++  bar
+   5
+ in z if(foo == bar)
+   6
+-in w if (foo == bar) then 7
+-in v if (foo == bar)
++in w if foo == bar then 7
++in v if foo == bar
+ else
+   8
+ end
+ case val
+-in { a: } if (foo == bar)
++in { a: } if foo == bar
+ end
+--- a/guard_unless.rb
++++ b/guard_unless.rb
+@@ -1,14 +1,14 @@
+ def m(foo, val)
+   case val
+-  in { a: } unless (foo == bar)
++  in { a: } unless foo == bar
+     a
+   end
+   case val
+-  in { a: } unless (foo)
++  in { a: } unless foo
+     a
+   end
+   case val
+-  in { a: } unless (foo?)
++  in { a: } unless foo?
+     a
+   end
+   case val
+@@ -16,15 +16,15 @@
+     a
+   end
+   case val
+-  in { a: } unless (foo.bar(1))
++  in { a: } unless foo.bar(1)
+     a
+   end
+   case val
+-  in { a: } unless (foo.bar 1)
++  in { a: } unless foo.bar 1
+     a
+   end
+   case val
+-  in { a: } unless (foo && baz)
++  in { a: } unless foo && baz
+     a
+   end
+   case val
+@@ -36,11 +36,11 @@
+     a
+   end
+   case val
+-  in { a: } unless (foo.bar = 1)
++  in { a: } unless foo.bar = 1
+     a
+   end
+   case val
+-  in { a: } unless (foo.any? { |x| x })
++  in { a: } unless foo.any? { |x| x }
+     a
+   end
+   case val
+@@ -48,7 +48,7 @@
+     a
+   end
+   case val
+-  in { a: } unless (1)
++  in { a: } unless 1
+     a
+   end
+   case val
+@@ -60,7 +60,7 @@
+     a
+   end
+   case val
+-  in { a: } unless (a in b)
++  in { a: } unless a in b
+     a
+   end
+   case val
+@@ -68,7 +68,7 @@
+     a
+   end
+   case val
+-  in { a: } unless (yield)
++  in { a: } unless yield
+     a
+   end
+   case val
+@@ -80,11 +80,11 @@
+     a
+   end
+   case val
+-  in { a: } unless (defined?(foo))
++  in { a: } unless defined?(foo)
+     a
+   end
+   case val
+-  in { a: } unless (foo[1])
++  in { a: } unless foo[1]
+     a
+   end
+   case val
+@@ -92,23 +92,23 @@
+     a
+   end
+   case val
+-  in { a: } unless (-> { 1 })
++  in { a: } unless -> { 1 }
+     a
+   end
+   case val
+-  in { a: } unless (@a)
++  in { a: } unless @a
+     a
+   end
+   case val
+-  in { a: } unless (A)
++  in { a: } unless A
+     a
+   end
+   case val
+-  in { a: } unless (foo < 1)
++  in { a: } unless foo < 1
+     a
+   end
+   case val
+-  in { a: } unless (!foo.bar(1))
++  in { a: } unless !foo.bar(1)
+     a
+   end
+   case val
