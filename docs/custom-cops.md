@@ -16,7 +16,7 @@ version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-rbcop = "=0.10.0" # exact: see "What may change"
+rbcop = "=0.11.0" # exact: see "What may change"
 
 # rbcop's own binary uses it on Linux; the system allocators slow the worker threads down.
 # Keep it on the version line your rbcop release uses: 0.1 up to rbcop 0.8.1, 3.7 after that.
