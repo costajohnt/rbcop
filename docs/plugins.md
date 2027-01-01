@@ -134,7 +134,7 @@ rubocop-shopify is Shopify's style guide: a config file, `rubocop.yml`, that pro
 and its `rubocop.yml` lists it under `plugins:`, so every project on 3.x loads the plugin.
 
 - The cops are Lint/NoReturnInMemoization and Style/ProcCaseWhen. The gem registers them in
-  RuboCop's own departments, so the plugin has no department (`ADDED_COPS` in
+  RuboCop's own departments, so the plugin has no department (its `added` list in
   `src/helpers/cop_registry.rs` says which plugin they belong to). Without the plugin they do not
   exist: a config that names one gets RuboCop's unrecognized-cop error, and `--show-cops` does not
   list them.

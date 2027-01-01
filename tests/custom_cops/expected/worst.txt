@@ -1,0 +1,9 @@
+
+12  directives.rb
+5   calls.rb
+--
+17  Total in 2 files
+
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

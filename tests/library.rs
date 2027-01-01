@@ -74,6 +74,13 @@ fn sorted(mut lines: Vec<String>) -> Vec<String> {
     lines
 }
 
+/// `bytes` as the command line leaves them in a file: on Windows with CRLF line ends. Each byte goes
+/// through the character of its number, as they need not be UTF-8.
+fn on_disk(bytes: &[u8]) -> Vec<u8> {
+    let text: String = bytes.iter().map(|&b| char::from(b)).collect();
+    rbcop::autocorrect::as_written(&text).chars().map(|c| c as u8).collect()
+}
+
 /// The library and `rbcop -c` on the project in `dir`, linting and then correcting it. Whether
 /// there was anything to compare: a run the command line ends with an error is one the library
 /// reports too.
@@ -102,8 +109,8 @@ fn compare(dir: &Path) -> Result<bool, String> {
         errors.extend(report.errors);
         let f = autocorrect(&bytes, &path, &config, Mode::All);
         fixed.extend(emacs(&path, &f.report));
-        errors.extend(f.report.errors);
-        sources.push((path, f.source.map_or(bytes, |s| rbcop::autocorrect::as_written(&s).into_owned().into_bytes())));
+        errors.extend(f.report.errors.iter().cloned());
+        sources.push((path, f.bytes().map_or(bytes, |b| on_disk(&b))));
     }
     let check = |what: &str, out: &Output, mut found: Vec<String>| {
         let mut expected = sorted(text(&out.stdout).lines().map(String::from).collect());
@@ -132,7 +139,9 @@ fn compare(dir: &Path) -> Result<bool, String> {
         for (path, source) in sources {
             let written = fs::read(&path).unwrap();
             if written != source {
-                return Err(format!("{}:\n{}\n---\n{}", path.display(), text(&written), text(&source)));
+                // Escaped: read as UTF-8, bytes that are not would all look the same (#1005).
+                let [cli, library] = [&written, &source].map(|b| b.escape_ascii().to_string().replace("\\n", "\n"));
+                return Err(format!("{}:\ncommand line:\n{cli}\n--- library:\n{library}", path.display()));
             }
         }
     }
@@ -341,6 +350,25 @@ fn offsets_index_the_report_text() {
     let [o] = &fixed.report.offenses[..] else { panic!("{:?}", fixed.report) };
     assert!(o.corrected);
     assert_eq!(&o.source.as_ref().unwrap()[o.start..o.end], " \t");
+}
+
+/// `Fixed::bytes` has the bytes RuboCop 1.93.0 writes, recorded in tests/autocorrect (#1005).
+#[test]
+fn corrected_bytes_are_what_rubocop_writes() {
+    let case = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/autocorrect/binary_invalid_bytes");
+    let config = Config::from_file(&case.join("config.yml")).unwrap();
+    let mut raw = 0;
+    for e in fs::read_dir(case.join("input")).unwrap().flatten() {
+        let (path, name) = (e.path(), e.file_name());
+        let input = fs::read(&path).unwrap();
+        let fixed = autocorrect(&input, &path, &config, Mode::All);
+        let expected = fs::read(case.join("expected").join(&name)).unwrap();
+        raw += usize::from(expected != input && std::str::from_utf8(&expected).is_err());
+        assert_eq!(fixed.bytes().is_some(), expected != input, "{name:?}");
+        let bytes = fixed.bytes().unwrap_or(input);
+        assert_eq!(bytes.escape_ascii().to_string(), expected.escape_ascii().to_string(), "{name:?}");
+    }
+    assert!(raw >= 10, "only {raw} corrected files have bytes that are not UTF-8");
 }
 
 /// Lint/ScriptPermission's correction is a chmod, which a buffer does not ask for.

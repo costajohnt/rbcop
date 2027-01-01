@@ -1,0 +1,11 @@
+plugins:
+  - rubocop-rails
+  - rubocop-acme:
+      require_path: ../acme.rb
+      plugin_class_name: Acme::Plugin
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+  NewCops: disable
+  Exclude:
+    - nested/**/*

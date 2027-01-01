@@ -422,6 +422,12 @@ pub fn original(text: &str) -> std::borrow::Cow<'_, [u8]> {
     original_bytes(text).into()
 }
 
+/// Whether `original` would give `corrected` other bytes than its characters stand for in `text`,
+/// which it corrects: the magic comment that makes a source binary was moved off its line, or onto it.
+pub fn misreads_raw_bytes(text: &str, corrected: &str) -> bool {
+    binary_encoding(text) != binary_encoding(corrected) && has_raw_byte(corrected)
+}
+
 /// `original` for a piece of a binary source's text.
 pub fn original_bytes(piece: &str) -> Vec<u8> {
     let mut bytes = Vec::with_capacity(piece.len());
