@@ -61,6 +61,17 @@ pub fn json(s: &str) -> String {
     out
 }
 
+/// JSON.generate's exception for the first of `strings` from a binary source with bytes that are no
+/// UTF-8: it converts the string from ASCII-8BIT, which fails at its first byte past ASCII.
+fn not_json<'s>(o: &Off, strings: impl IntoIterator<Item = &'s String>) -> Option<String> {
+    strings.into_iter().filter(|_| o.binary).find_map(|s| {
+        let bytes = crate::source::printed(s);
+        std::str::from_utf8(&bytes).err()?;
+        let byte = bytes.iter().find(|b| !b.is_ascii())?;
+        Some(format!("\"\\x{byte:02X}\" from ASCII-8BIT to UTF-8"))
+    })
+}
+
 /// Escape `& < >` for HTML text nodes. RuboCop leaves message text outside backtick spans
 /// unescaped (an XSS vector when a message quotes source); rbcop deliberately escapes these three,
 /// which only changes output when such text contains them. Quotes stay, so ordinary messages
@@ -191,6 +202,7 @@ pub(super) struct Json {
     target_count: usize,
     error_count: usize,
     warning_count: usize,
+    raises: Option<String>,
 }
 
 impl Formatter for Json {
@@ -199,7 +211,18 @@ impl Formatter for Json {
         Ok(())
     }
 
+    fn raises(&self) -> Option<&str> {
+        self.raises.as_deref()
+    }
+
     fn file_finished(&mut self, _out: &mut String, cx: &Ctx, f: &FileOut) {
+        self.raises = self.raises.take().or_else(|| {
+            f.offenses.iter().find_map(|o| {
+                let reason = o.justification.as_ref().filter(|_| o.status.disabled());
+                let edits = o.corrections.iter().map(|e| &e.replacement);
+                not_json(o, [&o.message].into_iter().chain(reason).chain(edits))
+            })
+        });
         let offs: Vec<String> = f.offenses.iter().map(|o| hash_for_offense(o, f.config)).collect();
         let path = cx.smart_path(f.path);
         let (problems, errors, warnings) = hash_for_problems(&path, f.path, f.errors, f.warnings);
@@ -241,6 +264,7 @@ pub(super) struct Rdjson {
     diagnostics: Vec<String>,
     /// RdjsonFormatter#overall_severity, which each file overwrites: the last file's.
     severity: Option<&'static str>,
+    raises: Option<String>,
 }
 
 impl Rdjson {
@@ -292,7 +316,17 @@ impl Rdjson {
 }
 
 impl Formatter for Rdjson {
+    fn raises(&self) -> Option<&str> {
+        self.raises.as_deref()
+    }
+
     fn file_finished(&mut self, _out: &mut String, cx: &Ctx, f: &FileOut) {
+        self.raises = self.raises.take().or_else(|| {
+            f.offenses.iter().find_map(|o| {
+                let merged = o.merged_correction.as_ref().filter(|_| o.status.correctable());
+                not_json(o, [&o.message].into_iter().chain(merged.map(|m| &m.text)))
+            })
+        });
         self.diagnostics.extend(f.offenses.iter().map(|o| Self::diagnostic(cx, f.path, o)));
         // RdjsonFormatter#minimum_severity_to_fail: `--fail-level`, else refactor (not
         // `AllCops: FailLevel`). `--fail-level A` raises there (Severity.new(:autocorrect)); here
@@ -562,10 +596,18 @@ impl Formatter for Markdown {
 pub(super) struct Html {
     files: Vec<(PathBuf, Vec<Off>)>,
     offenses: usize,
+    raises: bool,
 }
 
 impl Formatter for Html {
+    /// ERB appends to a UTF-8 page that is not ASCII: a binary string must be.
+    fn raises(&self) -> Option<&str> {
+        self.raises.then_some("incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)")
+    }
+
     fn file_finished(&mut self, _out: &mut String, _cx: &Ctx, f: &FileOut) {
+        self.raises |=
+            f.offenses.iter().any(|o| o.binary && (!o.source_line.is_ascii() || not_json(o, [&o.message]).is_some()));
         self.offenses += f.offenses.len();
         self.files.push((f.path.to_path_buf(), f.offenses.clone()));
     }
@@ -748,6 +790,7 @@ pub(super) struct Sarif {
     rules: Vec<String>,
     index: HashMap<&'static str, usize>,
     results: Vec<String>,
+    raises: Option<String>,
 }
 
 const SARIF_LEVELS: &[(&str, &str)] = &[
@@ -764,7 +807,17 @@ fn sarif_level(sev: &str) -> &'static str {
 }
 
 impl Formatter for Sarif {
+    fn raises(&self) -> Option<&str> {
+        self.raises.as_deref()
+    }
+
     fn file_finished(&mut self, _out: &mut String, cx: &Ctx, f: &FileOut) {
+        self.raises = self.raises.take().or_else(|| {
+            f.offenses.iter().find_map(|o| {
+                let reason = o.justification.as_ref().filter(|_| o.status.disabled());
+                not_json(o, [&o.message].into_iter().chain(reason))
+            })
+        });
         // fingerprints_for: a repeat of a line hash within the file gets a `:N` suffix.
         let mut line_hash_counts: HashMap<String, usize> = HashMap::new();
         for o in &f.offenses {
@@ -776,7 +829,9 @@ impl Formatter for Sarif {
                     self.rules.len() - 1
                 }
             };
-            let line_hash = sha256_hex(format!("{}{}", o.cop, o.source_line).as_bytes());
+            let line = format!("{}{}", o.cop, o.source_line);
+            let line_hash =
+                if o.binary { sha256_hex(&crate::source::printed(&line)) } else { sha256_hex(line.as_bytes()) };
             let count = line_hash_counts.entry(line_hash.clone()).or_default();
             *count += 1;
             let hash = if *count == 1 { line_hash } else { format!("{line_hash}:{count}") };

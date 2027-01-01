@@ -168,10 +168,10 @@ impl Text {
         } else {
             let _ = writeln!(out, "{prefix}{} {}", o.source_line, self.p.yellow("..."));
         }
-        let space: String = o.source_line.chars().take(o.highlight().0).collect();
+        let (space, area) = o.measured();
         let tabs: String = space.chars().filter(|&c| c == '\t').collect();
         let rest: String = space.chars().filter(|&c| c != '\t').collect();
-        let carets = "^".repeat(display_width(&o.highlighted()));
+        let carets = "^".repeat(display_width(&area));
         let _ = writeln!(out, "{prefix}{tabs}{}{carets}", " ".repeat(display_width(&rest)));
     }
 

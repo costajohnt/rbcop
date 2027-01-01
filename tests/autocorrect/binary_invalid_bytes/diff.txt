@@ -1,0 +1,125 @@
+around.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+around.rb:2:8: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+around.rb:3:6: C: [Corrected] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+around.rb:4:8: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+binary_name.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+binary_name.rb:2:13: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+comment.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+comment.rb:2:7: C: [Corrected] Layout/TrailingWhitespace: Trailing whitespace detected.
+data.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+data.rb:2:8: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+issue.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+issue.rb:2:6: C: [Corrected] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+latin1.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+latin1.rb:2:13: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+mixed.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+mixed.rb:2:19: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+none.rb:1:1: F: Lint/Syntax: Invalid byte sequence in utf-8.
+same_line.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+same_line.rb:2:5: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+same_line.rb:2:17: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+same_line.rb:2:20: C: [Corrected] Layout/TrailingWhitespace: Trailing whitespace detected.
+several.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+several.rb:2:16: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+shebang.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+shebang.rb:3:13: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+truncated.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+truncated.rb:2:14: C: [Corrected] Layout/SpaceAfterComma: Space missing after comma.
+utf8_magic.rb:1:1: F: Lint/Syntax: Invalid byte sequence in utf-8.
+words.rb:1:1: C: [Corrected] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+words.rb:3:5: C: [Corrected] Style/WordArray: Use `%w` or `%W` for an array of words.
+
+--- a/around.rb
++++ b/around.rb
+@@ -1,4 +1,5 @@
+ # encoding: ascii-8bit
+-puts [1,2]
+-puts "„"
+-puts [3,4]
++# frozen_string_literal: true
++puts [1, 2]
++puts '„'
++puts [3, 4]
+--- a/binary_name.rb
++++ b/binary_name.rb
+@@ -1,2 +1,3 @@
+ # -*- coding: BINARY -*-
+-puts '„', [1,2]
++# frozen_string_literal: true
++puts '„', [1, 2]
+--- a/comment.rb
++++ b/comment.rb
+@@ -1,3 +1,4 @@
+ # encoding: ascii-8bit
+-# cafÈ 
++# frozen_string_literal: true
++# cafÈ
+ puts 1
+--- a/data.rb
++++ b/data.rb
+@@ -1,4 +1,5 @@
+ # encoding: ascii-8bit
+-puts [1,2]
++# frozen_string_literal: true
++puts [1, 2]
+ __END__
+ „ˇ
+--- a/issue.rb
++++ b/issue.rb
+@@ -1,2 +1,3 @@
+ # encoding: ascii-8bit
+-puts "„ a"
++# frozen_string_literal: true
++puts '„ a'
+--- a/latin1.rb
++++ b/latin1.rb
+@@ -1,2 +1,3 @@
+ # encoding: iso-8859-1
+-puts 'È', [1,2]
++# frozen_string_literal: true
++puts '√©', [1, 2]
+--- a/mixed.rb
++++ b/mixed.rb
+@@ -1,2 +1,3 @@
+ # encoding: ascii-8bit
+-puts 'caf√© È', [1,2]
++# frozen_string_literal: true
++puts 'caf√© È', [1, 2]
+--- a/same_line.rb
++++ b/same_line.rb
+@@ -1,2 +1,3 @@
+ # encoding: ascii-8bit
+-p [1,2], '„', [3,4] 
++# frozen_string_literal: true
++p [1, 2], '„', [3, 4]
+--- a/several.rb
++++ b/several.rb
+@@ -1,3 +1,4 @@
+ # encoding: ascii-8bit
+-puts '„ˇ Ä', [1,2]
++# frozen_string_literal: true
++puts '„ˇ Ä', [1, 2]
+ puts '˛'
+--- a/shebang.rb
++++ b/shebang.rb
+@@ -1,3 +1,4 @@
+ #!/usr/bin/env ruby
+ # encoding: ascii-8bit
+-puts '„', [1,2]
++# frozen_string_literal: true
++puts '„', [1, 2]
+--- a/truncated.rb
++++ b/truncated.rb
+@@ -1,2 +1,3 @@
+ # encoding: ascii-8bit
+-puts '„Å', [1,2]
++# frozen_string_literal: true
++puts '„Å', [1, 2]
+--- a/words.rb
++++ b/words.rb
+@@ -1,3 +1,4 @@
+ # encoding: ascii-8bit
++# frozen_string_literal: true
+ X = ['„', 'b']
+-Y = ['c', 'd']
++Y = %w[c d]

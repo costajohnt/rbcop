@@ -70,10 +70,10 @@ fn formatters_match_rubocop() {
             }
             let _ = std::fs::remove_dir_all(&cwd);
         }
-        let expected = std::fs::read_to_string(dir.join(format!("expected/{name}.txt"))).unwrap();
+        let expected = common::visible(&std::fs::read(dir.join(format!("expected/{name}.txt"))).unwrap());
         let status: i32 =
             std::fs::read_to_string(dir.join(format!("expected/{name}.status"))).unwrap().trim().parse().unwrap();
-        let actual = normalise(&String::from_utf8_lossy(&out.stdout), &root_s);
+        let actual = normalise(&common::visible(&out.stdout), &root_s);
         if actual != expected || out.status.code() != Some(status) {
             let diff: Vec<String> = expected
                 .lines()

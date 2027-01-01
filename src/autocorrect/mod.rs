@@ -237,12 +237,13 @@ pub fn as_written(corrected: &str) -> std::borrow::Cow<'_, str> {
 
 /// Runner#do_inspection_loop: inspect and correct until nothing changes. The report holds the
 /// offenses corrected in earlier iterations (each with the source it was found in) plus all
-/// offenses of the last iteration, deduplicated and sorted like RuboCop's. `original` is the source
-/// as parsed; `written` the file as read (another text when transcoded), None when not UTF-8.
+/// offenses of the last iteration, deduplicated and sorted like RuboCop's. `read` is the source as
+/// given; `original` as parsed; `written` as read (another text when transcoded), None when not UTF-8.
 #[allow(clippy::too_many_arguments)]
 fn correct(
     path: &Path,
     display: &str,
+    read: &[u8],
     original: Arc<str>,
     written: Option<Arc<str>>,
     cfg: &Resolved,
@@ -253,10 +254,12 @@ fn correct(
     crate::directives::take_warnings();
     runner::take_abort();
     let mut pass = inspection_loop(path, display, written, Ok(original.clone()), cfg, selected, mode, on_disk);
-    // Runner#finalize_corrections: each loop's result against the source it started from.
+    // Runner#finalize_corrections: each loop's result against the source it started from. Both sides
+    // are bytes, the file's as read and as they would be written: a text cannot hold all of them.
+    let diff = |written: &str| (Arc::from(read), Arc::from(&*crate::source::original(&as_written(written))));
     let mut diffs = Vec::new();
     if pass.changed {
-        diffs.push((original.clone(), Arc::from(as_written(pass.written.as_ref().unwrap()))));
+        diffs.push(diff(pass.written.as_ref().unwrap()));
     }
     let mut changed = pass.changed;
     let mut offenses = std::mem::take(&mut pass.offenses);
@@ -307,8 +310,7 @@ fn correct(
                 mode,
                 on_disk,
             );
-            let last = Arc::from(as_written(pass.written.get_or_insert(rewritten)));
-            diffs = vec![(original.clone(), last)];
+            diffs = vec![diff(pass.written.get_or_insert(rewritten))];
             offenses.retain(|o| o.corrected);
             offenses.append(&mut pass.offenses);
             changed = true;
@@ -501,7 +503,7 @@ pub fn correct_text(
     mode: Mode,
 ) -> Corrected {
     let text: Arc<str> = Arc::from(text);
-    correct(path, display, text.clone(), Some(text), cfg, selected, mode, false)
+    correct(path, display, text.as_bytes(), text.clone(), Some(text.clone()), cfg, selected, mode, false)
 }
 
 /// `correct` for a source as read (a file or stdin), transcoded as `runner::inspect_bytes` does.
@@ -523,13 +525,13 @@ pub fn correct_bytes(
     };
     match crate::source::reencode(bytes.clone()) {
         crate::source::Reencoded::Text(text) => {
-            let written = String::from_utf8(bytes).ok().map(Arc::from);
-            correct(path, display, Arc::from(text), written, cfg, selected, mode, on_disk)
+            let written = std::str::from_utf8(&bytes).ok().map(Arc::from);
+            correct(path, display, &bytes, Arc::from(text), written, cfg, selected, mode, on_disk)
         }
-        crate::source::Reencoded::AsIs(_) => match crate::source::lossless(bytes) {
+        crate::source::Reencoded::AsIs(read) => match crate::source::lossless(bytes) {
             Ok(text) => {
                 let text: Arc<str> = Arc::from(text);
-                correct(path, display, text.clone(), Some(text), cfg, selected, mode, on_disk)
+                correct(path, display, &read, text.clone(), Some(text), cfg, selected, mode, on_disk)
             }
             // ponytail: never rewrite a source that is not valid UTF-8 and has no table; it is only inspected.
             Err(bytes) => inspected(bytes),

@@ -3,6 +3,13 @@
 use std::ffi::OsStr;
 use std::process::Command;
 
+/// Output as text, each byte that is no UTF-8 as `\xE3`: a lossy reading would make them all alike.
+#[allow(dead_code)] // Not in every test that has this module.
+pub fn visible(bytes: &[u8]) -> String {
+    let chunks = bytes.utf8_chunks();
+    chunks.map(|c| format!("{}{}", c.valid(), c.invalid().escape_ascii())).collect()
+}
+
 /// `program` with every variable rbcop reads (src/cli, src/config, src/formatter) cleared, and
 /// HOME pointed at a directory that does not exist so no user-level .rubocop.yml is picked up.
 pub fn command(program: impl AsRef<OsStr>) -> Command {

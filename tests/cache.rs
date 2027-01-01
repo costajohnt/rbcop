@@ -77,6 +77,33 @@ fn warm_run_prints_what_a_cold_run_prints() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// RuboCop's cache keeps UTF-8: a message that quotes a byte of a binary source has it on a cold run
+/// and U+FFFD on a warm one, where `-f json` no longer raises. The source line is read from the file
+/// (#1013; what RuboCop 1.93.0 prints).
+#[test]
+fn cached_messages_are_scrubbed() {
+    let dir = project("binary");
+    let config =
+        "AllCops:\n  DisabledByDefault: true\n  SuggestExtensions: false\nStyle/SingleArgumentDig:\n  Enabled: true\n";
+    fs::write(dir.join(".rubocop.yml"), config).unwrap();
+    fs::write(dir.join("a.rb"), b"# encoding: ascii-8bit\nx.dig('\xE3\x81')\n").unwrap();
+    let message =
+        |s: &str| format!("a.rb:2:1: C: [Correctable] Style/SingleArgumentDig: Use x['{s}'] instead of x.dig('{s}').");
+    for shown in ["\\xe3\\x81", "\u{fffd}"] {
+        let out = rbcop(&dir, &["-f", "clang", "a.rb"]);
+        let expected = format!("{}\nx.dig('\\xe3\\x81')\n^^^^^^^^^^^\n", message(shown));
+        let stdout = common::visible(&out.stdout);
+        assert!(stdout.starts_with(&expected), "{stdout}");
+    }
+    let cold = rbcop(&dir, &["-f", "json", "a.rb"]);
+    assert_eq!(common::visible(&cold.stderr), "\"\\xE3\" from ASCII-8BIT to UTF-8\n");
+    assert_eq!((cold.status.code(), cold.stdout.len()), (Some(2), 0));
+    let warm = rbcop(&dir, &["-f", "json", "a.rb"]);
+    assert_eq!(warm.status.code(), Some(1));
+    assert!(common::visible(&warm.stdout).contains("Use `x['\u{fffd}']` instead"));
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// ResultCache#write_cache_file (RuboCop 1.92.1): a cache directory that refuses the entry warns
 /// for each file it would save and the run goes on; a cache hit warns nothing.
 #[cfg(unix)] // Unix permission bits

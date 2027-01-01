@@ -15,6 +15,9 @@ use ruby_prism::{
 use std::path::Path;
 use std::sync::Arc;
 
+/// A file's bytes as read and as its corrections would leave them.
+pub type BeforeAfter = (Arc<[u8]>, Arc<[u8]>);
+
 /// What happened to one file.
 pub struct FileReport {
     pub offenses: Vec<Offense>,
@@ -26,7 +29,7 @@ pub struct FileReport {
     pub abort: Option<String>,
     /// Under autocorrect, the (before, after) sources Runner#record_diff diffs for `--diff`: one
     /// per correcting inspection loop.
-    pub diffs: Vec<(Arc<str>, Arc<str>)>,
+    pub diffs: Vec<BeforeAfter>,
 }
 
 impl FileReport {
@@ -90,7 +93,7 @@ pub fn inspect_bytes(
     match crate::source::lossless(bytes) {
         Ok(text) => inspect(path, display, text, cfg, selected),
         Err(bytes) => {
-            let text = String::from_utf8_lossy(&bytes).into_owned();
+            let text = crate::source::lossy(&bytes);
             if !crate::source::must_be_utf8(&text) {
                 return inspect(path, display, text, cfg, selected);
             }

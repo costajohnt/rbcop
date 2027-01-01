@@ -1,0 +1,28 @@
+<?xml version='1.0'?>
+<testsuites>
+  <testsuite name='rubocop' tests='2' failures='4'>
+    <testcase classname='a' name='Lint/Syntax'/>
+    <testcase classname='a' name='Style/NegatedIf'/>
+    <testcase classname='a' name='Style/SingleArgumentDig'>
+      <failure type='Style/SingleArgumentDig' message='Style/SingleArgumentDig: Use `x[&apos;cafÃ© é&apos;]` instead of `x.dig(&apos;cafÃ© é&apos;)`.'>
+        <root>/tests/formatters/binary/a.rb:3:1
+      </failure>
+    </testcase>
+    <testcase classname='a' name='Style/StringLiterals'>
+      <failure type='Style/StringLiterals' message='Style/StringLiterals: Prefer single-quoted strings when you don&apos;t need string interpolation or special symbols.'>
+        <root>/tests/formatters/binary/a.rb:2:6
+      </failure>
+      <failure type='Style/StringLiterals' message='Style/StringLiterals: Prefer single-quoted strings when you don&apos;t need string interpolation or special symbols.'>
+        <root>/tests/formatters/binary/a.rb:4:15
+      </failure>
+    </testcase>
+    <testcase classname='b' name='Lint/Syntax'/>
+    <testcase classname='b' name='Style/NegatedIf'/>
+    <testcase classname='b' name='Style/SingleArgumentDig'/>
+    <testcase classname='b' name='Style/StringLiterals'>
+      <failure type='Style/StringLiterals' message='Style/StringLiterals: Prefer single-quoted strings when you don&apos;t need string interpolation or special symbols.'>
+        <root>/tests/formatters/binary/b.rb:1:6
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

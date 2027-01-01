@@ -404,6 +404,13 @@ pub fn lossless(bytes: Vec<u8>) -> Result<String, Vec<u8>> {
     }
 }
 
+/// The text of bytes `lossless` refused, which is only inspected. In a binary source its characters
+/// that would stand for a byte are U+FFFD too: nothing may take them for one.
+pub fn lossy(bytes: &[u8]) -> String {
+    let text = String::from_utf8_lossy(bytes);
+    if binary_encoding(&text) { displayed(&text) } else { text.into_owned() }
+}
+
 /// Bytes as a piece of a binary source's text (`lossless`).
 pub fn raw_text(bytes: &[u8]) -> String {
     let mut text = String::with_capacity(bytes.len());
@@ -443,6 +450,36 @@ pub fn original_bytes(piece: &str) -> Vec<u8> {
 /// A piece of a binary source's text for display: its invalid bytes read U+FFFD.
 pub fn displayed(piece: &str) -> String {
     piece.chars().map(|c| if raw_byte(c).is_some() { '\u{fffd}' } else { c }).collect()
+}
+
+/// A piece of a binary source's text for the formatters: each invalid byte as one character from
+/// U+10FF80 to U+10FFFF, which `printed` turns back into the byte. Not `lossless`'s characters:
+/// formatter text also has paths and other files' sources, where icon fonts use those.
+pub fn marked(piece: &str) -> String {
+    piece.chars().map(|c| raw_byte(c).map_or(c, |b| char::from_u32(0x10_FF00 + b as u32).unwrap())).collect()
+}
+
+/// The byte a character of `marked` text stands for.
+fn marked_byte(c: char) -> Option<u8> {
+    (c >= '\u{10ff80}').then_some(c as u8)
+}
+
+/// `marked` text as it is written out.
+pub fn printed(text: &str) -> Vec<u8> {
+    let mut bytes = Vec::with_capacity(text.len());
+    for c in text.chars() {
+        match marked_byte(c) {
+            Some(b) => bytes.push(b),
+            None => bytes.extend(c.encode_utf8(&mut [0; 4]).as_bytes()),
+        }
+    }
+    bytes
+}
+
+/// CachedData#encode_to_utf8 for a piece of a binary source's text: String#scrub, U+FFFD for what is
+/// no UTF-8 (one for a truncated character).
+pub fn scrubbed(piece: &str) -> String {
+    String::from_utf8_lossy(&original_bytes(piece)).into_owned()
 }
 
 /// Parser::Source::Buffer.recognize_encoding: the magic comment on the first line (the second
@@ -537,9 +574,22 @@ mod tests {
         }
         // A character that stands for a byte is refused, valid as it is.
         let own = "# encoding: binary\n'\u{f7e9}'\n".as_bytes().to_vec();
+        assert_eq!(lossy(&own), "# encoding: binary\n'\u{fffd}'\n");
+        assert_eq!(lossy("'\u{f7e9}'\n".as_bytes()), "'\u{f7e9}'\n");
         assert_eq!(lossless(own.clone()), Err(own));
         assert!(lossless(b"'\xE9'\n".to_vec()).is_err());
         assert_eq!(lossless("'\u{f7e9}'\n".as_bytes().to_vec()).unwrap(), "'\u{f7e9}'\n");
+    }
+
+    #[test]
+    fn marked_bytes_are_printed() {
+        let bytes: Vec<u8> = b"# encoding: binary\n\xC3\xA9".iter().copied().chain(0x80..=0xFF).collect();
+        let text = marked(&lossless(bytes.clone()).unwrap());
+        assert_eq!(printed(&text), bytes);
+        // One character, so one column, for each byte.
+        assert_eq!(text.chars().count(), bytes.len() - 1);
+        assert_eq!(printed("\u{f7e3}\u{fffd}"), "\u{f7e3}\u{fffd}".as_bytes());
+        assert_eq!(scrubbed(&raw_text(b"\xE3\x81 \xFF")), "\u{fffd} \u{fffd}");
     }
 
     #[test]
