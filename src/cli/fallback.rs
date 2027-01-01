@@ -253,19 +253,33 @@ pub struct Found {
     pub offenses: HashMap<PathBuf, Vec<Offense>>,
     /// The files a cop raised an error or a warning on (Runner#save_in_cache keeps nothing then).
     pub uncached: HashSet<PathBuf>,
-    /// The digest of the Ruby files it had loaded before inspecting any file (`Cached`).
-    pub loaded: Option<String>,
-    /// A cop it may run declares an external dependency (Base#external_dependency_checksum),
-    /// which ResultCache hashes and rbcop cannot.
-    pub external_dependency: bool,
+    /// What it told rbcop before inspecting any file (`Cached`).
+    pub loaded: Option<Loaded>,
     /// With `--stdin` and -a/-A: the source as RuboCop corrected it.
     pub stdin: Option<Vec<u8>>,
 }
 
-/// With rbcop's result cache, the child tells it the Ruby files it has loaded, before inspecting
-/// any file: called with their digest (each path and its contents, as ResultCache.source_checksum
-/// reads them), it returns the files whose offenses rbcop has cached, which the child skips.
-pub type Cached<'a> = &'a dyn Fn(&str) -> HashSet<PathBuf>;
+/// What the child's offenses depend on besides each file and its config.
+pub struct Loaded {
+    /// The digest of the Ruby files it has loaded: each path and its contents, as
+    /// ResultCache.source_checksum reads them.
+    digest: String,
+    /// The files whose offenses may be kept, each with the checksum of its cops' external
+    /// dependencies (Team#external_dependency_checksum; empty when no cop declares one).
+    checksums: HashMap<PathBuf, String>,
+}
+
+impl Loaded {
+    /// The part of `file`'s cache key that is the child's; None: its offenses are not kept.
+    pub fn key(&self, file: &Path) -> Option<String> {
+        self.checksums.get(file).map(|sum| format!("{}|{sum}", self.digest))
+    }
+}
+
+/// With rbcop's result cache, the child says what its offenses depend on before inspecting any
+/// file: called with that, it returns the files whose offenses rbcop has cached, which the child
+/// skips.
+pub type Cached<'a> = &'a dyn Fn(&Loaded) -> HashSet<PathBuf>;
 
 /// The digest of the Ruby files listed in `list` (one per line): each path with its contents (a
 /// feature without a readable file, as such).
@@ -285,7 +299,14 @@ fn loaded_digest(list: &str) -> String {
     format!("{:032x}", h.digest128())
 }
 
-/// The line the child writes to stderr once `loaded` is in place (the formatter's `started`).
+/// The `path<TAB>checksum` lines of the formatter's `started`.
+fn parse_checksums(text: &str) -> HashMap<PathBuf, String> {
+    let lines = text.lines().filter_map(|l| l.split_once('\t'));
+    lines.map(|(path, sum)| (PathBuf::from(unescape(path)), sum.to_string())).collect()
+}
+
+/// The line the child writes to stderr once `loaded` and `checksums` are in place (the formatter's
+/// `started`).
 const LOADED: &[u8] = b"\x1Erbcop-fallback-loaded\n";
 
 /// What the RuboCop subprocess needs from the command line.
@@ -333,7 +354,6 @@ pub fn run(
     let rest = run_child(&outside, cwd, implemented, Child { autocorrect: None, ..c }, None)?;
     found.offenses.extend(rest.offenses);
     found.uncached.extend(rest.uncached);
-    found.external_dependency |= rest.external_dependency;
     Ok(found)
 }
 
@@ -384,6 +404,7 @@ fn run_child(
     args.extend(["--out".into(), report.clone().into()]);
     if !except.is_empty() {
         args.extend(["--except".into(), except.join(",").into()]);
+        cmd.env("RBCOP_FALLBACK_EXCEPT", c.except.join(","));
     }
     if implemented.is_empty() {
         cmd.env("RBCOP_FALLBACK_SYNTAX", "1");
@@ -467,8 +488,10 @@ fn run_child(
     if let Some(cached) = cached
         && at_loaded.recv().is_ok()
         && let Ok(list) = std::fs::read_to_string(dir.0.join("loaded"))
+        && let Ok(checksums) = std::fs::read(dir.0.join("checksums"))
     {
-        let loaded = loaded_digest(&list);
+        let checksums = parse_checksums(&String::from_utf8_lossy(&checksums));
+        let loaded = Loaded { digest: loaded_digest(&list), checksums };
         let skip = cached(&loaded);
         found.loaded = Some(loaded);
         if let Some(mut write) = answer.take() {
@@ -653,10 +676,6 @@ fn parse_report(body: &str, program: &str, found: &mut Found) -> Result<(), Stri
             found.uncached.insert(PathBuf::from(unescape(path)));
             continue;
         }
-        if line == "rbcop-fallback-external-dependency" {
-            found.external_dependency = true;
-            continue;
-        }
         if line == "rbcop-fallback-errors" {
             ERRORED.store(true, Relaxed);
             continue;
@@ -812,6 +831,7 @@ impl Server {
             ("source", Json::Str(r.source.into())),
             ("only", list(&mut r.only.iter().map(String::as_str))),
             ("except", list(&mut native.chain(r.except.iter().map(String::as_str)))),
+            ("excluded", list(&mut r.except.iter().map(String::as_str))),
             ("autocorrect", mode),
             ("editing", Json::Bool(r.editing)),
             ("lsp", Json::Bool(rbcop::helpers::lsp::enabled())),
@@ -945,6 +965,16 @@ mod tests {
         let sources: Vec<_> = found.offenses[Path::new("a.rb")].iter().map(|o| o.source.as_deref()).collect();
         assert_eq!(sources, [Some("a\n"), Some("é\n"), Some("a\n"), None, None, None]);
         assert!(parse_report("rbcop-fallback-source\tzz\n", "rubocop", &mut found).is_err());
+    }
+
+    /// #1001: a file the child leaves out has no key, so nothing is kept for it.
+    #[test]
+    fn checksums_are_part_of_the_key() {
+        let checksums = parse_checksums("/p/a.rb\t\n/p/t\\tab.rb\tabc\n");
+        let loaded = Loaded { digest: "d".into(), checksums };
+        assert_eq!(loaded.key(Path::new("/p/a.rb")).as_deref(), Some("d|"));
+        assert_eq!(loaded.key(Path::new("/p/t\tab.rb")).as_deref(), Some("d|abc"));
+        assert_eq!(loaded.key(Path::new("/p/b.rb")), None);
     }
 
     #[test]
