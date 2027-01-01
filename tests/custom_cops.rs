@@ -392,6 +392,15 @@ fn register_refuses_a_plugin_that_cannot_work() {
             vec![plugin("b", "Rails/Output:\n  Enabled: true\n", &[Registered { name: "Rails/Output", cop: &Silent }])],
             "b: Rails/Output is already a cop of rubocop-rails",
         ),
+        // A cop a built-in plugin adds to one of RuboCop's departments (`added`).
+        (
+            vec![plugin(
+                "b",
+                "Lint/NoReturnInMemoization:\n  Enabled: true\n",
+                &[Registered { name: "Lint/NoReturnInMemoization", cop: &Silent }],
+            )],
+            "b: Lint/NoReturnInMemoization is already a cop of rubocop-shopify",
+        ),
         // Not in rubocop-graphql's default.yml.
         (
             vec![plugin(
