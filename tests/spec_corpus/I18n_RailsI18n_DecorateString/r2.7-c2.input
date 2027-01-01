@@ -1,0 +1,16 @@
+==> .rubocop.yml 192 <==
+---
+plugins:
+- rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+I18n/RailsI18n/DecorateString:
+  Regexp: "^test-test-test$"
+
+==> 000/000.rb 20 <==
+not_t('A sentence.')
+==> 001/001.rb 23 <==
+not_t('test-test-test')

@@ -23,6 +23,7 @@ running the pinned plugin version below.
 | standard-rails | 1.6.0 | none: configures rubocop-rails' cops | no cops of its own | #1014 |
 | rubocop-shopify | 3.1.0 | Lint, Style (RuboCop's own) | all 2 | #1015 |
 | rubocop-discourse | 4.6.0 | Discourse, Discourse/Plugins, Discourse/Services | all 31 (docs/discourse-port-status.md) | |
+| rubocop-i18n | 3.3.0 | I18n/GetText, I18n/RailsI18n | all 6 | #1002 |
 
 Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
@@ -40,8 +41,9 @@ requires `rubocop >= 1.89, < 2`, released 2026-11-07; standard-custom 1.0.2 requ
 `rubocop ~> 1.50`; standard-performance 1.9.0 and standard-rails 1.6.0 declare no rubocop
 dependency but pin the plugin they configure, see "The standard family" below; rubocop-shopify
 3.1.0 requires `rubocop ~> 1.89`; rubocop-discourse 4.6.0 requires `rubocop >= 1.82.0`, released
-2026-12-24). The gem's `config/default.yml` is vendored
-as `config/plugins/<gem>.yml` (MIT, `config/plugins/LICENSE-<gem>`), so the gem need not be
+2026-12-24; rubocop-i18n 3.3.0 requires `rubocop >= 1.72.1`, released 2026-04-10). The gem's
+`config/default.yml` is vendored as `config/plugins/<gem>.yml` (MIT, rubocop-i18n Apache-2.0;
+`config/plugins/LICENSE-<gem>`), so the gem need not be
 installed; a different installed version is ignored. When the project's lockfile has a newer release
 of one (or of RuboCop), the config may name cops rbcop does not know yet: rbcop says so on stderr
 (`Warning: rbcop: the lockfile has rubocop-minitest 0.43.0, rbcop implements 0.42.1: it does not know ...`) and leaves
@@ -126,6 +128,45 @@ between the locked version and rbcop's, older or newer, it prints one line that 
 - The four plugins share one oracle set (`oracle-rspec`, recorded with `config/all-cops-rspec.yml`)
   and one `scripts/check-plugins.sh` iteration (`rspec`), which also checks Metrics/BlockLength
   (rubocop-rspec's config adds spec files to its Exclude) and mastodon under its own `.rubocop.yml`.
+
+## rubocop-i18n specifics
+
+- Its cops live in two nested departments, `I18n/GetText` and `I18n/RailsI18n`. The gem's default.yml
+  has an `Enabled: false` entry for each department and an `Enabled: true` one for each cop.
+- Shared code is in `src/helpers/i18n.rs`: the decorator lists, the sentence search of the two
+  DecorateString cops and the string search of the formatting cops.
+- `[[:upper:]]`, `[[:alpha:]]` and `[[:blank:]]` are Unicode classes in Ruby, whose tables are Unicode 17's;
+  the regex crate's are Unicode 16's, so `i18n.rs` adds the difference. I18n/RailsI18n/DecorateString's
+  own `Regexp` setting gets the same classes.
+- I18n/GetText/DecorateFunctionMessage looks for `:str` in the message node's `inspect`, so a method or
+  variable whose name starts with `str` (`raise foo.strip`) counts as a string, as in the gem.
+- Where the gem raises (a string passed to `foo.()`, a binary file's string with bytes above 127, a
+  `Regexp` that does not compile) rbcop reports the same cop error and no offense.
+- I18n/GetText/DecorateString ships with `AutoCorrect: false`. Turned on, it can wrap a line of a shell
+  heredoc together with the line's newline, which leaves a syntax error; rbcop does not save that
+  (docs/known-gaps.md).
+
+## Plugins left to the fallback
+
+rubocop-require_tools 0.3.0 (MIT, the newest release; fastlane requires it) has one cop,
+Require/MissingRequireStatement, and rbcop does not port it (#1002): its offenses are not a function
+of the source and the config. For every file the cop forks the RuboCop process, runs
+`Kernel.require` and `Kernel.require_relative` there on what the file requires, and asks
+`Object.const_get` for the constants the file names. So the answer depends on
+
+- the Ruby version, and which gems and files its load path finds, at which versions;
+- what the RuboCop process has loaded by then: the constants of RuboCop's dependencies, the other
+  plugins and the `require:`d files count as found. With `csv` and `pp` loaded first, a file that uses
+  them without a `require` loses its `CSV` and `PP` offenses;
+- what the required code does when it runs: it can define constants dynamically, autoload them,
+  raise, or write files.
+
+The cop also prints `Note: Could not load <file>:`, Ruby's own message for the exception and a third line
+to stdout. None of this can be reproduced without running that Ruby, so the cop goes to the RuboCop
+fallback, which is close but not exact for the same reason: on fastlane (1,448 files) RuboCop
+reports 1,564 offenses and the fallback 1,563. The one missing is a `Timeout::Error` in
+fastlane_core/lib/fastlane_core/project.rb, a constant the fallback's RuboCop process has loaded and a
+plain one has not.
 
 ## rubocop-shopify specifics
 

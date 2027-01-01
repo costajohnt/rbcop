@@ -11,7 +11,7 @@ throughout, and a cop that cannot be matched stays with it.
 ## Before you start
 
 - **See what else needs RuboCop.** `rbcop` says on stderr what it runs RuboCop for. A plugin rbcop
-  does not have (rubocop-i18n, rubocop-require_tools) keeps the RuboCop process alive after every cop
+  does not have (rubocop-require_tools) keeps the RuboCop process alive after every cop
   here is ported. RuboCop then does less, but still loads the project and parses its files.
 - **See which departments the cops are in.** `rbcop::register` refuses a cop in a department of
   RuboCop's own (`Style/Mine`, `Lint/Mine`) or of a plugin rbcop has (`Rails/Mine`). The scaffold

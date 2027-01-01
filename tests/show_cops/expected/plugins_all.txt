@@ -1,4 +1,4 @@
-# Available cops (902) + config for <project>: 
+# Available cops (908) + config for <project>: 
 # Department 'Bundler' (7):
 Bundler/DuplicatedGem:
   Description: Checks for duplicate gem entries in Gemfile.
@@ -779,6 +779,29 @@ GraphQL/UselessMethodOption:
   VersionAdded: 1.8.0
   Description: 'Checks for resolver_method:/method: made ineffective by resolver:, or
     method: shadowed by a same-named def'
+
+# Department 'I18n/GetText' (4):
+# Supports --autocorrect
+I18n/GetText/DecorateFunctionMessage:
+  Enabled: true
+
+# Supports --autocorrect
+I18n/GetText/DecorateString:
+  Enabled: true
+  AutoCorrect: false
+
+I18n/GetText/DecorateStringFormattingUsingInterpolation:
+  Enabled: true
+
+I18n/GetText/DecorateStringFormattingUsingPercent:
+  Enabled: true
+
+# Department 'I18n/RailsI18n' (2):
+I18n/RailsI18n/DecorateString:
+  Enabled: true
+
+I18n/RailsI18n/DecorateStringFormattingUsingInterpolation:
+  Enabled: true
 
 # Department 'Layout' (100):
 # Supports --autocorrect

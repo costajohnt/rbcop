@@ -1168,3 +1168,9 @@ Discourse/Services/MutableAttributeDefault	1
 Discourse/TimeEqMatcher	0
 Discourse/UseSafeHttpClient	0
 Discourse/UseSafeZipReader	0
+I18n/GetText/DecorateString	1
+I18n/GetText/DecorateFunctionMessage	1
+I18n/GetText/DecorateStringFormattingUsingInterpolation	0
+I18n/GetText/DecorateStringFormattingUsingPercent	0
+I18n/RailsI18n/DecorateString	0
+I18n/RailsI18n/DecorateStringFormattingUsingInterpolation	0

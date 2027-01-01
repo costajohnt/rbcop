@@ -1,0 +1,84 @@
+==> .rubocop.yml 132 <==
+---
+plugins:
+- rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 41 <==
+thing("a \#{true} that is not decorated")
+==> 001/001.rb 13 <==
+t('a.string')
+==> 002/002.rb 12 <==
+t 'a.string'
+==> 003/003.rb 13 <==
+t("a.string")
+==> 004/004.rb 56 <==
+Log.warning t("a.string.%{status}") % { status: 'done' }
+==> 005/005.rb 14 <==
+t("a.#{true}")
+==> 006/006.rb 23 <==
+t("a.#{true}.#{false}")
+==> 007/007.rb 22 <==
+t "a.#{true}.#{false}"
+==> 008/008.rb 34 <==
+t("a.string" + "#{true}.#{false}")
+==> 009/009.rb 24 <==
+t(CONSTANT, "a #{true}")
+==> 010/010.rb 14 <==
+t!('a.string')
+==> 011/011.rb 13 <==
+t! 'a.string'
+==> 012/012.rb 14 <==
+t!("a.string")
+==> 013/013.rb 57 <==
+Log.warning t!("a.string.%{status}") % { status: 'done' }
+==> 014/014.rb 15 <==
+t!("a.#{true}")
+==> 015/015.rb 24 <==
+t!("a.#{true}.#{false}")
+==> 016/016.rb 23 <==
+t! "a.#{true}.#{false}"
+==> 017/017.rb 35 <==
+t!("a.string" + "#{true}.#{false}")
+==> 018/018.rb 25 <==
+t!(CONSTANT, "a #{true}")
+==> 019/019.rb 21 <==
+translate('a.string')
+==> 020/020.rb 20 <==
+translate 'a.string'
+==> 021/021.rb 21 <==
+translate("a.string")
+==> 022/022.rb 64 <==
+Log.warning translate("a.string.%{status}") % { status: 'done' }
+==> 023/023.rb 22 <==
+translate("a.#{true}")
+==> 024/024.rb 31 <==
+translate("a.#{true}.#{false}")
+==> 025/025.rb 30 <==
+translate "a.#{true}.#{false}"
+==> 026/026.rb 42 <==
+translate("a.string" + "#{true}.#{false}")
+==> 027/027.rb 32 <==
+translate(CONSTANT, "a #{true}")
+==> 028/028.rb 22 <==
+translate!('a.string')
+==> 029/029.rb 21 <==
+translate! 'a.string'
+==> 030/030.rb 22 <==
+translate!("a.string")
+==> 031/031.rb 65 <==
+Log.warning translate!("a.string.%{status}") % { status: 'done' }
+==> 032/032.rb 23 <==
+translate!("a.#{true}")
+==> 033/033.rb 32 <==
+translate!("a.#{true}.#{false}")
+==> 034/034.rb 31 <==
+translate! "a.#{true}.#{false}"
+==> 035/035.rb 43 <==
+translate!("a.string" + "#{true}.#{false}")
+==> 036/036.rb 33 <==
+translate!(CONSTANT, "a #{true}")

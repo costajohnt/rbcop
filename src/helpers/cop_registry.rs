@@ -186,6 +186,15 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         default_yml: include_str!("../../config/plugins/rubocop-discourse.yml"),
         obsoletion: None,
     },
+    NativePlugin {
+        gem: "rubocop-i18n",
+        version: "3.3.0",
+        plugin_class: "RuboCop::I18n::Plugin",
+        departments: &["I18n/GetText", "I18n/RailsI18n"],
+        added: &[],
+        default_yml: include_str!("../../config/plugins/rubocop-i18n.yml"),
+        obsoletion: None,
+    },
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {

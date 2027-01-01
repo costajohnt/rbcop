@@ -2920,6 +2920,123 @@ L     def author
 L       object.author
 L     end
 L   end
+C I18n/GetText/DecorateFunctionMessage
+S Details
+L rubocop:disable Metrics/ClassLength
+C I18n/GetText/DecorateString
+S Details
+L Looks for strings that appear to be sentences but are not decorated.
+L Sentences are determined by the STRING_REGEXP. (Upper case character, at least one space,
+L and sentence punctuation at the end)
+S Example
+L   # bad
+L 
+L   "Result is bad."
+S Example
+L   # good
+L 
+L   _("Result is good.")
+C I18n/GetText/DecorateStringFormattingUsingInterpolation
+S Details
+L When using an decorated string to support I18N, any strings inside the decoration should not contain
+L the '#{}' interpolation string as this makes it hard to translate the strings.
+L 
+L Check GetText.supported_decorators for a list of decorators that can be used.
+S Example
+L   # bad
+L 
+L   _("result is #{this_is_the_result}")
+L   n_("a string" + "a string with a #{float_value}")
+S Example
+L   # good
+L 
+L   _("result is %{detail}" % {detail: message})
+C I18n/GetText/DecorateStringFormattingUsingPercent
+S Details
+L When using a decorated string to support I18N, any strings inside the decoration should not contain sprintf
+L style formatting as this makes it hard to translate the string. This cop checks the decorators listed in
+L GetText.supported_decorators and checks for each of the formats in SUPPORTED_FORMATS. NOTE: this cop does not
+L check for all possible sprintf formats.
+S Example
+L   # bad
+L 
+L   _("result is %s" % ["value"])
+L   n_("a string" + "a string with a %-3.1f" % [size])
+L   N_("a string" + "a string with a %04d" % [size])
+S Example
+L   # good
+L 
+L   _("result is %{detail}" % {detail: message})
+C I18n/RailsI18n/DecorateString
+S Details
+L Looks for strings that appear to be sentences but are not decorated.
+L Sentences are determined by the SENTENCE_REGEXP. (Upper case character, at least one space,
+L and sentence punctuation at the end)
+S Example
+L   # bad
+L 
+L   "Result is bad."
+S Example
+L   # good
+L 
+L   t("result_is_good")
+L   I18n.t("result_is_good")
+L 
+L There are several options for configuration.
+S Example: IgnoreExceptions: true
+L   # OK
+L 
+L   raise "Some string sentence"
+S Example: EnforcedSentenceType: sentence
+L   # bad
+L 
+L   "Result is bad."
+L 
+L   # good
+L 
+L   t("result_is_good")
+L   I18n.t("result_is_good")
+S Example: EnforcedSentenceType: fragmented_sentence
+L   # bad
+L 
+L   "Result is bad"   # Contains a capital to start
+L   "result is bad."  # Ends in punctuation
+L 
+L   # good
+L 
+L   t("result_is_good")
+L   I18n.t("result_is_good")
+S Example: EnforcedSentenceType: fragment
+L   # bad
+L 
+L   "result is bad"   # A series of words
+L 
+L   # good
+L 
+L   t("result_is_good")
+L   I18n.t("result_is_good")
+S Example: Regexp: ^only-this-text$
+L   # bad
+L 
+L   "only-this-text"
+L 
+L   # good
+L 
+L   "Any other string is fine now"
+L   t("only_this_text")
+C I18n/RailsI18n/DecorateStringFormattingUsingInterpolation
+S Details
+L When using an decorated string to support I18N, any strings inside the decoration should not contain
+L the '#{}' interpolation string as this makes it hard to translate the strings.
+S Example
+L   # bad
+L 
+L   t("status.#{status_string}")
+L   t("status." + "accepted")
+S Example
+L   # good
+L 
+L   t("status.accepted")
 C Layout/AccessModifierIndentation
 S Details
 L Bare access modifiers (those not applying to specific methods) should be

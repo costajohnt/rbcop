@@ -1,0 +1,19 @@
+Gemfile:1:1: W: Lint/EmptyFile: Empty file detected.
+app/a.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+app/a.rb:1:33: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+app/a.rb:1:33: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+app/a.rb:1:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+app/a.rb:1:6: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+app/a.rb:1:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+app/a.rb:2:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+app/a.rb:2:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+app/a.rb:2:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+app/a.rb:2:7: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+lib/b.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+lib/b.rb:1:33: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+lib/b.rb:1:33: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+lib/b.rb:1:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+lib/b.rb:1:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+lib/b.rb:2:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+lib/b.rb:2:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+lib/b.rb:2:7: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.

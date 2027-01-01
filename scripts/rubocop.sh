@@ -60,7 +60,7 @@ fi
 rubocop_const() { sed -n "s/^pub const $1: &str = \"\(.*\)\";\$/\1/p" "$rubocop_root/src/config/mod.rs"; }
 # standard-custom too, but not standard-performance and standard-rails: they have no cops, and their
 # gems do not load beside the pinned plugins they configure (docs/plugins.md).
-rubocop_plugins=$(sed -n -e 's/^| \(rubocop-[a-z_]*\) | \([0-9][^ ]*\) |.*/\1:\2/p' \
+rubocop_plugins=$(sed -n -e 's/^| \(rubocop-[a-z0-9_]*\) | \([0-9][^ ]*\) |.*/\1:\2/p' \
   -e 's/^| \(standard-custom\) | \([0-9][^ ]*\) |.*/\1:\2/p' "$rubocop_root/docs/plugins.md")
 rubocop_pins=$(
   for rubocop_d in "parser:$(rubocop_const PARSER_VERSION)" "prism:$(rubocop_const PRISM_VERSION)" \

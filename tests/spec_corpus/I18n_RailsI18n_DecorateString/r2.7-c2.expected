@@ -1,0 +1,6 @@
+==> offenses exit=1 87 <==
+001/001.rb:1:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+
+==> autocorrect exit=1 87 <==
+001/001.rb:1:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+

@@ -1,0 +1,302 @@
+==> .rubocop.yml 132 <==
+---
+plugins:
+- rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 23 <==
+Object.method(:to_s).()
+==> 001/001.rb 41 <==
+thing("a \#{true} that is not decorated")
+==> 002/002.rb 13 <==
+_('a string')
+==> 003/003.rb 12 <==
+_ 'a string'
+==> 004/004.rb 13 <==
+_("a string")
+==> 005/005.rb 97 <==
+Log.warning _("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 006/006.rb 14 <==
+_("a #{true}")
+==> 007/007.rb 23 <==
+_("a #{true} #{false}")
+==> 008/008.rb 22 <==
+_ "a #{true} #{false}"
+==> 009/009.rb 34 <==
+_("a string" + "#{true} #{false}")
+==> 010/010.rb 24 <==
+_(CONSTANT, "a #{true}")
+==> 011/011.rb 14 <==
+n_('a string')
+==> 012/012.rb 13 <==
+n_ 'a string'
+==> 013/013.rb 14 <==
+n_("a string")
+==> 014/014.rb 98 <==
+Log.warning n_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 015/015.rb 15 <==
+n_("a #{true}")
+==> 016/016.rb 24 <==
+n_("a #{true} #{false}")
+==> 017/017.rb 23 <==
+n_ "a #{true} #{false}"
+==> 018/018.rb 35 <==
+n_("a string" + "#{true} #{false}")
+==> 019/019.rb 25 <==
+n_(CONSTANT, "a #{true}")
+==> 020/020.rb 15 <==
+np_('a string')
+==> 021/021.rb 14 <==
+np_ 'a string'
+==> 022/022.rb 15 <==
+np_("a string")
+==> 023/023.rb 99 <==
+Log.warning np_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 024/024.rb 16 <==
+np_("a #{true}")
+==> 025/025.rb 25 <==
+np_("a #{true} #{false}")
+==> 026/026.rb 24 <==
+np_ "a #{true} #{false}"
+==> 027/027.rb 36 <==
+np_("a string" + "#{true} #{false}")
+==> 028/028.rb 26 <==
+np_(CONSTANT, "a #{true}")
+==> 029/029.rb 15 <==
+ns_('a string')
+==> 030/030.rb 14 <==
+ns_ 'a string'
+==> 031/031.rb 15 <==
+ns_("a string")
+==> 032/032.rb 99 <==
+Log.warning ns_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 033/033.rb 16 <==
+ns_("a #{true}")
+==> 034/034.rb 25 <==
+ns_("a #{true} #{false}")
+==> 035/035.rb 24 <==
+ns_ "a #{true} #{false}"
+==> 036/036.rb 36 <==
+ns_("a string" + "#{true} #{false}")
+==> 037/037.rb 26 <==
+ns_(CONSTANT, "a #{true}")
+==> 038/038.rb 14 <==
+N_('a string')
+==> 039/039.rb 13 <==
+N_ 'a string'
+==> 040/040.rb 14 <==
+N_("a string")
+==> 041/041.rb 98 <==
+Log.warning N_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 042/042.rb 15 <==
+N_("a #{true}")
+==> 043/043.rb 24 <==
+N_("a #{true} #{false}")
+==> 044/044.rb 23 <==
+N_ "a #{true} #{false}"
+==> 045/045.rb 35 <==
+N_("a string" + "#{true} #{false}")
+==> 046/046.rb 25 <==
+N_(CONSTANT, "a #{true}")
+==> 047/047.rb 15 <==
+Nn_('a string')
+==> 048/048.rb 14 <==
+Nn_ 'a string'
+==> 049/049.rb 15 <==
+Nn_("a string")
+==> 050/050.rb 99 <==
+Log.warning Nn_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 051/051.rb 16 <==
+Nn_("a #{true}")
+==> 052/052.rb 25 <==
+Nn_("a #{true} #{false}")
+==> 053/053.rb 24 <==
+Nn_ "a #{true} #{false}"
+==> 054/054.rb 36 <==
+Nn_("a string" + "#{true} #{false}")
+==> 055/055.rb 26 <==
+Nn_(CONSTANT, "a #{true}")
+==> 056/056.rb 14 <==
+D_('a string')
+==> 057/057.rb 13 <==
+D_ 'a string'
+==> 058/058.rb 14 <==
+D_("a string")
+==> 059/059.rb 98 <==
+Log.warning D_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 060/060.rb 15 <==
+D_("a #{true}")
+==> 061/061.rb 24 <==
+D_("a #{true} #{false}")
+==> 062/062.rb 23 <==
+D_ "a #{true} #{false}"
+==> 063/063.rb 35 <==
+D_("a string" + "#{true} #{false}")
+==> 064/064.rb 25 <==
+D_(CONSTANT, "a #{true}")
+==> 065/065.rb 15 <==
+Dn_('a string')
+==> 066/066.rb 14 <==
+Dn_ 'a string'
+==> 067/067.rb 15 <==
+Dn_("a string")
+==> 068/068.rb 99 <==
+Log.warning Dn_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 069/069.rb 16 <==
+Dn_("a #{true}")
+==> 070/070.rb 25 <==
+Dn_("a #{true} #{false}")
+==> 071/071.rb 24 <==
+Dn_ "a #{true} #{false}"
+==> 072/072.rb 36 <==
+Dn_("a string" + "#{true} #{false}")
+==> 073/073.rb 26 <==
+Dn_(CONSTANT, "a #{true}")
+==> 074/074.rb 15 <==
+Ds_('a string')
+==> 075/075.rb 14 <==
+Ds_ 'a string'
+==> 076/076.rb 15 <==
+Ds_("a string")
+==> 077/077.rb 99 <==
+Log.warning Ds_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 078/078.rb 16 <==
+Ds_("a #{true}")
+==> 079/079.rb 25 <==
+Ds_("a #{true} #{false}")
+==> 080/080.rb 24 <==
+Ds_ "a #{true} #{false}"
+==> 081/081.rb 36 <==
+Ds_("a string" + "#{true} #{false}")
+==> 082/082.rb 26 <==
+Ds_(CONSTANT, "a #{true}")
+==> 083/083.rb 16 <==
+Dns_('a string')
+==> 084/084.rb 15 <==
+Dns_ 'a string'
+==> 085/085.rb 16 <==
+Dns_("a string")
+==> 086/086.rb 100 <==
+Log.warning Dns_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 087/087.rb 17 <==
+Dns_("a #{true}")
+==> 088/088.rb 26 <==
+Dns_("a #{true} #{false}")
+==> 089/089.rb 25 <==
+Dns_ "a #{true} #{false}"
+==> 090/090.rb 37 <==
+Dns_("a string" + "#{true} #{false}")
+==> 091/091.rb 27 <==
+Dns_(CONSTANT, "a #{true}")
+==> 092/092.rb 14 <==
+d_('a string')
+==> 093/093.rb 13 <==
+d_ 'a string'
+==> 094/094.rb 14 <==
+d_("a string")
+==> 095/095.rb 98 <==
+Log.warning d_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 096/096.rb 15 <==
+d_("a #{true}")
+==> 097/097.rb 24 <==
+d_("a #{true} #{false}")
+==> 098/098.rb 23 <==
+d_ "a #{true} #{false}"
+==> 099/099.rb 35 <==
+d_("a string" + "#{true} #{false}")
+==> 100/100.rb 25 <==
+d_(CONSTANT, "a #{true}")
+==> 101/101.rb 15 <==
+dn_('a string')
+==> 102/102.rb 14 <==
+dn_ 'a string'
+==> 103/103.rb 15 <==
+dn_("a string")
+==> 104/104.rb 99 <==
+Log.warning dn_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 105/105.rb 16 <==
+dn_("a #{true}")
+==> 106/106.rb 25 <==
+dn_("a #{true} #{false}")
+==> 107/107.rb 24 <==
+dn_ "a #{true} #{false}"
+==> 108/108.rb 36 <==
+dn_("a string" + "#{true} #{false}")
+==> 109/109.rb 26 <==
+dn_(CONSTANT, "a #{true}")
+==> 110/110.rb 15 <==
+ds_('a string')
+==> 111/111.rb 14 <==
+ds_ 'a string'
+==> 112/112.rb 15 <==
+ds_("a string")
+==> 113/113.rb 99 <==
+Log.warning ds_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 114/114.rb 16 <==
+ds_("a #{true}")
+==> 115/115.rb 25 <==
+ds_("a #{true} #{false}")
+==> 116/116.rb 24 <==
+ds_ "a #{true} #{false}"
+==> 117/117.rb 36 <==
+ds_("a string" + "#{true} #{false}")
+==> 118/118.rb 26 <==
+ds_(CONSTANT, "a #{true}")
+==> 119/119.rb 16 <==
+dns_('a string')
+==> 120/120.rb 15 <==
+dns_ 'a string'
+==> 121/121.rb 16 <==
+dns_("a string")
+==> 122/122.rb 100 <==
+Log.warning dns_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 123/123.rb 17 <==
+dns_("a #{true}")
+==> 124/124.rb 26 <==
+dns_("a #{true} #{false}")
+==> 125/125.rb 25 <==
+dns_ "a #{true} #{false}"
+==> 126/126.rb 37 <==
+dns_("a string" + "#{true} #{false}")
+==> 127/127.rb 27 <==
+dns_(CONSTANT, "a #{true}")
+==> 128/128.rb 14 <==
+p_('a string')
+==> 129/129.rb 13 <==
+p_ 'a string'
+==> 130/130.rb 14 <==
+p_("a string")
+==> 131/131.rb 98 <==
+Log.warning p_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 132/132.rb 15 <==
+p_("a #{true}")
+==> 133/133.rb 24 <==
+p_("a #{true} #{false}")
+==> 134/134.rb 23 <==
+p_ "a #{true} #{false}"
+==> 135/135.rb 35 <==
+p_("a string" + "#{true} #{false}")
+==> 136/136.rb 25 <==
+p_(CONSTANT, "a #{true}")
+==> 137/137.rb 14 <==
+s_('a string')
+==> 138/138.rb 13 <==
+s_ 'a string'
+==> 139/139.rb 14 <==
+s_("a string")
+==> 140/140.rb 98 <==
+Log.warning s_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 141/141.rb 15 <==
+s_("a #{true}")
+==> 142/142.rb 24 <==
+s_("a #{true} #{false}")
+==> 143/143.rb 23 <==
+s_ "a #{true} #{false}"
+==> 144/144.rb 35 <==
+s_("a string" + "#{true} #{false}")
+==> 145/145.rb 25 <==
+s_(CONSTANT, "a #{true}")

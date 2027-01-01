@@ -1,0 +1,348 @@
+==> .rubocop.yml 132 <==
+---
+plugins:
+- rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 39 <==
+a = "A sentence that is not decorated."
+==> 001/001.rb 42 <==
+thing("A sentence that is not decorated.")
+==> 002/002.rb 9 <==
+'keyword'
+==> 003/003.rb 16 <==
+@regexp = /[ =]/
+==> 004/004.rb 94 <==
+Dir[File.dirname(__FILE__) + "/parser/compiler/catalog_validator/*.rb"].each { |f| require f }
+==> 005/005.rb 37 <==
+stream.puts "#@version\n" if @version
+==> 006/006.rb 138 <==
+
+          f.puts(<<-YAML)
+            ---
+            :tag: yaml
+            :yaml:
+               :something: #{variable}
+          YAML
+==> 007/007.rb 51 <==
+memo["#{class_path}##{method}-#{source_line}"] += 1
+==> 008/008.rb 139 <==
+
+        STRING_MAP = {
+      Encoding::UTF_8 => "\uFFFD",
+      Encoding::UTF_16LE => "\xFD\xFF".force_encoding(Encoding::UTF_16LE),
+    }
+==> 009/009.rb 43 <==
+b = "A sentence line one.
+        line two"
+==> 010/010.rb 44 <==
+b = "line one.
+        A sentence line two."
+==> 011/011.rb 13 <==
+_('a string')
+==> 012/012.rb 12 <==
+_ "a string"
+==> 013/013.rb 17 <==
+a = _('a string')
+==> 014/014.rb 29 <==
+_("a %-5.2.s thing s string")
+==> 015/015.rb 97 <==
+Log.warning _("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 016/016.rb 151 <==
+Log.warning _("could not change to group %{group}: %{detail}") %
+                                            { group: _("group"), detail: _("detail") }
+==> 017/017.rb 46 <==
+a = _("A sentence line one.
+        line two")
+==> 018/018.rb 47 <==
+a = _("line one.
+        A sentence line two.")
+==> 019/019.rb 14 <==
+n_('a string')
+==> 020/020.rb 13 <==
+n_ "a string"
+==> 021/021.rb 18 <==
+a = n_('a string')
+==> 022/022.rb 30 <==
+n_("a %-5.2.s thing s string")
+==> 023/023.rb 98 <==
+Log.warning n_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 024/024.rb 154 <==
+Log.warning n_("could not change to group %{group}: %{detail}") %
+                                            { group: n_("group"), detail: n_("detail") }
+==> 025/025.rb 47 <==
+a = n_("A sentence line one.
+        line two")
+==> 026/026.rb 48 <==
+a = n_("line one.
+        A sentence line two.")
+==> 027/027.rb 15 <==
+np_('a string')
+==> 028/028.rb 14 <==
+np_ "a string"
+==> 029/029.rb 19 <==
+a = np_('a string')
+==> 030/030.rb 31 <==
+np_("a %-5.2.s thing s string")
+==> 031/031.rb 99 <==
+Log.warning np_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 032/032.rb 157 <==
+Log.warning np_("could not change to group %{group}: %{detail}") %
+                                            { group: np_("group"), detail: np_("detail") }
+==> 033/033.rb 48 <==
+a = np_("A sentence line one.
+        line two")
+==> 034/034.rb 49 <==
+a = np_("line one.
+        A sentence line two.")
+==> 035/035.rb 15 <==
+ns_('a string')
+==> 036/036.rb 14 <==
+ns_ "a string"
+==> 037/037.rb 19 <==
+a = ns_('a string')
+==> 038/038.rb 31 <==
+ns_("a %-5.2.s thing s string")
+==> 039/039.rb 99 <==
+Log.warning ns_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 040/040.rb 157 <==
+Log.warning ns_("could not change to group %{group}: %{detail}") %
+                                            { group: ns_("group"), detail: ns_("detail") }
+==> 041/041.rb 48 <==
+a = ns_("A sentence line one.
+        line two")
+==> 042/042.rb 49 <==
+a = ns_("line one.
+        A sentence line two.")
+==> 043/043.rb 14 <==
+N_('a string')
+==> 044/044.rb 13 <==
+N_ "a string"
+==> 045/045.rb 18 <==
+a = N_('a string')
+==> 046/046.rb 30 <==
+N_("a %-5.2.s thing s string")
+==> 047/047.rb 98 <==
+Log.warning N_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 048/048.rb 154 <==
+Log.warning N_("could not change to group %{group}: %{detail}") %
+                                            { group: N_("group"), detail: N_("detail") }
+==> 049/049.rb 47 <==
+a = N_("A sentence line one.
+        line two")
+==> 050/050.rb 48 <==
+a = N_("line one.
+        A sentence line two.")
+==> 051/051.rb 15 <==
+Nn_('a string')
+==> 052/052.rb 14 <==
+Nn_ "a string"
+==> 053/053.rb 19 <==
+a = Nn_('a string')
+==> 054/054.rb 31 <==
+Nn_("a %-5.2.s thing s string")
+==> 055/055.rb 99 <==
+Log.warning Nn_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 056/056.rb 157 <==
+Log.warning Nn_("could not change to group %{group}: %{detail}") %
+                                            { group: Nn_("group"), detail: Nn_("detail") }
+==> 057/057.rb 48 <==
+a = Nn_("A sentence line one.
+        line two")
+==> 058/058.rb 49 <==
+a = Nn_("line one.
+        A sentence line two.")
+==> 059/059.rb 14 <==
+D_('a string')
+==> 060/060.rb 13 <==
+D_ "a string"
+==> 061/061.rb 18 <==
+a = D_('a string')
+==> 062/062.rb 30 <==
+D_("a %-5.2.s thing s string")
+==> 063/063.rb 98 <==
+Log.warning D_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 064/064.rb 154 <==
+Log.warning D_("could not change to group %{group}: %{detail}") %
+                                            { group: D_("group"), detail: D_("detail") }
+==> 065/065.rb 47 <==
+a = D_("A sentence line one.
+        line two")
+==> 066/066.rb 48 <==
+a = D_("line one.
+        A sentence line two.")
+==> 067/067.rb 15 <==
+Dn_('a string')
+==> 068/068.rb 14 <==
+Dn_ "a string"
+==> 069/069.rb 19 <==
+a = Dn_('a string')
+==> 070/070.rb 31 <==
+Dn_("a %-5.2.s thing s string")
+==> 071/071.rb 99 <==
+Log.warning Dn_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 072/072.rb 157 <==
+Log.warning Dn_("could not change to group %{group}: %{detail}") %
+                                            { group: Dn_("group"), detail: Dn_("detail") }
+==> 073/073.rb 48 <==
+a = Dn_("A sentence line one.
+        line two")
+==> 074/074.rb 49 <==
+a = Dn_("line one.
+        A sentence line two.")
+==> 075/075.rb 15 <==
+Ds_('a string')
+==> 076/076.rb 14 <==
+Ds_ "a string"
+==> 077/077.rb 19 <==
+a = Ds_('a string')
+==> 078/078.rb 31 <==
+Ds_("a %-5.2.s thing s string")
+==> 079/079.rb 99 <==
+Log.warning Ds_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 080/080.rb 157 <==
+Log.warning Ds_("could not change to group %{group}: %{detail}") %
+                                            { group: Ds_("group"), detail: Ds_("detail") }
+==> 081/081.rb 48 <==
+a = Ds_("A sentence line one.
+        line two")
+==> 082/082.rb 49 <==
+a = Ds_("line one.
+        A sentence line two.")
+==> 083/083.rb 16 <==
+Dns_('a string')
+==> 084/084.rb 15 <==
+Dns_ "a string"
+==> 085/085.rb 20 <==
+a = Dns_('a string')
+==> 086/086.rb 32 <==
+Dns_("a %-5.2.s thing s string")
+==> 087/087.rb 100 <==
+Log.warning Dns_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 088/088.rb 160 <==
+Log.warning Dns_("could not change to group %{group}: %{detail}") %
+                                            { group: Dns_("group"), detail: Dns_("detail") }
+==> 089/089.rb 49 <==
+a = Dns_("A sentence line one.
+        line two")
+==> 090/090.rb 50 <==
+a = Dns_("line one.
+        A sentence line two.")
+==> 091/091.rb 14 <==
+d_('a string')
+==> 092/092.rb 13 <==
+d_ "a string"
+==> 093/093.rb 18 <==
+a = d_('a string')
+==> 094/094.rb 30 <==
+d_("a %-5.2.s thing s string")
+==> 095/095.rb 98 <==
+Log.warning d_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 096/096.rb 154 <==
+Log.warning d_("could not change to group %{group}: %{detail}") %
+                                            { group: d_("group"), detail: d_("detail") }
+==> 097/097.rb 47 <==
+a = d_("A sentence line one.
+        line two")
+==> 098/098.rb 48 <==
+a = d_("line one.
+        A sentence line two.")
+==> 099/099.rb 15 <==
+dn_('a string')
+==> 100/100.rb 14 <==
+dn_ "a string"
+==> 101/101.rb 19 <==
+a = dn_('a string')
+==> 102/102.rb 31 <==
+dn_("a %-5.2.s thing s string")
+==> 103/103.rb 99 <==
+Log.warning dn_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 104/104.rb 157 <==
+Log.warning dn_("could not change to group %{group}: %{detail}") %
+                                            { group: dn_("group"), detail: dn_("detail") }
+==> 105/105.rb 48 <==
+a = dn_("A sentence line one.
+        line two")
+==> 106/106.rb 49 <==
+a = dn_("line one.
+        A sentence line two.")
+==> 107/107.rb 15 <==
+ds_('a string')
+==> 108/108.rb 14 <==
+ds_ "a string"
+==> 109/109.rb 19 <==
+a = ds_('a string')
+==> 110/110.rb 31 <==
+ds_("a %-5.2.s thing s string")
+==> 111/111.rb 99 <==
+Log.warning ds_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 112/112.rb 157 <==
+Log.warning ds_("could not change to group %{group}: %{detail}") %
+                                            { group: ds_("group"), detail: ds_("detail") }
+==> 113/113.rb 48 <==
+a = ds_("A sentence line one.
+        line two")
+==> 114/114.rb 49 <==
+a = ds_("line one.
+        A sentence line two.")
+==> 115/115.rb 16 <==
+dns_('a string')
+==> 116/116.rb 15 <==
+dns_ "a string"
+==> 117/117.rb 20 <==
+a = dns_('a string')
+==> 118/118.rb 32 <==
+dns_("a %-5.2.s thing s string")
+==> 119/119.rb 100 <==
+Log.warning dns_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 120/120.rb 160 <==
+Log.warning dns_("could not change to group %{group}: %{detail}") %
+                                            { group: dns_("group"), detail: dns_("detail") }
+==> 121/121.rb 49 <==
+a = dns_("A sentence line one.
+        line two")
+==> 122/122.rb 50 <==
+a = dns_("line one.
+        A sentence line two.")
+==> 123/123.rb 14 <==
+p_('a string')
+==> 124/124.rb 13 <==
+p_ "a string"
+==> 125/125.rb 18 <==
+a = p_('a string')
+==> 126/126.rb 30 <==
+p_("a %-5.2.s thing s string")
+==> 127/127.rb 98 <==
+Log.warning p_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 128/128.rb 154 <==
+Log.warning p_("could not change to group %{group}: %{detail}") %
+                                            { group: p_("group"), detail: p_("detail") }
+==> 129/129.rb 47 <==
+a = p_("A sentence line one.
+        line two")
+==> 130/130.rb 48 <==
+a = p_("line one.
+        A sentence line two.")
+==> 131/131.rb 14 <==
+s_('a string')
+==> 132/132.rb 13 <==
+s_ "a string"
+==> 133/133.rb 18 <==
+a = s_('a string')
+==> 134/134.rb 30 <==
+s_("a %-5.2.s thing s string")
+==> 135/135.rb 98 <==
+Log.warning s_("could not change to group %{group}: %{detail}") % { group: group, detail: detail }
+==> 136/136.rb 154 <==
+Log.warning s_("could not change to group %{group}: %{detail}") %
+                                            { group: s_("group"), detail: s_("detail") }
+==> 137/137.rb 47 <==
+a = s_("A sentence line one.
+        line two")
+==> 138/138.rb 48 <==
+a = s_("line one.
+        A sentence line two.")
