@@ -17179,11 +17179,13 @@ L cases it's better to specify what exactly is the expected value.
 S Example
 L   # bad
 L   expect(foo).to be
+L   expect(values).to all be(&:positive?)
 L 
 L   # good
 L   expect(foo).to be_truthy
 L   expect(foo).to be 1.0
 L   expect(foo).to be(true)
+L   expect(values).to all satisfy(&:positive?)
 C RSpec/BeEmpty
 S Details
 L Prefer using `be_empty` when checking for an empty array.
@@ -18535,10 +18537,16 @@ C RSpec/InstanceVariable
 S Details
 L Checks for instance variable usage in specs.
 L 
+L Only code that runs on the example is checked: examples, hooks,
+L `let` and `subject` blocks, and instance methods defined in an example
+L group.
+L Instance variables elsewhere, such as in an anonymous controller
+L defined with `controller do`, belong to another object.
+L 
 L This cop can be configured with the option `AssignmentOnly` which
 L will configure the cop to only register offenses on instance
 L variable usage if the instance variable is also assigned within
-L the spec
+L the spec.
 S Example
 L   # bad
 L   describe MyClass do
@@ -18550,6 +18558,15 @@ L   # good
 L   describe MyClass do
 L     let(:foo) { [] }
 L     it { expect(foo).to be_empty }
+L   end
+L 
+L   # good
+L   describe MyController do
+L     controller do
+L       def index
+L         render json: @resource
+L       end
+L     end
 L   end
 S Example: with AssignmentOnly configuration
 L   # rubocop.yml
@@ -19678,6 +19695,10 @@ L   # good
 C RSpec/RedundantPredicateMatcher
 S Details
 L Checks for redundant predicate matcher.
+L 
+L The cop reports `be_match` but does not autocorrect it. The predicate
+L calls `match?` on the actual value, whereas `match` can succeed on
+L equality without calling `match?`.
 S Example
 L   # bad
 L   expect(foo).to be_exist(bar)
@@ -19828,6 +19849,9 @@ L   end
 C RSpec/RepeatedIncludeExample
 S Details
 L Check for repeated include of shared examples.
+L 
+L Shared examples with the same arguments are also compared when they
+L customize the examples with identical blocks.
 S Example
 L   # bad
 L   describe 'foo' do
@@ -19845,6 +19869,12 @@ L   # bad
 L   context 'foo' do
 L     it_should_behave_like 'a duck'
 L     it_should_behave_like 'a duck'
+L   end
+L 
+L   # bad
+L   describe 'foo' do
+L     it_behaves_like('a duck') { let(:color) { :green } }
+L     it_behaves_like('a duck') { let(:color) { :green } }
 L   end
 L 
 L   # good
@@ -19902,24 +19932,31 @@ L where the returned value is constant. Ignores dynamic returned values
 L are the result would be different
 L 
 L This cop can be configured using the `EnforcedStyle` option
+L 
+L The cop checks both `allow` and `expect`. When configuring a response,
+L prefer `allow` (see `RSpec/StubbedMock`).
+L 
+L `receive_messages` calls are ignored. The hash form of
+L `receive_message_chain`, e.g. `receive_message_chain(:bar, baz: 42)`,
+L is accepted and not reported.
 S Example: `EnforcedStyle: and_return` (default)
 L   # bad
 L   allow(Foo).to receive(:bar) { "baz" }
-L   expect(Foo).to receive(:bar) { "baz" }
+L   allow(Foo).to receive_message_chain(:bar, :baz) { "qux" }
 L 
 L   # good
 L   allow(Foo).to receive(:bar).and_return("baz")
-L   expect(Foo).to receive(:bar).and_return("baz")
+L   allow(Foo).to receive_message_chain(:bar, :baz).and_return("qux")
 L   # also good as the returned value is dynamic
 L   allow(Foo).to receive(:bar) { bar.baz }
 S Example: `EnforcedStyle: block`
 L   # bad
 L   allow(Foo).to receive(:bar).and_return("baz")
-L   expect(Foo).to receive(:bar).and_return("baz")
+L   allow(Foo).to receive_message_chain(:bar, :baz).and_return("qux")
 L 
 L   # good
 L   allow(Foo).to receive(:bar) { "baz" }
-L   expect(Foo).to receive(:bar) { "baz" }
+L   allow(Foo).to receive_message_chain(:bar, :baz) { "qux" }
 L   # also good as the returned value is dynamic
 L   allow(Foo).to receive(:bar).and_return(bar.baz)
 C RSpec/ScatteredLet
@@ -19957,6 +19994,11 @@ L Unify `before` and `after` hooks when possible.
 L However, `around` hooks are allowed to be defined multiple times,
 L as unifying them would typically make the code harder to read.
 L Hooks defined in class methods are also ignored.
+L 
+L Autocorrection does not merge a hook into an earlier one when `let!`,
+L `subject!`, `include_context` or `include_examples` is used between
+L them, because these can define hooks as well and the merge would
+L change the order in which the setup runs.
 S Example
 L   # bad
 L   describe Foo do
@@ -20098,8 +20140,7 @@ L   # good
 L   allow(foo).to receive(:bar).and_return(42)
 L 
 L   # also good
-L   allow(foo).to receive(:bar, :baz)
-L   allow(foo).to receive("bar.baz")
+L   allow(foo).to receive_message_chain(:bar, :baz).and_return(42)
 C RSpec/SkipBlockInsideExample
 S Details
 L Checks for passing a block to `skip` within examples.

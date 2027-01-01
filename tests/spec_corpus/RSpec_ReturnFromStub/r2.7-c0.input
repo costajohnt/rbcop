@@ -100,3 +100,19 @@ def stub_foo
   allow(Foo).to receive(:bar)
 end
 
+==> 016/016_spec.rb 54 <==
+def stub_foo
+  allow(Foo).to receive(:bar) { 42 }
+end
+
+==> 017/017_spec.rb 131 <==
+it do
+  allow(Foo).to receive_message_chain(:bar, :baz) { 42 }
+  allow(Foo).to receive_message_chain('bar.baz').with(1) { 42 }
+end
+
+==> 018/018_spec.rb 72 <==
+it do
+  allow(Foo).to receive_message_chain(:bar, :baz) { baz.qux }
+end
+

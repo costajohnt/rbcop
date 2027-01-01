@@ -1,0 +1,161 @@
+change_by_zero_spec.rb:3:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:4:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:5:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:7:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:7:23: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:7:51: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:8:23: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:8:49: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:9:23: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:9:49: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:10:23: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:12:11: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:13:12: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:15:23: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:15:49: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:16:23: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:18:23: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `a_block_changing.by(0)`.
+change_by_zero_spec.rb:18:61: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `changing.by(0)`.
+change_by_zero_spec.rb:20:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+change_by_zero_spec.rb:20:23: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:20:49: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:20:75: C: RSpec/ChangeByZero: Prefer negated matchers with compound expectations over `change.by(0)`.
+change_by_zero_spec.rb:22:23: C: [Corrected] RSpec/ChangeByZero: Prefer `not_to change` over `to change.by(0)`.
+instance_variable_scopes_spec.rb:2:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:4:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:5:20: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:6:18: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:7:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:8:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:9:9: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:10:9: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:11:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:12:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:13:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:14:8: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+instance_variable_scopes_spec.rb:14:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:15:11: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+instance_variable_scopes_spec.rb:15:19: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:19:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:21:24: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:24:29: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:26:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:27:23: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:28:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:29:25: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:30:27: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:31:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:39:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:42:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:43:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:45:34: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:46:33: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:48:23: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:55:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:67:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+instance_variable_scopes_spec.rb:67:11: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:68:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:74:8: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_scopes_spec.rb:75:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:9:3: C: [Corrected] RSpec/ScatteredSetup: Do not define multiple `before` hooks in the same example group (also defined on line 8).
+instance_variable_spec.rb:10:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+instance_variable_spec.rb:12:12: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+instance_variable_spec.rb:13:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `around` above the examples in the group.
+instance_variable_spec.rb:13:17: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:14:15: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:15:14: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:16:13: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:17:19: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:20:5: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:66:24: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:68:10: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:73:7: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:75:9: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+instance_variable_spec.rb:78:26: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:79:16: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+instance_variable_spec.rb:80:26: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+instance_variable_spec.rb:81:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+instance_variable_spec.rb:89:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+instance_variable_spec.rb:90:33: C: RSpec/InstanceVariable: Avoid instance variables - use let, a method call, or a local variable (if possible).
+metadata_pairs_spec.rb:5:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_pairs_spec.rb:20:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_pairs_spec.rb:20:15: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_pairs_spec.rb:21:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_pairs_spec.rb:23:6: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_pairs_spec.rb:23:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_pairs_spec.rb:23:15: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_pairs_spec.rb:25:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_pairs_spec.rb:25:15: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_pairs_spec.rb:26:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_pairs_spec.rb:26:6: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_pairs_spec.rb:27:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_pairs_spec.rb:27:6: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:1:21: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:2:3: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:2:3: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:5:21: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:6:3: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:6:3: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:9:21: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:10:3: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_spec.rb:13:21: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:14:3: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_spec.rb:21:21: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:26:21: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:26:25: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:27:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:28:6: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:30:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:31:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:32:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:32:15: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+metadata_spec.rb:33:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:33:15: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:34:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:34:15: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:36:6: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:37:6: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:40:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+metadata_spec.rb:40:17: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:41:3: C: [Corrected] RSpec/HooksBeforeExamples: Move `before` above the examples in the group.
+metadata_spec.rb:41:17: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:42:10: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:42:19: F: Lint/Syntax: unexpected 'end'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:43:3: F: Lint/Syntax: unexpected 'end'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:44:11: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:44:16: F: Lint/Syntax: unexpected 'do'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:44:18: F: Lint/Syntax: unexpected token \  (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:44:20: F: Lint/Syntax: unexpected 'do'; expected an argument (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:45:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:45:6: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:46:1: F: Lint/Syntax: unexpected token end (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+metadata_spec.rb:47:17: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:48:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:48:6: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:50:14: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:51:6: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:51:6: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:56:24: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:56:28: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:57:24: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:58:5: C: [Corrected] RSpec/DuplicatedMetadata: Avoid duplicated metadata.
+metadata_spec.rb:58:5: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:59:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+metadata_spec.rb:59:27: C: [Corrected] RSpec/EmptyMetadata: Avoid empty metadata hash.
+return_from_stub_spec.rb:5:53: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
+return_from_stub_spec.rb:10:41: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
+return_from_stub_spec.rb:12:33: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
+return_from_stub_spec.rb:18:23: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+return_from_stub_spec.rb:20:49: C: [Corrected] RSpec/ReturnFromStub: Use block for static values.
+variable_spec.rb:1:1: C: RSpec/MultipleMemoizedHelpers: Example group has too many memoized helpers [14/5]
+variable_spec.rb:3:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:4:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:6:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:7:11: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:10:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:13:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:14:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:15:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:16:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:17:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.
+variable_spec.rb:18:7: C: [Corrected] RSpec/VariableDefinition: Use strings for variable names.

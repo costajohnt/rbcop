@@ -1,4 +1,4 @@
-==> offenses exit=1 2281 <==
+==> offenses exit=1 3039 <==
 000/000_spec.rb:2:21: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 000/000_spec.rb:2:49: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 000/000_spec.rb:3:21: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
@@ -17,8 +17,14 @@
 003/003_spec.rb:5:5: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 003/003_spec.rb:8:9: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 003/003_spec.rb:10:5: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+004/004_spec.rb:2:21: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+004/004_spec.rb:2:47: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+004/004_spec.rb:4:9: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+004/004_spec.rb:5:9: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+005/005_spec.rb:3:9: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+005/005_spec.rb:8:9: C: [Correctable] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 
-==> autocorrect exit=0 2245 <==
+==> autocorrect exit=0 2991 <==
 000/000_spec.rb:2:21: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 000/000_spec.rb:2:49: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 000/000_spec.rb:3:21: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
@@ -37,6 +43,12 @@
 003/003_spec.rb:5:5: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 003/003_spec.rb:8:9: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 003/003_spec.rb:10:5: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+004/004_spec.rb:2:21: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+004/004_spec.rb:2:47: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+004/004_spec.rb:4:9: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+004/004_spec.rb:5:9: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+005/005_spec.rb:3:9: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
+005/005_spec.rb:8:9: C: [Corrected] RSpec/ChangeByZero: Prefer `not_change` with compound expectations over `change.by(0)`.
 
 ==> corrected/000/000_spec.rb 148 <==
 it do
@@ -78,5 +90,24 @@ it do
   expect { foo }
     .to not_change { Foo.bar } |
     not_change { Foo.baz }
+end
+
+==> corrected/004/004_spec.rb 157 <==
+it do
+  expect { foo }.to not_change(Foo, :bar) & not_change(Foo, :baz)
+  expect { foo }
+    .to not_change { Foo.bar } |
+        not_change { Foo.baz }
+end
+
+==> corrected/005/005_spec.rb 165 <==
+it do
+  expect { foo }
+    .to not_change {
+      Foo.bar
+    }
+    .and change { Foo.baz }
+  expect { foo }
+    .to not_change(Foo, :bar).and change(Foo, :baz)
 end
 

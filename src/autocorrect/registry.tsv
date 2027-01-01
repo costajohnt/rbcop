@@ -902,7 +902,7 @@ RSpec/ExpectInLet	0
 RSpec/ExpectOutput	0
 RSpec/Focus	1
 RSpec/HookArgument	1
-RSpec/HooksBeforeExamples	1
+RSpec/HooksBeforeExamples	1	RSpec/ScatteredSetup
 RSpec/IdenticalEqualityAssertion	0
 RSpec/ImplicitBlockExpectation	0
 RSpec/ImplicitExpect	1

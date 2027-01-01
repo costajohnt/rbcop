@@ -50,7 +50,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
     },
     NativePlugin {
         gem: "rubocop-rspec",
-        version: "3.11.0",
+        version: "3.12.0",
         plugin_class: "RuboCop::RSpec::Plugin",
         departments: &["RSpec"],
         default_yml: include_str!("../../config/plugins/rubocop-rspec.yml"),

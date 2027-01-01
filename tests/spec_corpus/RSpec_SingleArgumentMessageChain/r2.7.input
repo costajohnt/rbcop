@@ -49,34 +49,46 @@ before do
   allow(foo).to receive_message_chain([:one, :two]) { :many }
 end
 
-==> 008/008_spec.rb 167 <==
+==> 008/008_spec.rb 165 <==
 before do
   allow(foo).to receive_message_chain(bar: 42)
   allow(foo).to receive_message_chain("bar" => 42)
-  allow(foo).to receive_message_chain(:"#{foo}" => 42)
+  allow(foo).to receive_message_chain('bar-baz': 42)
 end
 
-==> 009/009_spec.rb 70 <==
+==> 009/009_spec.rb 61 <==
+before do
+  allow(foo).to(receive_message_chain bar: 42)
+end
+
+==> 010/010_spec.rb 173 <==
+before do
+  allow(foo).to receive_message_chain('bar.baz' => 42)
+  allow(foo).to receive_message_chain('bar.baz': 42)
+  allow(foo).to receive_message_chain(chain => 42)
+end
+
+==> 011/011_spec.rb 70 <==
 before do
   allow(foo).to receive_message_chain(bar: 42, baz: 42)
 end
 
-==> 010/010_spec.rb 46 <==
+==> 012/012_spec.rb 46 <==
 before do
   foo.stub_chain(:one) { :two }
 end
 
-==> 011/011_spec.rb 54 <==
+==> 013/013_spec.rb 54 <==
 before do
   foo.stub_chain(:one, :two) { :three }
 end
 
-==> 012/012_spec.rb 47 <==
+==> 014/014_spec.rb 47 <==
 before do
   foo.stub_chain("one") { :two }
 end
 
-==> 013/013_spec.rb 53 <==
+==> 015/015_spec.rb 53 <==
 before do
   foo.stub_chain("one.two") { :three }
 end

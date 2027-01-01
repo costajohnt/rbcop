@@ -9,7 +9,7 @@ running the pinned plugin version below.
 | rubocop-performance | 1.27.0 | Performance | all 52 | #283 |
 | rubocop-rails | 2.38.0 | Rails | all 138 | #284 |
 | rubocop-minitest | 0.42.1 | Minitest | all 56 | #286, #987 |
-| rubocop-rspec | 3.11.0 | RSpec | all 116 | #285 |
+| rubocop-rspec | 3.12.0 | RSpec | all 116 | #285, #996 |
 | rubocop-rspec_rails | 2.34.0 | RSpecRails | all 11 | #285 |
 | rubocop-factory_bot | 2.28.0 | FactoryBot | all 11 | #285 |
 | rubocop-capybara | 3.1.0 | Capybara, Capybara/RSpec | all 25 | #285, #673 |
@@ -24,7 +24,7 @@ Each version is the newest release that supports RuboCop 1.93.0 (rubocop-perform
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
 `rubocop >= 1.89.0, < 2.0`, released 2026-09-20;
 rubocop-minitest 0.42.1 requires `rubocop >= 1.89.0, < 2.0`, released 2026-12-30;
-rubocop-rspec 3.11.0 requires `rubocop ~> 1.92`, released 2026-11-27; rubocop-rspec_rails 2.34.0 requires
+rubocop-rspec 3.12.0 requires `rubocop ~> 1.92`, released 2026-12-31; rubocop-rspec_rails 2.34.0 requires
 `rubocop ~> 1.89` and `rubocop-rspec ~> 3.5`, released 2026-12-22; rubocop-factory_bot 2.28.0
 requires `rubocop ~> 1.72, >= 1.72.1`; rubocop-capybara 3.1.0 requires `rubocop ~> 1.89`, released
 2026-10-16; rubocop-thread_safety 0.8.0 requires `rubocop ~> 1.89`, released 2026-09-14;

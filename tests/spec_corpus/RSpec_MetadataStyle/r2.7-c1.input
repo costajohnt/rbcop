@@ -46,19 +46,32 @@ end
 describe('Something', :a) do
 end
 
-==> 009/009_spec.rb 38 <==
+==> 009/009_spec.rb 45 <==
+describe(
+  'Something',
+  :a,
+  :b
+) do
+end
+
+==> 010/010_spec.rb 51 <==
+describe 'Something', # comment
+         :a do
+end
+
+==> 011/011_spec.rb 38 <==
 describe 'Something', :a, b: 1 do
 end
 
-==> 010/010_spec.rb 42 <==
+==> 012/012_spec.rb 42 <==
 describe 'Something', :a, { b: 1 } do
 end
 
-==> 011/011_spec.rb 36 <==
+==> 013/013_spec.rb 36 <==
 describe 'Something', :a, {} do
 end
 
-==> 012/012_spec.rb 35 <==
+==> 014/014_spec.rb 35 <==
 describe 'Something', :a, b do
 end
 

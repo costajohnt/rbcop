@@ -38,12 +38,9 @@ impl Cop for SubjectDeclaration {
         let sel = call.message_loc().unwrap();
         let (ss, se) = (sel.start_offset(), sel.end_offset());
         let new_name = name.replacen("let", "subject", 1);
-        // first_argument_range: the parentheses with one argument (RuboCop raises without them)
+        // first_argument_range: with one argument, from the selector's end to the send's end
         let remove = if args.len() == 1 {
-            match (call.opening_loc(), call.closing_loc()) {
-                (Some(o), Some(c)) => (o.start_offset(), c.end_offset()),
-                _ => return,
-            }
+            (se, send_range(&call).1)
         } else {
             (first.location().start_offset(), args[1].location().start_offset())
         };

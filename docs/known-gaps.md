@@ -293,7 +293,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   RSpec/ExcessiveDocstringSpacing, and RSpec/ExampleWording on a `'a' \ 'b'` concatenation: the
   docstring text written back between its delimiters has no backslash, none of the delimiter's
   characters and (when it interpolates) no `#{`/`#@`/`#$`; a concatenation is made of plain quoted
-  literals with one quote; no heredoc is opened on its lines.
+  literals with one quote; no heredoc is opened on its lines. (Since rubocop-rspec 3.12.0
+  RSpec/ExcessiveDocstringSpacing itself corrects only a docstring whose source is its value, so
+  escapes, percent literals and concatenations are reported without `[Correctable]` in both.)
   RSpec/ExampleWording on one literal: the rewritten literal still parses as one string with the
   same delimiters and the same interpolated code (rubocop-rspec 3.11.0 edits the literal's source),
   and where a heredoc is opened on its lines neither it nor the original has a line break (the
@@ -304,8 +306,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   RSpec/MatchWithSimpleRegex and RSpec/SharedExamples: the literal they write (escaped since
   rubocop-rspec 3.11.0) parses as one string and is not a heredoc's, and where a heredoc is opened on
   its lines neither it nor the code it replaces has a line break.
-  RSpec/SingleArgumentMessageChain: the symbol key is a plain name.
-  RSpec/VerifiedDoubleReference (constant style): the string is a constant name.
   FactoryBot/AssociationStyle (implicit style): the association name, keys and factory names are
   plain names.
   FactoryBot/CreateList (block form): the factory name is a plain name.
@@ -324,7 +324,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   `$XDG_CACHE_HOME/<uid>`, then `~/.cache`), symlink refusal, `MaxFilesInCache` pruning and its
   warnings, with these differences:
   - Entries live in `<root>/rbcop_cache`, in rbcop's own format, so the two tools never read or
-    prune each other's entries.
+    prune each other's entries. With the RuboCop fallback a file has two entries, one for its
+    offenses; `MaxFilesInCache` counts them as one.
   - The key also covers what RuboCop's leaves out: the target Ruby version (from `.ruby-version`,
     `Gemfile.lock`, ...), the locked gem versions, the plugins loaded and the cop registry a file
     sees. Where RuboCop serves a stale result after such a change, rbcop inspects the file again.
@@ -608,6 +609,18 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   is then a fresh directory of its own, removed after the run, so it never reports cached
   offenses. Side effects inside a fallback cop's `relevant_file?` may run twice per inspected file (rbcop's file
   selection asks it too); output and exit status are unaffected.
+- With `-a`/`-A` the RuboCop fallback corrects first, in as many rounds as it needs, and rbcop then
+  corrects the result; RuboCop runs all the cops in every round. Each fallback offense is located in
+  the source of the round that found it, as RuboCop does (#1007), so positions match when only
+  fallback cops correct a file. When rbcop's own cops correct the same file too, two kinds of
+  position (line, column, the JSON formatter's `begin_pos`/`end_pos`, the source line quoted) can
+  differ, by what the other side's corrections moved or changed:
+  - a fallback offense that is left is located in the source before rbcop's corrections, RuboCop's
+    in the source after all of them: `$a` in `p(:a => $a)`, which Style/HashSyntax corrects to
+    `p(a: $a)`, is at 1:9, for RuboCop at 1:6;
+  - an offense rbcop corrects is located in the source after the fallback's corrections, RuboCop's
+    in that of the round that corrected it, often the first: with a fallback cop correcting `foo` to
+    `barbar`, Style/StringLiterals finds the string of `foo "a"` at 1:8, RuboCop at 1:5.
 - Cops rbcop cannot run (a non-native plugin's, custom cops): Lint/RedundantCopDisableDirective
   never reports a directive naming one, nor a `disable all` while any is loaded, unless the config
   disables it (#813), nor a directive naming a department with an enabled one (#905), since their

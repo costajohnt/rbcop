@@ -220,42 +220,48 @@ end
 it 'does  something      cool!' do
 end
 
-==> 052/052_spec.rb 59 <==
+==> 052/052_spec.rb 15 <==
+it 'it\'s  ok'
+
+==> 053/053_spec.rb 16 <==
+it %q(foo  bar)
+
+==> 054/054_spec.rb 59 <==
 it 'should do something ' \
     'and correctly fix' do
 end
 
-==> 053/053_spec.rb 56 <==
+==> 055/055_spec.rb 56 <==
 it 'does something   ' \
     'and correctly fix' do
 end
 
-==> 054/054_spec.rb 53 <==
+==> 056/056_spec.rb 53 <==
 it "  does something " \
     "with #{object}" do
 end
 
-==> 055/055_spec.rb 33 <==
+==> 057/057_spec.rb 33 <==
 xcontext "when testing  " do
 end
 
-==> 056/056_spec.rb 29 <==
+==> 058/058_spec.rb 29 <==
 feature "  #{:stuff}" do
 end
 
-==> 057/057_spec.rb 35 <==
+==> 059/059_spec.rb 35 <==
 its("  length  ") { should eq(1) }
 
-==> 058/058_spec.rb 60 <==
+==> 060/060_spec.rb 60 <==
 skip '  this   please   ' \
     '  and thank you  !' do
 end
 
-==> 059/059_spec.rb 53 <==
+==> 061/061_spec.rb 53 <==
 skip '  this   please   ' \
     '  and thank you  !'
 
-==> 060/060_spec.rb 208 <==
+==> 062/062_spec.rb 208 <==
 context "some context" do
   [].each do |i|
     it "does something, lala1: #{i[:a].first} - #{i[:a].last},
@@ -267,7 +273,7 @@ context "some context" do
   end
 end
 
-==> 061/061_spec.rb 254 <==
+==> 063/063_spec.rb 254 <==
 it <<~DESC do
   does not remove
     another comments reports,
@@ -280,14 +286,18 @@ it <<~DESC do
 DESC
 end
 
-==> 062/062_spec.rb 74 <==
+==> 064/064_spec.rb 74 <==
 describe "  ##{object} " \
     "(is cool)" \
       ' ' \
       " " do
 end
 
-==> 063/063_spec.rb 125 <==
+==> 065/065_spec.rb 29 <==
+it "says \"hi\"  now" do
+end
+
+==> 066/066_spec.rb 125 <==
 it 'does something' do
   Foo.describe('  does something')
   Bar.context('  does something')

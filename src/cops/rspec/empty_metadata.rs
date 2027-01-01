@@ -23,7 +23,7 @@ impl Cop for EmptyMetadata {
                 continue;
             }
             let (hs, he) = helpers::rspec::node_range(hash);
-            let (s, e) = helpers::rails::left_space_and_comma(cx.src.text, hs, he);
+            let (s, e) = helpers::rspec::with_preceding_comma(cx.src.text, hs, he);
             cx.add_fix(hs, he, "Avoid empty metadata hash.", |c| c.remove(s, e));
         }
     }
