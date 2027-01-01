@@ -72,6 +72,41 @@ fn stdin_and_diff_keep_the_source_too() {
     fs::remove_dir_all(&dir).unwrap();
 }
 
+/// #1005: a notice put above the magic comment ends the source's encoding, and RuboCop leaves a file
+/// it then finds an `Invalid byte sequence in utf-8.` in. The file stays as it was, and what the
+/// second source has in place of a byte (U+F7E3) never reaches it. Without such a byte the notice is
+/// saved, as RuboCop saves it.
+#[test]
+fn corrections_that_end_a_binary_encoding_are_not_saved() {
+    let dir = project("encoding");
+    let config = "AllCops:\n  DisabledByDefault: true\n  SuggestExtensions: false\nStyle/Copyright:\n  Enabled: \
+                  true\n  Notice: '^# Copyright'\n  AutocorrectNotice: '# Copyright'\n";
+    fs::write(dir.join(".rubocop.yml"), config).unwrap();
+    let source = b"# encoding: ascii-8bit\nputs '\xE3'\n";
+    for keep in [false, true] {
+        fs::write(dir.join("a.rb"), source).unwrap();
+        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        if !keep {
+            cmd.env_remove("RBCOP_TEST_KEEP_BROKEN");
+        }
+        let out = cmd.current_dir(&dir).args(["--cache", "false", "-a", "--format", "emacs"]).output().unwrap();
+        let (stdout, stderr) = (String::from_utf8(out.stdout).unwrap(), String::from_utf8(out.stderr).unwrap());
+        assert_eq!(fs::read(dir.join("a.rb")).unwrap(), source);
+        assert!(stdout.contains("1:1: C: [Correctable] Style/Copyright"), "{stdout}");
+        assert!(
+            stderr.contains("was not saved: it would change the source's encoding (caused by Style/Copyright)"),
+            "{stderr}"
+        );
+    }
+    let config = rbcop::Config::from_yaml(config, &dir.join(".rubocop.yml")).unwrap();
+    let fixed = rbcop::autocorrect(source, &dir.join("a.rb"), &config, rbcop::Mode::Safe);
+    assert_eq!(fixed.bytes(), None);
+    assert!(fixed.report.errors[0].contains("was not saved"), "{:?}", fixed.report.errors);
+    let fixed = rbcop::autocorrect(b"# encoding: ascii-8bit\nputs 1\n", &dir.join("a.rb"), &config, rbcop::Mode::Safe);
+    assert_eq!(fixed.bytes().unwrap(), b"# Copyright\n# encoding: ascii-8bit\nputs 1\n");
+    fs::remove_dir_all(&dir).unwrap();
+}
+
 /// RuboCop breaks the line inside the parentheses: again in every pass for the first, into a syntax
 /// error for the second (docs/known-gaps.md).
 #[test]

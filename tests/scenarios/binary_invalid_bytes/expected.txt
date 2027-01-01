@@ -1,0 +1,16 @@
+Gemfile:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+around.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+around.rb:2:8: C: [Correctable] Layout/SpaceAfterComma: Space missing after comma.
+around.rb:3:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+around.rb:4:8: C: [Correctable] Layout/SpaceAfterComma: Space missing after comma.
+comment.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+comment.rb:2:7: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
+issue.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+issue.rb:2:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+latin1.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+latin1.rb:2:13: C: [Correctable] Layout/SpaceAfterComma: Space missing after comma.
+mixed.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+mixed.rb:2:19: C: [Correctable] Layout/SpaceAfterComma: Space missing after comma.
+none.rb:1:1: F: Lint/Syntax: Invalid byte sequence in utf-8.
+several.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+several.rb:2:16: C: [Correctable] Layout/SpaceAfterComma: Space missing after comma.
