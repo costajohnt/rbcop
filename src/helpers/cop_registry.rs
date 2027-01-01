@@ -17,8 +17,9 @@ pub struct NativePlugin {
     pub plugin_class: &'static str,
     /// The departments its cops live in.
     pub departments: &'static [&'static str],
-    /// The cops it adds to a department of RuboCop or of a built-in plugin (`Lint/Mine`), which does
-    /// not say whose they are. None for a built-in plugin.
+    /// The cops it adds to a department of RuboCop or of another plugin (`Lint/Mine`), which does
+    /// not say whose they are. A built-in plugin lists here the cops its gem puts in such a
+    /// department.
     pub added: &'static [&'static str],
     /// The gem's config/default.yml at the version in docs/plugins.md.
     pub default_yml: &'static str,
@@ -141,10 +142,10 @@ pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
     crate::plugin::plugins().find(|p| p.gem == gem)
 }
 
-/// The native plugin a cop belongs to, if any: a registered one that adds it to a department of
-/// others, else the one whose department it is in.
+/// The native plugin a cop belongs to, if any: one that adds it to a department of others, else
+/// the one whose department it is in.
 pub fn plugin_of(cop: &str) -> Option<&'static NativePlugin> {
-    if let Some(p) = crate::plugin::registered().iter().find(|p| p.added.contains(&cop)) {
+    if let Some(p) = crate::plugin::plugins().find(|p| p.added.contains(&cop)) {
         return Some(p);
     }
     let dept = department_of(cop);
@@ -155,6 +156,9 @@ pub fn plugin_of(cop: &str) -> Option<&'static NativePlugin> {
 /// plugin's, or no cop).
 pub(crate) fn built_in_owner(cop: &str) -> Option<&'static str> {
     crate::autocorrect::registry_position(cop)?;
+    if let Some(p) = NATIVE_PLUGINS.iter().find(|p| p.added.contains(&cop)) {
+        return Some(p.gem);
+    }
     let dept = department_of(cop);
     Some(NATIVE_PLUGINS.iter().find(|p| p.departments.contains(&dept)).map_or("RuboCop", |p| p.gem))
 }
