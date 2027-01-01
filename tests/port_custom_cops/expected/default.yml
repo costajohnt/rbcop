@@ -1,0 +1,12 @@
+# The defaults of the cops in rubocop_plugin.rb, for rbcop and for RuboCop. `Include`, `Exclude`,
+# `Severity` and `Enabled: false` stay in the project's own config.
+Acme/NoSleep:
+  Enabled: true
+  Replacement: travel
+
+Acme/CommentLength:
+  Enabled: true
+  Max: 3
+
+Acme/NotPorted:
+  Enabled: true

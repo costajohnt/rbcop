@@ -125,6 +125,10 @@ a message matches the rest of it.
 
 ## Moving from Ruby, a cop at a time
 
+[porting-custom-cops.md](porting-custom-cops.md) is the procedure for cops a project `require:`s from
+its own Ruby files: a script writes the crate, another compares each port with RuboCop, and a brief
+hands the job to a coding agent. What follows is what it rests on, and what a gem needs.
+
 - While the gem `rubocop-acme` still has cops you have not ported, keep their entries in
   `default_yml`. RuboCop runs a cop that has an entry but no Rust, and rbcop runs the ported ones.
   This needs a real gem, in the Gemfile with `path:` if it lives in the project. Its Ruby copy of a
