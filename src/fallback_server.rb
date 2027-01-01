@@ -79,6 +79,7 @@ module RbcopServer
   def self.inspect_buffer(request, config_store)
     request[:lsp] ? RuboCop::LSP.enable : RuboCop::LSP.disable
     ENV['RBCOP_FALLBACK_SYNTAX'] = request[:every_cop] ? '1' : nil
+    ENV['RBCOP_FALLBACK_EXCEPT'] = request[:excluded].join(',')
     WRITTEN.replace(request[:written])
     Buffer::INDEX.clear if request[:reset_index]
     [RbcopFiles::UNCACHED, RbcopFiles::ERRORED].each(&:clear)

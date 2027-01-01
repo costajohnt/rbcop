@@ -1,0 +1,5 @@
+<project>/calls.rb:3:1: W: Lint/NoPp: Do not use `pp`.
+<project>/calls.rb:4:15: W: [Correctable] Lint/Void: Variable `x` used in void context.
+<project>/calls.rb:5:9: C: Rails/NoTouch: Do not use `touch`.
+--- stderr
+--- exit 1

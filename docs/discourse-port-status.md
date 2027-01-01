@@ -49,7 +49,9 @@ in `scripts/check-plugins.sh` and the ci.yml `GEMS` pins (the gem and rubocop-di
 - A controller whose parent class is looked up as its own file (`Admin::UsersController <
   UsersController` in `admin/users_controller.rb`, with no `requires_plugin`) sends
   Discourse/Plugins/CallRequiresPlugin into endless recursion: RuboCop's whole run ends with
-  SystemStackError. rbcop reports a cop error for that file and goes on.
+  SystemStackError. rbcop reports a cop error for that file and goes on. mastodon's
+  `app/controllers/admin/disputes/strikes_controller.rb` is one: `config/oracle-aborts.tsv` lists it,
+  and `scripts/oracle.sh` records mastodon with that cop excluded on that file (docs/known-gaps.md).
 - Discourse/FabricatorShorthand writes the symbols it found unquoted. For a name that is not a plain
   identifier (`fab!(:"a b") { Fabricate(:c) }`) that turns the symbol's text into code, so rbcop
   reports the offense and withholds the correction (docs/known-gaps.md, "Deliberate differences").

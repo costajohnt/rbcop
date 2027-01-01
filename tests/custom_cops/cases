@@ -1,0 +1,53 @@
+# A plugin's cops in departments that exist already: a name, then the arguments, run in project/.
+# scripts/custom-cops.sh records RuboCop with acme.rb, tests/custom_cops.rs replays them.
+run -c config/acme.yml -f emacs
+run_rails_first -c config/rails_first.yml -f emacs
+run_rails_last -c config/rails_last.yml -f emacs
+department_off -c config/department_off.yml -f emacs
+department_off_cop_on -c config/department_off_cop_on.yml -f emacs
+department_exclude -c config/department_exclude.yml -f emacs
+department_exclude_both -c config/department_exclude_both.yml -f emacs
+department_include -c config/department_include.yml -f emacs
+department_severity -c config/department_severity.yml -f emacs
+rails_department_off -c config/rails_department_off.yml -f emacs
+rails_department_exclude -c config/rails_department_exclude.yml -f emacs
+disabled_by_default -c config/disabled_by_default.yml -f emacs
+disabled_by_default_department -c config/disabled_by_default_department.yml -f emacs
+disabled_by_default_cop -c config/disabled_by_default_cop.yml -f emacs
+enabled_by_default -c config/enabled_by_default.yml -f emacs
+enable_all_cops -c config/acme.yml --enable-all-cops -f emacs calls.rb
+disable_all_cops -c config/acme.yml --disable-all-cops -f emacs
+pending -c config/pending.yml -f emacs calls.rb
+pending_enabled -c config/pending.yml --enable-pending-cops -f emacs calls.rb
+pending_department -c config/pending_department.yml -f emacs calls.rb
+only_department -c config/rails_first.yml --only Lint -f emacs
+only_department_rails -c config/rails_first.yml --only Rails -f emacs
+only_department_rails_unloaded -c config/acme.yml --only Rails -f emacs
+only_cop -c config/acme.yml --only Lint/NoPp -f emacs
+only_cop_disabled -c config/acme.yml --only Style/NoTap -f emacs
+only_cop_no_department -c config/acme.yml --only NoPp -f emacs
+only_cop_wrong_department -c config/acme.yml --only Style/NoPp -f emacs
+except_department -c config/acme.yml --except Lint -f emacs
+except_cop -c config/acme.yml --except Lint/NoPp -f emacs
+lint -c config/acme.yml --lint -f emacs
+unknown_cop -c config/unknown_cop.yml -f emacs
+unknown_parameter -c config/unknown_parameter.yml -f emacs
+wrong_department -c config/wrong_department.yml -f emacs
+no_department -c config/no_department.yml -f emacs
+extracted -c config/extracted.yml -f emacs
+without_plugin -c config/no_plugin.yml -f emacs
+without_plugin_named -c config/without_plugin_named.yml -f emacs
+nested --disable-pending-cops -f emacs nested/a.rb nested/sub/b.rb nested/z.rb
+nested_junit --disable-pending-cops --only Lint -f junit nested/a.rb nested/sub/b.rb nested/z.rb
+nested_only --disable-pending-cops --only Lint/NoPp -f emacs nested/a.rb nested/sub/b.rb nested/z.rb
+without_plugin_only -c config/no_plugin.yml --only Lint/NoPp -f emacs
+show_cops -c config/rails_first.yml --show-cops
+show_cops_patterns -c config/department_off.yml --show-cops Lint/No*,Rails/*,Acme/*,Style/NoTap
+list_enabled -c config/few.yml --list-enabled-cops-for calls.rb
+docs_url -c config/rails_first.yml --show-docs-url Lint/NoPp,Rails/NoTouch,Style/NoTap,Lint/Void
+junit -c config/few.yml -f junit
+junit_only_department -c config/few.yml --only Rails,Style/NoTap -f junit
+offenses -c config/few.yml -f offenses
+worst -c config/few.yml -f worst
+simple -c config/few.yml -f simple
+github -c config/few.yml -f github

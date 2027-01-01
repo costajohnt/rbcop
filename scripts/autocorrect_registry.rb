@@ -17,6 +17,8 @@ require 'rubocop-sorbet'
 require 'rubocop-packaging'
 require 'rubocop-rake'
 require 'rubocop-graphql'
+require 'standard-custom'
+require 'rubocop-shopify'
 require 'rubocop-discourse'
 require 'rubocop-i18n'
 

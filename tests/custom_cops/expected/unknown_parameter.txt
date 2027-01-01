@@ -1,0 +1,25 @@
+<project>/calls.rb:3:1: W: Lint/NoPp: Do not use `pp`.
+<project>/calls.rb:4:15: W: [Correctable] Lint/Void: Variable `x` used in void context.
+<project>/calls.rb:5:9: C: Rails/NoTouch: Do not use `touch`.
+<project>/directives.rb:5:24: C: [Correctable] Migration/DepartmentName: Department name is missing.
+<project>/directives.rb:7:1: W: Lint/NoPp: Do not use `pp`.
+<project>/directives.rb:7:6: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/NoPp` (did you mean `Lint/NoPp`?).
+<project>/directives.rb:8:8: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp`.
+<project>/directives.rb:9:8: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint` department.
+<project>/directives.rb:10:8: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/NoTap`.
+<project>/directives.rb:11:8: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp`, `Lint/Void`.
+<project>/directives.rb:14:9: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Rails/NoTouch`.
+<project>/directives.rb:18:1: W: Lint/NoPp: Do not use `pp`.
+<project>/directives.rb:26:6: C: Style/NoTap: Do not use `tap`.
+<project>/directives.rb:26:16: W: [Correctable] Lint/Void: Variable `x` used in void context.
+<project>/directives.rb:27:1: W: Lint/CopDirectiveSyntax: Unknown cop name `Lint/NoPpp` (did you mean `Lint/NoPp`?).
+<project>/directives.rb:27:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPpp` (did you mean `Lint/NoPp`?).
+<project>/directives.rb:28:1: W: Lint/NoPp: Do not use `pp`.
+--- stderr
+Warning: Lint/NoPp does not support Max parameter.
+
+Supported parameters are:
+
+  - Enabled
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

@@ -262,6 +262,7 @@ Lint/NestedMethodDefinition
 Lint/NestedPercentLiteral
 Lint/NextWithoutAccumulator
 Lint/NoReturnInBeginEndBlocks
+Lint/NoReturnInMemoization
 Lint/NonAtomicFileOperation
 Lint/NonDeterministicRequireOrder
 Lint/NonLocalExitFromIterator
@@ -527,6 +528,7 @@ Sorbet/TypeAliasName
 Sorbet/ValidGemVersionAnnotations
 Sorbet/ValidSigil
 Sorbet/VoidCheckedTests
+Standard/BlockSingleLineBraces
 Style/AccessModifierDeclarations
 Style/AccessorGrouping
 Style/Alias
@@ -695,6 +697,7 @@ Style/PerlBackrefs
 Style/PredicateWithKind
 Style/PreferredHashMethods
 Style/Proc
+Style/ProcCaseWhen
 Style/QuotedSymbols
 Style/RaiseArgs
 Style/RandomWithOffset

@@ -1,0 +1,23 @@
+documentation_04.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C04`.
+documentation_06.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C06`.
+documentation_07.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C07`.
+documentation_08.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C08`.
+documentation_09.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C09`.
+documentation_10.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C10`.
+documentation_12.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C12`.
+documentation_13.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C13`.
+documentation_14.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C14`.
+documentation_21.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C21`.
+documentation_25.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C25`.
+documentation_26.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C26`.
+documentation_27.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C27`.
+documentation_28.rb:1:1: C: Style/Documentation: Missing top-level documentation comment for `class C28`.
+time_new.rb:1:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.
+time_new.rb:2:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.
+time_new.rb:3:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.
+time_new.rb:4:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.
+time_new.rb:5:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.
+time_new.rb:6:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.
+time_new.rb:8:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.
+time_new.rb:12:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.
+time_new.rb:13:1: C: [Corrected] Style/TimeNow: Prefer `Time.now` over `Time.new` to retrieve the current time.

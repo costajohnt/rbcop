@@ -1,0 +1,7 @@
+<project>/calls.rb:3:1: W: Lint/NoPp: Do not use `pp`.
+<project>/directives.rb:7:1: W: Lint/NoPp: Do not use `pp`.
+<project>/directives.rb:18:1: W: Lint/NoPp: Do not use `pp`.
+<project>/directives.rb:28:1: W: Lint/NoPp: Do not use `pp`.
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

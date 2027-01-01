@@ -42,6 +42,14 @@ for c in $corpora; do
     | sed "s|^$corpus_root/$c/||" | head -n "${LIMIT:-1000000}" > "$dir/files.all"
   # Files on which RuboCop itself crashes under -A (scripts/autocorrect-skip.txt).
   sed -n "s|^$c/||p" "$root/scripts/autocorrect-skip.txt" > "$dir/skip"
+  # And those where a cop that runs here ends RuboCop's run, with or without -A (config/oracle-aborts.tsv).
+  rubocop_aborts "$c" > "$dir/aborts"
+  while IFS='	' read -r cop f; do
+    case ",$cops," in
+      *",$cop,"*) echo "$f" ;;
+      *) if [ -z "$only" ] && rubocop_loads "$cop" $cfg_args; then echo "$f"; fi ;;
+    esac
+  done < "$dir/aborts" >> "$dir/skip"
   grep -vxF -f "$dir/skip" "$dir/files.all" > "$dir/files" || true
   # Keep the corpus's target Ruby (TargetRuby reads these at its root; a root gemspec's
   # required_ruby_version takes precedence over .ruby-version, so it must come along too).
@@ -72,6 +80,13 @@ for c in $corpora; do
   # failing alike would otherwise compare as a match.
   if [ "$rc" -ge 2 ] || [ "$rb" -ge 2 ]; then
     echo "check-autocorrect: $c: rubocop exited $rc, rbcop $rb (see $dir/{rubocop,rbcop}.err)" >&2
+    status=1
+    continue
+  fi
+  # An exception RuboCop does not rescue is status 1 too, with the files after it left alone.
+  exception=$(rubocop_exception "$dir/rubocop.err")
+  if [ -n "$exception" ]; then
+    echo "check-autocorrect: $c: RuboCop's run ended early (see $dir/rubocop.err): $exception" >&2
     status=1
     continue
   fi

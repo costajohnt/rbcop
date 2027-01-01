@@ -1,0 +1,19 @@
+inherit_from: rails_first.yml
+
+AllCops:
+  DisabledByDefault: true
+Lint/NoPp:
+  Enabled: true
+Rails/NoTouch:
+  Enabled: true
+Style/NoTap:
+  Enabled: true
+Acme:
+  Enabled: true
+Rails/Date:
+  Enabled: true
+
+Lint/Void:
+  Enabled: true
+Lint/RedundantCopDisableDirective:
+  Enabled: true

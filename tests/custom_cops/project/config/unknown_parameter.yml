@@ -1,0 +1,6 @@
+inherit_from: acme.yml
+
+Lint/NoPp:
+  Max: 3
+Lint:
+  Max: 3

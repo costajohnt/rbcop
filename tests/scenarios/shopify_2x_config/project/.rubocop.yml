@@ -1,0 +1,7 @@
+# What a project locked to rubocop-shopify 2.x has: the gem's rubocop.yml (ERB, which requires a
+# file of the gem's lib) and nothing else from it. 2.x has no cops and is no plugin. The file is
+# named by path and not with `inherit_gem`, because the recording RuboCop has 3.1.0 installed.
+inherit_from: ../gems/gems/rubocop-shopify-2.18.0/rubocop.yml
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false

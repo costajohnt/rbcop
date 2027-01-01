@@ -540,7 +540,8 @@ their reason (known gap or issue number) in `tests/spec_corpus/skip.txt`.
 The other recorded expectations come from one recorder each (its header gives the arguments):
 `scripts/scenarios.sh` (`tests/scenarios`), `scripts/formatters.sh` (`tests/formatters`),
 `scripts/show-cops.sh` (`tests/show_cops`), `scripts/lsp.sh` (`tests/lsp`), `scripts/mcp.sh`
-(`tests/mcp`), `tests/autocorrect/record.sh` and `tests/auto_gen/record.sh`. They record with
+(`tests/mcp`), `scripts/custom-cops.sh` (`tests/custom_cops`), `tests/autocorrect/record.sh` and
+`tests/auto_gen/record.sh`. They record with
 RuboCop 1.93.0, the plugin pins, and mcp 0.25.0 and rubydex 0.4.1 on the gem path (without
 rubydex the project-index scenarios lose their offenses). Never write or edit an expectation by
 hand. `~/rubocop-1.93.0/bin/rubocop` on the CI host resets `GEM_PATH`, so record (and check) with

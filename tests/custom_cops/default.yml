@@ -1,0 +1,30 @@
+Acme/NoSleep:
+  Description: Tests must not sleep.
+  Enabled: true
+  Replacement: travel
+  Include:
+    - '**/test/**/*.rb'
+
+Acme/CommentLength:
+  Description: Comments must be short.
+  Enabled: true
+  Max: 3
+
+# In a department of RuboCop: `Lint: Enabled: false` turns it off, as it does RuboCop's.
+Lint/NoPp:
+  Description: Debug output must not be committed.
+  Enabled: true
+
+Style/NoTap:
+  Description: Use a local variable.
+  Enabled: false
+
+# In rubocop-rails' department, whether or not the config loads rubocop-rails.
+Rails/NoTouch:
+  Description: Touching a record skips its validations.
+  Enabled: true
+
+# Only the Ruby gem has this one: with it enabled, rbcop has RuboCop run it.
+Acme/NotPorted:
+  Description: Still in Ruby.
+  Enabled: false

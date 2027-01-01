@@ -85,9 +85,27 @@ plugins:
   - rubocop-acme
 ```
 
-From there the department is like any other plugin's: `# rubocop:disable Acme`, `--only`,
-`--show-cops`, `-a`, config validation and the result cache all know it. A config without the
+From there its cops are like any other plugin's: `# rubocop:disable Acme`, `--only`,
+`--show-cops`, `-a`, config validation and the result cache all know them. A config without the
 `plugins:` entry gets no custom cops.
+
+### Departments
+
+A cop's name says its department. It can be one of your own (`Acme/NoSleep`), or one that exists
+already: RuboCop's (`Lint/Mine`, `Style/Mine`) or that of a plugin rbcop has (`Rails/Mine`). There
+your cop is one of the department's, as in RuboCop with the Ruby cop loaded:
+
+- `Lint: Enabled: false`, `Lint: Exclude`, `Lint: Severity`, `# rubocop:disable Lint`, `--only Lint`
+  and `--except Lint` cover it, and its default severity is the department's.
+- `--show-cops` lists it by name among the department's cops, and formatters that go by registration
+  order (`junit`) after those of RuboCop and of the plugins loaded before yours.
+- `Rails/Mine` runs whether or not the config loads rubocop-rails. Without it, a config that names
+  `Rails/Mine` is an error, as in RuboCop: the `Rails` department "has been extracted to the
+  `rubocop-rails` gem".
+
+`register` refuses a name RuboCop or a plugin rbcop has already uses, whether or not a config loads
+that plugin. A new rbcop release can bring such a cop: `register` then fails, and the message names it.
+Rename yours, or remove it if the new one does the same.
 
 [examples/custom_cops.rs](../examples/custom_cops.rs) is a complete program, with a correction, a
 cop that reads comments, and tests. Cops shared by several projects, or helpers shared by several
@@ -125,6 +143,10 @@ a message matches the rest of it.
 
 ## Moving from Ruby, a cop at a time
 
+[porting-custom-cops.md](porting-custom-cops.md) is the procedure for cops a project `require:`s from
+its own Ruby files: a script writes the crate, another compares each port with RuboCop, and a brief
+hands the job to a coding agent. What follows is what it rests on, and what a gem needs.
+
 - While the gem `rubocop-acme` still has cops you have not ported, keep their entries in
   `default_yml`. RuboCop runs a cop that has an entry but no Rust, and rbcop runs the ported ones.
   This needs a real gem, in the Gemfile with `path:` if it lives in the project. Its Ruby copy of a
@@ -137,7 +159,9 @@ a message matches the rest of it.
 
 ## Limits
 
-- A plugin's departments are its own: `Style/Mine` and `Rails/Mine` are refused.
+- A cop cannot replace one that exists: `register` refuses `Style/Not` and `Rails/Output`.
+- Two plugins you register can both add cops to a department that exists already, but not share one
+  of their own (`Acme`), nor a cop's name.
 - `--plugin rubocop-acme` on the command line hands the run to RuboCop, as for any plugin. Name the
   plugin in the config.
 - Every plugin is registered in one call, before the first config loads.

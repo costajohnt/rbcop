@@ -1,0 +1,2101 @@
+# Available cops (757) + config for <project>: 
+# Department 'Acme' (3):
+Acme/CommentLength:
+
+# Supports --autocorrect
+Acme/NoSleep:
+
+Acme/NotPorted:
+
+# Department 'Bundler' (7):
+Bundler/DuplicatedGem:
+
+Bundler/DuplicatedGroup:
+
+Bundler/GemComment:
+
+Bundler/GemFilename:
+
+Bundler/GemVersion:
+
+# Supports --autocorrect
+Bundler/InsecureProtocolSource:
+
+# Supports --autocorrect
+Bundler/OrderedGems:
+
+# Department 'Gemspec' (10):
+# Supports --autocorrect
+Gemspec/AddRuntimeDependency:
+
+Gemspec/AttributeAssignment:
+
+Gemspec/DependencyVersion:
+
+# Supports --autocorrect
+Gemspec/DeprecatedAttributeAssignment:
+
+Gemspec/DevelopmentDependencies:
+
+Gemspec/DuplicatedAssignment:
+
+# Supports --autocorrect
+Gemspec/OrderedDependencies:
+
+# Supports --autocorrect
+Gemspec/RequireMFA:
+
+Gemspec/RequiredRubyVersion:
+
+Gemspec/RubyVersionGlobalsUsage:
+
+# Department 'Layout' (100):
+# Supports --autocorrect
+Layout/AccessModifierIndentation:
+
+# Supports --autocorrect
+Layout/ArgumentAlignment:
+
+# Supports --autocorrect
+Layout/ArrayAlignment:
+
+# Supports --autocorrect
+Layout/AssignmentIndentation:
+
+# Supports --autocorrect
+Layout/BeginEndAlignment:
+
+# Supports --autocorrect
+Layout/BlockAlignment:
+
+# Supports --autocorrect
+Layout/BlockEndNewline:
+
+# Supports --autocorrect
+Layout/CaseIndentation:
+
+# Supports --autocorrect
+Layout/ClassStructure:
+
+# Supports --autocorrect
+Layout/ClosingHeredocIndentation:
+
+# Supports --autocorrect
+Layout/ClosingParenthesisIndentation:
+
+# Supports --autocorrect
+Layout/CommentIndentation:
+
+# Supports --autocorrect
+Layout/ConditionPosition:
+
+# Supports --autocorrect
+Layout/DefEndAlignment:
+
+# Supports --autocorrect
+Layout/DotPosition:
+
+# Supports --autocorrect
+Layout/ElseAlignment:
+
+# Supports --autocorrect
+Layout/EmptyComment:
+
+# Supports --autocorrect
+Layout/EmptyLineAfterGuardClause:
+
+# Supports --autocorrect
+Layout/EmptyLineAfterMagicComment:
+
+# Supports --autocorrect
+Layout/EmptyLineAfterMultilineCondition:
+
+# Supports --autocorrect
+Layout/EmptyLineBetweenDefs:
+
+# Supports --autocorrect
+Layout/EmptyLines:
+
+# Supports --autocorrect
+Layout/EmptyLinesAfterModuleInclusion:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundAccessModifier:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundArguments:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundAttributeAccessor:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundBeginBody:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundBlockBody:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundClassBody:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundExceptionHandlingKeywords:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundMethodBody:
+
+# Supports --autocorrect
+Layout/EmptyLinesAroundModuleBody:
+
+# Supports --autocorrect
+Layout/EndAlignment:
+
+Layout/EndOfLine:
+
+# Supports --autocorrect
+Layout/ExtraSpacing:
+
+# Supports --autocorrect
+Layout/FirstArgumentIndentation:
+
+# Supports --autocorrect
+Layout/FirstArrayElementIndentation:
+
+# Supports --autocorrect
+Layout/FirstArrayElementLineBreak:
+
+# Supports --autocorrect
+Layout/FirstHashElementIndentation:
+
+# Supports --autocorrect
+Layout/FirstHashElementLineBreak:
+
+# Supports --autocorrect
+Layout/FirstMethodArgumentLineBreak:
+
+# Supports --autocorrect
+Layout/FirstMethodParameterLineBreak:
+
+# Supports --autocorrect
+Layout/FirstParameterIndentation:
+
+# Supports --autocorrect
+Layout/HashAlignment:
+
+# Supports --autocorrect
+Layout/HeredocArgumentClosingParenthesis:
+
+# Supports --autocorrect
+Layout/HeredocIndentation:
+
+# Supports --autocorrect
+Layout/IndentationConsistency:
+
+# Supports --autocorrect
+Layout/IndentationStyle:
+
+# Supports --autocorrect
+Layout/IndentationWidth:
+
+# Supports --autocorrect
+Layout/InitialIndentation:
+
+# Supports --autocorrect
+Layout/LeadingCommentSpace:
+
+# Supports --autocorrect
+Layout/LeadingEmptyLines:
+
+# Supports --autocorrect
+Layout/LineContinuationLeadingSpace:
+
+# Supports --autocorrect
+Layout/LineContinuationSpacing:
+
+# Supports --autocorrect
+Layout/LineEndStringConcatenationIndentation:
+
+# Supports --autocorrect
+Layout/LineLength:
+
+# Supports --autocorrect
+Layout/MultilineArrayBraceLayout:
+
+# Supports --autocorrect
+Layout/MultilineArrayLineBreaks:
+
+# Supports --autocorrect
+Layout/MultilineAssignmentLayout:
+
+# Supports --autocorrect
+Layout/MultilineBlockLayout:
+
+# Supports --autocorrect
+Layout/MultilineHashBraceLayout:
+
+# Supports --autocorrect
+Layout/MultilineHashKeyLineBreaks:
+
+# Supports --autocorrect
+Layout/MultilineMethodArgumentLineBreaks:
+
+# Supports --autocorrect
+Layout/MultilineMethodCallBraceLayout:
+
+# Supports --autocorrect
+Layout/MultilineMethodCallIndentation:
+
+# Supports --autocorrect
+Layout/MultilineMethodDefinitionBraceLayout:
+
+# Supports --autocorrect
+Layout/MultilineMethodParameterLineBreaks:
+
+# Supports --autocorrect
+Layout/MultilineOperationIndentation:
+
+# Supports --autocorrect
+Layout/ParameterAlignment:
+
+# Supports --autocorrect
+Layout/RedundantLineBreak:
+
+# Supports --autocorrect
+Layout/RescueEnsureAlignment:
+
+# Supports --autocorrect
+Layout/SingleLineBlockChain:
+
+# Supports --autocorrect
+Layout/SpaceAfterColon:
+
+# Supports --autocorrect
+Layout/SpaceAfterComma:
+
+# Supports --autocorrect
+Layout/SpaceAfterMethodName:
+
+# Supports --autocorrect
+Layout/SpaceAfterNot:
+
+# Supports --autocorrect
+Layout/SpaceAfterSemicolon:
+
+# Supports --autocorrect
+Layout/SpaceAroundBlockParameters:
+
+# Supports --autocorrect
+Layout/SpaceAroundEqualsInParameterDefault:
+
+# Supports --autocorrect
+Layout/SpaceAroundKeyword:
+
+# Supports --autocorrect
+Layout/SpaceAroundMethodCallOperator:
+
+# Supports --autocorrect
+Layout/SpaceAroundOperators:
+
+# Supports --autocorrect
+Layout/SpaceBeforeBlockBraces:
+
+# Supports --autocorrect
+Layout/SpaceBeforeBrackets:
+
+# Supports --autocorrect
+Layout/SpaceBeforeComma:
+
+# Supports --autocorrect
+Layout/SpaceBeforeComment:
+
+# Supports --autocorrect
+Layout/SpaceBeforeFirstArg:
+
+# Supports --autocorrect
+Layout/SpaceBeforeSemicolon:
+
+# Supports --autocorrect
+Layout/SpaceInLambdaLiteral:
+
+# Supports --autocorrect
+Layout/SpaceInsideArrayLiteralBrackets:
+
+# Supports --autocorrect
+Layout/SpaceInsideArrayPercentLiteral:
+
+# Supports --autocorrect
+Layout/SpaceInsideBlockBraces:
+
+# Supports --autocorrect
+Layout/SpaceInsideHashLiteralBraces:
+
+# Supports --autocorrect
+Layout/SpaceInsideParens:
+
+# Supports --autocorrect
+Layout/SpaceInsidePercentLiteralDelimiters:
+
+# Supports --autocorrect
+Layout/SpaceInsideRangeLiteral:
+
+# Supports --autocorrect
+Layout/SpaceInsideReferenceBrackets:
+
+# Supports --autocorrect
+Layout/SpaceInsideStringInterpolation:
+
+# Supports --autocorrect
+Layout/TrailingEmptyLines:
+
+# Supports --autocorrect
+Layout/TrailingWhitespace:
+
+# Department 'Lint' (161):
+Lint/AmbiguousAssignment:
+
+# Supports --autocorrect
+Lint/AmbiguousBlockAssociation:
+
+# Supports --autocorrect
+Lint/AmbiguousOperator:
+
+# Supports --autocorrect
+Lint/AmbiguousOperatorPrecedence:
+
+# Supports --autocorrect
+Lint/AmbiguousRange:
+
+# Supports --autocorrect
+Lint/AmbiguousRegexpLiteral:
+
+Lint/ArgumentMismatch:
+
+# Supports --autocorrect
+Lint/ArrayLiteralInRegexp:
+
+# Supports --autocorrect
+Lint/AssignmentInCondition:
+
+# Supports --autocorrect
+Lint/BigDecimalNew:
+
+Lint/BinaryOperatorWithIdenticalOperands:
+
+# Supports --autocorrect
+Lint/BooleanSymbol:
+
+Lint/CircularArgumentReference:
+
+Lint/ConstantDefinitionInBlock:
+
+# Supports --autocorrect
+Lint/ConstantOverwrittenInRescue:
+
+Lint/ConstantReassignment:
+
+Lint/ConstantResolution:
+
+# Supports --autocorrect
+Lint/CopDirectiveSyntax:
+
+Lint/DataDefineOverride:
+
+Lint/Debugger:
+
+# Supports --autocorrect
+Lint/DeprecatedClassMethods:
+
+# Supports --autocorrect
+Lint/DeprecatedConstants:
+
+# Supports --autocorrect
+Lint/DeprecatedOpenSSLConstant:
+
+Lint/DeprecatedReference:
+
+# Supports --autocorrect
+Lint/DisjunctiveAssignmentInConstructor:
+
+Lint/DuplicateBranch:
+
+Lint/DuplicateCaseCondition:
+
+Lint/DuplicateElsifCondition:
+
+Lint/DuplicateHashKey:
+
+# Supports --autocorrect
+Lint/DuplicateMagicComment:
+
+Lint/DuplicateMatchPattern:
+
+Lint/DuplicateMethods:
+
+# Supports --autocorrect
+Lint/DuplicateRegexpCharacterClassElement:
+
+# Supports --autocorrect
+Lint/DuplicateRequire:
+
+Lint/DuplicateRescueException:
+
+# Supports --autocorrect
+Lint/DuplicateSetElement:
+
+Lint/EachWithObjectArgument:
+
+# Supports --autocorrect
+Lint/ElseLayout:
+
+Lint/EmptyBlock:
+
+Lint/EmptyClass:
+
+# Supports --autocorrect
+Lint/EmptyConditionalBody:
+
+# Supports --autocorrect
+Lint/EmptyEnsure:
+
+Lint/EmptyExpression:
+
+Lint/EmptyFile:
+
+Lint/EmptyInPattern:
+
+# Supports --autocorrect
+Lint/EmptyInterpolation:
+
+Lint/EmptyWhen:
+
+Lint/EnsureReturn:
+
+# Supports --autocorrect
+Lint/ErbNewArguments:
+
+Lint/FlipFlop:
+
+Lint/FloatComparison:
+
+Lint/FloatOutOfRange:
+
+Lint/FormatParameterMismatch:
+
+Lint/HashCompareByIdentity:
+
+# Supports --autocorrect
+Lint/HashNewWithKeywordArgumentsAsDefault:
+
+# Supports --autocorrect
+Lint/HeredocMethodCallPosition:
+
+# Supports --autocorrect
+Lint/IdentityComparison:
+
+# Supports --autocorrect
+Lint/ImplicitStringConcatenation:
+
+# Supports --autocorrect
+Lint/IncompatibleIoSelectWithFiberScheduler:
+
+Lint/IneffectiveAccessModifier:
+
+# Supports --autocorrect
+Lint/InheritException:
+
+# Supports --autocorrect
+Lint/InterpolationCheck:
+
+Lint/ItWithoutArgumentsInBlock:
+
+# Supports --autocorrect
+Lint/LambdaWithoutLiteralBlock:
+
+# Supports --autocorrect
+Lint/LiteralAsCondition:
+
+Lint/LiteralAssignmentInCondition:
+
+# Supports --autocorrect
+Lint/LiteralInInterpolation:
+
+# Supports --autocorrect
+Lint/Loop:
+
+# Supports --autocorrect
+Lint/MisplacedMagicComment:
+
+Lint/MissingCopEnableDirective:
+
+Lint/MissingSuper:
+
+# Supports --autocorrect
+Lint/MixedCaseRange:
+
+Lint/MixedRegexpCaptureTypes:
+
+# Supports --autocorrect
+Lint/MultipleComparison:
+
+Lint/NameTypo:
+
+Lint/NestedMethodDefinition:
+
+Lint/NestedPercentLiteral:
+
+Lint/NextWithoutAccumulator:
+
+Lint/NoPp:
+
+Lint/NoReturnInBeginEndBlocks:
+
+# Supports --autocorrect
+Lint/NonAtomicFileOperation:
+
+# Supports --autocorrect
+Lint/NonDeterministicRequireOrder:
+
+Lint/NonLocalExitFromIterator:
+
+# Supports --autocorrect
+Lint/NumberConversion:
+
+Lint/NumberedParameterAssignment:
+
+# Supports --autocorrect
+Lint/NumericOperationWithConstantResult:
+
+# Supports --autocorrect
+Lint/OrAssignmentToConstant:
+
+# Supports --autocorrect
+Lint/OrderedMagicComments:
+
+Lint/OutOfRangeRegexpRef:
+
+# Supports --autocorrect
+Lint/ParenthesesAsGroupedExpression:
+
+# Supports --autocorrect
+Lint/PercentStringArray:
+
+# Supports --autocorrect
+Lint/PercentSymbolArray:
+
+# Supports --autocorrect
+Lint/RaiseException:
+
+Lint/RandOne:
+
+# Supports --autocorrect
+Lint/RedundantCopDisableDirective:
+
+# Supports --autocorrect
+Lint/RedundantCopEnableDirective:
+
+# Supports --autocorrect
+Lint/RedundantDirGlobSort:
+
+# Supports --autocorrect
+Lint/RedundantRegexpQuantifiers:
+
+# Supports --autocorrect
+Lint/RedundantRequireStatement:
+
+# Supports --autocorrect
+Lint/RedundantSafeNavigation:
+
+# Supports --autocorrect
+Lint/RedundantSplatExpansion:
+
+# Supports --autocorrect
+Lint/RedundantStringCoercion:
+
+# Supports --autocorrect
+Lint/RedundantTypeConversion:
+
+# Supports --autocorrect
+Lint/RedundantWithIndex:
+
+# Supports --autocorrect
+Lint/RedundantWithObject:
+
+# Supports --autocorrect
+Lint/RefinementImportMethods:
+
+# Supports --autocorrect
+Lint/RegexpAsCondition:
+
+Lint/RequireParentheses:
+
+Lint/RequireRangeParentheses:
+
+# Supports --autocorrect
+Lint/RequireRelativeSelfPath:
+
+Lint/RescueException:
+
+# Supports --autocorrect
+Lint/RescueType:
+
+Lint/ReturnInVoidContext:
+
+# Supports --autocorrect
+Lint/SafeNavigationChain:
+
+# Supports --autocorrect
+Lint/SafeNavigationConsistency:
+
+# Supports --autocorrect
+Lint/SafeNavigationWithEmpty:
+
+# Supports --autocorrect
+Lint/ScriptPermission:
+
+Lint/SelfAssignment:
+
+# Supports --autocorrect
+Lint/SendWithMixinArgument:
+
+Lint/ShadowedArgument:
+
+Lint/ShadowedException:
+
+Lint/ShadowingOuterLocalVariable:
+
+Lint/SharedMutableDefault:
+
+Lint/StructNewOverride:
+
+Lint/SuperArgumentMismatch:
+
+Lint/SuppressedException:
+
+# Supports --autocorrect
+Lint/SuppressedExceptionInNumberConversion:
+
+# Supports --autocorrect
+Lint/SymbolConversion:
+
+Lint/Syntax:
+
+Lint/ToEnumArguments:
+
+# Supports --autocorrect
+Lint/ToJSON:
+
+# Supports --autocorrect
+Lint/TopLevelReturnWithArgument:
+
+# Supports --autocorrect
+Lint/TrailingCommaInAttributeDeclaration:
+
+# Supports --autocorrect
+Lint/TripleQuotes:
+
+Lint/UnderscorePrefixedVariableName:
+
+# Supports --autocorrect
+Lint/UnescapedBracketInRegexp:
+
+Lint/UnexpectedBlockArity:
+
+# Supports --autocorrect
+Lint/UnifiedInteger:
+
+Lint/UnmodifiedReduceAccumulator:
+
+Lint/UnreachableCode:
+
+Lint/UnreachableLoop:
+
+Lint/UnreachablePatternBranch:
+
+# Supports --autocorrect
+Lint/UnusedBlockArgument:
+
+# Supports --autocorrect
+Lint/UnusedMethodArgument:
+
+Lint/UnusedPrivateMethod:
+
+Lint/UriEscapeUnescape:
+
+# Supports --autocorrect
+Lint/UriRegexp:
+
+# Supports --autocorrect
+Lint/UselessAccessModifier:
+
+# Supports --autocorrect
+Lint/UselessAssignment:
+
+Lint/UselessConstantScoping:
+
+# Supports --autocorrect
+Lint/UselessDefaultValueArgument:
+
+Lint/UselessDefined:
+
+Lint/UselessElseWithoutRescue:
+
+# Supports --autocorrect
+Lint/UselessMethodDefinition:
+
+# Supports --autocorrect
+Lint/UselessNumericOperation:
+
+# Supports --autocorrect
+Lint/UselessOr:
+
+Lint/UselessRescue:
+
+Lint/UselessRuby2Keywords:
+
+# Supports --autocorrect
+Lint/UselessSetterCall:
+
+# Supports --autocorrect
+Lint/UselessTimes:
+
+# Supports --autocorrect
+Lint/Void:
+
+# Department 'Metrics' (10):
+Metrics/AbcSize:
+
+Metrics/BlockLength:
+
+Metrics/BlockNesting:
+
+Metrics/ClassLength:
+
+Metrics/CollectionLiteralLength:
+
+Metrics/CyclomaticComplexity:
+
+Metrics/MethodLength:
+
+Metrics/ModuleLength:
+
+Metrics/ParameterLists:
+
+Metrics/PerceivedComplexity:
+
+# Department 'Migration' (1):
+# Supports --autocorrect
+Migration/DepartmentName:
+
+# Department 'Naming' (19):
+Naming/AccessorMethodName:
+
+Naming/AsciiIdentifiers:
+
+# Supports --autocorrect
+Naming/BinaryOperatorParameterName:
+
+# Supports --autocorrect
+Naming/BlockForwarding:
+
+Naming/BlockParameterName:
+
+Naming/ClassAndModuleCamelCase:
+
+Naming/ConstantName:
+
+Naming/FileName:
+
+# Supports --autocorrect
+Naming/HeredocDelimiterCase:
+
+Naming/HeredocDelimiterNaming:
+
+# Supports --autocorrect
+Naming/InclusiveLanguage:
+
+# Supports --autocorrect
+Naming/MemoizedInstanceVariableName:
+
+Naming/MethodName:
+
+Naming/MethodParameterName:
+
+Naming/PredicateMethod:
+
+Naming/PredicatePrefix:
+
+# Supports --autocorrect
+Naming/RescuedExceptionsVariableName:
+
+Naming/VariableName:
+
+Naming/VariableNumber:
+
+# Department 'Rails' (139):
+# Supports --autocorrect
+Rails/ActionControllerFlashBeforeRender:
+
+# Supports --autocorrect
+Rails/ActionControllerTestCase:
+
+# Supports --autocorrect
+Rails/ActionFilter:
+
+# Supports --autocorrect
+Rails/ActionOrder:
+
+# Supports --autocorrect
+Rails/ActiveRecordAliases:
+
+# Supports --autocorrect
+Rails/ActiveRecordCallbacksOrder:
+
+Rails/ActiveRecordOverride:
+
+# Supports --autocorrect
+Rails/ActiveSupportAliases:
+
+# Supports --autocorrect
+Rails/ActiveSupportOnLoad:
+
+# Supports --autocorrect
+Rails/AddColumnIndex:
+
+Rails/AfterCommitOverride:
+
+# Supports --autocorrect
+Rails/ApplicationController:
+
+# Supports --autocorrect
+Rails/ApplicationJob:
+
+# Supports --autocorrect
+Rails/ApplicationMailer:
+
+# Supports --autocorrect
+Rails/ApplicationRecord:
+
+# Supports --autocorrect
+Rails/ArelStar:
+
+# Supports --autocorrect
+Rails/AssertNot:
+
+# Supports --autocorrect
+Rails/AttributeDefaultBlockValue:
+
+# Supports --autocorrect
+Rails/BelongsTo:
+
+# Supports --autocorrect
+Rails/Blank:
+
+Rails/BulkChangeTable:
+
+# Supports --autocorrect
+Rails/CompactBlank:
+
+# Supports --autocorrect
+Rails/ContentTag:
+
+Rails/CreateTableWithTimestamps:
+
+Rails/DangerousColumnNames:
+
+# Supports --autocorrect
+Rails/Date:
+
+Rails/DefaultScope:
+
+# Supports --autocorrect
+Rails/Delegate:
+
+# Supports --autocorrect
+Rails/DelegateAllowBlank:
+
+# Supports --autocorrect
+Rails/DeprecatedActiveModelErrorsMethods:
+
+# Supports --autocorrect
+Rails/DotSeparatedKeys:
+
+# Supports --autocorrect
+Rails/DuplicateAssociation:
+
+Rails/DuplicateScope:
+
+# Supports --autocorrect
+Rails/DurationArithmetic:
+
+# Supports --autocorrect
+Rails/DynamicFindBy:
+
+# Supports --autocorrect
+Rails/EagerEvaluationLogMessage:
+
+# Supports --autocorrect
+Rails/EnumHash:
+
+# Supports --autocorrect
+Rails/EnumSyntax:
+
+Rails/EnumUniqueness:
+
+Rails/Env:
+
+# Supports --autocorrect
+Rails/EnvLocal:
+
+# Supports --autocorrect
+Rails/EnvironmentComparison:
+
+Rails/EnvironmentVariableAccess:
+
+Rails/Exit:
+
+# Supports --autocorrect
+Rails/ExpandedDateRange:
+
+# Supports --autocorrect
+Rails/FilePath:
+
+# Supports --autocorrect
+Rails/FindBy:
+
+# Supports --autocorrect
+Rails/FindById:
+
+# Supports --autocorrect
+Rails/FindByOrAssignmentMemoization:
+
+# Supports --autocorrect
+Rails/FindEach:
+
+# Supports --autocorrect
+Rails/FreezeTime:
+
+Rails/HasAndBelongsToMany:
+
+Rails/HasManyOrHasOneDependent:
+
+Rails/HelperInstanceVariable:
+
+# Supports --autocorrect
+Rails/HttpPositionalArguments:
+
+# Supports --autocorrect
+Rails/HttpStatus:
+
+# Supports --autocorrect
+Rails/HttpStatusNameConsistency:
+
+# Supports --autocorrect
+Rails/I18nLazyLookup:
+
+Rails/I18nLocaleAssignment:
+
+Rails/I18nLocaleTexts:
+
+# Supports --autocorrect
+Rails/IgnoredColumnsAssignment:
+
+# Supports --autocorrect
+Rails/IgnoredSkipActionFilterOption:
+
+# Supports --autocorrect
+Rails/IndexBy:
+
+# Supports --autocorrect
+Rails/IndexWith:
+
+Rails/Inquiry:
+
+Rails/InverseOf:
+
+Rails/LexicallyScopedActionFilter:
+
+# Supports --autocorrect
+Rails/LinkToBlank:
+
+# Supports --autocorrect
+Rails/MailerName:
+
+# Supports --autocorrect
+Rails/MatchRoute:
+
+# Supports --autocorrect
+Rails/MigrationClassName:
+
+# Supports --autocorrect
+Rails/MultipleRoutePaths:
+
+# Supports --autocorrect
+Rails/NegateInclude:
+
+Rails/NoTouch:
+
+Rails/NotNullColumn:
+
+# Supports --autocorrect
+Rails/OrderArguments:
+
+Rails/OrderById:
+
+# Supports --autocorrect
+Rails/Output:
+
+Rails/OutputSafety:
+
+# Supports --autocorrect
+Rails/Pick:
+
+# Supports --autocorrect
+Rails/Pluck:
+
+# Supports --autocorrect
+Rails/PluckId:
+
+# Supports --autocorrect
+Rails/PluckInWhere:
+
+# Supports --autocorrect
+Rails/PluralizationGrammar:
+
+# Supports --autocorrect
+Rails/Presence:
+
+# Supports --autocorrect
+Rails/Present:
+
+# Supports --autocorrect
+Rails/RakeEnvironment:
+
+# Supports --autocorrect
+Rails/ReadWriteAttribute:
+
+# Supports --autocorrect
+Rails/RedirectBackOrTo:
+
+# Supports --autocorrect
+Rails/RedundantActiveRecordAllMethod:
+
+# Supports --autocorrect
+Rails/RedundantAllowNil:
+
+# Supports --autocorrect
+Rails/RedundantForeignKey:
+
+# Supports --autocorrect
+Rails/RedundantPresenceValidationOnBelongsTo:
+
+# Supports --autocorrect
+Rails/RedundantReceiverInWithOptions:
+
+# Supports --autocorrect
+Rails/RedundantTravelBack:
+
+# Supports --autocorrect
+Rails/ReflectionClassName:
+
+# Supports --autocorrect
+Rails/RefuteMethods:
+
+# Supports --autocorrect
+Rails/RelativeDateConstant:
+
+Rails/RenderInline:
+
+# Supports --autocorrect
+Rails/RenderPlainText:
+
+# Supports --autocorrect
+Rails/RequestReferer:
+
+Rails/RequireDependency:
+
+# Supports --autocorrect
+Rails/ResponseParsedBody:
+
+Rails/ReversibleMigration:
+
+Rails/ReversibleMigrationMethodDefinition:
+
+# Supports --autocorrect
+Rails/RootJoinChain:
+
+# Supports --autocorrect
+Rails/RootPathnameMethods:
+
+# Supports --autocorrect
+Rails/RootPublicPath:
+
+# Supports --autocorrect
+Rails/SafeNavigation:
+
+# Supports --autocorrect
+Rails/SafeNavigationWithBlank:
+
+# Supports --autocorrect
+Rails/SaveBang:
+
+Rails/SchemaComment:
+
+# Supports --autocorrect
+Rails/ScopeArgs:
+
+# Supports --autocorrect
+Rails/SelectMap:
+
+# Supports --autocorrect
+Rails/ShortI18n:
+
+Rails/SkipsModelValidations:
+
+# Supports --autocorrect
+Rails/SquishedSQLHeredocs:
+
+# Supports --autocorrect
+Rails/StripHeredoc:
+
+# Supports --autocorrect
+Rails/StrongParametersExpect:
+
+Rails/TableNameAssignment:
+
+Rails/ThreeStateBooleanColumn:
+
+# Supports --autocorrect
+Rails/TimeZone:
+
+Rails/TimeZoneAssignment:
+
+# Supports --autocorrect
+Rails/ToFormattedS:
+
+# Supports --autocorrect
+Rails/ToSWithArgument:
+
+# Supports --autocorrect
+Rails/TopLevelHashWithIndifferentAccess:
+
+Rails/TransactionExitStatement:
+
+# Supports --autocorrect
+Rails/UniqBeforePluck:
+
+Rails/UniqueValidationWithoutIndex:
+
+Rails/UnknownEnv:
+
+Rails/UnusedIgnoredColumns:
+
+Rails/UnusedRenderContent:
+
+# Supports --autocorrect
+Rails/Validation:
+
+# Supports --autocorrect
+Rails/WhereEquals:
+
+# Supports --autocorrect
+Rails/WhereExists:
+
+# Supports --autocorrect
+Rails/WhereMissing:
+
+# Supports --autocorrect
+Rails/WhereNot:
+
+Rails/WhereNotWithMultipleConditions:
+
+# Supports --autocorrect
+Rails/WhereRange:
+
+# Department 'Security' (7):
+Security/CompoundHash:
+
+Security/Eval:
+
+# Supports --autocorrect
+Security/IoMethods:
+
+# Supports --autocorrect
+Security/JSONLoad:
+
+Security/MarshalLoad:
+
+Security/Open:
+
+# Supports --autocorrect
+Security/YAMLLoad:
+
+# Department 'Style' (300):
+# Supports --autocorrect
+Style/AccessModifierDeclarations:
+
+# Supports --autocorrect
+Style/AccessorGrouping:
+
+# Supports --autocorrect
+Style/Alias:
+
+# Supports --autocorrect
+Style/AmbiguousEndlessMethodDefinition:
+
+# Supports --autocorrect
+Style/AndOr:
+
+# Supports --autocorrect
+Style/ArgumentsForwarding:
+
+# Supports --autocorrect
+Style/ArrayCoercion:
+
+# Supports --autocorrect
+Style/ArrayFirstLast:
+
+# Supports --autocorrect
+Style/ArrayIntersect:
+
+# Supports --autocorrect
+Style/ArrayIntersectWithSingleElement:
+
+# Supports --autocorrect
+Style/ArrayJoin:
+
+Style/AsciiComments:
+
+# Supports --autocorrect
+Style/Attr:
+
+Style/AutoResourceCleanup:
+
+# Supports --autocorrect
+Style/BarePercentLiterals:
+
+Style/BeginBlock:
+
+# Supports --autocorrect
+Style/BisectedAttrAccessor:
+
+# Supports --autocorrect
+Style/BitwisePredicate:
+
+# Supports --autocorrect
+Style/BlockComments:
+
+# Supports --autocorrect
+Style/BlockDelimiters:
+
+# Supports --autocorrect
+Style/CaseEquality:
+
+# Supports --autocorrect
+Style/CaseLikeIf:
+
+# Supports --autocorrect
+Style/CharacterLiteral:
+
+# Supports --autocorrect
+Style/ClassAndModuleChildren:
+
+# Supports --autocorrect
+Style/ClassCheck:
+
+# Supports --autocorrect
+Style/ClassEqualityComparison:
+
+# Supports --autocorrect
+Style/ClassMethods:
+
+# Supports --autocorrect
+Style/ClassMethodsDefinitions:
+
+Style/ClassVars:
+
+# Supports --autocorrect
+Style/CollectionCompact:
+
+# Supports --autocorrect
+Style/CollectionMethods:
+
+# Supports --autocorrect
+Style/CollectionQuerying:
+
+# Supports --autocorrect
+Style/ColonMethodCall:
+
+# Supports --autocorrect
+Style/ColonMethodDefinition:
+
+# Supports --autocorrect
+Style/CombinableDefined:
+
+# Supports --autocorrect
+Style/CombinableLoops:
+
+# Supports --autocorrect
+Style/CommandLiteral:
+
+# Supports --autocorrect
+Style/CommentAnnotation:
+
+# Supports --autocorrect
+Style/CommentedKeyword:
+
+# Supports --autocorrect
+Style/ComparableBetween:
+
+# Supports --autocorrect
+Style/ComparableClamp:
+
+# Supports --autocorrect
+Style/ConcatArrayLiterals:
+
+# Supports --autocorrect
+Style/ConditionalAssignment:
+
+Style/ConstantVisibility:
+
+# Supports --autocorrect
+Style/Copyright:
+
+# Supports --autocorrect
+Style/DataInheritance:
+
+# Supports --autocorrect
+Style/DateTime:
+
+# Supports --autocorrect
+Style/DefWithParentheses:
+
+# Supports --autocorrect
+Style/DigChain:
+
+# Supports --autocorrect
+Style/Dir:
+
+# Supports --autocorrect
+Style/DirEmpty:
+
+# Supports --autocorrect
+Style/DirectiveScope:
+
+# Supports --autocorrect
+Style/DisableCopsWithinSourceCodeDirective:
+
+Style/DocumentDynamicEvalDefinition:
+
+Style/Documentation:
+
+Style/DocumentationMethod:
+
+# Supports --autocorrect
+Style/DoubleNegation:
+
+# Supports --autocorrect
+Style/EachForSimpleLoop:
+
+# Supports --autocorrect
+Style/EachWithObject:
+
+# Supports --autocorrect
+Style/EmptyBlockParameter:
+
+# Supports --autocorrect
+Style/EmptyCaseCondition:
+
+# Supports --autocorrect
+Style/EmptyClassDefinition:
+
+# Supports --autocorrect
+Style/EmptyElse:
+
+# Supports --autocorrect
+Style/EmptyHeredoc:
+
+# Supports --autocorrect
+Style/EmptyLambdaParameter:
+
+# Supports --autocorrect
+Style/EmptyLiteral:
+
+# Supports --autocorrect
+Style/EmptyMethod:
+
+# Supports --autocorrect
+Style/EmptyStringInsideInterpolation:
+
+# Supports --autocorrect
+Style/Encoding:
+
+# Supports --autocorrect
+Style/EndBlock:
+
+# Supports --autocorrect
+Style/EndlessMethod:
+
+# Supports --autocorrect
+Style/EnvHome:
+
+# Supports --autocorrect
+Style/EvalWithLocation:
+
+# Supports --autocorrect
+Style/EvenOdd:
+
+# Supports --autocorrect
+Style/ExactRegexpMatch:
+
+# Supports --autocorrect
+Style/ExpandPathArguments:
+
+# Supports --autocorrect
+Style/ExplicitBlockArgument:
+
+Style/ExponentialNotation:
+
+# Supports --autocorrect
+Style/FetchEnvVar:
+
+# Supports --autocorrect
+Style/FileEmpty:
+
+# Supports --autocorrect
+Style/FileNull:
+
+Style/FileOpen:
+
+# Supports --autocorrect
+Style/FileRead:
+
+# Supports --autocorrect
+Style/FileTouch:
+
+# Supports --autocorrect
+Style/FileWrite:
+
+# Supports --autocorrect
+Style/FloatDivision:
+
+# Supports --autocorrect
+Style/For:
+
+# Supports --autocorrect
+Style/FormatString:
+
+# Supports --autocorrect
+Style/FormatStringToken:
+
+# Supports --autocorrect
+Style/FrozenStringLiteralComment:
+
+# Supports --autocorrect
+Style/GlobalStdStream:
+
+Style/GlobalVars:
+
+# Supports --autocorrect
+Style/GuardClause:
+
+# Supports --autocorrect
+Style/HashAsLastArrayItem:
+
+# Supports --autocorrect
+Style/HashConversion:
+
+# Supports --autocorrect
+Style/HashEachMethods:
+
+# Supports --autocorrect
+Style/HashExcept:
+
+# Supports --autocorrect
+Style/HashFetchChain:
+
+Style/HashLikeCase:
+
+# Supports --autocorrect
+Style/HashLookupMethod:
+
+# Supports --autocorrect
+Style/HashSlice:
+
+# Supports --autocorrect
+Style/HashSyntax:
+
+# Supports --autocorrect
+Style/HashTransformKeys:
+
+# Supports --autocorrect
+Style/HashTransformValues:
+
+# Supports --autocorrect
+Style/IdenticalConditionalBranches:
+
+# Supports --autocorrect
+Style/IfInsideElse:
+
+# Supports --autocorrect
+Style/IfUnlessModifier:
+
+# Supports --autocorrect
+Style/IfUnlessModifierOfIfUnless:
+
+# Supports --autocorrect
+Style/IfWithBooleanLiteralBranches:
+
+# Supports --autocorrect
+Style/IfWithSemicolon:
+
+Style/ImplicitRuntimeError:
+
+# Supports --autocorrect
+Style/InPatternThen:
+
+# Supports --autocorrect
+Style/InfiniteLoop:
+
+Style/InlineComment:
+
+# Supports --autocorrect
+Style/InverseMethods:
+
+# Supports --autocorrect
+Style/InvertibleUnlessCondition:
+
+Style/IpAddresses:
+
+Style/ItAssignment:
+
+# Supports --autocorrect
+Style/ItBlockParameter:
+
+# Supports --autocorrect
+Style/KeywordArgumentsMerging:
+
+# Supports --autocorrect
+Style/KeywordParametersOrder:
+
+# Supports --autocorrect
+Style/Lambda:
+
+# Supports --autocorrect
+Style/LambdaCall:
+
+# Supports --autocorrect
+Style/LineEndConcatenation:
+
+# Supports --autocorrect
+Style/MagicCommentFormat:
+
+# Supports --autocorrect
+Style/MapCompactWithConditionalBlock:
+
+# Supports --autocorrect
+Style/MapIntoArray:
+
+# Supports --autocorrect
+Style/MapJoin:
+
+# Supports --autocorrect
+Style/MapToHash:
+
+# Supports --autocorrect
+Style/MapToSet:
+
+# Supports --autocorrect
+Style/MethodCallWithArgsParentheses:
+
+# Supports --autocorrect
+Style/MethodCallWithoutArgsParentheses:
+
+Style/MethodCalledOnDoEndBlock:
+
+# Supports --autocorrect
+Style/MethodDefParentheses:
+
+# Supports --autocorrect
+Style/MinMax:
+
+# Supports --autocorrect
+Style/MinMaxComparison:
+
+# Supports --autocorrect
+Style/MissingElse:
+
+Style/MissingRespondToMissing:
+
+# Supports --autocorrect
+Style/MixinGrouping:
+
+Style/MixinUsage:
+
+# Supports --autocorrect
+Style/ModuleFunction:
+
+# Supports --autocorrect
+Style/ModuleMemberExistenceCheck:
+
+Style/MultilineBlockChain:
+
+# Supports --autocorrect
+Style/MultilineIfModifier:
+
+# Supports --autocorrect
+Style/MultilineIfThen:
+
+# Supports --autocorrect
+Style/MultilineInPatternThen:
+
+# Supports --autocorrect
+Style/MultilineMemoization:
+
+# Supports --autocorrect
+Style/MultilineMethodSignature:
+
+# Supports --autocorrect
+Style/MultilineTernaryOperator:
+
+# Supports --autocorrect
+Style/MultilineWhenThen:
+
+# Supports --autocorrect
+Style/MultipleComparison:
+
+# Supports --autocorrect
+Style/MutableConstant:
+
+# Supports --autocorrect
+Style/NegatedIf:
+
+# Supports --autocorrect
+Style/NegatedIfElseCondition:
+
+# Supports --autocorrect
+Style/NegatedUnless:
+
+# Supports --autocorrect
+Style/NegatedWhile:
+
+# Supports --autocorrect
+Style/NegativeArrayIndex:
+
+# Supports --autocorrect
+Style/NestedFileDirname:
+
+# Supports --autocorrect
+Style/NestedModifier:
+
+# Supports --autocorrect
+Style/NestedParenthesizedCalls:
+
+# Supports --autocorrect
+Style/NestedTernaryOperator:
+
+# Supports --autocorrect
+Style/Next:
+
+# Supports --autocorrect
+Style/NilComparison:
+
+# Supports --autocorrect
+Style/NilLambda:
+
+Style/NoTap:
+
+# Supports --autocorrect
+Style/NonNilCheck:
+
+# Supports --autocorrect
+Style/Not:
+
+Style/NumberedParameters:
+
+Style/NumberedParametersLimit:
+
+# Supports --autocorrect
+Style/NumericLiteralPrefix:
+
+# Supports --autocorrect
+Style/NumericLiterals:
+
+# Supports --autocorrect
+Style/NumericPredicate:
+
+# Supports --autocorrect
+Style/ObjectThen:
+
+Style/OneClassPerFile:
+
+# Supports --autocorrect
+Style/OneLineConditional:
+
+Style/OpenStructUse:
+
+# Supports --autocorrect
+Style/OperatorMethodCall:
+
+Style/OptionHash:
+
+Style/OptionalArguments:
+
+Style/OptionalBooleanParameter:
+
+# Supports --autocorrect
+Style/OrAssignment:
+
+# Supports --autocorrect
+Style/ParallelAssignment:
+
+# Supports --autocorrect
+Style/ParenthesesAroundCondition:
+
+# Supports --autocorrect
+Style/PartitionInsteadOfDoubleSelect:
+
+# Supports --autocorrect
+Style/PercentLiteralDelimiters:
+
+# Supports --autocorrect
+Style/PercentQLiterals:
+
+# Supports --autocorrect
+Style/PerlBackrefs:
+
+# Supports --autocorrect
+Style/PredicateWithKind:
+
+# Supports --autocorrect
+Style/PreferredHashMethods:
+
+# Supports --autocorrect
+Style/Proc:
+
+# Supports --autocorrect
+Style/QuotedSymbols:
+
+# Supports --autocorrect
+Style/RaiseArgs:
+
+# Supports --autocorrect
+Style/RandomWithOffset:
+
+# Supports --autocorrect
+Style/ReduceToHash:
+
+# Supports --autocorrect
+Style/RedundantArgument:
+
+# Supports --autocorrect
+Style/RedundantArrayConstructor:
+
+# Supports --autocorrect
+Style/RedundantArrayFlatten:
+
+# Supports --autocorrect
+Style/RedundantAssignment:
+
+# Supports --autocorrect
+Style/RedundantBegin:
+
+# Supports --autocorrect
+Style/RedundantCapitalW:
+
+# Supports --autocorrect
+Style/RedundantCondition:
+
+# Supports --autocorrect
+Style/RedundantConditional:
+
+# Supports --autocorrect
+Style/RedundantConstantBase:
+
+# Supports --autocorrect
+Style/RedundantCurrentDirectoryInPath:
+
+# Supports --autocorrect
+Style/RedundantDoubleSplatHashBraces:
+
+# Supports --autocorrect
+Style/RedundantEach:
+
+# Supports --autocorrect
+Style/RedundantException:
+
+# Supports --autocorrect
+Style/RedundantFetchBlock:
+
+# Supports --autocorrect
+Style/RedundantFileExtensionInRequire:
+
+# Supports --autocorrect
+Style/RedundantFilterChain:
+
+# Supports --autocorrect
+Style/RedundantFormat:
+
+# Supports --autocorrect
+Style/RedundantFreeze:
+
+# Supports --autocorrect
+Style/RedundantHeredocDelimiterQuotes:
+
+# Supports --autocorrect
+Style/RedundantInitialize:
+
+# Supports --autocorrect
+Style/RedundantInterpolation:
+
+# Supports --autocorrect
+Style/RedundantInterpolationUnfreeze:
+
+# Supports --autocorrect
+Style/RedundantLineContinuation:
+
+# Supports --autocorrect
+Style/RedundantMinMaxBy:
+
+# Supports --autocorrect
+Style/RedundantParentheses:
+
+# Supports --autocorrect
+Style/RedundantPercentQ:
+
+# Supports --autocorrect
+Style/RedundantRegexpArgument:
+
+# Supports --autocorrect
+Style/RedundantRegexpCharacterClass:
+
+# Supports --autocorrect
+Style/RedundantRegexpConstructor:
+
+# Supports --autocorrect
+Style/RedundantRegexpEscape:
+
+# Supports --autocorrect
+Style/RedundantReturn:
+
+# Supports --autocorrect
+Style/RedundantSelf:
+
+# Supports --autocorrect
+Style/RedundantSelfAssignment:
+
+# Supports --autocorrect
+Style/RedundantSelfAssignmentBranch:
+
+# Supports --autocorrect
+Style/RedundantSort:
+
+# Supports --autocorrect
+Style/RedundantSortBy:
+
+# Supports --autocorrect
+Style/RedundantStringEscape:
+
+# Supports --autocorrect
+Style/RedundantStructKeywordInit:
+
+# Supports --autocorrect
+Style/RegexpLiteral:
+
+# Supports --autocorrect
+Style/RequireOrder:
+
+# Supports --autocorrect
+Style/RescueModifier:
+
+# Supports --autocorrect
+Style/RescueStandardError:
+
+# Supports --autocorrect
+Style/ReturnNil:
+
+# Supports --autocorrect
+Style/ReturnNilInPredicateMethodDefinition:
+
+# Supports --autocorrect
+Style/ReverseFind:
+
+# Supports --autocorrect
+Style/SafeNavigation:
+
+Style/SafeNavigationChainLength:
+
+# Supports --autocorrect
+Style/Sample:
+
+# Supports --autocorrect
+Style/SelectByKind:
+
+# Supports --autocorrect
+Style/SelectByRange:
+
+# Supports --autocorrect
+Style/SelectByRegexp:
+
+# Supports --autocorrect
+Style/SelfAssignment:
+
+# Supports --autocorrect
+Style/Semicolon:
+
+Style/Send:
+
+# Supports --autocorrect
+Style/SendWithLiteralMethodName:
+
+# Supports --autocorrect
+Style/SignalException:
+
+# Supports --autocorrect
+Style/SingleArgumentDig:
+
+# Supports --autocorrect
+Style/SingleLineBlockParams:
+
+# Supports --autocorrect
+Style/SingleLineDoEndBlock:
+
+# Supports --autocorrect
+Style/SingleLineMethods:
+
+# Supports --autocorrect
+Style/SlicingWithRange:
+
+# Supports --autocorrect
+Style/SoleNestedConditional:
+
+# Supports --autocorrect
+Style/SpecialGlobalVars:
+
+# Supports --autocorrect
+Style/StabbyLambdaParentheses:
+
+# Supports --autocorrect
+Style/StaticClass:
+
+# Supports --autocorrect
+Style/StderrPuts:
+
+# Supports --autocorrect
+Style/StringChars:
+
+# Supports --autocorrect
+Style/StringConcatenation:
+
+# Supports --autocorrect
+Style/StringHashKeys:
+
+# Supports --autocorrect
+Style/StringLiterals:
+
+# Supports --autocorrect
+Style/StringLiteralsInInterpolation:
+
+# Supports --autocorrect
+Style/StringMethods:
+
+# Supports --autocorrect
+Style/Strip:
+
+# Supports --autocorrect
+Style/StructInheritance:
+
+# Supports --autocorrect
+Style/SuperArguments:
+
+# Supports --autocorrect
+Style/SuperWithArgsParentheses:
+
+# Supports --autocorrect
+Style/SwapValues:
+
+# Supports --autocorrect
+Style/SymbolArray:
+
+# Supports --autocorrect
+Style/SymbolLiteral:
+
+# Supports --autocorrect
+Style/SymbolProc:
+
+# Supports --autocorrect
+Style/TallyMethod:
+
+# Supports --autocorrect
+Style/TernaryParentheses:
+
+# Supports --autocorrect
+Style/TimeNow:
+
+Style/TopLevelMethodDefinition:
+
+# Supports --autocorrect
+Style/TrailingBodyOnClass:
+
+# Supports --autocorrect
+Style/TrailingBodyOnMethodDefinition:
+
+# Supports --autocorrect
+Style/TrailingBodyOnModule:
+
+# Supports --autocorrect
+Style/TrailingCommaInArguments:
+
+# Supports --autocorrect
+Style/TrailingCommaInArrayLiteral:
+
+# Supports --autocorrect
+Style/TrailingCommaInBlockArgs:
+
+# Supports --autocorrect
+Style/TrailingCommaInHashLiteral:
+
+# Supports --autocorrect
+Style/TrailingMethodEndStatement:
+
+# Supports --autocorrect
+Style/TrailingUnderscoreVariable:
+
+# Supports --autocorrect
+Style/TrivialAccessors:
+
+# Supports --autocorrect
+Style/UnlessElse:
+
+Style/UnlessLogicalOperators:
+
+# Supports --autocorrect
+Style/UnpackFirst:
+
+# Supports --autocorrect
+Style/VariableInterpolation:
+
+# Supports --autocorrect
+Style/WhenThen:
+
+# Supports --autocorrect
+Style/WhileUntilDo:
+
+# Supports --autocorrect
+Style/WhileUntilModifier:
+
+# Supports --autocorrect
+Style/WordArray:
+
+# Supports --autocorrect
+Style/YAMLFileRead:
+
+# Supports --autocorrect
+Style/YodaCondition:
+
+# Supports --autocorrect
+Style/YodaExpression:
+
+# Supports --autocorrect
+Style/ZeroLengthPredicate:
+
+--- stderr
+--- exit 0
