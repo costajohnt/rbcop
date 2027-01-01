@@ -221,8 +221,8 @@ pub struct Report {
     /// Failures while inspecting this file: a cop that stopped, corrections that loop, a thread
     /// that did not start.
     pub errors: Vec<String>,
-    /// What the command line prints as warnings for this file: a directive naming no department or
-    /// an unknown cop, a cop's own warning. They do not fail the run.
+    /// What the command line prints as warnings for this file: a directive that names a
+    /// cop without its department, a cop's own warning. They do not fail the run.
     pub warnings: Vec<String>,
 }
 

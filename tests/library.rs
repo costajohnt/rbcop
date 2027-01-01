@@ -506,7 +506,7 @@ fn directive_warnings_are_in_the_report_of_their_file_only() {
         warned.warnings,
         [format!(
             "{}: Warning: no department given for LineLength. Run `rubocop -a --only Migration/DepartmentName` to fix.",
-            rbcop::config::ruby_path(path)
+            rbcop::config::ruby_path(&rbcop::config::expand_path(path, &std::env::current_dir().unwrap()))
         )]
     );
     assert!(warned.errors.is_empty(), "{:?}", warned.errors);
