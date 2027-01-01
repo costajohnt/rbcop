@@ -312,7 +312,8 @@ pub struct Child<'a> {
 /// itself skips the files none of its cops may inspect, and those `cached` names), and returns
 /// what it reports (`Found`). With `implemented` empty RuboCop runs every cop,
 /// Lint/Syntax included: the files rbcop leaves wholly to it (Store::copless_plugin_file). Under -a/-A RuboCop corrects (and writes) first, so
-/// rbcop then inspects the result; its offenses refer to the source before correction.
+/// rbcop then inspects the result; each of its offenses refers to the source of the correction round
+/// that found it (`Offense::source`).
 ///
 /// Deliberate difference: RuboCop would write a file that resolves outside the project (`c.roots`)
 /// through its symlink, so those files go to a child without -a/-A.
@@ -425,21 +426,6 @@ fn run_child(
     }
     args.extend(files.iter().map(Into::into));
     pass_args(&mut cmd, &args, &dir)?;
-    // Under -a/-A the offsets refer to the source RuboCop read, which it then rewrites.
-    let originals: HashMap<&PathBuf, Arc<str>> = if c.autocorrect.is_some() {
-        files
-            .iter()
-            .filter_map(|p| {
-                let text = match c.stdin {
-                    Some(b) => String::from_utf8_lossy(b).into_owned(),
-                    None => std::fs::read_to_string(p).ok()?,
-                };
-                Some((p, Arc::from(text.replace("\r\n", "\n"))))
-            })
-            .collect()
-    } else {
-        HashMap::new()
-    };
     // Its stderr is passed on once it exits, without the handshake's line.
     let mut child = cmd
         .stdout(Stdio::inherit())
@@ -517,7 +503,7 @@ fn run_child(
             "rbcop: RBCOP_FALLBACK: {program} failed ({status}); set RBCOP_FALLBACK=0 to skip the cops rbcop cannot run"
         ));
     };
-    parse_report(body, program, &originals, &mut found)?;
+    parse_report(body, program, &mut found)?;
     Ok(found)
 }
 
@@ -652,14 +638,17 @@ fn pass_args(cmd: &mut Command, args: &[std::ffi::OsString], dir: &Remove) -> Re
 }
 
 /// Reads the lines RbcopFallbackFormatter wrote into `found`.
-fn parse_report(
-    body: &str,
-    program: &str,
-    originals: &HashMap<&PathBuf, Arc<str>>,
-    found: &mut Found,
-) -> Result<(), String> {
+fn parse_report(body: &str, program: &str, found: &mut Found) -> Result<(), String> {
     let mut names: HashMap<String, &'static str> = HashMap::new();
+    // Under -a/-A, the sources the offenses were found in: one per correction round (#1007).
+    let mut sources: Vec<Arc<str>> = Vec::new();
     for line in body.lines() {
+        if let Some(hex) = line.strip_prefix("rbcop-fallback-source\t") {
+            let bytes = unhex(hex).ok_or_else(|| format!("rbcop: RBCOP_FALLBACK: unexpected output from {program}"))?;
+            let text = rbcop::source::lossless(bytes);
+            sources.push(text.unwrap_or_else(|b| String::from_utf8_lossy(&b).into_owned()).into());
+            continue;
+        }
         if let Some(path) = line.strip_prefix("rbcop-fallback-uncached\t") {
             found.uncached.insert(PathBuf::from(unescape(path)));
             continue;
@@ -682,12 +671,25 @@ fn parse_report(
             continue;
         }
         let mut f: Vec<&str> = line.split('\t').collect();
-        // The corrections field is optional (a stand-in child may print the eleven before it).
-        if f.len() == 11 {
-            f.push("");
+        // The last two fields are optional (a stand-in child may print the eleven before them).
+        if matches!(f.len(), 11 | 12) {
+            f.resize(13, "");
         }
-        let [path, start, end, severity, correctable, corrected, global, cop, message, disabled, justification, edits] =
-            f[..]
+        let [
+            path,
+            start,
+            end,
+            severity,
+            correctable,
+            corrected,
+            global,
+            cop,
+            message,
+            disabled,
+            justification,
+            edits,
+            source,
+        ] = f[..]
         else {
             return Err(format!("rbcop: RBCOP_FALLBACK: unexpected output from {program}: {line}"));
         };
@@ -703,7 +705,7 @@ fn parse_report(
             correctable: correctable == "1",
             global: global == "1",
             corrected: corrected == "1",
-            source: originals.get(&path).cloned(),
+            source: source.parse().ok().and_then(|n: usize| sources.get(n).cloned()),
             disabled: disabled == "1",
             justification: (!justification.is_empty()).then(|| unescape(justification)),
             todo: false,
@@ -831,7 +833,7 @@ impl Server {
         let report = reply.get("report").map_or(String::new(), Json::string);
         let body = report.strip_suffix("rbcop-fallback-done\n").ok_or_else(|| failed("it did not finish"))?;
         let mut found = Found::default();
-        parse_report(body, &self.program, &HashMap::new(), &mut found).map_err(Failure::Request)?;
+        parse_report(body, &self.program, &mut found).map_err(Failure::Request)?;
         let strings = |key| reply.get(key).map_or(&[][..], Json::items).iter().map(Json::string).collect();
         Ok(Reply {
             offenses: found.offenses.into_values().flatten().collect(),
@@ -870,13 +872,17 @@ impl Drop for Server {
     }
 }
 
-/// One `begin,end,hex(replacement)` correction of the formatter's last field.
+/// One `begin,end,hex(replacement)` correction of the formatter's `corrections` field.
 pub fn parse_edit(s: &str) -> Option<(usize, usize, String)> {
     let mut f = s.split(',');
-    let (b, e, hex) = (f.next()?.parse().ok()?, f.next()?.parse().ok()?, f.next()?.as_bytes());
-    let bytes: Option<Vec<u8>> =
-        hex.chunks(2).map(|c| std::str::from_utf8(c).ok().and_then(|c| u8::from_str_radix(c, 16).ok())).collect();
-    Some((b, e, String::from_utf8_lossy(&bytes?).into_owned()))
+    let (b, e, bytes) = (f.next()?.parse().ok()?, f.next()?.parse().ok()?, unhex(f.next()?)?);
+    Some((b, e, String::from_utf8_lossy(&bytes).into_owned()))
+}
+
+/// The bytes Ruby's `unpack1('H*')` wrote.
+fn unhex(hex: &str) -> Option<Vec<u8>> {
+    let byte = |c: &[u8]| std::str::from_utf8(c).ok().and_then(|c| u8::from_str_radix(c, 16).ok());
+    hex.as_bytes().chunks(2).map(byte).collect()
 }
 
 fn unescape(s: &str) -> String {
@@ -917,6 +923,28 @@ mod tests {
             notice(&what(&BTreeSet::new(), false, &["rubocop-erb"]), false),
             "rbcop: not running the Ruby code of plugin rubocop-erb; set RBCOP_FALLBACK=1 to run them with RuboCop"
         );
+    }
+
+    /// #1007: each offense keeps the source of the correction round that found it.
+    #[test]
+    fn offenses_refer_to_their_rounds_source() {
+        let offense = |rest: &str| format!("a.rb\t0\t1\tconvention\t1\t1\t0\tA/B\tm\t0\t{rest}\n");
+        let body = [
+            "rbcop-fallback-source\t610a\n".to_string(),
+            offense("\t\t0"),
+            "rbcop-fallback-source\tc3a90a\n".into(),
+            offense("\t0,1,62\t1"),
+            offense("\t\t0"),
+            // Without -a/-A, and from a stand-in child.
+            offense("\t\t"),
+            offense("\t"),
+            offense(""),
+        ];
+        let mut found = Found::default();
+        parse_report(&body.concat(), "rubocop", &mut found).unwrap();
+        let sources: Vec<_> = found.offenses[Path::new("a.rb")].iter().map(|o| o.source.as_deref()).collect();
+        assert_eq!(sources, [Some("a\n"), Some("é\n"), Some("a\n"), None, None, None]);
+        assert!(parse_report("rbcop-fallback-source\tzz\n", "rubocop", &mut found).is_err());
     }
 
     #[test]

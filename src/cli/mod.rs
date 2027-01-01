@@ -2169,6 +2169,10 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                         format!("{}|fallback|{program}|{loaded}", signatures[&(std::sync::Arc::as_ptr(c) as usize)])
                     };
                     let hits = std::cell::RefCell::new(std::collections::HashMap::new());
+                    let child_key =
+                        |cache: &cache::Cache, p: &Path, c: &std::sync::Arc<Resolved>, loaded: &str, b: &[u8]| {
+                            cache.key(p, &signature(c, loaded), b).map(|k| k + cache::FALLBACK)
+                        };
                     // The key of each file the child is about to inspect, as it is now.
                     let misses = std::cell::RefCell::new(std::collections::HashMap::new());
                     let lookup = |loaded: &str| {
@@ -2176,7 +2180,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                         for (p, c) in &rest {
                             if let Some(cache) = cache
                                 && let Ok(b) = fs::read(p)
-                                && let Some(key) = cache.key(p, &signature(c, loaded), &b)
+                                && let Some(key) = child_key(cache, p, c, loaded, &b)
                             {
                                 match cache.load(&key, &b) {
                                     Some(report) => drop(hits.insert(p.clone(), report.offenses)),
@@ -2198,7 +2202,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                             let Some(before) = misses.get(p) else { continue };
                             let Ok(b) = fs::read(p) else { continue };
                             // A file edited since then: the child may have read either content.
-                            let Some(key) = cache.key(p, &signature(c, loaded), &b).filter(|k| k == before) else {
+                            let Some(key) = child_key(cache, p, c, loaded, &b).filter(|k| k == before) else {
                                 continue;
                             };
                             let report = FileReport {
