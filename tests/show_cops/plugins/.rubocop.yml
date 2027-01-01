@@ -6,6 +6,8 @@ plugins:
   - rubocop-rake
   - rubocop-sorbet
   - rubocop-graphql
+  - standard-custom
+  - rubocop-shopify
 AllCops:
   NewCops: enable
   SuggestExtensions: false

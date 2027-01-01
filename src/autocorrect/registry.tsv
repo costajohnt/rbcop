@@ -1134,3 +1134,6 @@ GraphQL/UnnecessaryArgumentCamelize	0
 GraphQL/UnnecessaryFieldAlias	1
 GraphQL/UnnecessaryFieldCamelize	0
 GraphQL/UselessMethodOption	0
+Standard/BlockSingleLineBraces	1
+Lint/NoReturnInMemoization	0
+Style/ProcCaseWhen	0

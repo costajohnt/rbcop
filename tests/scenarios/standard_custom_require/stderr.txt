@@ -1,0 +1,2 @@
+standard-custom extension supports plugin, specify `plugins: standard-custom` instead of `require: standard-custom` in .rubocop.yml.
+For more information, see https://docs.rubocop.org/rubocop/plugin_migration_guide.html.

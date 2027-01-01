@@ -120,14 +120,58 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         default_yml: include_str!("../../config/plugins/rubocop-graphql.yml"),
         obsoletion: None,
     },
+    NativePlugin {
+        gem: "standard-custom",
+        version: "1.0.2",
+        plugin_class: "Standard::Custom::Plugin",
+        departments: &["Standard"],
+        // The gem's config/base.yml, which is the file its plugin names.
+        default_yml: include_str!("../../config/plugins/standard-custom.yml"),
+        obsoletion: None,
+    },
+    // No cops and no file of rules: each loads another plugin's cops and builds its config from
+    // config/plugins/<gem>*.yml and that plugin's default.yml (config::object_rules).
+    NativePlugin {
+        gem: "standard-performance",
+        version: "1.9.0",
+        plugin_class: "Standard::Performance::Plugin",
+        departments: &[],
+        default_yml: "",
+        obsoletion: None,
+    },
+    NativePlugin {
+        gem: "standard-rails",
+        version: "1.6.0",
+        plugin_class: "Standard::Rails::Plugin",
+        departments: &[],
+        default_yml: "",
+        obsoletion: None,
+    },
+    // No department of its own: its cops join RuboCop's Lint and Style (ADDED_COPS).
+    NativePlugin {
+        gem: "rubocop-shopify",
+        version: "3.1.0",
+        plugin_class: "RuboCop::Shopify::Plugin",
+        departments: &[],
+        default_yml: include_str!("../../config/plugins/rubocop-shopify.yml"),
+        obsoletion: None,
+    },
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
     crate::plugin::plugins().find(|p| p.gem == gem)
 }
 
-/// The native plugin a cop belongs to, if any.
+/// The cops a native plugin registers in a department that is not its own (rubocop-shopify's
+/// `RuboCop::Cop::Lint.register_cop`), by gem: they exist only once that plugin is loaded.
+const ADDED_COPS: &[(&str, &[&str])] = &[("rubocop-shopify", &["Lint/NoReturnInMemoization", "Style/ProcCaseWhen"])];
+
+/// The native plugin a cop belongs to, if any: the one that adds it to another's department, else
+/// the one whose department it is in.
 pub fn plugin_of(cop: &str) -> Option<&'static NativePlugin> {
+    if let Some((gem, _)) = ADDED_COPS.iter().find(|(_, cops)| cops.contains(&cop)) {
+        return native_plugin(gem);
+    }
     let dept = department_of(cop);
     crate::plugin::plugins().find(|p| p.departments.contains(&dept))
 }
@@ -431,7 +475,13 @@ pub fn rspec_rails_load_error() -> Option<String> {
 
 /// Records that a native plugin's default.yml joined the default configuration.
 pub fn add_plugin_default(plugin: &'static NativePlugin) {
-    loaded(|l| l.configured.write().unwrap().get_or_insert_default().extend(plugin_cop_names(plugin.default_yml)));
+    add_default_yml(plugin.default_yml);
+}
+
+/// `add_plugin_default` for a config that is no plugin's default.yml: the one a plugin builds from
+/// `yml` (config::object_rules).
+pub fn add_default_yml(yml: &'static str) {
+    loaded(|l| l.configured.write().unwrap().get_or_insert_default().extend(plugin_cop_names(yml)));
 }
 
 /// Whether the default configuration got an entry for the cop from a native plugin's default.yml.

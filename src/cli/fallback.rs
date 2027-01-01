@@ -98,21 +98,48 @@ pub fn missing() -> Option<&'static str> {
 }
 
 /// Bundler's Gemfile lookup (BUNDLE_GEMFILE, else Gemfile or gems.rb in the working directory or a
-/// parent), and whether its lockfile has the rubocop gem among its specs.
-fn bundle_has_rubocop() -> bool {
+/// parent): the text of its lockfile.
+fn bundle_lockfile() -> Option<String> {
     let gemfile = match std::env::var_os("BUNDLE_GEMFILE").filter(|v| !v.is_empty()) {
         Some(g) => Some(PathBuf::from(g)),
         None => std::env::current_dir()
             .ok()
             .and_then(|cwd| cwd.ancestors().flat_map(|d| [d.join("Gemfile"), d.join("gems.rb")]).find(|p| p.is_file())),
     };
-    let Some(gemfile) = gemfile else { return false };
+    let gemfile = gemfile?;
     let lock = if gemfile.file_name().is_some_and(|n| n == "gems.rb") {
         gemfile.with_file_name("gems.locked")
     } else {
         PathBuf::from(format!("{}.lock", gemfile.display()))
     };
-    std::fs::read_to_string(lock).is_ok_and(|t| t.lines().any(|l| l.starts_with("    rubocop (")))
+    std::fs::read_to_string(lock).ok()
+}
+
+/// Whether the bundle has the rubocop gem among its specs.
+fn bundle_has_rubocop() -> bool {
+    bundle_lockfile().is_some_and(|t| t.lines().any(|l| l.starts_with("    rubocop (")))
+}
+
+/// Deliberate difference: one line on stderr when the bundle has other versions of RuboCop or of the
+/// loaded native plugins than rbcop implements, since offenses can then differ from that RuboCop's.
+/// Not in an editor or server context, nor with RBCOP_VERSION_NOTICE=0 (or `false`, `no`, `off`).
+pub fn version_notice(store: &rbcop::config::Store) {
+    let off = std::env::var_os("RBCOP_VERSION_NOTICE").is_some_and(|v| !v.is_empty() && rbcop::no_ruby::says_off(&v));
+    if off || EDITOR.load(Relaxed) {
+        return;
+    }
+    let Some(lock) = bundle_lockfile() else { return };
+    let gems: Vec<String> = store
+        .version_differences(&lock)
+        .into_iter()
+        .map(|(gem, theirs, ours)| format!("{gem} {theirs} (rbcop implements {ours})"))
+        .collect();
+    if !gems.is_empty() {
+        eprintln!(
+            "rbcop: the lockfile has {}: offenses can differ; set RBCOP_VERSION_NOTICE=0 to hide this",
+            gems.join(", ")
+        );
+    }
 }
 
 fn on_path(name: &str) -> bool {
