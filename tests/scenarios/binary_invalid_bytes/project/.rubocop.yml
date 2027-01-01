@@ -1,0 +1,17 @@
+AllCops:
+  DisabledByDefault: true
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Style/FrozenStringLiteralComment:
+  Enabled: true
+Style/StringLiterals:
+  Enabled: true
+Style/WordArray:
+  Enabled: true
+  MinSize: 2
+Layout/SpaceAfterComma:
+  Enabled: true
+Layout/TrailingWhitespace:
+  Enabled: true
+Layout/CommentIndentation:
+  Enabled: true

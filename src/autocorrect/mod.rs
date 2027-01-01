@@ -384,6 +384,7 @@ fn inspection_loop(
     let first = (written.clone(), view.clone());
     let limit = growth_limit(view.as_ref().map_or(0, |v| v.len()));
     let mut first_found = (Vec::new(), Vec::new());
+    let mut recoded = false;
     loop {
         // check_for_infinite_loop, then the iteration limit.
         if let Some(start) = seen.iter().position(|s| s.is_some() && *s == written) {
@@ -432,6 +433,10 @@ fn inspection_loop(
                 if !changed {
                     first_found = (by_iteration[0].clone(), disabled.clone());
                 }
+                if crate::source::misreads_raw_bytes(&current, &w) {
+                    recoded = true;
+                    break;
+                }
                 view = reread(&w, on_disk);
                 written = Some(w);
                 changed = true;
@@ -442,10 +447,19 @@ fn inspection_loop(
     // Nothing is corrected in a file with a syntax error, so one found after a correction is the
     // corrections' own. RuboCop leaves the broken file; here the source stays as it was given.
     let broken = |offenses: &Vec<Offense>| offenses.iter().any(|o| o.cop == "Lint/Syntax");
-    if changed && error.is_none() && by_iteration.last().is_some_and(broken) && !keep_broken_corrections() {
-        let cause = by_iteration.len().checked_sub(2).map_or(String::new(), |i| cop_names(&by_iteration[i]));
+    let unsaved = if recoded {
+        // No later pass: the text no longer says which bytes it stands for.
+        Some(("change the source's encoding", 1))
+    } else if changed && error.is_none() && by_iteration.last().is_some_and(broken) && !keep_broken_corrections() {
+        Some(("leave a syntax error", 2))
+    } else {
+        None
+    };
+    // `back`: how many passes from the end the cause is.
+    if let Some((what, back)) = unsaved {
+        let cause = by_iteration.len().checked_sub(back).map_or(String::new(), |i| cop_names(&by_iteration[i]));
         error = Some(format!(
-            "Autocorrection of {} was not saved: it would leave a syntax error (caused by {cause})",
+            "Autocorrection of {} was not saved: it would {what} (caused by {cause})",
             crate::config::ruby_path(path)
         ));
         let mut found;

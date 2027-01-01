@@ -1,8 +1,8 @@
 # Loaded by `rubocop --require` when rbcop runs RuboCop for the cops it does not implement
 # (src/cli/fallback.rs). One line per offense (and `rbcop-fallback-uncached<TAB>path` after a file a cop
-# raised an error or a warning on), whether a cop has an external dependency, whether a cop raised
-# an error, `rbcop-fallback-custom<TAB>cop<TAB>autocorrect` for each cop rbcop implements whose class
-# the required code replaced or patched (#809), then `rbcop-fallback-done`. Offenses are tab-separated:
+# raised an error or a warning on), whether a cop raised an error,
+# `rbcop-fallback-custom<TAB>cop<TAB>autocorrect` for each cop rbcop implements whose class the
+# required code replaced or patched (#809), then `rbcop-fallback-done`. Offenses are tab-separated:
 #   path  begin_byte  end_byte  severity  correctable  corrected  global  cop  message  disabled  justification
 #   corrections  source
 # (justification empty when there is none; disabled offenses come only under --display-suppressed)
@@ -102,12 +102,16 @@ class RbcopFallbackFormatter < RuboCop::Formatter::BaseFormatter
 
   # With rbcop's result cache (#805, RBCOP_FALLBACK_HANDSHAKE: a directory), before any file is
   # inspected, where ResultCache.source_checksum would read them: the Ruby files loaded (but
-  # this one, in a fresh directory each run) go to `loaded` there, a line to stderr says so, and
-  # rbcop answers on fd 3 with the files it has offenses for, which are then skipped.
-  def started(_target_files)
+  # this one, in a fresh directory each run) go to `loaded` there, `path<TAB>checksum` of each file
+  # rbcop may cache to `checksums` (#1001), a line to stderr says so, and rbcop answers on fd 3
+  # with the files it has offenses for, which are then skipped.
+  def started(target_files)
     RbcopFiles.take_foreign_cops(options)
     dir = ENV.fetch('RBCOP_FALLBACK_HANDSHAKE', nil) or return
 
+    # Before `loaded`: a directory's configuration may require more Ruby files.
+    checksums = RbcopFiles.runner.send(:rbcop_checksums, target_files)
+    File.write(File.join(dir, 'checksums'), checksums.map { |file, sum| "#{esc(file)}\t#{sum}\n" }.join)
     here = [File.dirname(File.expand_path(__FILE__)), File.dirname(File.realpath(__FILE__))]
     File.write(File.join(dir, 'loaded'), $LOADED_FEATURES.reject { |f| f.start_with?(*here) }.join("\n"))
     STDERR.write("\x1Erbcop-fallback-loaded\n")
@@ -118,16 +122,12 @@ class RbcopFallbackFormatter < RuboCop::Formatter::BaseFormatter
     nil
   end
 
-  # rbcop checks for this line: RuboCop ran to the end (Runner calls it from an ensure). Before
-  # it, whether a cop it may run has an external dependency (ResultCache#context_checksum),
-  # which rbcop's cache cannot key on. Only loaded cop classes count: Registry#cops would load
-  # every lazily registered cop (0.3 s), and a cop that was never loaded did not run.
+  # rbcop checks for the last line: RuboCop ran to the end. Runner calls this from an ensure, also
+  # when an exception ends the run ($!). One that RuboCop does not rescue (NotImplementedError)
+  # exits 1, as offenses do, and the files not inspected would count as clean.
   def finished(_inspected_files)
-    except = Array(options[:except])
-    output.puts 'rbcop-fallback-external-dependency' if ObjectSpace.each_object(Class).any? do |c|
-      c < RuboCop::Cop::Base && c.name && !except.include?(c.cop_name) &&
-        c.instance_method(:external_dependency_checksum).owner != RuboCop::Cop::Base
-    end
+    return if $!
+
     # Runner#errors is not empty: RuboCop's run fails (ExecuteRunner#runner_status).
     output.puts 'rbcop-fallback-errors' if RbcopFiles::ERRORED.any?
     RbcopFiles::FOREIGN.each { |c| output.puts "rbcop-fallback-custom\t#{c.cop_name}\t#{c.support_autocorrect? ? 1 : 0}" }
@@ -172,19 +172,27 @@ module RbcopFiles
   DIRECTIVE = /(?:rubocop|standard)\s*:\s*[\w-]+.*/
   FOREIGN = []
 
+  class << self
+    attr_accessor :runner
+  end
+
+  # Whether a cop class declares an external dependency (Base's own checksum is nil).
+  def self.dependent?(cop) = cop.instance_method(:external_dependency_checksum).owner != RuboCop::Cop::Base
+
   # A cop rbcop implements (excluded here) whose registered class is not RuboCop's or a native
   # plugin's own, as the Ruby code the config requires can make it: a class of its own with the
   # same badge (`Class.new`, #809) or a module prepended or included into the cop's class
   # (rubocop-inflector, #819). Such a class, or a method of it or of its ancestors below
   # Base, comes from a file outside those gems and Ruby's own library. RuboCop runs that class,
   # so the child does (it is taken off --except) and rbcop does not. Lazily registered cops not
-  # loaded yet are RuboCop's own.
+  # loaded yet are RuboCop's own. What the user excludes (RBCOP_FALLBACK_EXCEPT) stays excluded.
   def self.take_foreign_cops(options)
     except = Array(options[:except])
     return if except.empty?
 
+    excluded = ENV.fetch('RBCOP_FALLBACK_EXCEPT', '').split(',')
     # A server asks for every request: the answer changes only with the Ruby files loaded.
-    seen = [$LOADED_FEATURES.size, except]
+    seen = [$LOADED_FEATURES.size, except, excluded]
     if @seen == seen
       options[:except] = except - FOREIGN.map(&:cop_name)
       return
@@ -192,7 +200,7 @@ module RbcopFiles
     @seen = seen
     FOREIGN.clear
 
-    native = except.to_set
+    native = (except - excluded).to_set
     gems = %w[rubocop rubocop-ast] + ENV.fetch('RBCOP_NATIVE_GEMS', '').split(',')
     roots = gems.filter_map { |g| Gem.loaded_specs[g]&.full_gem_path }
     roots << File.expand_path('../../../..', Object.const_source_location('RuboCop::Cop::Base').first)
@@ -221,10 +229,51 @@ module RbcopFiles
 end
 
 RuboCop::Runner.prepend(Module.new do
+  private def inspect_files(files)
+    RbcopFiles.runner = self
+    super
+  end
+
+  # The files rbcop may cache, each with what ResultCache#context_checksum would hash for it: the
+  # checksum of its config's standby team (empty when no cop of the team declares a dependency).
+  # In file order, as each config's registry holds the cops loaded by then. Left out: a file of a
+  # config whose checksum raises (process_file then raises it, as RuboCop does), and one with a
+  # directive that may opt in a dependent cop its config disables. Such a cop is not in the
+  # team, so RuboCop's own cache misses a change of its dependency.
+  private def rbcop_checksums(files)
+    by_config = {}.compare_by_identity
+    files.filter_map do |file|
+      config = @config_store.for_file(file)
+      checksum, disabled = by_config[config] ||= rbcop_checksum(config)
+      next unless checksum
+      next [file, checksum] if disabled.empty?
+
+      registry = mobilized_cop_classes(config)
+      opted_in = rbcop_named(rbcop_directives(file), disabled).filter_map { |name| registry.find_by_cop_name(name) }
+      [file, checksum] if opted_in.none? { |cop| RbcopFiles.dependent?(cop) }
+    rescue StandardError, ScriptError
+      nil
+    end
+  end
+
+  # The checksum for `config`'s files (nil when it raises), and the names of the cops it disables
+  # that are dependent or not loaded yet. The team is built early only for a dependent cop.
+  private def rbcop_checksum(config)
+    registry = mobilized_cop_classes(config)
+    enabled = registry.enabled(config)
+    dependent = enabled.any? { |cop| RbcopFiles.dependent?(cop) }
+    disabled = registry.instance_variable_get(:@cops_by_badge).reject do |_badge, cop|
+      cop.is_a?(Class) && (enabled.include?(cop) || !RbcopFiles.dependent?(cop))
+    end
+    [dependent ? standby_team(config).external_dependency_checksum : '', disabled.keys.map(&:to_s)]
+  rescue StandardError, ScriptError
+    [nil, []]
+  end
+
   private def process_file(file)
     # Runner#file_offense_cache: with RuboCop's cache on (rbcop's here) the standby team is built
-    # for every file's config, inspected or not.
-    standby_team(@config_store.for_file(file)) if ENV['RBCOP_FALLBACK_HANDSHAKE']
+    # for every file's config, inspected or not, and asked for its checksum.
+    standby_team(@config_store.for_file(file)).external_dependency_checksum if ENV['RBCOP_FALLBACK_HANDSHAKE']
     return [] if RbcopFiles::CACHED.include?(File.expand_path(file))
     return [] unless ENV['RBCOP_FALLBACK_SYNTAX'] || rbcop_inspects?(file)
 
@@ -262,15 +311,24 @@ RuboCop::Runner.prepend(Module.new do
   # A directive in the file may opt one of the child's cops in (any mode, naming the cop or its
   # department).
   private def rbcop_opted_in?(file)
-    lines = (@options[:stdin]&.b || File.binread(file)).scan(RbcopFiles::DIRECTIVE)
+    lines = rbcop_directives(file)
     return false if lines.empty?
 
     @rbcop_names ||= RuboCop::Cop::Registry.global.names - Array(@options[:except]) - ['Lint/Syntax']
-    @rbcop_names.any? do |name|
+    rbcop_named(lines, @rbcop_names).any?
+  rescue SystemCallError
+    true
+  end
+
+  private def rbcop_directives(file)
+    (@options[:stdin]&.b || File.binread(file)).scan(RbcopFiles::DIRECTIVE)
+  end
+
+  # Those of `names` the directives may name, themselves or by their department.
+  private def rbcop_named(lines, names)
+    names.select do |name|
       department, _, cop = name.rpartition('/')
       lines.any? { |l| l.include?(cop) || (!department.empty? && l.include?(department)) }
     end
-  rescue SystemCallError
-    true
   end
 end)
