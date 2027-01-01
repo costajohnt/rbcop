@@ -33,6 +33,10 @@ One line per script; each header documents its arguments. Gates take RuboCop fro
 - `gen_node_kinds.py`: src/node_kind.rs.
 - `cop_inventory.rb`: docs/cop-inventory.tsv (porting inventory).
 
+## Porting a project's custom cops (`port-custom-cops/`, docs/porting-custom-cops.md)
+- `port-custom-cops/scaffold.sh`, `scaffold.rb`: a crate for the Ruby cops a project's config requires, every cop a stub RuboCop runs.
+- `port-custom-cops/parity.sh`, `compare.rb`: ported cops against live RuboCop on that project, per cop, `-a` and `-A` included.
+
 ## Upgrading RuboCop
 - `rubocop_delta.rb`: what changed between two RuboCop releases (docs/upgrading-rubocop.md).
 - `prism-patch.sh`: rebuild vendor/ruby-prism from the crates.io crate and vendor/ruby-prism.patches.

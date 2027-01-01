@@ -237,6 +237,49 @@ fn cops_of_newer_releases_are_not_unrecognized() {
     }
 }
 
+/// A lockfile whose RuboCop or loaded plugins are not the versions rbcop implements: one line on
+/// stderr; stdout and the exit status stay as they were.
+#[test]
+fn other_locked_versions_are_named() {
+    let dir = project("versions");
+    let config = "plugins:\n  - rubocop-minitest\nAllCops:\n  NewCops: disable\n  SuggestExtensions: false\n";
+    fs::write(dir.join(".rubocop.yml"), config).unwrap();
+    fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1\n").unwrap();
+    let lock = |rubocop: &str, minitest: &str| {
+        let specs = format!("    rubocop ({rubocop})\n    rubocop-minitest ({minitest})\n    rubocop-rspec (0.1.0)\n");
+        fs::write(dir.join("Gemfile.lock"), format!("GEM\n  remote: https://rubygems.org/\n  specs:\n{specs}"))
+            .unwrap();
+    };
+    let run = |args: &[&str], notice: &str| {
+        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        cmd.env("HOME", &*dir).env("RBCOP_VERSION_NOTICE", notice).args(["-f", "e"]).args(args);
+        let out = cmd.current_dir(&dir).stdin(std::process::Stdio::null()).output().unwrap();
+        assert_eq!((out.status.code(), text(&out.stdout)), (Some(0), String::new()), "{}", text(&out.stderr));
+        text(&out.stderr)
+    };
+    let core = rbcop::config::RUBOCOP_VERSION;
+    let minitest = rbcop::helpers::cop_registry::native_plugin("rubocop-minitest").unwrap().version;
+    let line = |gems: &str| {
+        format!("rbcop: the lockfile has {gems}: offenses can differ; set RBCOP_VERSION_NOTICE=0 to hide this\n")
+    };
+    // The same versions, or no lockfile. rubocop-rspec is not loaded, so it does not count.
+    assert_eq!(run(&["a.rb"], ""), "");
+    lock(core, minitest);
+    assert_eq!(run(&["a.rb"], ""), "");
+    // Older and newer ones.
+    lock("1.80.0", minitest);
+    let old_core = format!("rubocop 1.80.0 (rbcop implements {core})");
+    assert_eq!(run(&["a.rb"], ""), line(&old_core));
+    lock("1.80.0", "99.1.0");
+    let both = line(&format!("{old_core}, rubocop-minitest 99.1.0 (rbcop implements {minitest})"));
+    assert_eq!(run(&["a.rb"], ""), both);
+    assert_eq!(run(&["-a", "a.rb"], "1"), both);
+    // Turned off, and in an editor.
+    assert_eq!(run(&["a.rb"], "0"), "");
+    assert_eq!(run(&["a.rb"], "off"), "");
+    assert_eq!(run(&["--editor-mode", "a.rb"], ""), "");
+}
+
 /// A `require:` entry RuboCop cannot load (FeatureLoader's LoadError) stops the run with exit 2
 /// before anything is inspected, whether a gem, a `./` path or a bare relative path (a $LOAD_PATH
 /// feature, not a project file).
@@ -1500,6 +1543,154 @@ fn fallback_corrections_are_reported() {
     }
     let _ = fs::remove_dir_all(&ours);
     let _ = fs::remove_dir_all(&theirs);
+}
+
+/// #1007: cops whose corrections change a line's length (`foo`), are corrected again in the next
+/// round (`barbar`, in r*.rb), add a line (`split`) or come only under -A (`nap`), and one that
+/// corrects nothing (global variables).
+const ROUNDS: &str = r#"module RuboCop
+  module Cop
+    module Custom
+      class Renamed < Base
+        extend AutoCorrector
+        def on_send(node)
+          return unless node.receiver.nil? && (to = self.class::TO[node.method_name])
+          add_offense(node.loc.selector, message: "Not #{node.method_name}.") { |c| c.replace(node.loc.selector, to) }
+        end
+      end
+      class NoFoo < Renamed
+        TO = { foo: 'barbar', longer_name: 'é', split: "x\n  .y" }.freeze
+      end
+      class NoBarbar < Renamed
+        TO = { barbar: 'né' }.freeze
+      end
+      class NoNap < Renamed
+        TO = { nap: 'siesta' }.freeze
+      end
+      class NoGvar < Base
+        def on_gvar(node)
+          add_offense(node, message: 'No global variables.')
+        end
+      end
+    end
+  end
+end
+"#;
+
+const ROUNDS_CONFIG: &str = "require:\n  - ./rounds.rb\nAllCops:\n  DisabledByDefault: true\n  SuggestExtensions: \
+                             false\nCustom/NoFoo:\n  Enabled: true\nCustom/NoBarbar:\n  Enabled: true\n  Include:\n    \
+                             - r*.rb\nCustom/NoNap:\n  Enabled: true\n  SafeAutoCorrect: false\nCustom/NoGvar:\n  \
+                             Enabled: true\n";
+
+fn rounds_project(name: &str, config: &str, files: &[(&str, &[u8])]) -> Project {
+    let dir = project(name);
+    for f in ["a.rb", "b.rb", "no_foo.rb"] {
+        fs::remove_file(dir.join(f)).unwrap();
+    }
+    fs::write(dir.join(".rubocop.yml"), format!("{ROUNDS_CONFIG}{config}")).unwrap();
+    fs::write(dir.join("rounds.rb"), ROUNDS).unwrap();
+    for (f, source) in files {
+        fs::write(dir.join(f), source).unwrap();
+    }
+    dir
+}
+
+/// What `program` prints for `args` in `dir` (`stdin`: piped to it), without what names the
+/// directory or the Ruby that runs.
+fn printed(program: &str, dir: &Path, args: &[&str], stdin: &[u8]) -> String {
+    let mut child = command(program)
+        .env("HOME", dir)
+        .env("RBCOP_FALLBACK", "1")
+        .args(["--cache", "false"])
+        .args(args)
+        .current_dir(dir)
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    // Without --stdin it may end before it has read this.
+    let _ = std::io::Write::write_all(&mut child.stdin.take().unwrap(), stdin);
+    let out = child.wait_with_output().unwrap();
+    let ruby = regex::Regex::new(r#""ruby_version":"[^"]*","ruby_patchlevel":"[^"]*""#).unwrap();
+    let all = format!("{}\n{}\n{:?}", text(&out.stdout), text(&out.stderr), out.status.code());
+    ruby.replace_all(&all, "RUBY").replace(&rbcop::config::ruby_path(dir), "DIR")
+}
+
+/// #1007: under -a/-A RuboCop inspects a file again after each round of corrections, and locates an
+/// offense in the source it was found in: a corrected one in its own round's, one that is left in the
+/// last round's.
+#[test]
+fn fallback_offenses_are_located_in_their_correction_round() {
+    if !have_rubocop() {
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
+        return;
+    }
+    let files: &[(&str, &[u8])] = &[
+        ("earlier_line.rb", b"foo 1\nputs $stdout\n"),
+        ("later_line.rb", b"puts $a\nfoo 1\n"),
+        ("same_line.rb", b"p $a; foo $b; foo $c\nputs $d\n"),
+        ("shorter.rb", b"longer_name 1\nputs $a; longer_name $b\n"),
+        ("more_lines.rb", b"split\nputs $a\n"),
+        ("multibyte.rb", "x = 'é日😀'; foo $a, 'é', $b\ny = 'é'; puts $c\n".as_bytes()),
+        ("r1.rb", b"foo $a; barbar $b\nputs $c; foo $d\n"),
+        ("unsafe.rb", b"nap $a; foo $b\nputs $c\n"),
+        ("suppressed.rb", b"foo 1\nputs $a # rubocop:disable Custom/NoGvar\nputs $b\n"),
+        ("crlf.rb", b"foo 1\r\nputs $a\r\n"),
+        ("bom.rb", b"\xEF\xBB\xBFfoo 1\nputs $a\n"),
+        ("latin1.rb", b"# encoding: iso-8859-1\nx = '\xE9'; foo 1\ny = '\xE9'; puts $a\n"),
+        ("no_newline.rb", b"foo 1\nputs 1 if $a"),
+    ];
+    let formats = ["-f", "e", "-f", "clang", "-f", "json"];
+    for flags in [&["-a"][..], &["-A"], &["-a", "--no-parallel"], &["-a", "-F", "--fail-level", "F"]] {
+        let (ours, theirs) = (rounds_project("round-ours", "", files), rounds_project("round-theirs", "", files));
+        let args = [flags, &formats[..]].concat();
+        let expected = printed("rubocop", &theirs, &args, b"");
+        assert!(expected.contains("earlier_line.rb:2:6: C: No global variables."), "{expected}");
+        assert_eq!(printed(RBCOP, &ours, &args, b""), expected, "{flags:?}");
+        for (f, _) in files {
+            assert_eq!(fs::read(ours.join(f)).unwrap(), fs::read(theirs.join(f)).unwrap(), "{flags:?} {f}");
+        }
+    }
+    let dir = rounds_project("round-stdin", "", &[]);
+    for (f, source) in files.iter().filter(|(f, _)| ["earlier_line.rb", "multibyte.rb", "r1.rb", "crlf.rb"].contains(f))
+    {
+        let args = [&["-A"][..], &formats[..4], &["--stdin", f]].concat();
+        assert_eq!(printed(RBCOP, &dir, &args, source), printed("rubocop", &dir, &args, source), "--stdin {f}");
+    }
+}
+
+/// #1007: rbcop's own cops correct after RuboCop's last round, so a line both sides correct is
+/// located differently (docs/known-gaps.md): RuboCop's cops never see what rbcop corrects, and
+/// rbcop's never see the source before RuboCop's corrections. Elsewhere the two agree.
+#[test]
+fn fallback_positions_beside_native_corrections() {
+    if !have_rubocop() {
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
+        return;
+    }
+    let native = "Style/StringLiterals:\n  Enabled: true\nStyle/HashSyntax:\n  Enabled: true\nStyle/Semicolon:\n  \
+                  Enabled: true\n";
+    let run = |source: &str| {
+        let files: &[(&str, &[u8])] = &[("a.rb", source.as_bytes())];
+        let (ours, theirs) = (rounds_project("both-ours", native, files), rounds_project("both-theirs", native, files));
+        let args = ["-a", "-f", "e", "a.rb"];
+        let result = (printed(RBCOP, &ours, &args, b""), printed("rubocop", &theirs, &args, b""));
+        assert_eq!(fs::read(ours.join("a.rb")).unwrap(), fs::read(theirs.join("a.rb")).unwrap(), "{source}");
+        result
+    };
+    let (ours, theirs) = run("x = \"a\"\nfoo 1\nputs $a\nputs \"b\"\n");
+    assert_eq!(ours, theirs);
+    // (source, the offense, where rbcop has it, where RuboCop has it)
+    for (source, offense, ours_at, theirs_at) in [
+        ("p(:a => $a)\n", "C: Custom/NoGvar", "1:9", "1:6"),
+        ("x = 1; y = 2\nputs $a\n", "C: Custom/NoGvar", "2:6", "3:6"),
+        ("foo \"a\"\n", "C: [Corrected] Style/StringLiterals", "1:8", "1:5"),
+    ] {
+        let (ours, theirs) = run(source);
+        assert!(ours.contains(&format!("a.rb:{ours_at}: {offense}")), "{source}{ours}");
+        assert!(theirs.contains(&format!("a.rb:{theirs_at}: {offense}")), "{source}{theirs}");
+    }
 }
 
 /// #805 review N3: a loaded Ruby file edited to the same size with its modification time kept is

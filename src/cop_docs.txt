@@ -9707,6 +9707,74 @@ L                     some_value
 L                   else
 L                     do_something
 L                   end
+C Lint/NoReturnInMemoization
+S Details
+L Checks for the use of a `return` with a value in `begin..end` blocks
+L in the context of instance variable assignment such as memoization.
+L Using `return` with a value in these blocks can lead to unexpected behavior
+L as the `return` will exit the method that contains and not set the values
+L of the instance variable.
+S Example
+L   # bad
+L   def foo
+L     @foo ||= begin
+L       return 1 if bar
+L       2
+L     end
+L   end
+L 
+L   # bad
+L   def foo
+L     @foo = begin
+L       return 1 if bar
+L       2
+L     end
+L   end
+L 
+L   # bad
+L   def foo
+L     @foo += begin
+L       return 1 if bar
+L       2
+L     end
+L   end
+L 
+L   # bad - using return in rescue blocks still exits the method
+L   def foo
+L     @foo ||= begin
+L       bar
+L     rescue
+L       return 2 if baz
+L     end
+L   end
+L 
+L   # good
+L   def foo
+L     @foo ||= begin
+L       if bar
+L         1
+L       else
+L         2
+L       end
+L     end
+L   end
+L 
+L   # good - not an assignment to an instance variable
+L   def foo
+L     foo = begin
+L       return 1 if bar
+L       2
+L     end
+L   end
+L 
+L   # good - proper exception handling without return
+L   def foo
+L     @foo ||= begin
+L       bar
+L     rescue
+L       baz ? 2 : 3
+L     end
+L   end
 C Lint/NonAtomicFileOperation
 S Details
 L Checks for non-atomic file operation.
@@ -33134,6 +33202,60 @@ L   p = Proc.new { |n| puts n }
 L 
 L   # good
 L   p = proc { |n| puts n }
+C Style/ProcCaseWhen
+S Details
+L Checks for `case` statements whose `when` conditions are only proc/lambda
+L literals and value literals (with at least one proc).
+L 
+L Such a `case` is just a harder-to-read `if`/`elsif` tree with a needless
+L performance cost: a `when` clause matches using `pattern === subject`,
+L and for a proc `Proc#===` is an alias for `Proc#call`. Every inline proc
+L literal therefore allocates a brand new `Proc` object each time the
+L `case` is evaluated (on a hot path, once per branch per call) and adds
+L `Proc#call` indirection, where an `if`/`elsif` allocates nothing. For a
+L value literal (number, string, symbol, `nil`, `true`, `false`) `===` is
+L `==`, so the whole statement is exactly equivalent to `if`/`elsif` using
+L `Proc#call` and `==`. Use `if`/`elsif` instead.
+L 
+L Constants assigned a proc literal or a value literal *in the same file*
+L are resolved and treated as such. Constants defined in other files cannot
+L be resolved: a bare `when SOME_CONST` is indistinguishable from matching
+L against a class, so those are left alone to avoid flagging idiomatic
+L `case obj when SomeClass`.
+L 
+L Cases that use class, range, or regexp patterns are also left alone:
+L those rely on `===` in ways that read far worse as `if` conditions
+L (`is_a?`, `cover?`, `match?`), which is exactly what `case` is for.
+S Example
+L   # bad - every `when` is a proc (a new proc is allocated on each call)
+L   case value
+L   when ->(x) { x > 10 } then :big
+L   when ->(x) { x < 0 }  then :negative
+L   else :other
+L   end
+L 
+L   # bad - only procs and value literals (including value-literal constants)
+L   NAME = "widget"
+L   case value
+L   when NAME             then :named
+L   when ->(x) { x > 10 } then :big
+L   end
+L 
+L   # good - no proc allocation, and easier to read
+L   if value > 10
+L     :big
+L   elsif value < 0
+L     :negative
+L   else
+L     :other
+L   end
+L 
+L   # good - a class/range/regexp pattern makes `case` the clearer choice,
+L   # even alongside a proc.
+L   case value
+L   when Integer          then :int
+L   when ->(x) { x > 10 } then :big
+L   end
 C Style/QuotedSymbols
 S Details
 L Checks if the quotes used for quoted symbols match the configured defaults.

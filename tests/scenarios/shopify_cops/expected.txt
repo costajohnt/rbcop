@@ -1,0 +1,251 @@
+Gemfile:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+memo.rb:101:22: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:101:22: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:101:7: W: Lint/UnreachableLoop: This loop will have at most one iteration.
+memo.rb:102:12: C: [Correctable] Style/RedundantReturn: Redundant `return` detected.
+memo.rb:102:12: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:102:7: W: [Correctable] Lint/Void: `-> { return 2 }` used in void context.
+memo.rb:103:7: W: Lint/NestedMethodDefinition: Method definitions must not be nested. Use `lambda` instead.
+memo.rb:104:9: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:109:9: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+memo.rb:110:11: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:110:11: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:118:3: R: Metrics/MethodLength: Method has too many lines. [13/10]
+memo.rb:120:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:120:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:130:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:130:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:134:20: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:134:20: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:134:43: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+memo.rb:134:5: C: [Correctable] Naming/MemoizedInstanceVariableName: Memoized variable `@o` does not match method name `j`. Use `@j` instead.
+memo.rb:137:3: R: Metrics/AbcSize: Assignment Branch Condition size for `k` is too high. [<6, 16, 15> 22.74/17]
+memo.rb:137:3: R: Metrics/CyclomaticComplexity: Cyclomatic complexity for `k` is too high. [16/7]
+memo.rb:137:3: R: Metrics/MethodLength: Method has too many lines. [24/10]
+memo.rb:137:3: R: Metrics/PerceivedComplexity: Perceived complexity for `k` is too high. [16/8]
+memo.rb:141:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:141:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:156:11: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+memo.rb:15:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:15:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:160:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:160:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:164:24: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:164:24: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:165:17: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:165:17: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:168:3: R: Metrics/MethodLength: Method has too many lines. [14/10]
+memo.rb:175:14: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+memo.rb:176:7: W: Lint/UnreachableLoop: This loop will have at most one iteration.
+memo.rb:178:12: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+memo.rb:178:5: C: [Correctable] Naming/MemoizedInstanceVariableName: Memoized variable `@p` does not match method name `l`. Use `@l` instead.
+memo.rb:180:9: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:180:9: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:187:28: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:187:28: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:187:9: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+memo.rb:191:3: R: Metrics/AbcSize: Assignment Branch Condition size for `n` is too high. [<8, 19, 9> 22.49/17]
+memo.rb:191:3: R: Metrics/CyclomaticComplexity: Cyclomatic complexity for `n` is too high. [10/7]
+memo.rb:191:3: R: Metrics/MethodLength: Method has too many lines. [29/10]
+memo.rb:191:3: R: Metrics/PerceivedComplexity: Perceived complexity for `n` is too high. [10/8]
+memo.rb:192:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not 0) spaces for indentation.
+memo.rb:193:5: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:193:5: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:197:3: C: Style/ClassVars: Replace class var @@cv with a class instance var.
+memo.rb:198:5: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:202:3: C: Style/GlobalVars: Do not introduce global variables.
+memo.rb:203:5: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:213:5: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:213:5: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:217:17: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:217:17: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:219:5: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:223:3: C: Style/ClassVars: Replace class var @@z with a class instance var.
+memo.rb:224:5: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:231:3: W: [Correctable] Lint/OrAssignmentToConstant: Avoid using or-assignment with constants.
+memo.rb:232:3: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:232:3: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:232:3: W: [Correctable] Lint/TopLevelReturnWithArgument: Top level return with argument detected.
+memo.rb:236:6: W: [Correctable] Lint/OrAssignmentToConstant: Avoid using or-assignment with constants.
+memo.rb:237:3: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:237:3: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:237:3: W: [Correctable] Lint/TopLevelReturnWithArgument: Top level return with argument detected.
+memo.rb:23:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:242:3: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:242:3: W: [Correctable] Lint/TopLevelReturnWithArgument: Top level return with argument detected.
+memo.rb:247:3: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:247:3: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:247:3: W: [Correctable] Lint/TopLevelReturnWithArgument: Top level return with argument detected.
+memo.rb:31:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:31:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:39:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:39:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:47:5: C: [Correctable] Style/RedundantAssignment: Redundant assignment before returning detected.
+memo.rb:48:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:4:1: R: Metrics/ClassLength: Class has too many lines. [180/100]
+memo.rb:58:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:65:3: R: Metrics/AbcSize: Assignment Branch Condition size for `h` is too high. [<5, 15, 11> 19.26/17]
+memo.rb:65:3: R: Metrics/CyclomaticComplexity: Cyclomatic complexity for `h` is too high. [12/7]
+memo.rb:65:3: R: Metrics/MethodLength: Method has too many lines. [20/10]
+memo.rb:65:3: R: Metrics/PerceivedComplexity: Perceived complexity for `h` is too high. [12/8]
+memo.rb:66:5: C: Style/ClassVars: Replace class var @@h with a class instance var.
+memo.rb:67:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:67:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:71:5: C: Style/GlobalVars: Do not introduce global variables.
+memo.rb:72:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:77:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:77:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:7:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:7:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:82:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.
+memo.rb:82:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:87:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.
+memo.rb:93:3: R: Metrics/CyclomaticComplexity: Cyclomatic complexity for `i` is too high. [10/7]
+memo.rb:93:3: R: Metrics/MethodLength: Method has too many lines. [19/10]
+memo.rb:93:3: R: Metrics/PerceivedComplexity: Perceived complexity for `i` is too high. [10/8]
+memo.rb:96:7: C: [Correctable] Layout/IndentationWidth: Use 2 (not -5) spaces for indentation.
+memo.rb:99:5: W: [Correctable] Layout/EndAlignment: `end` at 99, 4 is not aligned with `if` at 95, 11.
+procs.rb:103:16: W: Lint/Void: Literal `1` used in void context.
+procs.rb:107:31: W: Lint/Void: Literal `1` used in void context.
+procs.rb:108:17: W: Lint/Void: Literal `2` used in void context.
+procs.rb:10:8: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+procs.rb:111:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:112:20: W: Lint/Void: Literal `1` used in void context.
+procs.rb:113:26: W: Lint/Void: Literal `2` used in void context.
+procs.rb:114:22: W: Lint/Void: Literal `3` used in void context.
+procs.rb:114:8: C: [Correctable] Style/RedundantConstantBase: Remove redundant `::`.
+procs.rb:115:23: W: Lint/Void: Literal `4` used in void context.
+procs.rb:119:25: W: Lint/Void: Literal `1` used in void context.
+procs.rb:120:17: W: Lint/Void: Literal `1` used in void context.
+procs.rb:120:3: W: Lint/DuplicateBranch: Duplicate branch body detected.
+procs.rb:124:21: W: Lint/Void: Literal `1` used in void context.
+procs.rb:125:17: W: Lint/Void: Literal `1` used in void context.
+procs.rb:125:3: W: Lint/DuplicateBranch: Duplicate branch body detected.
+procs.rb:129:23: W: Lint/Void: Literal `1` used in void context.
+procs.rb:133:23: W: Lint/Void: Literal `1` used in void context.
+procs.rb:137:24: W: Lint/Void: Literal `1` used in void context.
+procs.rb:13:19: C: [Correctable] Style/ItBlockParameter: Use `it` block parameter.
+procs.rb:141:29: W: Lint/Void: Literal `1` used in void context.
+procs.rb:145:28: W: Lint/Void: Literal `1` used in void context.
+procs.rb:148:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:149:27: W: Lint/Void: Literal `1` used in void context.
+procs.rb:153:26: W: Lint/Void: Literal `1` used in void context.
+procs.rb:156:3: C: [Correctable] Style/EmptyCaseCondition: Do not use empty `case` condition, instead use an `if` expression.
+procs.rb:157:32: W: Lint/Void: Literal `1` used in void context.
+procs.rb:160:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:161:39: W: Lint/Void: Literal `1` used in void context.
+procs.rb:162:24: W: Lint/Void: Literal `2` used in void context.
+procs.rb:162:8: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+procs.rb:163:24: W: Lint/Void: Literal `3` used in void context.
+procs.rb:164:26: W: Lint/Void: Literal `4` used in void context.
+procs.rb:164:8: C: [Correctable] Style/RedundantFreeze: Do not freeze immutable objects, as freezing them has no effect.
+procs.rb:168:40: W: Lint/Void: Literal `1` used in void context.
+procs.rb:16:1: W: Lint/ConstantReassignment: Constant `LATER_OVERWRITTEN` is already assigned in this namespace.
+procs.rb:172:46: W: Lint/Void: Literal `1` used in void context.
+procs.rb:176:20: W: Lint/Void: Literal `1` used in void context.
+procs.rb:177:17: W: Lint/Void: Literal `2` used in void context.
+procs.rb:181:34: W: Lint/Void: Literal `1` used in void context.
+procs.rb:181:8: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around an expression.
+procs.rb:185:35: W: Lint/Void: Literal `1` used in void context.
+procs.rb:185:8: W: [Correctable] Lint/RedundantSplatExpansion: Replace splat expansion with comma separated values.
+procs.rb:189:35: W: Lint/Void: Literal `1` used in void context.
+procs.rb:189:8: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+procs.rb:190:16: W: Lint/FloatComparison: Avoid float literal comparisons in case statements as they are unreliable.
+procs.rb:190:42: C: [Correctable] Style/QuotedSymbols: Prefer single-quoted symbols when you don't need string interpolation or special symbols.
+procs.rb:190:42: C: [Correctable] Style/SymbolLiteral: Do not use strings for word-like symbol literals.
+procs.rb:190:42: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:a` instead.
+procs.rb:190:58: W: [Correctable] Lint/ImplicitStringConcatenation: Combine 'a' and 'b' into a single string literal, rather than using implicit string concatenation.
+procs.rb:190:67: C: [Correctable] Style/CharacterLiteral: Do not use the character literal - use string literal instead.
+procs.rb:190:75: W: Lint/Void: Literal `2` used in void context.
+procs.rb:195:5: W: Lint/Void: Literal `1` used in void context.
+procs.rb:198:5: W: Lint/Void: Literal `2` used in void context.
+procs.rb:19:16: C: [Correctable] Style/Lambda: Use the `-> { ... }` lambda literal syntax for single line lambdas.
+procs.rb:201:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:202:32: W: Lint/Void: Literal `1` used in void context.
+procs.rb:203:21: W: Lint/Void: Literal `2` used in void context.
+procs.rb:209:32: W: Lint/Void: Literal `1` used in void context.
+procs.rb:210:33: W: Lint/Void: Literal `2` used in void context.
+procs.rb:214:15: C: [Correctable] Style/ItBlockParameter: Use `it` block parameter.
+procs.rb:214:29: W: Lint/Void: Literal `1` used in void context.
+procs.rb:215:29: W: Lint/Void: Literal `2` used in void context.
+procs.rb:219:29: W: Lint/Void: Literal `2` used in void context.
+procs.rb:222:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:223:17: C: [Correctable] Style/ItBlockParameter: Use `it` block parameter.
+procs.rb:223:31: W: Lint/Void: Literal `1` used in void context.
+procs.rb:223:8: C: [Correctable] Style/Lambda: Use the `-> { ... }` lambda literal syntax for single line lambdas.
+procs.rb:227:24: W: Lint/Void: Literal `1` used in void context.
+procs.rb:228:18: W: Lint/Void: Literal `2` used in void context.
+procs.rb:229:21: W: Lint/Void: Literal `3` used in void context.
+procs.rb:22:13: W: [Correctable] Lint/OrAssignmentToConstant: Avoid using or-assignment with constants.
+procs.rb:232:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:233:12: C: [Correctable] Style/MethodCallWithoutArgsParentheses: Do not use parentheses for method calls with no arguments.
+procs.rb:233:30: W: Lint/Void: Literal `1` used in void context.
+procs.rb:234:14: C: [Correctable] Style/MethodCallWithoutArgsParentheses: Do not use parentheses for method calls with no arguments.
+procs.rb:234:25: W: Lint/Void: Literal `1` used in void context.
+procs.rb:234:3: W: Lint/DuplicateBranch: Duplicate branch body detected.
+procs.rb:235:16: C: [Correctable] Style/MethodCallWithoutArgsParentheses: Do not use parentheses for method calls with no arguments.
+procs.rb:235:27: W: Lint/Void: Literal `1` used in void context.
+procs.rb:235:3: W: Lint/DuplicateBranch: Duplicate branch body detected.
+procs.rb:235:8: C: [Correctable] Style/Proc: Use `proc` instead of `Proc.new`.
+procs.rb:239:35: W: Lint/Void: Literal `1` used in void context.
+procs.rb:23:1: C: [Correctable] Style/ParallelAssignment: Do not use parallel assignment.
+procs.rb:243:37: W: Lint/Void: Literal `1` used in void context.
+procs.rb:246:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:247:28: W: Lint/Void: Literal `1` used in void context.
+procs.rb:248:8: W: Lint/Void: Literal `2` used in void context.
+procs.rb:252:19: W: Lint/Void: Literal `1` used in void context.
+procs.rb:255:3: C: [Correctable] Style/RedundantAssignment: Redundant assignment before returning detected.
+procs.rb:255:7: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:256:21: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:25:12: W: [Correctable] Lint/RedundantSafeNavigation: Redundant safe navigation detected, use `.` instead.
+procs.rb:27:14: W: [Correctable] Lint/LambdaWithoutLiteralBlock: lambda without a literal block is deprecated; use the proc without lambda instead.
+procs.rb:30:11: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+procs.rb:30:1: R: Metrics/AbcSize: Assignment Branch Condition size for `check` is too high. [<25, 45, 105> 116.9/17]
+procs.rb:30:1: R: Metrics/CyclomaticComplexity: Cyclomatic complexity for `check` is too high. [82/7]
+procs.rb:30:1: R: Metrics/MethodLength: Method has too many lines. [184/10]
+procs.rb:30:1: R: Metrics/PerceivedComplexity: Perceived complexity for `check` is too high. [52/8]
+procs.rb:31:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:32:32: W: Lint/Void: Literal `1` used in void context.
+procs.rb:33:15: W: Lint/Void: Literal `2` used in void context.
+procs.rb:36:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:37:34: W: Lint/Void: Literal `1` used in void context.
+procs.rb:37:8: C: [Correctable] Style/Lambda: Use the `-> { ... }` lambda literal syntax for single line lambdas.
+procs.rb:38:36: W: Lint/Void: Literal `2` used in void context.
+procs.rb:38:8: C: [Correctable] Style/Proc: Use `proc` instead of `Proc.new`.
+procs.rb:39:38: W: Lint/Void: Literal `3` used in void context.
+procs.rb:39:8: C: [Correctable] Style/Proc: Use `proc` instead of `Proc.new`.
+procs.rb:39:8: C: [Correctable] Style/RedundantConstantBase: Remove redundant `::`.
+procs.rb:42:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:43:29: W: Lint/Void: Literal `1` used in void context.
+procs.rb:44:15: W: Lint/Void: Literal `2` used in void context.
+procs.rb:48:32: W: Lint/Void: Literal `1` used in void context.
+procs.rb:49:21: W: Lint/Void: Literal `2` used in void context.
+procs.rb:4:8: C: [Correctable] Style/SymbolProc: Use `lambda(&:even?)` instead of `->(n) { n.even? }`.
+procs.rb:53:32: W: Lint/Void: Literal `1` used in void context.
+procs.rb:54:18: W: Lint/Void: Literal `2` used in void context.
+procs.rb:57:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:58:58: W: Lint/FloatComparison: Avoid float literal comparisons in case statements as they are unreliable.
+procs.rb:58:75: W: Lint/Void: Literal `1` used in void context.
+procs.rb:5:12: C: [Correctable] Style/SymbolProc: Pass `&:odd?` as an argument to `proc` instead of a block.
+procs.rb:62:38: W: Lint/Void: Literal `1` used in void context.
+procs.rb:66:41: W: Lint/Void: Literal `1` used in void context.
+procs.rb:69:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:6:7: C: [Correctable] Style/Lambda: Use the `-> { ... }` lambda literal syntax for single line lambdas.
+procs.rb:70:17: W: Lint/Void: Literal `1` used in void context.
+procs.rb:71:17: W: Lint/Void: Literal `2` used in void context.
+procs.rb:74:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:75:18: W: Lint/Void: Literal `1` used in void context.
+procs.rb:76:17: W: Lint/Void: Literal `2` used in void context.
+procs.rb:79:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:7:8: C: [Correctable] Style/Proc: Use `proc` instead of `Proc.new`.
+procs.rb:80:17: W: Lint/Void: Literal `1` used in void context.
+procs.rb:81:18: W: Lint/Void: Literal `2` used in void context.
+procs.rb:82:24: W: Lint/Void: Literal `3` used in void context.
+procs.rb:86:19: W: Lint/Void: Literal `1` used in void context.
+procs.rb:8:8: C: [Correctable] Style/Proc: Use `proc` instead of `Proc.new`.
+procs.rb:8:8: C: [Correctable] Style/RedundantConstantBase: Remove redundant `::`.
+procs.rb:90:24: W: Lint/Void: Literal `1` used in void context.
+procs.rb:94:22: W: Lint/Void: Literal `1` used in void context.
+procs.rb:95:16: W: Lint/Void: Literal `2` used in void context.
+procs.rb:98:3: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+procs.rb:99:22: W: Lint/Void: Literal `1` used in void context.

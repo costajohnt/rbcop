@@ -13,9 +13,19 @@ fn bin() -> &'static str {
 fn implemented() -> BTreeSet<String> {
     // With each native plugin loaded, so their cops are listed too.
     let mut cops = BTreeSet::new();
-    for plugin in
-        ["performance", "rails", "minitest", "rspec", "thread_safety", "sorbet", "packaging", "rake", "graphql"]
-    {
+    for plugin in [
+        "performance",
+        "rails",
+        "minitest",
+        "rspec",
+        "thread_safety",
+        "sorbet",
+        "packaging",
+        "rake",
+        "graphql",
+        "standard_custom",
+        "shopify",
+    ] {
         let config = format!("{}/config/all-cops-{plugin}.yml", env!("CARGO_MANIFEST_DIR"));
         let out = common::command(bin()).args(["--show-cops", "--config", &config]).output().unwrap();
         // `--show-cops` prints RuboCop's YAML; cop names are the unindented keys.
@@ -78,6 +88,8 @@ fn config_scenarios_match_rubocop() {
             "project_index_gems_missing",
             "require_namespace_feature",
             "require_rubocop_gem",
+            "shopify_2x_config",
+            "shopify_inherit_gem",
         ];
         if cfg!(windows) && GEMS.iter().any(|g| dir.ends_with(g)) {
             continue;

@@ -189,7 +189,29 @@ fn include_statement_only(node: &Node) -> bool {
         }
         // an empty `dstr` (`%Q()`, empty heredoc) has no children
         Node::StringNode { .. } => is_parser_dstr(node) && node.as_string_node().unwrap().unescaped().is_empty(),
-        Node::ParenthesesNode { .. } => node.as_parentheses_node().unwrap().body().is_some_and(|b| include_statement_only(&b)),
+        Node::ParenthesesNode { .. } => node.as_parentheses_node().unwrap().body().is_none_or(|b| include_statement_only(&b)),
+        // (kwbegin statements...), or (ensure body ensure_body) with nil for an empty one. A `rescue`
+        // node has a nil or a name among its children.
+        Node::BeginNode { .. } => {
+            let b = node.as_begin_node().unwrap();
+            let statements = b.statements().map(|s| include_statement_only(&s.as_node()));
+            b.rescue_clause().is_none()
+                && match b.ensure_clause() {
+                    Some(e) => {
+                        statements == Some(true) && e.statements().is_some_and(|s| include_statement_only(&s.as_node()))
+                    }
+                    None => statements.unwrap_or(true),
+                }
+        }
+        // (while cond body), and the same for `until` and the `begin ... end while` forms
+        Node::WhileNode { .. } => {
+            let w = node.as_while_node().unwrap();
+            include_statement_only(&w.predicate()) && w.statements().is_some_and(|s| include_statement_only(&s.as_node()))
+        }
+        Node::UntilNode { .. } => {
+            let u = node.as_until_node().unwrap();
+            include_statement_only(&u.predicate()) && u.statements().is_some_and(|s| include_statement_only(&s.as_node()))
+        }
         Node::AndNode { .. } => {
             let a = node.as_and_node().unwrap();
             include_statement_only(&a.left()) && include_statement_only(&a.right())

@@ -422,6 +422,13 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   standard-1.57.0, because rubocop-1.92.2 conflicts with rubocop (~> 1.91.0)`, where rbcop runs
   and honours its `# standard:` comments. A local `require: ./file.rb` that loads ext.rb is not
   followed, so its comments stay plain comments.
+- standard-performance and standard-rails (docs/plugins.md, "The standard family") run the cops
+  of the rubocop-performance and rubocop-rails versions rbcop implements (1.27.0, 2.38.0), not of
+  the older ones their gemspecs require (`~> 1.26.0`, `~> 2.34.0`) and the project's lockfile
+  therefore has. Where a cop changed between the two, rbcop reports what the newer one reports.
+  rbcop does not check that the upstream gem is installed: RuboCop fails to load standard-performance
+  without it. A Performance or Rails cop the config names that rbcop does not know gets RuboCop's
+  unrecognized-cop error and not the newer-lockfile warning.
 - Static regexp literals Onigmo rejects (RuboCop compiles each with `Regexp.new` and reports
   Lint/Syntax): `helpers::onigmo_compile` ports the checks of re.c and Onigmo (Ruby 4.0.6). A
   pattern nested more than 500 levels deep, or whose group calls (`\g<..>`) take more than 200,000
@@ -605,6 +612,18 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   is then a fresh directory of its own, removed after the run, so it never reports cached
   offenses. Side effects inside a fallback cop's `relevant_file?` may run twice per inspected file (rbcop's file
   selection asks it too); output and exit status are unaffected.
+- With `-a`/`-A` the RuboCop fallback corrects first, in as many rounds as it needs, and rbcop then
+  corrects the result; RuboCop runs all the cops in every round. Each fallback offense is located in
+  the source of the round that found it, as RuboCop does (#1007), so positions match when only
+  fallback cops correct a file. When rbcop's own cops correct the same file too, two kinds of
+  position (line, column, the JSON formatter's `begin_pos`/`end_pos`, the source line quoted) can
+  differ, by what the other side's corrections moved or changed:
+  - a fallback offense that is left is located in the source before rbcop's corrections, RuboCop's
+    in the source after all of them: `$a` in `p(:a => $a)`, which Style/HashSyntax corrects to
+    `p(a: $a)`, is at 1:9, for RuboCop at 1:6;
+  - an offense rbcop corrects is located in the source after the fallback's corrections, RuboCop's
+    in that of the round that corrected it, often the first: with a fallback cop correcting `foo` to
+    `barbar`, Style/StringLiterals finds the string of `foo "a"` at 1:8, RuboCop at 1:5.
 - Cops rbcop cannot run (a non-native plugin's, custom cops): Lint/RedundantCopDisableDirective
   never reports a directive naming one, nor a `disable all` while any is loaded, unless the config
   disables it (#813), nor a directive naming a department with an enabled one (#905), since their

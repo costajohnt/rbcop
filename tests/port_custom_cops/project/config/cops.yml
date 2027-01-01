@@ -1,0 +1,10 @@
+require:
+  - '../cops/not_ported.rb' # relative to this file
+
+Acme/NoSleep:
+  Replacement: travel
+  Include:
+    - '**/test/**/*.rb'
+
+Acme/CommentLength:
+  Max: 3

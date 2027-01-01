@@ -1,0 +1,191 @@
+a.rb:3:12: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:12:5: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:13:5: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:14:5: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:15:5: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:16:5: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:17:6: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:18:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:19:5: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:19:22: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:20:11: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:21:5: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:21:12: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:24:17: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:25:9: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:26:14: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:27:13: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:28:15: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:29:9: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:29:16: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:30:10: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:31:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:32:11: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:33:10: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:34:17: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:35:13: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:38:4: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:39:7: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:40:8: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:41:6: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:44:8: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:47:11: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:48:16: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:52:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:53:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:56:10: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:57:14: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:58:13: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:59:17: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:66:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:67:11: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:68:7: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:69:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:70:6: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:71:11: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:72:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:74:6: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:75:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:79:9: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:80:11: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:81:12: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:82:15: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:83:12: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:84:14: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:86:14: C: [Corrected] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+
+--- a/a.rb
++++ b/a.rb
+@@ -1,7 +1,7 @@
+ # frozen_string_literal: true
+ 
+-items.each do |item| item / 5 end
+ items.each { |item| item / 5 }
++items.each { |item| item / 5 }
+ items.each do |item|
+   item / 5
+ end
+@@ -9,81 +9,81 @@
+ end
+ items.each do
+   |item| item / 5 end
+-foo do end
+-foo do|x| x end
+-foo do;end
+-foo do 1 end if bar
+-föö do |ä| ä end
+-loop do break end
+-x = foo do 1 end
+-foo do |x| x end.bar do |y| y end
+-foo { bar do 1 end }
+-foo do bar do 1 end end
++foo { }
++foo { |x| x }
++foo { ;}
++foo { 1 } if bar
++föö { |ä| ä }
++loop { break }
++x = foo { 1 }
++foo { |x| x }.bar { |y| y }
++foo { bar { 1 } }
++foo { bar { 1 } }
+ 
+ # Arguments without parentheses: the block binds to the outer call.
+ puts [1, 2].map do |x| x end
+ foo bar do |x| x end
+ foo bar, baz do |x| x end
+ foo.bar baz do 1 end
+-foo bar { baz do 1 end }
+-foo bar do baz do 1 end end
+-foo(bar) do |x| x end
+-foo(bar do |x| x end)
+-foo x.y(z do 1 end)
+-foo (x.y do 1 end).z
++foo bar { baz { 1 } }
++foo bar do baz { 1 } end
++foo(bar) { |x| x }
++foo(bar { |x| x })
++foo x.y(z { 1 })
++foo (x.y { 1 }).z
+ foo x.y { 1 }.z do 2 end
+ foo bar.baz do |x| x end.qux
+ 
+ # Lambdas and procs.
+--> do 1 end
+-->(x) do x end
+-lambda do |x| x end
+-proc do end
++-> { 1 }
++->(x) { x }
++lambda { |x| x }
++proc { }
+ foo -> do 1 end
+ foo x, -> do 1 end
+-foo(-> do 1 end)
++foo(-> { 1 })
+ foo a: -> do 1 end
+ foo a: 1, b: -> do 1 end
+-foo(a: -> do 1 end)
+-foo x, { a: -> do 1 end }
++foo(a: -> { 1 })
++foo x, { a: -> { 1 } }
+ foo x, **y, a: -> do 1 end
+ foo -> do 1 end => 1
+ foo x.y -> do 1 end
+-foo (-> do 1 end).call
+-foo (-> do 1 end)
++foo (-> { 1 }).call
++foo (-> { 1 })
+ 
+ # No on_csend, no on_numblock, no on_itblock.
+-foo&.bar do |x| x end
++foo&.bar { |x| x }
+ foo&.bar baz do |x| x end
+-foo&.bar -> do 1 end
+-foo.bar x&.y -> do 1 end
++foo&.bar -> { 1 }
++foo.bar x&.y -> { 1 }
+ foo.each do _1 end
+ foo.each do it end
+ foo -> do _1 end
+ foo bar, -> do it end
+ 
+ # Operators and assignments.
+-a.b = c do 1 end
++a.b = c { 1 }
+ a.b = c d do 1 end
+-a + b do 1 end
+-a << -> do 1 end
+-a[-> do 1 end]
+-a[0] = -> do 1 end
+-a == -> do 1 end
++a + b { 1 }
++a << -> { 1 }
++a[-> { 1 }]
++a[0] = -> { 1 }
++a == -> { 1 }
+ a.b -> do 1 end
+-!foo do 1 end
+-not foo do 1 end
++!foo { 1 }
++not foo { 1 }
+ 
+ # super, yield and friends.
+ def m(a)
+-  super do |x| x end
++  super { |x| x }
+   super a do |x| x end
+-  super(a) do |x| x end
+-  super a, -> do 1 end
+-  yield -> do 1 end
+-  return foo do 1 end
++  super(a) { |x| x }
++  super a, -> { 1 }
++  yield -> { 1 }
++  return foo { 1 }
+ end
+-defined?(foo do 1 end)
++defined?(foo { 1 })
+ foo(&blk)
+ foo a, &blk
+ while x do y end

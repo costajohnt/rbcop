@@ -1,0 +1,3 @@
+a.rb:15:5: C: Style/ProcCaseWhen: Avoid a `case`/`when` where every `when` is a proc or value literal: each proc literal allocates a new `Proc` every time the `case` is evaluated and adds `Proc#call` overhead, and the whole thing is just a harder-to-read `if`/`elsif` tree. Use `if`/`elsif` instead.
+a.rb:23:34: C: [Correctable] Style/AndOr: Use `&&` instead of `and`.
+a.rb:8:7: W: Lint/NoReturnInMemoization: Do not `return` in `begin..end` blocks in instance variable assignment contexts.

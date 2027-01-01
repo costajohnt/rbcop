@@ -1,0 +1,96 @@
+Gemfile:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+a.rb:10:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:11:19: C: [Correctable] Layout/BlockEndNewline: Expression at 11, 19 should be on its own line.
+a.rb:11:3: C: [Correctable] Layout/MultilineBlockLayout: Block argument expression is not on the same line as the block start.
+a.rb:12:1: W: Lint/EmptyBlock: Empty block detected.
+a.rb:12:5: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:13:5: C: [Correctable] Layout/SpaceAroundKeyword: Space after keyword `do` is missing.
+a.rb:13:5: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:14:1: W: Lint/EmptyBlock: Empty block detected.
+a.rb:14:5: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:14:7: C: [Correctable] Layout/SpaceAfterSemicolon: Space missing after semicolon.
+a.rb:15:5: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:16:12: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+a.rb:16:2: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+a.rb:16:5: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:16:9: C: Naming/AsciiIdentifiers: Use only ascii symbols in identifiers.
+a.rb:17:1: W: Lint/UnreachableLoop: This loop will have at most one iteration.
+a.rb:17:6: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:18:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:19:22: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:19:5: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:20:11: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:21:12: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:21:5: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:24:17: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:24:6: W: Lint/AmbiguousBlockAssociation: `map` is called without a block because the `do` block binds to `puts`. Use braces or extract to a variable.
+a.rb:25:9: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:26:14: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:27:13: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:28:15: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:28:1: W: [Correctable] Lint/AmbiguousBlockAssociation: Parenthesize the param `bar { baz do 1 end }` to make sure that the block will be associated with the `bar` method call.
+a.rb:29:16: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:29:9: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:30:10: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:31:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:32:11: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:33:10: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:34:17: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:35:13: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:38:1: W: [Correctable] Lint/Void: `-> do 1 end` used in void context.
+a.rb:38:4: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:39:1: W: [Correctable] Lint/Void: `->(x) do x end` used in void context.
+a.rb:39:7: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:3:12: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:40:1: C: [Correctable] Style/Lambda: Use the `-> { ... }` lambda literal syntax for single line lambdas.
+a.rb:40:1: W: [Correctable] Lint/Void: `lambda do |x| x end` used in void context.
+a.rb:40:8: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:41:1: W: [Correctable] Lint/Void: `proc do end` used in void context.
+a.rb:41:6: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:44:8: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:47:11: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:48:16: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:4:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:52:5: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around an expression.
+a.rb:52:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:53:4: W: [Correctable] Lint/ParenthesesAsGroupedExpression: `(-> do 1 end)` interpreted as grouped expression.
+a.rb:53:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:56:10: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:57:14: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:58:13: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:59:17: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:5:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:61:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:66:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:67:11: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:68:3: W: [Correctable] Lint/Void: Operator `+` used in void context.
+a.rb:68:7: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:69:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:70:6: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:71:11: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:72:3: W: [Correctable] Lint/Void: Operator `==` used in void context.
+a.rb:72:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:74:1: W: [Correctable] Lint/Void: Operator `!` used in void context.
+a.rb:74:6: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:75:1: C: [Correctable] Style/Not: Use `!` instead of `not`.
+a.rb:75:1: W: [Correctable] Lint/Void: Operator `!` used in void context.
+a.rb:75:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:78:7: C: Naming/MethodParameterName: Method parameter must be at least 3 characters long.
+a.rb:79:9: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:80:11: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:80:3: C: [Correctable] Style/SuperArguments: Call `super` without arguments and parentheses when the signature is identical.
+a.rb:80:3: C: [Correctable] Style/SuperWithArgsParentheses: Use parentheses for `super` with arguments.
+a.rb:81:12: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:81:3: C: [Correctable] Style/SuperArguments: Call `super` without arguments and parentheses when the signature is identical.
+a.rb:82:15: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:82:3: C: [Correctable] Style/SuperWithArgsParentheses: Use parentheses for `super` with arguments.
+a.rb:83:12: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:84:14: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:84:3: C: [Correctable] Style/RedundantReturn: Redundant `return` detected.
+a.rb:86:14: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:86:1: W: [Correctable] Lint/Void: `defined?(foo do 1 end)` used in void context.
+a.rb:89:1: C: [Correctable] Style/WhileUntilModifier: Favor modifier `while` usage when having a single-line body.
+a.rb:8:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:8:22: C: [Correctable] Layout/MultilineBlockLayout: Block body expression is on the same line as the block start.
+a.rb:90:1: C: [Correctable] Style/For: Prefer `each` over `for`.
+a.rb:90:5: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `a`.

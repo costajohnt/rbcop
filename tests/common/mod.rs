@@ -23,6 +23,7 @@ pub fn command(program: impl AsRef<OsStr>) -> Command {
         "RBCOP_FALLBACK",
         "RBCOP_RUBOCOP",
         "RBCOP_NO_RUBY",
+        "RBCOP_VERSION_NOTICE",
         "RUBOCOP_CACHE_ROOT",
         "XDG_CACHE_HOME",
         // rubocop-sorbet's TargetSorbetVersion cops find the lockfile like Bundler.
