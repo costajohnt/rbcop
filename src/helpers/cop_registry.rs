@@ -121,6 +121,14 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         obsoletion: None,
     },
     NativePlugin {
+        gem: "rubocop-discourse",
+        version: "4.6.0",
+        plugin_class: "RuboCop::Discourse::Plugin",
+        departments: &["Discourse", "Discourse/Plugins", "Discourse/Services"],
+        default_yml: include_str!("../../config/plugins/rubocop-discourse.yml"),
+        obsoletion: None,
+    },
+    NativePlugin {
         gem: "rubocop-i18n",
         version: "3.3.0",
         plugin_class: "RuboCop::I18n::Plugin",

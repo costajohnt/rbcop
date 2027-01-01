@@ -1,0 +1,48 @@
+==> offenses exit=1 2729 <==
+spec/000/000.rb:3:5: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/001/001.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/002/002.rb:2:11: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/003/003.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/004/004.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/004/004.rb:4:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/005/005.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/006/006.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/007/007.rb:3:5: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/008/008.rb:3:5: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/009/009.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/010/010.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/011/011.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/012/012.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/013/013.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/014/014.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/015/015.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/016/016.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/017/017.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/018/018.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/023/023.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/023/023.rb:3:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+
+==> autocorrect exit=1 2729 <==
+spec/000/000.rb:3:5: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/001/001.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/002/002.rb:2:11: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/003/003.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/004/004.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/004/004.rb:4:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/005/005.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/006/006.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/007/007.rb:3:5: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/008/008.rb:3:5: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/009/009.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/010/010.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/011/011.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/012/012.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/013/013.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/014/014.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/015/015.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/016/016.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/017/017.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/018/018.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/023/023.rb:2:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/023/023.rb:3:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+

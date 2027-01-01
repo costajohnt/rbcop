@@ -17,6 +17,7 @@ require 'rubocop-sorbet'
 require 'rubocop-packaging'
 require 'rubocop-rake'
 require 'rubocop-graphql'
+require 'rubocop-discourse'
 require 'rubocop-i18n'
 
 RuboCop::Cop::Registry.global.filter_by_badge { true }.cops.each do |cop|

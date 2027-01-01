@@ -1,0 +1,228 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> spec/000/000.rb 162 <==
+RSpec.describe User do
+  [:admin, :moderator].each do |role|
+    it "allows access for #{role}" do
+      expect(access_for(role)).to be_allowed
+    end
+  end
+end
+
+==> spec/001/001.rb 126 <==
+roles.each do |role|
+  context "with #{role}" do
+    it("allows access") { expect(access_for(role)).to be_allowed }
+  end
+end
+
+==> spec/002/002.rb 60 <==
+models.map do |model|
+  ::RSpec.describe model do
+  end
+end
+
+==> spec/003/003.rb 58 <==
+roles.each do |role|
+  it "allows access for #{role}"
+end
+
+==> spec/004/004.rb 126 <==
+roles.each do |role|
+  fcontext "with #{role}" do
+  end
+  xit("allows access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/005/005.rb 88 <==
+roles.each do |role|
+  specify("access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/006/006.rb 42 <==
+roles.each do
+  describe(_1) do
+  end
+end
+
+==> spec/007/007.rb 120 <==
+roles.each do |role|
+  if supported?(role)
+    it("allows access") { expect(access_for(role)).to be_allowed }
+  end
+end
+
+==> spec/008/008.rb 148 <==
+roles.each do |role|
+  states.each_with_index do |state, index|
+    it("allows access") { expect(access_for(role, state)).to be_allowed }
+  end
+end
+
+==> spec/009/009.rb 89 <==
+3.times do |index|
+  it("allows access") { expect(access_for(index)).to be_allowed }
+end
+
+==> spec/010/010.rb 108 <==
+roles.each.with_index do |role, index|
+  it("allows access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/011/011.rb 93 <==
+roles.sort_by do |role|
+  it("allows access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/012/012.rb 100 <==
+roles.combination(2) do |pair|
+  it("allows access") { expect(access_for(pair)).to be_allowed }
+end
+
+==> spec/013/013.rb 91 <==
+roles&.each do |role|
+  it("allows access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/014/014.rb 87 <==
+for role in roles
+  it("allows access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/015/015.rb 94 <==
+while role = roles.shift
+  it("allows access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/016/016.rb 95 <==
+until roles.empty?
+  it("allows access") { expect(access_for(roles.shift)).to be_allowed }
+end
+
+==> spec/017/017.rb 92 <==
+begin
+  it("allows access") { expect(access_for(role)).to be_allowed }
+end while next_role?
+
+==> spec/018/018.rb 85 <==
+loop do
+  it("allows access") { expect(access_for(role)).to be_allowed }
+  break
+end
+
+==> spec/019/019.rb 58 <==
+roles.each do |role|
+  custom_group "access" do
+  end
+end
+
+==> spec/020/020.rb 95 <==
+roles.each do |role|
+  custom_example("access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/021/021.rb 131 <==
+RSpec.describe User do
+  context "with an admin" do
+    it("allows access") { expect(access_for(:admin)).to be_allowed }
+  end
+end
+
+==> spec/022/022.rb 128 <==
+roles.each do |role|
+  custom_group "access" do
+  end
+  custom_example("access") { expect(access_for(role)).to be_allowed }
+end
+
+==> spec/023/023.rb 130 <==
+roles.each do |role|
+  skip("allows access") { expect(access_for(role)).to be_allowed }
+  pending "checks access for #{role}"
+end
+
+==> spec/024/024.rb 215 <==
+RSpec.describe User do
+  it "checks adapters" do
+    adapters.each do |adapter|
+      skip "unsupported adapter" unless adapter.supported?
+      pending "not implemented" if adapter.unimplemented?
+    end
+  end
+end
+
+==> spec/025/025.rb 130 <==
+RSpec.describe User do
+  before do
+    adapters.each { |adapter| skip "unsupported adapter" unless adapter.supported? }
+  end
+end
+
+==> spec/026/026.rb 242 <==
+RSpec.describe User do
+  let(:adapters) do
+    configured_adapters.map { |adapter| skip "unsupported" unless adapter.supported? }
+  end
+  subject do
+    adapters.map { |adapter| pending "not implemented" if adapter.unimplemented? }
+  end
+end
+
+==> spec/027/027.rb 68 <==
+RSpec.describe User do
+  before { users.each { it.activate! } }
+end
+
+==> spec/028/028.rb 166 <==
+RSpec.describe User do
+  it("checks adapters") do
+    adapters.each { |adapter| skip "unsupported" unless adapter.supported? }
+    expect(_1).to be_present
+  end
+end
+
+==> spec/029/029.rb 173 <==
+RSpec.describe User do
+  before { users.each { |user| user.activate! } }
+
+  it "allows access" do
+    roles.each { |role| expect(access_for(role)).to be_allowed }
+  end
+end
+
+==> spec/030/030.rb 95 <==
+RSpec.describe User do
+  it(roles.map(&:name).join(", ")) { expect(access).to be_allowed }
+end
+
+==> spec/031/031.rb 112 <==
+objects.each do |object|
+  object.describe "access" do
+  end
+  object.context "access"
+  object.it "access"
+end
+
+==> spec/032/032.rb 101 <==
+freeze_time do
+  describe User do
+    it("allows access") { expect(access).to be_allowed }
+  end
+end
+
+==> spec/033/033.rb 114 <==
+objects.each do |object|
+  def define_examples
+    it("allows access") { expect(access).to be_allowed }
+  end
+end
+

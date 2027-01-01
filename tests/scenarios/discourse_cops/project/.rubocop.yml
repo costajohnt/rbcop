@@ -1,0 +1,7 @@
+plugins:
+  - rubocop-rspec
+  - rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4

@@ -1,0 +1,44 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/spec/requests/admin/bookmarks_controller_spec.rb 318 <==
+RSpec.describe Admin::BookmarksController do
+  fab!(:user)
+
+  shared_examples "a protected action" do
+    context "when anonymous" do
+    end
+  end
+
+  it "requires login" do
+  end
+
+  describe "#create" do
+    context "when logged in" do
+    end
+  end
+
+  describe "#destroy", :aggregate_failures, if: true do
+  end
+end
+
+==> 001/spec/requests/bookmarks_controller_multisite_spec.rb 60 <==
+RSpec.describe BookmarksController, type: :multisite do
+end
+
+==> 002/plugins/chat/spec/requests/chat/messages_controller_spec.rb 41 <==
+describe Chat::MessagesController do
+end
+
+==> 003/plugins/chat/spec/requests/bookmarks_controller_spec.rb 36 <==
+describe BookmarksController do
+end
+

@@ -1,0 +1,16 @@
+==> offenses exit=1 670 <==
+000/000.rb:1:20: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+000/000.rb:2:17: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+001/001.rb:1:16: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+001/001.rb:2:25: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+002/002.rb:1:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+002/002.rb:2:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+
+==> autocorrect exit=1 670 <==
+000/000.rb:1:20: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+000/000.rb:2:17: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+001/001.rb:1:16: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+001/001.rb:2:25: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+002/002.rb:1:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+002/002.rb:2:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+

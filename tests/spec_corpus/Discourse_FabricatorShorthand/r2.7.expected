@@ -1,0 +1,18 @@
+==> offenses exit=1 220 <==
+000/000.rb:2:3: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:foo)`
+002/002.rb:2:3: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:bar, :foo)`
+
+==> autocorrect exit=0 216 <==
+000/000.rb:2:3: C: [Corrected] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:foo)`
+002/002.rb:2:3: C: [Corrected] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:bar, :foo)`
+
+==> corrected/000/000.rb 41 <==
+RSpec.describe "Foo" do
+  fab!(:foo)
+end
+
+==> corrected/002/002.rb 47 <==
+RSpec.describe "Foo" do
+  fab!(:bar, :foo)
+end
+

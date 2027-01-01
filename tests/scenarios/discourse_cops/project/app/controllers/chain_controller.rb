@@ -1,0 +1,2 @@
+class ChainController < GoodController
+end

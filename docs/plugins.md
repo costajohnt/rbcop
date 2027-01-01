@@ -18,6 +18,7 @@ running the pinned plugin version below.
 | rubocop-packaging | 0.6.0 | Packaging | all 4 | |
 | rubocop-rake | 0.7.1 | Rake | all 5 | |
 | rubocop-graphql | 1.9.0 | GraphQL | all 32 (docs/graphql-port-status.md) | #838 |
+| rubocop-discourse | 4.6.0 | Discourse, Discourse/Plugins, Discourse/Services | all 31 (docs/discourse-port-status.md) | |
 | rubocop-i18n | 3.3.0 | I18n/GetText, I18n/RailsI18n | all 6 | #1002 |
 
 Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
@@ -32,7 +33,8 @@ rubocop-sorbet 0.17.2 declares no rubocop dependency and refuses to load below `
 released 2026-10-20; it needs rbi, rbs and spoom, so the oracle host and GitHub CI install those
 too, at the versions in .github/workflows/ci.yml; rubocop-packaging 0.6.0 requires `rubocop >= 1.72.1, < 2.0`, released 2025-03-23;
 rubocop-rake 0.7.1 requires `rubocop >= 1.72.1`, released 2025-02-16; rubocop-graphql 1.9.0
-requires `rubocop >= 1.89, < 2`, released 2026-11-07; rubocop-i18n 3.3.0 requires
+requires `rubocop >= 1.89, < 2`, released 2026-11-07; rubocop-discourse 4.6.0 requires
+`rubocop >= 1.82.0`, released 2026-12-24; rubocop-i18n 3.3.0 requires
 `rubocop >= 1.72.1`, released 2026-04-10). The gem's `config/default.yml` is vendored
 as `config/plugins/<gem>.yml` (MIT, rubocop-i18n Apache-2.0; `config/plugins/LICENSE-<gem>`), so the gem need not be
 installed; a different installed version is ignored. When the project's lockfile has a newer release

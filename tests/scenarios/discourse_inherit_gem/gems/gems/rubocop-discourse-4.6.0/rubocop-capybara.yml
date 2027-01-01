@@ -1,0 +1,5 @@
+plugins:
+  - rubocop-capybara
+
+Capybara/RSpec/CurrentPathExpectation:
+  Enabled: true

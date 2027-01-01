@@ -1,0 +1,8 @@
+# The defaults plus the rubocop-discourse plugin: the autocorrect gate config for plugin cops
+# (scripts/check-plugins.sh), the plugin counterpart of --force-default-config. rubocop-rspec is
+# loaded for its `RSpec: Language`, as in all-cops-discourse.yml.
+plugins:
+  - rubocop-rspec
+  - rubocop-discourse
+AllCops:
+  SuggestExtensions: false
