@@ -31,13 +31,15 @@ status=0
 # The cops rbcop implements (src/cops): a plugin ported in batches (rubocop-sorbet,
 # docs/sorbet-port-status.md) registers all its cops, and the unported ones go to the fallback.
 implemented=$(sed -n 's/^pub const NAME: &str = "\(.*\)";$/\1/p' "$root"/src/cops/*/*.rs)
-for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RSpecRails,FactoryBot,Capybara thread_safety:ThreadSafety sorbet:Sorbet packaging:Packaging rake:Rake graphql:GraphQL discourse:Discourse; do
+for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RSpecRails,FactoryBot,Capybara thread_safety:ThreadSafety sorbet:Sorbet packaging:Packaging rake:Rake graphql:GraphQL standard_custom:Standard shopify:Lint,Style discourse:Discourse; do
   plugin=${spec%%:*} dept=${spec#*:}
   oracle=${RBCOP_PLUGIN_ORACLE:-${RBCOP_ORACLE:?set RBCOP_ORACLE}/../oracle-$plugin}
   [ -d "$oracle" ] || { echo "check-plugins: no oracles for rubocop-$plugin in $oracle" >&2; exit 1; }
   cops=$(CONFIG="$root/config/all-cops-$plugin.yml" rbcop_cops | tr , '\n' | grep -E "^($(echo "$dept" | tr , '|'))/" | grep -Fx "$implemented" | paste -sd, -)
   [ -n "$cops" ] || { echo "check-plugins: no $dept cops in --show-cops" >&2; exit 1; }
   [ "$plugin" = rspec ] && cops="$cops,Metrics/BlockLength"
+  # rubocop-shopify has no department: its two cops are in RuboCop's Lint and Style.
+  [ "$plugin" = shopify ] && cops=Lint/NoReturnInMemoization,Style/ProcCaseWhen
   # rubocop-sorbet's default.yml sets AllowRBSInlineAnnotation for Layout/LeadingCommentSpace and
   # Lint/SelfAssignment, and loading it patches Style/MutableConstant and Lint/Void.
   [ "$plugin" = sorbet ] && cops="$cops,Layout/LeadingCommentSpace,Lint/SelfAssignment,Style/MutableConstant,Lint/Void"

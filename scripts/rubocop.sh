@@ -58,7 +58,10 @@ fi
 # that loads them, and Prism only for a target of 3.3 or newer. When an upgrade moves one, set
 # RUBOCOP_EXPECTED_DEPS to the new pins as gem:version words, e.g. "rubocop-ast:1.51.0 prism:2.1.0".
 rubocop_const() { sed -n "s/^pub const $1: &str = \"\(.*\)\";\$/\1/p" "$rubocop_root/src/config/mod.rs"; }
-rubocop_plugins=$(sed -n 's/^| \(rubocop-[a-z_]*\) | \([0-9][^ ]*\) |.*/\1:\2/p' "$rubocop_root/docs/plugins.md")
+# standard-custom too, but not standard-performance and standard-rails: they have no cops, and their
+# gems do not load beside the pinned plugins they configure (docs/plugins.md).
+rubocop_plugins=$(sed -n -e 's/^| \(rubocop-[a-z_]*\) | \([0-9][^ ]*\) |.*/\1:\2/p' \
+  -e 's/^| \(standard-custom\) | \([0-9][^ ]*\) |.*/\1:\2/p' "$rubocop_root/docs/plugins.md")
 rubocop_pins=$(
   for rubocop_d in "parser:$(rubocop_const PARSER_VERSION)" "prism:$(rubocop_const PRISM_VERSION)" \
     "rubocop-ast:$(rubocop_const RUBOCOP_AST_VERSION)" "ruby:$(rubocop_const RUBY_VERSION)" $rubocop_plugins; do

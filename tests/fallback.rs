@@ -237,6 +237,49 @@ fn cops_of_newer_releases_are_not_unrecognized() {
     }
 }
 
+/// A lockfile whose RuboCop or loaded plugins are not the versions rbcop implements: one line on
+/// stderr; stdout and the exit status stay as they were.
+#[test]
+fn other_locked_versions_are_named() {
+    let dir = project("versions");
+    let config = "plugins:\n  - rubocop-minitest\nAllCops:\n  NewCops: disable\n  SuggestExtensions: false\n";
+    fs::write(dir.join(".rubocop.yml"), config).unwrap();
+    fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1\n").unwrap();
+    let lock = |rubocop: &str, minitest: &str| {
+        let specs = format!("    rubocop ({rubocop})\n    rubocop-minitest ({minitest})\n    rubocop-rspec (0.1.0)\n");
+        fs::write(dir.join("Gemfile.lock"), format!("GEM\n  remote: https://rubygems.org/\n  specs:\n{specs}"))
+            .unwrap();
+    };
+    let run = |args: &[&str], notice: &str| {
+        let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
+        cmd.env("HOME", &*dir).env("RBCOP_VERSION_NOTICE", notice).args(["-f", "e"]).args(args);
+        let out = cmd.current_dir(&dir).stdin(std::process::Stdio::null()).output().unwrap();
+        assert_eq!((out.status.code(), text(&out.stdout)), (Some(0), String::new()), "{}", text(&out.stderr));
+        text(&out.stderr)
+    };
+    let core = rbcop::config::RUBOCOP_VERSION;
+    let minitest = rbcop::helpers::cop_registry::native_plugin("rubocop-minitest").unwrap().version;
+    let line = |gems: &str| {
+        format!("rbcop: the lockfile has {gems}: offenses can differ; set RBCOP_VERSION_NOTICE=0 to hide this\n")
+    };
+    // The same versions, or no lockfile. rubocop-rspec is not loaded, so it does not count.
+    assert_eq!(run(&["a.rb"], ""), "");
+    lock(core, minitest);
+    assert_eq!(run(&["a.rb"], ""), "");
+    // Older and newer ones.
+    lock("1.80.0", minitest);
+    let old_core = format!("rubocop 1.80.0 (rbcop implements {core})");
+    assert_eq!(run(&["a.rb"], ""), line(&old_core));
+    lock("1.80.0", "99.1.0");
+    let both = line(&format!("{old_core}, rubocop-minitest 99.1.0 (rbcop implements {minitest})"));
+    assert_eq!(run(&["a.rb"], ""), both);
+    assert_eq!(run(&["-a", "a.rb"], "1"), both);
+    // Turned off, and in an editor.
+    assert_eq!(run(&["a.rb"], "0"), "");
+    assert_eq!(run(&["a.rb"], "off"), "");
+    assert_eq!(run(&["--editor-mode", "a.rb"], ""), "");
+}
+
 /// A `require:` entry RuboCop cannot load (FeatureLoader's LoadError) stops the run with exit 2
 /// before anything is inspected, whether a gem, a `./` path or a bare relative path (a $LOAD_PATH
 /// feature, not a project file).

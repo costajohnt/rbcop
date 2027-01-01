@@ -433,6 +433,13 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   standard-1.57.0, because rubocop-1.92.2 conflicts with rubocop (~> 1.91.0)`, where rbcop runs
   and honours its `# standard:` comments. A local `require: ./file.rb` that loads ext.rb is not
   followed, so its comments stay plain comments.
+- standard-performance and standard-rails (docs/plugins.md, "The standard family") run the cops
+  of the rubocop-performance and rubocop-rails versions rbcop implements (1.27.0, 2.38.0), not of
+  the older ones their gemspecs require (`~> 1.26.0`, `~> 2.34.0`) and the project's lockfile
+  therefore has. Where a cop changed between the two, rbcop reports what the newer one reports.
+  rbcop does not check that the upstream gem is installed: RuboCop fails to load standard-performance
+  without it. A Performance or Rails cop the config names that rbcop does not know gets RuboCop's
+  unrecognized-cop error and not the newer-lockfile warning.
 - Static regexp literals Onigmo rejects (RuboCop compiles each with `Regexp.new` and reports
   Lint/Syntax): `helpers::onigmo_compile` ports the checks of re.c and Onigmo (Ruby 4.0.6). A
   pattern nested more than 500 levels deep, or whose group calls (`\g<..>`) take more than 200,000

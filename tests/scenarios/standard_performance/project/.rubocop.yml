@@ -1,0 +1,10 @@
+# standard-performance 1.9.0 requires rubocop-performance ~> 1.26.0, so its gem does not activate
+# beside the pinned 1.27.0: the recorder puts its lib on the load path (gems/), and the class is
+# named here because there is then no gemspec to take it from.
+plugins:
+  - standard-performance:
+      plugin_class_name: Standard::Performance::Plugin
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: enable
+  SuggestExtensions: false

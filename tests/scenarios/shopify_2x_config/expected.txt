@@ -1,0 +1,12 @@
+Gemfile:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing magic comment `# frozen_string_literal: true`.
+Gemfile:1:8: C: [Correctable] Style/StringLiterals: Prefer double-quoted strings unless you need single quotes to avoid extra backslashes for escaping.
+a.rb:16:19: C: [Correctable] Style/StringLiterals: Prefer double-quoted strings unless you need single quotes to avoid extra backslashes for escaping.
+a.rb:17:17: C: [Correctable] Style/StringLiterals: Prefer double-quoted strings unless you need single quotes to avoid extra backslashes for escaping.
+a.rb:22:14: C: [Correctable] Style/BlockDelimiters: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:22:14: C: [Correctable] Style/SymbolProc: Pass `&:to_s` as an argument to `map` instead of a block.
+a.rb:22:5: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+a.rb:23:10: C: [Correctable] Style/StringLiterals: Prefer double-quoted strings unless you need single quotes to avoid extra backslashes for escaping.
+a.rb:23:34: C: [Correctable] Style/AndOr: Use `&&` instead of `and`.
+a.rb:24:26: C: [Correctable] Style/NestedTernaryOperator: Ternary operators must not be nested. Prefer `if` or `else` constructs instead.
+a.rb:4:14: C: [Correctable] Style/SymbolProc: Pass `&:odd?` as an argument to `proc` instead of a block.
+a.rb:8:7: W: Lint/NoReturnInBeginEndBlocks: Do not `return` in `begin..end` blocks in assignment contexts.

@@ -1868,7 +1868,10 @@ fn gate_scripts_fail_without_a_binary_or_cops() {
             "{RUBOCOP_VERSION} (using Parser {PARSER_VERSION}, Prism {PRISM_VERSION}, rubocop-ast \
              {RUBOCOP_AST_VERSION}, analyzing as Ruby 3.4, running on ruby {RUBY_VERSION}) [x86_64-linux]\n"
         );
-        for p in rbcop::helpers::cop_registry::NATIVE_PLUGINS {
+        // Not the plugins that only configure another's cops: scripts/rubocop.sh does not load them.
+        let loaded =
+            |p: &&rbcop::helpers::cop_registry::NativePlugin| rbcop::config::object_rules::upstream(p.gem).is_none();
+        for p in rbcop::helpers::cop_registry::NATIVE_PLUGINS.iter().filter(loaded) {
             let version = rails.filter(|_| p.gem == "rubocop-rails").unwrap_or(p.version);
             v += &format!("  - {} {version}\n", p.gem);
         }
@@ -2036,7 +2039,9 @@ fn oracle_recordings_are_complete_or_rejected() {
         "{RUBOCOP_VERSION} (using Parser {PARSER_VERSION}, Prism {PRISM_VERSION}, rubocop-ast \
          {RUBOCOP_AST_VERSION}, analyzing as Ruby 3.4, running on ruby {RUBY_VERSION}) [x86_64-linux]\n"
     );
-    for p in rbcop::helpers::cop_registry::NATIVE_PLUGINS {
+    // As in gate_scripts_fail_without_a_binary_or_cops: not the plugins scripts/rubocop.sh does not load.
+    let loaded = |p: &&rbcop::helpers::cop_registry::NativePlugin| object_rules::upstream(p.gem).is_none();
+    for p in rbcop::helpers::cop_registry::NATIVE_PLUGINS.iter().filter(loaded) {
         verbose += &format!("  - {} {}\n", p.gem, p.version);
     }
     fs::write(dir.join("verbose.txt"), verbose).unwrap();

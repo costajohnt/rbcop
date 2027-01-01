@@ -2037,6 +2037,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     for w in &store.warnings {
         eprintln!("Warning: {w}");
     }
+    fallback::version_notice(&store);
     // Deliberate difference: cops rbcop cannot run are named on stderr, or run by RuboCop. A cop
     // whose class a `require:`d local file defines or reopens is among them (#801).
     let names = fallback::native();
@@ -2776,7 +2777,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         return Ok(status);
     }
     // CLI#execute_runners: SuggestExtensions follows ExecuteRunner.
-    let suggestions = suggest_extensions(&cli, &pwd_config, &store.default_config(), store.loaded_plugins());
+    let suggestions = suggest_extensions(&cli, &pwd_config, &store.default_config(), &store.loaded_extensions());
     if cli.stderr {
         eprint!("{suggestions}");
     } else {

@@ -1,0 +1,6 @@
+# The style guide config the gem ships: ERB, and it names the gem under `plugins:` itself.
+inherit_gem:
+  rubocop-shopify: rubocop.yml
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false

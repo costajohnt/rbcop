@@ -23,6 +23,8 @@ fn implemented() -> BTreeSet<String> {
         "packaging",
         "rake",
         "graphql",
+        "standard_custom",
+        "shopify",
         "discourse",
     ] {
         let config = format!("{}/config/all-cops-{plugin}.yml", env!("CARGO_MANIFEST_DIR"));
@@ -87,6 +89,8 @@ fn config_scenarios_match_rubocop() {
             "project_index_gems_missing",
             "require_namespace_feature",
             "require_rubocop_gem",
+            "shopify_2x_config",
+            "shopify_inherit_gem",
         ];
         if cfg!(windows) && GEMS.iter().any(|g| dir.ends_with(g)) {
             continue;
