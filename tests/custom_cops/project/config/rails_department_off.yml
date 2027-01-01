@@ -1,0 +1,4 @@
+inherit_from: rails_first.yml
+
+Rails:
+  Enabled: false

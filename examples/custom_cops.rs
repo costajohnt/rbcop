@@ -46,6 +46,25 @@ impl Cop for CommentLength {
     }
 }
 
+/// Calls of one method. It is registered below under names in departments that exist already: two of
+/// RuboCop's and rubocop-rails'.
+struct Banned(&'static [&'static str]);
+
+impl Cop for Banned {
+    fn kinds(&self) -> &'static [usize] {
+        &[kind::CALL_NODE]
+    }
+
+    fn restrict_on_send(&self) -> &'static [&'static str] {
+        self.0
+    }
+
+    fn on_node(&self, cx: &mut Cx, node: &Node) {
+        let Some(name) = node.as_call_node().unwrap().message_loc() else { return };
+        cx.add(name.start_offset(), name.end_offset(), format!("Do not use `{}`.", self.0[0]));
+    }
+}
+
 pub const ACME: Plugin = Plugin {
     name: "rubocop-acme",
     version: "1.2.3",
@@ -62,6 +81,20 @@ Acme/CommentLength:
   Enabled: true
   Max: 3
 
+# In a department of RuboCop: `Lint: Enabled: false` turns it off, as it does RuboCop's.
+Lint/NoPp:
+  Description: Debug output must not be committed.
+  Enabled: true
+
+Style/NoTap:
+  Description: Use a local variable.
+  Enabled: false
+
+# In rubocop-rails' department, whether or not the config loads rubocop-rails.
+Rails/NoTouch:
+  Description: Touching a record skips its validations.
+  Enabled: true
+
 # Only the Ruby gem has this one: with it enabled, rbcop has RuboCop run it.
 Acme/NotPorted:
   Description: Still in Ruby.
@@ -70,6 +103,9 @@ Acme/NotPorted:
     cops: &[
         Registered { name: "Acme/NoSleep", cop: &NoSleep },
         Registered { name: "Acme/CommentLength", cop: &CommentLength },
+        Registered { name: "Lint/NoPp", cop: &Banned(&["pp"]) },
+        Registered { name: "Style/NoTap", cop: &Banned(&["tap"]) },
+        Registered { name: "Rails/NoTouch", cop: &Banned(&["touch"]) },
     ],
 };
 

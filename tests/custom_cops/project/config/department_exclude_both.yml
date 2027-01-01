@@ -1,0 +1,8 @@
+inherit_from: acme.yml
+
+Lint:
+  Exclude:
+    - calls.rb
+Lint/NoPp:
+  Exclude:
+    - directives.rb

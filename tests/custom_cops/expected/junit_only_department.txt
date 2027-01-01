@@ -1,0 +1,32 @@
+<?xml version='1.0'?>
+<testsuites>
+  <testsuite name='rubocop' tests='2' failures='4'>
+    <testcase classname='calls' name='Lint/Syntax'/>
+    <testcase classname='calls' name='Rails/Date'>
+      <failure type='Rails/Date' message='Rails/Date: Do not use `Date.today` without zone. Use `Time.zone.today` instead.'>
+        <project>/calls.rb:6:6
+      </failure>
+    </testcase>
+    <testcase classname='calls' name='Style/NoTap'>
+      <failure type='Style/NoTap' message='Style/NoTap: Do not use `tap`.'>
+        <project>/calls.rb:4:5
+      </failure>
+    </testcase>
+    <testcase classname='calls' name='Rails/NoTouch'>
+      <failure type='Rails/NoTouch' message='Rails/NoTouch: Do not use `touch`.'>
+        <project>/calls.rb:5:9
+      </failure>
+    </testcase>
+    <testcase classname='directives' name='Lint/Syntax'/>
+    <testcase classname='directives' name='Rails/Date'/>
+    <testcase classname='directives' name='Style/NoTap'>
+      <failure type='Style/NoTap' message='Style/NoTap: Do not use `tap`.'>
+        <project>/directives.rb:26:6
+      </failure>
+    </testcase>
+    <testcase classname='directives' name='Rails/NoTouch'/>
+  </testsuite>
+</testsuites>
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

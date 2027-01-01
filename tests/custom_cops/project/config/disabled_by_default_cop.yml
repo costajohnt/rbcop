@@ -1,0 +1,6 @@
+inherit_from: acme.yml
+
+AllCops:
+  DisabledByDefault: true
+Lint/NoPp:
+  Severity: info

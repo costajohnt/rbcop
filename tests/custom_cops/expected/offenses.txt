@@ -1,0 +1,13 @@
+
+7   Lint/RedundantCopDisableDirective [Safe Correctable]
+4   Lint/NoPp
+2   Lint/Void [Safe Correctable]
+2   Style/NoTap
+1   Rails/Date [Unsafe Correctable]
+1   Rails/NoTouch
+--
+17  Total in 2 files
+
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

@@ -1,0 +1,11 @@
+Acme/CommentLength
+Acme/NoSleep
+Lint/NoPp
+Lint/RedundantCopDisableDirective
+Lint/Syntax
+Lint/Void
+Rails/Date
+Rails/NoTouch
+Style/NoTap
+--- stderr
+--- exit 0

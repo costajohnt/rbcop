@@ -1,0 +1,6 @@
+inherit_from: acme.yml
+
+Lint:
+  NewCops: enable
+Lint/NoPp:
+  Enabled: pending
