@@ -1,4 +1,4 @@
-use crate::helpers::documentation_comment::{comments_taken_by_ancestor, documentation_comment, enclosing_start};
+use crate::helpers::documentation_comment::{block_call_end, comments_taken_by_ancestor, documentation_comment, enclosing_start};
 use crate::helpers::comment_association::leading;
 use crate::helpers::node_types::range;
 use crate::helpers::parser_parent::parser_parent_index;
@@ -14,13 +14,16 @@ static NODOC: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^#(?-u:\s)*:no
 // `"\s+all\s*$"` is a double-quoted Ruby string there: its `\s` is a literal space.
 static NODOC_ALL: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^#(?-u:\s)*:nodoc: +all *$").unwrap());
 
-/// Every Prism node range in the file, sorted by end (for comment-association frontiers).
+/// Every Prism node range in the file, with those of `block_call_end`, sorted by end (for
+/// comment-association frontiers).
 #[derive(Default)]
 struct Ranges(Vec<(usize, usize)>);
 
 impl<'pr> Visit<'pr> for Ranges {
     fn visit_branch_node_enter(&mut self, node: Node<'pr>) {
-        self.0.push((node.location().start_offset(), node.location().end_offset()));
+        let start = node.location().start_offset();
+        self.0.push((start, node.location().end_offset()));
+        self.0.extend(block_call_end(&node).map(|end| (start, end)));
     }
     fn visit_leaf_node_enter(&mut self, node: Node<'pr>) {
         self.0.push((node.location().start_offset(), node.location().end_offset()));
@@ -104,10 +107,14 @@ fn first_child(anc: &[Node], j: usize) -> Result<Option<(usize, usize)>, ()> {
 /// Documentation#nodoc_comment? for a node whose `children.first` is `first` and whose first
 /// line starts at `start`.
 fn nodoc_here(src: &Source, ranges: &[(usize, usize)], first: (usize, usize), start: usize, all: bool) -> bool {
-    associated(src, ranges, first).first().is_some_and(|c| {
+    let line = src.line_of(start);
+    let nodoc = |c: &Comment| {
         let text = src.slice(c.start, c.end);
-        src.line_of(c.start) == src.line_of(start) && if all { NODOC_ALL.is_match(text) } else { NODOC.is_match(text) }
-    })
+        src.line_of(c.start) == line && if all { NODOC_ALL.is_match(text) } else { NODOC.is_match(text) }
+    };
+    // `associated` reads every node of the file: only for a line that ends in such a comment.
+    src.comment_on_line(line).is_some_and(nodoc)
+        && associated(src, ranges, first).first().is_some_and(|c| nodoc(c))
 }
 
 /// The recursion of nodoc_comment? over the parser ancestors from `anc[..i]` upwards.
@@ -182,7 +189,29 @@ fn include_statement_only(node: &Node) -> bool {
         }
         // an empty `dstr` (`%Q()`, empty heredoc) has no children
         Node::StringNode { .. } => is_parser_dstr(node) && node.as_string_node().unwrap().unescaped().is_empty(),
-        Node::ParenthesesNode { .. } => node.as_parentheses_node().unwrap().body().is_some_and(|b| include_statement_only(&b)),
+        Node::ParenthesesNode { .. } => node.as_parentheses_node().unwrap().body().is_none_or(|b| include_statement_only(&b)),
+        // (kwbegin statements...), or (ensure body ensure_body) with nil for an empty one. A `rescue`
+        // node has a nil or a name among its children.
+        Node::BeginNode { .. } => {
+            let b = node.as_begin_node().unwrap();
+            let statements = b.statements().map(|s| include_statement_only(&s.as_node()));
+            b.rescue_clause().is_none()
+                && match b.ensure_clause() {
+                    Some(e) => {
+                        statements == Some(true) && e.statements().is_some_and(|s| include_statement_only(&s.as_node()))
+                    }
+                    None => statements.unwrap_or(true),
+                }
+        }
+        // (while cond body), and the same for `until` and the `begin ... end while` forms
+        Node::WhileNode { .. } => {
+            let w = node.as_while_node().unwrap();
+            include_statement_only(&w.predicate()) && w.statements().is_some_and(|s| include_statement_only(&s.as_node()))
+        }
+        Node::UntilNode { .. } => {
+            let u = node.as_until_node().unwrap();
+            include_statement_only(&u.predicate()) && u.statements().is_some_and(|s| include_statement_only(&s.as_node()))
+        }
         Node::AndNode { .. } => {
             let a = node.as_and_node().unwrap();
             include_statement_only(&a.left()) && include_statement_only(&a.right())

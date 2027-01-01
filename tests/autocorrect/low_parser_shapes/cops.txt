@@ -1,0 +1,1 @@
+Style/RedundantAssignment,Lint/ImplicitStringConcatenation,Naming/MemoizedInstanceVariableName,Lint/RegexpAsCondition,Style/TrailingBodyOnMethodDefinition,Style/TrailingBodyOnClass,Style/TrailingBodyOnModule,Lint/UselessAssignment

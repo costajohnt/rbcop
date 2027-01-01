@@ -6,6 +6,7 @@ require 'open3'
 require 'shellwords'
 
 # RuboCop is $RUBOCOP (default `rubocop` on PATH), word-split like scripts/rubocop.sh.
+ENV['RBCOP_TEST_KEEP_BROKEN'] = '1' # write corrections that break the syntax, as RuboCop does
 RUBOCOP = Shellwords.split(ENV.fetch('RUBOCOP', 'rubocop'))
 
 dir = File.expand_path(ARGV[0])
@@ -29,7 +30,13 @@ a = run.('rubocop', [*RUBOCOP, *%w[-A --force-default-config --cache false --for
 b = run.('rbcop', [File.join(root, 'target/release/rbcop'), '-A', '--force-default-config', '--format', 'emacs', '.'])
 # Files RuboCop crashed on mid-correction are not comparable.
 crashed = File.read(File.join(ac, 'rubocop.err')).scan(/An error occurred while \S+ cop was inspecting (?:.*\/)?([^\/]+?):\d+:\d+/).flatten.uniq
-report = (a - b).map { "< #{_1}" } + (b - a).map { "> #{_1}" }
+abort "ac: RuboCop reported no offense: nothing to compare (see #{ac}/rubocop.err)" if a.empty?
+# Counting repeats: Array#- would hide an offense one side reports twice.
+minus = lambda do |x, y|
+  left = Hash.new(0).merge(y.tally)
+  x.reject { (left[_1] -= 1) >= 0 }
+end
+report = minus.(a, b).map { "< #{_1}" } + minus.(b, a).map { "> #{_1}" }
 differing = files.map { File.basename(_1) }.reject do |f|
   File.binread(File.join(ac, 'rubocop', f)) == File.binread(File.join(ac, 'rbcop', f))
 end

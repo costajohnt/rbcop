@@ -8,1017 +8,1205 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 
-==> 000.rb 60 <==
-def foo
-  if "foo".match(re)
-    do_something($&)
-  end
+==> 000/000.rb 38 <==
+if "foo".match(re)
+  do_something
 end
 
-==> 001.rb 65 <==
-def self.foo
-  if "foo".match(re)
-    do_something($&)
-  end
-end
-
-==> 002.rb 43 <==
+==> 010/010.rb 43 <==
 def foo
   return $& if "foo".match(re)
 end
 
-==> 003.rb 47 <==
-def foo
-  return $& unless "foo".match(re)
-end
-
-==> 004.rb 60 <==
-def foo
-  return if "foo".match(re)
-
-  do_something($&)
-end
-
-==> 005.rb 87 <==
-def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts $&
-end
-
-==> 006.rb 60 <==
+==> 021/021.rb 60 <==
 def foo
   if "foo".match(re)
     do_something($')
   end
 end
 
-==> 007.rb 65 <==
+==> 032/032.rb 83 <==
+module Foo
+  if "foo".match(re)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> 043/043.rb 99 <==
 def self.foo
   if "foo".match(re)
-    do_something($')
+    do_something2
   end
 end
 
-==> 008.rb 43 <==
-def foo
-  return $' if "foo".match(re)
-end
-
-==> 009.rb 47 <==
-def foo
-  return $' unless "foo".match(re)
-end
-
-==> 010.rb 60 <==
-def foo
-  return if "foo".match(re)
-
-  do_something($')
-end
-
-==> 011.rb 87 <==
-def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts $'
-end
-
-==> 012.rb 60 <==
-def foo
-  if "foo".match(re)
-    do_something($`)
-  end
-end
-
-==> 013.rb 65 <==
-def self.foo
-  if "foo".match(re)
-    do_something($`)
-  end
-end
-
-==> 014.rb 43 <==
-def foo
-  return $` if "foo".match(re)
-end
-
-==> 015.rb 47 <==
-def foo
-  return $` unless "foo".match(re)
-end
-
-==> 016.rb 60 <==
-def foo
-  return if "foo".match(re)
-
+def self.bar
   do_something($`)
 end
 
-==> 017.rb 87 <==
+==> 054/054.rb 76 <==
 def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts $`
-end
-
-==> 018.rb 60 <==
-def foo
-  if "foo".match(re)
-    do_something($~)
-  end
-end
-
-==> 019.rb 65 <==
-def self.foo
-  if "foo".match(re)
-    do_something($~)
-  end
-end
-
-==> 020.rb 43 <==
-def foo
-  return $~ if "foo".match(re)
-end
-
-==> 021.rb 47 <==
-def foo
-  return $~ unless "foo".match(re)
-end
-
-==> 022.rb 60 <==
-def foo
-  return if "foo".match(re)
-
   do_something($~)
-end
-
-==> 023.rb 87 <==
-def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts $~
-end
-
-==> 024.rb 60 <==
-def foo
   if "foo".match(re)
-    do_something($1)
+    do_something2
   end
 end
 
-==> 025.rb 65 <==
-def self.foo
-  if "foo".match(re)
-    do_something($1)
-  end
-end
-
-==> 026.rb 43 <==
-def foo
-  return $1 if "foo".match(re)
-end
-
-==> 027.rb 47 <==
-def foo
-  return $1 unless "foo".match(re)
-end
-
-==> 028.rb 60 <==
+==> 065/065.rb 72 <==
 def foo
   return if "foo".match(re)
+end
 
+def bar
   do_something($1)
 end
 
-==> 029.rb 87 <==
-def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts $1
-end
-
-==> 030.rb 60 <==
-def foo
-  if "foo".match(re)
-    do_something($2)
-  end
-end
-
-==> 031.rb 65 <==
-def self.foo
-  if "foo".match(re)
-    do_something($2)
-  end
-end
-
-==> 032.rb 43 <==
-def foo
-  return $2 if "foo".match(re)
-end
-
-==> 033.rb 47 <==
+==> 076/076.rb 47 <==
 def foo
   return $2 unless "foo".match(re)
 end
 
-==> 034.rb 60 <==
-def foo
-  return if "foo".match(re)
+==> 087/087.rb 67 <==
+def self.foo
+  if "foo".match(re)
+    do_something($100)
+  end
+end
 
+==> 098/098.rb 63 <==
+if "foo".match(re)
+  do_something
+  "foo".match(re)
+  $100
+end
+
+==> 1008/1008.rb 51 <==
+def foo
+  return $MATCH unless foo.match(/re/)
+end
+
+==> 1018/1018.rb 75 <==
+def foo
+  if foo.match(/re/)
+    do_something(Regexp.last_match)
+  end
+end
+
+==> 1028/1028.rb 97 <==
+class Foo
+  if foo.match(/re/)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match
+  end
+end
+
+==> 1038/1038.rb 93 <==
+def foo
+  do_something(::Regexp.last_match)
+  if foo.match(/re/)
+    do_something2
+  end
+end
+
+==> 1048/1048.rb 78 <==
+def foo
+  return if foo.match(/re/)
+
+  do_something(Regexp.last_match(1))
+end
+
+==> 1058/1058.rb 45 <==
+unless foo.match(/re/, 1)
+  do_something
+end
+
+==> 1068/1068.rb 50 <==
+def foo
+  return $& unless foo.match(/re/, 1)
+end
+
+==> 1078/1078.rb 63 <==
+def foo
+  if foo.match(/re/, 1)
+    do_something($')
+  end
+end
+
+==> 1088/1088.rb 85 <==
+class Foo
+  if foo.match(/re/, 1)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> 1098/1098.rb 79 <==
+def foo
+  do_something($`)
+  if foo.match(/re/, 1)
+    do_something2
+  end
+end
+
+==> 1108/1108.rb 63 <==
+def foo
+  return if foo.match(/re/, 1)
+
+  do_something($~)
+end
+
+==> 1118/1118.rb 68 <==
+def self.foo
+  if foo.match(/re/, 1)
+    do_something($1)
+  end
+end
+
+==> 1128/1128.rb 86 <==
+module Foo
+  if foo.match(/re/, 1)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> 1138/1138.rb 92 <==
+def foo
+  if foo.match(/re/, 1)
+    do_something2
+  end
+end
+
+def bar
   do_something($2)
 end
 
-==> 035.rb 87 <==
+==> 1148/1148.rb 77 <==
 def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts $2
+  return if foo.match(/re/, 1)
 end
 
-==> 036.rb 62 <==
-def foo
-  if "foo".match(re)
-    do_something($100)
-  end
-end
-
-==> 037.rb 67 <==
-def self.foo
-  if "foo".match(re)
-    do_something($100)
-  end
-end
-
-==> 038.rb 45 <==
-def foo
-  return $100 if "foo".match(re)
-end
-
-==> 039.rb 49 <==
-def foo
-  return $100 unless "foo".match(re)
-end
-
-==> 040.rb 62 <==
-def foo
-  return if "foo".match(re)
-
+def bar
   do_something($100)
 end
 
-==> 041.rb 89 <==
+==> 1158/1158.rb 50 <==
 def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts $100
+  return $MATCH if foo.match(/re/, 1)
 end
 
-==> 042.rb 64 <==
-def foo
-  if "foo".match(re)
-    do_something($MATCH)
-  end
+==> 1168/1168.rb 71 <==
+if foo.match(/re/, 1)
+  do_something
+  foo.match(/re/, 1)
+  $MATCH
 end
 
-==> 043.rb 69 <==
+==> 1178/1178.rb 117 <==
 def self.foo
-  if "foo".match(re)
-    do_something($MATCH)
+  if foo.match(/re/, 1)
+    do_something2
   end
 end
 
-==> 044.rb 47 <==
-def foo
-  return $MATCH if "foo".match(re)
-end
-
-==> 045.rb 51 <==
-def foo
-  return $MATCH unless "foo".match(re)
-end
-
-==> 046.rb 64 <==
-def foo
-  return if "foo".match(re)
-
-  do_something($MATCH)
-end
-
-==> 047.rb 91 <==
-def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts $MATCH
-end
-
-==> 048.rb 75 <==
-def foo
-  if "foo".match(re)
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 049.rb 80 <==
-def self.foo
-  if "foo".match(re)
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 050.rb 58 <==
-def foo
-  return Regexp.last_match if "foo".match(re)
-end
-
-==> 051.rb 62 <==
-def foo
-  return Regexp.last_match unless "foo".match(re)
-end
-
-==> 052.rb 75 <==
-def foo
-  return if "foo".match(re)
-
+def self.bar
   do_something(Regexp.last_match)
 end
 
-==> 053.rb 102 <==
+==> 1188/1188.rb 107 <==
 def foo
   bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts Regexp.last_match
-end
-
-==> 054.rb 77 <==
-def foo
-  if "foo".match(re)
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 055.rb 82 <==
-def self.foo
-  if "foo".match(re)
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 056.rb 60 <==
-def foo
-  return ::Regexp.last_match if "foo".match(re)
-end
-
-==> 057.rb 64 <==
-def foo
-  return ::Regexp.last_match unless "foo".match(re)
-end
-
-==> 058.rb 77 <==
-def foo
-  return if "foo".match(re)
-
-  do_something(::Regexp.last_match)
-end
-
-==> 059.rb 104 <==
-def foo
-  bar do
-    if "foo".match(re)
+    if foo.match(/re/, 1)
       do_something
     end
   end
   puts ::Regexp.last_match
 end
 
-==> 060.rb 78 <==
+==> 1197/1197.rb 64 <==
 def foo
-  if "foo".match(re)
-    do_something(Regexp.last_match(1))
-  end
+  return Regexp.last_match(1) if foo.match(/re/, 1)
 end
 
-==> 061.rb 83 <==
+==> 1207/1207.rb 85 <==
+if foo.match(/re/, 1)
+  do_something
+  foo.match(/re/, 1)
+  Regexp.last_match(1)
+end
+
+==> 1217/1217.rb 61 <==
 def self.foo
-  if "foo".match(re)
-    do_something(Regexp.last_match(1))
-  end
-end
-
-==> 062.rb 61 <==
-def foo
-  return Regexp.last_match(1) if "foo".match(re)
-end
-
-==> 063.rb 65 <==
-def foo
-  return Regexp.last_match(1) unless "foo".match(re)
-end
-
-==> 064.rb 78 <==
-def foo
-  return if "foo".match(re)
-
-  do_something(Regexp.last_match(1))
-end
-
-==> 065.rb 105 <==
-def foo
-  bar do
-    if "foo".match(re)
-      do_something
-    end
-  end
-  puts Regexp.last_match(1)
-end
-
-==> 066.rb 63 <==
-def foo
-  if "foo".match(re, 1)
+  if /re/ =~ foo
     do_something($&)
   end
 end
 
-==> 067.rb 68 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something($&)
+==> 1227/1227.rb 79 <==
+module Foo
+  if /re/ =~ foo
+    do_something
+  end
+
+  def foo
+    $&
   end
 end
 
-==> 068.rb 46 <==
+==> 1237/1237.rb 85 <==
 def foo
-  return $& if "foo".match(re, 1)
-end
-
-==> 069.rb 50 <==
-def foo
-  return $& unless "foo".match(re, 1)
-end
-
-==> 070.rb 63 <==
-def foo
-  return if "foo".match(re, 1)
-
-  do_something($&)
-end
-
-==> 071.rb 90 <==
-def foo
-  bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts $&
-end
-
-==> 072.rb 63 <==
-def foo
-  if "foo".match(re, 1)
-    do_something($')
+  if /re/ =~ foo
+    do_something2
   end
 end
 
-==> 073.rb 68 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something($')
-  end
-end
-
-==> 074.rb 46 <==
-def foo
-  return $' if "foo".match(re, 1)
-end
-
-==> 075.rb 50 <==
-def foo
-  return $' unless "foo".match(re, 1)
-end
-
-==> 076.rb 63 <==
-def foo
-  return if "foo".match(re, 1)
-
+def bar
   do_something($')
 end
 
-==> 077.rb 90 <==
+==> 1247/1247.rb 68 <==
 def foo
-  bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts $'
+  return if /re/ =~ foo
 end
 
-==> 078.rb 63 <==
-def foo
-  if "foo".match(re, 1)
-    do_something($`)
-  end
-end
-
-==> 079.rb 68 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something($`)
-  end
-end
-
-==> 080.rb 46 <==
-def foo
-  return $` if "foo".match(re, 1)
-end
-
-==> 081.rb 50 <==
-def foo
-  return $` unless "foo".match(re, 1)
-end
-
-==> 082.rb 63 <==
-def foo
-  return if "foo".match(re, 1)
-
+def bar
   do_something($`)
 end
 
-==> 083.rb 90 <==
+==> 1257/1257.rb 39 <==
 def foo
-  bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts $`
+  return $~ if /re/ =~ foo
 end
 
-==> 084.rb 63 <==
-def foo
-  if "foo".match(re, 1)
-    do_something($~)
-  end
+==> 1267/1267.rb 53 <==
+if /re/ =~ foo
+  do_something
+  /re/ =~ foo
+  $~
 end
 
-==> 085.rb 68 <==
+==> 1277/1277.rb 95 <==
 def self.foo
-  if "foo".match(re, 1)
-    do_something($~)
+  if /re/ =~ foo
+    do_something2
   end
 end
 
-==> 086.rb 46 <==
-def foo
-  return $~ if "foo".match(re, 1)
-end
-
-==> 087.rb 50 <==
-def foo
-  return $~ unless "foo".match(re, 1)
-end
-
-==> 088.rb 63 <==
-def foo
-  return if "foo".match(re, 1)
-
-  do_something($~)
-end
-
-==> 089.rb 90 <==
-def foo
-  bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts $~
-end
-
-==> 090.rb 63 <==
-def foo
-  if "foo".match(re, 1)
-    do_something($1)
-  end
-end
-
-==> 091.rb 68 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something($1)
-  end
-end
-
-==> 092.rb 46 <==
-def foo
-  return $1 if "foo".match(re, 1)
-end
-
-==> 093.rb 50 <==
-def foo
-  return $1 unless "foo".match(re, 1)
-end
-
-==> 094.rb 63 <==
-def foo
-  return if "foo".match(re, 1)
-
+def self.bar
   do_something($1)
 end
 
-==> 095.rb 90 <==
+==> 1287/1287.rb 83 <==
 def foo
   bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts $1
-end
-
-==> 096.rb 63 <==
-def foo
-  if "foo".match(re, 1)
-    do_something($2)
-  end
-end
-
-==> 097.rb 68 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something($2)
-  end
-end
-
-==> 098.rb 46 <==
-def foo
-  return $2 if "foo".match(re, 1)
-end
-
-==> 099.rb 50 <==
-def foo
-  return $2 unless "foo".match(re, 1)
-end
-
-==> 100.rb 63 <==
-def foo
-  return if "foo".match(re, 1)
-
-  do_something($2)
-end
-
-==> 1000.rb 54 <==
-def foo
-  return if re =~ foo
-
-  do_something($')
-end
-
-==> 1001.rb 81 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts $'
-end
-
-==> 1002.rb 54 <==
-def foo
-  if re =~ foo
-    do_something($`)
-  end
-end
-
-==> 1003.rb 59 <==
-def self.foo
-  if re =~ foo
-    do_something($`)
-  end
-end
-
-==> 1004.rb 37 <==
-def foo
-  return $` if re =~ foo
-end
-
-==> 1005.rb 41 <==
-def foo
-  return $` unless re =~ foo
-end
-
-==> 1006.rb 54 <==
-def foo
-  return if re =~ foo
-
-  do_something($`)
-end
-
-==> 1007.rb 81 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts $`
-end
-
-==> 1008.rb 54 <==
-def foo
-  if re =~ foo
-    do_something($~)
-  end
-end
-
-==> 1009.rb 59 <==
-def self.foo
-  if re =~ foo
-    do_something($~)
-  end
-end
-
-==> 101.rb 90 <==
-def foo
-  bar do
-    if "foo".match(re, 1)
+    if /re/ =~ foo
       do_something
     end
   end
   puts $2
 end
 
-==> 1010.rb 37 <==
+==> 1297/1297.rb 45 <==
+def foo
+  return $100 unless /re/ =~ foo
+end
+
+==> 1307/1307.rb 60 <==
+def foo
+  if /re/ =~ foo
+    do_something($MATCH)
+  end
+end
+
+==> 1317/1317.rb 82 <==
+class Foo
+  if /re/ =~ foo
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> 1327/1327.rb 87 <==
+def foo
+  do_something(Regexp.last_match)
+  if /re/ =~ foo
+    do_something2
+  end
+end
+
+==> 1337/1337.rb 73 <==
+def foo
+  return if /re/ =~ foo
+
+  do_something(::Regexp.last_match)
+end
+
+==> 1347/1347.rb 79 <==
+def self.foo
+  if /re/ =~ foo
+    do_something(Regexp.last_match(1))
+  end
+end
+
+==> 1357/1357.rb 97 <==
+module Foo
+  if /re/ =~ foo
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> 1367/1367.rb 56 <==
+def foo
+  if foo =~ /re/
+    do_something($&)
+  end
+end
+
+==> 1377/1377.rb 78 <==
+class Foo
+  if foo =~ /re/
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> 1387/1387.rb 72 <==
+def foo
+  do_something($')
+  if foo =~ /re/
+    do_something2
+  end
+end
+
+==> 1397/1397.rb 56 <==
+def foo
+  return if foo =~ /re/
+
+  do_something($`)
+end
+
+==> 1407/1407.rb 61 <==
+def self.foo
+  if foo =~ /re/
+    do_something($~)
+  end
+end
+
+==> 1417/1417.rb 79 <==
+module Foo
+  if foo =~ /re/
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> 1427/1427.rb 85 <==
+def foo
+  if foo =~ /re/
+    do_something2
+  end
+end
+
+def bar
+  do_something($1)
+end
+
+==> 1437/1437.rb 68 <==
+def foo
+  return if foo =~ /re/
+end
+
+def bar
+  do_something($2)
+end
+
+==> 1447/1447.rb 41 <==
+def foo
+  return $100 if foo =~ /re/
+end
+
+==> 1457/1457.rb 55 <==
+if foo =~ /re/
+  do_something
+  foo =~ /re/
+  $100
+end
+
+==> 1467/1467.rb 99 <==
+def self.foo
+  if foo =~ /re/
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($MATCH)
+end
+
+==> 1477/1477.rb 98 <==
+def foo
+  bar do
+    if foo =~ /re/
+      do_something
+    end
+  end
+  puts Regexp.last_match
+end
+
+==> 1486/1486.rb 56 <==
+def foo
+  return ::Regexp.last_match if foo =~ /re/
+end
+
+==> 1496/1496.rb 70 <==
+if foo =~ /re/
+  do_something
+  foo =~ /re/
+  ::Regexp.last_match
+end
+
+==> 1506/1506.rb 113 <==
+def self.foo
+  if foo =~ /re/
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match(1))
+end
+
+==> 1516/1516.rb 43 <==
+"foo" =~ re ? do_something : do_something2
+
+==> 1526/1526.rb 85 <==
+def foo
+  if "foo" =~ re
+    do_something2
+  end
+end
+
+def bar
+  do_something($&)
+end
+
+==> 1536/1536.rb 68 <==
+def foo
+  return if "foo" =~ re
+end
+
+def bar
+  do_something($')
+end
+
+==> 1546/1546.rb 39 <==
+def foo
+  return $` if "foo" =~ re
+end
+
+==> 1556/1556.rb 53 <==
+if "foo" =~ re
+  do_something
+  "foo" =~ re
+  $`
+end
+
+==> 1566/1566.rb 95 <==
+def self.foo
+  if "foo" =~ re
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($~)
+end
+
+==> 1576/1576.rb 83 <==
+def foo
+  bar do
+    if "foo" =~ re
+      do_something
+    end
+  end
+  puts $1
+end
+
+==> 1586/1586.rb 43 <==
+def foo
+  return $2 unless "foo" =~ re
+end
+
+==> 1596/1596.rb 58 <==
+def foo
+  if "foo" =~ re
+    do_something($100)
+  end
+end
+
+==> 1606/1606.rb 80 <==
+class Foo
+  if "foo" =~ re
+    do_something
+  end
+
+  def foo
+    $100
+  end
+end
+
+==> 1616/1616.rb 76 <==
+def foo
+  do_something($MATCH)
+  if "foo" =~ re
+    do_something2
+  end
+end
+
+==> 1626/1626.rb 71 <==
+def foo
+  return if "foo" =~ re
+
+  do_something(Regexp.last_match)
+end
+
+==> 1636/1636.rb 78 <==
+def self.foo
+  if "foo" =~ re
+    do_something(::Regexp.last_match)
+  end
+end
+
+==> 1646/1646.rb 96 <==
+module Foo
+  if "foo" =~ re
+    do_something
+  end
+
+  def foo
+    ::Regexp.last_match
+  end
+end
+
+==> 1656/1656.rb 103 <==
+def foo
+  if "foo" =~ re
+    do_something2
+  end
+end
+
+def bar
+  do_something(Regexp.last_match(1))
+end
+
+==> 1666/1666.rb 41 <==
+case
+when re =~ "foo"
+  do_something
+end
+
+==> 1676/1676.rb 72 <==
+def foo
+  do_something($&)
+  if re =~ "foo"
+    do_something2
+  end
+end
+
+==> 1686/1686.rb 56 <==
+def foo
+  return if re =~ "foo"
+
+  do_something($')
+end
+
+==> 1696/1696.rb 61 <==
+def self.foo
+  if re =~ "foo"
+    do_something($`)
+  end
+end
+
+==> 1706/1706.rb 79 <==
+module Foo
+  if re =~ "foo"
+    do_something
+  end
+
+  def foo
+    $`
+  end
+end
+
+==> 1716/1716.rb 85 <==
+def foo
+  if re =~ "foo"
+    do_something2
+  end
+end
+
+def bar
+  do_something($~)
+end
+
+==> 1726/1726.rb 68 <==
+def foo
+  return if re =~ "foo"
+end
+
+def bar
+  do_something($1)
+end
+
+==> 1736/1736.rb 39 <==
+def foo
+  return $2 if re =~ "foo"
+end
+
+==> 1746/1746.rb 53 <==
+if re =~ "foo"
+  do_something
+  re =~ "foo"
+  $2
+end
+
+==> 1756/1756.rb 97 <==
+def self.foo
+  if re =~ "foo"
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($100)
+end
+
+==> 1765/1765.rb 72 <==
+def foo
+  return if re =~ "foo"
+end
+
+def bar
+  do_something($MATCH)
+end
+
+==> 1775/1775.rb 54 <==
+def foo
+  return Regexp.last_match if re =~ "foo"
+end
+
+==> 1785/1785.rb 68 <==
+if re =~ "foo"
+  do_something
+  re =~ "foo"
+  Regexp.last_match
+end
+
+==> 1795/1795.rb 112 <==
+def self.foo
+  if re =~ "foo"
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(::Regexp.last_match)
+end
+
+==> 1805/1805.rb 101 <==
+def foo
+  bar do
+    if re =~ "foo"
+      do_something
+    end
+  end
+  puts Regexp.last_match(1)
+end
+
+==> 1815/1815.rb 33 <==
+do_something unless re.=~("foo")
+
+==> 1825/1825.rb 69 <==
+def foo
+  return if re.=~("foo")
+end
+
+def bar
+  do_something($&)
+end
+
+==> 1835/1835.rb 40 <==
+def foo
+  return $' if re.=~("foo")
+end
+
+==> 1845/1845.rb 55 <==
+if re.=~("foo")
+  do_something
+  re.=~("foo")
+  $'
+end
+
+==> 1855/1855.rb 96 <==
+def self.foo
+  if re.=~("foo")
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($`)
+end
+
+==> 1865/1865.rb 84 <==
+def foo
+  bar do
+    if re.=~("foo")
+      do_something
+    end
+  end
+  puts $~
+end
+
+==> 1875/1875.rb 44 <==
+def foo
+  return $1 unless re.=~("foo")
+end
+
+==> 1885/1885.rb 57 <==
+def foo
+  if re.=~("foo")
+    do_something($2)
+  end
+end
+
+==> 1895/1895.rb 79 <==
+class Foo
+  if re.=~("foo")
+    do_something
+  end
+
+  def foo
+    $2
+  end
+end
+
+==> 1905/1905.rb 75 <==
+def foo
+  do_something($100)
+  if re.=~("foo")
+    do_something2
+  end
+end
+
+==> 1915/1915.rb 61 <==
+def foo
+  return if re.=~("foo")
+
+  do_something($MATCH)
+end
+
+==> 1925/1925.rb 77 <==
+def self.foo
+  if re.=~("foo")
+    do_something(Regexp.last_match)
+  end
+end
+
+==> 1935/1935.rb 95 <==
+module Foo
+  if re.=~("foo")
+    do_something
+  end
+
+  def foo
+    Regexp.last_match
+  end
+end
+
+==> 1945/1945.rb 103 <==
+def foo
+  if re.=~("foo")
+    do_something2
+  end
+end
+
+def bar
+  do_something(::Regexp.last_match)
+end
+
+==> 1955/1955.rb 87 <==
+def foo
+  return if re.=~("foo")
+end
+
+def bar
+  do_something(Regexp.last_match(1))
+end
+
+==> 1965/1965.rb 27 <==
+do_something if :foo =~ re
+
+==> 1975/1975.rb 55 <==
+def foo
+  return if :foo =~ re
+
+  do_something($&)
+end
+
+==> 1985/1985.rb 60 <==
+def self.foo
+  if :foo =~ re
+    do_something($')
+  end
+end
+
+==> 1995/1995.rb 78 <==
+module Foo
+  if :foo =~ re
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> 2005/2005.rb 84 <==
+def foo
+  if :foo =~ re
+    do_something2
+  end
+end
+
+def bar
+  do_something($`)
+end
+
+==> 2015/2015.rb 67 <==
+def foo
+  return if :foo =~ re
+end
+
+def bar
+  do_something($~)
+end
+
+==> 2025/2025.rb 38 <==
+def foo
+  return $1 if :foo =~ re
+end
+
+==> 2035/2035.rb 51 <==
+if :foo =~ re
+  do_something
+  :foo =~ re
+  $1
+end
+
+==> 2045/2045.rb 94 <==
+def self.foo
+  if :foo =~ re
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($2)
+end
+
+==> 2054/2054.rb 69 <==
+def foo
+  return if :foo =~ re
+end
+
+def bar
+  do_something($100)
+end
+
+==> 2064/2064.rb 42 <==
+def foo
+  return $MATCH if :foo =~ re
+end
+
+==> 2074/2074.rb 55 <==
+if :foo =~ re
+  do_something
+  :foo =~ re
+  $MATCH
+end
+
+==> 2084/2084.rb 109 <==
+def self.foo
+  if :foo =~ re
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> 2094/2094.rb 99 <==
+def foo
+  bar do
+    if :foo =~ re
+      do_something
+    end
+  end
+  puts ::Regexp.last_match
+end
+
+==> 2104/2104.rb 60 <==
+def foo
+  return Regexp.last_match(1) unless :foo =~ re
+end
+
+==> 2114/2114.rb 33 <==
+if re =~ :foo
+  do_something
+end
+
+==> 2124/2124.rb 38 <==
+def foo
+  return $& if re =~ :foo
+end
+
+==> 2134/2134.rb 51 <==
+if re =~ :foo
+  do_something
+  re =~ :foo
+  $&
+end
+
+==> 2144/2144.rb 94 <==
+def self.foo
+  if re =~ :foo
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($')
+end
+
+==> 2154/2154.rb 82 <==
+def foo
+  bar do
+    if re =~ :foo
+      do_something
+    end
+  end
+  puts $`
+end
+
+==> 2164/2164.rb 42 <==
+def foo
+  return $~ unless re =~ :foo
+end
+
+==> 2174/2174.rb 55 <==
+def foo
+  if re =~ :foo
+    do_something($1)
+  end
+end
+
+==> 2184/2184.rb 77 <==
+class Foo
+  if re =~ :foo
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> 2194/2194.rb 71 <==
+def foo
+  do_something($2)
+  if re =~ :foo
+    do_something2
+  end
+end
+
+==> 2204/2204.rb 57 <==
+def foo
+  return if re =~ :foo
+
+  do_something($100)
+end
+
+==> 2214/2214.rb 64 <==
+def self.foo
+  if re =~ :foo
+    do_something($MATCH)
+  end
+end
+
+==> 2224/2224.rb 82 <==
+module Foo
+  if re =~ :foo
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> 2234/2234.rb 99 <==
+def foo
+  if re =~ :foo
+    do_something2
+  end
+end
+
+def bar
+  do_something(Regexp.last_match)
+end
+
+==> 2244/2244.rb 84 <==
+def foo
+  return if re =~ :foo
+end
+
+def bar
+  do_something(::Regexp.last_match)
+end
+
+==> 2254/2254.rb 56 <==
+def foo
+  return Regexp.last_match(1) if re =~ :foo
+end
+
+==> 2264/2264.rb 69 <==
+if re =~ :foo
+  do_something
+  re =~ :foo
+  Regexp.last_match(1)
+end
+
+==> 2274/2274.rb 59 <==
+def self.foo
+  if re =~ foo
+    do_something($&)
+  end
+end
+
+==> 2284/2284.rb 77 <==
+module Foo
+  if re =~ foo
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> 2294/2294.rb 83 <==
+def foo
+  if re =~ foo
+    do_something2
+  end
+end
+
+def bar
+  do_something($')
+end
+
+==> 2304/2304.rb 66 <==
+def foo
+  return if re =~ foo
+end
+
+def bar
+  do_something($`)
+end
+
+==> 2314/2314.rb 37 <==
 def foo
   return $~ if re =~ foo
 end
 
-==> 1011.rb 41 <==
-def foo
-  return $~ unless re =~ foo
+==> 2324/2324.rb 49 <==
+if re =~ foo
+  do_something
+  re =~ foo
+  $~
 end
 
-==> 1012.rb 54 <==
-def foo
-  return if re =~ foo
-
-  do_something($~)
-end
-
-==> 1013.rb 81 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts $~
-end
-
-==> 1014.rb 54 <==
+==> 2333/2333.rb 83 <==
 def foo
   if re =~ foo
-    do_something($1)
+    do_something2
   end
 end
 
-==> 1015.rb 59 <==
-def self.foo
-  if re =~ foo
-    do_something($1)
-  end
-end
-
-==> 1016.rb 37 <==
-def foo
-  return $1 if re =~ foo
-end
-
-==> 1017.rb 41 <==
-def foo
-  return $1 unless re =~ foo
-end
-
-==> 1018.rb 54 <==
-def foo
-  return if re =~ foo
-
+def bar
   do_something($1)
 end
 
-==> 1019.rb 81 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts $1
-end
-
-==> 102.rb 65 <==
-def foo
-  if "foo".match(re, 1)
-    do_something($100)
-  end
-end
-
-==> 1020.rb 54 <==
-def foo
-  if re =~ foo
-    do_something($2)
-  end
-end
-
-==> 1021.rb 59 <==
-def self.foo
-  if re =~ foo
-    do_something($2)
-  end
-end
-
-==> 1022.rb 37 <==
-def foo
-  return $2 if re =~ foo
-end
-
-==> 1023.rb 41 <==
-def foo
-  return $2 unless re =~ foo
-end
-
-==> 1024.rb 54 <==
+==> 2343/2343.rb 66 <==
 def foo
   return if re =~ foo
+end
 
+def bar
   do_something($2)
 end
 
-==> 1025.rb 81 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts $2
-end
-
-==> 1026.rb 56 <==
-def foo
-  if re =~ foo
-    do_something($100)
-  end
-end
-
-==> 1027.rb 61 <==
-def self.foo
-  if re =~ foo
-    do_something($100)
-  end
-end
-
-==> 1028.rb 39 <==
+==> 2353/2353.rb 39 <==
 def foo
   return $100 if re =~ foo
 end
 
-==> 1029.rb 43 <==
-def foo
-  return $100 unless re =~ foo
+==> 2363/2363.rb 51 <==
+if re =~ foo
+  do_something
+  re =~ foo
+  $100
 end
 
-==> 103.rb 70 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something($100)
-  end
-end
-
-==> 1030.rb 56 <==
-def foo
-  return if re =~ foo
-
-  do_something($100)
-end
-
-==> 1031.rb 83 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts $100
-end
-
-==> 1032.rb 58 <==
-def foo
-  if re =~ foo
-    do_something($MATCH)
-  end
-end
-
-==> 1033.rb 63 <==
+==> 2373/2373.rb 97 <==
 def self.foo
   if re =~ foo
-    do_something($MATCH)
+    do_something2
   end
 end
 
-==> 1034.rb 41 <==
-def foo
-  return $MATCH if re =~ foo
-end
-
-==> 1035.rb 45 <==
-def foo
-  return $MATCH unless re =~ foo
-end
-
-==> 1036.rb 58 <==
-def foo
-  return if re =~ foo
-
+def self.bar
   do_something($MATCH)
 end
 
-==> 1037.rb 85 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts $MATCH
-end
-
-==> 1038.rb 69 <==
-def foo
-  if re =~ foo
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1039.rb 74 <==
-def self.foo
-  if re =~ foo
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 104.rb 48 <==
-def foo
-  return $100 if "foo".match(re, 1)
-end
-
-==> 1040.rb 52 <==
-def foo
-  return Regexp.last_match if re =~ foo
-end
-
-==> 1041.rb 56 <==
-def foo
-  return Regexp.last_match unless re =~ foo
-end
-
-==> 1042.rb 69 <==
-def foo
-  return if re =~ foo
-
-  do_something(Regexp.last_match)
-end
-
-==> 1043.rb 96 <==
+==> 2383/2383.rb 96 <==
 def foo
   bar do
     if re =~ foo
@@ -1028,173 +1216,48 @@ def foo
   puts Regexp.last_match
 end
 
-==> 1044.rb 71 <==
-def foo
-  if re =~ foo
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 1045.rb 76 <==
-def self.foo
-  if re =~ foo
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 1046.rb 54 <==
-def foo
-  return ::Regexp.last_match if re =~ foo
-end
-
-==> 1047.rb 58 <==
+==> 2393/2393.rb 58 <==
 def foo
   return ::Regexp.last_match unless re =~ foo
 end
 
-==> 1048.rb 71 <==
-def foo
-  return if re =~ foo
-
-  do_something(::Regexp.last_match)
-end
-
-==> 1049.rb 98 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts ::Regexp.last_match
-end
-
-==> 105.rb 52 <==
-def foo
-  return $100 unless "foo".match(re, 1)
-end
-
-==> 1050.rb 72 <==
+==> 2403/2403.rb 72 <==
 def foo
   if re =~ foo
     do_something(Regexp.last_match(1))
   end
 end
 
-==> 1051.rb 77 <==
-def self.foo
+==> 2413/2413.rb 94 <==
+class Foo
   if re =~ foo
-    do_something(Regexp.last_match(1))
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
   end
 end
 
-==> 1052.rb 55 <==
-def foo
-  return Regexp.last_match(1) if re =~ foo
-end
-
-==> 1053.rb 59 <==
-def foo
-  return Regexp.last_match(1) unless re =~ foo
-end
-
-==> 1054.rb 72 <==
-def foo
-  return if re =~ foo
-
-  do_something(Regexp.last_match(1))
-end
-
-==> 1055.rb 99 <==
-def foo
-  bar do
-    if re =~ foo
-      do_something
-    end
-  end
-  puts Regexp.last_match(1)
-end
-
-==> 1056.rb 54 <==
+==> 2423/2423.rb 50 <==
 def foo
   if re =~ FOO
-    do_something($&)
+    do_something
   end
 end
 
-==> 1057.rb 59 <==
+==> 2433/2433.rb 93 <==
 def self.foo
   if re =~ FOO
-    do_something($&)
+    do_something2
   end
 end
 
-==> 1058.rb 37 <==
-def foo
-  return $& if re =~ FOO
-end
-
-==> 1059.rb 41 <==
-def foo
-  return $& unless re =~ FOO
-end
-
-==> 106.rb 65 <==
-def foo
-  return if "foo".match(re, 1)
-
-  do_something($100)
-end
-
-==> 1060.rb 54 <==
-def foo
-  return if re =~ FOO
-
+def self.bar
   do_something($&)
 end
 
-==> 1061.rb 81 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts $&
-end
-
-==> 1062.rb 54 <==
-def foo
-  if re =~ FOO
-    do_something($')
-  end
-end
-
-==> 1063.rb 59 <==
-def self.foo
-  if re =~ FOO
-    do_something($')
-  end
-end
-
-==> 1064.rb 37 <==
-def foo
-  return $' if re =~ FOO
-end
-
-==> 1065.rb 41 <==
-def foo
-  return $' unless re =~ FOO
-end
-
-==> 1066.rb 54 <==
-def foo
-  return if re =~ FOO
-
-  do_something($')
-end
-
-==> 1067.rb 81 <==
+==> 2443/2443.rb 81 <==
 def foo
   bar do
     if re =~ FOO
@@ -1204,764 +1267,184 @@ def foo
   puts $'
 end
 
-==> 1068.rb 54 <==
-def foo
-  if re =~ FOO
-    do_something($`)
-  end
-end
-
-==> 1069.rb 59 <==
-def self.foo
-  if re =~ FOO
-    do_something($`)
-  end
-end
-
-==> 107.rb 92 <==
-def foo
-  bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts $100
-end
-
-==> 1070.rb 37 <==
-def foo
-  return $` if re =~ FOO
-end
-
-==> 1071.rb 41 <==
+==> 2453/2453.rb 41 <==
 def foo
   return $` unless re =~ FOO
 end
 
-==> 1072.rb 54 <==
-def foo
-  return if re =~ FOO
-
-  do_something($`)
-end
-
-==> 1073.rb 81 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts $`
-end
-
-==> 1074.rb 54 <==
+==> 2463/2463.rb 54 <==
 def foo
   if re =~ FOO
     do_something($~)
   end
 end
 
-==> 1075.rb 59 <==
-def self.foo
+==> 2473/2473.rb 76 <==
+class Foo
   if re =~ FOO
-    do_something($~)
+    do_something
+  end
+
+  def foo
+    $~
   end
 end
 
-==> 1076.rb 37 <==
+==> 2483/2483.rb 70 <==
 def foo
-  return $~ if re =~ FOO
-end
-
-==> 1077.rb 41 <==
-def foo
-  return $~ unless re =~ FOO
-end
-
-==> 1078.rb 54 <==
-def foo
-  return if re =~ FOO
-
-  do_something($~)
-end
-
-==> 1079.rb 81 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts $~
-end
-
-==> 108.rb 67 <==
-def foo
-  if "foo".match(re, 1)
-    do_something($MATCH)
-  end
-end
-
-==> 1080.rb 54 <==
-def foo
-  if re =~ FOO
-    do_something($1)
-  end
-end
-
-==> 1081.rb 59 <==
-def self.foo
-  if re =~ FOO
-    do_something($1)
-  end
-end
-
-==> 1082.rb 37 <==
-def foo
-  return $1 if re =~ FOO
-end
-
-==> 1083.rb 41 <==
-def foo
-  return $1 unless re =~ FOO
-end
-
-==> 1084.rb 54 <==
-def foo
-  return if re =~ FOO
-
   do_something($1)
-end
-
-==> 1085.rb 81 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts $1
-end
-
-==> 1086.rb 54 <==
-def foo
   if re =~ FOO
-    do_something($2)
+    do_something2
   end
 end
 
-==> 1087.rb 59 <==
-def self.foo
-  if re =~ FOO
-    do_something($2)
-  end
-end
-
-==> 1088.rb 37 <==
-def foo
-  return $2 if re =~ FOO
-end
-
-==> 1089.rb 41 <==
-def foo
-  return $2 unless re =~ FOO
-end
-
-==> 109.rb 72 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something($MATCH)
-  end
-end
-
-==> 1090.rb 54 <==
+==> 2493/2493.rb 54 <==
 def foo
   return if re =~ FOO
 
   do_something($2)
 end
 
-==> 1091.rb 81 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts $2
-end
-
-==> 1092.rb 56 <==
-def foo
-  if re =~ FOO
-    do_something($100)
-  end
-end
-
-==> 1093.rb 61 <==
+==> 2503/2503.rb 61 <==
 def self.foo
   if re =~ FOO
     do_something($100)
   end
 end
 
-==> 1094.rb 39 <==
-def foo
-  return $100 if re =~ FOO
-end
-
-==> 1095.rb 43 <==
-def foo
-  return $100 unless re =~ FOO
-end
-
-==> 1096.rb 56 <==
-def foo
-  return if re =~ FOO
-
-  do_something($100)
-end
-
-==> 1097.rb 83 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
+==> 2513/2513.rb 79 <==
+module Foo
+  if re =~ FOO
+    do_something
   end
-  puts $100
+
+  def foo
+    $100
+  end
 end
 
-==> 1098.rb 58 <==
+==> 2523/2523.rb 87 <==
 def foo
   if re =~ FOO
-    do_something($MATCH)
+    do_something2
   end
 end
 
-==> 1099.rb 63 <==
-def self.foo
-  if re =~ FOO
-    do_something($MATCH)
-  end
-end
-
-==> 110.rb 50 <==
-def foo
-  return $MATCH if "foo".match(re, 1)
-end
-
-==> 1100.rb 41 <==
-def foo
-  return $MATCH if re =~ FOO
-end
-
-==> 1101.rb 45 <==
-def foo
-  return $MATCH unless re =~ FOO
-end
-
-==> 1102.rb 58 <==
-def foo
-  return if re =~ FOO
-
+def bar
   do_something($MATCH)
 end
 
-==> 1103.rb 85 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts $MATCH
-end
-
-==> 1104.rb 69 <==
-def foo
-  if re =~ FOO
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1105.rb 74 <==
-def self.foo
-  if re =~ FOO
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1106.rb 52 <==
-def foo
-  return Regexp.last_match if re =~ FOO
-end
-
-==> 1107.rb 56 <==
-def foo
-  return Regexp.last_match unless re =~ FOO
-end
-
-==> 1108.rb 69 <==
+==> 2533/2533.rb 81 <==
 def foo
   return if re =~ FOO
+end
 
+def bar
   do_something(Regexp.last_match)
 end
 
-==> 1109.rb 96 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts Regexp.last_match
-end
-
-==> 111.rb 54 <==
-def foo
-  return $MATCH unless "foo".match(re, 1)
-end
-
-==> 1110.rb 71 <==
-def foo
-  if re =~ FOO
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 1111.rb 76 <==
-def self.foo
-  if re =~ FOO
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 1112.rb 54 <==
+==> 2543/2543.rb 54 <==
 def foo
   return ::Regexp.last_match if re =~ FOO
 end
 
-==> 1113.rb 58 <==
-def foo
-  return ::Regexp.last_match unless re =~ FOO
+==> 2553/2553.rb 66 <==
+if re =~ FOO
+  do_something
+  re =~ FOO
+  ::Regexp.last_match
 end
 
-==> 1114.rb 71 <==
-def foo
-  return if re =~ FOO
-
-  do_something(::Regexp.last_match)
-end
-
-==> 1115.rb 98 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts ::Regexp.last_match
-end
-
-==> 1116.rb 72 <==
-def foo
-  if re =~ FOO
-    do_something(Regexp.last_match(1))
-  end
-end
-
-==> 1117.rb 77 <==
+==> 2563/2563.rb 111 <==
 def self.foo
   if re =~ FOO
-    do_something(Regexp.last_match(1))
+    do_something2
   end
 end
 
-==> 1118.rb 55 <==
-def foo
-  return Regexp.last_match(1) if re =~ FOO
-end
-
-==> 1119.rb 59 <==
-def foo
-  return Regexp.last_match(1) unless re =~ FOO
-end
-
-==> 112.rb 67 <==
-def foo
-  return if "foo".match(re, 1)
-
-  do_something($MATCH)
-end
-
-==> 1120.rb 72 <==
-def foo
-  return if re =~ FOO
-
+def self.bar
   do_something(Regexp.last_match(1))
 end
 
-==> 1121.rb 99 <==
-def foo
-  bar do
-    if re =~ FOO
-      do_something
-    end
-  end
-  puts Regexp.last_match(1)
-end
+==> 2573/2573.rb 41 <==
+FOO =~ re ? do_something : do_something2
 
-==> 1122.rb 54 <==
+==> 2583/2583.rb 83 <==
 def foo
   if FOO =~ re
-    do_something($&)
+    do_something2
   end
 end
 
-==> 1123.rb 59 <==
-def self.foo
-  if FOO =~ re
-    do_something($&)
-  end
-end
-
-==> 1124.rb 37 <==
-def foo
-  return $& if FOO =~ re
-end
-
-==> 1125.rb 41 <==
-def foo
-  return $& unless FOO =~ re
-end
-
-==> 1126.rb 54 <==
-def foo
-  return if FOO =~ re
-
+def bar
   do_something($&)
 end
 
-==> 1127.rb 81 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts $&
-end
-
-==> 1128.rb 54 <==
-def foo
-  if FOO =~ re
-    do_something($')
-  end
-end
-
-==> 1129.rb 59 <==
-def self.foo
-  if FOO =~ re
-    do_something($')
-  end
-end
-
-==> 113.rb 94 <==
-def foo
-  bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts $MATCH
-end
-
-==> 1130.rb 37 <==
-def foo
-  return $' if FOO =~ re
-end
-
-==> 1131.rb 41 <==
-def foo
-  return $' unless FOO =~ re
-end
-
-==> 1132.rb 54 <==
+==> 2593/2593.rb 66 <==
 def foo
   return if FOO =~ re
+end
 
+def bar
   do_something($')
 end
 
-==> 1133.rb 81 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts $'
-end
-
-==> 1134.rb 54 <==
-def foo
-  if FOO =~ re
-    do_something($`)
-  end
-end
-
-==> 1135.rb 59 <==
-def self.foo
-  if FOO =~ re
-    do_something($`)
-  end
-end
-
-==> 1136.rb 37 <==
+==> 2603/2603.rb 37 <==
 def foo
   return $` if FOO =~ re
 end
 
-==> 1137.rb 41 <==
-def foo
-  return $` unless FOO =~ re
+==> 2613/2613.rb 49 <==
+if FOO =~ re
+  do_something
+  FOO =~ re
+  $`
 end
 
-==> 1138.rb 54 <==
-def foo
-  return if FOO =~ re
-
-  do_something($`)
-end
-
-==> 1139.rb 81 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts $`
-end
-
-==> 114.rb 78 <==
-def foo
-  if "foo".match(re, 1)
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1140.rb 54 <==
+==> 2622/2622.rb 83 <==
 def foo
   if FOO =~ re
-    do_something($~)
+    do_something2
   end
 end
 
-==> 1141.rb 59 <==
-def self.foo
-  if FOO =~ re
-    do_something($~)
-  end
-end
-
-==> 1142.rb 37 <==
-def foo
-  return $~ if FOO =~ re
-end
-
-==> 1143.rb 41 <==
-def foo
-  return $~ unless FOO =~ re
-end
-
-==> 1144.rb 54 <==
-def foo
-  return if FOO =~ re
-
+def bar
   do_something($~)
 end
 
-==> 1145.rb 81 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts $~
-end
-
-==> 1146.rb 54 <==
-def foo
-  if FOO =~ re
-    do_something($1)
-  end
-end
-
-==> 1147.rb 59 <==
-def self.foo
-  if FOO =~ re
-    do_something($1)
-  end
-end
-
-==> 1148.rb 37 <==
-def foo
-  return $1 if FOO =~ re
-end
-
-==> 1149.rb 41 <==
-def foo
-  return $1 unless FOO =~ re
-end
-
-==> 115.rb 83 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1150.rb 54 <==
+==> 2632/2632.rb 66 <==
 def foo
   return if FOO =~ re
+end
 
+def bar
   do_something($1)
 end
 
-==> 1151.rb 81 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts $1
-end
-
-==> 1152.rb 54 <==
-def foo
-  if FOO =~ re
-    do_something($2)
-  end
-end
-
-==> 1153.rb 59 <==
-def self.foo
-  if FOO =~ re
-    do_something($2)
-  end
-end
-
-==> 1154.rb 37 <==
+==> 2642/2642.rb 37 <==
 def foo
   return $2 if FOO =~ re
 end
 
-==> 1155.rb 41 <==
-def foo
-  return $2 unless FOO =~ re
+==> 2652/2652.rb 49 <==
+if FOO =~ re
+  do_something
+  FOO =~ re
+  $2
 end
 
-==> 1156.rb 54 <==
-def foo
-  return if FOO =~ re
-
-  do_something($2)
-end
-
-==> 1157.rb 81 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts $2
-end
-
-==> 1158.rb 56 <==
-def foo
-  if FOO =~ re
-    do_something($100)
-  end
-end
-
-==> 1159.rb 61 <==
+==> 2662/2662.rb 95 <==
 def self.foo
   if FOO =~ re
-    do_something($100)
+    do_something2
   end
 end
 
-==> 116.rb 61 <==
-def foo
-  return Regexp.last_match if "foo".match(re, 1)
-end
-
-==> 1160.rb 39 <==
-def foo
-  return $100 if FOO =~ re
-end
-
-==> 1161.rb 43 <==
-def foo
-  return $100 unless FOO =~ re
-end
-
-==> 1162.rb 56 <==
-def foo
-  return if FOO =~ re
-
+def self.bar
   do_something($100)
 end
 
-==> 1163.rb 83 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts $100
-end
-
-==> 1164.rb 58 <==
-def foo
-  if FOO =~ re
-    do_something($MATCH)
-  end
-end
-
-==> 1165.rb 63 <==
-def self.foo
-  if FOO =~ re
-    do_something($MATCH)
-  end
-end
-
-==> 1166.rb 41 <==
-def foo
-  return $MATCH if FOO =~ re
-end
-
-==> 1167.rb 45 <==
-def foo
-  return $MATCH unless FOO =~ re
-end
-
-==> 1168.rb 58 <==
-def foo
-  return if FOO =~ re
-
-  do_something($MATCH)
-end
-
-==> 1169.rb 85 <==
+==> 2672/2672.rb 85 <==
 def foo
   bar do
     if FOO =~ re
@@ -1971,183 +1454,45 @@ def foo
   puts $MATCH
 end
 
-==> 117.rb 65 <==
-def foo
-  return Regexp.last_match unless "foo".match(re, 1)
-end
-
-==> 1170.rb 69 <==
-def foo
-  if FOO =~ re
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1171.rb 74 <==
-def self.foo
-  if FOO =~ re
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1172.rb 52 <==
-def foo
-  return Regexp.last_match if FOO =~ re
-end
-
-==> 1173.rb 56 <==
+==> 2682/2682.rb 56 <==
 def foo
   return Regexp.last_match unless FOO =~ re
 end
 
-==> 1174.rb 69 <==
-def foo
-  return if FOO =~ re
-
-  do_something(Regexp.last_match)
-end
-
-==> 1175.rb 96 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts Regexp.last_match
-end
-
-==> 1176.rb 71 <==
+==> 2692/2692.rb 71 <==
 def foo
   if FOO =~ re
     do_something(::Regexp.last_match)
   end
 end
 
-==> 1177.rb 76 <==
-def self.foo
+==> 2702/2702.rb 93 <==
+class Foo
   if FOO =~ re
-    do_something(::Regexp.last_match)
+    do_something
+  end
+
+  def foo
+    ::Regexp.last_match
   end
 end
 
-==> 1178.rb 54 <==
+==> 2712/2712.rb 88 <==
 def foo
-  return ::Regexp.last_match if FOO =~ re
-end
-
-==> 1179.rb 58 <==
-def foo
-  return ::Regexp.last_match unless FOO =~ re
-end
-
-==> 118.rb 78 <==
-def foo
-  return if "foo".match(re, 1)
-
-  do_something(Regexp.last_match)
-end
-
-==> 1180.rb 71 <==
-def foo
-  return if FOO =~ re
-
-  do_something(::Regexp.last_match)
-end
-
-==> 1181.rb 98 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts ::Regexp.last_match
-end
-
-==> 1182.rb 72 <==
-def foo
-  if FOO =~ re
-    do_something(Regexp.last_match(1))
-  end
-end
-
-==> 1183.rb 77 <==
-def self.foo
-  if FOO =~ re
-    do_something(Regexp.last_match(1))
-  end
-end
-
-==> 1184.rb 55 <==
-def foo
-  return Regexp.last_match(1) if FOO =~ re
-end
-
-==> 1185.rb 59 <==
-def foo
-  return Regexp.last_match(1) unless FOO =~ re
-end
-
-==> 1186.rb 72 <==
-def foo
-  return if FOO =~ re
-
   do_something(Regexp.last_match(1))
-end
-
-==> 1187.rb 99 <==
-def foo
-  bar do
-    if FOO =~ re
-      do_something
-    end
-  end
-  puts Regexp.last_match(1)
-end
-
-==> 1188.rb 56 <==
-def foo
-  if /re/ !~ foo
-    do_something($&)
+  if FOO =~ re
+    do_something2
   end
 end
 
-==> 1189.rb 61 <==
-def self.foo
-  if /re/ !~ foo
-    do_something($&)
-  end
+==> 2722/2722.rb 61 <==
+if cond
+  do_something
+elsif /re/ !~ foo
+  do_something2
 end
 
-==> 119.rb 105 <==
-def foo
-  bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts Regexp.last_match
-end
-
-==> 1190.rb 39 <==
-def foo
-  return $& if /re/ !~ foo
-end
-
-==> 1191.rb 43 <==
-def foo
-  return $& unless /re/ !~ foo
-end
-
-==> 1192.rb 56 <==
-def foo
-  return if /re/ !~ foo
-
-  do_something($&)
-end
-
-==> 1193.rb 83 <==
+==> 2732/2732.rb 83 <==
 def foo
   bar do
     if /re/ !~ foo
@@ -2157,448 +1502,106 @@ def foo
   puts $&
 end
 
-==> 1194.rb 56 <==
-def foo
-  if /re/ !~ foo
-    do_something($')
-  end
-end
-
-==> 1195.rb 61 <==
-def self.foo
-  if /re/ !~ foo
-    do_something($')
-  end
-end
-
-==> 1196.rb 39 <==
-def foo
-  return $' if /re/ !~ foo
-end
-
-==> 1197.rb 43 <==
+==> 2742/2742.rb 43 <==
 def foo
   return $' unless /re/ !~ foo
 end
 
-==> 1198.rb 56 <==
-def foo
-  return if /re/ !~ foo
-
-  do_something($')
-end
-
-==> 1199.rb 83 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
-  end
-  puts $'
-end
-
-==> 120.rb 80 <==
-def foo
-  if "foo".match(re, 1)
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 1200.rb 56 <==
+==> 2752/2752.rb 56 <==
 def foo
   if /re/ !~ foo
     do_something($`)
   end
 end
 
-==> 1201.rb 61 <==
-def self.foo
+==> 2762/2762.rb 78 <==
+class Foo
   if /re/ !~ foo
-    do_something($`)
+    do_something
+  end
+
+  def foo
+    $`
   end
 end
 
-==> 1202.rb 39 <==
+==> 2772/2772.rb 72 <==
 def foo
-  return $` if /re/ !~ foo
-end
-
-==> 1203.rb 43 <==
-def foo
-  return $` unless /re/ !~ foo
-end
-
-==> 1204.rb 56 <==
-def foo
-  return if /re/ !~ foo
-
-  do_something($`)
-end
-
-==> 1205.rb 83 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
-  end
-  puts $`
-end
-
-==> 1206.rb 56 <==
-def foo
-  if /re/ !~ foo
-    do_something($~)
-  end
-end
-
-==> 1207.rb 61 <==
-def self.foo
-  if /re/ !~ foo
-    do_something($~)
-  end
-end
-
-==> 1208.rb 39 <==
-def foo
-  return $~ if /re/ !~ foo
-end
-
-==> 1209.rb 43 <==
-def foo
-  return $~ unless /re/ !~ foo
-end
-
-==> 121.rb 85 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 1210.rb 56 <==
-def foo
-  return if /re/ !~ foo
-
   do_something($~)
-end
-
-==> 1211.rb 83 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
-  end
-  puts $~
-end
-
-==> 1212.rb 56 <==
-def foo
   if /re/ !~ foo
-    do_something($1)
+    do_something2
   end
 end
 
-==> 1213.rb 61 <==
-def self.foo
-  if /re/ !~ foo
-    do_something($1)
-  end
-end
-
-==> 1214.rb 39 <==
-def foo
-  return $1 if /re/ !~ foo
-end
-
-==> 1215.rb 43 <==
-def foo
-  return $1 unless /re/ !~ foo
-end
-
-==> 1216.rb 56 <==
+==> 2782/2782.rb 56 <==
 def foo
   return if /re/ !~ foo
 
   do_something($1)
 end
 
-==> 1217.rb 83 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
-  end
-  puts $1
-end
-
-==> 1218.rb 56 <==
-def foo
-  if /re/ !~ foo
-    do_something($2)
-  end
-end
-
-==> 1219.rb 61 <==
+==> 2792/2792.rb 61 <==
 def self.foo
   if /re/ !~ foo
     do_something($2)
   end
 end
 
-==> 122.rb 63 <==
-def foo
-  return ::Regexp.last_match if "foo".match(re, 1)
-end
-
-==> 1220.rb 39 <==
-def foo
-  return $2 if /re/ !~ foo
-end
-
-==> 1221.rb 43 <==
-def foo
-  return $2 unless /re/ !~ foo
-end
-
-==> 1222.rb 56 <==
-def foo
-  return if /re/ !~ foo
-
-  do_something($2)
-end
-
-==> 1223.rb 83 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
+==> 2802/2802.rb 79 <==
+module Foo
+  if /re/ !~ foo
+    do_something
   end
-  puts $2
+
+  def foo
+    $2
+  end
 end
 
-==> 1224.rb 58 <==
+==> 2812/2812.rb 87 <==
 def foo
   if /re/ !~ foo
-    do_something($100)
+    do_something2
   end
 end
 
-==> 1225.rb 63 <==
-def self.foo
-  if /re/ !~ foo
-    do_something($100)
-  end
-end
-
-==> 1226.rb 41 <==
-def foo
-  return $100 if /re/ !~ foo
-end
-
-==> 1227.rb 45 <==
-def foo
-  return $100 unless /re/ !~ foo
-end
-
-==> 1228.rb 58 <==
-def foo
-  return if /re/ !~ foo
-
+def bar
   do_something($100)
 end
 
-==> 1229.rb 85 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
-  end
-  puts $100
-end
-
-==> 123.rb 67 <==
-def foo
-  return ::Regexp.last_match unless "foo".match(re, 1)
-end
-
-==> 1230.rb 60 <==
-def foo
-  if /re/ !~ foo
-    do_something($MATCH)
-  end
-end
-
-==> 1231.rb 65 <==
-def self.foo
-  if /re/ !~ foo
-    do_something($MATCH)
-  end
-end
-
-==> 1232.rb 43 <==
-def foo
-  return $MATCH if /re/ !~ foo
-end
-
-==> 1233.rb 47 <==
-def foo
-  return $MATCH unless /re/ !~ foo
-end
-
-==> 1234.rb 60 <==
+==> 2822/2822.rb 72 <==
 def foo
   return if /re/ !~ foo
+end
 
+def bar
   do_something($MATCH)
 end
 
-==> 1235.rb 87 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
-  end
-  puts $MATCH
-end
-
-==> 1236.rb 71 <==
-def foo
-  if /re/ !~ foo
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1237.rb 76 <==
-def self.foo
-  if /re/ !~ foo
-    do_something(Regexp.last_match)
-  end
-end
-
-==> 1238.rb 54 <==
+==> 2832/2832.rb 54 <==
 def foo
   return Regexp.last_match if /re/ !~ foo
 end
 
-==> 1239.rb 58 <==
-def foo
-  return Regexp.last_match unless /re/ !~ foo
+==> 2842/2842.rb 68 <==
+if /re/ !~ foo
+  do_something
+  /re/ !~ foo
+  Regexp.last_match
 end
 
-==> 124.rb 80 <==
-def foo
-  return if "foo".match(re, 1)
+==> 2852/2852.rb 112 <==
+def self.foo
+  if /re/ !~ foo
+    do_something2
+  end
+end
 
+def self.bar
   do_something(::Regexp.last_match)
 end
 
-==> 1240.rb 71 <==
-def foo
-  return if /re/ !~ foo
-
-  do_something(Regexp.last_match)
-end
-
-==> 1241.rb 98 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
-  end
-  puts Regexp.last_match
-end
-
-==> 1242.rb 73 <==
-def foo
-  if /re/ !~ foo
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 1243.rb 78 <==
-def self.foo
-  if /re/ !~ foo
-    do_something(::Regexp.last_match)
-  end
-end
-
-==> 1244.rb 56 <==
-def foo
-  return ::Regexp.last_match if /re/ !~ foo
-end
-
-==> 1245.rb 60 <==
-def foo
-  return ::Regexp.last_match unless /re/ !~ foo
-end
-
-==> 1246.rb 73 <==
-def foo
-  return if /re/ !~ foo
-
-  do_something(::Regexp.last_match)
-end
-
-==> 1247.rb 100 <==
-def foo
-  bar do
-    if /re/ !~ foo
-      do_something
-    end
-  end
-  puts ::Regexp.last_match
-end
-
-==> 1248.rb 74 <==
-def foo
-  if /re/ !~ foo
-    do_something(Regexp.last_match(1))
-  end
-end
-
-==> 1249.rb 79 <==
-def self.foo
-  if /re/ !~ foo
-    do_something(Regexp.last_match(1))
-  end
-end
-
-==> 125.rb 107 <==
-def foo
-  bar do
-    if "foo".match(re, 1)
-      do_something
-    end
-  end
-  puts ::Regexp.last_match
-end
-
-==> 1250.rb 57 <==
-def foo
-  return Regexp.last_match(1) if /re/ !~ foo
-end
-
-==> 1251.rb 61 <==
-def foo
-  return Regexp.last_match(1) unless /re/ !~ foo
-end
-
-==> 1252.rb 74 <==
-def foo
-  return if /re/ !~ foo
-
-  do_something(Regexp.last_match(1))
-end
-
-==> 1253.rb 101 <==
+==> 2862/2862.rb 101 <==
 def foo
   bar do
     if /re/ !~ foo
@@ -2608,140 +1611,1647 @@ def foo
   puts Regexp.last_match(1)
 end
 
-==> 1254.rb 56 <==
-def foo
-  if foo !~ /re/
-    do_something($&)
-  end
-end
+==> 2872/2872.rb 32 <==
+do_something unless foo !~ /re/
 
-==> 1255.rb 61 <==
-def self.foo
-  if foo !~ /re/
-    do_something($&)
-  end
-end
-
-==> 1256.rb 39 <==
-def foo
-  return $& if foo !~ /re/
-end
-
-==> 1257.rb 43 <==
-def foo
-  return $& unless foo !~ /re/
-end
-
-==> 1258.rb 56 <==
+==> 2882/2882.rb 68 <==
 def foo
   return if foo !~ /re/
+end
 
+def bar
   do_something($&)
 end
 
-==> 1259.rb 83 <==
+==> 2892/2892.rb 39 <==
+def foo
+  return $' if foo !~ /re/
+end
+
+==> 2902/2902.rb 53 <==
+if foo !~ /re/
+  do_something
+  foo !~ /re/
+  $'
+end
+
+==> 2911/2911.rb 85 <==
+def foo
+  if foo !~ /re/
+    do_something2
+  end
+end
+
+def bar
+  do_something($`)
+end
+
+==> 2921/2921.rb 68 <==
+def foo
+  return if foo !~ /re/
+end
+
+def bar
+  do_something($~)
+end
+
+==> 2931/2931.rb 39 <==
+def foo
+  return $1 if foo !~ /re/
+end
+
+==> 2941/2941.rb 53 <==
+if foo !~ /re/
+  do_something
+  foo !~ /re/
+  $1
+end
+
+==> 2951/2951.rb 95 <==
+def self.foo
+  if foo !~ /re/
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($2)
+end
+
+==> 2961/2961.rb 85 <==
 def foo
   bar do
     if foo !~ /re/
+      do_something
+    end
+  end
+  puts $100
+end
+
+==> 2971/2971.rb 47 <==
+def foo
+  return $MATCH unless foo !~ /re/
+end
+
+==> 2981/2981.rb 71 <==
+def foo
+  if foo !~ /re/
+    do_something(Regexp.last_match)
+  end
+end
+
+==> 2991/2991.rb 93 <==
+class Foo
+  if foo !~ /re/
+    do_something
+  end
+
+  def foo
+    Regexp.last_match
+  end
+end
+
+==> 3001/3001.rb 89 <==
+def foo
+  do_something(::Regexp.last_match)
+  if foo !~ /re/
+    do_something2
+  end
+end
+
+==> 3011/3011.rb 74 <==
+def foo
+  return if foo !~ /re/
+
+  do_something(Regexp.last_match(1))
+end
+
+==> 3021/3021.rb 38 <==
+unless "foo" !~ re
+  do_something
+end
+
+==> 3031/3031.rb 43 <==
+def foo
+  return $& unless "foo" !~ re
+end
+
+==> 3041/3041.rb 56 <==
+def foo
+  if "foo" !~ re
+    do_something($')
+  end
+end
+
+==> 3051/3051.rb 78 <==
+class Foo
+  if "foo" !~ re
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> 3061/3061.rb 72 <==
+def foo
+  do_something($`)
+  if "foo" !~ re
+    do_something2
+  end
+end
+
+==> 3071/3071.rb 56 <==
+def foo
+  return if "foo" !~ re
+
+  do_something($~)
+end
+
+==> 3081/3081.rb 61 <==
+def self.foo
+  if "foo" !~ re
+    do_something($1)
+  end
+end
+
+==> 3091/3091.rb 79 <==
+module Foo
+  if "foo" !~ re
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> 3101/3101.rb 85 <==
+def foo
+  if "foo" !~ re
+    do_something2
+  end
+end
+
+def bar
+  do_something($2)
+end
+
+==> 3111/3111.rb 70 <==
+def foo
+  return if "foo" !~ re
+end
+
+def bar
+  do_something($100)
+end
+
+==> 3121/3121.rb 43 <==
+def foo
+  return $MATCH if "foo" !~ re
+end
+
+==> 3131/3131.rb 57 <==
+if "foo" !~ re
+  do_something
+  "foo" !~ re
+  $MATCH
+end
+
+==> 3141/3141.rb 110 <==
+def self.foo
+  if "foo" !~ re
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> 3151/3151.rb 100 <==
+def foo
+  bar do
+    if "foo" !~ re
+      do_something
+    end
+  end
+  puts ::Regexp.last_match
+end
+
+==> 3161/3161.rb 61 <==
+def foo
+  return Regexp.last_match(1) unless "foo" !~ re
+end
+
+==> 3171/3171.rb 34 <==
+if re !~ "foo"
+  do_something
+end
+
+==> 3181/3181.rb 39 <==
+def foo
+  return $& if re !~ "foo"
+end
+
+==> 3190/3190.rb 79 <==
+module Foo
+  if re !~ "foo"
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> 3200/3200.rb 85 <==
+def foo
+  if re !~ "foo"
+    do_something2
+  end
+end
+
+def bar
+  do_something($')
+end
+
+==> 3210/3210.rb 68 <==
+def foo
+  return if re !~ "foo"
+end
+
+def bar
+  do_something($`)
+end
+
+==> 3220/3220.rb 39 <==
+def foo
+  return $~ if re !~ "foo"
+end
+
+==> 3230/3230.rb 53 <==
+if re !~ "foo"
+  do_something
+  re !~ "foo"
+  $~
+end
+
+==> 3240/3240.rb 95 <==
+def self.foo
+  if re !~ "foo"
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($1)
+end
+
+==> 3250/3250.rb 83 <==
+def foo
+  bar do
+    if re !~ "foo"
+      do_something
+    end
+  end
+  puts $2
+end
+
+==> 3260/3260.rb 45 <==
+def foo
+  return $100 unless re !~ "foo"
+end
+
+==> 3270/3270.rb 60 <==
+def foo
+  if re !~ "foo"
+    do_something($MATCH)
+  end
+end
+
+==> 3280/3280.rb 82 <==
+class Foo
+  if re !~ "foo"
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> 3290/3290.rb 87 <==
+def foo
+  do_something(Regexp.last_match)
+  if re !~ "foo"
+    do_something2
+  end
+end
+
+==> 3300/3300.rb 73 <==
+def foo
+  return if re !~ "foo"
+
+  do_something(::Regexp.last_match)
+end
+
+==> 3310/3310.rb 79 <==
+def self.foo
+  if re !~ "foo"
+    do_something(Regexp.last_match(1))
+  end
+end
+
+==> 3320/3320.rb 97 <==
+module Foo
+  if re !~ "foo"
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> 3330/3330.rb 55 <==
+def foo
+  if :foo !~ re
+    do_something($&)
+  end
+end
+
+==> 3340/3340.rb 77 <==
+class Foo
+  if :foo !~ re
+    do_something
+  end
+
+  def foo
+    $&
+  end
+end
+
+==> 3350/3350.rb 71 <==
+def foo
+  do_something($')
+  if :foo !~ re
+    do_something2
+  end
+end
+
+==> 3360/3360.rb 55 <==
+def foo
+  return if :foo !~ re
+
+  do_something($`)
+end
+
+==> 3370/3370.rb 60 <==
+def self.foo
+  if :foo !~ re
+    do_something($~)
+  end
+end
+
+==> 3380/3380.rb 78 <==
+module Foo
+  if :foo !~ re
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> 3390/3390.rb 84 <==
+def foo
+  if :foo !~ re
+    do_something2
+  end
+end
+
+def bar
+  do_something($1)
+end
+
+==> 3400/3400.rb 67 <==
+def foo
+  return if :foo !~ re
+end
+
+def bar
+  do_something($2)
+end
+
+==> 3410/3410.rb 40 <==
+def foo
+  return $100 if :foo !~ re
+end
+
+==> 3420/3420.rb 53 <==
+if :foo !~ re
+  do_something
+  :foo !~ re
+  $100
+end
+
+==> 3430/3430.rb 98 <==
+def self.foo
+  if :foo !~ re
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($MATCH)
+end
+
+==> 3440/3440.rb 97 <==
+def foo
+  bar do
+    if :foo !~ re
+      do_something
+    end
+  end
+  puts Regexp.last_match
+end
+
+==> 3450/3450.rb 59 <==
+def foo
+  return ::Regexp.last_match unless :foo !~ re
+end
+
+==> 3460/3460.rb 73 <==
+def foo
+  if :foo !~ re
+    do_something(Regexp.last_match(1))
+  end
+end
+
+==> 3470/3470.rb 95 <==
+class Foo
+  if :foo !~ re
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> 348/348.rb 61 <==
+if /re/.match(foo)
+  do_something
+  /re/.match(foo)
+  $`
+end
+
+==> 349/349.rb 60 <==
+def foo
+  if /re/.match(foo)
+    do_something($~)
+  end
+end
+
+==> 350/350.rb 65 <==
+def self.foo
+  if /re/.match(foo)
+    do_something($~)
+  end
+end
+
+==> 351/351.rb 43 <==
+def foo
+  return $~ if /re/.match(foo)
+end
+
+==> 352/352.rb 47 <==
+def foo
+  return $~ unless /re/.match(foo)
+end
+
+==> 353/353.rb 60 <==
+def foo
+  return if /re/.match(foo)
+
+  do_something($~)
+end
+
+==> 354/354.rb 72 <==
+def foo
+  return if /re/.match(foo)
+end
+
+def bar
+  do_something($~)
+end
+
+==> 355/355.rb 87 <==
+def foo
+  bar do
+    if /re/.match(foo)
+      do_something
+    end
+  end
+  puts $~
+end
+
+==> 356/356.rb 76 <==
+def foo
+  do_something($~)
+  if /re/.match(foo)
+    do_something2
+  end
+end
+
+==> 357/357.rb 89 <==
+def foo
+  if /re/.match(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($~)
+end
+
+==> 358/358.rb 99 <==
+def self.foo
+  if /re/.match(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($~)
+end
+
+==> 359/359.rb 82 <==
+class Foo
+  if /re/.match(foo)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> 360/360.rb 83 <==
+module Foo
+  if /re/.match(foo)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> 361/361.rb 61 <==
+if /re/.match(foo)
+  do_something
+  /re/.match(foo)
+  $~
+end
+
+==> 362/362.rb 60 <==
+def foo
+  if /re/.match(foo)
+    do_something($1)
+  end
+end
+
+==> 363/363.rb 65 <==
+def self.foo
+  if /re/.match(foo)
+    do_something($1)
+  end
+end
+
+==> 364/364.rb 43 <==
+def foo
+  return $1 if /re/.match(foo)
+end
+
+==> 365/365.rb 47 <==
+def foo
+  return $1 unless /re/.match(foo)
+end
+
+==> 366/366.rb 60 <==
+def foo
+  return if /re/.match(foo)
+
+  do_something($1)
+end
+
+==> 367/367.rb 72 <==
+def foo
+  return if /re/.match(foo)
+end
+
+def bar
+  do_something($1)
+end
+
+==> 368/368.rb 87 <==
+def foo
+  bar do
+    if /re/.match(foo)
+      do_something
+    end
+  end
+  puts $1
+end
+
+==> 369/369.rb 76 <==
+def foo
+  do_something($1)
+  if /re/.match(foo)
+    do_something2
+  end
+end
+
+==> 370/370.rb 89 <==
+def foo
+  if /re/.match(foo)
+    do_something2
+  end
+end
+
+def bar
+  do_something($1)
+end
+
+==> 371/371.rb 99 <==
+def self.foo
+  if /re/.match(foo)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($1)
+end
+
+==> 372/372.rb 82 <==
+class Foo
+  if /re/.match(foo)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> 373/373.rb 83 <==
+module Foo
+  if /re/.match(foo)
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> 374/374.rb 61 <==
+if /re/.match(foo)
+  do_something
+  /re/.match(foo)
+  $1
+end
+
+==> 375/375.rb 60 <==
+def foo
+  if /re/.match(foo)
+    do_something($2)
+  end
+end
+
+==> 3759/3759.rb 93 <==
+class Foo
+  if re !~ foo
+    do_something
+  end
+
+  def foo
+    ::Regexp.last_match
+  end
+end
+
+==> 3769/3769.rb 88 <==
+def foo
+  do_something(Regexp.last_match(1))
+  if re !~ foo
+    do_something2
+  end
+end
+
+==> 3779/3779.rb 59 <==
+if cond
+  do_something
+elsif re !~ FOO
+  do_something2
+end
+
+==> 3789/3789.rb 81 <==
+def foo
+  bar do
+    if re !~ FOO
       do_something
     end
   end
   puts $&
 end
 
-==> 126.rb 81 <==
+==> 3799/3799.rb 41 <==
 def foo
-  if "foo".match(re, 1)
-    do_something(Regexp.last_match(1))
+  return $' unless re !~ FOO
+end
+
+==> 3809/3809.rb 54 <==
+def foo
+  if re !~ FOO
+    do_something($`)
   end
 end
 
-==> 1260.rb 56 <==
-def foo
-  if foo !~ /re/
-    do_something($')
+==> 3819/3819.rb 76 <==
+class Foo
+  if re !~ FOO
+    do_something
+  end
+
+  def foo
+    $`
   end
 end
 
-==> 1261.rb 61 <==
+==> 3829/3829.rb 70 <==
+def foo
+  do_something($~)
+  if re !~ FOO
+    do_something2
+  end
+end
+
+==> 3839/3839.rb 54 <==
+def foo
+  return if re !~ FOO
+
+  do_something($1)
+end
+
+==> 3849/3849.rb 59 <==
 def self.foo
-  if foo !~ /re/
-    do_something($')
+  if re !~ FOO
+    do_something($2)
   end
 end
 
-==> 1262.rb 39 <==
-def foo
-  return $' if foo !~ /re/
+==> 3859/3859.rb 77 <==
+module Foo
+  if re !~ FOO
+    do_something
+  end
+
+  def foo
+    $2
+  end
 end
 
-==> 1263.rb 43 <==
+==> 3869/3869.rb 85 <==
 def foo
-  return $' unless foo !~ /re/
+  if re !~ FOO
+    do_something2
+  end
 end
 
-==> 1264.rb 56 <==
-def foo
-  return if foo !~ /re/
-
-  do_something($')
+def bar
+  do_something($100)
 end
 
-==> 1265.rb 83 <==
+==> 3879/3879.rb 70 <==
+def foo
+  return if re !~ FOO
+end
+
+def bar
+  do_something($MATCH)
+end
+
+==> 3889/3889.rb 52 <==
+def foo
+  return Regexp.last_match if re !~ FOO
+end
+
+==> 3899/3899.rb 64 <==
+if re !~ FOO
+  do_something
+  re !~ FOO
+  Regexp.last_match
+end
+
+==> 3909/3909.rb 110 <==
+def self.foo
+  if re !~ FOO
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(::Regexp.last_match)
+end
+
+==> 3919/3919.rb 99 <==
 def foo
   bar do
-    if foo !~ /re/
+    if re !~ FOO
       do_something
     end
   end
-  puts $'
+  puts Regexp.last_match(1)
 end
 
-==> 1266.rb 56 <==
+==> 3929/3929.rb 30 <==
+do_something unless FOO !~ re
+
+==> 3939/3939.rb 66 <==
 def foo
-  if foo !~ /re/
-    do_something($`)
-  end
+  return if FOO !~ re
 end
 
-==> 1267.rb 61 <==
+def bar
+  do_something($&)
+end
+
+==> 3949/3949.rb 37 <==
+def foo
+  return $' if FOO !~ re
+end
+
+==> 3959/3959.rb 49 <==
+if FOO !~ re
+  do_something
+  FOO !~ re
+  $'
+end
+
+==> 3969/3969.rb 93 <==
 def self.foo
-  if foo !~ /re/
-    do_something($`)
+  if FOO !~ re
+    do_something2
   end
 end
 
-==> 1268.rb 39 <==
-def foo
-  return $` if foo !~ /re/
-end
-
-==> 1269.rb 43 <==
-def foo
-  return $` unless foo !~ /re/
-end
-
-==> 127.rb 86 <==
-def self.foo
-  if "foo".match(re, 1)
-    do_something(Regexp.last_match(1))
-  end
-end
-
-==> 1270.rb 56 <==
-def foo
-  return if foo !~ /re/
-
+def self.bar
   do_something($`)
 end
 
-==> 1271.rb 83 <==
+==> 3979/3979.rb 81 <==
 def foo
   bar do
-    if foo !~ /re/
+    if FOO !~ re
+      do_something
+    end
+  end
+  puts $~
+end
+
+==> 3989/3989.rb 41 <==
+def foo
+  return $1 unless FOO !~ re
+end
+
+==> 3999/3999.rb 54 <==
+def foo
+  if FOO !~ re
+    do_something($2)
+  end
+end
+
+==> 4009/4009.rb 76 <==
+class Foo
+  if FOO !~ re
+    do_something
+  end
+
+  def foo
+    $2
+  end
+end
+
+==> 4019/4019.rb 72 <==
+def foo
+  do_something($100)
+  if FOO !~ re
+    do_something2
+  end
+end
+
+==> 4029/4029.rb 58 <==
+def foo
+  return if FOO !~ re
+
+  do_something($MATCH)
+end
+
+==> 4039/4039.rb 74 <==
+def self.foo
+  if FOO !~ re
+    do_something(Regexp.last_match)
+  end
+end
+
+==> 4048/4048.rb 91 <==
+class Foo
+  if FOO !~ re
+    do_something
+  end
+
+  def foo
+    Regexp.last_match
+  end
+end
+
+==> 4058/4058.rb 87 <==
+def foo
+  do_something(::Regexp.last_match)
+  if FOO !~ re
+    do_something2
+  end
+end
+
+==> 4068/4068.rb 72 <==
+def foo
+  return if FOO !~ re
+
+  do_something(Regexp.last_match(1))
+end
+
+==> 4078/4078.rb 39 <==
+unless /re/ === foo
+  do_something
+end
+
+==> 4088/4088.rb 44 <==
+def foo
+  return $& unless /re/ === foo
+end
+
+==> 4098/4098.rb 57 <==
+def foo
+  if /re/ === foo
+    do_something($')
+  end
+end
+
+==> 4108/4108.rb 79 <==
+class Foo
+  if /re/ === foo
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> 4118/4118.rb 73 <==
+def foo
+  do_something($`)
+  if /re/ === foo
+    do_something2
+  end
+end
+
+==> 4128/4128.rb 57 <==
+def foo
+  return if /re/ === foo
+
+  do_something($~)
+end
+
+==> 4138/4138.rb 62 <==
+def self.foo
+  if /re/ === foo
+    do_something($1)
+  end
+end
+
+==> 4148/4148.rb 80 <==
+module Foo
+  if /re/ === foo
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> 4158/4158.rb 86 <==
+def foo
+  if /re/ === foo
+    do_something2
+  end
+end
+
+def bar
+  do_something($2)
+end
+
+==> 4168/4168.rb 71 <==
+def foo
+  return if /re/ === foo
+end
+
+def bar
+  do_something($100)
+end
+
+==> 4178/4178.rb 44 <==
+def foo
+  return $MATCH if /re/ === foo
+end
+
+==> 4188/4188.rb 59 <==
+if /re/ === foo
+  do_something
+  /re/ === foo
+  $MATCH
+end
+
+==> 4198/4198.rb 111 <==
+def self.foo
+  if /re/ === foo
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> 4208/4208.rb 101 <==
+def foo
+  bar do
+    if /re/ === foo
+      do_something
+    end
+  end
+  puts ::Regexp.last_match
+end
+
+==> 4218/4218.rb 62 <==
+def foo
+  return Regexp.last_match(1) unless /re/ === foo
+end
+
+==> 4228/4228.rb 36 <==
+if /re/i === foo
+  do_something
+end
+
+==> 4238/4238.rb 41 <==
+def foo
+  return $& if /re/i === foo
+end
+
+==> 4248/4248.rb 57 <==
+if /re/i === foo
+  do_something
+  /re/i === foo
+  $&
+end
+
+==> 4258/4258.rb 97 <==
+def self.foo
+  if /re/i === foo
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($')
+end
+
+==> 4268/4268.rb 85 <==
+def foo
+  bar do
+    if /re/i === foo
       do_something
     end
   end
   puts $`
+end
+
+==> 4278/4278.rb 45 <==
+def foo
+  return $~ unless /re/i === foo
+end
+
+==> 4288/4288.rb 58 <==
+def foo
+  if /re/i === foo
+    do_something($1)
+  end
+end
+
+==> 4298/4298.rb 80 <==
+class Foo
+  if /re/i === foo
+    do_something
+  end
+
+  def foo
+    $1
+  end
+end
+
+==> 4308/4308.rb 74 <==
+def foo
+  do_something($2)
+  if /re/i === foo
+    do_something2
+  end
+end
+
+==> 4318/4318.rb 60 <==
+def foo
+  return if /re/i === foo
+
+  do_something($100)
+end
+
+==> 4327/4327.rb 62 <==
+def foo
+  if /re/i === foo
+    do_something($MATCH)
+  end
+end
+
+==> 4337/4337.rb 84 <==
+class Foo
+  if /re/i === foo
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> 4347/4347.rb 89 <==
+def foo
+  do_something(Regexp.last_match)
+  if /re/i === foo
+    do_something2
+  end
+end
+
+==> 4357/4357.rb 75 <==
+def foo
+  return if /re/i === foo
+
+  do_something(::Regexp.last_match)
+end
+
+==> 4367/4367.rb 81 <==
+def self.foo
+  if /re/i === foo
+    do_something(Regexp.last_match(1))
+  end
+end
+
+==> 4377/4377.rb 99 <==
+module Foo
+  if /re/i === foo
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> 440/440.rb 78 <==
+def foo
+  if /re/.match(foo)
+    do_something(Regexp.last_match(1))
+  end
+end
+
+==> 451/451.rb 101 <==
+module Foo
+  if /re/.match(foo)
+    do_something
+  end
+
+  def foo
+    Regexp.last_match(1)
+  end
+end
+
+==> 462/462.rb 68 <==
+def self.foo
+  if /re/.match(foo, 1)
+    do_something($&)
+  end
+end
+
+==> 473/473.rb 67 <==
+if /re/.match(foo, 1)
+  do_something
+  /re/.match(foo, 1)
+  $&
+end
+
+==> 484/484.rb 85 <==
+class Foo
+  if /re/.match(foo, 1)
+    do_something
+  end
+
+  def foo
+    $'
+  end
+end
+
+==> 495/495.rb 92 <==
+def foo
+  if /re/.match(foo, 1)
+    do_something2
+  end
+end
+
+def bar
+  do_something($`)
+end
+
+==> 506/506.rb 90 <==
+def foo
+  bar do
+    if /re/.match(foo, 1)
+      do_something
+    end
+  end
+  puts $~
+end
+
+==> 517/517.rb 63 <==
+def foo
+  return if /re/.match(foo, 1)
+
+  do_something($1)
+end
+
+==> 528/528.rb 46 <==
+def foo
+  return $2 if /re/.match(foo, 1)
+end
+
+==> 539/539.rb 65 <==
+def foo
+  if /re/.match(foo, 1)
+    do_something($100)
+  end
+end
+
+==> 550/550.rb 88 <==
+module Foo
+  if /re/.match(foo, 1)
+    do_something
+  end
+
+  def foo
+    $100
+  end
+end
+
+==> 561/561.rb 106 <==
+def self.foo
+  if /re/.match(foo, 1)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($MATCH)
+end
+
+==> 572/572.rb 94 <==
+def foo
+  do_something(Regexp.last_match)
+  if /re/.match(foo, 1)
+    do_something2
+  end
+end
+
+==> 583/583.rb 92 <==
+def foo
+  return if /re/.match(foo, 1)
+end
+
+def bar
+  do_something(::Regexp.last_match)
+end
+
+==> 594/594.rb 68 <==
+def foo
+  return Regexp.last_match(1) unless /re/.match(foo, 1)
+end
+
+==> 605/605.rb 41 <==
+unless :foo.match(re)
+  do_something
+end
+
+==> 616/616.rb 59 <==
+def foo
+  return if :foo.match(re)
+
+  do_something($&)
+end
+
+==> 627/627.rb 42 <==
+def foo
+  return $' if :foo.match(re)
+end
+
+==> 638/638.rb 59 <==
+def foo
+  if :foo.match(re)
+    do_something($`)
+  end
+end
+
+==> 649/649.rb 82 <==
+module Foo
+  if :foo.match(re)
+    do_something
+  end
+
+  def foo
+    $`
+  end
+end
+
+==> 660/660.rb 98 <==
+def self.foo
+  if :foo.match(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($~)
+end
+
+==> 671/671.rb 75 <==
+def foo
+  do_something($1)
+  if :foo.match(re)
+    do_something2
+  end
+end
+
+==> 682/682.rb 71 <==
+def foo
+  return if :foo.match(re)
+end
+
+def bar
+  do_something($2)
+end
+
+==> 692/692.rb 44 <==
+def foo
+  return $100 if :foo.match(re)
+end
+
+==> 703/703.rb 63 <==
+def foo
+  if :foo.match(re)
+    do_something($MATCH)
+  end
+end
+
+==> 714/714.rb 86 <==
+module Foo
+  if :foo.match(re)
+    do_something
+  end
+
+  def foo
+    $MATCH
+  end
+end
+
+==> 725/725.rb 113 <==
+def self.foo
+  if :foo.match(re)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something(Regexp.last_match)
+end
+
+==> 736/736.rb 92 <==
+def foo
+  do_something(::Regexp.last_match)
+  if :foo.match(re)
+    do_something2
+  end
+end
+
+==> 747/747.rb 89 <==
+def foo
+  return if :foo.match(re)
+end
+
+def bar
+  do_something(Regexp.last_match(1))
+end
+
+==> 758/758.rb 38 <==
+do_something unless :foo.match(re, 1)
+
+==> 769/769.rb 89 <==
+def foo
+  bar do
+    if :foo.match(re, 1)
+      do_something
+    end
+  end
+  puts $&
+end
+
+==> 780/780.rb 62 <==
+def foo
+  return if :foo.match(re, 1)
+
+  do_something($')
+end
+
+==> 791/791.rb 45 <==
+def foo
+  return $` if :foo.match(re, 1)
+end
+
+==> 802/802.rb 62 <==
+def foo
+  if :foo.match(re, 1)
+    do_something($~)
+  end
+end
+
+==> 813/813.rb 85 <==
+module Foo
+  if :foo.match(re, 1)
+    do_something
+  end
+
+  def foo
+    $~
+  end
+end
+
+==> 824/824.rb 101 <==
+def self.foo
+  if :foo.match(re, 1)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($1)
+end
+
+==> 835/835.rb 78 <==
+def foo
+  do_something($2)
+  if :foo.match(re, 1)
+    do_something2
+  end
+end
+
+==> 846/846.rb 76 <==
+def foo
+  return if :foo.match(re, 1)
+end
+
+def bar
+  do_something($100)
+end
+
+==> 857/857.rb 53 <==
+def foo
+  return $MATCH unless :foo.match(re, 1)
+end
+
+==> 868/868.rb 82 <==
+def self.foo
+  if :foo.match(re, 1)
+    do_something(Regexp.last_match)
+  end
+end
+
+==> 879/879.rb 80 <==
+if :foo.match(re, 1)
+  do_something
+  :foo.match(re, 1)
+  Regexp.last_match
+end
+
+==> 890/890.rb 101 <==
+class Foo
+  if :foo.match(re, 1)
+    do_something
+  end
+
+  def foo
+    ::Regexp.last_match
+  end
+end
+
+==> 901/901.rb 109 <==
+def foo
+  if :foo.match(re, 1)
+    do_something2
+  end
+end
+
+def bar
+  do_something(Regexp.last_match(1))
+end
+
+==> 912/912.rb 47 <==
+foo.match(/re/) ? do_something : do_something2
+
+==> 923/923.rb 99 <==
+def self.foo
+  if foo.match(/re/)
+    do_something2
+  end
+end
+
+def self.bar
+  do_something($&)
+end
+
+==> 934/934.rb 76 <==
+def foo
+  do_something($')
+  if foo.match(/re/)
+    do_something2
+  end
+end
+
+==> 945/945.rb 72 <==
+def foo
+  return if foo.match(/re/)
+end
+
+def bar
+  do_something($`)
+end
+
+==> 956/956.rb 47 <==
+def foo
+  return $~ unless foo.match(/re/)
+end
+
+==> 967/967.rb 65 <==
+def self.foo
+  if foo.match(/re/)
+    do_something($1)
+  end
+end
+
+==> 978/978.rb 61 <==
+if foo.match(/re/)
+  do_something
+  foo.match(/re/)
+  $1
+end
+
+==> 989/989.rb 82 <==
+class Foo
+  if foo.match(/re/)
+    do_something
+  end
+
+  def foo
+    $2
+  end
 end
 

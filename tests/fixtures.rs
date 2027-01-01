@@ -1,4 +1,4 @@
-//! rbcop output on tests/fixtures must equal RuboCop 1.88.2's (recorded in expected.txt).
+//! rbcop output on tests/fixtures must equal RuboCop's (expected.txt, recorded by scripts/check-fixtures.sh).
 
 mod common;
 

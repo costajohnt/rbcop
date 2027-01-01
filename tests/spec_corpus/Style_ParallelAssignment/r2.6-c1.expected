@@ -1,0 +1,14 @@
+==> offenses exit=1 87 <==
+000.rb:1:1: C: [Correctable] Style/ParallelAssignment: Do not use parallel assignment.
+
+==> autocorrect exit=0 85 <==
+000.rb:1:1: C: [Corrected] Style/ParallelAssignment: Do not use parallel assignment.
+
+==> corrected/000.rb 42 <==
+begin
+   a = 1
+   b = 2
+rescue
+   foo
+end
+

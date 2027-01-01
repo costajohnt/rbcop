@@ -1,4 +1,9 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 114 <==
+000/000_spec.rb:1:12: C: [Correctable] FactoryBot/ConsistentParenthesesStyle: Prefer method call with parentheses
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 112 <==
+000/000_spec.rb:1:12: C: [Corrected] FactoryBot/ConsistentParenthesesStyle: Prefer method call with parentheses
+
+==> corrected/000/000_spec.rb 25 <==
+FactoryBot.create(:user)
 

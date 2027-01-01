@@ -1,0 +1,25 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> db/migrate/000/000.rb 104 <==
+class SomeMigration < ActiveRecord::Migration[6.0]
+  def up
+    Post.reset_column_information
+  end
+end
+
+==> db/migrate/001/001.rb 127 <==
+class SomeMigration < ActiveRecord::Migration[6.0]
+  def up
+    "post".classify.constantize.reset_column_information
+  end
+end
+

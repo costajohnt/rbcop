@@ -33,19 +33,25 @@ $PREMATCH
 ==> 008.rb 11 <==
 $POSTMATCH
 
-==> 009.rb 18 <==
+==> 009.rb 78 <==
+alias $MATCH $&
+alias $PREMATCH $`
+alias $POSTMATCH $'
+alias $my_match $MATCH
+
+==> 010.rb 18 <==
 $LAST_PAREN_MATCH
 
-==> 010.rb 6 <==
+==> 011.rb 6 <==
 "#$1"
 
-==> 011.rb 6 <==
+==> 012.rb 6 <==
 `#$1`
 
-==> 012.rb 6 <==
+==> 013.rb 6 <==
 /#$1/
 
-==> 013.rb 47 <==
+==> 014.rb 47 <==
 module Foo
   class Regexp
   end

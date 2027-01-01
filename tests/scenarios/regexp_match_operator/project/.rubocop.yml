@@ -1,0 +1,12 @@
+# `/re/ =~ x` with a static regexp is parser's `match_with_lvasgn`, not a send, and its named captures
+# are not `lvasgn` nodes (#869). The condition of `(?(<a>)b|c)` is not a capture (#872).
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Style/FetchEnvVar:
+  Enabled: true
+Lint/AssignmentInCondition:
+  AllowSafeAssignment: false
+Style/GuardClause:
+  MinBodyLength: 1

@@ -1,0 +1,8 @@
+==> offenses exit=1 290 <==
+000/another_file.rb:1:1: C: Discourse/Plugins/UsePluginInstanceOn: Don’t call `DiscourseEvent.on` outside `plugin.rb`.
+001/plugin.rb:1:1: C: Discourse/Plugins/UsePluginInstanceOn: Use `on` instead of `DiscourseEvent.on` as the latter will listen to events even if the plugin is disabled.
+
+==> autocorrect exit=1 290 <==
+000/another_file.rb:1:1: C: Discourse/Plugins/UsePluginInstanceOn: Don’t call `DiscourseEvent.on` outside `plugin.rb`.
+001/plugin.rb:1:1: C: Discourse/Plugins/UsePluginInstanceOn: Use `on` instead of `DiscourseEvent.on` as the latter will listen to events even if the plugin is disabled.
+

@@ -47,9 +47,22 @@ fn dot_of(call: &CallNode) -> Option<String> {
     call.call_operator_loc().map(|d| text(&d).to_string())
 }
 
-fn register(cx: &mut Cx, s: usize, e: usize, replacement: String) {
+/// `drops_heredoc?`: a heredoc of `operand` ends on a line the replacement of `..end` removes.
+fn drops_heredoc(cx: &Cx, operand: &Node, end: usize) -> bool {
+    let removed = cx.src.line_of(operand.location().end_offset()) + 1..=cx.src.line_of(end);
+    !removed.is_empty()
+        && crate::cops::style_file_write::heredocs(cx.src, operand).iter().any(|&(_, e)| removed.contains(&cx.src.line_of(e)))
+}
+
+fn register(cx: &mut Cx, (s, e): (usize, usize), bang: &str, dot: &str, receiver: &Node, argument: &Node) {
+    let replacement = format!("{bang}{}{dot}intersect?({})", node_text(receiver), node_text(argument));
     let msg = format!("Use `{replacement}` instead of `{}`.", cx.src.slice(s, e));
-    cx.add_fix(s, e, msg, |c| c.replace(s, e, &replacement));
+    let drops = drops_heredoc(cx, receiver, e) || drops_heredoc(cx, argument, e);
+    cx.add_fix(s, e, msg, |c| {
+        if !drops {
+            c.replace(s, e, &replacement);
+        }
+    });
 }
 
 impl Cop for ArrayIntersect {
@@ -112,9 +125,7 @@ impl Cop for ArrayIntersect {
         if bang == "!" && dot == "&." {
             return;
         }
-        let replacement = format!("{bang}{}{dot}intersect?({})", node_text(&receiver), node_text(&argument));
-        let (s, e) = send_range(&call);
-        register(cx, s, e, replacement);
+        register(cx, send_range(&call), bang, &dot, &receiver, &argument);
     }
 }
 
@@ -170,7 +181,5 @@ fn on_block(cx: &mut Cx, node: &Node, call: &CallNode) {
     }
     let Some(dot) = call.call_operator_loc() else { return };
     let bang = if name == "any?" { "" } else { "!" };
-    let replacement = format!("{bang}{}{}intersect?({})", node_text(&receiver), text(&dot), node_text(&argument));
-    let loc = node.location();
-    register(cx, loc.start_offset(), loc.end_offset(), replacement);
+    register(cx, helpers::node_types::range(node), bang, text(&dot), &receiver, &argument);
 }

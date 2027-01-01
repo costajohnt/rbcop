@@ -60,100 +60,115 @@ positives = arr.select { |x| x > 0 }
 negatives = arr.reject { |x| x > 0 }
 after_code
 
-==> 012.rb 72 <==
+==> 012.rb 86 <==
+positives = arr.select { |x| x > 0 }
+negatives = arr.reject { |x| x > 0 }; after_code
+
+==> 013.rb 84 <==
+positives = arr.select { |x| x > 0 }
+negatives = arr.reject { |x| x > 0 } # comment
+
+==> 014.rb 75 <==
+positives = arr.select { |x| x > 0 }; negatives = arr.reject { |x| x > 0 }
+
+==> 015.rb 79 <==
+"#{positives = arr.select { |x| x > 0 }
+negatives = arr.reject { |x| x > 0 }}"
+
+==> 016.rb 72 <==
 positives = arr.select(&:positive?)
 negatives = arr.reject(&:positive?)
 
-==> 013.rb 72 <==
+==> 017.rb 72 <==
 negatives = arr.reject(&:positive?)
 positives = arr.select(&:positive?)
 
-==> 014.rb 72 <==
+==> 018.rb 72 <==
 positives = arr.filter(&:positive?)
 negatives = arr.reject(&:positive?)
 
-==> 015.rb 74 <==
+==> 019.rb 74 <==
 positives = arr&.select(&:positive?)
 negatives = arr&.reject(&:positive?)
 
-==> 016.rb 48 <==
+==> 020.rb 48 <==
 arr.select(&:positive?)
 arr.reject(&:positive?)
 
-==> 017.rb 72 <==
+==> 021.rb 72 <==
 positives = arr.select(&:positive?)
 negatives = arr.reject(&:negative?)
 
-==> 018.rb 74 <==
+==> 022.rb 74 <==
 positives = arr1.select(&:positive?)
 negatives = arr2.reject(&:positive?)
 
-==> 019.rb 79 <==
+==> 023.rb 79 <==
 positives = arr.select(&:positive?)
 negatives = arr.reject { |x| x.positive? }
 
-==> 020.rb 79 <==
+==> 024.rb 79 <==
 positives = arr.select { |x| x.positive? }
 negatives = arr.reject(&:positive?)
 
-==> 021.rb 79 <==
+==> 025.rb 79 <==
 positives = arr.select(&:positive?)
 negatives = arr.reject { |x| x.negative? }
 
-==> 022.rb 71 <==
+==> 026.rb 71 <==
 a = arr.select { |x| x.positive? }
 b = arr.select { |x| !x.positive? }
 
-==> 023.rb 71 <==
+==> 027.rb 71 <==
 b = arr.select { |x| !x.positive? }
 a = arr.select { |x| x.positive? }
 
-==> 024.rb 71 <==
+==> 028.rb 71 <==
 a = arr.reject { |x| x.positive? }
 b = arr.reject { |x| !x.positive? }
 
-==> 025.rb 65 <==
+==> 029.rb 65 <==
 a = arr.select { _1.positive? }
 b = arr.select { !_1.positive? }
 
-==> 026.rb 63 <==
+==> 030.rb 63 <==
 arr.select { |x| x.positive? }
 arr.select { |x| !x.positive? }
 
-==> 027.rb 71 <==
+==> 031.rb 71 <==
 a = arr.select { |x| x.positive? }
 b = arr.select { |x| !x.negative? }
 
-==> 028.rb 58 <==
+==> 032.rb 58 <==
 a = arr.select { |x| x > 0 }
 b = arr.select { |x| x > 0 }
 
-==> 029.rb 58 <==
+==> 033.rb 58 <==
 a = arr.reject { |x| x > 0 }
 b = arr.reject { |x| x > 0 }
 
-==> 030.rb 74 <==
+==> 034.rb 74 <==
 positives = arr.select { |x| x > 0 }
 negatives = arr.reject { |x| x < 0 }
 
-==> 031.rb 74 <==
+==> 035.rb 74 <==
 positives = arr.select { |x| x > 0 }
 negatives = arr.reject { |y| y > 0 }
 
-==> 032.rb 71 <==
+==> 036.rb 71 <==
 positives = arr.select { |x| x > 0 }
 negatives = arr.reject { _1 > 0 }
 
-==> 033.rb 76 <==
+==> 037.rb 76 <==
 positives = arr1.select { |x| x > 0 }
 negatives = arr2.reject { |x| x > 0 }
 
-==> 034.rb 87 <==
+==> 038.rb 87 <==
 positives = arr.select { |x| x > 0 }
 do_something
 negatives = arr.reject { |x| x > 0 }
 
-==> 035.rb 76 <==
+==> 039.rb 76 <==
 if condition
   arr.select { |x| x > 0 }
 else

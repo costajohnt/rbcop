@@ -1,0 +1,15 @@
+Gemfile:1:1: W: Lint/EmptyFile: Empty file detected.
+a04.rb:4:12: C: [Correctable] Layout/SpaceInsideHashLiteralBraces: Space inside } missing.
+a04.rb:4:4: C: [Correctable] Layout/SpaceInsideHashLiteralBraces: Space inside { missing.
+a05.rb:3:4: C: [Correctable] Layout/SpaceAroundMethodCallOperator: Avoid using spaces around a method call operator.
+a05.rb:3:6: W: [Correctable] Lint/SafeNavigationChain: Do not chain ordinary method call after safe navigation operator.
+a06.rb:3:3: C: [Correctable] Layout/SpaceAroundMethodCallOperator: Avoid using spaces around a method call operator.
+a07.rb:3:2: C: [Correctable] Style/ColonMethodCall: Do not use `::` for method calls.
+a11.rb:3:6: F: Lint/Syntax: cannot define a singleton method for a literal (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+a12.rb:3:6: F: Lint/Syntax: cannot define a singleton method for a literal (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+a13.rb:4:3: C: [Correctable] Style/RedundantReturn: Redundant `return` detected.
+a15.rb:3:15: C: [Correctable] Style/QuotedSymbols: Prefer single-quoted symbols when you don't need string interpolation or special symbols.
+a15.rb:3:15: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `a:` instead.
+a15.rb:3:1: C: [Correctable] Style/SingleLineMethods: Avoid single-line method definitions.
+a15.rb:3:8: C: [Correctable] Style/RedundantReturn: Redundant `return` detected.
+a16.rb:4:4: F: Lint/Syntax: symbol literal with interpolation is not allowed (Using Ruby 3.2 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)

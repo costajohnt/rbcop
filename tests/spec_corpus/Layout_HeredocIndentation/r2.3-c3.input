@@ -1,0 +1,124 @@
+==> .rubocop.yml 196 <==
+---
+AllCops:
+  ActiveSupportExtensionsEnabled: true
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.3
+Layout/LineLength:
+  Max: 5
+  AllowHeredoc: true
+
+==> 000.rb 100 <==
+          def foo
+            <<-RUBY2.squish
+            something
+            RUBY2
+          end
+
+==> 001.rb 102 <==
+          def foo
+            <<-RUBY2.squish
+              something
+            RUBY2
+          end
+
+==> 002.rb 104 <==
+          def foo
+            <<-RUBY2.squish
+                something
+            RUBY2
+          end
+
+==> 003.rb 101 <==
+          def foo
+            <<-RUBY2.squish!
+            something
+            RUBY2
+          end
+
+==> 004.rb 102 <==
+          def foo
+            <<-'RUBY2'.squish
+            something
+            RUBY2
+          end
+
+==> 005.rb 104 <==
+          def foo
+            <<-'RUBY2'.squish
+              something
+            RUBY2
+          end
+
+==> 006.rb 106 <==
+          def foo
+            <<-'RUBY2'.squish
+                something
+            RUBY2
+          end
+
+==> 007.rb 103 <==
+          def foo
+            <<-'RUBY2'.squish!
+            something
+            RUBY2
+          end
+
+==> 008.rb 102 <==
+          def foo
+            <<-"RUBY2".squish
+            something
+            RUBY2
+          end
+
+==> 009.rb 104 <==
+          def foo
+            <<-"RUBY2".squish
+              something
+            RUBY2
+          end
+
+==> 010.rb 106 <==
+          def foo
+            <<-"RUBY2".squish
+                something
+            RUBY2
+          end
+
+==> 011.rb 103 <==
+          def foo
+            <<-"RUBY2".squish!
+            something
+            RUBY2
+          end
+
+==> 012.rb 102 <==
+          def foo
+            <<-`RUBY2`.squish
+            something
+            RUBY2
+          end
+
+==> 013.rb 104 <==
+          def foo
+            <<-`RUBY2`.squish
+              something
+            RUBY2
+          end
+
+==> 014.rb 106 <==
+          def foo
+            <<-`RUBY2`.squish
+                something
+            RUBY2
+          end
+
+==> 015.rb 103 <==
+          def foo
+            <<-`RUBY2`.squish!
+            something
+            RUBY2
+          end
+

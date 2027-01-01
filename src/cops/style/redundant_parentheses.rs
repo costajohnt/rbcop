@@ -63,6 +63,8 @@ fn children_count(anc: &[Node], i: usize) -> usize {
     let n = &anc[i];
     let args = |a: Option<ruby_prism::ArgumentsNode>| a.map_or(0, |a| a.arguments().len());
     match kind::of(n) {
+        // `(if_guard cond)`, beside the pattern Prism has in the `if`'s body.
+        kind::IF_NODE | kind::UNLESS_NODE if is_pattern_guard(n, &anc[..i]) => 1,
         kind::PARENTHESES_NODE | kind::EMBEDDED_STATEMENTS_NODE | kind::STATEMENTS_NODE => begin_children(n).len(),
         kind::ARRAY_NODE => n.as_array_node().unwrap().elements().len(),
         kind::RETURN_NODE => args(n.as_return_node().unwrap().arguments()),
@@ -266,6 +268,8 @@ fn keyword_with_redundant_parentheses(n: &Node) -> bool {
             let args = arguments(n);
             if only_paren(&args) { true } else { args.is_empty() || parenthesized(n) }
         }
+        // `not(x)`, not `not x`
+        kind::CALL_NODE => prefix_not(n) && parenthesized(n),
         kind::BEGIN_NODE => {
             let b = n.as_begin_node().unwrap();
             if b.begin_keyword_loc().is_none() || b.rescue_clause().is_some() || b.ensure_clause().is_some() {
@@ -338,6 +342,24 @@ impl<'pr> Check<'_, 'pr> {
         self.parent().is_some_and(f)
     }
 
+    /// The Prism parent is the `if`/`unless` of `in PATTERN if COND`: the parser gem has the pattern
+    /// and an `if_guard`, neither a keyword nor a conditional, side by side.
+    fn pattern_guard(&self) -> bool {
+        self.pi.is_some_and(|i| {
+            matches!(kind::of(&self.anc[i]), kind::IF_NODE | kind::UNLESS_NODE)
+                && is_pattern_guard(&self.anc[i], &self.anc[..i])
+        })
+    }
+
+    /// ...and this node its condition.
+    fn guard_condition(&self) -> bool {
+        self.pattern_guard()
+            && self.parent().is_some_and(|p| match p.as_if_node() {
+                Some(i) => range(&i.predicate()) == self.me(),
+                None => p.as_unless_node().is_some_and(|u| range(&u.predicate()) == self.me()),
+            })
+    }
+
     fn parent_begin(&self) -> bool {
         self.pi.is_some_and(|i| is_begin(self.anc, i))
     }
@@ -397,7 +419,7 @@ impl<'pr> Check<'_, 'pr> {
             }
         }
         // allowed_expression?
-        if self.parent_is(is_keyword) && self.parens_required() {
+        if self.parent_is(is_keyword) && !self.pattern_guard() && self.parens_required() {
             return true;
         }
         if kids.len() != 1 && self.parent().is_some_and(|p| !is_begin_like(self.anc, self.pi.unwrap(), p)) {
@@ -427,7 +449,7 @@ impl<'pr> Check<'_, 'pr> {
         if !node.as_call_node().is_some_and(|c| c.equal_loc().is_some()) {
             return false;
         }
-        let Some(p) = self.parent() else { return false };
+        let Some(p) = self.parent().filter(|_| !self.pattern_guard()) else { return false };
         let condition = match p {
             Node::IfNode { .. } => Some(p.as_if_node().unwrap().predicate()),
             Node::UnlessNode { .. } => Some(p.as_unless_node().unwrap().predicate()),
@@ -611,7 +633,7 @@ impl<'pr> Check<'_, 'pr> {
             kind::CASE_MATCH_NODE => p.as_case_match_node().unwrap().predicate(),
             _ => None,
         };
-        if condition.is_some_and(|c| same(self.src, range(&c), self.me())) {
+        if !self.pattern_guard() && condition.is_some_and(|c| same(self.src, range(&c), self.me())) {
             return false;
         }
         !(parent_call_type(p) || matches!(kind::of(p), kind::ARRAY_NODE | kind::ASSOC_NODE))
@@ -657,7 +679,11 @@ impl<'pr> Check<'_, 'pr> {
             None => return true,
             Some(i) => {
                 let p = &self.anc[i];
-                if !matches!(kind::of(p), kind::SPLAT_NODE | kind::ASSOC_SPLAT_NODE) && children_count(self.anc, i) == 1 {
+                let pattern = self.pattern_guard() && !self.guard_condition();
+                if !matches!(kind::of(p), kind::SPLAT_NODE | kind::ASSOC_SPLAT_NODE)
+                    && !pattern
+                    && children_count(self.anc, i) == 1
+                {
                     return true;
                 }
             }

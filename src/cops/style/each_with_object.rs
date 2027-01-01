@@ -29,6 +29,51 @@ fn return_value<'pr>(body: Option<Node<'pr>>) -> Option<ruby_prism::LocalVariabl
     node.as_local_variable_read_node()
 }
 
+/// `returned_accumulator(body)`: the returned lvar, unless a `next` of the block returns something
+/// else (`next_changes_accumulator?`).
+fn returned_accumulator<'pr>(body: Option<Node<'pr>>) -> Option<ruby_prism::LocalVariableReadNode<'pr>> {
+    let body = body?;
+    let value = return_value(body.as_statements_node().map(|s| s.as_node()))?;
+    let mut v = NextChanges { name: value.name().as_slice(), hit: false };
+    v.visit(&body);
+    (!v.hit).then_some(value)
+}
+
+/// A `next` whose only child is not the lvar `name`, outside the bodies of nested blocks and loops
+/// (`next_target`).
+struct NextChanges<'a> {
+    name: &'a [u8],
+    hit: bool,
+}
+
+impl<'pr> Visit<'pr> for NextChanges<'_> {
+    fn visit_next_node(&mut self, n: &ruby_prism::NextNode<'pr>) {
+        let args: Vec<Node> = n.arguments().map(|a| a.arguments().iter().collect()).unwrap_or_default();
+        self.hit |= !matches!(args.as_slice(), [a] if helpers::node_types::lvar_name(a) == Some(self.name));
+        ruby_prism::visit_next_node(self, n);
+    }
+    fn visit_block_node(&mut self, n: &ruby_prism::BlockNode<'pr>) {
+        if let Some(p) = n.parameters() {
+            self.visit(&p);
+        }
+    }
+    fn visit_lambda_node(&mut self, n: &ruby_prism::LambdaNode<'pr>) {
+        if let Some(p) = n.parameters() {
+            self.visit(&p);
+        }
+    }
+    fn visit_while_node(&mut self, n: &ruby_prism::WhileNode<'pr>) {
+        self.visit(&n.predicate());
+    }
+    fn visit_until_node(&mut self, n: &ruby_prism::UntilNode<'pr>) {
+        self.visit(&n.predicate());
+    }
+    fn visit_for_node(&mut self, n: &ruby_prism::ForNode<'pr>) {
+        self.visit(&n.index());
+        self.visit(&n.collection());
+    }
+}
+
 /// Any `lvasgn` of `name` among the body's descendants.
 struct Assigns<'a> {
     name: &'a [u8],
@@ -127,7 +172,7 @@ impl Cop for EachWithObject {
         let msg = format!("Use `each_with_object` instead of `{name}`.");
         let params = block.parameters();
         if let Some(n) = params.as_ref().and_then(|p| p.as_numbered_parameters_node()) {
-            if n.maximum() != 2 || return_value(block.body()).is_none_or(|r| r.location().as_slice() != b"_1") {
+            if n.maximum() != 2 || returned_accumulator(block.body()).is_none_or(|r| r.location().as_slice() != b"_1") {
                 return;
             }
             let mut vars = NumberedVars(Vec::new());
@@ -153,7 +198,7 @@ impl Cop for EachWithObject {
         let mut list: Vec<Node> = bp.parameters().map(|p| parameter_nodes(&p)).unwrap_or_default();
         list.extend(bp.locals().iter());
         let [first, second] = list.as_slice() else { return };
-        let Some(ret) = return_value(block.body()) else { return };
+        let Some(ret) = returned_accumulator(block.body()) else { return };
         // first_argument_returned?
         if param_name(first) != Some(ret.name().as_slice()) {
             return;

@@ -93,9 +93,11 @@ fn operation_produces_immutable_object(node: &Node) -> bool {
     if let Some(c) = node.as_call_node()
         && !is_csend(&c)
         && c.block().is_some_and(|b| b.as_block_node().is_some())
-        && c.block().unwrap().as_block_node().unwrap().parameters().is_none_or(|p| p.as_block_parameters_node().is_some())
     {
-        return struct_or_data(&c) || matches!(method_name(&c), "count" | "length" | "size");
+        // `(any_block (send _ {:count :length :size} ...) ...)`, but a plain `block` for the others.
+        let params = c.block().unwrap().as_block_node().unwrap().parameters();
+        return matches!(method_name(&c), "count" | "length" | "size")
+            || (helpers::node_types::plain_block_params(params) && struct_or_data(&c));
     }
     let Some(c) = send(node) else { return false };
     if struct_or_data(&c) || env_index(node) {

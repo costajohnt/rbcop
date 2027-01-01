@@ -1,18 +1,26 @@
-==> offenses exit=1 780 <==
+==> offenses exit=1 1300 <==
 000.rb:1:1: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 001.rb:1:1: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 004.rb:2:3: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 005.rb:1:1: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 006.rb:1:1: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
-009.rb:2:3: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+007.rb:1:1: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+010.rb:1:1: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+011.rb:1:1: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+012.rb:1:1: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+015.rb:2:3: C: [Correctable] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 
-==> autocorrect exit=0 768 <==
+==> autocorrect exit=0 1280 <==
 000.rb:1:1: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 001.rb:1:1: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 004.rb:2:3: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 005.rb:1:1: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 006.rb:1:1: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
-009.rb:2:3: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+007.rb:1:1: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+010.rb:1:1: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+011.rb:1:1: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+012.rb:1:1: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
+015.rb:2:3: C: [Corrected] Style/EmptyClassDefinition: Use `Class.new` instead of the `class` keyword to define an empty class.
 
 ==> corrected/000.rb 36 <==
 FooError = Class.new(StandardError)
@@ -31,7 +39,21 @@ MyClass = Class.new(Alchemy::Admin::PreviewUrl)
 ==> corrected/006.rb 38 <==
 MyClass = Class.new(::Safemode::Jail)
 
-==> corrected/009.rb 38 <==
+==> corrected/007.rb 34 <==
+Foo = Class.new(bar(:baz) do end)
+
+==> corrected/010.rb 41 <==
+Foo = Class.new(bar { baz :qux do end })
+
+==> corrected/011.rb 40 <==
+Foo = Class.new(bar((baz :qux do end)))
+
+==> corrected/012.rb 46 <==
+Foo = Class.new(if bar
+  baz :qux do end
+end)
+
+==> corrected/015.rb 38 <==
 module Foo
   Bar = Class.new(Baz)
 end

@@ -5,7 +5,7 @@ Tracking issue #838. rubocop-graphql 1.9.0 is ported natively in four batches on
 `config/plugins/rubocop-graphql.yml` and its MIT license, `NATIVE_PLUGINS`, registry.tsv,
 cop_docs.txt, `config/all-cops-graphql.yml`, `config/plugin-graphql.yml`, a `graphql` iteration in
 `scripts/check-plugins.sh`, the ci.yml `GEMS` pin) and the cops not ported yet go to the RuboCop
-fallback like any unimplemented cop (`src/fallback.rs`). `scripts/check-plugins.sh` checks only the
+fallback like any unimplemented cop (`src/cli/fallback.rs`). `scripts/check-plugins.sh` checks only the
 cops `src/cops` implements, so each batch extends the gate by landing its cops.
 
 ## Per batch
@@ -41,7 +41,9 @@ cops `src/cops` implements, so each batch extends the gate by landing its cops.
   source and config as another GraphqlName example, so the recorder writes it once.
 - Field::CONFLICT_FIELD_NAMES is built from `Object.instance_methods` when the gem loads, so it
   depends on what was required first. `src/helpers/graphql_conflict_names.txt` is the set with only
-  RuboCop loaded. Of the native plugins only rubocop-sorbet changes it: it loads `pp`, which adds
+  RuboCop loaded. Of the native plugins rubocop-sorbet and rubocop-discourse change it. The latter
+  loads ActiveSupport's core extensions, whose `blank?`, `duplicable?`, `presence` and `present?`
+  count when it is loaded before rubocop-graphql. rubocop-sorbet loads `pp`, which adds
   `pretty_inspect`, `pretty_print`, `pretty_print_cycle`, `pretty_print_inspect` and
   `pretty_print_instance_variables`, so those count when rubocop-sorbet is loaded before
   rubocop-graphql (`cop_registry::loaded_before`; scenarios `graphql_conflict_sorbet_first` and

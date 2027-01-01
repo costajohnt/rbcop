@@ -110,7 +110,7 @@ impl<'pr> Ctx<'_, '_, 'pr> {
         if unless_var_only || a.first().is_none_or(|f| !f.is_call()) {
             return false;
         }
-        let max = self.cx.cfg.int("MaxChainLength").unwrap_or(2) as usize;
+        let max = self.cx.cfg.limit("MaxChainLength").map_or(2, |n| n.to_i().max(0) as usize);
         let mut len = 0;
         for f in a.iter().filter(|f| f.is_call()) {
             len += 1;

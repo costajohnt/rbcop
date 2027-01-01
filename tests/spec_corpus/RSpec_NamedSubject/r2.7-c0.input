@@ -1,4 +1,4 @@
-==> .rubocop.yml 182 <==
+==> .rubocop.yml 181 <==
 ---
 plugins:
 - rubocop-rspec
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 RSpec/NamedSubject:
-  EnforcedStyle: :named_only
+  EnforcedStyle: named_only
 
 ==> 000/000_spec.rb 187 <==
 RSpec.describe User do

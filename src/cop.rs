@@ -171,10 +171,13 @@ pub struct Cx<'s, 'pr> {
     pub cop: &'static str,
     /// `Cop::correctable()` of the running cop.
     pub correctable: bool,
+    #[doc(hidden)]
     pub out: &'s mut Vec<Offense>,
     /// Per-file scratch state of the running cop (cops themselves are shared and immutable).
+    #[doc(hidden)]
     pub state: &'s mut Option<Box<dyn std::any::Any>>,
     /// Autocorrect state of the running cop.
+    #[doc(hidden)]
     pub fixes: &'s mut Fixes,
 }
 
@@ -217,10 +220,14 @@ impl Cx<'_, '_> {
 
     /// Base#disable_uncorrectable: a `# rubocop:todo` comment for the offense (none if its line has
     /// one from this cop already), status `:corrected_with_todo`. True when the todo comment's
-    /// edit clobbered (the caller raises the cop error).
+    /// edit clobbered, or the file has no code (the caller raises the cop error).
     fn push_todo(&mut self, start: usize, end: usize, message: String) -> bool {
         let mut edits = None;
         if self.fixes.todo_lines.insert(self.src.line_of(start)) {
+            // AutocorrectLogic#multiline_ranges walks the AST, which is nil in a file of comments.
+            if start != end && self.facts.first_code.is_none() {
+                return true;
+            }
             let mut c = Corrector::new(self.facts.text.clone());
             crate::autocorrect::disable_offense(
                 &mut c,
@@ -345,8 +352,8 @@ impl Cx<'_, '_> {
     }
 
     /// An offense RuboCop corrects (so `[Correctable]`) whose correction rbcop deliberately withholds:
-    /// the text it would insert comes from string/symbol content that is not inert Ruby
-    /// (docs/known-gaps.md, "Deliberate differences"). The source is left untouched.
+    /// the text it would insert comes from string/symbol content that is not inert Ruby, or the
+    /// correction never ends (docs/known-gaps.md, "Deliberate differences"). The source is left untouched.
     pub fn add_withheld_fix(&mut self, start: usize, end: usize, message: impl Into<String>) {
         let message = message.into();
         if crate::runner::force_raised(self.cop, start, &message) || !self.fixes.seen.insert((start, end)) {
@@ -527,7 +534,8 @@ pub trait Cop: Send + Sync {
     }
 }
 
-/// A registered cop: qualified name plus implementation. The list lives in `crate::cops::ALL`.
+/// A registered cop: qualified name plus implementation. rbcop's own are in `crate::cops::ALL`.
+#[derive(Clone, Copy)]
 pub struct Registered {
     pub name: &'static str,
     pub cop: &'static dyn Cop,

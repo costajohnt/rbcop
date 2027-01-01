@@ -55,3 +55,99 @@ PATH
   f.write(content)
 end
 
+==> 008.rb 47 <==
+File.open(filename, 'w') { _1.write(content) }
+
+==> 009.rb 95 <==
+foo(File.open(filename, 'w') do |f|
+  f.write(<<~EOS)
+    content
+  EOS
+end, bar) if condition
+
+==> 010.rb 97 <==
+File.open(<<~PATH, 'w') do |f|
+  path/to/file
+PATH
+  f.write(content)
+end; foo(<<~EOS)
+  bar
+EOS
+
+==> 011.rb 116 <==
+foo(File.open(a, 'w') do |f|
+  f.write(<<~X)
+    x
+  X
+end, File.open(b, 'w') do |g|
+  g.write(<<~Y)
+    y
+  Y
+end)
+
+==> 012.rb 104 <==
+foo(File.open(a, 'w') do |f|
+  f.write(<<~X)
+    x
+  X
+end, File.open(b, 'w') { |g| g.write(content) })
+
+==> 013.rb 110 <==
+File.open(a, 'w') do |f|
+  f.write((File.open(b, 'w') do |g|
+    g.write(<<~X)
+      x
+    X
+  end).to_s)
+end
+
+==> 014.rb 92 <==
+foo(File.open(filename, 'w') do |f|
+  f.write(<<~EOS +
+    content
+  EOS
+    bar)
+end, baz)
+
+==> 015.rb 120 <==
+foo(File.open(filename, 'w') do |f|
+  f.write(<<~OUTER)
+    content #{<<~INNER}
+      inner
+    INNER
+  OUTER
+end, bar)
+
+==> 016.rb 94 <==
+foo(File.open(filename, 'w') do |f|
+  f.write(<<~EOS)
+    content
+  EOS
+end, %w[
+  bar baz
+])
+
+==> 017.rb 97 <==
+x = "a #{
+  File.open(filename, 'w') do |f|
+    f.write(<<~EOS)
+      content
+    EOS
+  end
+} b"
+
+==> 018.rb 87 <==
+x = "a #{File.open(filename, 'w') do |f|
+  f.write(<<~EOS)
+    content
+  EOS
+end} b
+c"
+
+==> 019.rb 72 <==
+foo(<<~A, File.open(filename, 'w') do |f|
+  a
+A
+  f.write(content)
+end)
+

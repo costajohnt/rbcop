@@ -128,48 +128,101 @@ if !FileTest.exist?(path)
   FileUtils.makedirs(path)
 end
 
-==> 024.rb 51 <==
+==> 024.rb 63 <==
+unless FileTest.exist?(path) then FileUtils.makedirs(path) end
+
+==> 025.rb 65 <==
+unless FileTest.exist?(path) then
+  FileUtils.makedirs(path)
+end
+
+==> 026.rb 82 <==
+do_something(unless FileTest.exist?(path) then FileUtils.makedirs(path) end, arg)
+
+==> 027.rb 51 <==
 FileUtils.mkdir(path) unless FileTest.exist?(path)
 
-==> 025.rb 48 <==
+==> 028.rb 48 <==
 Dir.mkdir(path, 0o0755) unless Dir.exist?(path)
 
-==> 026.rb 40 <==
+==> 029.rb 40 <==
 Dir.mkdir(path) unless Dir.exist?(path)
 
-==> 027.rb 48 <==
+==> 030.rb 48 <==
 FileUtils.remove(path) if FileTest.exist?(path)
 
-==> 028.rb 73 <==
+==> 031.rb 73 <==
 FileUtils.mkdir(path) unless
                       FileTest.exist?(path)
 
-==> 029.rb 76 <==
+==> 032.rb 76 <==
 FileUtils.mkdir(path) unless (
                       FileTest.exist?(path))
 
-==> 030.rb 56 <==
+==> 033.rb 64 <==
+foo(if FileTest.exist?(path)
+  FileUtils.remove(path)
+end, bar)
+
+==> 034.rb 64 <==
+if FileTest.exist?(path)
+  FileUtils.remove(path) # comment
+end
+
+==> 035.rb 74 <==
+foo(if FileTest.exist?(path)
+  FileUtils.remove(path) # comment
+end, bar)
+
+==> 036.rb 79 <==
+if FileTest.exist?(path)
+  FileUtils.remove(path, <<~TEXT)
+    text
+  TEXT
+end
+
+==> 037.rb 89 <==
+foo(if FileTest.exist?(path)
+  FileUtils.remove(path, <<~TEXT)
+    text
+  TEXT
+end, bar)
+
+==> 038.rb 99 <==
+if FileTest.exist?(path)
+  FileUtils.remove(path, <<~TEXT,
+    text
+  TEXT
+    verbose: false)
+end
+
+==> 039.rb 63 <==
+foo(if FileTest.exist?(path)
+  FileUtils.remove path
+end, bar)
+
+==> 040.rb 56 <==
 if ::FileTest.exist?(path)
   FileUtils.delete(path)
 end
 
-==> 031.rb 56 <==
+==> 041.rb 56 <==
 if FileTest.exist?(path)
   ::FileUtils.delete(path)
 end
 
-==> 032.rb 58 <==
+==> 042.rb 58 <==
 if ::FileTest.exist?(path)
   ::FileUtils.delete(path)
 end
 
-==> 033.rb 24 <==
+==> 043.rb 24 <==
 FileUtils.mkdir_p(path)
 
-==> 034.rb 50 <==
+==> 044.rb 50 <==
 FileUtils.mkdir_p(y) unless FileTest.exist?(path)
 
-==> 035.rb 119 <==
+==> 045.rb 119 <==
 unless FileUtils.exist?(path)
   FileUtils.options_of(:rm)
 end
@@ -177,7 +230,7 @@ unless FileUtils.exist?(path)
   NotFile.remove(path)
 end
 
-==> 036.rb 122 <==
+==> 046.rb 122 <==
 unless FileUtils.options_of(:rm)
   FileUtils.mkdir_p(path)
 end
@@ -185,7 +238,7 @@ if FileTest.executable?(path)
   FileUtils.remove(path)
 end
 
-==> 037.rb 151 <==
+==> 047.rb 151 <==
 unless FileTest.exist?(path)
   FileUtils.makedirs(path)
   do_something
@@ -196,26 +249,26 @@ unless FileTest.exist?(path)
   FileUtils.makedirs(path)
 end
 
-==> 038.rb 73 <==
+==> 048.rb 73 <==
 if FileTest.exist?(path)
   FileUtils.mkdir(path)
 else
   do_something
 end
 
-==> 039.rb 80 <==
+==> 049.rb 80 <==
 if FileTest.exist?(path) && File.stat(path).socket?
   FileUtils.mkdir(path)
 end
 
-==> 040.rb 66 <==
+==> 050.rb 66 <==
 if FileTest.exist?(path) || condition
   FileUtils.mkdir(path)
 end
 
-==> 041.rb 41 <==
+==> 051.rb 41 <==
 mkdir(path) unless FileTest.exist?(path)
 
-==> 042.rb 55 <==
+==> 052.rb 55 <==
 storage[:files].delete(file) unless File.exists?(file)
 

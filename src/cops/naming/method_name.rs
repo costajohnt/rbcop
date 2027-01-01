@@ -9,7 +9,8 @@ pub struct MethodName;
 /// `sym`/`str` value (parser `(sym $_)` / `(str $_)`).
 fn literal_name(node: &Node) -> Option<String> {
     match node {
-        Node::SymbolNode { .. } => Some(String::from_utf8_lossy(node.as_symbol_node()?.unescaped()).into_owned()),
+        // No label is a method name here, so the target Ruby doesn't matter.
+        Node::SymbolNode { .. } if !is_parser_dsym(node, f64::INFINITY) => Some(String::from_utf8_lossy(node.as_symbol_node()?.unescaped()).into_owned()),
         Node::StringNode { .. } if !is_parser_dstr(node) => {
             Some(String::from_utf8_lossy(node.as_string_node()?.unescaped()).into_owned())
         }
@@ -36,12 +37,13 @@ impl MethodName {
     }
 
     fn check_name(&self, cx: &mut Cx, name: &str, (start, end): (usize, usize)) {
+        let binary = cx.src.binary;
         let style = self.style(cx);
-        if naming::naming_valid(style, name) {
+        if naming::naming_valid(binary, style, name) {
             cx.correct_style_detected();
         } else {
             let msg = format!("Use {style} for method names.");
-            naming::report_opposing_styles(cx, start, end, |s| naming::naming_valid(s, name));
+            naming::report_opposing_styles(cx, start, end, |s| naming::naming_valid(binary, s, name));
             cx.add(start, end, msg);
         }
     }

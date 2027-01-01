@@ -56,33 +56,36 @@ f = ->(x; y) { x }
 ==> 015.rb 13 <==
 f = -> { x }
 
-==> 016.rb 15 <==
+==> 016.rb 30 <==
+f = ->(x = ->(y) { y }) { x }
+
+==> 017.rb 15 <==
 f = ->x{ p x }
 
-==> 017.rb 21 <==
+==> 018.rb 21 <==
 f = ->(x) do
   x
 end
 
-==> 018.rb 18 <==
+==> 019.rb 18 <==
 f = -> do
   x
 end
 
-==> 019.rb 38 <==
+==> 020.rb 38 <==
 case value
 in -> { _1.positive? }
 end
 
-==> 020.rb 55 <==
+==> 021.rb 55 <==
 case value
 in [String, Hash | -> { _1.positive? }]
 end
 
-==> 021.rb 29 <==
+==> 022.rb 29 <==
 value in -> { _1.positive? }
 
-==> 022.rb 51 <==
+==> 023.rb 51 <==
 case value
 in x if -> { _1.positive? }.call(x)
 end

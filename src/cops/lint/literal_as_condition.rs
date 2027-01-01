@@ -237,6 +237,53 @@ fn orphans_loop_control_keyword(body: Option<&ruby_prism::StatementsNode>) -> bo
 #[derive(Default)]
 struct Ignored(Vec<(usize, usize)>);
 
+/// An offense on `offense` that replaces `node` (`replace_node`), unless an ancestor of the visited
+/// node was replaced already.
+fn replace_node(cx: &mut Cx, offense: &Node, node: (usize, usize), replacement: &str) {
+    let ancestors = cx.ancestors;
+    let ignored = &cx.state::<Ignored>().0;
+    let skip = !ignored.is_empty() && ancestors.iter().any(|a| ignored.contains(&if_range(a)));
+    let (s, e) = range(offense);
+    let ran = Cell::new(false);
+    let fix = |c: &mut Corrector| {
+        if !skip {
+            c.replace(node.0, node.1, replacement);
+            ran.set(true);
+        }
+    };
+    cx.add_fix_then(s, e, msg(node_text(offense)), fix, |cx| {
+        if ran.get() {
+            cx.state::<Ignored>().0.push(node);
+        }
+    });
+}
+
+/// `removable?`: removing the visited node leaves a valid program.
+fn removable(cx: &Cx, node: &Node) -> bool {
+    use helpers::statement_owner::{Owner, owner};
+    if helpers::value_used::value_used(cx.ancestors, node.location().start_offset()) {
+        return false;
+    }
+    match owner(cx.ancestors) {
+        Some(Owner::Root | Owner::Begin { .. } | Owner::Kwbegin | Owner::When) => true,
+        // `parent.loc?(:end)`: an `elsif`, a ternary and a modifier have none.
+        Some(Owner::If | Owner::Loop) => {
+            let i = helpers::parser_parent::parser_parent_index(cx.ancestors, cx.ancestors.len());
+            i.is_some_and(|i| match &cx.ancestors[i] {
+                n @ (Node::IfNode { .. } | Node::UnlessNode { .. }) => {
+                    helpers::if_node::cond(n).is_some_and(|c| c.has_end)
+                }
+                n => match (n.as_while_node(), n.as_until_node()) {
+                    (Some(w), _) => w.closing_loc().is_some(),
+                    (_, Some(u)) => u.closing_loc().is_some(),
+                    _ => false,
+                },
+            })
+        }
+        _ => false,
+    }
+}
+
 impl LiteralAsCondition {
     fn on_if(&self, cx: &mut Cx, node: &Node) {
         // (unless?, elsif?, ternary?, else?, condition, if_branch range, else_branch range)
@@ -325,27 +372,12 @@ impl LiteralAsCondition {
             format!("{}\nend", src(p.else_branch.unwrap()).replacen("elsif", "if", 1))
         } else if p.has_else || p.ternary {
             p.else_branch.map_or(String::new(), |b| src(b).to_string())
-        } else if helpers::value_used::value_used(cx.ancestors, node.location().start_offset()) {
-            "nil".to_string()
-        } else {
+        } else if removable(cx, node) {
             String::new()
+        } else {
+            "nil".to_string()
         };
-        let (ns, ne) = if_range(node);
-        let ignored = cx.state::<Ignored>().0.iter().any(|&(s, e)| s <= ns && e >= ne);
-        let (cs, ce) = range(cond);
-        let ran = Cell::new(false);
-        let fix = |c: &mut Corrector| {
-            if ignored {
-                return;
-            }
-            c.replace(ns, ne, &new_node);
-            ran.set(true);
-        };
-        cx.add_fix_then(cs, ce, msg(node_text(cond)), fix, |cx| {
-            if ran.get() {
-                cx.state::<Ignored>().0.push((ns, ne));
-            }
-        });
+        replace_node(cx, cond, if_range(node), &new_node);
     }
 
     fn on_loop(&self, cx: &mut Cx, node: &Node) {
@@ -365,22 +397,20 @@ impl LiteralAsCondition {
         if cond_src == keep || !(hit || kill) {
             return;
         }
-        let (cs, ce) = range(&cond);
-        let (ns, ne) = range(node);
-        let m = msg(cond_src);
         if !post {
             if hit {
-                cx.add_fix(cs, ce, m, |c| c.replace(cs, ce, keep));
+                replace_node(cx, &cond, range(&cond), keep);
             } else {
-                cx.add_fix(cs, ce, m, |c| c.remove(ns, ne));
+                let replacement = if removable(cx, node) { "" } else { "nil" };
+                replace_node(cx, &cond, range(node), replacement);
             }
             return;
         }
         let replacement = if hit {
             node_text(node).replacen(cond_src, keep, 1)
         } else if orphans_loop_control_keyword(stmts.as_ref()) {
-            cx.add_fix(cs, ce, m, |_| {});
-            return;
+            let (cs, ce) = range(&cond);
+            return cx.add_fix(cs, ce, msg(cond_src), |_| {});
         } else {
             // body.child_nodes.map(&:source).join("\n")
             // ponytail: a kwbegin with rescue/ensure has one `rescue` child in parser; statements used here.
@@ -389,7 +419,7 @@ impl LiteralAsCondition {
                 .map(|s| s.body().iter().map(|n| node_text(&n).to_string()).collect::<Vec<_>>().join("\n"))
                 .unwrap_or_default()
         };
-        cx.add_fix(cs, ce, m, |c| c.replace(ns, ne, &replacement));
+        replace_node(cx, &cond, range(node), &replacement);
     }
 
     fn on_case(&self, cx: &mut Cx, node: &Node) {
@@ -456,15 +486,11 @@ impl Cop for LiteralAsCondition {
                 if !hit {
                     return;
                 }
-                let void = void_value(&rhs);
-                let rhs_src = node_text(&rhs);
-                let (ls, le) = range(&lhs);
-                let (ns, ne) = range(node);
-                cx.add_fix(ls, le, msg(node_text(&lhs)), |c| {
-                    if !void {
-                        c.replace(ns, ne, rhs_src);
-                    }
-                });
+                if void_value(&rhs) {
+                    let (ls, le) = range(&lhs);
+                    return cx.add_fix(ls, le, msg(node_text(&lhs)), |_| {});
+                }
+                replace_node(cx, &lhs, range(node), node_text(&rhs));
             }
             kind::IF_NODE | kind::UNLESS_NODE => {
                 if !is_pattern_guard(node, cx.ancestors) {

@@ -1,0 +1,10 @@
+require:
+  - standard-custom
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: enable
+  SuggestExtensions: false
+Style/BlockDelimiters:
+  Enabled: false
+Style/SingleLineDoEndBlock:
+  Enabled: false

@@ -38,20 +38,7 @@ impl Cop for ExpectOutput {
         };
         // inside_example_scope? first: the nearest example group, example or hook decides
         let l = helpers::rspec::lang(cx);
-        let mut inside = false;
-        for a in cx.ancestors.iter().rev() {
-            if helpers::rspec::example_group(&l, a) {
-                break;
-            }
-            if helpers::rspec::example(&l, a) {
-                inside = true;
-                break;
-            }
-            if helpers::rspec::hook(&l, a) {
-                inside = helpers::rspec::hook_scope(&a.as_call_node().unwrap()) == Some("each");
-                break;
-            }
-        }
+        let inside = helpers::rspec::inside_example_scope(&l, cx.ancestors);
         // the name is looked at only after the walk, which asks the Language lists (a nil one raises)
         let name = String::from_utf8_lossy(&name.as_slice()[1..]).into_owned();
         if inside && (name == "stdout" || name == "stderr") {

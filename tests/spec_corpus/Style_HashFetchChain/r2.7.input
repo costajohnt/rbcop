@@ -42,70 +42,82 @@ hash&.fetch('foo', nil)&.fetch('bar', nil)
 ==> 011.rb 44 <==
 x.hash.fetch('foo', nil)&.fetch('bar', nil)
 
-==> 012.rb 22 <==
+==> 012.rb 40 <==
+hash.fetch('foo', nil).fetch 'bar', nil
+
+==> 013.rb 22 <==
 hash.fetch('foo', {})
 
-==> 013.rb 41 <==
+==> 014.rb 41 <==
 hash.fetch('foo', {})&.fetch('bar', nil)
 
-==> 014.rb 39 <==
+==> 015.rb 39 <==
 hash.fetch(:foo, {})&.fetch(:bar, nil)
 
-==> 015.rb 37 <==
+==> 016.rb 37 <==
 hash.fetch(foo, {})&.fetch(bar, nil)
 
-==> 016.rb 56 <==
+==> 017.rb 56 <==
 hash.fetch('foo', {})&.fetch(:bar, {})&.fetch(baz, nil)
 
-==> 017.rb 42 <==
+==> 018.rb 42 <==
 hash&.fetch('foo', {})&.fetch('bar', nil)
 
-==> 018.rb 43 <==
+==> 019.rb 43 <==
 x.hash.fetch('foo', {})&.fetch('bar', nil)
 
-==> 019.rb 28 <==
+==> 020.rb 39 <==
+hash.fetch('foo', {}).fetch 'bar', nil
+
+==> 021.rb 28 <==
 hash.fetch('foo', Hash.new)
 
-==> 020.rb 47 <==
+==> 022.rb 47 <==
 hash.fetch('foo', Hash.new)&.fetch('bar', nil)
 
-==> 021.rb 45 <==
+==> 023.rb 45 <==
 hash.fetch(:foo, Hash.new)&.fetch(:bar, nil)
 
-==> 022.rb 43 <==
+==> 024.rb 43 <==
 hash.fetch(foo, Hash.new)&.fetch(bar, nil)
 
-==> 023.rb 68 <==
+==> 025.rb 68 <==
 hash.fetch('foo', Hash.new)&.fetch(:bar, Hash.new)&.fetch(baz, nil)
 
-==> 024.rb 48 <==
+==> 026.rb 48 <==
 hash&.fetch('foo', Hash.new)&.fetch('bar', nil)
 
-==> 025.rb 49 <==
+==> 027.rb 49 <==
 x.hash.fetch('foo', Hash.new)&.fetch('bar', nil)
 
-==> 026.rb 30 <==
+==> 028.rb 45 <==
+hash.fetch('foo', Hash.new).fetch 'bar', nil
+
+==> 029.rb 30 <==
 hash.fetch('foo', ::Hash.new)
 
-==> 027.rb 49 <==
+==> 030.rb 49 <==
 hash.fetch('foo', ::Hash.new)&.fetch('bar', nil)
 
-==> 028.rb 47 <==
+==> 031.rb 47 <==
 hash.fetch(:foo, ::Hash.new)&.fetch(:bar, nil)
 
-==> 029.rb 45 <==
+==> 032.rb 45 <==
 hash.fetch(foo, ::Hash.new)&.fetch(bar, nil)
 
-==> 030.rb 72 <==
+==> 033.rb 72 <==
 hash.fetch('foo', ::Hash.new)&.fetch(:bar, ::Hash.new)&.fetch(baz, nil)
 
-==> 031.rb 50 <==
+==> 034.rb 50 <==
 hash&.fetch('foo', ::Hash.new)&.fetch('bar', nil)
 
-==> 032.rb 51 <==
+==> 035.rb 51 <==
 x.hash.fetch('foo', ::Hash.new)&.fetch('bar', nil)
 
-==> 033.rb 47 <==
+==> 036.rb 47 <==
+hash.fetch('foo', ::Hash.new).fetch 'bar', nil
+
+==> 037.rb 47 <==
 hash
   .fetch('foo', nil)
   .fetch('bar', nil)

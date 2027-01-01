@@ -1,0 +1,17 @@
+1..2
+not ok 1 - a.rb
+# a.rb:2:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+# puts "„ˇ a", 1
+#      ^^^^^^
+# a.rb:3:1: C: [Correctable] Style/SingleArgumentDig: Use x['caf√© È'] instead of x.dig('caf√© È').
+# x.dig('caf√© È')
+# ^^^^^^^^^^^^^^^^
+# a.rb:4:15: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+# puts 'caf√©', "b"
+#              ^^^
+not ok 2 - b.rb
+# b.rb:1:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+# puts "√© Ôü©"
+#      ^^^^^
+
+2 files inspected, 4 offenses detected, 4 offenses autocorrectable

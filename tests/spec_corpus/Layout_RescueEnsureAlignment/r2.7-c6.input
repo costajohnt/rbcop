@@ -1,0 +1,38 @@
+==> .rubocop.yml 155 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/IndentationStyle:
+  EnforcedStyle: tabs
+
+==> 000.rb 33 <==
+	begin
+		foo
+  rescue
+		bar
+	end
+
+==> 001.rb 35 <==
+	def foo
+		bar
+		ensure
+		baz
+	end
+
+==> 002.rb 32 <==
+	begin
+		foo
+	rescue
+		bar
+	end
+
+==> 003.rb 39 <==
+	x = [begin
+		foo
+  rescue
+		bar
+	end]
+

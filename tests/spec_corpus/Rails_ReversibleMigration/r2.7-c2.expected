@@ -1,0 +1,10 @@
+==> offenses exit=1 237 <==
+db/000/000.rb:4:3: C: Rails/ReversibleMigration: t.remove is not reversible.
+db/001/001.rb:4:3: C: Rails/ReversibleMigration: t.remove is not reversible.
+db/002/002.rb:3:5: C: Rails/ReversibleMigration: remove_columns is not reversible.
+
+==> autocorrect exit=1 237 <==
+db/000/000.rb:4:3: C: Rails/ReversibleMigration: t.remove is not reversible.
+db/001/001.rb:4:3: C: Rails/ReversibleMigration: t.remove is not reversible.
+db/002/002.rb:3:5: C: Rails/ReversibleMigration: remove_columns is not reversible.
+

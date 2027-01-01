@@ -1,0 +1,23 @@
+==> .rubocop.yml 416 <==
+---
+AllCops:
+  TargetRubyVersion: 2.1
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+Style/HashSyntax:
+  EnforcedStyle: ruby19
+  SupportedStyles:
+  - ruby19
+  - hash_rockets
+  EnforcedShorthandSyntax: always
+  SupportedShorthandSyntax:
+  - always
+  - never
+  UseHashRocketsWithSymbolValues: false
+  PreferHashRocketsForNonAlnumEndingSymbols: false
+Layout/SpaceAroundOperators:
+  Enabled: true
+
+==> 000.rb 22 <==
+x = { :"string" => 0 }

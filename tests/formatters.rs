@@ -1,5 +1,6 @@
 //! Formatter and CLI goldens: rbcop's stdout and exit status must equal RuboCop's, recorded by
-//! scripts/formatters.sh from tests/formatters/cases.txt into tests/formatters/expected/.
+//! scripts/formatters.sh from tests/formatters/cases.txt into tests/formatters/expected/. Where rbcop
+//! deliberately differs (docs/known-gaps.md), expected/ is rbcop's and RuboCop's is in rubocop-output/.
 
 mod common;
 
@@ -70,10 +71,10 @@ fn formatters_match_rubocop() {
             }
             let _ = std::fs::remove_dir_all(&cwd);
         }
-        let expected = std::fs::read_to_string(dir.join(format!("expected/{name}.txt"))).unwrap();
+        let expected = common::visible(&std::fs::read(dir.join(format!("expected/{name}.txt"))).unwrap());
         let status: i32 =
             std::fs::read_to_string(dir.join(format!("expected/{name}.status"))).unwrap().trim().parse().unwrap();
-        let actual = normalise(&String::from_utf8_lossy(&out.stdout), &root_s);
+        let actual = normalise(&common::visible(&out.stdout), &root_s);
         if actual != expected || out.status.code() != Some(status) {
             let diff: Vec<String> = expected
                 .lines()

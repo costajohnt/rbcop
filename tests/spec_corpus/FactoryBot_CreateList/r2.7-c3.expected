@@ -1,4 +1,9 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 82 <==
+000/000_spec.rb:1:12: C: [Correctable] FactoryBot/CreateList: Prefer 3.times.map.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 80 <==
+000/000_spec.rb:1:12: C: [Corrected] FactoryBot/CreateList: Prefer 3.times.map.
+
+==> corrected/000/000_spec.rb 40 <==
+3.times.map { FactoryBot.create :user }
 

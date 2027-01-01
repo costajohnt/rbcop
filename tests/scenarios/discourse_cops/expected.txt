@@ -1,0 +1,470 @@
+app/a_sends.rb:12:20: C: Discourse/NoChdir: Chdir is not thread safe.
+app/a_sends.rb:12:3: C: Discourse/NoChdir: Chdir is not thread safe.
+app/a_sends.rb:14:1: C: Discourse/NoChdir: Chdir is not thread safe.
+app/a_sends.rb:17:1: C: Discourse/NoChdir: Chdir is not thread safe.
+app/a_sends.rb:19:1: C: Discourse/NoChdir: Chdir is not thread safe.
+app/a_sends.rb:20:3: C: Discourse/NoTimeNewWithoutArgs: Use `Time.zone.now` instead of `Time.new` without arguments.
+app/a_sends.rb:22:1: C: Discourse/NoTimeNewWithoutArgs: Use `Time.zone.now` instead of `Time.new` without arguments.
+app/a_sends.rb:24:1: C: Discourse/NoTimeNewWithoutArgs: Use `Time.zone.now` instead of `Time.new` without arguments.
+app/a_sends.rb:27:1: C: Discourse/NoTimeNewWithoutArgs: Use `Time.zone.now` instead of `Time.new` without arguments.
+app/a_sends.rb:28:1: C: Discourse/NoNokogiriHtmlFragment: Nokogiri::HTML.fragment is deprecated and should not be used.
+app/a_sends.rb:29:1: C: Discourse/NoNokogiriHtmlFragment: Nokogiri::HTML.fragment is deprecated and should not be used.
+app/a_sends.rb:32:1: C: Discourse/NoNokogiriHtmlFragment: Nokogiri::HTML.fragment is deprecated and should not be used.
+app/a_sends.rb:33:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+app/a_sends.rb:34:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+app/a_sends.rb:35:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+app/a_sends.rb:36:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+app/a_sends.rb:38:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+app/a_sends.rb:39:1: C: Discourse/NoUnsandboxedPdfReader: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+app/a_sends.rb:40:1: C: Discourse/NoUnsandboxedPdfReader: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+app/b_zip.rb:11:1: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/b_zip.rb:14:1: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/b_zip.rb:16:1: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/b_zip.rb:1:1: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/b_zip.rb:3:1: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/b_zip.rb:6:1: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/b_zip.rb:7:1: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/b_zip.rb:8:1: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/b_zip.rb:9:3: C: Discourse/UseSafeZipReader: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+app/c_tls.rb:10:7: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:11:7: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:12:8: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:13:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/c_tls.rb:14:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/c_tls.rb:15:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:15:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/c_tls.rb:15:32: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:17:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/c_tls.rb:18:7: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:19:14: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:1:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:20:18: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:20:38: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:20:3: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:20:62: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:21:3: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:21:40: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:22:3: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:23:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:26:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:2:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:30:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:32:1: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:3:20: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/c_tls.rb:8:9: C: Discourse/NoTlsVerificationBypass: Do not disable TLS certificate or hostname verification.
+app/controllers/admin/kids_controller.rb:14:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:15:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:16:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:18:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:19:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:20:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:21:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:22:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:23:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:27:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:4:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/kids_controller.rb:7:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/admin/user_actions_controller.rb:1:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/bad_controller.rb:1:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/broken_controller.rb:1:1: F: Lint/Syntax: expected an `end` to close the `class` statement (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+app/controllers/broken_controller.rb:1:24: F: Lint/Syntax: expected a superclass after `<` (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+app/controllers/broken_controller.rb:1:25: F: Lint/Syntax: unexpected end-of-input, assuming it is closing the parent top level context (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+app/controllers/cased_controller.rb:2:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/mention_controller.rb:2:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/two_controller.rb:4:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/controllers/users_controller.rb:1:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+app/d_http.rb:10:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:11:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:14:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:16:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:18:17: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:18:7: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:1:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:20:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/d_http.rb:20:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:21:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/d_http.rb:21:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:22:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/d_http.rb:23:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/d_http.rb:24:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/d_http.rb:25:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+app/d_http.rb:25:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:26:42: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:28:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:29:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:2:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:31:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:32:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:35:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:36:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:3:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:40:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:7:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:8:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/d_http.rb:8:28: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/e_gsub.rb:17:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:20:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:21:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:22:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:2:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:30:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:33:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:37:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:38:14: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:3:14: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub!(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:41:12: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:42:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:43:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:44:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:45:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:46:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:47:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:47:30: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:49:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:50:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:54:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:57:13: C: Discourse/NoDynamicGsubReplacement: Use block form (`gsub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/e_gsub.rb:5:12: C: Discourse/NoDynamicGsubReplacement: Use block form (`sub(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\&`, `\'`, `` \` ``, `\+`, and `\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output.
+app/f_nethttp.rb:10:16: C: Discourse/NoNetHttpSettingsInStartBlock: `key` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:12:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:12:38: C: Discourse/NoNetHttpSettingsInStartBlock: `ca_file` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:13:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:14:18: C: Discourse/NoNetHttpSettingsInStartBlock: `cert` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:15:21: C: Discourse/NoNetHttpSettingsInStartBlock: `cert` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:16:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:17:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:18:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:18:26: C: Discourse/NoNetHttpSettingsInStartBlock: `cert` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:19:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:1:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:20:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:21:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:22:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:23:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:24:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:24:28: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:24:55: C: Discourse/NoNetHttpSettingsInStartBlock: `cert` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:25:1: C: Discourse/UseSafeHttpClient: Use `FinalDestination::HTTP` for outbound HTTP requests.
+app/f_nethttp.rb:25:24: C: Discourse/NoNetHttpSettingsInStartBlock: `cert` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:2:3: C: Discourse/NoNetHttpSettingsInStartBlock: `use_ssl` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:3:3: C: Discourse/NoNetHttpSettingsInStartBlock: `open_timeout` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:7:3: C: Discourse/NoNetHttpSettingsInStartBlock: `use_ssl` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/f_nethttp.rb:9:9: C: Discourse/NoNetHttpSettingsInStartBlock: `key` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+app/services/p_group.rb:108:1: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:11:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:14:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:19:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:22:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:29:5: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:38:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:42:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:46:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:50:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:52:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:54:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:58:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:73:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:79:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/p_group.rb:90:6: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:94:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/p_group.rb:95:5: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/p_group.rb:9:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/q2_blocks.rb:1:33: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:12:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:18:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:21:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:24:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:31:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:40:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:43:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:47:12: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:4:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:60:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:6:5: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:74:5: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:80:5: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:84:10: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/q_blocks.rb:88:1: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+app/services/r_default.rb:10:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: %w[a b]` is shared across all instances; wrap it in a proc: `-> { %w[a b] }`.
+app/services/r_default.rb:11:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: { a: 1,     b: 2 }` is shared across all instances; wrap it in a proc: `-> { { a: 1,     b: 2 } }`.
+app/services/r_default.rb:15:28: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: {}` is shared across all instances; wrap it in a proc: `-> { {} }`.
+app/services/r_default.rb:17:37: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: []` is shared across all instances; wrap it in a proc: `-> { [] }`.
+app/services/r_default.rb:18:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: {}` is shared across all instances; wrap it in a proc: `-> { {} }`.
+app/services/r_default.rb:20:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: []` is shared across all instances; wrap it in a proc: `-> { [] }`.
+app/services/r_default.rb:21:38: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: {}` is shared across all instances; wrap it in a proc: `-> { {} }`.
+app/services/r_default.rb:23:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: {}` is shared across all instances; wrap it in a proc: `-> { {} }`.
+app/services/r_default.rb:26:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: [<<~X]` is shared across all instances; wrap it in a proc: `-> { [<<~X] }`.
+app/services/r_default.rb:6:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: {}` is shared across all instances; wrap it in a proc: `-> { {} }`.
+app/services/r_default.rb:7:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: []` is shared across all instances; wrap it in a proc: `-> { [] }`.
+app/services/r_default.rb:9:36: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: [1, 2]` is shared across all instances; wrap it in a proc: `-> { [1, 2] }`.
+app/services/s3.rb:5:26: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: {}` is shared across all instances; wrap it in a proc: `-> { {} }`.
+app/services/s3.rb:6:3: C: [Correctable] Discourse/Services/GroupKeywords: Group one-liner steps together by removing extra empty lines.
+app/services/s3.rb:9:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+db/migrate/1_a.rb:10:7: C: Discourse/NoAddReferenceOrAliasesActiveRecordMigration: AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are high-risk for large tables and have too many background magic operations. Instead, write a disable_ddl_transactions! migration and write custom SQL to add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause to make the migration re-runnable if it fails partway through. 
+db/migrate/1_a.rb:14:24: C: Discourse/NoAddReferenceOrAliasesActiveRecordMigration: AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are high-risk for large tables and have too many background magic operations. Instead, write a disable_ddl_transactions! migration and write custom SQL to add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause to make the migration re-runnable if it fails partway through. 
+db/migrate/1_a.rb:15:24: C: Discourse/NoAddReferenceOrAliasesActiveRecordMigration: AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are high-risk for large tables and have too many background magic operations. Instead, write a disable_ddl_transactions! migration and write custom SQL to add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause to make the migration re-runnable if it fails partway through. 
+db/migrate/1_a.rb:16:5: C: Discourse/NoAddReferenceOrAliasesActiveRecordMigration: AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are high-risk for large tables and have too many background magic operations. Instead, write a disable_ddl_transactions! migration and write custom SQL to add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause to make the migration re-runnable if it fails partway through. 
+db/migrate/1_a.rb:17:5: C: Discourse/NoResetColumnInformationInMigrations: ActiveRecord::ModelSchema.reset_column_information is not thread-safe and we run migrations concurrently on multisite clusters. Using this method also means ActiveRecord methods are being used in migration which is discouraged at Discourse. Instead, you should write SQL in your migrations instead.
+db/migrate/1_a.rb:3:5: C: Discourse/NoAddReferenceOrAliasesActiveRecordMigration: AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are high-risk for large tables and have too many background magic operations. Instead, write a disable_ddl_transactions! migration and write custom SQL to add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause to make the migration re-runnable if it fails partway through. 
+db/migrate/1_a.rb:4:5: C: Discourse/NoAddReferenceOrAliasesActiveRecordMigration: AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are high-risk for large tables and have too many background magic operations. Instead, write a disable_ddl_transactions! migration and write custom SQL to add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause to make the migration re-runnable if it fails partway through. 
+db/migrate/1_a.rb:7:7: C: Discourse/NoAddReferenceOrAliasesActiveRecordMigration: AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are high-risk for large tables and have too many background magic operations. Instead, write a disable_ddl_transactions! migration and write custom SQL to add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause to make the migration re-runnable if it fails partway through. 
+db/migrate/1_a.rb:8:7: C: Discourse/NoAddReferenceOrAliasesActiveRecordMigration: AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are high-risk for large tables and have too many background magic operations. Instead, write a disable_ddl_transactions! migration and write custom SQL to add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause to make the migration re-runnable if it fails partway through. 
+db/migrate/43_r.rb:1:1: C: Discourse/NoResetColumnInformationInMigrations: ActiveRecord::ModelSchema.reset_column_information is not thread-safe and we run migrations concurrently on multisite clusters. Using this method also means ActiveRecord methods are being used in migration which is discouraged at Discourse. Instead, you should write SQL in your migrations instead.
+db/migrate/44_r.rb:1:1: C: Discourse/NoResetColumnInformationInMigrations: ActiveRecord::ModelSchema.reset_column_information is not thread-safe and we run migrations concurrently on multisite clusters. Using this method also means ActiveRecord methods are being used in migration which is discouraged at Discourse. Instead, you should write SQL in your migrations instead.
+db/migrate/46_r.rb:1:1: C: Discourse/NoResetColumnInformationInMigrations: ActiveRecord::ModelSchema.reset_column_information is not thread-safe and we run migrations concurrently on multisite clusters. Using this method also means ActiveRecord methods are being used in migration which is discouraged at Discourse. Instead, you should write SQL in your migrations instead.
+db/migrate/47_r.rb:1:1: C: Discourse/NoResetColumnInformationInMigrations: ActiveRecord::ModelSchema.reset_column_information is not thread-safe and we run migrations concurrently on multisite clusters. Using this method also means ActiveRecord methods are being used in migration which is discouraged at Discourse. Instead, you should write SQL in your migrations instead.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:13:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:16:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:17:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:18:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:19:9: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:6:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:7:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:8:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/chat/messages_controller_spec.rb:9:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:13:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:16:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:17:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:18:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:19:9: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:1:1: C: Discourse/RequestSpecStructure: Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move API documentation specs to `spec/api`, and other specs that do not test one controller to `spec/integration`.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:6:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:7:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:8:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_foo_spec.rb:9:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:13:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:16:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:17:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:18:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:19:9: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:6:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:7:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:8:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/chat/spec/requests/users_controller_spec.rb:9:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+plugins/x/lib/y.rb:12:1: C: Discourse/Plugins/UseRequireRelative: Use `require_relative` instead of `load`.
+plugins/x/lib/y.rb:13:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:14:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:14:4: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:15:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:16:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:17:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:18:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:19:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:1:1: C: Discourse/Plugins/UsePluginInstanceOn: Don’t call `DiscourseEvent.on` outside `plugin.rb`.
+plugins/x/lib/y.rb:20:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:21:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:22:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:23:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:24:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:24:5: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:25:5: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:26:18: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:38:3: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:39:3: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/lib/y.rb:3:1: C: Discourse/Plugins/UsePluginInstanceOn: Don’t call `DiscourseEvent.on` outside `plugin.rb`.
+plugins/x/lib/y.rb:42:3: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/lib/y.rb:43:3: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/lib/y.rb:45:1: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/lib/y.rb:48:1: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/lib/y.rb:49:1: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/lib/y.rb:50:3: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/lib/y.rb:52:9: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/lib/y.rb:62:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+plugins/x/lib/y.rb:63:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`.
+plugins/x/lib/y.rb:65:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`.
+plugins/x/lib/y.rb:66:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`.
+plugins/x/lib/y.rb:67:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+plugins/x/lib/y.rb:68:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+plugins/x/lib/y.rb:70:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+plugins/x/lib/y.rb:7:1: C: Discourse/Plugins/UseRequireRelative: Use `require_relative` instead of `load`.
+plugins/x/lib/y.rb:8:1: C: Discourse/Plugins/UseRequireRelative: Use `require_relative` instead of `load`.
+plugins/x/plugin.rb:12:1: C: Discourse/Plugins/UseRequireRelative: Use `require_relative` instead of `load`.
+plugins/x/plugin.rb:13:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:14:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:14:4: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:15:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:16:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:17:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:18:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:19:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:1:1: C: Discourse/Plugins/UsePluginInstanceOn: Use `on` instead of `DiscourseEvent.on` as the latter will listen to events even if the plugin is disabled.
+plugins/x/plugin.rb:20:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:21:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:22:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:23:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:24:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:24:5: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:25:5: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:26:18: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:38:3: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:39:3: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/plugin.rb:3:1: C: Discourse/Plugins/UsePluginInstanceOn: Use `on` instead of `DiscourseEvent.on` as the latter will listen to events even if the plugin is disabled.
+plugins/x/plugin.rb:42:3: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+plugins/x/plugin.rb:43:3: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/plugin.rb:45:1: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/plugin.rb:48:1: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/plugin.rb:49:1: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/plugin.rb:50:3: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/plugin.rb:52:9: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+plugins/x/plugin.rb:53:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t reopen existing classes. Instead, create a mixin and use `prepend`.
+plugins/x/plugin.rb:56:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t reopen serializers. Instead, use `add_to_serializer`.
+plugins/x/plugin.rb:61:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t reopen existing classes. Instead, create a mixin and use `prepend`.
+plugins/x/plugin.rb:62:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+plugins/x/plugin.rb:63:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`.
+plugins/x/plugin.rb:65:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`.
+plugins/x/plugin.rb:66:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`.
+plugins/x/plugin.rb:67:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+plugins/x/plugin.rb:68:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+plugins/x/plugin.rb:70:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+plugins/x/plugin.rb:7:1: C: Discourse/Plugins/UseRequireRelative: Use `require_relative` instead of `load`.
+plugins/x/plugin.rb:8:1: C: Discourse/Plugins/UseRequireRelative: Use `require_relative` instead of `load`.
+spec/a_sends_spec.rb:10:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+spec/a_sends_spec.rb:11:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+spec/a_sends_spec.rb:20:3: C: Discourse/NoTimeNewWithoutArgs: Use `Time.zone.now` instead of `Time.new` without arguments.
+spec/a_sends_spec.rb:22:1: C: Discourse/NoTimeNewWithoutArgs: Use `Time.zone.now` instead of `Time.new` without arguments.
+spec/a_sends_spec.rb:24:1: C: Discourse/NoTimeNewWithoutArgs: Use `Time.zone.now` instead of `Time.new` without arguments.
+spec/a_sends_spec.rb:27:1: C: Discourse/NoTimeNewWithoutArgs: Use `Time.zone.now` instead of `Time.new` without arguments.
+spec/a_sends_spec.rb:28:1: C: Discourse/NoNokogiriHtmlFragment: Nokogiri::HTML.fragment is deprecated and should not be used.
+spec/a_sends_spec.rb:29:1: C: Discourse/NoNokogiriHtmlFragment: Nokogiri::HTML.fragment is deprecated and should not be used.
+spec/a_sends_spec.rb:32:1: C: Discourse/NoNokogiriHtmlFragment: Nokogiri::HTML.fragment is deprecated and should not be used.
+spec/a_sends_spec.rb:33:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+spec/a_sends_spec.rb:34:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+spec/a_sends_spec.rb:35:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+spec/a_sends_spec.rb:36:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+spec/a_sends_spec.rb:38:1: C: Discourse/NoURIEscapeEncode: URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used.
+spec/a_sends_spec.rb:39:1: C: Discourse/NoUnsandboxedPdfReader: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+spec/a_sends_spec.rb:3:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+spec/a_sends_spec.rb:40:1: C: Discourse/NoUnsandboxedPdfReader: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+spec/a_sends_spec.rb:49:1: C: Discourse/NoDirectMultisiteManipulation: Use `type: :multisite` example setting instead of modifying `Rails.configuration.multisite`.
+spec/a_sends_spec.rb:4:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+spec/a_sends_spec.rb:50:1: C: Discourse/NoDirectMultisiteManipulation: Use `type: :multisite` example setting instead of modifying `Rails.configuration.multisite`.
+spec/a_sends_spec.rb:55:1: C: Discourse/NoJsonParseResponse: Use `response.parsed_body` instead of `JSON.parse(response.body)` in specs.
+spec/a_sends_spec.rb:56:1: C: Discourse/NoJsonParseResponse: Use `response.parsed_body` instead of `JSON.parse(response.body)` in specs.
+spec/a_sends_spec.rb:59:1: C: Discourse/NoJsonParseResponse: Use `response.parsed_body` instead of `JSON.parse(response.body)` in specs.
+spec/a_sends_spec.rb:5:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+spec/a_sends_spec.rb:60:1: C: Discourse/NoJsonParseResponse: Use `response.parsed_body` instead of `JSON.parse(response.body)` in specs.
+spec/g_time_spec.rb:12:1: C: Discourse/TimeEqMatcher: Use eq_time when testing timestamps
+spec/g_time_spec.rb:19:1: C: Discourse/TimeEqMatcher: Use eq_time when testing timestamps
+spec/g_time_spec.rb:1:1: C: Discourse/TimeEqMatcher: Use eq_time when testing timestamps
+spec/g_time_spec.rb:2:1: C: Discourse/TimeEqMatcher: Use eq_time when testing timestamps
+spec/g_time_spec.rb:3:1: C: Discourse/TimeEqMatcher: Use eq_time when testing timestamps
+spec/g_time_spec.rb:6:1: C: Discourse/TimeEqMatcher: Use eq_time when testing timestamps
+spec/h_multi_spec.rb:15:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/h_multi_spec.rb:18:1: C: Discourse/NoMixingMultisiteAndStandardSpecs: Do not mix multisite and standard specs. Consider moving multisite describes to a separate file.
+spec/h_multi_spec.rb:22:1: C: Discourse/NoMixingMultisiteAndStandardSpecs: Do not mix multisite and standard specs. Consider moving multisite describes to a separate file.
+spec/h_multi_spec.rb:23:1: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/h_multi_spec.rb:2:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/h_multi_spec.rb:4:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/h_multi_spec.rb:5:5: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/h_multi_spec.rb:7:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/j_multi_spec.rb:3:1: C: Discourse/NoMixingMultisiteAndStandardSpecs: Do not mix multisite and standard specs. Consider moving multisite describes to a separate file.
+spec/l_multi_spec.rb:1:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/m_multi_spec.rb:2:3: C: Discourse/OnlyTopLevelMultisiteSpecs: Use `type: :multisite` only on a top-level `describe`
+spec/o_fab_spec.rb:13:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:user)`
+spec/o_fab_spec.rb:14:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab! :user`
+spec/o_fab_spec.rb:17:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:"user")`
+spec/o_fab_spec.rb:18:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:user, :other)`
+spec/o_fab_spec.rb:1:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:user)`
+spec/o_fab_spec.rb:23:3: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:a, :b)`
+spec/o_fab_spec.rb:25:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:été, :b)`
+spec/o_fab_spec.rb:26:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:a?, :b!)`
+spec/o_fab_spec.rb:2:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:user)`
+spec/o_fab_spec.rb:5:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:other, :user)`
+spec/o_fab_spec.rb:9:1: C: [Correctable] Discourse/FabricatorShorthand: Use the fabricator shorthand: `fab!(:user)`
+spec/requests/admin/user_actions_controller_spec.rb:13:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/admin/user_actions_controller_spec.rb:16:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/admin/user_actions_controller_spec.rb:17:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/admin/user_actions_controller_spec.rb:18:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/admin/user_actions_controller_spec.rb:19:9: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/admin/user_actions_controller_spec.rb:6:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/admin/user_actions_controller_spec.rb:7:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/admin/user_actions_controller_spec.rb:8:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/admin/user_actions_controller_spec.rb:9:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:13:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:16:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:17:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:18:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:19:9: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:1:1: C: Discourse/RequestSpecStructure: Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move API documentation specs to `spec/api`, and other specs that do not test one controller to `spec/integration`.
+spec/requests/nope_controller_spec.rb:6:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:7:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:8:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/nope_controller_spec.rb:9:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:13:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:16:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:17:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:18:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:19:9: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:6:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:7:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:8:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_multisite_spec.rb:9:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:13:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:16:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:17:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:18:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:19:9: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:21:1: C: Discourse/RequestSpecStructure: Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move API documentation specs to `spec/api`, and other specs that do not test one controller to `spec/integration`.
+spec/requests/users_controller_spec.rb:22:2: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:25:1: C: Discourse/RequestSpecStructure: Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move API documentation specs to `spec/api`, and other specs that do not test one controller to `spec/integration`.
+spec/requests/users_controller_spec.rb:27:1: C: Discourse/RequestSpecStructure: Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move API documentation specs to `spec/api`, and other specs that do not test one controller to `spec/integration`.
+spec/requests/users_controller_spec.rb:6:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:7:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:8:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_controller_spec.rb:9:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:13:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:16:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:17:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:18:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:19:9: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:1:1: C: Discourse/RequestSpecStructure: Match the file path and outermost group to one controller, such as `Admin::UsersController` in `spec/requests/admin/users_controller_spec.rb`. Move API documentation specs to `spec/api`, and other specs that do not test one controller to `spec/integration`.
+spec/requests/users_spec.rb:6:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:7:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:8:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/requests/users_spec.rb:9:3: C: Discourse/RequestSpecStructure: Name this group after one controller action, such as `describe "#show"`. Put scenarios inside the group for their action.
+spec/system/n_meta_spec.rb:11:17: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:13:27: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:15:26: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:19:10: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:1:21: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:25:12: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:29:15: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:30:10: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:31:15: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:33:23: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:38:21: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:39:15: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:3:15: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:43:3: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:45:16: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:48:3: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:5:15: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:7:25: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/system/n_meta_spec.rb:9:29: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/t_iter_spec.rb:11:18: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:12:10: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:13:14: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:14:20: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:15:25: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:16:3: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:17:10: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:18:28: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:19:15: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:20:22: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:22:26: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:25:29: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:2:18: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:34:37: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:38:18: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:39:12: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:40:10: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:43:20: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:44:20: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:44:30: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:44:43: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:45:24: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:46:22: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:47:14: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:48:15: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:4:5: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.
+spec/t_iter_spec.rb:9:13: C: Discourse/NoIterationOverRSpecDefinitions: Do not generate RSpec examples or groups with iterators.

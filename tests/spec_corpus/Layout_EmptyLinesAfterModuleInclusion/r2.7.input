@@ -376,3 +376,39 @@ ensure
   do_something
 end
 
+==> 060.rb 82 <==
+class Foo
+  include Module.new(<<~EOS)
+    str
+  EOS
+  def do_something
+  end
+end
+
+==> 061.rb 95 <==
+class Foo
+  include Module.new(<<~EOS); include Bar
+    str
+  EOS
+  def do_something
+  end
+end
+
+==> 062.rb 84 <==
+class Foo
+  include Bar; do_something(<<~EOS)
+    str
+  EOS
+  do_something_else
+end
+
+==> 063.rb 83 <==
+class Foo
+  include Module.new(<<~EOS)
+    str
+  EOS
+
+  def do_something
+  end
+end
+

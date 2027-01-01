@@ -112,25 +112,28 @@ foo(['bar', 'baz']) { qux }
 ==> 026.rb 25 <==
 %w(one\ two three\ four)
 
-==> 027.rb 33 <==
+==> 027.rb 16 <==
+%W(foo\xff bar)
+
+==> 028.rb 33 <==
 %w(% %i %I %q %Q %r %s %w %W %x)
 
-==> 028.rb 20 <==
+==> 029.rb 20 <==
 A = ["one", "two",]
 
-==> 029.rb 39 <==
+==> 030.rb 39 <==
 [
   ['one', 'One'],
   ['two', 'Two']
 ]
 
-==> 030.rb 69 <==
+==> 031.rb 69 <==
 [
   ['one', 'One'],
   ['two', 'Two'],
   ['forty two', 'Forty Two']
 ]
 
-==> 031.rb 23 <==
+==> 032.rb 23 <==
 [['one', 'One'], 2, 3]
 

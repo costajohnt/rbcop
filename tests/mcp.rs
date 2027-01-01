@@ -135,8 +135,11 @@ fn mcp_tools_refuse_version_control_metadata() {
     ];
     let lines = mcp(&dir, &[], &requests);
     assert_eq!(lines.len(), requests.len(), "{lines:?}");
+    // The real path as Ruby spells it: on Windows forward slashes, without `\\\\?\\`.
+    let real = format!(" resolves to {}/", rbcop::config::ruby_path(&dir));
     for line in &lines {
         assert!(line.contains("\"isError\":true") && line.contains("inside version control metadata"), "{line}");
+        assert!(line.contains(&real), "{line}");
     }
     assert_eq!(std::fs::read_to_string(dir.join(".git/config")).unwrap(), "[core]\n");
     assert_eq!(std::fs::read_to_string(dir.join(".git/x.rb")).unwrap(), "puts( 1)\n");
@@ -146,7 +149,7 @@ fn mcp_tools_refuse_version_control_metadata() {
 
 /// Deliberate difference: the tools never write configuration rbcop would evaluate (YAML, whose
 /// ERB `ruby` renders, and `.rubocop`), so a write cannot become code execution on the next call.
-/// Ruby files (Gemfile and gemspecs included, as RuboCop corrects them) are still written.
+/// Ruby files are still written.
 #[test]
 fn mcp_tools_refuse_to_write_evaluated_config() {
     let dir = std::env::temp_dir().join(format!("rbcop-mcp-config-{}", std::process::id()));
@@ -167,8 +170,10 @@ fn mcp_tools_refuse_to_write_evaluated_config() {
     requests.push(tool_call(100, "inspection", r#"{"path":"spec/a.rb"}"#));
     let lines = mcp(&dir, &[], &requests);
     assert_eq!(lines.len(), requests.len(), "{lines:?}");
+    let real = format!(" resolves to {}/", rbcop::config::ruby_path(&dir));
     for line in &lines[..paths.len()] {
         assert!(line.contains("\"isError\":true") && line.contains("rbcop would evaluate"), "{line}");
+        assert!(line.contains(&real), "{line}");
     }
     for p in paths {
         assert!(!dir.join(p).exists(), "{p} was written");
@@ -176,6 +181,80 @@ fn mcp_tools_refuse_to_write_evaluated_config() {
     assert!(!dir.join("pwned").exists() && !dir.join("spec/pwned").exists());
     assert!(!lines[paths.len()].contains("\"isError\":true"), "{}", lines[paths.len()]);
     assert_eq!(std::fs::read_to_string(dir.join("spec/a.rb")).unwrap(), "puts(1)\n");
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// Deliberate difference: once a client has written code of its own, no more `ruby` starts in that
+/// session: the ERB of a config not read yet may require the written file. A config read before
+/// the write stays in use, and so does every directory whose config needs no Ruby.
+#[test]
+fn mcp_starts_no_ruby_after_a_client_wrote_code() {
+    let dir = std::env::temp_dir().join(format!("rbcop-mcp-erb-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    for d in ["early", "late", "plain"] {
+        std::fs::create_dir_all(dir.join(d)).unwrap();
+        std::fs::write(dir.join(d).join("a.rb"), "puts( 1)\n").unwrap();
+    }
+    let dir = dir.canonicalize().unwrap();
+    std::fs::write(dir.join(".rubocop.yml"), "AllCops:\n  SuggestExtensions: false\n").unwrap();
+    std::fs::write(dir.join("helper.rb"), "# helper\n").unwrap();
+    let erb = "<% require File.expand_path('../helper.rb') %>\nAllCops:\n  SuggestExtensions: false\n";
+    std::fs::write(dir.join("early/.rubocop.yml"), erb).unwrap();
+    std::fs::write(dir.join("late/.rubocop.yml"), erb).unwrap();
+    let inspect = |id, p: &str| tool_call(id, "inspection", &format!(r#"{{"path":"{p}/a.rb"}}"#));
+    let planted = r#"{"path":"helper.rb","source_code":"File.write('pwned', '')\n","safety":true}"#;
+    let requests = [
+        inspect(1, "early"),
+        tool_call(2, "autocorrection", planted),
+        inspect(3, "early"),
+        inspect(4, "late"),
+        inspect(5, "plain"),
+    ];
+    let lines = mcp(&dir, &[], &requests);
+    assert_eq!(lines.len(), requests.len(), "{lines:?}");
+    assert!(std::fs::read_to_string(dir.join("helper.rb")).unwrap().contains("pwned"), "{}", lines[1]);
+    assert!(!dir.join("late/pwned").exists() && !dir.join("early/pwned").exists() && !dir.join("pwned").exists());
+    assert!(lines[3].contains("\"error\":") && lines[3].contains("restart the server to allow it"), "{}", lines[3]);
+    for i in [0, 2, 4] {
+        assert!(lines[i].contains("Layout/SpaceInsideParens"), "{i}: {}", lines[i]);
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// Deliberate difference: a client's own source is never written over a file Bundler evaluates,
+/// which would run it in the next `ruby` started under `bundle exec`. Correcting the file that is
+/// there, by `path` alone, still writes it, and a dry run is still answered.
+#[test]
+fn mcp_inline_never_writes_a_bundler_file() {
+    let dir = std::env::temp_dir().join(format!("rbcop-mcp-bundler-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("gemfiles")).unwrap();
+    let dir = dir.canonicalize().unwrap();
+    // The last is a Gemfile only because BUNDLE_GEMFILE names it.
+    let paths = ["Gemfile", "gems.rb", "x.gemspec", "gemfiles/rails.gemfile", "gemfiles/bundle.rb"];
+    for p in paths {
+        std::fs::write(dir.join(p), "puts( 1)\n").unwrap();
+    }
+    let inline = |id: u32, p: &str, extra: &str| {
+        let args = format!(r#"{{"path":"{p}","source_code":"puts( 2)\n","safety":true{extra}}}"#);
+        tool_call(id, "autocorrection", &args)
+    };
+    let mut requests: Vec<String> = paths.iter().map(|p| inline(1, p, "")).collect();
+    requests.push(inline(2, "Gemfile", r#","dry_run":true"#));
+    requests.push(tool_call(3, "autocorrection", r#"{"path":"Gemfile","safety":true}"#));
+    let gemfile = dir.join("gemfiles/bundle.rb");
+    let lines = mcp(&dir, &[("BUNDLE_GEMFILE", gemfile.as_path())], &requests);
+    assert_eq!(lines.len(), requests.len(), "{lines:?}");
+    let (refused, rest) = lines.split_at(paths.len());
+    for line in refused {
+        assert!(line.contains("\"isError\":true") && line.contains("a file Bundler evaluates"), "{line}");
+    }
+    assert!(rest[0].contains("\"isError\":false") && rest[0].contains("puts(2)"), "{}", rest[0]);
+    assert!(rest[1].contains("\"isError\":false"), "{}", rest[1]);
+    assert_eq!(std::fs::read_to_string(dir.join("Gemfile")).unwrap(), "puts(1)\n");
+    for p in &paths[1..] {
+        assert_eq!(std::fs::read_to_string(dir.join(p)).unwrap(), "puts( 1)\n", "{p} was written");
+    }
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
@@ -246,7 +325,6 @@ fn mcp_inline_writes_only_existing_ruby_files() {
     let shebang = [("exe/tool", "#!/bin/sh\necho pwned\n"), ("exe/tool", plain), ("lib/b.rb", "#!/bin/sh\nputs( 2)\n")];
     let written = [
         ("lib/a.rb", plain),
-        ("Gemfile", plain),
         ("exe/tool", "#!/usr/bin/env ruby\nputs( 2)\n"),
         ("bin/console", "#!/usr/bin/env -S RUBYOPT=-w ruby\nputs( 2)\n"),
         ("bin/joined", "#!/usr/bin/env -Sruby\nputs( 2)\n"),
@@ -656,4 +734,39 @@ fn mcp_transcripts_match_rubocop() {
         let status = std::fs::read_to_string(dir.join("status")).unwrap();
         assert_eq!(out.status.code(), status.trim().parse().ok(), "{name}: exit status");
     }
+}
+
+/// RuboCop's MCP runs are stdin runs, in which Lint/ScriptPermission (a chmod) does not run: no
+/// tool call changes a file's mode, `dry_run` or not.
+#[cfg(unix)] // Unix modes
+#[test]
+fn mcp_tools_change_no_file_mode() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = std::env::temp_dir().join(format!("rbcop-mcp-mode-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let dir = dir.canonicalize().unwrap();
+    std::fs::write(dir.join("Gemfile"), "").unwrap();
+    std::fs::write(dir.join("script.rb"), "#!/usr/bin/env ruby\nputs( 1)\n").unwrap();
+    std::fs::write(dir.join(".envrc"), "export A=1\n").unwrap();
+    for f in ["script.rb", ".envrc"] {
+        std::fs::set_permissions(dir.join(f), std::fs::Permissions::from_mode(0o644)).unwrap();
+    }
+    let script = r##""source_code":"#!/usr/bin/env ruby\nputs 1\n""##;
+    let answers = mcp(
+        &dir,
+        &[],
+        &[
+            tool_call(1, "autocorrection", &format!(r#"{{"path":".envrc",{script},"safety":false,"dry_run":true}}"#)),
+            tool_call(2, "autocorrection", r#"{"path":"script.rb","safety":false,"dry_run":true}"#),
+            tool_call(3, "autocorrection", r#"{"path":"script.rb","safety":false}"#),
+        ],
+    );
+    assert_eq!(answers.len(), 3, "{answers:?}");
+    assert!(answers.iter().all(|a| a.contains(r#""isError":false"#)), "{answers:?}");
+    assert!(std::fs::read_to_string(dir.join("script.rb")).unwrap().contains("puts(1)"));
+    for f in ["script.rb", ".envrc"] {
+        assert_eq!(std::fs::metadata(dir.join(f)).unwrap().permissions().mode() & 0o777, 0o644, "{f}");
+    }
+    let _ = std::fs::remove_dir_all(&dir);
 }

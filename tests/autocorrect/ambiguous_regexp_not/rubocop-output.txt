@@ -1,0 +1,15 @@
+a.rb:4:6: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:4:10: W: [Corrected] Lint/AmbiguousRegexpLiteral: Ambiguous regexp literal. Parenthesize the method arguments if it's surely a regexp literal, or add a whitespace to the right of the `/` if it should be a division.
+a.rb:12:3: C: [Corrected] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+a.rb:12:19: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:12:23: W: [Corrected] Lint/AmbiguousRegexpLiteral: Ambiguous regexp literal. Parenthesize the method arguments if it's surely a regexp literal, or add a whitespace to the right of the `/` if it should be a division.
+a.rb:12:23: C: [Corrected] Style/ParenthesesAroundCondition: Don't use parentheses around the condition of an `unless`.
+a.rb:18:8: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:18:12: W: [Corrected] Lint/UselessAssignment: Useless assignment to variable - `name`.
+a.rb:19:8: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:19:12: W: [Corrected] Lint/AmbiguousRegexpLiteral: Ambiguous regexp literal. Parenthesize the method arguments if it's surely a regexp literal, or add a whitespace to the right of the `/` if it should be a division.
+a.rb:20:18: C: [Corrected] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+a.rb:20:28: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:20:32: W: [Corrected] Lint/AmbiguousRegexpLiteral: Ambiguous regexp literal. Parenthesize the method arguments if it's surely a regexp literal, or add a whitespace to the right of the `/` if it should be a division.
+a.rb:20:32: C: [Corrected] Style/ParenthesesAroundCondition: Don't use parentheses around the condition of an `unless`.
+a.rb:25:8: W: [Corrected] Lint/AmbiguousRegexpLiteral: Ambiguous regexp literal. Parenthesize the method arguments if it's surely a regexp literal, or add a whitespace to the right of the `/` if it should be a division.

@@ -1,0 +1,21 @@
+==> .rubocop.yml 288 <==
+---
+AllCops:
+  TargetRubyVersion: 2.7
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+Layout/SpaceAroundOperators:
+  AllowForAlignment: false
+Layout/HashAlignment:
+  EnforcedHashRocketStyle: key
+Layout/ExtraSpacing:
+  Enabled: false
+  ForceEqualSignAlignment: false
+
+==> 000.rb 25 <==
+{
+  1 =>  2,
+  11 => 3
+}
+

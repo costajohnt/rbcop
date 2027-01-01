@@ -49,7 +49,15 @@ impl Cop for NilComparison {
         let recv_is_operator = operator_expression(&recv);
         let recv_text = node_text(&recv);
 
+        // heredoc_after_receiver?: the correction would remove the heredoc's body.
+        let src = cx.src;
+        let removes_heredoc = src.line_of(recv_end) != src.line_of(end)
+            && src.tokens().iter().any(|t| t.kind == sys::PM_TOKEN_HEREDOC_END && recv_end <= t.start && t.end <= end);
+
         cx.add_fix(sel.start_offset(), sel.end_offset(), msg, |c| {
+            if removes_heredoc {
+                return;
+            }
             if comparison {
                 c.replace(recv_end, sel.end_offset(), " == nil");
                 if wrap {

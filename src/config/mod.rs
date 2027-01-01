@@ -1,6 +1,7 @@
 //! `.rubocop.yml` loading and resolution. Section numbers refer to docs/rubocop-config-semantics.md.
 
 pub mod glob;
+pub mod object_rules;
 pub mod target_ruby;
 pub mod validator;
 pub mod value;
@@ -10,20 +11,20 @@ use regex::Regex;
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
-use value::{Map, Value, parse_yaml, parse_yaml_bytes, parse_yaml_file, ruby_regex};
+use value::{Map, Value, parse_config, parse_yaml, parse_yaml_bytes, parse_yaml_file, ruby_regex};
 
 /// RuboCop's own default.yml, vendored from the release rbcop targets (MIT, see config/LICENSE).
 pub const DEFAULT_YML: &str = include_str!("../../config/default.yml");
 /// Where `-d` says built-in config files come from (RuboCop names the gem's file on disk).
 const BUILT_IN: &str = "<rbcop built-in>";
 const BUILT_IN_DEFAULT: &str = "<rbcop built-in>/rubocop/config/default.yml";
-pub const RUBOCOP_VERSION: &str = "1.92.2";
+pub const RUBOCOP_VERSION: &str = "1.93.0";
 /// The gem versions `-V` reports beside RUBOCOP_VERSION: the oracle host's gem set, which recorded
 /// every fixture. scripts/rubocop.sh checks the live RuboCop against them, and a test checks that
 /// .github/workflows/ci.yml installs them (and .ruby-version names RUBY_VERSION).
 pub const PARSER_VERSION: &str = "3.3.12.0";
 pub const PRISM_VERSION: &str = "1.9.0";
-pub const RUBOCOP_AST_VERSION: &str = "1.50.0";
+pub const RUBOCOP_AST_VERSION: &str = "1.54.0";
 pub const RUBY_VERSION: &str = "4.0.6";
 const DOTFILE: &str = ".rubocop.yml";
 
@@ -142,6 +143,8 @@ pub struct CopConfig {
     exclude: Patterns,
     /// Department params merged under the cop's (Config#for_badge).
     pub params: Map,
+    /// The merged config has an entry for the cop (Config#key?).
+    has_entry: bool,
 }
 
 /// Gives the cops of one config with equal Include (or Exclude) lists one shared list, so that
@@ -217,6 +220,9 @@ impl CopConfig {
     /// `cop_config[key]` as an Integer or a Float (Map::num).
     pub fn num(&self, key: &str) -> Option<value::Num> {
         self.params.num(key)
+    }
+    pub fn limit(&self, key: &str) -> Option<value::Num> {
+        self.params.limit(key)
     }
     /// `Integer(cop_config.fetch(key, default))` (Map::integer_fetch).
     pub fn integer_fetch(&self, key: &str, default: i64) -> i64 {
@@ -397,6 +403,14 @@ impl Resolved {
         }
     }
 
+    /// Config#missing_default_config_for?: the default configuration has an entry for the cop that
+    /// this config has not, so the cop comes from a plugin this config does not load: it is not
+    /// mobilized for the config's files.
+    pub fn missing_default_config_for(&self, cop: &str) -> bool {
+        !self.cops.get(cop).is_some_and(|&i| self.cop_list[i].1.has_entry)
+            && crate::helpers::cop_registry::in_plugin_default(cop)
+    }
+
     /// Fixes this config's team at the plugins loaded now (its first file is about to be inspected).
     pub fn mobilize_team(&self) {
         self.team_plugins
@@ -506,6 +520,18 @@ impl Resolved {
         locked.is_some_and(|v| Some(v) >= gem_version(min))
     }
 
+    /// Whether `AllCops: TargetRailsVersion`, else the locked `railties`, is a version `>= min`; true
+    /// with neither (RSpecRails/Timecop's rails_version).
+    pub fn rails_at_least_or_unknown(&self, min: &str) -> bool {
+        let version = match self.all_cops().get("TargetRailsVersion") {
+            None | Some(Value::Null | Value::Bool(false)) => {
+                self.gem_versions_in_target().and_then(|v| v.get("railties")).cloned()
+            }
+            Some(v) => v.as_string(),
+        };
+        version.is_none_or(|v| gem_version_at_least(&v, min))
+    }
+
     /// TargetRailsVersion.resolve: `AllCops: TargetRailsVersion`, else the locked `railties`
     /// major.minor, else 5.0.
     pub fn target_rails_version(&self) -> f64 {
@@ -566,7 +592,7 @@ impl Resolved {
     }
 
     /// The config of `name`, the `i`th of the cop names this config was built from (as
-    /// `crate::cops::ALL` is in rbcop's run): no hashing for the runner's per-file scan of every
+    /// `crate::plugin::cops` is in rbcop's run): no hashing for the runner's per-file scan of every
     /// cop (#388).
     pub fn cop_at(&self, i: usize, name: &str) -> &CopConfig {
         match self.cop_list.get(i) {
@@ -730,7 +756,8 @@ impl Resolved {
 
     /// Config#enable_cop? + Registry#enabled?, then Config#for_badge (§4).
     fn build_cop(&self, name: &str, opts: &Options) -> CopConfig {
-        let mut cop = self.hash.map(name).cloned().unwrap_or_default();
+        let entry = self.hash.map(name);
+        let mut cop = entry.cloned().unwrap_or_default();
         let department = name.rsplit_once('/').map(|(d, _)| d);
         let dept_map = department.and_then(|d| self.hash.map(d)).cloned().unwrap_or_default();
         let mut effective = self.enable_cop(name);
@@ -766,6 +793,7 @@ impl Resolved {
             include: patterns(&params, "Include").map(Into::into),
             exclude: patterns(&params, "Exclude").map(Into::into),
             params,
+            has_entry: entry.is_some(),
         }
     }
 
@@ -905,6 +933,8 @@ pub struct Store {
     plugin_entries: Vec<String>,
     /// ConfigLoader.loaded_features: every `require:` entry.
     required: Vec<String>,
+    /// The plugins whose cops another plugin's rules loaded (object_rules): features too.
+    upstream_features: Vec<String>,
     /// A `require:` rbcop cannot load (see validator::Validator::custom_cops).
     custom_cops: bool,
     /// Loaded plugins rbcop does not implement that define no cops (rubocop-erb, rubocop-md):
@@ -917,6 +947,10 @@ pub struct Store {
     /// class was found. Where cop classes were found, they are the registry.
     open_custom: bool,
     open_constants: std::collections::HashSet<String>,
+    /// Cops only a newer RuboCop or plugin release has (see admit_newer_cops).
+    newer_cops: std::collections::HashSet<String>,
+    /// The gems a warning of admit_newer_cops named.
+    newer_gems: Vec<&'static str>,
     dir_to_file: HashMap<PathBuf, Option<PathBuf>>,
     /// inherit_from files being loaded (outermost first), to detect cycles.
     loading: Vec<PathBuf>,
@@ -990,12 +1024,15 @@ impl Store {
             failed_entry: None,
             loaded_plugins: Vec::new(),
             plugin_entries: Vec::new(),
+            upstream_features: Vec::new(),
             required: Vec::new(),
             custom_cops: false,
             copless_plugins: Vec::new(),
             plugin_constants: Default::default(),
             open_custom: false,
             open_constants: Default::default(),
+            newer_cops: Default::default(),
+            newer_gems: Vec::new(),
             dir_to_file: HashMap::new(),
             loading: Vec::new(),
             remote: HashMap::new(),
@@ -1016,6 +1053,7 @@ impl Store {
         } else if let Some(path) = store.opts.config_file.clone() {
             let path = expand_path(&path, &store.cwd);
             let user = store.load_file(&path, true)?;
+            validator::check_target_ruby(&user, &path, &store.cwd)?;
             let merged = store.merge_with_default(user);
             let mut r = Resolved::new(merged, Some(&path), &store.opts, &store.cop_names);
             r.unregistered = store.unregistered(&r.hash);
@@ -1100,6 +1138,14 @@ impl Store {
         &self.loaded_plugins
     }
 
+    /// The loaded plugins and features (ConfigLoader.loaded_features), which also names a plugin
+    /// whose cops another plugin loaded (object_rules).
+    pub fn loaded_extensions(&self) -> Vec<String> {
+        let mut names = self.loaded_plugins.clone();
+        names.extend(self.required.iter().filter(|r| !self.loaded_plugins.contains(r)).cloned());
+        names
+    }
+
     /// RuboCop::Version.extension_versions: `  - <gem> <version>` for each loaded plugin, in load
     /// order, then for each other `require:`d `rubocop-*` feature, sorted. A native plugin is at its
     /// pinned version; another gem at its installed one, and left out when it is not installed.
@@ -1130,7 +1176,7 @@ impl Store {
             return None;
         }
         // ponytail: not reached under --no-ruby, where no gem plugin loads (Store::feature).
-        if crate::no_ruby::on() {
+        if crate::no_ruby::refuse(gem).is_err() {
             return None;
         }
         let out = std::process::Command::new("ruby")
@@ -1327,7 +1373,14 @@ impl Store {
             },
             false => text,
         };
-        let parsed = parse_yaml_bytes(&text, &ruby_path(path))?;
+        let parsed = parse_config(&text, &ruby_path(path));
+        // ConfigLoader.check_duplication, before the text is loaded
+        let shown = validator::smart_path(path, &self.cwd);
+        let concealed = value::take_duplicates()
+            .into_iter()
+            .map(|(key, first, second)| (true, format!("{shown}:{first}: `{key}` is concealed by line {second}")));
+        self.emit(&concealed.collect::<Vec<_>>());
+        let (parsed, odd_key) = parsed?;
         // ConfigLoader.load_yaml_configuration
         self.debug(&format!("configuration from {}\n", ruby_path(path)));
         let mut hash = match parsed {
@@ -1363,6 +1416,13 @@ impl Store {
             self.lookups.extend(gems.keys().map(|g| (Lookup::GemDir, g.to_string())));
         }
         // Plugins (and plugin-capable `require:` gems) only matter here for their default configs.
+        // A plugin's `rules` gets a context made of this file as loaded so far (`Config.create(hash,
+        // path)`: its own AllCops, before any inheritance), and the plugin the Hash of its entry.
+        let mut context = PluginContext {
+            all_cops: hash.map("AllCops").cloned().unwrap_or_default(),
+            base_dir: base_dir_for(Some(path)),
+            options: Vec::new(),
+        };
         let mut plugins: Vec<(String, Load)> = Vec::new();
         let mut migrate = Vec::new();
         let mut require_from = 0;
@@ -1428,6 +1488,9 @@ impl Store {
                                 continue;
                             }
                             let named = config.and_then(|c| c.get("plugin_class_name")).and_then(Value::as_string);
+                            if let Some(c) = config.filter(|_| key == "plugins") {
+                                context.options.push((name.clone(), c.clone()));
+                            }
                             // BUILTIN_INTERNAL_PLUGINS is looked up for a String entry only: a Hash
                             // one requires its `require_path` (default: the name)
                             if name == INTERNAL_AFFAIRS {
@@ -1468,7 +1531,7 @@ impl Store {
         // before it.
         let names: Vec<String> = plugins.iter().map(|(n, _)| n.clone()).collect();
         self.required.extend(names[require_from..].iter().cloned());
-        let failed = match self.integrate_plugins(plugins, require_from, &mut local) {
+        let failed = match self.integrate_plugins(plugins, require_from, &mut local, &context) {
             Err(e) => {
                 let at = self.failed_entry.take().and_then(|f| names.iter().position(|n| *n == f));
                 match (at, missing) {
@@ -1513,15 +1576,17 @@ impl Store {
         }
         self.resolve_inheritance(path, &mut hash)?;
         hash.remove("inherit_from");
-        self.add_missing_namespaces(path, &mut hash)?;
+        self.add_missing_namespaces(path, &mut hash, odd_key)?;
         if check {
             // ConfigValidator#validate reads ConfigLoader.default_configuration.
             self.default_configuration();
+            self.admit_newer_cops(&hash);
             let mut out = Vec::new();
             let checked = validator::Validator {
                 default: &self.default,
                 pwd: &self.cwd,
                 loaded_plugins: &self.loaded_plugins,
+                loaded_features: &self.upstream_features,
                 ignore_unrecognized_cops: self.opts.ignore_unrecognized_cops,
                 custom_cops: self.custom_cops,
                 plugin_constants: &self.plugin_constants,
@@ -1534,17 +1599,9 @@ impl Store {
             // NoMethodError (and a backtrace rbcop does not print) on anything but an Array.
             for (_, section) in &hash.0 {
                 let Some(exclude) = section.as_map().and_then(|m| m.get("Exclude")) else { continue };
-                let receiver = match exclude {
-                    Value::Seq(_) | Value::Null => continue,
-                    Value::Bool(b) => b.to_string(),
-                    Value::Str(_) => "an instance of String".into(),
-                    Value::Sym(_) => "an instance of Symbol".into(),
-                    Value::Int(_) => "an instance of Integer".into(),
-                    Value::Float(_) => "an instance of Float".into(),
-                    Value::Regex(_) => "an instance of Regexp".into(),
-                    Value::Map(_) => "an instance of Hash".into(),
-                };
-                return Err(format!("undefined method 'map!' for {receiver}"));
+                if !matches!(exclude, Value::Seq(_) | Value::Null) {
+                    return Err(format!("undefined method 'map!' for {}", exclude.receiver()));
+                }
             }
         }
         make_excludes_absolute(&mut hash, &base_dir_for(Some(path)));
@@ -1552,6 +1609,81 @@ impl Store {
         let printed = replayable(&debug_out()[printed_from..]);
         self.files.insert(path.to_path_buf(), (hash.clone(), out, printed));
         Ok(hash)
+    }
+
+    /// RuboCop and the loaded native plugins whose version in the lockfile text `lock` is not the one
+    /// rbcop implements, as (gem, locked version, rbcop's); without those a warning already named.
+    pub fn version_differences(&self, lock: &str) -> Vec<(&'static str, String, &'static str)> {
+        let locked = locked_gem_versions(lock);
+        let plugins = self.loaded_plugins.iter().filter_map(|gem| crate::helpers::cop_registry::native_plugin(gem));
+        let mut out: Vec<(&'static str, String, &'static str)> = Vec::new();
+        for (gem, ours) in std::iter::once(("rubocop", RUBOCOP_VERSION)).chain(plugins.map(|p| (p.gem, p.version))) {
+            let Some(theirs) = locked.get(gem).filter(|v| *v != ours) else { continue };
+            if !self.newer_gems.contains(&gem) && !out.iter().any(|o| o.0 == gem) {
+                out.push((gem, theirs.clone(), ours));
+            }
+        }
+        out
+    }
+
+    /// Cops of a RuboCop or native plugin release newer than the one rbcop implements: the config
+    /// may name them when the project's lockfile has that release, so they are not unrecognized.
+    /// Unless the config disables them they go to RuboCop, as cops from required code do.
+    fn admit_newer_cops(&mut self, hash: &Map) {
+        let mut unknown: Vec<(&str, bool)> = Vec::new();
+        for (cop, section) in hash.0.iter().filter(|(k, _)| k.contains('/') && !self.default.contains(k)) {
+            let disabled = section.as_map().and_then(|m| m.get("Enabled")) == Some(&Value::Bool(false));
+            if self.newer_cops.contains(cop.as_str()) {
+                // Another config file named it, and maybe disabled it there.
+                self.custom_cops |= !disabled;
+            } else if !cop.split('/').all(|p| self.plugin_constants.contains(p)) {
+                unknown.push((cop.as_str(), disabled));
+            }
+        }
+        if unknown.is_empty() {
+            return;
+        }
+        // From the working directory, where Bundler looks: the config may be another gem's.
+        let lockfile = ["Gemfile.lock", "gems.locked"]
+            .iter()
+            .find_map(|n| self.cwd.ancestors().map(|d| d.join(n)).find(|f| f.is_file()));
+        let Some(text) = lockfile.and_then(|f| std::fs::read_to_string(f).ok()) else { return };
+        let locked = locked_gem_versions(&text);
+        let mut newer: Vec<(&'static str, &str, &str, Vec<&str>)> = Vec::new();
+        for (cop, disabled) in unknown {
+            let department = cop.rsplit_once('/').map_or("", |(d, _)| d);
+            let plugin = self
+                .loaded_plugins
+                .iter()
+                .filter_map(|gem| crate::helpers::cop_registry::native_plugin(gem))
+                .find(|p| p.departments.contains(&department));
+            let (gem, ours) = match plugin {
+                Some(p) => (p.gem, p.version),
+                None if is_core_department(department) => ("rubocop", RUBOCOP_VERSION),
+                None => continue,
+            };
+            let Some(theirs) = locked.get(gem).filter(|v| *v != ours && gem_version_at_least(v, ours)) else {
+                continue;
+            };
+            self.custom_cops |= !disabled;
+            self.newer_cops.insert(cop.to_string());
+            self.plugin_constants.extend(cop.split('/').map(String::from));
+            self.open_constants.extend(cop.split('/').map(String::from));
+            match newer.iter_mut().find(|n| n.0 == gem) {
+                Some(n) => n.3.push(cop),
+                None => newer.push((gem, theirs, ours, vec![cop])),
+            }
+        }
+        for (gem, theirs, ours, cops) in &newer {
+            self.newer_gems.push(gem);
+            self.warnings.push(format!(
+                "rbcop: the lockfile has {gem} {theirs}, rbcop implements {ours}: it does not know {}",
+                cops.join(", ")
+            ));
+        }
+        if !newer.is_empty() {
+            crate::helpers::cop_registry::set_open(self.open_custom, &self.open_constants);
+        }
     }
 
     fn resolve_inheritance(&mut self, path: &Path, hash: &mut Map) -> Result<(), String> {
@@ -1721,12 +1853,15 @@ impl Store {
     /// Registry.qualified_cop_name(key, path), which warns about a bare cop name (`Debugger:`
     /// becomes `Lint/Debugger:`) and a wrong department (`Style/LineLength:` becomes
     /// `Layout/LineLength:`) and raises AmbiguousCopName for a bare name two departments share.
-    /// A requalified key moves to the end (`hash[q] = hash.delete(key)`).
-    fn add_missing_namespaces(&mut self, path: &Path, hash: &mut Map) -> Result<(), String> {
+    /// A requalified key moves to the end (`hash[q] = hash.delete(key)`). A key that is no String
+    /// fails there (`Badge.parse` splits it).
+    fn add_missing_namespaces(&mut self, path: &Path, hash: &mut Map, odd: value::OddKey) -> Result<(), String> {
         let legacy = validator::legacy_cop_names();
         let shown = validator::smart_path(path, &self.cwd);
         let origin = ruby_path(path);
-        let keys: Vec<String> = hash.keys().filter(|k| !legacy.contains(&k.to_string())).map(String::from).collect();
+        let read = odd.as_ref().map_or(usize::MAX, |o| o.0);
+        let keys: Vec<String> =
+            hash.keys().take(read).filter(|k| !legacy.contains(&k.to_string())).map(String::from).collect();
         let mut warnings = Vec::new();
         let mut result = Ok(());
         for key in keys {
@@ -1744,7 +1879,10 @@ impl Store {
         }
         let out: validator::Output = warnings.into_iter().map(|w| (false, w)).collect();
         self.emit(&out);
-        result
+        match odd {
+            Some((_, key)) if result.is_ok() => Err(format!("undefined method 'split' for {}", key.receiver())),
+            _ => result,
+        }
     }
 
     /// ConfigLoader.add_excludes_from_files (§1).
@@ -1792,6 +1930,7 @@ impl Store {
             default: &self.default,
             pwd: &self.cwd,
             loaded_plugins: &self.loaded_plugins,
+            loaded_features: &self.upstream_features,
             ignore_unrecognized_cops: self.opts.ignore_unrecognized_cops,
             custom_cops: self.custom_cops,
             plugin_constants: &self.plugin_constants,
@@ -1815,6 +1954,7 @@ impl Store {
         names: Vec<(String, Load)>,
         require_from: usize,
         local: &mut Vec<(usize, PathBuf)>,
+        context: &PluginContext,
     ) -> Result<(), String> {
         let names: Vec<(usize, String, Load)> = names
             .into_iter()
@@ -1834,8 +1974,9 @@ impl Store {
         // one batch; RuboCop integrates each such `require:` on its own, after `plugins:`.
         // Err: a gem's config path, with the plugin's name when it came in as a plugin (LintRoller
         // `:path` rules) rather than injected by a plain `require:`.
-        let mut configs: Vec<Result<&'static crate::helpers::cop_registry::NativePlugin, (PathBuf, Option<String>)>> =
-            Vec::new();
+        // Ok: a native plugin, with its rules when they are an object it builds and no file.
+        type Native = (&'static crate::helpers::cop_registry::NativePlugin, Option<Map>);
+        let mut configs: Vec<Result<Native, (PathBuf, Option<String>)>> = Vec::new();
         for (at, name, load) in names {
             // `require:` loads in order, each entry on its own: the `plugins:` batch and every gem
             // with a config before this entry have memoized Registry#unqualified_cop_names, and a
@@ -1869,7 +2010,9 @@ impl Store {
                 // so the gem need not be installed. A `plugin_class_name` is looked up as for any
                 // gem (#556, #568).
                 // ponytail: with the gem not installed the name is not checked.
+                // Nor is a registered plugin's, which is no gem: looking it up would start Ruby.
                 if let Load::NamedPlugin(class) = &load
+                    && !native.plugin_class.is_empty()
                     && let Ok(Feature { dir: Some(dir), file, .. }) = self.feature(&name)
                     && let Some(problem) =
                         named_plugin_problem(&name, class, &self.constant_files(&name, dir.join("lib"), file))
@@ -1888,7 +2031,15 @@ impl Store {
                         .unwrap_or(native),
                     _ => native,
                 };
-                configs.push(Ok(rules));
+                let built = match object_rules::upstream(rules.gem) {
+                    Some(_) => {
+                        let target = target_ruby::detect(&context.all_cops, &context.base_dir);
+                        let options = context.options.iter().find(|(n, _)| *n == name).map(|(_, o)| o);
+                        object_rules::build(rules.gem, target, options)?
+                    }
+                    None => None,
+                };
+                configs.push(Ok((rules, built)));
                 continue;
             }
             // RuboCop's built-in plugin (Plugin::BUILTIN_INTERNAL_PLUGINS) lives in the rubocop
@@ -1958,7 +2109,7 @@ impl Store {
             for file in &files {
                 ruby_file_constants(file, &mut self.plugin_constants);
             }
-            let cops = ruby_cops_in(files.clone());
+            let cops = ruby_cops_in(&files);
             if !merge && cops.is_empty() {
                 // A plugin without config/default.yml may still register cops; the files a plain
                 // `require` reaches were read, and define none.
@@ -2031,7 +2182,33 @@ impl Store {
             self.debug(&format!("{ONCE}Plugin "));
             let mut stale_check = None;
             let mut plugin = match config {
-                Ok(native) => {
+                // An object of rules (`Config.create`, which prints no path): the plugin's `rules`
+                // method has loaded the cops of the plugin it configures by now, after every
+                // plugin of the batch was required.
+                Ok((native, Some(mut m))) => {
+                    if let Some(upstream) = object_rules::upstream(native.gem) {
+                        crate::helpers::cop_registry::register_plugin(upstream);
+                        // `default_configuration.loaded_features.add("rubocop-performance")`
+                        self.required.push(upstream.gem.to_string());
+                        self.upstream_features.push(upstream.gem.to_string());
+                    }
+                    // `Config.create(rules.value, path, check: true)` validates the rules against
+                    // the configuration so far. rubocop-rails' own plugin is what makes AllCops
+                    // take a TargetRailsVersion, and standard-rails does not run it.
+                    // ponytail: that one warning; the rest of the validation finds nothing in
+                    // the rules these plugins build.
+                    let all = combined.map("AllCops").cloned().unwrap_or_default();
+                    if m.map("AllCops").is_some_and(|a| a.contains("TargetRailsVersion"))
+                        && !all.contains("TargetRailsVersion")
+                        && !self.loaded_plugins.iter().any(|p| p == "rubocop-rails")
+                    {
+                        self.emit(&[validator::unsupported_parameter("AllCops", "TargetRailsVersion", &all)]);
+                    }
+                    make_excludes_absolute(&mut m, &self.cwd);
+                    crate::helpers::cop_registry::add_default_yml(object_rules::base_yml(native.gem).unwrap_or(""));
+                    m
+                }
+                Ok((native, None)) => {
                     self.debug(&format!("configuration from {BUILT_IN}/{}/config/default.yml\n", native.gem));
                     // Path parameters there resolve against the working directory, as for any
                     // config file not named .rubocop*.
@@ -2039,6 +2216,7 @@ impl Store {
                     let Value::Map(m) = parse_yaml_file(native.default_yml, &label)? else { continue };
                     let mut m = Arc::unwrap_or_clone(m);
                     make_excludes_absolute(&mut m, &self.cwd);
+                    crate::helpers::cop_registry::add_plugin_default(native);
                     m
                 }
                 Err((path, plugin_name)) => {
@@ -2099,14 +2277,14 @@ impl Store {
     /// leaves the registry open.
     // ponytail: files the local file itself requires are not read.
     fn register_local(&mut self, file: &Path) {
-        let mut cops = ruby_cops_in(vec![file.to_path_buf()]);
+        let mut cops = ruby_cops_in(&[file.to_path_buf()]);
         // A class reopened without a superclass (`class RuboCop::Cop::Style::OneClassPerFile`)
         // patches the cop rbcop implements: RuboCop runs the patched class, so rbcop must too (#801).
-        // ponytail: `class`/`module` lines only; a cop patched through `prepend`, `class_eval` or a
+        // ponytail: `class` and `module` only; a cop patched through `prepend`, `class_eval` or a
         // dynamically built class name is not seen and still runs natively.
         for (name, (class, _)) in ruby_constant_kinds(&[file.to_path_buf()]) {
             let cop = name.strip_prefix("RuboCop::Cop::").map(|c| c.replace("::", "/"));
-            if let Some(cop) = cop.filter(|c| class && crate::cops::ALL.iter().any(|r| r.name == *c))
+            if let Some(cop) = cop.filter(|c| class && crate::plugin::cops().iter().any(|r| r.name == *c))
                 && !cops.iter().any(|(c, _)| *c == cop)
             {
                 cops.push((cop, false));
@@ -2419,6 +2597,16 @@ enum Load {
     BuiltinHash { require_path: bool, class: Option<String> },
 }
 
+/// What a plugin sees of the config file that loads it (LintRoller::Context, and the Hash of its
+/// own `plugins:` entry).
+struct PluginContext {
+    /// The file's own `AllCops`, which with `base_dir` gives the context's target Ruby version.
+    all_cops: Map,
+    base_dir: PathBuf,
+    /// The Hash entries of `plugins:`, by plugin name.
+    options: Vec<(String, Map)>,
+}
+
 /// A feature found by Store::feature.
 #[derive(Clone)]
 struct Feature {
@@ -2445,7 +2633,7 @@ fn required_files(lib: &Path, file: &Path, loaded: Option<&Path>) -> Vec<PathBuf
         Regex::new(r##"^[^#]*\brequire(?:_relative)?\b[\s(]*(?:[a-z_]\w*\s*(?:[)};]|$)|File\.|"[^"]*#\{)"##).unwrap()
     });
     // A multi-line `def` (not `def x; end` nor an endless `def x = ...`).
-    // ponytail: by its line shape, as for SCOPE_OPEN; a `def` inside a heredoc is taken as one.
+    // ponytail: by its line shape; a `def` inside a heredoc is taken as one.
     static DEF_OPEN: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
         Regex::new(r"^\s*def\s+[^\s(;=]+(?:\([^)]*\))?\s*(?:#.*)?$|^\s*def\s+[^\s(;=]+\s+[^=;]*$").unwrap()
     });
@@ -2484,16 +2672,31 @@ fn required_files(lib: &Path, file: &Path, loaded: Option<&Path>) -> Vec<PathBuf
     seen
 }
 
-/// The files of `lib` a `require` of `file` loads (required_files), or every file of `lib` when
-/// there is no file or one of them `autoload`s (the autoloaded constants resolve too).
-// ponytail: any `autoload` line falls back to the whole lib/; follow its path if that matters.
+/// The files of `lib` a `require` of `file` loads (required_files) and those its `autoload`s name (the
+/// autoloaded constants resolve too), or every file of `lib` when there is no file or the path of an
+/// `autoload` is computed.
 fn reached_files(lib: &Path, file: Option<&Path>) -> Vec<PathBuf> {
+    static AUTOLOAD: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
+        Regex::new(r##"^\s*autoload[\s(]+:\w+\s*,\s*['"](#\{__dir__\}/)?([^'"#]+)['"]"##).unwrap()
+    });
     let Some(file) = file else { return ruby_files(lib) };
-    let files = required_files(lib, file, None);
-    let autoloads = |f: &PathBuf| {
-        std::fs::read_to_string(f).is_ok_and(|t| t.lines().any(|l| l.trim_start().starts_with("autoload")))
-    };
-    if files.iter().any(autoloads) { ruby_files(lib) } else { files }
+    let mut files = required_files(lib, file, None);
+    let mut next = 0;
+    while let Some(f) = files.get(next).cloned() {
+        next += 1;
+        let Ok(text) = std::fs::read_to_string(&f) else { continue };
+        for line in text.lines().filter(|l| l.trim_start().starts_with("autoload")) {
+            let Some(m) = AUTOLOAD.captures(line) else { return ruby_files(lib) };
+            let dir = if m.get(1).is_some() { f.parent().unwrap() } else { lib };
+            let path = normalize(&dir.join(format!("{}.rb", m[2].trim_end_matches(".rb"))));
+            for reached in required_files(lib, &path, None) {
+                if !files.contains(&reached) {
+                    files.push(reached);
+                }
+            }
+        }
+    }
+    files
 }
 
 /// The config files (relative to the gem directory) that loading these files merges into
@@ -2577,7 +2780,7 @@ fn injected_configs(files: &[PathBuf]) -> Vec<String> {
     }
     let mut scan = Scan::default();
     for t in &texts {
-        scan.visit(&ruby_prism::parse(t.as_bytes()).node());
+        walk_ruby(t.as_bytes(), |program| scan.visit(program));
     }
     // the config files a self method reads, through the self methods it calls
     fn reads(scan: &Scan, m: &str, seen: &mut Vec<String>) -> Vec<String> {
@@ -2755,7 +2958,7 @@ fn names_native_cop(path: &Path) -> bool {
     let Ok(text) = std::fs::read_to_string(path) else { return false };
     RE.captures_iter(&text).any(|c| {
         let name = c[1].replace("::", "/");
-        crate::cops::ALL.iter().any(|r| r.name == name)
+        crate::plugin::cops().iter().any(|r| r.name == name)
     })
 }
 
@@ -2763,24 +2966,106 @@ fn names_native_cop(path: &Path) -> bool {
 /// need not list, and RuboCop's registry knows them.
 // ponytail: a name match, not a registry; `Dept/Cop` counts as known when both are defined.
 fn ruby_file_constants(path: &Path, out: &mut std::collections::HashSet<String>) {
-    static RE: std::sync::LazyLock<Regex> =
-        std::sync::LazyLock::new(|| Regex::new(r"(?m)^\s*(?:class|module)\s+([A-Z]\w*)").unwrap());
-    if let Ok(text) = std::fs::read_to_string(path) {
-        out.extend(RE.captures_iter(&text).map(|c| c[1].to_string()));
-    }
+    out.extend(ruby_scopes(path).into_iter().flat_map(|s| s.path));
 }
 
-/// A `module`/`class` line: indentation, keyword, name, superclass, `; ...` rest.
-static SCOPE_OPEN: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
-    Regex::new(
-        r"^(\s*)(module|class)\s+((?:::)?[A-Z]\w*(?:::[A-Z]\w*)*)\s*(?:<\s*((?:::)?[A-Z][\w:]*))?\s*(;.*)?(?:#.*)?$",
-    )
-    .unwrap()
-});
-static SCOPE_END: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| Regex::new(r"^(\s*)end\b").unwrap());
+/// A `class` or `module` a Ruby file opens.
+struct RubyScope {
+    /// Its constant's full name, by nesting.
+    path: Vec<String>,
+    class: bool,
+    superclass: Option<String>,
+    /// `extend AutoCorrector` in its body, also qualified (`extend ::RuboCop::Cop::AutoCorrector`).
+    autocorrect: bool,
+    /// `exclude_from_registry` in its body.
+    excluded: bool,
+}
 
-/// The fully qualified class and module names some Ruby files define, each with whether it is a
-/// class (Kernel.const_get of a `plugin_class_name`). Nesting as in `ruby_cops_in`.
+/// The classes and modules a Ruby file opens, in order.
+// ponytail: `class` and `module` only; one built by metaprogramming (`Class.new`) or under a
+// computed name (`class foo::Bar`) is not seen.
+fn ruby_scopes(path: &Path) -> Vec<RubyScope> {
+    use ruby_prism::{Node, Visit};
+    /// `A::B` or `::A::B` as written; None when a part is not a constant.
+    fn constant(node: &Node) -> Option<String> {
+        if let Some(c) = node.as_constant_read_node() {
+            return Some(String::from_utf8_lossy(c.name().as_slice()).into_owned());
+        }
+        let c = node.as_constant_path_node()?;
+        let parent = c.parent().map_or(Some(String::new()), |p| constant(&p))?;
+        Some(format!("{parent}::{}", String::from_utf8_lossy(c.name()?.as_slice())))
+    }
+    struct Scopes {
+        out: Vec<RubyScope>,
+        /// The index in `out` of the scope being read.
+        at: Option<usize>,
+    }
+    impl Scopes {
+        fn open(&mut self, name: &Node, class: bool, superclass: Option<Node>, body: Option<Node>) {
+            let Some(name) = constant(name) else { return };
+            let mut path = match self.at {
+                Some(i) if !name.starts_with("::") => self.out[i].path.clone(),
+                _ => Vec::new(),
+            };
+            path.extend(name.trim_start_matches("::").split("::").map(String::from));
+            let superclass = superclass.and_then(|s| constant(&s));
+            self.out.push(RubyScope { path, class, superclass, autocorrect: false, excluded: false });
+            let outer = self.at.replace(self.out.len() - 1);
+            if let Some(body) = body {
+                self.visit(&body);
+            }
+            self.at = outer;
+        }
+    }
+    impl<'pr> Visit<'pr> for Scopes {
+        fn visit_class_node(&mut self, n: &ruby_prism::ClassNode<'pr>) {
+            self.open(&n.constant_path(), true, n.superclass(), n.body());
+        }
+        fn visit_module_node(&mut self, n: &ruby_prism::ModuleNode<'pr>) {
+            self.open(&n.constant_path(), false, None, n.body());
+        }
+        fn visit_def_node(&mut self, _: &ruby_prism::DefNode<'pr>) {}
+        fn visit_singleton_class_node(&mut self, _: &ruby_prism::SingletonClassNode<'pr>) {}
+        fn visit_call_node(&mut self, n: &ruby_prism::CallNode<'pr>) {
+            if let Some(i) = self.at.filter(|_| n.receiver().is_none()) {
+                match n.name().as_slice() {
+                    b"exclude_from_registry" => self.out[i].excluded = true,
+                    b"extend" => {
+                        self.out[i].autocorrect |= n.arguments().is_some_and(|a| {
+                            a.arguments().iter().filter_map(|a| constant(&a)).any(|c| {
+                                matches!(c.trim_start_matches("::"), "AutoCorrector" | "RuboCop::Cop::AutoCorrector")
+                            })
+                        })
+                    }
+                    _ => {}
+                }
+            }
+            ruby_prism::visit_call_node(self, n);
+        }
+    }
+    let Ok(text) = std::fs::read(path) else { return Vec::new() };
+    let mut scopes = Scopes { out: Vec::new(), at: None };
+    walk_ruby(&text, |program| scopes.visit(program));
+    scopes.out
+}
+
+/// `walk` on the parsed `text` of a file the config requires. As for a file rbcop inspects: one
+/// nested too deep is skipped, and the stack is a worker's, since Prism itself recurses.
+fn walk_ruby(text: &[u8], walk: impl FnOnce(&ruby_prism::Node) + Send) {
+    let run = || {
+        let parsed = ruby_prism::parse(text);
+        if !crate::ast::deeper_than(&parsed.node(), crate::runner::MAX_AST_DEPTH) {
+            walk(&parsed.node());
+        }
+    };
+    std::thread::scope(|s| {
+        let thread = std::thread::Builder::new().stack_size(crate::runner::STACK_SIZE);
+        if let Err(panic) = thread.spawn_scoped(s, run).expect("a thread").join() {
+            std::panic::resume_unwind(panic);
+        }
+    });
+}
+
 /// Plugin::Loader.constantize of a `plugin_class_name`: Kernel.const_get, then `.new` on it. The
 /// error that ends the run when the name is no class.
 // ponytail: an earlier plugin's plugin class is taken as this gem's; RuboCop integrates that
@@ -2803,32 +3088,15 @@ fn named_plugin_problem(name: &str, class: &str, files: &[PathBuf]) -> Option<St
     }
 }
 
+/// The fully qualified class and module names some Ruby files define, each with whether it is a
+/// class (Kernel.const_get of a `plugin_class_name`) and its superclass.
 fn ruby_constant_kinds(files: &[PathBuf]) -> HashMap<String, (bool, Option<String>)> {
     let mut out = HashMap::new();
-    for file in files {
-        let Ok(text) = std::fs::read_to_string(file) else { continue };
-        let mut stack: Vec<(usize, Vec<String>)> = Vec::new();
-        for line in text.lines() {
-            if let Some(m) = SCOPE_OPEN.captures(line) {
-                let mut path = if m[3].starts_with("::") {
-                    Vec::new()
-                } else {
-                    stack.last().map(|s| s.1.clone()).unwrap_or_default()
-                };
-                path.extend(m[3].trim_start_matches("::").split("::").map(String::from));
-                let entry = out.entry(path.join("::")).or_insert((false, None));
-                entry.0 |= &m[2] == "class";
-                if let Some(sup) = m.get(4) {
-                    entry.1.get_or_insert_with(|| sup.as_str().to_string());
-                }
-                if !m.get(5).is_some_and(|t| t.as_str().contains("end")) {
-                    stack.push((m[1].len(), path));
-                }
-            } else if let Some(m) = SCOPE_END.captures(line)
-                && stack.last().is_some_and(|s| s.0 == m[1].len())
-            {
-                stack.pop();
-            }
+    for scope in files.iter().flat_map(|f| ruby_scopes(f)) {
+        let entry = out.entry(scope.path.join("::")).or_insert((false, None));
+        entry.0 |= scope.class;
+        if entry.1.is_none() {
+            entry.1 = scope.superclass;
         }
     }
     out
@@ -2837,64 +3105,15 @@ fn ruby_constant_kinds(files: &[PathBuf]) -> HashMap<String, (bool, Option<Strin
 /// The cops some Ruby files define (Badge.for of each class that descends from a cop base
 /// class and does not call `exclude_from_registry`), sorted, each with whether it
 /// supports autocorrect (`extend AutoCorrector`, its own or a superclass's).
-// ponytail: reads nesting from `module`/`class` lines and the `end` at the same indentation, as
-// every rubocop-* gem is formatted; classes opened by metaprogramming are not seen.
-fn ruby_cops_in(files: Vec<PathBuf>) -> Vec<(String, bool)> {
-    struct Class {
-        path: Vec<String>,
-        superclass: String,
-        autocorrect: bool,
-        excluded: bool,
-    }
-    let mut classes: Vec<Class> = Vec::new();
-    for file in files {
-        let Ok(text) = std::fs::read_to_string(&file) else { continue };
-        // (indent, path of this scope, index in `classes` for a class)
-        let mut stack: Vec<(usize, Vec<String>, Option<usize>)> = Vec::new();
-        for line in text.lines() {
-            if let Some(m) = SCOPE_OPEN.captures(line) {
-                // A one-line `class Foo < Bar; end` opens nothing.
-                if m.get(5).is_some_and(|t| t.as_str().contains("end")) {
-                    continue;
-                }
-                let indent = m[1].len();
-                let mut path = stack.last().map(|s| s.1.clone()).unwrap_or_default();
-                let name = m[3].trim_start_matches("::");
-                if m[3].starts_with("::") {
-                    path.clear();
-                }
-                path.extend(name.split("::").map(String::from));
-                let class = (&m[2] == "class").then(|| {
-                    classes.push(Class {
-                        path: path.clone(),
-                        superclass: m.get(4).map_or(String::new(), |s| s.as_str().trim_start_matches("::").to_string()),
-                        autocorrect: false,
-                        excluded: false,
-                    });
-                    classes.len() - 1
-                });
-                stack.push((indent, path, class));
-            } else if let Some(m) = SCOPE_END.captures(line) {
-                if stack.last().is_some_and(|s| s.0 == m[1].len()) {
-                    stack.pop();
-                }
-            } else if let Some(&(_, _, Some(i))) = stack.last() {
-                let body = line.trim();
-                // `extend AutoCorrector`, also qualified (`extend ::RuboCop::Cop::AutoCorrector`)
-                // or parenthesized (`extend(AutoCorrector)`)
-                static EXTEND: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| {
-                    Regex::new(r"^extend(?:\s+|\s*\(\s*)(?:::)?(?:RuboCop::Cop::)?AutoCorrector\b").unwrap()
-                });
-                classes[i].autocorrect |= EXTEND.is_match(body);
-                classes[i].excluded |= body.starts_with("exclude_from_registry");
-            }
-        }
-    }
+fn ruby_cops_in(files: &[PathBuf]) -> Vec<(String, bool)> {
+    let classes: Vec<RubyScope> = files.iter().flat_map(|f| ruby_scopes(f)).filter(|s| s.class).collect();
+    // The superclass as named, without a leading `::`.
+    let superclass = |at: usize| classes[at].superclass.as_deref().unwrap_or("").trim_start_matches("::");
     // A cop descends from RuboCop::Cop::Base (or ::Cop), directly or through classes found here.
     // The superclass constant resolves lexically: the class's enclosing scopes, innermost first.
     let find = |at: usize| {
         let c = &classes[at];
-        let name: Vec<String> = c.superclass.split("::").map(String::from).collect();
+        let name: Vec<String> = superclass(at).split("::").map(String::from).collect();
         (0..c.path.len()).rev().find_map(|n| {
             let mut full = c.path[..n].to_vec();
             full.extend(name.iter().cloned());
@@ -2910,7 +3129,7 @@ fn ruby_cops_in(files: Vec<PathBuf>) -> Vec<(String, bool)> {
             autocorrect |= classes[at].autocorrect;
             match find(at) {
                 Some(j) => at = j,
-                None => return root(&classes[at].superclass).then_some(autocorrect),
+                None => return root(superclass(at)).then_some(autocorrect),
             }
         }
         None
@@ -3133,11 +3352,31 @@ fn gem_version(s: &str) -> Option<Vec<u64>> {
     Some(out)
 }
 
+/// `Gem::Version.new(version) >= Gem::Version.new(min)` for a release `min`: a prerelease
+/// (`7.1.0.beta1`) sorts right below its release.
+fn gem_version_at_least(version: &str, min: &str) -> bool {
+    let numeric: Vec<&str> = version.split('.').take_while(|p| p.bytes().all(|b| b.is_ascii_digit())).collect();
+    let numeric = numeric.join(".");
+    match gem_version(&numeric).cmp(&gem_version(min)) {
+        std::cmp::Ordering::Equal => numeric == version,
+        order => order.is_gt(),
+    }
+}
+
 /// Ruby's String#to_f.
 fn ruby_to_f(s: &str) -> f64 {
     static RE: std::sync::LazyLock<regex::Regex> =
         std::sync::LazyLock::new(|| regex::Regex::new(r"^\s*[-+]?\d+(?:\.\d+)?").unwrap());
     RE.find(s).and_then(|m| m.as_str().trim().parse().ok()).unwrap_or(0.0)
+}
+
+/// A department of RuboCop's own cops.
+fn is_core_department(name: &str) -> bool {
+    static CORE: std::sync::LazyLock<std::collections::HashSet<&str>> = std::sync::LazyLock::new(|| {
+        let cops = DEFAULT_YML.lines().filter_map(|l| l.strip_suffix(':').filter(|l| !l.starts_with([' ', '#'])));
+        cops.filter_map(|c| Some(c.rsplit_once('/')?.0)).collect()
+    });
+    CORE.contains(name)
 }
 
 /// Bundler::LockfileParser specs as `Lockfile#gem_versions` returns them: every `    name (version)`
@@ -3212,6 +3451,11 @@ fn gem_versions_compare_like_rubygems() {
     assert_eq!(gem_version("N/A"), None);
     assert_eq!(gem_version("<<next>>"), None);
     assert_eq!(gem_version("1.x"), None);
+    for (version, at_least) in
+        [("7.0.8", false), ("7.1", true), ("7.1.0", true), ("7.1.0.beta1", false), ("7.2.0.rc1", true), ("8", true)]
+    {
+        assert_eq!(gem_version_at_least(version, "7.1"), at_least, "{version}");
+    }
 }
 
 /// Dir.pwd (no symlink resolution, like Ruby).
@@ -3225,6 +3469,14 @@ pub fn cwd() -> PathBuf {
     // `\\?\` prefix. Not canonicalized: a mapped or `subst` drive keeps its letter (`Z:\proj`).
     #[cfg(windows)]
     CWD.get_or_init(|| without_verbatim(long_path(std::env::current_dir().unwrap_or_default()))).clone()
+}
+
+/// Lines end with CRLF where rbcop runs (`Platform.windows?`). The tests pin LF, which their
+/// recordings have, with RBCOP_TEST_LF.
+pub fn native_crlf() -> bool {
+    static CRLF: std::sync::LazyLock<bool> =
+        std::sync::LazyLock::new(|| cfg!(windows) && std::env::var_os("RBCOP_TEST_LF").is_none());
+    *CRLF
 }
 
 /// Windows: `p` with 8.3 short names expanded (GetLongPathNameW); drive mappings, junctions and
@@ -3361,6 +3613,37 @@ mod relevant_tests {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn cop_classes_are_read_however_the_file_is_laid_out() {
+        let f = std::env::temp_dir().join(format!("rbcop-cop-classes-{}.rb", std::process::id()));
+        std::fs::write(
+            &f,
+            "module RuboCop; module Cop; module Custom
+class NoFoo < Base
+  extend AutoCorrector
+  TEXT = <<~RUBY
+    class NotACop < Base
+    end
+  RUBY
+end
+class NoBar < Base; end
+class Shared < ::RuboCop::Cop::Base; exclude_from_registry; end
+class NoBaz < Shared
+  def on_send(node) = nil
+    end
+end; end; end
+class RuboCop::Cop::Custom::NoQux < RuboCop::Cop::Base; end
+",
+        )
+        .unwrap();
+        let cops = super::ruby_cops_in(std::slice::from_ref(&f));
+        let _ = std::fs::remove_file(&f);
+        let names: Vec<_> = cops.iter().map(|(c, ac)| (c.as_str(), *ac)).collect();
+        let expected =
+            [("Custom/NoBar", false), ("Custom/NoBaz", false), ("Custom/NoFoo", true), ("Custom/NoQux", false)];
+        assert_eq!(names, expected);
+    }
+
     #[test]
     fn names_native_cop_finds_a_patched_class() {
         let dir = std::env::temp_dir().join(format!("rbcop-names-native-{}", std::process::id()));

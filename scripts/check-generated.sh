@@ -16,7 +16,7 @@
 # Not checked: the other platform's ruby_exceptions table; src/helpers/nil_methods.rs is written by hand.
 # usage: scripts/check-generated.sh
 # env: RUBOCOP as for every RuboCop script, and a `ruby` that loads the same pinned gems (on the CI
-#   host GEM_HOME=GEM_PATH=~/rubocop-1.92.2/gems, RBENV_VERSION=4.0.6, as ci-run.sh exports).
+#   host GEM_HOME=GEM_PATH=~/rubocop-1.93.0/gems, RBENV_VERSION=4.0.6, as ci-run.sh exports).
 set -eu
 . "$(dirname "$0")/rubocop.sh"
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -79,6 +79,9 @@ for f in config/plugins/*.yml; do
   g=$(basename "$f" .yml)
   case $g in
     *-obsoletion) gen "$f" cat "$(gem_dir "${g%-obsoletion}")/config/obsoletion.yml" ;;
+    # The standard gems have no default.yml: config/base.yml, and standard-performance's variants.
+    standard-*-ruby-*) gen "$f" cat "$(gem_dir "${g%-ruby-*}")/config/ruby-${g##*-ruby-}.yml" ;;
+    standard-*) gen "$f" cat "$(gem_dir "$g")/config/base.yml" ;;
     *) gen "$f" cat "$(gem_dir "$g")/config/default.yml" ;;
   esac
 done

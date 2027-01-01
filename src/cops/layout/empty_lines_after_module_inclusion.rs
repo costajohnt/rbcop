@@ -1,11 +1,42 @@
 use crate::cops::layout_empty_lines_around_attribute_accessor::{empty_line_insertion, next_line_empty_or_enable_directive};
 use crate::prelude::*;
+use ruby_prism::Visit;
+use std::collections::HashMap;
 
 pub const NAME: &str = "Layout/EmptyLinesAfterModuleInclusion";
 pub static COP: EmptyLinesAfterModuleInclusion = EmptyLinesAfterModuleInclusion;
 pub struct EmptyLinesAfterModuleInclusion;
 
 const MSG: &str = "Add an empty line after module inclusion.";
+
+/// heredoc_end_lines: the last line of the heredocs that open on a line.
+#[derive(Default)]
+struct HeredocEnds(Option<HashMap<usize, usize>>);
+
+fn heredoc_end_lines(src: &crate::source::Source) -> HashMap<usize, usize> {
+    struct Ends<'a>(&'a crate::source::Source<'a>, HashMap<usize, usize>);
+    impl Ends<'_> {
+        fn add(&mut self, node: &Node) {
+            if let Some((opening, end, _)) = helpers::heredoc::parts(node) {
+                let last = self.1.entry(self.0.line_of(opening.0)).or_default();
+                *last = self.0.line_of(end.0).max(*last);
+            }
+        }
+    }
+    impl<'pr> Visit<'pr> for Ends<'_> {
+        fn visit_branch_node_enter(&mut self, node: Node<'pr>) {
+            self.add(&node);
+        }
+        fn visit_leaf_node_enter(&mut self, node: Node<'pr>) {
+            self.add(&node);
+        }
+    }
+    let mut ends = Ends(src, HashMap::new());
+    if let Some(root) = &src.root {
+        ends.visit(root);
+    }
+    ends.1
+}
 
 fn inclusion_name(name: &str) -> bool {
     matches!(name, "include" | "extend" | "prepend")
@@ -77,7 +108,12 @@ impl Cop for EmptyLinesAfterModuleInclusion {
             return;
         }
         let (start, end) = send_range(&call);
-        if next_line_empty_or_enable_directive(cx.src, end) {
+        // last_line_with_heredocs
+        let src = cx.src;
+        let line = src.line_of(end);
+        let ends = cx.state::<HeredocEnds>().0.get_or_insert_with(|| heredoc_end_lines(src));
+        let last = src.line_start(ends.get(&line).copied().unwrap_or(0).max(line));
+        if next_line_empty_or_enable_directive(src, last) {
             return;
         }
         // `next_line_node`: RuboCop crashes without a parent; nil under if / rescue / ensure / and /
@@ -96,7 +132,7 @@ impl Cop for EmptyLinesAfterModuleInclusion {
         if sibling.is_none_or(|s| allowed(&s)) {
             return;
         }
-        let at = empty_line_insertion(cx.src, start, end);
+        let at = empty_line_insertion(src, last, last);
         cx.add_fix(start, end, MSG, |c| c.insert_after(at.0, at.1, "\n"));
     }
 }

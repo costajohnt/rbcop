@@ -103,8 +103,13 @@ fn last_child<'pr>(body: &Node<'pr>) -> Option<Node<'pr>> {
             let b = body.as_begin_node().unwrap();
             if b.begin_keyword_loc().is_some() && b.rescue_clause().is_none() && b.ensure_clause().is_none() {
                 last_stmt(b.statements())
-            } else {
+            } else if b.begin_keyword_loc().is_some() {
+                // `(kwbegin (rescue ...))`
                 None
+            } else if let Some(e) = b.ensure_clause() {
+                one(e.statements())
+            } else {
+                one(b.else_clause()?.statements())
             }
         }
         Node::ParenthesesNode { .. } => {

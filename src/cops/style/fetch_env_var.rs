@@ -1,5 +1,5 @@
-use crate::helpers::node_equality::{same, same_hash};
-use crate::helpers::parser_parent::{parser_parent, parser_parent_index};
+use crate::helpers::node_equality::{is_compound_assignment_target, same, same_hash};
+use crate::helpers::parser_parent::{is_top_const, parser_parent, parser_parent_index};
 use crate::prelude::*;
 use helpers::select_by::plain_send;
 use crate::source::Source;
@@ -33,6 +33,7 @@ fn child_nodes(node: &Node) -> Vec<Range> {
             out.extend(send_args(&c).iter().map(range));
             out
         }
+        Node::MatchWriteNode { .. } => child_nodes(&node.as_match_write_node().unwrap().call().as_node()),
         Node::AndNode { .. } => {
             let a = node.as_and_node().unwrap();
             vec![range(&a.left()), range(&a.right())]
@@ -59,8 +60,13 @@ fn eq_list(src: &Source, a: &[Range], b: &[Range]) -> bool {
 
 const COMPARISON: &[&str] = &["==", "===", "!=", "<=", ">=", ">", "<"];
 
+/// `condition.send_type?`
+fn is_send(condition: &Node) -> bool {
+    plain_send(condition).is_some_and(|c| !crate::ast::is_match_with_lvasgn(&c))
+}
+
 fn used_in_condition(src: &Source, node: Range, children: &[Range], condition: &Node) -> bool {
-    if plain_send(condition).is_some() {
+    if is_send(condition) {
         let c = condition.as_call_node().unwrap();
         let name = method_name(&c);
         let cond_children = child_nodes(condition);
@@ -101,9 +107,7 @@ impl Cop for FetchEnvVar {
         if method_name(&call) != "[]" || is_csend(&call) {
             return;
         }
-        if !call.receiver().is_some_and(|r| r.as_constant_read_node().is_some_and(|c| c.name().as_slice() == b"ENV")) {
-            return;
-        }
+        let Some(env) = call.receiver().filter(|r| is_top_const(r, "ENV")) else { return };
         let args = send_args(&call);
         let [name_node] = args.as_slice() else { return };
         let src = cx.src;
@@ -136,7 +140,7 @@ impl Cop for FetchEnvVar {
                 cond.filter(|_| !guard)
             });
             if let Some(condition) = if_node {
-                if plain_send(&condition).is_some() && eq_list(src, &child_nodes(&condition), &children) {
+                if is_send(&condition) && eq_list(src, &child_nodes(&condition), &children) {
                     return;
                 }
                 if used_in_condition(src, this, &children, &condition) {
@@ -160,6 +164,23 @@ impl Cop for FetchEnvVar {
             {
                 return;
             }
+            // `ENV['X'].y ||= z`: the send in the target, chained with a dot.
+            let written = match p {
+                Node::CallOperatorWriteNode { .. } => p.as_call_operator_write_node().map(|w| (w.receiver(), w.call_operator_loc())),
+                Node::CallOrWriteNode { .. } => p.as_call_or_write_node().map(|w| (w.receiver(), w.call_operator_loc())),
+                Node::CallAndWriteNode { .. } => p.as_call_and_write_node().map(|w| (w.receiver(), w.call_operator_loc())),
+                _ => None,
+            };
+            if let Some((Some(r), Some(o))) = written
+                && matches!(o.as_slice(), b"." | b"&.")
+                && range(&r) == this
+            {
+                return;
+            }
+            // assigned?: `ENV['X'] ||= ENV['X']` (the target itself is no Prism node).
+            if is_compound_assignment_target(src, p, &call) {
+                return;
+            }
             // assigned?: a setter send whose receiver is this node.
             if let Some(c) = p.as_call_node()
                 && c.equal_loc().is_some()
@@ -180,11 +201,9 @@ impl Cop for FetchEnvVar {
 
         let key = node_text(name_node);
         let default_to_nil = cx.cfg.bool("DefaultToNil").unwrap_or(true);
-        let (msg, replacement) = if default_to_nil {
-            (format!("Use `ENV.fetch({key}, nil)` instead of `ENV[{key}]`."), format!("ENV.fetch({key}, nil)"))
-        } else {
-            (format!("Use `ENV.fetch({key})` instead of `ENV[{key}]`."), format!("ENV.fetch({key})"))
-        };
+        let default = if default_to_nil { ", nil" } else { "" };
+        let msg = format!("Use `ENV.fetch({key}{default})` instead of `ENV[{key}]`.");
+        let replacement = format!("{}.fetch({key}{default})", node_text(&env));
         cx.add_fix(start, end, msg, |c| c.replace(start, end, &replacement));
     }
 }

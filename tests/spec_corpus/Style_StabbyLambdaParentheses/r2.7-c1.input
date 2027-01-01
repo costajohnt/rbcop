@@ -51,3 +51,14 @@ y = ->(a # comment
 ->(a = foo do end) { a }
 ==> 014.rb 27 <==
 ->(options: {}) { options }
+==> 015.rb 35 <==
+->(a; b) { a }
+->(a, c;b) do a end
+
+==> 016.rb 37 <==
+->((a, b)) { a }
+->((a, b), c) { a }
+
+==> 017.rb 20 <==
+->(a, (b, c)) { a }
+

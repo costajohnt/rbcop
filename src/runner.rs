@@ -1,7 +1,7 @@
 //! Run the enabled cops over one file: parse once, walk once, dispatch nodes by kind.
 
 use crate::autocorrect::{self, Mode, corrector::Corrector};
-use crate::config::{CopConfig, Resolved, target_ruby};
+use crate::config::{CopConfig, Resolved, target_ruby, value::Value};
 use crate::cop::{Cop, Cx, Facts, Fixes, Heredoc, Offense, Severity};
 use crate::directives;
 use crate::helpers::comment_config::{StatementBounds, code_lines};
@@ -15,6 +15,9 @@ use ruby_prism::{
 use std::path::Path;
 use std::sync::Arc;
 
+/// A file's bytes as read and as its corrections would leave them.
+pub type BeforeAfter = (Arc<[u8]>, Arc<[u8]>);
+
 /// What happened to one file.
 pub struct FileReport {
     pub offenses: Vec<Offense>,
@@ -26,7 +29,7 @@ pub struct FileReport {
     pub abort: Option<String>,
     /// Under autocorrect, the (before, after) sources Runner#record_diff diffs for `--diff`: one
     /// per correcting inspection loop.
-    pub diffs: Vec<(Arc<str>, Arc<str>)>,
+    pub diffs: Vec<BeforeAfter>,
 }
 
 impl FileReport {
@@ -87,10 +90,10 @@ pub fn inspect_bytes(
             return FileReport { offenses, text, warnings: Vec::new(), abort: None, diffs: Vec::new() };
         }
     };
-    match String::from_utf8(bytes) {
+    match crate::source::lossless(bytes) {
         Ok(text) => inspect(path, display, text, cfg, selected),
-        Err(e) => {
-            let text = String::from_utf8_lossy(e.as_bytes()).into_owned();
+        Err(bytes) => {
+            let text = crate::source::lossy(&bytes);
             if !crate::source::must_be_utf8(&text) {
                 return inspect(path, display, text, cfg, selected);
             }
@@ -305,14 +308,21 @@ pub fn parse_for_target<'t>(
     buf: &'t mut Vec<u8>,
     version: &'static str,
     target_ruby: f64,
-) -> (ruby_prism::ParseResult<'t>, Vec<ruby_prism::Token>, Vec<usize>, ByteEdits) {
+) -> (ruby_prism::ParseResult<'t>, Vec<ruby_prism::Token>, Vec<usize>, ByteEdits, crate::legacy_syntax::Found) {
     let utf8 = !crate::source::binary_encoding(text);
     // Below 3.3 RuboCop parses with the parser gem, which accepts some things Prism rejects.
     if target_ruby >= 3.3 {
-        return (ruby_prism::parse_with_version(text.as_bytes(), version, utf8), Vec::new(), Vec::new(), Vec::new());
+        return (
+            ruby_prism::parse_with_version(text.as_bytes(), version, utf8),
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+        );
     }
-    let (mut result, mut tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8);
+    let (mut result, mut tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8, true);
     let mut errors = result.errors().next().is_some();
+    let mut pattern_errors = crate::legacy_syntax::pattern_errors(&result);
     // Up to 2.5 an `else` without `rescue` in a body is the parser gem's warning: the copy has it
     // blanked out (a `;` where nothing separates it from the statement before), so Prism parses
     // the body around it as the parser gem does instead of recovering from its error (#625).
@@ -331,6 +341,8 @@ pub fn parse_for_target<'t>(
     // written back once parsed, so node text is the user's text (#169).
     let mut copy: Option<Vec<u8>> = None;
     let mut edits: Vec<(usize, u8)> = Vec::new();
+    // What the parser gem's lexer reports and reads on after.
+    let mut lexer_errors = Vec::new();
     let mut stand_ins: Vec<(char, Option<char>)> = Vec::new();
     let mut present: Option<std::collections::HashSet<char>> = None;
     // Heredoc terminators the copy has Prism find past their indentation: (found, line start).
@@ -348,7 +360,13 @@ pub fn parse_for_target<'t>(
         // The parser gem's lexer starts a constant only at ASCII `A`-`Z` (`Ж = 1` is a local): such
         // a CONSTANT's first character becomes, for Prism, a lowercase stand-in the file does not use
         // (#219, #259); each capital keeps its own (or none, when every candidate is in the file).
-        for t in tokens.iter().filter(|t| t.kind == "CONSTANT") {
+        // So does a label's (`def a(Ж: 1)`), whose keyword parameter those constants read.
+        let capital = |t: &&ruby_prism::Token| match t.kind {
+            "CONSTANT" => true,
+            "LABEL" => cur[t.start..].starts_with(char::is_uppercase),
+            _ => false,
+        };
+        for t in tokens.iter().filter(capital) {
             let Some(c) = crate::legacy_syntax::non_ascii_constant_start(&cur[t.start..]) else { continue };
             let l = match stand_ins.iter().find(|&&(k, _)| k == c) {
                 Some(&(_, l)) => l,
@@ -387,6 +405,19 @@ pub fn parse_for_target<'t>(
         // `def self&.foo` is a singleton method for the parser gem: the copy has `def self .foo` (#492).
         if errors {
             round.extend(crate::legacy_syntax::defs_and_dots(cur, &tokens, target_ruby).into_iter().map(|o| (o, b' ')));
+            round.extend(crate::legacy_syntax::ampersand_calls(&tokens).into_iter().map(|o| (o, b'|')));
+            round.extend(crate::legacy_syntax::pattern_edits(cur, &pattern_errors));
+            let (bytes, found) = crate::legacy_syntax::lexer_edits(cur, &tokens, &pattern_errors);
+            round.extend(bytes);
+            lexer_errors.extend(found);
+        }
+        if cur.contains(['\x0b', '\x0c', '\r']) {
+            round.extend(crate::legacy_syntax::heredoc_end_indents(cur, &tokens));
+        }
+        if cur.contains("\\\r\n") {
+            let (bytes, found) = crate::legacy_syntax::backslash_before_cr(cur, &tokens);
+            round.extend(bytes);
+            lexer_errors.extend(found);
         }
         // A NUL, ^D or ^Z ends a heredoc line for the parser gem's lexer: those that make a
         // terminator line become newlines (#247, #543), also where a later terminator closes the
@@ -419,8 +450,9 @@ pub fn parse_for_target<'t>(
             bytes[o] = b;
         }
         edits.extend(round);
-        let (r, t) = ruby_prism::parse_with_version_and_tokens(bytes, version, utf8);
+        let (r, t) = ruby_prism::parse_with_version_and_tokens(bytes, version, utf8, true);
         (errors, tokens) = (r.errors().next().is_some(), t);
+        pattern_errors = crate::legacy_syntax::pattern_errors(&r);
     }
     let mut restore: Vec<(usize, u8)> = edits.iter().map(|&(o, _)| (o, text.as_bytes()[o])).collect();
     let mut fake = Vec::new();
@@ -438,7 +470,7 @@ pub fn parse_for_target<'t>(
     }
     if let Some(c) = copy {
         *buf = c;
-        (result, tokens) = ruby_prism::parse_with_version_and_tokens_restoring(buf, version, utf8, &restore);
+        (result, tokens) = ruby_prism::parse_with_version_and_tokens_restoring(buf, version, utf8, true, &restore);
         if !heredoc_ends.is_empty() {
             heredoc_ends.sort_unstable();
             result.move_heredoc_ends(&heredoc_ends);
@@ -485,7 +517,7 @@ pub fn parse_for_target<'t>(
             }
         }
     }
-    (result, tokens, fake, edits)
+    (result, tokens, fake, edits, lexer_errors)
 }
 
 /// rubocop-rails MigrationFileSkippable (prepended to every cop's add_offense once the gem loads):
@@ -558,14 +590,14 @@ fn investigate(
         && ["Layout/ExtraSpacing", "Layout/LeadingEmptyLines", "Naming/AsciiIdentifiers"]
             .iter()
             .any(|&c| selected(c) && cfg.cop_enabled(c));
-    let (result, tokens, fake, edits) = if !lexed {
+    let (result, tokens, fake, edits, lexer_errors) = if !lexed {
         parse_for_target(text, &mut buf, version, cfg.target_ruby)
     } else {
         let utf8 = !crate::source::binary_encoding(text);
-        let (r, t) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8);
-        (r, t, Vec::new(), Vec::new())
+        let (r, t) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), version, utf8, false);
+        (r, t, Vec::new(), Vec::new(), Vec::new())
     };
-    let sclass_returns = if parser_gem { crate::syntax::sclass_returns(&result) } else { Vec::new() };
+    let accepted_offsets = if parser_gem { crate::syntax::accepted_offsets(&result) } else { Vec::new() };
     // The depth guard is asked up to four times below; the tree is walked for it once (#388), in
     // the same walk as the error checks that need a tree (#780): None when too deep.
     let checks = std::cell::OnceCell::new();
@@ -573,7 +605,7 @@ fn investigate(
     let too_deep = || checks().is_none();
     let mut errors: Vec<(usize, usize, String)> = result
         .errors()
-        .filter(|e| !tolerated(e, parser_gem, cfg.target_ruby, text, &sclass_returns))
+        .filter(|e| !tolerated(e, parser_gem, cfg.target_ruby, text, &accepted_offsets))
         .map(|e| {
             let loc = e.location();
             crate::syntax::translate(e.type_name(), e.message(), loc.start_offset(), loc.end_offset(), text)
@@ -588,7 +620,12 @@ fn investigate(
             file_error(format!("rbcop: {display}: nested more than {MAX_AST_DEPTH} levels deep, not inspected."));
             return (Vec::new(), None, Vec::new());
         }
-        errors = parser_gem_errors(&result, &tokens, text, cfg.target_ruby, &sclass_returns);
+        errors = parser_gem_errors(&result, &tokens, text, cfg.target_ruby, &accepted_offsets, lexer_errors);
+        // The gem's builder gives an empty lonely `else` a nil child, which RuboCop's AST cannot hold.
+        if errors.is_empty() && crate::legacy_syntax::empty_lonely_else(text, &tokens, &edits) {
+            ABORT.with(|a| *a.borrow_mut() = Some("undefined method 'type' for nil".to_string()));
+            return (Vec::new(), None, Vec::new());
+        }
     }
     // Pattern variable names the parser gem's builder rejects, only reached when Prism found no
     // error (a tree walk, so only on trees the depth check below accepts).
@@ -663,13 +700,17 @@ fn investigate(
     // Every file asks this of every cop: each cop's plugin is looked up once per run (#388).
     static PLUGINS: std::sync::LazyLock<Vec<Option<&'static crate::helpers::cop_registry::NativePlugin>>> =
         std::sync::LazyLock::new(|| {
-            crate::cops::ALL.iter().map(|r| crate::helpers::cop_registry::plugin_of(r.name)).collect()
+            crate::plugin::cops().iter().map(|r| crate::helpers::cop_registry::plugin_of(r.name)).collect()
         });
-    let active: Vec<Active> = crate::cops::ALL
+    let mut fatal = None;
+    let active: Vec<Active> = crate::plugin::cops()
         .iter()
         .enumerate()
         .filter(|&(i, r)| selected(r.name) && !only_redundant && cfg.team_has_plugin(PLUGINS[i]))
         .filter_map(|(i, r)| {
+            if PLUGINS[i].is_some() && cfg.missing_default_config_for(r.name) {
+                return None;
+            }
             let c = cfg.cop_at(i, r.name);
             let (mut min, max) = r.cop.ruby_range();
             // rubocop-rails: `Style::HashExcept.minimum_target_ruby_version(2.0)` once it is loaded.
@@ -685,9 +726,27 @@ fn investigate(
             let on = opted_in.contains(&r.name) || (c.enabled && ruby_ok);
             // A cop whose class a `require:`d local file defines or reopens runs in RuboCop (#801).
             let native = !crate::helpers::cop_registry::is_custom(r.name);
+            if on
+                && rails_ok
+                && fatal.is_none()
+                && let Some(v) = c
+                    .get("Include")
+                    .filter(|v| !matches!(v, Value::Null | Value::Bool(false) | Value::Seq(_) | Value::Map(_)))
+            {
+                fatal = Some(format!("undefined method 'each' for {}", v.receiver()));
+            }
+            if on && r.name == "RSpecRails/AvoidSetupHook" && fatal.is_none() {
+                fatal = crate::helpers::cop_registry::rspec_rails_load_error();
+            }
             (on && rails_ok && cfg.relevant(c, path) && native).then_some(Active { name: r.name, cop: r.cop, cfg: c })
         })
         .collect();
+    // FilePatterns.new over an `Include` that is no list, or a cop class that does not load, raises
+    // outside any cop.
+    if fatal.is_some() {
+        ABORT.with(|a| *a.borrow_mut() = fatal);
+        return (Vec::new(), None, Vec::new());
+    }
 
     let program = result.node();
     // Deliberate difference: RuboCop dies with SystemStackError on very deep nesting; rbcop skips the
@@ -714,7 +773,7 @@ fn investigate(
         let config_disabled: Vec<&'static str> = crate::helpers::cop_registry::REGISTRY
             .iter()
             .copied()
-            .filter(|&c| selected(c) && !cfg.cop_enabled(c))
+            .filter(|&c| selected(c) && !cfg.cop_enabled(c) && !cfg.missing_default_config_for(c))
             .collect();
         // DisableNext needs statement bounds before the cops run (disabled ranges gate `add_fix`).
         let bounds = directives::needs_statement_bounds(&src).then(|| StatementBounds::build(&src, &program));
@@ -879,8 +938,11 @@ fn investigate(
         && cfg.relevant(rcfg, path)
         && (!facts.disabled.is_empty() || !facts.comment_config.detached.is_empty())
     {
-        let mut fixes =
-            Fixes { autocorrect: mode.is_some_and(|m| autocorrect::cop_autocorrects(rcfg, m)), ..Fixes::default() };
+        let mut fixes = Fixes {
+            autocorrect: mode.is_some_and(|m| autocorrect::cop_autocorrects(rcfg, m)),
+            todo: autocorrect::todo(true, rcfg, mode),
+            ..Fixes::default()
+        };
         let (mut found, mut state) = (Vec::new(), None);
         let mut cx = Cx {
             src: &src,
@@ -928,6 +990,17 @@ fn investigate(
     }
     for o in out.iter_mut().chain(disabled.iter_mut()) {
         let c = cfg.cop(o.cop);
+        // custom_severity warns for each offense
+        if c.severity.is_none()
+            && let Some(name) = c.get("Severity").filter(|v| !matches!(v, Value::Null | Value::Bool(false)))
+        {
+            let name = crate::config::validator::to_s(name);
+            let warning = format!(
+                "Warning: Invalid severity '{name}'. Valid severities are info, refactor, convention, warning, error, \
+                 fatal."
+            );
+            FILE_ERRORS.with(|e| e.borrow_mut().push((None, warning, true)));
+        }
         // find_severity: the configured Severity, else one the cop passed to add_offense (any
         // but the Convention placeholder), else the department default.
         o.severity = c
@@ -946,8 +1019,8 @@ fn investigate(
     // Runner#check_for_redundant_disables?, after them, which reaches only the source the loop
     // ended with and returns before analyzing when --except names the directive cop. A correcting
     // iteration read it unless --ignore-disable-comments: its offenses asked enabled_lines?.
-    // ponytail: the loop Runner reruns after Lint/RedundantCopDisableDirective corrects is not
-    // followed by another check, so an unread last iteration there would print nothing.
+    // ponytail: a loop rerun after Lint/RedundantCopDisableDirective corrects that ends with a
+    // source already seen is not checked again, so an unread last iteration there would print nothing.
     let warnings = directives::take_warnings_since(warned_before);
     let read = COMMENTS_READ.with(|r| r.get()) || (corrector.is_some() && !directives::ignoring_disable_comments());
     let checked_after = only_redundant
@@ -994,12 +1067,13 @@ fn lint_syntax_offenses(
     let todo = autocorrect::todo(false, cfg.cop("Lint/Syntax"), mode);
     let mut out: Vec<Offense> = errors
         .into_iter()
-        .map(|(start, end, msg)| Offense {
-            start,
-            end,
+        .map(|(start, end, msg)| (start, end, msg, (start, end) == crate::syntax::GLOBAL))
+        .map(|(start, end, msg, global)| Offense {
+            start: if global { 0 } else { start },
+            end: if global { 0 } else { end },
             cop: "Lint/Syntax",
             // Lint/Syntax#add_offense_from_diagnostic: no parser line under LSP (--editor-mode).
-            message: if crate::helpers::lsp::enabled() {
+            message: if global || crate::helpers::lsp::enabled() {
                 msg
             } else {
                 format!(
@@ -1008,7 +1082,7 @@ fn lint_syntax_offenses(
             },
             severity: Severity::Fatal,
             correctable: false,
-            global: false,
+            global,
             corrected: todo,
             source: None,
             disabled: false,
@@ -1033,26 +1107,43 @@ fn parser_gem_errors(
     tokens: &[ruby_prism::Token],
     text: &str,
     target_ruby: f64,
-    sclass_returns: &[usize],
+    accepted_offsets: &[usize],
+    lexer_errors: crate::legacy_syntax::Found,
 ) -> Vec<(usize, usize, String)> {
-    let kept = |e: &ruby_prism::Diagnostic| !tolerated(e, true, target_ruby, text, sclass_returns);
-    // A stray backslash is the parser gem's lexer error: reported, then skipped (no recovery).
-    let bare_backslash = |e: &ruby_prism::Diagnostic| {
-        let loc = e.location();
-        e.type_name() == "unexpected_token_ignore" && text.get(loc.start_offset()..loc.end_offset()) == Some("\\")
+    let kept = |e: &ruby_prism::Diagnostic| !tolerated(e, true, target_ruby, text, accepted_offsets);
+    // `nil = 1`, `self += 1`: the builder's error at the keyword, not Prism's at the operator and
+    // after it.
+    let keyword_targets: Vec<(usize, usize, usize)> = result
+        .errors()
+        .filter_map(|e| crate::legacy_syntax::keyword_target(e.type_name(), e.location().start_offset(), tokens))
+        .collect();
+    let of_keyword_target = |e: &ruby_prism::Diagnostic| {
+        let at = e.location().start_offset();
+        keyword_targets.iter().any(|&(_, operator, after)| {
+            at == operator || (at == after && e.type_name() == "expect_eol_after_statement")
+        })
     };
-    // `@`, `@@` or `$` without a name: the lexer's fatal "unexpected `@'" ends the parse there.
+    let class_names: Vec<usize> = result
+        .errors()
+        .filter(|e| matches!(e.type_name(), "class_name" | "module_name"))
+        .map(|e| e.location().start_offset())
+        .collect();
+    let interpolated_keys: Vec<usize> = result
+        .errors()
+        .filter(|e| e.type_name() == "pattern_hash_key_interpolated")
+        .map(|e| e.location().end_offset())
+        .collect();
+    let kept = |e: &ruby_prism::Diagnostic| {
+        kept(e)
+            && !of_keyword_target(e)
+            // Prism gives up on the pattern after an interpolated key; the builder's error is all.
+            && !(e.type_name() == "expect_in_delimiter" && interpolated_keys.contains(&e.location().start_offset()))
+            // `class ::foo`: the name is the builder's error, not the grammar's.
+            && !(e.type_name() == "constant_path_colon_colon_constant"
+                && class_names.contains(&e.location().start_offset()))
+    };
     let fatal = |e: &ruby_prism::Diagnostic| {
-        let s = e.location().start_offset();
-        // Bytes: Prism can place an error inside a multibyte character (#250).
-        let after = text.as_bytes()[s..].iter().find(|b| !matches!(b, b'@' | b'$'));
-        match e.type_name().trim_end_matches("_3_3") {
-            "incomplete_variable_instance" | "incomplete_variable_class" => !after.is_some_and(|c| c.is_ascii_digit()),
-            "invalid_variable_global" | "instance_variable_bare" | "class_variable_bare" | "global_variable_bare" => {
-                true
-            }
-            _ => false,
-        }
+        crate::legacy_syntax::bare_variable(e.type_name(), e.location().start_offset(), text)
     };
     let fatal_at = result.errors().filter(|e| kept(e) && fatal(e)).map(|e| e.location().start_offset()).min();
     // A string left open at the end of the file: the lexer's fatal string_eof at its opener,
@@ -1066,7 +1157,8 @@ fn parser_gem_errors(
             && k != "string_literal_eof"
             && !(k == "begin_lonely_else" && target_ruby < 2.6)
             && crate::legacy_syntax::class_name_failure(k, l.start_offset(), l.end_offset(), tokens).is_none())
-            || bare_backslash(e)
+            // From 3.2 the grammar has a bare `*` argument.
+            || (k == "expect_expression_after_star" && target_ruby >= 3.2)
     };
     let seed = result
         .errors()
@@ -1111,18 +1203,9 @@ fn parser_gem_errors(
                 tokens,
                 text,
             );
-            if bare_backslash(&e) {
-                return Some((s, end, "bare backslash only allowed before newline".to_string()));
-            }
             if e.type_name() == "parameter_circular" {
                 circular.push((s, end));
                 return None;
-            }
-            if e.type_name() == "regexp_parse_error"
-                && let Some(t) = crate::legacy_syntax::invalid_regexp(e.message(), s, tokens, text)
-            {
-                actions.push(t.1);
-                return Some(t);
             }
             let kind = crate::syntax::parser_gem_kind(e.type_name());
             let t = crate::syntax::translate(kind, e.message(), s, end, text);
@@ -1134,17 +1217,33 @@ fn parser_gem_errors(
         actions.push(e.1);
         semantic.push(e);
     }
+    for &(s, operator, _) in keyword_targets.iter().filter(|t| t.0 < cut) {
+        let end = tokens.iter().find(|t| t.start == s).map_or(operator, |t| t.end);
+        actions.push(end);
+        semantic.push((s, end, "cannot assign to a keyword".to_string()));
+    }
+    let (escapes, bad_escape) = crate::legacy_escapes::errors(tokens, text, target_ruby);
+    let (regexps, symbol) = crate::syntax::literal_errors(&result.node(), text, target_ruby);
+    let raised = symbol.map(|(at, message)| (at, crate::legacy_escapes::Stop::Raised(message)));
+    let bad_literal = [bad_escape, raised].into_iter().flatten().min_by_key(|e| e.0);
+    let literal_at = bad_literal.as_ref().map_or(usize::MAX, |e| e.0);
+    semantic.extend(escapes.into_iter().filter(|e| e.0 < cut).map(|(start, end, m)| (start, end, m.to_string())));
     // Onigmo compile errors of static regexps: semantic errors too (the builder's diagnostic).
-    for e in crate::syntax::regexp_compile_errors(&result.node(), text).into_iter().filter(|e| e.0 < cut) {
+    for e in regexps.into_iter().filter(|e| e.0 < cut && e.1 <= literal_at) {
         actions.push(e.1);
         semantic.push(e);
     }
     actions.sort_unstable();
-    let diags = crate::legacy_syntax::diagnostics(&result.node(), tokens, text, target_ruby, seed, &actions, &circular);
-    // Where racc gave up (an empty message): the lexer never gets further.
+    let (diags, relexed) =
+        crate::legacy_syntax::diagnostics(&result.node(), tokens, text, target_ruby, seed, &actions, &circular);
+    // Where racc gave up (an empty message): the lexer never gets further. From `relexed` on it reads
+    // other tokens than these.
     let stopped = diags.iter().find(|d| d.2.is_empty()).map(|d| d.0);
-    let lexed = |o: &usize| stopped.is_none_or(|s| *o <= s);
-    let (fatal_at, open_string) = (fatal_at.filter(lexed), open_string.filter(lexed));
+    let lexed = |o: &usize| stopped.is_none_or(|s| *o <= s) && *o < relexed;
+    let bad_literal = bad_literal.filter(|e| lexed(&e.0));
+    // A string left open is found last, at the end of the file.
+    let open_string = open_string.filter(|s| lexed(s) && bad_literal.is_none());
+    let fatal_at = fatal_at.filter(lexed);
     // A tolerated `<<''` (ended by the end of the file) counts only on a last line without a
     // newline, where the parser gem never starts the heredoc.
     let heredoc_term: Vec<usize> = result
@@ -1159,13 +1258,31 @@ fn parser_gem_errors(
         .filter(|d| !d.2.is_empty())
         .map(|(s, e, msg)| crate::syntax::translate("", &msg, s, e, text))
         .chain(semantic)
+        .chain(lexer_errors.into_iter().filter(|e| lexed(&e.0)))
         .collect();
     // Whichever stops the parser gem's lexer first (an open string before an `@` on its offset).
-    let first = [open_string.map(|s| (s, 0)), fatal_at.map(|f| (f, 1)), heredoc.as_ref().map(|h| (h.0, 2))]
-        .into_iter()
-        .flatten()
-        .min();
+    let first = [
+        open_string.map(|s| (s, 0)),
+        fatal_at.map(|f| (f, 1)),
+        heredoc.as_ref().map(|h| (h.0, 2)),
+        bad_literal.as_ref().map(|e| (e.0, 3)),
+    ]
+    .into_iter()
+    .flatten()
+    .min();
     match first {
+        Some((f, 3)) => {
+            // Prism may have found the literal open.
+            let f = open_literal.map_or(f, |o| f.min(o.0));
+            errors.retain(|e| e.0 < f);
+            errors.push(match bad_literal {
+                Some((_, crate::legacy_escapes::Stop::Fatal(start, end, message))) => (start, end, message.to_string()),
+                Some((_, crate::legacy_escapes::Stop::Raised(message))) => {
+                    (crate::syntax::GLOBAL.0, crate::syntax::GLOBAL.1, message)
+                }
+                None => unreachable!("the literal found first"),
+            });
+        }
         Some((f, 1)) => {
             errors.retain(|e| e.0 < f);
             errors.push((f, f + 1, format!("unexpected `{}'", text.get(f..f + 1).unwrap_or(""))));
@@ -1641,6 +1758,19 @@ fn autocorrect_allowed(cfg: &CopConfig) -> bool {
 const TOLERATED_ERRORS: &[&str] =
     &["invalid_yield", "invalid_retry_without_rescue", "void_expression", "pattern_capture_in_alternative"];
 
+/// What else Prism finds wrong in the content of a string, symbol or regexp.
+const LITERAL_ERRORS: &[&str] = &[
+    "invalid_escape_character",
+    "invalid_symbol",
+    "regexp_encoding_option_mismatch",
+    "regexp_escaped_non_ascii_in_utf8",
+    "regexp_incompat_char_encoding",
+    "regexp_invalid_unicode_range",
+    "regexp_non_escaped_mbc",
+    "regexp_parse_error",
+    "regexp_utf8_char_non_utf8_regexp",
+];
+
 /// Prism errors the parser gem accepts for the target (an `else` without `rescue` up to 2.5 is
 /// blanked out before Prism parses, see `useless_elses`). Before
 /// 2.7 `def m(x = x)` is only a warning (Lint/CircularArgumentReference); before 3.0 `_1 = x` is
@@ -1651,19 +1781,37 @@ const TOLERATED_ERRORS: &[&str] =
 /// finds it unterminated. Before 2.5 `return` in a class/module body is accepted (the builder's
 /// `invalid_return` check is 2.5+), and below 3.3 in a singleton class body (#640). Before the target that has anonymous forwarding (`&` 3.1, `*`
 /// and `**` 3.2) the grammar fails on the argument, with no "no anonymous ... parameter" error.
+/// In a block or lambda the parser gem accepts any anonymous argument below 3.3, also one that no
+/// parameter list declares or that both the block and the method do (`def m(*)`, `a { |*| b(*) }`).
 pub fn tolerated(
     e: &ruby_prism::Diagnostic,
     parser_gem: bool,
     target_ruby: f64,
     text: &str,
-    sclass_returns: &[usize],
+    accepted_offsets: &[usize],
 ) -> bool {
     let kind = e.type_name();
     (parser_gem && TOLERATED_ERRORS.contains(&kind))
+        // The parser gem's own checks are `legacy_escapes` and `syntax::literal_errors`.
+        || (parser_gem && (kind.starts_with("escape_invalid_") || LITERAL_ERRORS.contains(&kind)))
         || (kind == "return_invalid"
-            && (target_ruby < 2.5 || (parser_gem && sclass_returns.contains(&e.location().start_offset()))))
+            && (target_ruby < 2.5 || (parser_gem && accepted_offsets.contains(&e.location().start_offset()))))
+        || (parser_gem
+            && kind.starts_with("argument_no_forwarding_")
+            && accepted_offsets.contains(&e.location().start_offset()))
         || (kind == "argument_no_forwarding_ampersand" && target_ruby < 3.1)
         || (matches!(kind, "argument_no_forwarding_star" | "argument_no_forwarding_star_star") && target_ruby < 3.2)
+        || (parser_gem
+            && matches!(kind, "argument_conflict_ampersand" | "argument_conflict_star" | "argument_conflict_star_star"))
+        // The gem's builder rejects int, string, symbol, regexp, array and hash literals only.
+        || (parser_gem && kind == "singleton_for_literals" && {
+            let source = &text[e.location().start_offset()..e.location().end_offset()];
+            let number = source.trim_start_matches(['-', '+']);
+            source.starts_with(['`']) || source.starts_with("%x") || source.starts_with("<<") && source.ends_with('`')
+                || number.starts_with(|c: char| c.is_ascii_digit())
+                    && (number.ends_with(['r', 'i'])
+                        || !number.starts_with("0x") && !number.starts_with("0X") && number.contains(['.', 'e', 'E']))
+        })
         || (kind == "parameter_circular" && target_ruby < 2.7)
         || (kind == "parameter_numbered_reserved" && target_ruby < 3.0)
         || ((kind.starts_with("numbered_parameter_") || kind == "expression_not_writable_numbered")

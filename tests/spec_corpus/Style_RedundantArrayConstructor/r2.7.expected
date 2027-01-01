@@ -1,4 +1,4 @@
-==> offenses exit=1 832 <==
+==> offenses exit=1 1742 <==
 000.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 001.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 002.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
@@ -7,8 +7,17 @@
 005.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 006.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 007.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+008.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+008.rb:1:7: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+009.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+009.rb:1:12: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+010.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+010.rb:1:8: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+011.rb:1:10: C: Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+012.rb:1:1: C: Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+013.rb:1:1: C: [Correctable] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 
-==> autocorrect exit=0 816 <==
+==> autocorrect exit=1 1712 <==
 000.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 001.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 002.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
@@ -17,6 +26,15 @@
 005.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 006.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 007.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+008.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+008.rb:1:7: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+009.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+009.rb:1:12: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+010.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+010.rb:1:8: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+011.rb:1:10: C: Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+012.rb:1:1: C: Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
+013.rb:1:1: C: [Corrected] Style/RedundantArrayConstructor: Remove the redundant `Array` constructor.
 
 ==> corrected/000.rb 3 <==
 []
@@ -41,4 +59,20 @@
 
 ==> corrected/007.rb 22 <==
 ['foo', 'bar', 'baz']
+
+==> corrected/008.rb 12 <==
+[[Integer]]
+
+==> corrected/009.rb 6 <==
+[[1]]
+
+==> corrected/010.rb 6 <==
+[[1]]
+
+==> corrected/013.rb 36 <==
+[
+  <<~MSG, # keep
+    text
+  MSG
+]
 

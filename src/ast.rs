@@ -51,9 +51,47 @@ pub fn send_range(call: &CallNode) -> (usize, usize) {
     (loc.start_offset(), end)
 }
 
+/// An attribute call that is written to: the parser `send`/`csend` inside `a.b += 1` and `a.b ||= 1`,
+/// and `a.b` as a target (`rescue => a.b`, `for a.b in c`, `a.b, d = e`).
+pub struct WrittenCall<'pr> {
+    pub receiver: Option<Node<'pr>>,
+    pub dot: Option<ruby_prism::Location<'pr>>,
+    pub selector: Option<ruby_prism::Location<'pr>>,
+    pub csend: bool,
+}
+
+pub fn written_call<'pr>(node: &Node<'pr>) -> Option<WrittenCall<'pr>> {
+    macro_rules! write {
+        ($n:expr) => {{
+            let n = $n;
+            (n.receiver(), n.call_operator_loc(), n.message_loc())
+        }};
+    }
+    let (receiver, dot, selector) = match node {
+        Node::CallOperatorWriteNode { .. } => write!(node.as_call_operator_write_node()?),
+        Node::CallOrWriteNode { .. } => write!(node.as_call_or_write_node()?),
+        Node::CallAndWriteNode { .. } => write!(node.as_call_and_write_node()?),
+        Node::CallTargetNode { .. } => {
+            let n = node.as_call_target_node()?;
+            (Some(n.receiver()), Some(n.call_operator_loc()), Some(n.message_loc()))
+        }
+        _ => return None,
+    };
+    let csend = dot.as_ref().is_some_and(|d| d.as_slice() == b"&.");
+    Some(WrittenCall { receiver, dot, selector, csend })
+}
+
 /// `foo&.bar` (parser `csend`).
 pub fn is_csend(call: &CallNode) -> bool {
     call.call_operator_loc().is_some_and(|l| l.as_slice() == b"&.")
+}
+
+/// `/re/ =~ x` with a static regexp: parser `match_with_lvasgn`, not a `send`. (Prism wraps the call
+/// in a MatchWriteNode when the regexp has named captures.)
+pub fn is_match_with_lvasgn(call: &CallNode) -> bool {
+    call.name().as_slice() == b"=~"
+        && call.call_operator_loc().is_none()
+        && call.receiver().is_some_and(|r| r.as_regular_expression_node().is_some())
 }
 
 /// rubocop-ast ENUMERATOR_METHODS.
@@ -197,9 +235,16 @@ pub fn send_args<'pr>(call: &CallNode<'pr>) -> Vec<Node<'pr>> {
 /// node spans the body statements and clauses only.
 pub fn body_range(body: &Node) -> (usize, usize) {
     let loc = body.location();
-    let Some(b) = body.as_begin_node().filter(|b| b.begin_keyword_loc().is_none()) else {
-        return (loc.start_offset(), loc.end_offset());
-    };
+    match body.as_begin_node().filter(|b| b.begin_keyword_loc().is_none()) {
+        Some(b) => begin_contents_range(&b),
+        None => (loc.start_offset(), loc.end_offset()),
+    }
+}
+
+/// Parser-gem source range of the `rescue`/`ensure` node a BeginNode with such a clause holds, also
+/// when it has its own `begin` keyword (parser's `kwbegin` has that node as its only child).
+pub fn begin_contents_range(b: &ruby_prism::BeginNode) -> (usize, usize) {
+    let loc = b.location();
     let start = [
         b.statements().map(|s| s.location().start_offset()),
         b.rescue_clause().map(|r| r.location().start_offset()),
@@ -218,7 +263,7 @@ pub fn body_range(body: &Node) -> (usize, usize) {
         while let Some(next) = r.subsequent() {
             r = next;
         }
-        resbody_end(&b, &r)
+        resbody_end(b, &r)
     } else {
         b.statements().map_or(loc.end_offset(), |s| s.location().end_offset())
     };

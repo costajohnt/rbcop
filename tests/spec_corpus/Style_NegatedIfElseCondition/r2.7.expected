@@ -1,4 +1,4 @@
-==> offenses exit=1 3318 <==
+==> offenses exit=1 3675 <==
 000.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 001.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 002.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
@@ -21,14 +21,17 @@
 019.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 019.rb:4:3: C: Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 020.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
-024.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
-025.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
-026.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+021.rb:1:6: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+022.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+023.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 027.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
-028.rb:4:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+028.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 029.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+030.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+031.rb:4:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+032.rb:1:1: C: [Correctable] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 
-==> autocorrect exit=0 3276 <==
+==> autocorrect exit=0 3627 <==
 000.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 001.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 002.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
@@ -51,12 +54,15 @@
 019.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 019.rb:2:3: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 020.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
-024.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
-025.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
-026.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+021.rb:1:6: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+022.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+023.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 027.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
-028.rb:4:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+028.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 029.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+030.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+031.rb:4:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
+032.rb:1:1: C: [Corrected] Style/NegatedIfElseCondition: Invert the negated condition and swap the if-else branches.
 
 ==> corrected/000.rb 49 <==
 if x
@@ -177,7 +183,21 @@ if condition.nil?
   foo = 42
 end
 
-==> corrected/024.rb 107 <==
+==> corrected/021.rb 42 <==
+emit(if ready then publish end, fallback)
+
+==> corrected/022.rb 28 <==
+if ready then
+  publish
+end
+
+==> corrected/023.rb 38 <==
+if ready
+# deliver once
+  publish
+end
+
+==> corrected/027.rb 107 <==
 if condition.nil?
   # part A
   # and foo is 42
@@ -188,7 +208,7 @@ else
   foo = 39
 end
 
-==> corrected/025.rb 149 <==
+==> corrected/028.rb 149 <==
 if condition.nil?
   # part B
   # and foo is 3 and bar is 4
@@ -201,7 +221,7 @@ else
   bar = 2
 end
 
-==> corrected/026.rb 55 <==
+==> corrected/029.rb 55 <==
 if condition
   do_c
 else
@@ -210,7 +230,7 @@ else
   do_b
 end
 
-==> corrected/027.rb 48 <==
+==> corrected/030.rb 48 <==
 if condition
   do_c
 else
@@ -218,7 +238,7 @@ else
   do_b
 end
 
-==> corrected/028.rb 70 <==
+==> corrected/031.rb 70 <==
 # outer comment
 do_a
 
@@ -229,7 +249,7 @@ else
   do_a
 end
 
-==> corrected/029.rb 48 <==
+==> corrected/032.rb 48 <==
 if condition
   do_c
 else

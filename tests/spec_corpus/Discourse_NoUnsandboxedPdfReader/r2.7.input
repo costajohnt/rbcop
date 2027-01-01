@@ -1,0 +1,22 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 100 <==
+PDF::Reader.open(path) { |reader| reader.pages.map(&:text) }
+::PDF::Reader.new(StringIO.new(bytes))
+
+==> 001/001.rb 133 <==
+begin
+  DiscourseAi::Completions::SandboxedDocumentExtractor.extract_pdf_pages(path)
+rescue PDF::Reader::MalformedPDFError
+  nil
+end
+

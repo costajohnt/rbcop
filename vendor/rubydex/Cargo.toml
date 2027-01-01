@@ -1,10 +1,11 @@
 # Vendored from the rubydex 0.4.1 gem (its rust/rubydex crate; that manifest still says 0.2.6),
 # the release current when RuboCop 1.91.0 shipped. rbcop patches, marked "rbcop patch": no CLI
 # binaries, no Cypher query engine, no jemalloc, no test files or the modules that load
-# them, and the package name rbcop-rubydex.
+# them, and the package name rbcop-rubydex. Our version is 0.4.1xx: the gem's 0.4.1 plus 100 and
+# one more for each later change here, so it never collides with a gem version.
 [package]
 name = "rbcop-rubydex"
-version = "0.4.1"
+version = "0.4.102"
 edition = "2024"
 rust-version = "1.89.0"
 license = "MIT"
@@ -16,7 +17,7 @@ name = "rubydex"
 crate-type = ["rlib"]
 
 [dependencies]
-ruby-prism = { package = "rbcop-ruby-prism", version = "=1.9.0", path = "../ruby-prism" }
+ruby-prism = { package = "rbcop-ruby-prism", version = "=1.9.100", path = "../ruby-prism" }
 ruby-rbs = "0.3"
 url = "2.5.4"
 xxhash-rust = { version = "0.8.15", features = ["xxh3"] }

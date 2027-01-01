@@ -1,0 +1,6 @@
+==> offenses exit=1 70 <==
+000.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+
+==> autocorrect exit=1 70 <==
+000.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+

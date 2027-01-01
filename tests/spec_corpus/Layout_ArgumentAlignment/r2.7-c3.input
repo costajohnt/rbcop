@@ -1,0 +1,25 @@
+==> .rubocop.yml 210 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_fixed_indentation
+Layout/IndentationWidth:
+  Width: 4
+
+==> 000.rb 46 <==
+assigned_value = match(
+    a,
+    b,
+    c
+)
+
+==> 001.rb 41 <==
+assigned_value = match(a,
+    b,
+    c
+)
+

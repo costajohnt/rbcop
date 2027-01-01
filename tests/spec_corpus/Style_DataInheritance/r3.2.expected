@@ -1,4 +1,4 @@
-==> offenses exit=1 1296 <==
+==> offenses exit=1 2880 <==
 000.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 001.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 002.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
@@ -6,10 +6,21 @@
 004.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 005.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 006.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
-007.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
-008.rb:2:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+007.rb:1:20: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+008.rb:1:20: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+009.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+010.rb:1:20: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+011.rb:1:20: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+012.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+013.rb:1:20: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+014.rb:1:20: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+015.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+016.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+017.rb:1:20: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+018.rb:1:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+019.rb:2:16: C: [Correctable] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 
-==> autocorrect exit=0 1278 <==
+==> autocorrect exit=0 2840 <==
 000.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 001.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 002.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
@@ -17,8 +28,19 @@
 004.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 005.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 006.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
-007.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
-008.rb:2:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+007.rb:1:20: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+008.rb:1:20: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+009.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+010.rb:1:20: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+011.rb:1:20: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+012.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+013.rb:1:20: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+014.rb:1:20: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+015.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+016.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+017.rb:1:20: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+018.rb:1:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
+019.rb:2:16: C: [Corrected] Style/DataInheritance: Don't extend an instance initialized by `Data.define`. Use a block to customize the class.
 
 ==> corrected/000.rb 68 <==
 Person = Data.define(:first_name, :last_name) do
@@ -48,11 +70,48 @@ Person = Data.define(:first_name, :last_name)
 ==> corrected/006.rb 46 <==
 Person = Data.define(:first_name, :last_name)
 
-==> corrected/007.rb 55 <==
+==> corrected/007.rb 56 <==
+foo(Person = Data.define(:first_name, :last_name), bar)
+
+==> corrected/008.rb 56 <==
+foo(Person = Data.define(:first_name, :last_name), bar)
+
+==> corrected/009.rb 56 <==
+Person = Data.define(:first_name, :last_name) # comment
+
+==> corrected/010.rb 73 <==
+foo(Person = Data.define(:first_name, :last_name) do # comment
+end, bar)
+
+==> corrected/011.rb 73 <==
+foo(Person = Data.define(:first_name, :last_name) do # comment
+end, bar)
+
+==> corrected/012.rb 45 <==
+Person = Data.define :first_name, :last_name
+
+==> corrected/013.rb 72 <==
+foo(Person = Data.define(:first_name, # comment
+      :last_name), bar)
+
+==> corrected/014.rb 52 <==
+foo(Person = Data.define(:first_name, :last_name)
+)
+
+==> corrected/015.rb 55 <==
+Person = Data.define :first_name, :last_name while foo
+
+==> corrected/016.rb 43 <==
+(Person = Data.define(:first_name)) && foo
+
+==> corrected/017.rb 44 <==
+foo (Person = Data.define(:first_name)).bar
+
+==> corrected/018.rb 55 <==
 Person = ::Data.define(:first_name, :last_name) do
 end
 
-==> corrected/008.rb 63 <==
+==> corrected/019.rb 63 <==
 # comment
 Person = Data.define(:first_name, :last_name) do
 end

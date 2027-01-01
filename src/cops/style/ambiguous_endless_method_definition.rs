@@ -66,16 +66,16 @@ impl Cop for AmbiguousEndlessMethodDefinition {
         let Some(Some(keyword)) = keyword else { return };
         let msg = format!("Avoid using `{}` statements with endless methods.", text(&keyword));
         let Some(body) = def.body() else { return };
+        if helpers::heredoc::first_heredoc_end(&body).is_some() {
+            return;
+        }
         let args = match (def.parameters(), def.lparen_loc(), def.rparen_loc()) {
             (Some(p), Some(l), Some(r)) if !parameter_nodes(&p).is_empty() => {
                 cx.src.slice(l.start_offset(), r.end_offset()).to_string()
             }
             _ => String::new(),
         };
-        let recv = match (def.receiver(), def.operator_loc()) {
-            (Some(r), Some(op)) => format!("{}{}", node_text(&r), text(&op)),
-            _ => String::new(),
-        };
+        let recv = helpers::endless_method_body_help::receiver_source(cx.src, &def);
         let indent = " ".repeat(cx.src.column(start));
         let width = helpers::alignment::configured_indentation_width(cx).max(0) as usize;
         let replacement = format!(

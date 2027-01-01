@@ -1,0 +1,230 @@
+==> .rubocop.yml 181 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-rspec_rails
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+  TargetRailsVersion: 7.1
+
+==> 000/000_spec.rb 66 <==
+RSpec.describe Foo, type: :model do
+  it do
+    Timecop
+  end
+end
+
+==> 001/001_spec.rb 99 <==
+RSpec.describe Foo, type: :model do
+  it do
+    Timecop.foo
+    Timecop.safe_mode = true
+  end
+end
+
+==> 002/002_spec.rb 73 <==
+RSpec.describe Foo, type: :model do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 003/003_spec.rb 89 <==
+RSpec.describe Foo, type: :model do
+  it do
+    Timecop.freeze { assert true }
+  end
+end
+
+==> 004/004_spec.rb 73 <==
+RSpec.describe Foo, type: :model do
+  it do
+    Timecop.return
+  end
+end
+
+==> 005/005_spec.rb 89 <==
+RSpec.describe Foo, type: :model do
+  it do
+    Timecop.return { assert true }
+  end
+end
+
+==> 006/006_spec.rb 75 <==
+RSpec.describe Foo, type: :model do
+  it do
+    ::Timecop.freeze
+  end
+end
+
+==> 007/007_spec.rb 78 <==
+RSpec.describe Foo, type: :model do
+  it do
+    Foo::Timecop.freeze
+  end
+end
+
+==> 008/008_spec.rb 75 <==
+RSpec.describe Foo, type: :channel do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 009/009_spec.rb 78 <==
+RSpec.describe Foo, type: :controller do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 010/010_spec.rb 75 <==
+RSpec.describe Foo, type: :feature do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 011/011_spec.rb 74 <==
+RSpec.describe Foo, type: :helper do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 012/012_spec.rb 71 <==
+RSpec.describe Foo, type: :job do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 013/013_spec.rb 74 <==
+RSpec.describe Foo, type: :mailer do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 014/014_spec.rb 75 <==
+RSpec.describe Foo, type: :request do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 015/015_spec.rb 75 <==
+RSpec.describe Foo, type: :routing do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 016/016_spec.rb 74 <==
+RSpec.describe Foo, type: :system do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 017/017_spec.rb 72 <==
+RSpec.describe Foo, type: :view do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 018/018_spec.rb 114 <==
+RSpec.describe Foo, type: :request do
+  context 'when frozen' do
+    it do
+      Timecop.freeze
+    end
+  end
+end
+
+==> 019/019_spec.rb 67 <==
+describe Foo, type: :model do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 020/020_spec.rb 111 <==
+RSpec.describe Foo, :aggregate_failures, type: :model, order: :defined do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 021/021_spec.rb 90 <==
+RSpec.describe Foo do
+  it do
+    Timecop.freeze
+    Timecop.return
+    Timecop
+  end
+end
+
+==> 022/022_spec.rb 86 <==
+RSpec.describe Foo, type: :common do
+  it do
+    Timecop.freeze
+    Timecop
+  end
+end
+
+==> 023/023_spec.rb 76 <==
+RSpec.describe Foo, type: spec_type do
+  it do
+    Timecop.freeze
+  end
+end
+
+==> 024/024_spec.rb 23 <==
+Timecop.freeze
+Timecop
+
+==> 025/025_spec.rb 147 <==
+RSpec.describe Foo, type: :model do
+  before do
+    Timecop.freeze
+    Timecop.return
+    Timecop.scale(factor)
+    Timecop.travel(time)
+  end
+end
+
+==> 026/026_spec.rb 103 <==
+RSpec.describe Foo, type: :model do
+  around do |example|
+    Timecop.freeze
+    example.run
+  end
+end
+
+==> 027/027_spec.rb 121 <==
+RSpec.describe Foo, type: :model do
+  Timecop.freeze
+  Timecop.return
+  Timecop.scale(factor)
+  Timecop.travel(time)
+end
+
+==> 028/028_spec.rb 83 <==
+RSpec.describe Foo, type: :model do
+  before(:all) do
+    Timecop.freeze
+  end
+end
+
+==> 029/029_spec.rb 85 <==
+RSpec.describe Foo, type: :model do
+  before(:suite) do
+    Timecop.freeze
+  end
+end
+

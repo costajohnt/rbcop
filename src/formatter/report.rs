@@ -199,6 +199,10 @@ impl Formatter for Json {
         Ok(())
     }
 
+    fn prints_raw_bytes(&self) -> bool {
+        false
+    }
+
     fn file_finished(&mut self, _out: &mut String, cx: &Ctx, f: &FileOut) {
         let offs: Vec<String> = f.offenses.iter().map(|o| hash_for_offense(o, f.config)).collect();
         let path = cx.smart_path(f.path);
@@ -292,6 +296,10 @@ impl Rdjson {
 }
 
 impl Formatter for Rdjson {
+    fn prints_raw_bytes(&self) -> bool {
+        false
+    }
+
     fn file_finished(&mut self, _out: &mut String, cx: &Ctx, f: &FileOut) {
         self.diagnostics.extend(f.offenses.iter().map(|o| Self::diagnostic(cx, f.path, o)));
         // RdjsonFormatter#minimum_severity_to_fail: `--fail-level`, else refactor (not
@@ -446,8 +454,11 @@ fn xml(s: &str) -> String {
 /// The cops RuboCop's registry knows that rbcop can report (its own plus Lint/Syntax), in registry
 /// (load) order as Registry#enabled lists them.
 fn known_cops() -> Vec<&'static str> {
-    let mut v: Vec<&'static str> =
-        crate::cops::ALL.iter().map(|r| r.name).filter(|n| crate::helpers::cop_registry::is_registered(n)).collect();
+    let mut v: Vec<&'static str> = crate::plugin::cops()
+        .iter()
+        .map(|r| r.name)
+        .filter(|n| crate::helpers::cop_registry::is_registered(n))
+        .collect();
     v.push("Lint/Syntax");
     v.sort_by_cached_key(|c| crate::autocorrect::registry_index(c));
     v
@@ -467,7 +478,7 @@ impl Formatter for Junit {
                 continue;
             }
             // Registry#enabled: --only names are enabled outright, others by config.
-            if !f.config.cop_enabled(cop) {
+            if !f.config.cop_enabled(cop) || f.config.missing_default_config_for(cop) {
                 continue;
             }
             let target: Vec<&Off> = f.offenses.iter().filter(|o| o.cop == cop).collect();
@@ -562,6 +573,10 @@ pub(super) struct Html {
 }
 
 impl Formatter for Html {
+    fn prints_raw_bytes(&self) -> bool {
+        false
+    }
+
     fn file_finished(&mut self, _out: &mut String, _cx: &Ctx, f: &FileOut) {
         self.offenses += f.offenses.len();
         self.files.push((f.path.to_path_buf(), f.offenses.clone()));
@@ -613,16 +628,13 @@ impl Formatter for Html {
                         o.line
                     );
                     if !o.source_line.trim_matches(|c| " \t\n\x0b\x0c\r\0".contains(c)).is_empty() {
-                        let (b, e) = o.highlight();
-                        let line: Vec<char> = o.source_line.chars().collect();
-                        let before: String = line[..b].iter().collect();
-                        let after: String = line[e..].iter().collect();
+                        let [before, area, after] = o.pieces();
                         let ell = if o.single_line() { "" } else { " <span class=\"extra-code\">...</span>" };
                         let _ = write!(
                             s,
                             "\n            <pre><code>{}<span class=\"highlight {sev}\">{}</span>{}{ell}</code></pre>\n            ",
                             html(&before),
-                            html(&o.highlighted()),
+                            html(&area),
                             html(&after)
                         );
                     }
@@ -761,6 +773,10 @@ fn sarif_level(sev: &str) -> &'static str {
 }
 
 impl Formatter for Sarif {
+    fn prints_raw_bytes(&self) -> bool {
+        false
+    }
+
     fn file_finished(&mut self, _out: &mut String, cx: &Ctx, f: &FileOut) {
         // fingerprints_for: a repeat of a line hash within the file gets a `:N` suffix.
         let mut line_hash_counts: HashMap<String, usize> = HashMap::new();
@@ -773,7 +789,9 @@ impl Formatter for Sarif {
                     self.rules.len() - 1
                 }
             };
-            let line_hash = sha256_hex(format!("{}{}", o.cop, o.source_line).as_bytes());
+            let line = format!("{}{}", o.cop, o.source_line);
+            let line_hash =
+                if o.binary { sha256_hex(&crate::source::printed(&line)) } else { sha256_hex(line.as_bytes()) };
             let count = line_hash_counts.entry(line_hash.clone()).or_default();
             *count += 1;
             let hash = if *count == 1 { line_hash } else { format!("{line_hash}:{count}") };

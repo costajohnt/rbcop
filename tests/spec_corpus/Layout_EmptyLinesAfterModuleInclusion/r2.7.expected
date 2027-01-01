@@ -1,4 +1,4 @@
-==> offenses exit=1 2640 <==
+==> offenses exit=1 2971 <==
 000.rb:1:1: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 001.rb:1:1: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 002.rb:1:1: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
@@ -23,8 +23,11 @@
 039.rb:2:3: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 040.rb:2:3: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 041.rb:2:3: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
+060.rb:2:3: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
+061.rb:2:31: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
+062.rb:2:3: C: [Correctable] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 
-==> autocorrect exit=0 2592 <==
+==> autocorrect exit=0 2917 <==
 000.rb:1:1: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 001.rb:1:1: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 002.rb:1:1: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
@@ -49,6 +52,9 @@
 039.rb:2:3: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 040.rb:2:3: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 041.rb:2:3: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
+060.rb:2:3: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
+061.rb:2:31: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
+062.rb:2:3: C: [Corrected] Layout/EmptyLinesAfterModuleInclusion: Add an empty line after module inclusion.
 
 ==> corrected/000.rb 34 <==
 include Foo
@@ -228,5 +234,34 @@ Class.new do
 
   def do_something
   end
+end
+
+==> corrected/060.rb 83 <==
+class Foo
+  include Module.new(<<~EOS)
+    str
+  EOS
+
+  def do_something
+  end
+end
+
+==> corrected/061.rb 96 <==
+class Foo
+  include Module.new(<<~EOS); include Bar
+    str
+  EOS
+
+  def do_something
+  end
+end
+
+==> corrected/062.rb 85 <==
+class Foo
+  include Bar; do_something(<<~EOS)
+    str
+  EOS
+
+  do_something_else
 end
 

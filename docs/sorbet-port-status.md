@@ -4,7 +4,7 @@ Tracking issue #760 (part of #736). rubocop-sorbet 0.17.2 is ported natively in 
 the integration branch `feat/sorbet-plugin`, which merges to master once all four are in. Until
 then the plugin is wired as a native plugin (vendored `config/plugins/rubocop-sorbet.yml`,
 `NATIVE_PLUGINS`, registry.tsv, the oracle set `oracle-sorbet`) and the cops not ported yet go to
-the RuboCop fallback like any unimplemented cop (`src/fallback.rs`). `scripts/check-plugins.sh`
+the RuboCop fallback like any unimplemented cop (`src/cli/fallback.rs`). `scripts/check-plugins.sh`
 checks only the cops `src/cops` implements, so each batch extends the gate by landing its cops.
 
 ## Per batch

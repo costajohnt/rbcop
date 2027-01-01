@@ -43,41 +43,50 @@ obj.print
 something.p
 nothing.pp
 
-==> 011/011_spec.rb 41 <==
+==> 011/011_spec.rb 71 <==
+let(:p) { parent }
+
+it { expect(relatives).to match_array [p, child] }
+
+==> 012/012_spec.rb 41 <==
 print
 pp
 puts
 $stdout.write
 STDERR.write
 
-==> 012/012_spec.rb 16 <==
+==> 013/013_spec.rb 59 <==
+puts 'error' unless success?
+print 'retrying' while retry?
+
+==> 014/014_spec.rb 16 <==
 p(do_something)
 
-==> 013/013_spec.rb 15 <==
+==> 015/015_spec.rb 15 <==
 p.do_something
 
-==> 014/014_spec.rb 37 <==
+==> 016/016_spec.rb 37 <==
 p(class: 'this `p` method is a DSL')
 
-==> 015/015_spec.rb 28 <==
+==> 017/017_spec.rb 28 <==
 p(&:this_p_method_is_a_dsl)
 
-==> 016/016_spec.rb 50 <==
+==> 018/018_spec.rb 50 <==
 # phlex-rails gem.
 div do
   p { 'Some text' }
 end
 
-==> 017/017_spec.rb 26 <==
+==> 019/019_spec.rb 26 <==
 obj.write { do_somethig }
 
-==> 018/018_spec.rb 31 <==
+==> 020/020_spec.rb 31 <==
 obj.write { do_something(_1) }
 
-==> 019/019_spec.rb 16 <==
+==> 021/021_spec.rb 16 <==
 p&.do_something
 
-==> 020/020_spec.rb 53 <==
+==> 022/022_spec.rb 53 <==
 # print "test"
 # p
 # $stdout.write

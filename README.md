@@ -2,13 +2,13 @@
 
 <p align="center"><img src="docs/rbcop.jpg" alt="rbcop logo: a rust-colored shield with a ruby" width="480"></p>
 
-Drop-in replacement for RuboCop 1.92.2. Same config, same command line, same output, [2.4x to 25x faster](#speed) than `rubocop --parallel` in CI (20x to 25x when rbcop implements every enabled cop).
+Drop-in replacement for RuboCop 1.93.0. Same config, same command line, same output, [2.3x to 20x faster](#speed) than `rubocop --parallel` in CI (17x to 20x when rbcop implements every enabled cop).
 
 `gem "rbcop", require: false`, then `bundle exec rbcop`.
 
-A reimplementation of [RuboCop](https://github.com/rubocop/rubocop) 1.92.2 in Rust, built on [Prism](https://github.com/ruby/prism) (`ruby-prism` crate).
+A reimplementation of [RuboCop](https://github.com/rubocop/rubocop) 1.93.0 in Rust, built on [Prism](https://github.com/ruby/prism) (`ruby-prism` crate).
 
-The target is byte-identical output: same offenses, ranges, messages, `[Correctable]` flags, autocorrections, formatter output and exit status as RuboCop 1.92.2 for the same files and configuration. All 613 cops in RuboCop's `config/default.yml` are implemented. rubocop-performance, rubocop-rails, rubocop-minitest, rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara, rubocop-thread_safety, rubocop-sorbet, rubocop-packaging, rubocop-rake and rubocop-graphql run natively ([docs/plugins.md](docs/plugins.md)). Other plugins (rubocop-i18n and so on) and custom cops do not; rbcop hands them to RuboCop when one is installed, and otherwise says which cops it skips (see [Plugins and custom cops](#plugins-and-custom-cops)).
+The target is byte-identical output: same offenses, ranges, messages, `[Correctable]` flags, autocorrections, formatter output and exit status as RuboCop 1.93.0 for the same files and configuration. All 613 cops in RuboCop's `config/default.yml` are implemented. rubocop-performance, rubocop-rails, rubocop-minitest, rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara, rubocop-thread_safety, rubocop-sorbet, rubocop-packaging, rubocop-rake, rubocop-graphql, rubocop-shopify, the standard family (standard-custom, standard-performance, standard-rails), rubocop-discourse and rubocop-i18n run natively ([docs/plugins.md](docs/plugins.md)). Other plugins (rubocop-require_tools and so on) and custom cops do not; rbcop hands them to RuboCop when one is installed, and otherwise says which cops it skips (see [Plugins and custom cops](#plugins-and-custom-cops)).
 
 ## Install
 
@@ -56,11 +56,13 @@ for offense in &report.offenses {
 let catalog = rbcop::cops(); // every implemented cop, and whether it can correct
 ```
 
-`report.warnings` holds what the command line prints as warnings for the file (a directive naming no department, a cop's own warning) and `report.errors` the failures; neither is an offense. The API is on [docs.rs](https://docs.rs/rbcop). Any release before 1.0 may change it, so pin an exact version (`rbcop = "=0.4.0"`). A build that has another version of Prism cannot link rbcop.
+`report.warnings` holds what the command line prints as warnings for the file (a directive naming no department, a cop's own warning) and `report.errors` the failures; neither is an offense. The API is on [docs.rs](https://docs.rs/rbcop). Any release before 1.0 may change it, so pin an exact version (`rbcop = "=0.11.0"`). A build that has another version of Prism cannot link rbcop.
+
+A program can also add its own cops, to these calls or to a command line of its own: see [docs/custom-cops.md](docs/custom-cops.md).
 
 ## Usage
 
-The command line is RuboCop's. Options, `.rubocop.yml` lookup and inheritance, `RUBOCOP_OPTS`, `.rubocop` argument files, inline `# rubocop:disable` / `enable` / `todo` comments, output and exit status follow RuboCop 1.92.2.
+The command line is RuboCop's. Options, `.rubocop.yml` lookup and inheritance, `RUBOCOP_OPTS`, `.rubocop` argument files, inline `# rubocop:disable` / `enable` / `todo` comments, output and exit status follow RuboCop 1.93.0.
 
 ```sh
 rbcop [options] [paths...]
@@ -75,16 +77,16 @@ All builtin formatters are supported (`-f json` is documented, with the exit cod
 
 ## Plugins and custom cops
 
-rbcop reads plugin configuration (`plugins:` and `require:` gems contribute their `config/default.yml`), and runs natively the cops it implements: RuboCop's own and those of the plugins in [docs/plugins.md](docs/plugins.md) (rubocop-performance, rubocop-rails, rubocop-minitest, rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara, rubocop-thread_safety, rubocop-sorbet, rubocop-packaging, rubocop-rake, rubocop-graphql). Cops it cannot run (other plugins such as rubocop-i18n, custom cops from `require: ./lib/cops/my_cop.rb`) go to RuboCop: the fallback.
+rbcop reads plugin configuration (`plugins:` and `require:` gems contribute their `config/default.yml`), and runs natively the cops it implements: RuboCop's own and those of the plugins in [docs/plugins.md](docs/plugins.md) (rubocop-performance, rubocop-rails, rubocop-minitest, rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara, rubocop-thread_safety, rubocop-sorbet, rubocop-packaging, rubocop-rake, rubocop-graphql, standard-custom, standard-performance, standard-rails, rubocop-shopify, rubocop-discourse, rubocop-i18n). Cops it cannot run (other plugins such as rubocop-require_tools, custom cops from `require: ./lib/cops/my_cop.rb`) go to RuboCop: the fallback. To run a project's own cops without RuboCop, write them in Rust and build rbcop with them ([docs/custom-cops.md](docs/custom-cops.md)); [docs/porting-custom-cops.md](docs/porting-custom-cops.md) is the procedure for porting existing Ruby cops, with scripts that start the crate and prove the output identical.
 
-The fallback is on by default and needs a RuboCop. rbcop uses `RBCOP_RUBOCOP` when set (for example `RBCOP_RUBOCOP="bin/rubocop"`), else `bundle exec rubocop` when the project's `Gemfile.lock` has the rubocop gem, else `rubocop` on `PATH`. It runs RuboCop once more for exactly the cops rbcop cannot run (`--except` every cop rbcop implements) with the same configuration and options, and merges its offenses into its own report, so formatters, `--fail-level` and the exit status see one run. RuboCop parses only the files one of those cops may inspect (enabled there, its `Include`/`Exclude`, or an enable directive). With the result cache on, each file's fallback offenses are cached too (keyed also on the RuboCop command and the contents of the Ruby files RuboCop has loaded, as RuboCop's own cache is), so on a warm run RuboCop skips the unchanged files (it still starts: it loads the required code, and prints what that prints, on every run). The saving is smaller than without the fallback, since RuboCop still parses the files it gets, but core cops no longer run in Ruby. A project that needs no fallback never starts RuboCop. If RuboCop fails to run (say `bundle exec` outside an installed bundle), rbcop exits 2 with its error.
+The fallback is on by default and needs a RuboCop. rbcop uses `RBCOP_RUBOCOP` when set (for example `RBCOP_RUBOCOP="bin/rubocop"`), else `bundle exec rubocop` when the project's `Gemfile.lock` has the rubocop gem, else `rubocop` on `PATH`. It runs RuboCop once more for exactly the cops rbcop cannot run (`--except` every cop rbcop implements) with the same configuration and options, and merges its offenses into its own report, so formatters, `--fail-level` and the exit status see one run. RuboCop parses only the files one of those cops may inspect (enabled there, its `Include`/`Exclude`, or an enable directive). With the result cache on, each file's fallback offenses are cached too (keyed also on the RuboCop command, the contents of the Ruby files RuboCop has loaded and the cops' `external_dependency_checksum`, as RuboCop's own cache is), so on a warm run RuboCop skips the unchanged files (it still starts: it loads the required code, and prints what that prints, on every run). The saving is smaller than without the fallback, since RuboCop still parses the files it gets, but core cops no longer run in Ruby. A project that needs no fallback never starts RuboCop. If RuboCop fails to run (say `bundle exec` outside an installed bundle), rbcop exits 2 with its error.
 
-RuboCop loads the project's Ruby (its Gemfile, plugins, cop files), as it would if you ran it, so rbcop says so first on stderr: `rbcop: running bundle exec rubocop for 6 cops it does not implement (I18n/GetText: 4, I18n/RailsI18n: 2); set RBCOP_FALLBACK=0 to skip RuboCop` (stdout is unchanged; no line under `RBCOP_FALLBACK=1`, which asked for it). Under `--lsp`, `--mcp`, the server options, `--editor-mode` or `--stdin` (an editor opening a project), wherever they come from (command line, `.rubocop`, `RUBOCOP_OPTS`), the fallback and the hand-off run only with `RBCOP_FALLBACK=1`. `RBCOP_FALLBACK=0` turns it off: no Ruby is started for it at all. rbcop also runs `ruby` to render ERB in config files and to fetch remote `inherit_from` URLs, only when the config has them; [docs/known-gaps.md](docs/known-gaps.md) ("Security: when rbcop runs Ruby") lists every case and how to avoid each.
+RuboCop loads the project's Ruby (its Gemfile, plugins, cop files), as it would if you ran it, so rbcop says so first on stderr: `rbcop: running bundle exec rubocop for 1 cop it does not implement (Require: 1); set RBCOP_FALLBACK=0 to skip RuboCop` (stdout is unchanged; no line under `RBCOP_FALLBACK=1`, which asked for it). Under `--lsp`, `--mcp`, the server options, `--editor-mode` or `--stdin` (an editor opening a project), wherever they come from (command line, `.rubocop`, `RUBOCOP_OPTS`), the fallback and the hand-off run only with `RBCOP_FALLBACK=1`. `RBCOP_FALLBACK=0` (or `false`, `no`, `off`) turns it off: no Ruby is started for it at all. rbcop also runs `ruby` to render ERB in config files and to fetch remote `inherit_from` URLs, only when the config has them; [docs/known-gaps.md](docs/known-gaps.md) ("Security: when rbcop runs Ruby") lists every case and how to avoid each.
 
 With no RuboCop found, or with `RBCOP_FALLBACK=0`, rbcop skips those cops and says so on stderr instead of skipping them silently:
 
 ```
-rbcop: not running 6 cops it does not implement (I18n/GetText: 4, I18n/RailsI18n: 2); set RBCOP_FALLBACK=1 to run them with RuboCop
+rbcop: not running 1 cop it does not implement (Require: 1); set RBCOP_FALLBACK=1 to run them with RuboCop
 rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, put rubocop on PATH, or set RBCOP_RUBOCOP
 ```
 
@@ -94,10 +96,14 @@ rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, p
 
 `--no-ruby` (or `RBCOP_NO_RUBY=1`), rbcop's own option, guarantees rbcop never starts `ruby`, `rubocop` or `bundle`, whatever `RBCOP_FALLBACK` says: for a pinned binary in an environment without Ruby. The cops the fallback would run are skipped and reported (on stderr, and as `skipped_cops` and `skipped_ruby_code` in `-f json`); anything else that needs Ruby (ERB in config files, remote `inherit_from`, `inherit_gem`, `AllCops/ProjectIndexIncludesGems`, `-r`, `--plugin`, custom formatter classes) fails with exit 2 and a `rbcop: --no-ruby: ...` error. [docs/known-gaps.md](docs/known-gaps.md) ("Security: when rbcop runs Ruby") has the details.
 
+When the project's `Gemfile.lock` has another version of RuboCop, or of a plugin the configuration loads, than rbcop implements, rbcop names them in one line on stderr: `rbcop: the lockfile has rubocop-rspec 3.11.0 (rbcop implements 3.12.0): offenses can differ; set RBCOP_VERSION_NOTICE=0 to hide this`. stdout and the exit status are unchanged, and editors, servers and `--stdin` never get the line.
+
+`rbcop --rbcop-version` prints the version of rbcop itself. `-v` and `-V` print what RuboCop's do.
+
 Limits of the fallback:
 
-- With `-a`/`-A`, RuboCop corrects its cops first, then rbcop corrects the result; the two never iterate together, so a correction that triggers the other side's cop is fixed on the next run, and a formatter that quotes source lines (the default one) quotes rbcop's own offenses from the source RuboCop corrected.
-- `--diff` does not use the fallback (the RuboCop child corrects by writing files; with `RBCOP_FALLBACK=1` the combination is refused). `--stdin` uses it only with `RBCOP_FALLBACK=1` (above): the child reads the same source and, with `-a`/`-A`, corrects it before rbcop does.
+- With `-a`/`-A`, RuboCop corrects its cops first, then rbcop corrects the result; the two never iterate together, so a correction that triggers the other side's cop is fixed on the next run. Each side locates its offenses, and a formatter that quotes source lines (the default one) quotes them, in the source that side saw: where both correct the same file, a position can differ from RuboCop's by what the other side's corrections moved (docs/known-gaps.md).
+- `--diff` does not use the fallback (the RuboCop child corrects by writing files; with `RBCOP_FALLBACK=1` the combination is refused). `--stdin` uses it only with `RBCOP_FALLBACK=1` (above): the child reads the same source and, with `-a`/`-A`, corrects it before rbcop does. `--lsp` and `--mcp` also use it only with `RBCOP_FALLBACK=1`, and keep one RuboCop running for all requests.
 - What a fallback cop prints itself (rubocop-require_tools' `Note: Could not load` lines) comes before rbcop's report instead of interleaved with RuboCop's.
 - `Lint/RedundantCopDisableDirective` never reports a directive naming a plugin or custom cop rbcop does not implement (nor a `disable all` while one is loaded), with or without the fallback; RuboCop reports those that turn out redundant (docs/known-gaps.md).
 - The `offenses` formatter does not mark plugin cops `[Safe Correctable]`, and `--display-only-safe-correctable` leaves them out.
@@ -108,46 +114,50 @@ Limits of the fallback:
 
 | Corpus | Offenses (RuboCop = rbcop) | Differences |
 |---|---:|---:|
-| specs (RuboCop's spec examples) | 78,225 | 0 |
-| rails | 371,067 | 0 |
-| discourse | 904,224 | 0 |
+| specs (RuboCop's spec examples) | 78,210 | 0 |
+| rails | 371,066 | 0 |
+| discourse | 904,223 | 0 |
 | rubocop-src | 34,217 | 0 |
 | jekyll | 15,205 | 0 |
-| chef | 170,319 | 0 |
+| chef | 170,322 | 0 |
 | fastlane | 118,997 | 0 |
 | brew | 257,246 | 0 |
 | mastodon | 73,881 | 0 |
 
-Counts are from the gate run on 2026-11-19 at commit 831eea1 against RuboCop 1.92.2.
+Counts are from the gate run on 2026-12-24 at commit 22b9e265 against RuboCop 1.93.0.
 
 `scripts/check-cold.sh` covers cops that rarely fire on those corpora, using RuboCop's own spec examples with their config variants: 1,443 offenses, 0 differences, and `-A` output identical to a live `rubocop -A` run. `scripts/check-autocorrect.sh` and `scripts/check-autocorrect-all.sh` compare `-a`/`-A` output with RuboCop on corpus files. Files skipped by the gates are listed in `scripts/check-skip.txt`, `scripts/cold-skip.txt` and `scripts/autocorrect-skip.txt`, with the reasons in docs/known-gaps.md.
 
 ## Speed
 
-CI-shaped runs (Linux container, 4 vCPUs, each project's own config, RuboCop 1.92.2 with an empty result cache, median of 3): rbcop is 20x to 25x faster than `rubocop --parallel` where it implements every enabled cop (rails, brew). Where the config enables cops rbcop does not implement, rbcop runs them with RuboCop (on by default, see [Plugins and custom cops](#plugins-and-custom-cops)), and that RuboCop child takes most of the time: 2.4x to 6.4x. With `RBCOP_FALLBACK=0` (those cops skipped) it is 16x to 21x there.
+CI-shaped runs (Linux container, 4 CPU cores, each project's own config, rbcop 0.9.0 and RuboCop 1.93.0 with an empty result cache, median of 3): rbcop is 17x to 20x faster than `rubocop --parallel` where it implements every enabled cop (rails, brew). Where the config enables cops rbcop does not implement, rbcop runs them with RuboCop (on by default, see [Plugins and custom cops](#plugins-and-custom-cops)), and that RuboCop child takes most of the time: 2.3x to 6.3x. With `RBCOP_FALLBACK=0` (those cops skipped) it is 15x to 18x there.
 
 | Codebase | Files | `rubocop --parallel` | rbcop | Speedup | rbcop, `RBCOP_FALLBACK=0` | Speedup |
 |---|---:|---:|---:|---:|---:|---:|
-| rails | 3,476 | 51.2 s | 2.02 s | 25x | | |
-| discourse | 12,441 | 142.4 s | 48.67 s | 2.9x | 6.80 s | 21x |
-| mastodon | 3,297 | 61.8 s | 9.73 s | 6.4x | 3.91 s | 16x |
-| brew | 1,977 | 71.1 s | 3.51 s | 20x | | |
-| solidus | 2,171 | 28.5 s | 9.78 s | 2.9x | 1.53 s | 19x |
-| fastlane | 1,355 | 30.6 s | 12.93 s | 2.4x | 1.57 s | 19x |
+| rails | 3,476 | 28.4 s | 1.39 s | 20x | | |
+| discourse | 12,441 | 79.7 s | 28.89 s | 2.8x | 4.72 s | 17x |
+| mastodon | 3,297 | 40.6 s | 6.48 s | 6.3x | 2.74 s | 15x |
+| brew | 1,977 | 42.7 s | 2.58 s | 17x | | |
+| solidus | 2,171 | 17.4 s | 6.14 s | 2.8x | 1.00 s | 17x |
+| fastlane | 1,355 | 18.1 s | 7.72 s | 2.3x | 1.02 s | 18x |
 
-rbcop with a warm result cache (an unchanged tree, as RuboCop's cache serves it) takes about 3% of the CPU time of an uncached run: 0.9 s of CPU instead of 27 s on rails, 3.0 s instead of 82 s on discourse. Method, 2 vCPU numbers and raw data: [docs/benchmarks.md](docs/benchmarks.md).
+With a warm result cache (an unchanged tree) rbcop takes 0.2 to 1.4 s on these projects and RuboCop 1.5 to 3.9 s, except on discourse: there 0.9.0 takes 26 s and RuboCop 5.2 s, because rbcop's entries go over the cache's size limit (#1000, fixed in 0.10.0). Method, 2-core numbers and raw data: [docs/benchmarks.md](docs/benchmarks.md).
 
 ## Gates
 
 ```sh
 scripts/ci.sh   # cargo fmt --check, clippy -D warnings, cargo build and cargo test (all --release --locked)
-RBCOP_CORPUS=<corpus dir> RBCOP_ORACLE=<oracle dir> RUBOCOP=<rubocop 1.92.2> scripts/ci.sh
+RBCOP_CORPUS=<corpus dir> RBCOP_ORACLE=<oracle dir> RUBOCOP=<rubocop 1.93.0> scripts/ci.sh
                 # the above plus check-cops.sh all, check-cold.sh and check-plugins.sh
 ```
 
-`cargo test` replays recorded RuboCop output: every cop's RuboCop spec examples with their config variants, offenses and `-A` results (`tests/spec_corpus`, recorded by `scripts/record-spec-corpus.sh`), config scenarios (`tests/scenarios`), formatter and CLI goldens (`tests/formatters`), `--show-cops` (`tests/show_cops`) and autocorrect cases (`tests/autocorrect`). The scripts that record them (`scripts/record-spec-corpus.sh`, `scripts/scenarios.sh`, `scripts/formatters.sh`, `scripts/show-cops.sh`, `tests/autocorrect/record.sh`) and the oracle, autocorrect and cold-corpus gates need RuboCop 1.92.2 as `$RUBOCOP` or on `PATH`. Each script's header documents its arguments and environment.
+`cargo test` replays recorded RuboCop output: every cop's RuboCop spec examples with their config variants, offenses and `-A` results (`tests/spec_corpus`, recorded by `scripts/record-spec-corpus.sh`), config scenarios (`tests/scenarios`), formatter and CLI goldens (`tests/formatters`), `--show-cops` (`tests/show_cops`) and autocorrect cases (`tests/autocorrect`). The scripts that record them (`scripts/record-spec-corpus.sh`, `scripts/scenarios.sh`, `scripts/formatters.sh`, `scripts/show-cops.sh`, `tests/autocorrect/record.sh`) and the oracle, autocorrect and cold-corpus gates need RuboCop 1.93.0 as `$RUBOCOP` or on `PATH`. Each script's header documents its arguments and environment.
 
 [docs/porting-cops.md](docs/porting-cops.md) describes how a cop is ported and checked, including how the corpora and oracles are laid out. [docs/rubocop-config-semantics.md](docs/rubocop-config-semantics.md) describes the configuration rules `src/config/` follows. [docs/upgrading-rubocop.md](docs/upgrading-rubocop.md) is the process for moving to a new RuboCop release.
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) covers reporting a difference from RuboCop, recording fixtures and what CI runs.
 
 ## License and credits
 

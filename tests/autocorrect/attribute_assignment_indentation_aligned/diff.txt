@@ -1,0 +1,825 @@
+and.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+and.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+and.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+args_in.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+args_in.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+args_in.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+arr.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 1.
+arr.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 4.
+arr.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 7.
+arr.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 10.
+array_el.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+array_el.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+array_el.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+asg.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+asg.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 4.
+asg.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 10.
+block.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.map` on line 1.
+block.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.map` on line 4.
+block.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.map` on line 7.
+block.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.map` on line 10.
+call.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+call.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+call.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+chain.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+chain.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+chain.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+chain2.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 1.
+chain2.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 4.
+chain2.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 7.
+chain2.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 10.
+chain3.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 1.
+chain3.rb:7:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 5.
+chain3.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 9.
+chain3.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 13.
+colon.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+colon.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+colon.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+comment.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+comment.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+comment.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+cond.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+cond.rb:7:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 6.
+cond.rb:12:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 11.
+cond.rb:17:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 16.
+csend.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+csend.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+csend.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+defbody.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not -2) spaces for indenting an expression spanning multiple lines.
+defbody.rb:8:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+defbody.rb:18:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 5) spaces for indenting an expression spanning multiple lines.
+for.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+for.rb:12:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+for.rb:17:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+hash2.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+hash2.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 4.
+hash2.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 7.
+hash2.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 10.
+hashrecv.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 1.
+hashrecv.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 4.
+hashrecv.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 7.
+hashrecv.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 10.
+index.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+index.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+index.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+inner.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+inner.rb:10:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+inner.rb:14:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+masgn.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+masgn.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+masgn.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+masgn2.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+masgn2.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+masgn2.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+mchain.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.b` on line 1.
+mchain.rb:7:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.b` on line 5.
+mchain.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.b` on line 9.
+mchain.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.b` on line 13.
+multival.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+multival.rb:12:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+multival.rb:17:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+nested.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+nested.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+nested.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+op.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+op.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+op.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+opr.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+opr.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 4.
+opr.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 10.
+or.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+or.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+or.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+paren.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+paren.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+paren.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+rescue.rb:4:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+rescue.rb:18:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+rescue.rb:25:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+ret.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+ret.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 4.
+ret.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 7.
+setter.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+setter.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+setter.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+splat.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+splat.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+splat.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+trail.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+trail.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+trail.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+val.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 2.
+val.rb:7:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 6.
+val.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 10.
+val.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 14.
+valop.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 1.
+valop.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 4.
+valop.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 7.
+valop.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 10.
+valop2.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 2.
+valop2.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 10.
+valop2.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 14.
+
+--- a/and.rb
++++ b/and.rb
+@@ -1,11 +1,11 @@
+ foo
+-.bar &&= 1
++  .bar &&= 1
+ 
+ foo
+   .bar &&= 1
+ 
+ foo
+-    .bar &&= 1
++  .bar &&= 1
+ 
+ foo
+-       .bar &&= 1
++  .bar &&= 1
+--- a/args_in.rb
++++ b/args_in.rb
+@@ -1,6 +1,6 @@
+ foo(a,
+     b)
+-.bar += 1
++  .bar += 1
+ 
+ foo(a,
+     b)
+@@ -8,8 +8,8 @@
+ 
+ foo(a,
+     b)
+-    .bar += 1
++  .bar += 1
+ 
+ foo(a,
+     b)
+-       .bar += 1
++  .bar += 1
+--- a/arr.rb
++++ b/arr.rb
+@@ -1,11 +1,11 @@
+ [1].first
+-.bar += 1
++   .bar += 1
+ 
+ [1].first
+-  .bar += 1
++   .bar += 1
+ 
+ [1].first
+-    .bar += 1
++   .bar += 1
+ 
+ [1].first
+-       .bar += 1
++   .bar += 1
+--- a/array_el.rb
++++ b/array_el.rb
+@@ -1,11 +1,11 @@
+ [foo
+-.bar += 1]
++  .bar += 1]
+ 
+ [foo
+   .bar += 1]
+ 
+ [foo
+-    .bar += 1]
++  .bar += 1]
+ 
+ [foo
+-       .bar += 1]
++  .bar += 1]
+--- a/asg.rb
++++ b/asg.rb
+@@ -1,11 +1,11 @@
+ x = foo
+-.bar += 1
++    .bar += 1
+ 
+ x = foo
+-  .bar += 1
++    .bar += 1
+ 
+ x = foo
+     .bar += 1
+ 
+ x = foo
+-       .bar += 1
++    .bar += 1
+--- a/block.rb
++++ b/block.rb
+@@ -1,11 +1,11 @@
+ foo.map { |x| x }
+-.bar += 1
++   .bar += 1
+ 
+ foo.map { |x| x }
+-  .bar += 1
++   .bar += 1
+ 
+ foo.map { |x| x }
+-    .bar += 1
++   .bar += 1
+ 
+ foo.map { |x| x }
+-       .bar += 1
++   .bar += 1
+--- a/call.rb
++++ b/call.rb
+@@ -1,11 +1,11 @@
+ foo
+-.() 
++  .() 
+ 
+ foo
+   .() 
+ 
+ foo
+-    .() 
++  .() 
+ 
+ foo
+-       .() 
++  .() 
+--- a/chain.rb
++++ b/chain.rb
+@@ -1,6 +1,6 @@
+ foo
+   .baz
+-.bar += 1
++  .bar += 1
+ 
+ foo
+   .baz
+@@ -8,8 +8,8 @@
+ 
+ foo
+   .baz
+-    .bar += 1
++  .bar += 1
+ 
+ foo
+   .baz
+-       .bar += 1
++  .bar += 1
+--- a/chain2.rb
++++ b/chain2.rb
+@@ -1,11 +1,11 @@
+ foo.baz
+-.bar += 1
++   .bar += 1
+ 
+ foo.baz
+-  .bar += 1
++   .bar += 1
+ 
+ foo.baz
+-    .bar += 1
++   .bar += 1
+ 
+ foo.baz
+-       .bar += 1
++   .bar += 1
+--- a/chain3.rb
++++ b/chain3.rb
+@@ -1,15 +1,15 @@
+ foo.baz(1)
+    .qux
+-.bar ||= 1
++   .bar ||= 1
+ 
+ foo.baz(1)
+    .qux
+-  .bar ||= 1
++   .bar ||= 1
+ 
+ foo.baz(1)
+    .qux
+-    .bar ||= 1
++   .bar ||= 1
+ 
+ foo.baz(1)
+    .qux
+-       .bar ||= 1
++   .bar ||= 1
+--- a/colon.rb
++++ b/colon.rb
+@@ -1,11 +1,11 @@
+ foo::
+-bar += 1
++  bar += 1
+ 
+ foo::
+   bar += 1
+ 
+ foo::
+-    bar += 1
++  bar += 1
+ 
+ foo::
+-       bar += 1
++  bar += 1
+--- a/comment.rb
++++ b/comment.rb
+@@ -1,11 +1,11 @@
+ foo # c
+-.bar += 1
++  .bar += 1
+ 
+ foo # c
+   .bar += 1
+ 
+ foo # c
+-    .bar += 1
++  .bar += 1
+ 
+ foo # c
+-       .bar += 1
++  .bar += 1
+--- a/cond.rb
++++ b/cond.rb
+@@ -1,19 +1,19 @@
+ if foo
+-.bar ||= 1
++   .bar ||= 1
+   2
+ end
+ 
+ if foo
+-  .bar ||= 1
++   .bar ||= 1
+   2
+ end
+ 
+ if foo
+-    .bar ||= 1
++   .bar ||= 1
+   2
+ end
+ 
+ if foo
+-       .bar ||= 1
++   .bar ||= 1
+   2
+ end
+--- a/csend.rb
++++ b/csend.rb
+@@ -1,11 +1,11 @@
+ foo
+-&.bar ||= 1
++  &.bar ||= 1
+ 
+ foo
+   &.bar ||= 1
+ 
+ foo
+-    &.bar ||= 1
++  &.bar ||= 1
+ 
+ foo
+-       &.bar ||= 1
++  &.bar ||= 1
+--- a/defbody.rb
++++ b/defbody.rb
+@@ -1,11 +1,11 @@
+ def m
+   foo
+-.bar ||= 1
++    .bar ||= 1
+ end
+ 
+ def m
+   foo
+-  .bar ||= 1
++    .bar ||= 1
+ end
+ 
+ def m
+@@ -15,5 +15,5 @@
+ 
+ def m
+   foo
+-       .bar ||= 1
++    .bar ||= 1
+ end
+--- a/for.rb
++++ b/for.rb
+@@ -1,5 +1,5 @@
+ for foo
+-.bar in x
++  .bar in x
+   1
+ end
+ 
+@@ -9,11 +9,11 @@
+ end
+ 
+ for foo
+-    .bar in x
++  .bar in x
+   1
+ end
+ 
+ for foo
+-       .bar in x
++  .bar in x
+   1
+ end
+--- a/hash2.rb
++++ b/hash2.rb
+@@ -1,11 +1,11 @@
+ x = { a: foo
+-.bar }
++         .bar }
+ 
+ x = { a: foo
+-  .bar }
++         .bar }
+ 
+ x = { a: foo
+-    .bar }
++         .bar }
+ 
+ x = { a: foo
+-       .bar }
++         .bar }
+--- a/hashrecv.rb
++++ b/hashrecv.rb
+@@ -1,11 +1,11 @@
+ { a: 1 }.first
+-.bar += 1
++        .bar += 1
+ 
+ { a: 1 }.first
+-  .bar += 1
++        .bar += 1
+ 
+ { a: 1 }.first
+-    .bar += 1
++        .bar += 1
+ 
+ { a: 1 }.first
+-       .bar += 1
++        .bar += 1
+--- a/index.rb
++++ b/index.rb
+@@ -1,11 +1,11 @@
+ foo
+-.bar[0] += 1
++  .bar[0] += 1
+ 
+ foo
+   .bar[0] += 1
+ 
+ foo
+-    .bar[0] += 1
++  .bar[0] += 1
+ 
+ foo
+-       .bar[0] += 1
++  .bar[0] += 1
+--- a/inner.rb
++++ b/inner.rb
+@@ -1,5 +1,5 @@
+ foo
+-.baz
++  .baz
+   .bar += 1
+ 
+ foo
+@@ -7,9 +7,9 @@
+   .bar += 1
+ 
+ foo
+-    .baz
++  .baz
+   .bar += 1
+ 
+ foo
+-       .baz
++  .baz
+   .bar += 1
+--- a/masgn.rb
++++ b/masgn.rb
+@@ -1,11 +1,11 @@
+ foo
+-.bar, x = 1, 2
++  .bar, x = 1, 2
+ 
+ foo
+   .bar, x = 1, 2
+ 
+ foo
+-    .bar, x = 1, 2
++  .bar, x = 1, 2
+ 
+ foo
+-       .bar, x = 1, 2
++  .bar, x = 1, 2
+--- a/masgn2.rb
++++ b/masgn2.rb
+@@ -1,11 +1,11 @@
+ x, foo
+-.bar = 1, 2
++  .bar = 1, 2
+ 
+ x, foo
+   .bar = 1, 2
+ 
+ x, foo
+-    .bar = 1, 2
++  .bar = 1, 2
+ 
+ x, foo
+-       .bar = 1, 2
++  .bar = 1, 2
+--- a/mchain.rb
++++ b/mchain.rb
+@@ -1,15 +1,15 @@
+ a.b
+  .c
+-.d, x = 1, 2
++ .d, x = 1, 2
+ 
+ a.b
+  .c
+-  .d, x = 1, 2
++ .d, x = 1, 2
+ 
+ a.b
+  .c
+-    .d, x = 1, 2
++ .d, x = 1, 2
+ 
+ a.b
+  .c
+-       .d, x = 1, 2
++ .d, x = 1, 2
+--- a/multival.rb
++++ b/multival.rb
+@@ -1,5 +1,5 @@
+ foo
+-.bar += [
++  .bar += [
+   1
+ ]
+ 
+@@ -9,11 +9,11 @@
+ ]
+ 
+ foo
+-    .bar += [
++  .bar += [
+   1
+ ]
+ 
+ foo
+-       .bar += [
++  .bar += [
+   1
+ ]
+--- a/nested.rb
++++ b/nested.rb
+@@ -1,11 +1,11 @@
+ a, (foo
+-.bar, c) = 1, [2, 3]
++  .bar, c) = 1, [2, 3]
+ 
+ a, (foo
+   .bar, c) = 1, [2, 3]
+ 
+ a, (foo
+-    .bar, c) = 1, [2, 3]
++  .bar, c) = 1, [2, 3]
+ 
+ a, (foo
+-       .bar, c) = 1, [2, 3]
++  .bar, c) = 1, [2, 3]
+--- a/op.rb
++++ b/op.rb
+@@ -1,11 +1,11 @@
+ foo
+-.bar += 1
++  .bar += 1
+ 
+ foo
+   .bar += 1
+ 
+ foo
+-    .bar += 1
++  .bar += 1
+ 
+ foo
+-       .bar += 1
++  .bar += 1
+--- a/opr.rb
++++ b/opr.rb
+@@ -1,11 +1,11 @@
+ 1 + foo
+-.bar += 1
++    .bar += 1
+ 
+ 1 + foo
+-  .bar += 1
++    .bar += 1
+ 
+ 1 + foo
+     .bar += 1
+ 
+ 1 + foo
+-       .bar += 1
++    .bar += 1
+--- a/or.rb
++++ b/or.rb
+@@ -1,11 +1,11 @@
+ foo
+-.bar ||= 1
++  .bar ||= 1
+ 
+ foo
+   .bar ||= 1
+ 
+ foo
+-    .bar ||= 1
++  .bar ||= 1
+ 
+ foo
+-       .bar ||= 1
++  .bar ||= 1
+--- a/paren.rb
++++ b/paren.rb
+@@ -1,11 +1,11 @@
+ (a + b)
+-.bar += 1
++  .bar += 1
+ 
+ (a + b)
+   .bar += 1
+ 
+ (a + b)
+-    .bar += 1
++  .bar += 1
+ 
+ (a + b)
+-       .bar += 1
++  .bar += 1
+--- a/rescue.rb
++++ b/rescue.rb
+@@ -1,7 +1,7 @@
+ begin
+   1
+ rescue => foo
+-.bar
++  .bar
+   2
+ end
+ 
+@@ -15,13 +15,13 @@
+ begin
+   1
+ rescue => foo
+-    .bar
++  .bar
+   2
+ end
+ 
+ begin
+   1
+ rescue => foo
+-       .bar
++  .bar
+   2
+ end
+--- a/ret.rb
++++ b/ret.rb
+@@ -1,11 +1,11 @@
+ return foo
+-.bar += 1
++       .bar += 1
+ 
+ return foo
+-  .bar += 1
++       .bar += 1
+ 
+ return foo
+-    .bar += 1
++       .bar += 1
+ 
+ return foo
+        .bar += 1
+--- a/setter.rb
++++ b/setter.rb
+@@ -1,11 +1,11 @@
+ foo
+-.bar = 1
++  .bar = 1
+ 
+ foo
+   .bar = 1
+ 
+ foo
+-    .bar = 1
++  .bar = 1
+ 
+ foo
+-       .bar = 1
++  .bar = 1
+--- a/splat.rb
++++ b/splat.rb
+@@ -1,11 +1,11 @@
+ *foo
+-.bar, x = 1, 2
++  .bar, x = 1, 2
+ 
+ *foo
+   .bar, x = 1, 2
+ 
+ *foo
+-    .bar, x = 1, 2
++  .bar, x = 1, 2
+ 
+ *foo
+-       .bar, x = 1, 2
++  .bar, x = 1, 2
+--- a/trail.rb
++++ b/trail.rb
+@@ -1,11 +1,11 @@
+ foo.
+-bar += 1
++  bar += 1
+ 
+ foo.
+   bar += 1
+ 
+ foo.
+-    bar += 1
++  bar += 1
+ 
+ foo.
+-       bar += 1
++  bar += 1
+--- a/val.rb
++++ b/val.rb
+@@ -1,15 +1,15 @@
+ y = 1
+ y += foo
+-.bar
++     .bar
+ 
+ y = 1
+ y += foo
+-  .bar
++     .bar
+ 
+ y = 1
+ y += foo
+-    .bar
++     .bar
+ 
+ y = 1
+ y += foo
+-       .bar
++     .bar
+--- a/valop.rb
++++ b/valop.rb
+@@ -1,11 +1,11 @@
+ foo.bar += baz
+-.qux
++           .qux
+ 
+ foo.bar += baz
+-  .qux
++           .qux
+ 
+ foo.bar += baz
+-    .qux
++           .qux
+ 
+ foo.bar += baz
+-       .qux
++           .qux
+--- a/valop2.rb
++++ b/valop2.rb
+@@ -1,6 +1,6 @@
+ foo
+   .bar += baz
+-.qux
++          .qux
+ 
+ foo
+   .bar += baz
+@@ -8,8 +8,8 @@
+ 
+ foo
+   .bar += baz
+-    .qux
++          .qux
+ 
+ foo
+   .bar += baz
+-       .qux
++          .qux

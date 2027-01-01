@@ -1,0 +1,6 @@
+t.rb:11:18: C: [Correctable] Rails/SaveBang: Use `save!` instead of `save` if the return value is not checked.
+t.rb:12:20: C: [Correctable] Rails/SaveBang: `create` returns a model which is always truthy.
+t.rb:12:6: C: [Correctable] Rails/SaveBang: `create` returns a model which is always truthy.
+t.rb:13:8: C: [Correctable] Rails/SaveBang: Use `create!` instead of `create` if the return value is not checked.
+t.rb:15:10: C: [Correctable] Rails/SaveBang: Use `create!` instead of `create` if the return value is not checked.
+t.rb:9:15: C: [Correctable] Rails/SaveBang: Use `save!` instead of `save` if the return value is not checked.

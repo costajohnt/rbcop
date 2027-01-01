@@ -14,7 +14,9 @@ impl Cop for TopLevelReturnWithArgument {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        if node.as_return_node().unwrap().arguments().is_none() {
+        // `arguments?`: those of a parenthesized first argument, none in `return()`.
+        let first = node.as_return_node().unwrap().arguments().and_then(|a| a.arguments().iter().next());
+        if first.is_none_or(|f| f.as_parentheses_node().is_some_and(|p| p.body().is_none())) {
             return;
         }
         if cx.ancestors.iter().any(|a| matches!(kind::of(a), kind::DEF_NODE | kind::BLOCK_NODE | kind::LAMBDA_NODE)) {

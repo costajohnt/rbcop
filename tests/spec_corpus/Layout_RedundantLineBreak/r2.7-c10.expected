@@ -1,0 +1,10 @@
+==> offenses exit=1 87 <==
+007.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> autocorrect exit=0 85 <==
+007.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> corrected/007.rb 87 <==
+context 'when the configuration includes an unsafe cop that is 123456789012345' do
+end
+

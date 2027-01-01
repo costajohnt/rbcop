@@ -1,4 +1,4 @@
-==> .rubocop.yml 212 <==
+==> .rubocop.yml 248 <==
 ---
 plugins:
 - rubocop-rails
@@ -8,9 +8,16 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Rails/Present:
-  NotNilAndNotEmpty: false
-  NotBlank: true
   UnlessBlank: true
+  NotNilAndNotEmpty: false
+  NotBlank: false
+Style/UnlessElse:
+  Enabled: false
 
-==> 000/000.rb 22 <==
-foo.nil? || foo.empty?
+==> 000/000.rb 56 <==
+unless foo.blank?
+  something
+else
+  something_else
+end
+

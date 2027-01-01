@@ -1,0 +1,8 @@
+# Ruby's `%f` breaks a tie half to even on the shortest digits: 5.015 is "5.02", although the float is
+# below 5.015.
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Style/RedundantFormat:
+  Enabled: true

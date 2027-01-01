@@ -6,6 +6,7 @@
 # env:   RUBOCOP (command, word-split; default `rubocop`), JOBS (default: CPU count),
 #        PLUGIN=<gem>: <rubocop-src> is that plugin's source at the version in docs/plugins.md, and
 #        its cops (from config/plugins/<gem>.yml) are recorded with `plugins: [<gem>]`;
+#        COPS=<cop>,<cop>: record only these cops (default all);
 #        PLUGINS=<gem>,<gem> overrides that list (rubocop-rspec_rails needs rubocop-rspec loaded too)
 #
 # Per variant (<Dept_Cop>/<variant>, one .rubocop.yml), two bundle files:
@@ -16,6 +17,8 @@
 #                       `corrected/<path>`: each file -A changed, as rewritten
 # A bundle is a list of sections: a header line `==> <name> <bytes> <==`, then exactly <bytes>
 # bytes of content and a newline. Emacs paths are relative to the variant directory.
+# A variant whose config RuboCop rejects (exit 2 and no report) would compare nothing with nothing:
+# the run stops without recording anything.
 # <out-dir>/skip.txt lists files left out (see its header). Variants above MAX_FILES are capped and
 # reported, as is the number of spec examples the extractor could not resolve.
 require "fileutils"
@@ -32,7 +35,7 @@ plugin = ENV["PLUGIN"]
 default_yml = File.join(root, plugin ? "config/plugins/#{plugin}.yml" : "config/default.yml")
 rubocop = Shellwords.split(ENV.fetch("RUBOCOP", "rubocop"))
 jobs = Integer(ENV.fetch("JOBS", Etc.nprocessors))
-# ponytail: per-variant cap on source files, first N by path (caps 5 variants of the 1.91 specs);
+# ponytail: per-variant cap on source files, evenly spread by path so a long spec's last examples count too;
 # lower it if the corpus outgrows the repo.
 MAX_FILES = 400
 
@@ -60,17 +63,23 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
   names -= names.map { |n| n.rpartition("/").first }
   # A plugin's default.yml also configures some of RuboCop's cops: those stay RuboCop's.
   names -= File.read(File.join(root, "config/default.yml")).scan(%r{^([A-Z]\w+/\w+):$}).flatten if plugin
-  # GraphQL/PrepareMethod has no default.yml entry; registry.tsv lists it (rubocop-graphql only, so
-  # other plugins' cop lists are unchanged).
-  if plugin == "rubocop-graphql"
-    names |= File.readlines(File.join(root, "src/autocorrect/registry.tsv")).map { |l| l.split("\t").first }.grep(%r{\AGraphQL/})
+  # GraphQL/PrepareMethod and Discourse/FabricatorShorthand have no default.yml entry; registry.tsv
+  # lists them (these two plugins only, so other plugins' cop lists are unchanged).
+  if (dept = { "rubocop-graphql" => "GraphQL", "rubocop-discourse" => "Discourse" }[plugin])
+    names |= File.readlines(File.join(root, "src/autocorrect/registry.tsv")).map { |l| l.split("\t").first }.grep(%r{\A#{dept}/})
   end
+  names &= ENV["COPS"].split(",") if ENV["COPS"]
+  abort "no such cop: #{ENV["COPS"]}" if names.empty?
   File.write(cops, names.join("\n"))
   log = File.join(tmp, "extract.log")
   # A plugin tested with Minitest (rubocop-minitest) has test/rubocop/cop instead of specs.
   minitest = plugin && !File.directory?(File.join(src, "spec")) && File.directory?(File.join(src, "test/rubocop/cop"))
-  script, from = minitest ? ["extract_minitest_corpus.rb", src] : ["extract_cold_corpus.rb", File.join(src, "spec/rubocop/cop")]
-  ok = system({ "SPEC" => "1", "PLUGINS" => ENV.fetch("PLUGINS", plugin) }, RbConfig.ruby, File.join(root, "scripts", script),
+  # rubocop-discourse keeps its specs in spec/lib/rubocop/cop.
+  spec_dir = %w[spec/rubocop/cop spec/lib/rubocop/cop].map { |d| File.join(src, d) }.find { |d| File.directory?(d) }
+  script, from = minitest ? ["extract_minitest_corpus.rb", src] : ["extract_cold_corpus.rb", spec_dir]
+  # rubocop-discourse's RSpec::Base cops need rubocop-rspec's `RSpec: Language`.
+  plugins = plugin == "rubocop-discourse" ? "rubocop-rspec,rubocop-discourse" : plugin
+  ok = system({ "SPEC" => "1", "PLUGINS" => ENV.fetch("PLUGINS", plugins) }, RbConfig.ruby, File.join(root, "scripts", script),
               from, extracted, cops, default_yml, out: File::NULL, err: log)
   abort "extractor failed, see #{log}:\n#{File.read(log)[-2000..]}" unless ok
   unresolved = File.readlines(log).count { |l| !l.include?(" snippets, ") }
@@ -81,6 +90,7 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
   end
 
   capped = []
+  rejected = []
   queue = Queue.new
   variants.each { |v| queue << v }
   results = {}
@@ -91,9 +101,10 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
         dir = File.join(extracted, v)
         files = files_under(dir) - [".rubocop.yml"]
         if files.size > MAX_FILES
-          files.drop(MAX_FILES).each { |f| File.delete(File.join(dir, f)) }
+          kept = Array.new(MAX_FILES) { |i| files[i * files.size / MAX_FILES] }
+          (files - kept).each { |f| File.delete(File.join(dir, f)) }
           lock.synchronize { capped << "#{v}: #{files.size} -> #{MAX_FILES}" }
-          files = files.take(MAX_FILES)
+          files = kept
         end
         next if files.empty?
 
@@ -102,8 +113,9 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
         FileUtils.mkdir_p(File.dirname(work))
         FileUtils.cp_r(dir, work)
         run = lambda do |cwd, extra|
-          o, _e, st = Open3.capture3(*rubocop, *extra, *only_args(cop), "--config", ".rubocop.yml", "--cache", "false",
+          o, e, st = Open3.capture3(*rubocop, *extra, *only_args(cop), "--config", ".rubocop.yml", "--cache", "false",
                                      "--format", "emacs", ".", chdir: cwd)
+          lock.synchronize { rejected << "#{v}: #{e.lines.first}" } if st.exitstatus != 1 && o.empty? && !st.success?
           [o.gsub("#{File.realpath(cwd)}/", ""), st.exitstatus]
         end
         offenses, s1 = run.call(dir, [])
@@ -120,6 +132,7 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
     end
   end
   workers.each(&:join)
+  abort "RuboCop reported nothing for these configs, nothing recorded (skip.txt?):\n#{rejected.uniq.sort.join}" unless rejected.empty?
 
   # Only this run's cops are replaced: RuboCop's own and each plugin's are recorded separately.
   recorded = File.read(cops).split.map { |c| c.tr("/", "_") }

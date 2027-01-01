@@ -1,0 +1,22 @@
+==> .rubocop.yml 196 <==
+---
+plugins:
+- rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+I18n/RailsI18n/DecorateString:
+  EnforcedSentenceType: fragment
+
+==> 000/000.rb 13 <==
+not_t('word')
+==> 001/001.rb 19 <==
+not_t('a fragment')
+==> 002/002.rb 28 <==
+not_t('A sentence fragment')
+==> 003/003.rb 29 <==
+not_t('a sentence fragment.')
+==> 004/004.rb 25 <==
+not_t('A real sentence.')

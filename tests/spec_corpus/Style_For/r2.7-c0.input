@@ -36,80 +36,111 @@ for n in [1, 2, 3] do
   puts n
 end
 
-==> 003.rb 36 <==
+==> 003.rb 54 <==
+for y in for x in foo do
+  bar(x)
+end do
+  baz(y)
+end
+
+==> 004.rb 36 <==
 for _ in [1, 2, 3] do
   puts _1
 end
 
-==> 004.rb 51 <==
+==> 005.rb 51 <==
 [[9]].each do
   for x in [1]
     p _1, x
   end
 end
 
-==> 005.rb 49 <==
+==> 006.rb 49 <==
 for x in [1, 2, 3] do
   [x].each { puts _1 }
 end
 
-==> 006.rb 39 <==
+==> 007.rb 39 <==
 for @item in items do
   puts @item
 end
 
-==> 007.rb 28 <==
+==> 008.rb 28 <==
 for foo.bar in items do
 end
 
-==> 008.rb 46 <==
+==> 009.rb 46 <==
 for a, (b, *c) in items do
   puts a, b, c
 end
 
-==> 009.rb 56 <==
+==> 010.rb 74 <==
+for (a,) in items do
+  puts a
+end
+for b, (c, d,) in items do
+  puts b
+end
+
+==> 011.rb 37 <==
+for a, # note
+ in items
+  puts a
+end
+
+==> 012.rb 32 <==
+for a, b, in items
+  puts a
+end
+
+==> 013.rb 32 <==
+for a, in items do
+  puts a
+end
+
+==> 014.rb 56 <==
 def func
   for n in (1...value) do
     puts n
   end
 end
 
-==> 010.rb 53 <==
+==> 015.rb 53 <==
 def func
   for n in (1...value)
     puts n
   end
 end
 
-==> 011.rb 54 <==
+==> 016.rb 54 <==
 def func
   for n in 1...value do
     puts n
   end
 end
 
-==> 012.rb 51 <==
+==> 017.rb 51 <==
 def func
   for n in 1...value
     puts n
   end
 end
 
-==> 013.rb 71 <==
+==> 018.rb 71 <==
 def func
   for (a, b) in {a: 1, b: 2, c: 3} do
     puts a, b
   end
 end
 
-==> 014.rb 51 <==
+==> 019.rb 51 <==
 def func
   for n in [1, 2, 3]
     puts n
   end
 end
 
-==> 015.rb 88 <==
+==> 020.rb 88 <==
 def func
   a = [1, 2]
   b = [3, 4]
@@ -120,7 +151,7 @@ def func
   end
 end
 
-==> 016.rb 77 <==
+==> 021.rb 77 <==
 def func
   a = [1, 2, 3, 4]
   b = [3]
@@ -130,14 +161,14 @@ def func
   end
 end
 
-==> 017.rb 58 <==
+==> 022.rb 58 <==
 def func
   for n in [1, 2, 3, 4] * 3
     puts n
   end
 end
 
-==> 018.rb 80 <==
+==> 023.rb 80 <==
 def func
   a = [1, 2, 3, 4]
   b = [4, 5]
@@ -147,7 +178,7 @@ def func
   end
 end
 
-==> 019.rb 80 <==
+==> 024.rb 80 <==
 def func
   a = [1, 2, 3, 4]
   b = [4, 5]
@@ -157,7 +188,7 @@ def func
   end
 end
 
-==> 020.rb 74 <==
+==> 025.rb 74 <==
 def func
   a = []
   b = [1, 2, 3]
@@ -167,7 +198,7 @@ def func
   end
 end
 
-==> 021.rb 75 <==
+==> 026.rb 75 <==
 def func
   a = nil
   b = [1, 2, 3]
@@ -177,25 +208,25 @@ def func
   end
 end
 
-==> 022.rb 61 <==
+==> 027.rb 61 <==
 def func
   for n in [1, 2, nil].compact
     puts n
   end
 end
 
-==> 023.rb 27 <==
+==> 028.rb 27 <==
 for item in foo&.items
 end
 
-==> 024.rb 54 <==
+==> 029.rb 54 <==
 def func
   [1, 2, 3].each do |n|
     puts n
   end
 end
 
-==> 025.rb 19 <==
+==> 030.rb 19 <==
 [:for, :ala, :bala]
-==> 026.rb 12 <==
+==> 031.rb 12 <==
 def for; end

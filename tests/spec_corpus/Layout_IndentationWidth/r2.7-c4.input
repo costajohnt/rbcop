@@ -1,0 +1,129 @@
+==> .rubocop.yml 596 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/IndentationWidth:
+  Width: 2
+  EnforcedStyleAlignWith: start_of_line
+  SupportedStylesAlignWith:
+  - start_of_line
+  - relative_to_receiver
+  AllowedPatterns: []
+Layout/AccessModifierIndentation:
+  EnforcedStyle: indent
+Layout/IndentationConsistency:
+  EnforcedStyle: normal
+Layout/EndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: start_of_line
+Layout/DefEndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: start_of_line
+Layout/IndentationStyle:
+  EnforcedStyle: spaces
+
+==> 000.rb 28 <==
+foo.bar = if baz
+  derp
+end
+
+==> 001.rb 29 <==
+foo[bar] = if baz
+  derp
+end
+
+==> 002.rb 140 <==
+var = if a
+  0
+end
+@var = if a
+  0
+end
+$var = if a
+  0
+end
+var ||= if a
+  0
+end
+var &&= if a
+  0
+end
+var -= if a
+  0
+end
+VAR = if a
+  0
+end
+
+==> 003.rb 28 <==
+var = if a
+  0
+else
+  1
+end
+
+==> 004.rb 41 <==
+var = if a
+  0
+else
+  1
+end.abc.join("")
+
+==> 005.rb 39 <==
+var = if a
+  0
+else
+  1
+end.abc.tap {}
+
+==> 006.rb 48 <==
+foo.bar = if baz
+            derp
+          end
+
+==> 007.rb 51 <==
+foo[bar] = if baz
+             derp
+           end
+
+==> 008.rb 31 <==
+var = if a
+        0
+      end
+
+==> 009.rb 38 <==
+var =
+  if a
+    0
+  else
+    1
+  end
+
+==> 010.rb 34 <==
+var = while a
+        b
+      end
+
+==> 011.rb 34 <==
+var = until a
+        b
+      end
+
+==> 012.rb 33 <==
+var = if a
+          0
+      end
+
+==> 013.rb 36 <==
+var = while a
+          b
+      end
+
+==> 014.rb 36 <==
+var = until a
+          b
+      end
+

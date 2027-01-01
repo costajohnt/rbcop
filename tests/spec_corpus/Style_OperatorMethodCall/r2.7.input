@@ -21,527 +21,654 @@ foo.| 42
 ==> 004.rb 14 <==
 foo bar.| baz
 
-==> 005.rb 23 <==
+==> 005.rb 11 <==
+foo.|(bar)
+
+==> 006.rb 25 <==
+do_something(foo.|(bar))
+
+==> 007.rb 23 <==
 foo.bar.|(baz).quux(2)
 
-==> 006.rb 16 <==
+==> 008.rb 16 <==
 foo.|(bar, baz)
 
-==> 007.rb 10 <==
+==> 009.rb 10 <==
 foo.^ bar
 
-==> 008.rb 9 <==
+==> 010.rb 9 <==
 foo.^bar
 
-==> 009.rb 10 <==
+==> 011.rb 10 <==
 foo ^ bar
 
-==> 010.rb 9 <==
+==> 012.rb 9 <==
 foo.^ 42
 
-==> 011.rb 14 <==
+==> 013.rb 14 <==
 foo bar.^ baz
 
-==> 012.rb 23 <==
+==> 014.rb 11 <==
+foo.^(bar)
+
+==> 015.rb 25 <==
+do_something(foo.^(bar))
+
+==> 016.rb 23 <==
 foo.bar.^(baz).quux(2)
 
-==> 013.rb 16 <==
+==> 017.rb 16 <==
 foo.^(bar, baz)
 
-==> 014.rb 10 <==
+==> 018.rb 10 <==
 foo.& bar
 
-==> 015.rb 9 <==
+==> 019.rb 9 <==
 foo.&bar
 
-==> 016.rb 10 <==
+==> 020.rb 10 <==
 foo & bar
 
-==> 017.rb 9 <==
+==> 021.rb 9 <==
 foo.& 42
 
-==> 018.rb 14 <==
+==> 022.rb 14 <==
 foo bar.& baz
 
-==> 019.rb 23 <==
+==> 023.rb 11 <==
+foo.&(bar)
+
+==> 024.rb 25 <==
+do_something(foo.&(bar))
+
+==> 025.rb 23 <==
 foo.bar.&(baz).quux(2)
 
-==> 020.rb 16 <==
+==> 026.rb 16 <==
 foo.&(bar, baz)
 
-==> 021.rb 12 <==
+==> 027.rb 12 <==
 foo.<=> bar
 
-==> 022.rb 11 <==
+==> 028.rb 11 <==
 foo.<=>bar
 
-==> 023.rb 12 <==
+==> 029.rb 12 <==
 foo <=> bar
 
-==> 024.rb 11 <==
+==> 030.rb 11 <==
 foo.<=> 42
 
-==> 025.rb 16 <==
+==> 031.rb 16 <==
 foo bar.<=> baz
 
-==> 026.rb 25 <==
+==> 032.rb 13 <==
+foo.<=>(bar)
+
+==> 033.rb 27 <==
+do_something(foo.<=>(bar))
+
+==> 034.rb 25 <==
 foo.bar.<=>(baz).quux(2)
 
-==> 027.rb 18 <==
+==> 035.rb 18 <==
 foo.<=>(bar, baz)
 
-==> 028.rb 11 <==
+==> 036.rb 11 <==
 foo.== bar
 
-==> 029.rb 10 <==
+==> 037.rb 10 <==
 foo.==bar
 
-==> 030.rb 11 <==
+==> 038.rb 11 <==
 foo == bar
 
-==> 031.rb 10 <==
+==> 039.rb 10 <==
 foo.== 42
 
-==> 032.rb 15 <==
+==> 040.rb 15 <==
 foo bar.== baz
 
-==> 033.rb 24 <==
+==> 041.rb 12 <==
+foo.==(bar)
+
+==> 042.rb 26 <==
+do_something(foo.==(bar))
+
+==> 043.rb 24 <==
 foo.bar.==(baz).quux(2)
 
-==> 034.rb 17 <==
+==> 044.rb 17 <==
 foo.==(bar, baz)
 
-==> 035.rb 12 <==
+==> 045.rb 12 <==
 foo.=== bar
 
-==> 036.rb 11 <==
+==> 046.rb 11 <==
 foo.===bar
 
-==> 037.rb 12 <==
+==> 047.rb 12 <==
 foo === bar
 
-==> 038.rb 11 <==
+==> 048.rb 11 <==
 foo.=== 42
 
-==> 039.rb 16 <==
+==> 049.rb 16 <==
 foo bar.=== baz
 
-==> 040.rb 25 <==
+==> 050.rb 13 <==
+foo.===(bar)
+
+==> 051.rb 27 <==
+do_something(foo.===(bar))
+
+==> 052.rb 25 <==
 foo.bar.===(baz).quux(2)
 
-==> 041.rb 18 <==
+==> 053.rb 18 <==
 foo.===(bar, baz)
 
-==> 042.rb 11 <==
+==> 054.rb 11 <==
 foo.=~ bar
 
-==> 043.rb 10 <==
+==> 055.rb 10 <==
 foo.=~bar
 
-==> 044.rb 11 <==
+==> 056.rb 11 <==
 foo =~ bar
 
-==> 045.rb 10 <==
+==> 057.rb 10 <==
 foo.=~ 42
 
-==> 046.rb 15 <==
+==> 058.rb 15 <==
 foo bar.=~ baz
 
-==> 047.rb 24 <==
-foo.bar.=~(baz).quux(2)
+==> 059.rb 12 <==
+foo.=~(bar)
 
-==> 048.rb 17 <==
-foo.=~(bar, baz)
-
-==> 049.rb 10 <==
-foo.> bar
-
-==> 050.rb 9 <==
-foo.>bar
-
-==> 051.rb 10 <==
-foo > bar
-
-==> 052.rb 9 <==
-foo.> 42
-
-==> 053.rb 14 <==
-foo bar.> baz
-
-==> 054.rb 23 <==
-foo.bar.>(baz).quux(2)
-
-==> 055.rb 16 <==
-foo.>(bar, baz)
-
-==> 056.rb 11 <==
-foo.>= bar
-
-==> 057.rb 10 <==
-foo.>=bar
-
-==> 058.rb 11 <==
-foo >= bar
-
-==> 059.rb 10 <==
-foo.>= 42
-
-==> 060.rb 15 <==
-foo bar.>= baz
+==> 060.rb 26 <==
+do_something(foo.=~(bar))
 
 ==> 061.rb 24 <==
-foo.bar.>=(baz).quux(2)
+foo.bar.=~(baz).quux(2)
 
 ==> 062.rb 17 <==
-foo.>=(bar, baz)
+foo.=~(bar, baz)
 
 ==> 063.rb 10 <==
-foo.< bar
+foo.> bar
 
 ==> 064.rb 9 <==
-foo.<bar
+foo.>bar
 
 ==> 065.rb 10 <==
-foo < bar
+foo > bar
 
 ==> 066.rb 9 <==
-foo.< 42
+foo.> 42
 
 ==> 067.rb 14 <==
-foo bar.< baz
+foo bar.> baz
 
-==> 068.rb 23 <==
-foo.bar.<(baz).quux(2)
+==> 068.rb 11 <==
+foo.>(bar)
 
-==> 069.rb 16 <==
-foo.<(bar, baz)
+==> 069.rb 25 <==
+do_something(foo.>(bar))
 
-==> 070.rb 11 <==
-foo.<= bar
+==> 070.rb 23 <==
+foo.bar.>(baz).quux(2)
 
-==> 071.rb 10 <==
-foo.<=bar
+==> 071.rb 16 <==
+foo.>(bar, baz)
 
 ==> 072.rb 11 <==
-foo <= bar
+foo.>= bar
 
 ==> 073.rb 10 <==
-foo.<= 42
+foo.>=bar
 
-==> 074.rb 15 <==
-foo bar.<= baz
+==> 074.rb 11 <==
+foo >= bar
 
-==> 075.rb 24 <==
-foo.bar.<=(baz).quux(2)
+==> 075.rb 10 <==
+foo.>= 42
 
-==> 076.rb 17 <==
-foo.<=(bar, baz)
+==> 076.rb 15 <==
+foo bar.>= baz
 
-==> 077.rb 11 <==
-foo.<< bar
+==> 077.rb 12 <==
+foo.>=(bar)
 
-==> 078.rb 10 <==
-foo.<<bar
+==> 078.rb 26 <==
+do_something(foo.>=(bar))
 
-==> 079.rb 11 <==
-foo << bar
+==> 079.rb 24 <==
+foo.bar.>=(baz).quux(2)
 
-==> 080.rb 10 <==
-foo.<< 42
+==> 080.rb 17 <==
+foo.>=(bar, baz)
 
-==> 081.rb 15 <==
-foo bar.<< baz
+==> 081.rb 10 <==
+foo.< bar
 
-==> 082.rb 24 <==
-foo.bar.<<(baz).quux(2)
+==> 082.rb 9 <==
+foo.<bar
 
-==> 083.rb 17 <==
-foo.<<(bar, baz)
+==> 083.rb 10 <==
+foo < bar
 
-==> 084.rb 11 <==
-foo.>> bar
+==> 084.rb 9 <==
+foo.< 42
 
-==> 085.rb 10 <==
-foo.>>bar
+==> 085.rb 14 <==
+foo bar.< baz
 
 ==> 086.rb 11 <==
-foo >> bar
+foo.<(bar)
 
-==> 087.rb 10 <==
-foo.>> 42
+==> 087.rb 25 <==
+do_something(foo.<(bar))
 
-==> 088.rb 15 <==
-foo bar.>> baz
+==> 088.rb 23 <==
+foo.bar.<(baz).quux(2)
 
-==> 089.rb 24 <==
-foo.bar.>>(baz).quux(2)
+==> 089.rb 16 <==
+foo.<(bar, baz)
 
-==> 090.rb 17 <==
-foo.>>(bar, baz)
+==> 090.rb 11 <==
+foo.<= bar
 
 ==> 091.rb 10 <==
-foo.+ bar
+foo.<=bar
 
-==> 092.rb 9 <==
-foo.+bar
+==> 092.rb 11 <==
+foo <= bar
 
 ==> 093.rb 10 <==
-foo + bar
+foo.<= 42
 
-==> 094.rb 9 <==
-foo.+ 42
+==> 094.rb 15 <==
+foo bar.<= baz
 
-==> 095.rb 14 <==
-foo bar.+ baz
+==> 095.rb 12 <==
+foo.<=(bar)
 
-==> 096.rb 23 <==
-foo.bar.+(baz).quux(2)
+==> 096.rb 26 <==
+do_something(foo.<=(bar))
 
-==> 097.rb 16 <==
-foo.+(bar, baz)
+==> 097.rb 24 <==
+foo.bar.<=(baz).quux(2)
 
-==> 098.rb 10 <==
-foo.- bar
+==> 098.rb 17 <==
+foo.<=(bar, baz)
 
-==> 099.rb 9 <==
-foo.-bar
+==> 099.rb 11 <==
+foo.<< bar
 
 ==> 100.rb 10 <==
-foo - bar
+foo.<<bar
 
-==> 101.rb 9 <==
-foo.- 42
+==> 101.rb 11 <==
+foo << bar
 
-==> 102.rb 14 <==
-foo bar.- baz
+==> 102.rb 10 <==
+foo.<< 42
 
-==> 103.rb 23 <==
-foo.bar.-(baz).quux(2)
+==> 103.rb 15 <==
+foo bar.<< baz
 
-==> 104.rb 16 <==
-foo.-(bar, baz)
+==> 104.rb 12 <==
+foo.<<(bar)
 
-==> 105.rb 10 <==
-foo.* bar
+==> 105.rb 26 <==
+do_something(foo.<<(bar))
 
-==> 106.rb 9 <==
-foo.*bar
+==> 106.rb 24 <==
+foo.bar.<<(baz).quux(2)
 
-==> 107.rb 10 <==
-foo * bar
+==> 107.rb 17 <==
+foo.<<(bar, baz)
 
-==> 108.rb 9 <==
-foo.* 42
+==> 108.rb 11 <==
+foo.>> bar
 
-==> 109.rb 14 <==
-foo bar.* baz
+==> 109.rb 10 <==
+foo.>>bar
 
-==> 110.rb 23 <==
-foo.bar.*(baz).quux(2)
+==> 110.rb 11 <==
+foo >> bar
 
-==> 111.rb 16 <==
-foo.*(bar, baz)
+==> 111.rb 10 <==
+foo.>> 42
 
-==> 112.rb 10 <==
-foo./ bar
+==> 112.rb 15 <==
+foo bar.>> baz
 
-==> 113.rb 9 <==
-foo./bar
+==> 113.rb 12 <==
+foo.>>(bar)
 
-==> 114.rb 10 <==
-foo / bar
+==> 114.rb 26 <==
+do_something(foo.>>(bar))
 
-==> 115.rb 9 <==
-foo./ 42
+==> 115.rb 24 <==
+foo.bar.>>(baz).quux(2)
 
-==> 116.rb 14 <==
-foo bar./ baz
+==> 116.rb 17 <==
+foo.>>(bar, baz)
 
-==> 117.rb 23 <==
-foo.bar./(baz).quux(2)
+==> 117.rb 10 <==
+foo.+ bar
 
-==> 118.rb 16 <==
-foo./(bar, baz)
+==> 118.rb 9 <==
+foo.+bar
 
 ==> 119.rb 10 <==
-foo.% bar
+foo + bar
 
 ==> 120.rb 9 <==
-foo.%bar
+foo.+ 42
 
-==> 121.rb 10 <==
-foo % bar
+==> 121.rb 14 <==
+foo bar.+ baz
 
-==> 122.rb 9 <==
-foo.% 42
+==> 122.rb 11 <==
+foo.+(bar)
 
-==> 123.rb 14 <==
-foo bar.% baz
+==> 123.rb 25 <==
+do_something(foo.+(bar))
 
 ==> 124.rb 23 <==
-foo.bar.%(baz).quux(2)
+foo.bar.+(baz).quux(2)
 
 ==> 125.rb 16 <==
-foo.%(bar, baz)
+foo.+(bar, baz)
 
-==> 126.rb 11 <==
-foo.** bar
+==> 126.rb 10 <==
+foo.- bar
 
-==> 127.rb 10 <==
-foo.**bar
+==> 127.rb 9 <==
+foo.-bar
 
-==> 128.rb 11 <==
-foo ** bar
+==> 128.rb 10 <==
+foo - bar
 
-==> 129.rb 10 <==
-foo.** 42
+==> 129.rb 9 <==
+foo.- 42
 
-==> 130.rb 15 <==
-foo bar.** baz
+==> 130.rb 14 <==
+foo bar.- baz
 
-==> 131.rb 24 <==
-foo.bar.**(baz).quux(2)
+==> 131.rb 11 <==
+foo.-(bar)
 
-==> 132.rb 17 <==
-foo.**(bar, baz)
+==> 132.rb 25 <==
+do_something(foo.-(bar))
 
-==> 133.rb 10 <==
-foo.~ bar
+==> 133.rb 23 <==
+foo.bar.-(baz).quux(2)
 
-==> 134.rb 9 <==
-foo.~bar
+==> 134.rb 16 <==
+foo.-(bar, baz)
 
 ==> 135.rb 10 <==
-foo ~ bar
+foo.* bar
 
 ==> 136.rb 9 <==
-foo.~ 42
+foo.*bar
 
-==> 137.rb 14 <==
-foo bar.~ baz
+==> 137.rb 10 <==
+foo * bar
 
-==> 138.rb 23 <==
-foo.bar.~(baz).quux(2)
+==> 138.rb 9 <==
+foo.* 42
 
-==> 139.rb 16 <==
-foo.~(bar, baz)
+==> 139.rb 14 <==
+foo bar.* baz
 
-==> 140.rb 10 <==
-foo.! bar
+==> 140.rb 11 <==
+foo.*(bar)
 
-==> 141.rb 9 <==
-foo.!bar
+==> 141.rb 25 <==
+do_something(foo.*(bar))
 
-==> 142.rb 10 <==
-foo ! bar
+==> 142.rb 23 <==
+foo.bar.*(baz).quux(2)
 
-==> 143.rb 9 <==
-foo.! 42
+==> 143.rb 16 <==
+foo.*(bar, baz)
 
-==> 144.rb 14 <==
-foo bar.! baz
+==> 144.rb 10 <==
+foo./ bar
 
-==> 145.rb 23 <==
-foo.bar.!(baz).quux(2)
+==> 145.rb 9 <==
+foo./bar
 
-==> 146.rb 16 <==
-foo.!(bar, baz)
+==> 146.rb 10 <==
+foo / bar
 
-==> 147.rb 11 <==
-foo.!= bar
+==> 147.rb 9 <==
+foo./ 42
 
-==> 148.rb 10 <==
-foo.!=bar
+==> 148.rb 14 <==
+foo bar./ baz
 
 ==> 149.rb 11 <==
-foo != bar
-
-==> 150.rb 10 <==
-foo.!= 42
-
-==> 151.rb 15 <==
-foo bar.!= baz
-
-==> 152.rb 24 <==
-foo.bar.!=(baz).quux(2)
-
-==> 153.rb 17 <==
-foo.!=(bar, baz)
-
-==> 154.rb 11 <==
-foo.!~ bar
-
-==> 155.rb 10 <==
-foo.!~bar
-
-==> 156.rb 11 <==
-foo !~ bar
-
-==> 157.rb 10 <==
-foo.!~ 42
-
-==> 158.rb 15 <==
-foo bar.!~ baz
-
-==> 159.rb 24 <==
-foo.bar.!~(baz).quux(2)
-
-==> 160.rb 17 <==
-foo.!~(bar, baz)
-
-==> 161.rb 11 <==
-foo.==({})
-
-==> 162.rb 16 <==
-foo.+ @bar.to_s
-
-==> 163.rb 11 <==
 foo./(bar)
 
-==> 164.rb 12 <==
-foo./ (bar)
+==> 150.rb 25 <==
+do_something(foo./(bar))
 
-==> 165.rb 17 <==
-foo.+(@bar).to_s
+==> 151.rb 23 <==
+foo.bar./(baz).quux(2)
 
-==> 166.rb 11 <==
-foo.+@ bar
+==> 152.rb 16 <==
+foo./(bar, baz)
 
-==> 167.rb 11 <==
-foo.-@ bar
+==> 153.rb 10 <==
+foo.% bar
 
-==> 168.rb 11 <==
-foo.!@ bar
+==> 154.rb 9 <==
+foo.%bar
 
-==> 169.rb 11 <==
-foo.~@ bar
+==> 155.rb 10 <==
+foo % bar
 
-==> 170.rb 10 <==
-foo.` bar
+==> 156.rb 9 <==
+foo.% 42
+
+==> 157.rb 14 <==
+foo bar.% baz
+
+==> 158.rb 11 <==
+foo.%(bar)
+
+==> 159.rb 25 <==
+do_something(foo.%(bar))
+
+==> 160.rb 23 <==
+foo.bar.%(baz).quux(2)
+
+==> 161.rb 16 <==
+foo.%(bar, baz)
+
+==> 162.rb 11 <==
+foo.** bar
+
+==> 163.rb 10 <==
+foo.**bar
+
+==> 164.rb 11 <==
+foo ** bar
+
+==> 165.rb 10 <==
+foo.** 42
+
+==> 166.rb 15 <==
+foo bar.** baz
+
+==> 167.rb 12 <==
+foo.**(bar)
+
+==> 168.rb 26 <==
+do_something(foo.**(bar))
+
+==> 169.rb 24 <==
+foo.bar.**(baz).quux(2)
+
+==> 170.rb 17 <==
+foo.**(bar, baz)
 
 ==> 171.rb 11 <==
+foo.!= bar
+
+==> 172.rb 10 <==
+foo.!=bar
+
+==> 173.rb 11 <==
+foo != bar
+
+==> 174.rb 10 <==
+foo.!= 42
+
+==> 175.rb 15 <==
+foo bar.!= baz
+
+==> 176.rb 12 <==
+foo.!=(bar)
+
+==> 177.rb 26 <==
+do_something(foo.!=(bar))
+
+==> 178.rb 24 <==
+foo.bar.!=(baz).quux(2)
+
+==> 179.rb 17 <==
+foo.!=(bar, baz)
+
+==> 180.rb 11 <==
+foo.!~ bar
+
+==> 181.rb 10 <==
+foo.!~bar
+
+==> 182.rb 11 <==
+foo !~ bar
+
+==> 183.rb 10 <==
+foo.!~ 42
+
+==> 184.rb 15 <==
+foo bar.!~ baz
+
+==> 185.rb 12 <==
+foo.!~(bar)
+
+==> 186.rb 26 <==
+do_something(foo.!~(bar))
+
+==> 187.rb 24 <==
+foo.bar.!~(baz).quux(2)
+
+==> 188.rb 17 <==
+foo.!~(bar, baz)
+
+==> 189.rb 11 <==
+foo.==({})
+
+==> 190.rb 18 <==
+baz && foo.+(bar)
+
+==> 191.rb 17 <==
+baz * foo.+(bar)
+
+==> 192.rb 10 <==
+c.- a.- b
+
+==> 193.rb 15 <==
+foo.+(
+  bar
+)
+
+==> 194.rb 16 <==
+foo.+ @bar.to_s
+
+==> 195.rb 12 <==
+foo./ (bar)
+
+==> 196.rb 17 <==
+foo.+(@bar).to_s
+
+==> 197.rb 11 <==
+foo.+@ bar
+
+==> 198.rb 11 <==
+foo.-@ bar
+
+==> 199.rb 11 <==
+foo.!@ bar
+
+==> 200.rb 11 <==
+foo.~@ bar
+
+==> 201.rb 10 <==
+foo.` bar
+
+==> 202.rb 11 <==
 Foo.+(bar)
 
-==> 172.rb 6 <==
+==> 203.rb 11 <==
+foo.!(bar)
+
+==> 204.rb 10 <==
+foo.~ bar
+
+==> 205.rb 6 <==
 obj.!
 
-==> 173.rb 31 <==
+==> 206.rb 31 <==
 def foo(...)
   bar.==(...)
 end
 
-==> 174.rb 33 <==
+==> 207.rb 28 <==
+pool.<< [1, 2] do
+  foo
+end
+
+==> 208.rb 24 <==
+pool.<<([1, 2]) { foo }
+
+==> 209.rb 33 <==
 def foo(&blk)
   bar.==(&blk)
 end
 
-==> 175.rb 35 <==
+==> 210.rb 35 <==
 def foo(*args)
   bar.==(*args)
 end
 
-==> 176.rb 41 <==
+==> 211.rb 41 <==
 def foo(**kwargs)
   bar.==(**kwargs)
 end
+
+==> 212.rb 16 <==
+foo.+(
+  bar,
+)
+
+==> 213.rb 29 <==
+foo.+(<<~TEXT,
+  text
+TEXT
+)
+
+==> 214.rb 23 <==
+foo.+(bar, # comment
+)
+
+==> 215.rb 17 <==
+foo.+(bar, ).baz
 

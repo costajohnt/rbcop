@@ -17,7 +17,7 @@ in a scratch gem home:
 
     S=~/scratch/rubocop-X.Y.Z; mkdir -p $S
     GEM_HOME=$S/gems gem install rubocop -v X.Y.Z --no-document --ignore-dependencies
-    GEM_HOME=$S/gems gem install rubocop-ast -v 1.50.0 --no-document --ignore-dependencies
+    GEM_HOME=$S/gems gem install rubocop-ast -v 1.54.0 --no-document --ignore-dependencies
     GEM_HOME=$S/gems gem install prism -v 1.9.0 --no-document --ignore-dependencies
     export NEW="env GEM_PATH=$S/gems:$(gem env gempath) rubocop _X.Y.Z_"
     $NEW -V
@@ -25,7 +25,7 @@ in a scratch gem home:
 Install every gem with `--ignore-dependencies` at an exact version, as `.github/workflows/ci.yml`
 does (its `GEMS` list is the current set): a plain `gem install rubocop` resolves the newest
 rubocop-ast its gemspec allows, and since rubocop-ast 1.51.0 accepts `prism >= 1.7`, that pulls in
-Prism 2.x, which rbcop does not parse with. `rubocop-ast 1.50.0` and `prism 1.9.0` stay pinned until
+Prism 2.x, which rbcop does not parse with. `rubocop-ast 1.54.0` and `prism 1.9.0` stay pinned until
 the Prism port below. `$NEW -V` must name the versions in `src/config/mod.rs`
 (`scripts/rubocop.sh` refuses any other).
 
@@ -47,12 +47,13 @@ index uses. Neither moves unless the new release needs it, but check both:
   (every hunk marked `rbcop patch`). `scripts/prism-patch.sh <version> <dir>` downloads the
   pristine crate and applies them; a patch that does not apply leaves `.rej` hunks to port by hand.
   Once it builds, replace `vendor/ruby-prism` with the result (`Cargo.toml` and `vendor/rubydex/Cargo.toml` pin
-  `rbcop-ruby-prism`, and `Cargo.toml` pins `ruby-prism-sys`, to the same version), re-extract each changed patch (`diff -u` against the
+  `rbcop-ruby-prism`, whose version is the crate's plus 100 and one more for each later change here: 1.9.1xx for
+  1.9.0; `Cargo.toml` pins `ruby-prism-sys` to the crate's own version), re-extract each changed patch (`diff -u` against the
   pristine crate, labels `a/src/lib.rs` and `b/src/lib.rs`, one file per group as now), rerun
   `scripts/gen_node_kinds.py` (usage in its header), and bump `PRISM_VERSION` and the `prism` entry of ci.yml `GEMS`.
   At the vendored version, `scripts/prism-patch.sh 1.9.0 $S/prism` reproduces `vendor/ruby-prism`
   exactly (`diff -r` prints nothing).
-- rubydex: `vendor/rubydex/Cargo.toml` names the gem version it came from (0.4.1). If the gem home
+- rubydex: `vendor/rubydex/Cargo.toml` names the gem version it came from (0.4.1) on its first line. If the gem home
   the recordings use holds another rubydex, copy that gem's `rust/rubydex` crate over it, redo the
   `rbcop patch` removals listed at the top of that Cargo.toml, and rerun the project-index tests.
 
@@ -92,9 +93,9 @@ corpus (step 4) and targeted cases to catch. Commit the final `delta.tsv` and `d
   docs/cop-inventory.tsv`, run with the new release on the load path).
 - Mixins and correctors in `delta-lib.txt` (`lib/rubocop/cop/mixin/`, `cop/correctors/`, `cop/util.rb`)
   map to `src/helpers/`; grep every cop that uses the helper before changing it.
-- Runner, options, formatters, config loading, LSP and MCP map to `src/main.rs`, `src/runner*`,
-  `src/formatter*`, `src/config/`, `src/lsp.rs`, `src/mcp.rs`. New options go in the option table in
-  `src/main.rs`, and `rubocop -h` is re-recorded verbatim there.
+- Runner, options, formatters, config loading, LSP and MCP map to `src/cli/mod.rs`, `src/runner*`,
+  `src/formatter*`, `src/config/`, `src/cli/lsp.rs`, `src/cli/mcp.rs`. New options go in the option table in
+  `src/cli/mod.rs`, and `rubocop -h` is re-recorded verbatim there.
 - Regenerated tables: `src/autocorrect/registry.tsv` (`scripts/autocorrect_registry.rb`, registry
   order, `support_autocorrect?` and `autocorrect_incompatible_with`), `src/helpers/ruby_exceptions/{linux,darwin}.rs`
   (`scripts/dump-ruby-exceptions.rb`, run on each platform), `src/helpers/nil_methods.rs` and the display width table when
@@ -120,11 +121,15 @@ nothing records with the old release by accident. `scripts/rubocop.sh` also comp
 - `tests/spec_corpus`: `scripts/record-spec-corpus.sh <rubocop-src checkout at vX.Y.Z>` (clone into
   scratch, `git -C <dir> checkout vX.Y.Z`; the corpus copy of rubocop-src stays as it is).
 - `scripts/scenarios.sh`, `scripts/formatters.sh`, `scripts/show-cops.sh`, `scripts/lsp.sh`,
-  `scripts/mcp.sh`, `tests/autocorrect/record.sh`, and the `tests/auto_gen` expectations (their
-  `.rubocop_todo.yml` header names the version).
+  `scripts/mcp.sh`, `scripts/custom-cops.sh`, `tests/autocorrect/record.sh`, and
+  the `tests/auto_gen` expectations (their `.rubocop_todo.yml` header names the version).
 - Gate oracles: `scripts/oracle.sh` for the nine corpora, the corpus2 projects (default
   `config/all-cops.yml`, as the existing oracle3 set), each plugin oracle set
   (`CONFIG=config/all-cops-<plugin>.yml`, nine corpora plus the corpus2 projects),
+  with `ONLY` set to the cops `scripts/check-plugins.sh` compares (recording every cop again for
+  each plugin takes hours; `--only` does not reach nested departments, so name `Capybara/RSpec`
+  beside `Capybara`; add `Layout/LineLength`, so that a set without offenses is not empty, which
+  `scripts/check-cops.sh` rejects; Discourse's rspec set needs Rack 2.2.24, the version it locks),
   `oracle-rspec/mastodon-project.txt` (`CONFIG=$RBCOP_CORPUS/mastodon/.rubocop.yml`) and
   `scripts/check-cold.sh oracle` for the cold corpus, all into a NEW oracle root with the same
   layout as the old one. The CI host picks the root from the tree's `RUBOCOP_VERSION` (see
@@ -164,7 +169,9 @@ Re-check `scripts/autocorrect-skip.txt` with the new release: run each entry's f
 `check-autocorrect-all.sh` does (a copy for each tool, `-A --only` the rbcop cops,
 `--force-default-config`). Drop entries where RuboCop no longer crashes or writes the syntax error
 the comment above them names (the gate must still pass without them), and stamp the header with
-the release that confirmed the rest. Then run a differential fuzz round (docs/porting-cops.md,
+the release that confirmed the rest. Do the same for `config/oracle-aborts.tsv`: run the named cop
+alone on each listed file, in its corpus with its plugin's config, and drop an entry that no longer
+ends RuboCop's run. Then run a differential fuzz round (docs/porting-cops.md,
 "Differential fuzzing").
 
 ## Gate environment for a new release

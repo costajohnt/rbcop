@@ -20,11 +20,15 @@ it 'tests common context invocations' do
   expect(request.context).to be_empty?
 end
 
-==> 002/002_spec.rb 39 <==
+==> 002/002_spec.rb 44 <==
+page.context 'display name presence' do
+end
+
+==> 003/003_spec.rb 39 <==
 context 'display name presence' do
 end
 
-==> 003/003_spec.rb 121 <==
+==> 004/004_spec.rb 121 <==
 RSpec.context 'context' do
   it 'tests common context invocations' do
     expect(request.context).to be_empty?

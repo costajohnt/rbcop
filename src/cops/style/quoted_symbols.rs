@@ -95,7 +95,7 @@ impl Cop for QuotedSymbols {
         let binary = cx.src.binary;
         let correct_quotes = |s: &str| {
             if single {
-                safe_string_literal(s.as_bytes()).replace("\\\\", "\\").replace("\\\"", "\"")
+                safe_string_literal(s.as_bytes(), binary).replace("\\\\", "\\").replace("\\\"", "\"")
             } else {
                 let s = s.replace("\\'", "'");
                 let inspected = if binary { inspect_binary(s.as_bytes()) } else { inspect(s.as_bytes()) };

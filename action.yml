@@ -1,5 +1,5 @@
 name: rbcop
-description: Run rbcop, RuboCop 1.92 reimplemented in Rust, from a cached, checksum-verified release binary
+description: Run rbcop, RuboCop 1.93 reimplemented in Rust, from a cached, checksum-verified release binary
 author: John Costa
 branding:
   icon: check-circle
@@ -72,16 +72,16 @@ runs:
         sh "$GITHUB_ACTION_PATH/scripts/dist/install.sh" "$VERSION" "$RUNNER_TEMP/rbcop-bin"
         echo "$RUNNER_TEMP/rbcop-bin" >> "$GITHUB_PATH"
     # The result cache: entries live under <root>/rbcop_cache/<build>/<context>, where <build> digests
-    # the binary itself (src/cache.rs), so entries of another build are never read and the key
+    # the binary itself (src/cli/cache.rs), so entries of another build are never read and the key
     # only has to keep them apart to save space. A new key every commit, restored from the newest
     # entry with the same config: files left unchanged since then hit. MaxFilesInCache prunes the
     # oldest entries as usual (tar keeps their mtimes). Restore and save are separate steps so a
     # run with offenses (a failing step) still saves.
     # Only <root>/rbcop_cache is kept: <root>/rubocop_cache holds remote inherit_from downloads and
-    # the fallback RuboCop's own cache, which must not be restored into a later run. Nothing is
-    # saved from pull_request_target or workflow_run, which run in the base branch's cache scope
-    # and are where PR code is most often linted, so a PR cannot plant entries the default branch
-    # later reads.
+    # the fallback RuboCop's own cache, which must not be restored into a later run. Saved only from
+    # the events that lint the code of their own cache scope. Others (pull_request_target,
+    # workflow_run, issue_comment) run in the default branch's scope and may have checked out a
+    # PR's code, which could plant entries the default branch later reads.
     - id: results
       if: inputs.args != '' && inputs.cache == 'true'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -94,9 +94,9 @@ runs:
       shell: bash
       env:
         ARGS: ${{ inputs.args }}
-        RBCOP_FALLBACK: ${{ inputs.fallback == 'true' && '1' || inputs.fallback == 'false' && '0' || '' }}
+        RBCOP_FALLBACK: ${{ inputs.fallback == 'true' && '1' || inputs.fallback != 'auto' && inputs.fallback || '' }}
         RBCOP_RUBOCOP: ${{ inputs.rubocop }}
-        RBCOP_NO_RUBY: ${{ inputs['no-ruby'] == 'true' && '1' || '' }}
+        RBCOP_NO_RUBY: ${{ inputs['no-ruby'] != 'false' && inputs['no-ruby'] != '' && '1' || '' }}
         RESULTS: ${{ inputs.cache == 'true' && format('{0}/rbcop-results', runner.temp) || '' }}
       run: |
         set -f
@@ -106,7 +106,7 @@ runs:
     - if: >-
         !cancelled() && inputs.args != '' && inputs.cache == 'true'
         && steps.results.outputs.cache-hit != 'true'
-        && github.event_name != 'pull_request_target' && github.event_name != 'workflow_run'
+        && contains(fromJSON('["push", "pull_request", "merge_group", "schedule", "workflow_dispatch"]'), github.event_name)
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/rbcop-results/rbcop_cache

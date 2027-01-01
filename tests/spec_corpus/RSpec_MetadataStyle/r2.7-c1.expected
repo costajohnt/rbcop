@@ -1,26 +1,32 @@
-==> offenses exit=1 876 <==
+==> offenses exit=1 1141 <==
 003/003_spec.rb:1:23: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
 004/004_spec.rb:1:23: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
 004/004_spec.rb:1:27: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
 006/006_spec.rb:1:41: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
 007/007_spec.rb:1:26: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
 008/008_spec.rb:1:23: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
-009/009_spec.rb:1:23: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
-010/010_spec.rb:1:23: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
+009/009_spec.rb:3:3: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
+009/009_spec.rb:4:3: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
+010/010_spec.rb:2:10: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
 011/011_spec.rb:1:23: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
-012/012_spec.rb:1:23: C: RSpec/MetadataStyle: Use hash style for metadata.
+012/012_spec.rb:1:23: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
+013/013_spec.rb:1:23: C: [Correctable] RSpec/MetadataStyle: Use hash style for metadata.
+014/014_spec.rb:1:23: C: RSpec/MetadataStyle: Use hash style for metadata.
 
-==> autocorrect exit=1 858 <==
+==> autocorrect exit=1 1117 <==
 003/003_spec.rb:1:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
 004/004_spec.rb:1:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
 004/004_spec.rb:1:27: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
 006/006_spec.rb:1:41: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
 007/007_spec.rb:1:26: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
 008/008_spec.rb:1:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
-009/009_spec.rb:1:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
-010/010_spec.rb:1:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+009/009_spec.rb:3:3: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+009/009_spec.rb:4:3: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+010/010_spec.rb:2:10: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
 011/011_spec.rb:1:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
-012/012_spec.rb:1:23: C: RSpec/MetadataStyle: Use hash style for metadata.
+012/012_spec.rb:1:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+013/013_spec.rb:1:23: C: [Corrected] RSpec/MetadataStyle: Use hash style for metadata.
+014/014_spec.rb:1:23: C: RSpec/MetadataStyle: Use hash style for metadata.
 
 ==> corrected/003/003_spec.rb 37 <==
 describe 'Something', a: true do
@@ -42,15 +48,27 @@ end
 describe('Something', a: true) do
 end
 
-==> corrected/009/009_spec.rb 43 <==
+==> corrected/009/009_spec.rb 53 <==
+describe(
+  'Something',
+  b: true, a: true
+) do
+end
+
+==> corrected/010/010_spec.rb 56 <==
+describe 'Something', # comment
+         a: true do
+end
+
+==> corrected/011/011_spec.rb 43 <==
 describe 'Something', b: 1, a: true do
 end
 
-==> corrected/010/010_spec.rb 47 <==
+==> corrected/012/012_spec.rb 47 <==
 describe 'Something', { b: 1, a: true } do
 end
 
-==> corrected/011/011_spec.rb 41 <==
+==> corrected/013/013_spec.rb 41 <==
 describe 'Something', { a: true } do
 end
 

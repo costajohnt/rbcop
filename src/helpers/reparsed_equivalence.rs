@@ -41,7 +41,10 @@ pub fn parse_clean<'t>(
     legacy: Option<f64>,
 ) -> Option<ruby_prism::ParseResult<'t>> {
     let target = legacy.unwrap_or(f64::INFINITY);
-    let (result, tokens, ..) = crate::runner::parse_for_target(text, buf, version, target);
+    let (result, tokens, .., lexer_errors) = crate::runner::parse_for_target(text, buf, version, target);
+    if !lexer_errors.is_empty() {
+        return None;
+    }
     // From 2.7 the parser gem's numbered-parameter errors are the runner's tree walk, not Prism's.
     // (`runner::analyze`'s `numbered_kind`); Prism's reserved-name errors stay where it has none.
     let walk = legacy.is_some_and(|t| t >= 2.7)
@@ -54,7 +57,7 @@ pub fn parse_clean<'t>(
         let k = e.type_name();
         walk && (k.starts_with("numbered_parameter_") || k == "expression_not_writable_numbered")
     };
-    let sclass = if legacy.is_some() { crate::syntax::sclass_returns(&result) } else { Vec::new() };
+    let sclass = if legacy.is_some() { crate::syntax::accepted_offsets(&result) } else { Vec::new() };
     if result.errors().any(|e| !crate::runner::tolerated(&e, legacy.is_some(), target, text, &sclass) && !numbered(&e)) {
         return None;
     }
@@ -66,7 +69,7 @@ pub fn parse_clean<'t>(
     if crate::ast::deeper_than(&result.node(), crate::runner::MAX_AST_DEPTH) {
         return None;
     }
-    let diags = crate::legacy_syntax::diagnostics(&result.node(), &tokens, text, target, None, &[], &[]);
+    let diags = crate::legacy_syntax::diagnostics(&result.node(), &tokens, text, target, None, &[], &[]).0;
     diags.is_empty().then_some(result)
 }
 
@@ -399,6 +402,14 @@ impl Ser<'_> {
     }
 }
 
+/// Parentheses that hold several statements, their own or those of the parentheses that are their
+/// only statement: `((a; b))` normalizes to `(a; b)`.
+fn is_sequence(p: &ruby_prism::ParenthesesNode) -> bool {
+    let Some(s) = p.body().and_then(|b| b.as_statements_node()) else { return false };
+    s.body().len() > 1
+        || s.body().iter().next().and_then(|n| n.as_parentheses_node()).is_some_and(|inner| is_sequence(&inner))
+}
+
 impl<'pr> Visit<'pr> for Ser<'_> {
     fn visit_branch_node_enter(&mut self, node: Node<'pr>) {
         if self.suppress > 0 {
@@ -426,15 +437,11 @@ impl<'pr> Visit<'pr> for Ser<'_> {
             Node::StatementsNode { .. } => Frame::Pass,
             Node::ParenthesesNode { .. } => {
                 let p = node.as_parentheses_node().unwrap();
-                match p.body() {
-                    None => Frame::Open(k),
-                    Some(b) => match b.as_statements_node() {
-                        Some(s) if s.body().len() > 1 => {
-                            // Spliced into an enclosing statement list.
-                            if self.last() == Some(Frame::Stmts) { Frame::Inline } else { Frame::Open(k) }
-                        }
-                        _ => Frame::Inline,
-                    },
+                // One statement is unwrapped, and a sequence spliced into an enclosing one.
+                if p.body().is_none() || (is_sequence(&p) && self.last() != Some(Frame::Stmts)) {
+                    Frame::Open(k)
+                } else {
+                    Frame::Inline
                 }
             }
             Node::AndNode { .. } | Node::OrNode { .. } if self.emitted_parent() == Some(k) => Frame::Inline,

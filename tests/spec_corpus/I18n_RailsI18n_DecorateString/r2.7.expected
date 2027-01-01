@@ -1,0 +1,44 @@
+==> offenses exit=1 1756 <==
+000/000.rb:1:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+001/001.rb:1:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+009/009.rb:1:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+010/010.rb:1:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+033/033.rb:1:16: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+034/034.rb:1:16: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+035/035.rb:1:20: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+036/036.rb:1:20: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+060/060.rb:1:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+061/061.rb:1:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+062/062.rb:1:21: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+063/063.rb:1:21: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+087/087.rb:1:24: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+088/088.rb:1:24: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+089/089.rb:1:28: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+090/090.rb:1:28: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+114/114.rb:1:25: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+115/115.rb:1:25: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+116/116.rb:1:29: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+117/117.rb:1:29: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+
+==> autocorrect exit=1 1756 <==
+000/000.rb:1:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+001/001.rb:1:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+009/009.rb:1:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+010/010.rb:1:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+033/033.rb:1:16: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+034/034.rb:1:16: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+035/035.rb:1:20: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+036/036.rb:1:20: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+060/060.rb:1:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+061/061.rb:1:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+062/062.rb:1:21: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+063/063.rb:1:21: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+087/087.rb:1:24: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+088/088.rb:1:24: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+089/089.rb:1:28: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+090/090.rb:1:28: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+114/114.rb:1:25: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+115/115.rb:1:25: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+116/116.rb:1:29: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+117/117.rb:1:29: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+

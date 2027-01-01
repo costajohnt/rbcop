@@ -80,7 +80,20 @@ impl Cop for RescuedExceptionsVariableName {
         }
         let edits = fix.edits;
         let msg = format!("Use `{preferred}` instead of `{offending}`.");
+        // `kwbegin.parent.call_type?`: the call may read the variable, so nothing is renamed. The
+        // value of `foo[a] += value` is not an argument.
+        let called = kwbegin_index(cx.ancestors).is_some_and(|i| {
+            helpers::parser_parent::parser_parent_index(cx.ancestors, i).is_some_and(|p| {
+                let parent = &cx.ancestors[p];
+                let at = cx.ancestors[i].location().start_offset();
+                helpers::rspec::SEND_KINDS.contains(&kind::of(parent))
+                    && crate::ast::assignment_parts(parent).is_none_or(|(_, v)| at < v.location().start_offset())
+            })
+        });
         cx.add_fix(loc.start_offset(), loc.end_offset(), msg, |c| {
+            if called {
+                return;
+            }
             c.replace(loc.start_offset(), loc.end_offset(), &preferred);
             for (s, e, omitted) in edits {
                 if omitted {
@@ -93,15 +106,49 @@ impl Cop for RescuedExceptionsVariableName {
     }
 }
 
-/// `node.parent.each_ancestor(:kwbegin).first.right_siblings`, for a kwbegin among 2+ statements.
-// ponytail: other parents (call arguments, ...) are treated as having no right siblings.
+/// `node.parent.each_ancestor(:kwbegin).first`
+fn kwbegin_index(ancestors: &[Node]) -> Option<usize> {
+    ancestors.iter().rposition(|a| a.as_begin_node().is_some_and(|b| b.begin_keyword_loc().is_some()))
+}
+
+/// The nodes among `node.parent.each_ancestor(:kwbegin).first.right_siblings`, in parser order.
 fn kwbegin_right_siblings<'pr>(ancestors: &[Node<'pr>]) -> Option<Vec<Node<'pr>>> {
-    let i = ancestors.iter().rposition(|a| a.as_begin_node().is_some_and(|b| b.begin_keyword_loc().is_some()))?;
-    let start = ancestors[i].location().start_offset();
-    let stmts = ancestors.get(i.checked_sub(1)?)?.as_statements_node()?;
-    let body: Vec<Node> = stmts.body().iter().collect();
-    let idx = body.iter().position(|n| n.location().start_offset() == start)?;
-    Some(body.into_iter().skip(idx + 1).collect())
+    let i = kwbegin_index(ancestors)?;
+    let p = helpers::parser_parent::parser_parent_index(ancestors, i)?;
+    let parent = &ancestors[p];
+    let children = match parent {
+        // (rescue body resbody... else) inside (ensure protected ensure_body)
+        Node::BeginNode { .. } => {
+            let b = parent.as_begin_node()?;
+            let body = b.statements().map(|s| s.as_node());
+            match b.rescue_clause() {
+                Some(r) => body.into_iter().chain([r.as_node()]).chain(b.else_clause().map(|e| e.as_node())).collect(),
+                None => body.into_iter().chain(b.ensure_clause().map(|e| e.as_node())).collect(),
+            }
+        }
+        // The exceptions are an array of their own.
+        Node::RescueNode { .. } => parent.as_rescue_node()?.exceptions().iter().collect(),
+        Node::RescueModifierNode { .. } => {
+            let r = parent.as_rescue_modifier_node()?;
+            vec![r.expression(), r.rescue_expression()]
+        }
+        // The arguments (`&block` too) belong to the `super`, a literal block does not.
+        Node::SuperNode { .. } => {
+            let s = parent.as_super_node()?;
+            let pass = s.block().filter(|b| b.as_block_argument_node().is_some());
+            s.arguments()?.arguments().iter().chain(pass).collect()
+        }
+        // `begin ... end::Foo = value`
+        Node::ConstantPathNode { .. } => {
+            return Some(vec![ancestors.get(p.checked_sub(1)?)?.as_constant_path_write_node()?.value()]);
+        }
+        // `in pattern if begin ... end`: parser's `if_guard` has no other child.
+        _ if crate::ast::is_pattern_guard(parent, &ancestors[..p]) => return None,
+        _ => helpers::rspec::child_nodes(parent),
+    };
+    let at = ancestors[i].location().start_offset();
+    let own = children.iter().position(|c| (c.location().start_offset()..c.location().end_offset()).contains(&at))?;
+    Some(children.into_iter().skip(own + 1).collect())
 }
 
 struct LvarNamed<'a> {

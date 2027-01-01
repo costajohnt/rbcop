@@ -24,31 +24,3 @@ do_something.select { it.foo }
 ==> 005.rb 28 <==
 {foo: 42}.select { it.foo }
 
-==> 006.rb 16 <==
--> { _1.method }
-==> 007.rb 18 <==
-proc { _1.method }
-==> 008.rb 22 <==
-something { _2.first }
-==> 009.rb 22 <==
-Proc.new { _1.method }
-==> 010.rb 24 <==
-::Proc.new { _1.method }
-==> 011.rb 17 <==
--> { _1.method }
-
-==> 012.rb 17 <==
--> { it.method }
-
-==> 013.rb 19 <==
-proc { _1.method }
-
-==> 014.rb 23 <==
-something { _2.first }
-
-==> 015.rb 23 <==
-Proc.new { _1.method }
-
-==> 016.rb 25 <==
-::Proc.new { _1.method }
-

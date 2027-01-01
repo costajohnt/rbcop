@@ -1,4 +1,4 @@
-==> offenses exit=1 2882 <==
+==> offenses exit=1 3002 <==
 000.rb:1:7: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 001.rb:1:8: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 002.rb:4:10: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
@@ -17,14 +17,15 @@
 017.rb:1:8: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 018.rb:1:8: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 019.rb:1:8: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-020.rb:1:7: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-021.rb:1:8: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+020.rb:1:8: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+021.rb:1:7: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 022.rb:1:8: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-023.rb:2:9: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-024.rb:3:11: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-025.rb:2:9: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+023.rb:1:8: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+024.rb:2:9: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+025.rb:3:11: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+026.rb:2:9: C: [Correctable] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 
-==> autocorrect exit=0 2834 <==
+==> autocorrect exit=0 2952 <==
 000.rb:1:7: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 001.rb:1:8: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 002.rb:4:10: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
@@ -43,12 +44,13 @@
 017.rb:1:8: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 018.rb:1:8: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 019.rb:1:8: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-020.rb:1:7: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-021.rb:1:8: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+020.rb:1:8: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+021.rb:1:7: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 022.rb:1:8: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-023.rb:2:9: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-024.rb:3:11: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
-025.rb:2:9: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+023.rb:1:8: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+024.rb:2:9: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+025.rb:3:11: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
+026.rb:2:9: C: [Corrected] Style/ClassAndModuleChildren: Use compact module/class definition instead of nested style.
 
 ==> corrected/000.rb 29 <==
 class FooClass::BarClass
@@ -115,47 +117,51 @@ module A::B::C
 end
 
 ==> corrected/014.rb 15 <==
+class A::B
+end
+
+==> corrected/015.rb 15 <==
 class M::C
 end
 
-==> corrected/015.rb 31 <==
+==> corrected/016.rb 31 <==
 class M::C
 def foo; 1; end
 end
 
-==> corrected/016.rb 33 <==
+==> corrected/017.rb 33 <==
 class M::C
   def foo; 1; end
 end
 
-==> corrected/017.rb 26 <==
+==> corrected/018.rb 26 <==
 module A::B::C
 		body
 end
 
-==> corrected/018.rb 25 <==
+==> corrected/019.rb 25 <==
 module A::B::C
 	body
 end
 
-==> corrected/019.rb 26 <==
+==> corrected/020.rb 26 <==
 module A::B::C
 		body
 end
 
-==> corrected/020.rb 29 <==
+==> corrected/021.rb 29 <==
 class FooClass::BarClass
 end
 
-==> corrected/021.rb 19 <==
+==> corrected/022.rb 19 <==
 class A::C < D
 end
 
-==> corrected/022.rb 18 <==
+==> corrected/023.rb 18 <==
 class A::C; x
 end
 
-==> corrected/023.rb 52 <==
+==> corrected/024.rb 52 <==
 class A < B
   class C::D
   end
@@ -164,7 +170,7 @@ class A < B
   end
 end
 
-==> corrected/024.rb 76 <==
+==> corrected/025.rb 76 <==
 class A < B
   class F
     class C::D
@@ -175,7 +181,7 @@ class A < B
   end
 end
 
-==> corrected/025.rb 52 <==
+==> corrected/026.rb 52 <==
 class A < B
   class C::D
   end

@@ -14,6 +14,10 @@ impl Cop for PerlBackrefs {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
+        // `alias $MATCH $&` names the variables, it does not read them.
+        if cx.ancestors.last().is_some_and(|p| p.as_alias_global_variable_node().is_some()) {
+            return;
+        }
         let original = node_text(node);
         let preferred = if let Some(n) = node.as_numbered_reference_read_node() {
             format!("Regexp.last_match({})", n.number())

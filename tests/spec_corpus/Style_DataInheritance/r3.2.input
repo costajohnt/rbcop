@@ -35,50 +35,96 @@ end
 ==> 006.rb 57 <==
 class Person < Data.define(:first_name, :last_name); end
 
-==> 007.rb 65 <==
+==> 007.rb 66 <==
+foo(class Person < Data.define(:first_name, :last_name)
+end, bar)
+
+==> 008.rb 65 <==
+foo(class Person < Data.define :first_name, :last_name
+end, bar)
+
+==> 009.rb 66 <==
+class Person < Data.define(:first_name, :last_name) # comment
+end
+
+==> 010.rb 76 <==
+foo(class Person < Data.define(:first_name, :last_name) # comment
+end, bar)
+
+==> 011.rb 75 <==
+foo(class Person < Data.define :first_name, :last_name # comment
+end, bar)
+
+==> 012.rb 55 <==
+class Person < Data.define :first_name, :last_name
+end
+
+==> 013.rb 81 <==
+foo(class Person < Data.define :first_name, # comment
+      :last_name
+end, bar)
+
+==> 014.rb 61 <==
+foo(class Person < Data.define :first_name, :last_name
+end
+)
+
+==> 015.rb 65 <==
+class Person < Data.define :first_name, :last_name
+end while foo
+
+==> 016.rb 51 <==
+class Person < Data.define(:first_name)
+end && foo
+
+==> 017.rb 52 <==
+foo class Person < Data.define(:first_name)
+end.bar
+
+==> 018.rb 65 <==
 class Person < ::Data.define(:first_name, :last_name) do end
 end
 
-==> 008.rb 73 <==
+==> 019.rb 73 <==
 # comment
 class Person < Data.define(:first_name, :last_name) do end
 end
 
-==> 009.rb 72 <==
+==> 020.rb 72 <==
 class Person < Data.define(:first_name, :last_name)
   MAX_AGE = 120
 end
 
-==> 010.rb 95 <==
+==> 021.rb 95 <==
 class Person < Data.define(:first_name, :last_name)
   if something
     MAX_AGE = 120
   end
 end
 
-==> 011.rb 91 <==
+==> 022.rb 91 <==
 class Person < Data.define(:first_name, :last_name)
   class Error < StandardError; end
 end
 
-==> 012.rb 78 <==
+==> 023.rb 78 <==
 class Person < Data.define(:first_name, :last_name)
   module Helpers; end
 end
 
-==> 013.rb 17 <==
+==> 024.rb 17 <==
 class Person
 end
 
-==> 014.rb 41 <==
+==> 025.rb 41 <==
 class Person < DelegateClass(Animal)
 end
 
-==> 015.rb 45 <==
+==> 026.rb 45 <==
 Person = Data.define(:first_name, :last_name)
-==> 016.rb 47 <==
+==> 027.rb 47 <==
 Person = ::Data.define(:first_name, :last_name)
-==> 017.rb 76 <==
+==> 028.rb 76 <==
 Person = Data.define(:first_name, :last_name) do
   def age
     42

@@ -1,0 +1,3 @@
+# RuboCop
+class CasedController
+end

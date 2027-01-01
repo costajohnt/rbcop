@@ -1,4 +1,5 @@
 use crate::helpers::parser_parent::is_top_const;
+use crate::helpers::removed_tokens::comment_or_heredoc;
 use crate::prelude::*;
 
 pub const NAME: &str = "Style/RedundantException";
@@ -33,9 +34,12 @@ impl Cop for RedundantException {
                 }
                 let fix = message_source(message);
                 let (xs, ms, me) = (exc.location().start_offset(), message.location().start_offset(), message.location().end_offset());
+                let unsafe_removal = comment_or_heredoc(cx.src, (xs, ms));
                 cx.add_fix(s, e, "Redundant `RuntimeError` argument can be removed.", |c| {
-                    c.remove(xs, ms);
-                    c.replace(ms, me, &fix);
+                    if !unsafe_removal {
+                        c.remove(xs, ms);
+                        c.replace(ms, me, &fix);
+                    }
                 });
             }
             // (send nil? {:raise :fail} $(send (const {nil? cbase} :RuntimeError) :new $_))
@@ -55,11 +59,12 @@ impl Cop for RedundantException {
                 }
                 let fix = message_source(message);
                 let (ns, ne) = send_range(&new);
-                // heredoc_body_inside?: replacing the call would drop a heredoc body inside its
-                // parentheses.
-                let body_inside = helpers::heredoc::first_heredoc_end(message).is_some_and(|end| end < ne);
+                // unsafe_to_unwrap?
+                let m = message.location();
+                let unsafe_removal = comment_or_heredoc(cx.src, (ns, m.start_offset()))
+                    || comment_or_heredoc(cx.src, (m.end_offset(), ne));
                 cx.add_fix(s, e, "Redundant `RuntimeError.new` call can be replaced with just the message.", |c| {
-                    if !body_inside {
+                    if !unsafe_removal {
                         c.replace(ns, ne, &fix);
                     }
                 });

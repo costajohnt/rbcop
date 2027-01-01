@@ -64,7 +64,12 @@ impl Cop for NonNilCheck {
             } else {
                 format!("Prefer `{replacement}` over `{}`.", cx.src.slice(s, e))
             };
-            return cx.add_fix(s, e, msg, |c| c.replace(s, e, &replacement));
+            let keep = removes_heredoc(cx, (s, e), Some(&recv));
+            return cx.add_fix(s, e, msg, |c| {
+                if !keep {
+                    c.replace(s, e, &replacement);
+                }
+            });
         }
         if !semantic || !args.is_empty() {
             return;
@@ -76,7 +81,12 @@ impl Cop for NonNilCheck {
                 return;
             }
             let fix = inner.receiver().map_or("self", |r| node_text(&r)).to_string();
-            return cx.add_fix(s, e, "Explicit non-nil checks are usually redundant.", |c| c.replace(s, e, &fix));
+            let keep = removes_heredoc(cx, (s, e), inner.receiver().as_ref());
+            return cx.add_fix(s, e, "Explicit non-nil checks are usually redundant.", |c| {
+                if !keep {
+                    c.replace(s, e, &fix);
+                }
+            });
         }
         if name == "nil?" {
             // unless_and_nil_check?: the condition of an `unless` (an `if` node; a pattern guard
@@ -90,16 +100,28 @@ impl Cop for NonNilCheck {
             if is_pattern_guard(parent_node, &cx.ancestors[..pi]) {
                 return;
             }
-            // autocorrect_unless_nil raises on a receiver-less `nil?`: the offense is lost.
-            let Some(recv) = call.receiver() else { return };
             let kw = parent.keyword_loc();
-            let fix = node_text(&recv).to_string();
+            let recv = call.receiver();
+            let fix = recv.as_ref().map_or("self", node_text).to_string();
+            let keep = removes_heredoc(cx, (s, e), recv.as_ref());
             cx.add_fix(s, e, "Explicit non-nil checks are usually redundant.", |c| {
-                c.replace(kw.start_offset(), kw.end_offset(), "if");
-                c.replace(s, e, &fix);
+                if !keep {
+                    c.replace(kw.start_offset(), kw.end_offset(), "if");
+                    c.replace(s, e, &fix);
+                }
             });
         }
     }
+}
+
+/// `correction_removes_heredoc?`: only the receiver is kept, so a heredoc that ends in the node but
+/// outside the receiver would be lost.
+fn removes_heredoc(cx: &Cx, (s, e): (usize, usize), receiver: Option<&Node>) -> bool {
+    let Some(r) = receiver.map(helpers::node_types::range) else { return false };
+    cx.src.line_of(s) != cx.src.line_of(e)
+        && cx.src.tokens().iter().any(|t| {
+            t.kind == sys::PM_TOKEN_HEREDOC_END && s <= t.start && t.end <= e && !(r.0 <= t.start && t.end <= r.1)
+        })
 }
 
 /// `on_def`: the node `ignore_node`d for a predicate method body (`begin` body: its last child).

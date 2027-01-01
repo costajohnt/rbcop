@@ -22,16 +22,16 @@ after do
   expect_any_instance_of(Something).to receive(:foo)
 end
 
-==> 002/002_spec.rb 138 <==
+==> 002/002_spec.rb 127 <==
 around do
   expect(something).to eq('foo')
-  is_expected(something).to eq('foo')
+  is_expected.to eq('foo')
   expect_any_instance_of(Something).to receive(:foo)
 end
 
-==> 003/003_spec.rb 50 <==
+==> 003/003_spec.rb 67 <==
 before do
-  expect { something }.to eq('foo')
+  expect { something }.to raise_error(StandardError)
 end
 
 ==> 004/004_spec.rb 14 <==
@@ -51,10 +51,10 @@ it do
   expect_any_instance_of(something).to receive(:foo)
 end
 
-==> 007/007_spec.rb 147 <==
+==> 007/007_spec.rb 136 <==
 around do
   expect(something).to eq('foo')
-  is_expected(something).to eq('foo')
+  is_expected.to eq('foo')
   expect_any_instance_of(Something).to receive(:foo)
   _1.run
 end

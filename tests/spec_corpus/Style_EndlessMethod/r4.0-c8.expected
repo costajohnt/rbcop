@@ -1,9 +1,38 @@
-==> offenses exit=1 82 <==
+==> offenses exit=1 492 <==
 000.rb:1:9: C: [Correctable] Style/EndlessMethod: Use endless method definitions.
+010.rb:1:2: C: [Correctable] Style/EndlessMethod: Use endless method definitions.
+011.rb:2:3: C: [Correctable] Style/EndlessMethod: Use endless method definitions.
+014.rb:1:2: C: [Correctable] Style/EndlessMethod: Use endless method definitions.
+015.rb:1:1: C: [Correctable] Style/EndlessMethod: Use endless method definitions.
+016.rb:1:1: C: [Correctable] Style/EndlessMethod: Use endless method definitions.
 
-==> autocorrect exit=0 80 <==
+==> autocorrect exit=0 480 <==
 000.rb:1:9: C: [Corrected] Style/EndlessMethod: Use endless method definitions.
+010.rb:1:2: C: [Corrected] Style/EndlessMethod: Use endless method definitions.
+011.rb:2:3: C: [Corrected] Style/EndlessMethod: Use endless method definitions.
+014.rb:1:2: C: [Corrected] Style/EndlessMethod: Use endless method definitions.
+015.rb:1:1: C: [Corrected] Style/EndlessMethod: Use endless method definitions.
+016.rb:1:1: C: [Corrected] Style/EndlessMethod: Use endless method definitions.
 
 ==> corrected/000.rb 33 <==
 private def foo(x) = bar :baz, x
+
+==> corrected/010.rb 20 <==
+(def foo = bar baz)
+
+==> corrected/011.rb 40 <==
+do_something do
+  def foo = bar baz
+end
+
+==> corrected/014.rb 19 <==
+[def foo = return]
+
+==> corrected/015.rb 26 <==
+def foo = return bar, baz
+
+==> corrected/016.rb 36 <==
+def foo = def bar
+    baz qux
+  end
 

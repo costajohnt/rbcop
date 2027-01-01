@@ -90,7 +90,14 @@ impl JobQueue {
         for worker in workers {
             let queue = Arc::clone(queue);
             let stealers = Arc::clone(&stealers);
-            handles.push(thread::spawn(move || queue.worker_loop(&worker, &stealers)));
+            // rbcop patch: the indexers recurse over the AST, and std's 2 MiB stack overflows on a
+            // call chain of about 4,000 (`indexing::MAX_DEPTH` bounds it). Only touched pages are committed.
+            handles.push(
+                thread::Builder::new()
+                    .stack_size(64 << 20)
+                    .spawn(move || queue.worker_loop(&worker, &stealers))
+                    .expect("Failed to spawn worker thread"),
+            );
         }
 
         handles

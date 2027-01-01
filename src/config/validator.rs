@@ -1,4 +1,4 @@
-//! ConfigValidator#validate (plus Config#deprecation_check and ConfigObsoletion) from RuboCop 1.92.2:
+//! ConfigValidator#validate (plus Config#deprecation_check and ConfigObsoletion) from RuboCop 1.93.0:
 //! the checks Config#check runs on every loaded config file, and validate_after_resolution's target
 //! Ruby check. Warnings are appended to `out` as Kernel#warn writes them; an error is returned as
 //! the CLI prints it (`Error: ...`, painted red by the caller).
@@ -160,12 +160,28 @@ fn strings(v: Option<&Value>) -> Vec<String> {
     }
 }
 
+/// ConfigValidator#validate_parameter_names's warning for a parameter `default`, the section's
+/// default configuration, does not have.
+pub fn unsupported_parameter(name: &str, param: &str, default: &Map) -> (bool, String) {
+    let supported: Vec<&str> = default.keys().filter(|k| !INTERNAL_PARAMS.contains(k)).collect();
+    (
+        true,
+        format!(
+            "Warning: {name} does not support {param} parameter.\n\nSupported parameters are:\n\n  - {}\n",
+            supported.join("\n  - ")
+        ),
+    )
+}
+
 pub struct Validator<'a> {
     /// ConfigLoader.default_configuration as it stands (plugins integrated so far).
     pub default: &'a Map,
     pub pwd: &'a Path,
     /// Plugin and required gem names (ConfigLoader.loaded_plugins / loaded_features).
     pub loaded_plugins: &'a [String],
+    /// The plugins whose cops another plugin loaded (object_rules): loaded features, but their own
+    /// plugin class did not run.
+    pub loaded_features: &'a [String],
     /// `--ignore-unrecognized-cops`
     pub ignore_unrecognized_cops: bool,
     /// A `require:` rbcop cannot load (a local file, or a gem without config/default.yml) may
@@ -276,22 +292,18 @@ impl Validator<'_> {
             let (Some(section), Some(default)) = (hash.map(name), self.default.map(name)) else { continue };
             for param in section.keys() {
                 // rubocop-rails appends TargetRailsVersion to ConfigValidator::COMMON_PARAMS.
-                let rails_param =
-                    param == "TargetRailsVersion" && crate::helpers::cop_registry::plugin_loaded("rubocop-rails");
+                // (Its plugin class does, which standard-rails does not run.)
+                let named = |names: &[String]| names.iter().any(|n| n == "rubocop-rails");
+                let rails_param = param == "TargetRailsVersion"
+                    && crate::helpers::cop_registry::plugin_loaded("rubocop-rails")
+                    && (named(self.loaded_plugins) || !named(self.loaded_features));
                 if COMMON_PARAMS.contains(&param) || rails_param || default.contains(param) {
                     continue;
                 }
                 if param == "NewCops" && self.is_department(name) {
                     continue;
                 }
-                let supported: Vec<&str> = default.keys().filter(|k| !INTERNAL_PARAMS.contains(k)).collect();
-                out.push((
-                    true,
-                    format!(
-                        "Warning: {name} does not support {param} parameter.\n\nSupported parameters are:\n\n  - {}\n",
-                        supported.join("\n  - ")
-                    ),
-                ));
+                out.push(unsupported_parameter(name, param, default));
             }
         }
         // validate_enforced_styles
@@ -454,7 +466,7 @@ impl Validator<'_> {
                 break;
             }
             let Some(gem) = v.as_string() else { continue };
-            if self.loaded_plugins.contains(&gem) {
+            if self.loaded_plugins.contains(&gem) || self.loaded_features.contains(&gem) {
                 continue;
             }
             // Only whole departments (`Department/*`) are listed.
@@ -635,6 +647,12 @@ impl Validator<'_> {
 /// ConfigValidator#check_target_ruby (validate_after_resolution) for a loaded config file.
 pub fn check_target_ruby(hash: &Map, path: &Path, pwd: &Path) -> Result<(), String> {
     let all = hash.map("AllCops").cloned().unwrap_or_default();
+    if std::env::var_os("RUBOCOP_TARGET_RUBY_VERSION").is_none()
+        && let Some(v @ (Value::Bool(_) | Value::Sym(_) | Value::Regex(_) | Value::Seq(_) | Value::Map(_))) =
+            all.get("TargetRubyVersion")
+    {
+        return Err(format!("undefined method 'to_f' for {}", v.receiver()));
+    }
     let (version, source) = target_ruby::detect_source(&all, &base_dir_for(Some(path)), &smart_path(path, pwd));
     if target_ruby::KNOWN_RUBIES.contains(&version) {
         return Ok(());
@@ -661,8 +679,37 @@ pub fn check_target_ruby(hash: &Map, path: &Path, pwd: &Path) -> Result<(), Stri
     Err(format!("Error: {msg}\nSupported versions: {}", supported.join(", ")))
 }
 
+/// ConfigValidator#validate_parser_engine, which the runner calls before it parses a file, then what
+/// ProcessedSource raises for an engine it does not have (rbcop prints the message without the
+/// backtrace). rbcop always has the parser gem's grammar, so check_parser_gem never fails.
+pub fn check_parser_engine(cfg: &super::Resolved, pwd: &Path) -> Result<(), String> {
+    let all = cfg.all_cops();
+    let Some(engine) = all.str("ParserEngine") else { return Ok(()) };
+    match engine {
+        "default" | "parser_whitequark" => Ok(()),
+        "parser_prism" | "prism" if cfg.target_ruby < 3.3 => {
+            let path = cfg.loaded_path.as_deref().unwrap_or(Path::new(""));
+            let (version, source) = target_ruby::detect_source(all, &cfg.base_dir, &smart_path(path, pwd));
+            Err(format!(
+                "Error: The `{engine}` parser engine supports target Ruby versions 3.3 and above, but RuboCop found \
+                 Ruby version {} in {source}.",
+                float_to_s(version)
+            ))
+        }
+        "prism" if super::PRISM_VERSION.starts_with("1.") => Err(format!(
+            "The `prism` parser engine needs Prism 2.0 or later. The version of Prism in use is {}.",
+            super::PRISM_VERSION
+        )),
+        "parser_prism" | "prism" => Ok(()),
+        _ => Err(format!(
+            "The keyword argument `parser_engine` accepts `default`, `parser_whitequark`, `parser_prism`, or `prism`, \
+             but `{engine}` was passed."
+        )),
+    }
+}
+
 /// Team#validate_config: the `validate_config` of each cop the team mobilizes (`team` says which),
-/// in registry order; the first ValidationError wins. RuboCop 1.92.2 has four.
+/// in registry order; the first ValidationError wins. RuboCop 1.93.0 has four.
 pub fn cop_validate_config(cfg: &super::Resolved, team: impl Fn(&str) -> bool) -> Result<(), String> {
     const MAGIC: &str = "Layout/EmptyLineAfterMagicComment";
     if team(MAGIC) {

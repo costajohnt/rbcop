@@ -30,18 +30,45 @@ Array['foo', 'bar', 'baz']
 ==> 007.rb 29 <==
 Array(['foo', 'bar', 'baz'])
 
-==> 008.rb 3 <==
+==> 008.rb 22 <==
+Array[Array[Integer]]
+
+==> 009.rb 28 <==
+Array.new([Array.new([1])])
+
+==> 010.rb 20 <==
+Array([Array([1])])
+
+==> 011.rb 52 <==
+register(Array.new([<<~MSG]
+  keep this text
+MSG
+))
+
+==> 012.rb 25 <==
+Array(
+  [name] # keep
+)
+
+==> 013.rb 47 <==
+Array.new([
+  <<~MSG, # keep
+    text
+  MSG
+])
+
+==> 014.rb 3 <==
 []
 
-==> 009.rb 17 <==
+==> 015.rb 17 <==
 Array.new(array)
 
-==> 010.rb 13 <==
+==> 016.rb 13 <==
 Array(array)
 
-==> 011.rb 20 <==
+==> 017.rb 20 <==
 Array.new(3, 'foo')
 
-==> 012.rb 23 <==
+==> 018.rb 23 <==
 Array.new(3) { 'foo' }
 

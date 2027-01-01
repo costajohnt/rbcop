@@ -15,7 +15,11 @@ the project being linted (as RuboCop does, since RuboCop runs that same code):
   RBCOP_FALLBACK=0 to skip RuboCop` on stderr first (not under `RBCOP_FALLBACK=1`, which asked for
   it). Under `--lsp`, `--mcp`, the server options, `--editor-mode` or `--stdin` (an editor opening
   a project), given anywhere (command line, `.rubocop`, `RUBOCOP_OPTS`, abbreviated), it runs only
-  with `RBCOP_FALLBACK=1`; the language and MCP servers lint natively and never start RuboCop for a file. Turn it off with `RBCOP_FALLBACK=0`: the fallback then starts no Ruby at all,
+  with `RBCOP_FALLBACK=1`. `--lsp` and `--mcp` then keep one RuboCop running (#919), which has the
+  project's Ruby loaded from its start until the server ends: `--mcp` starts it before it reads a
+  request, and it never loads a file that a client had this server write (a subdirectory's
+  configuration may require one later): it reports that file instead, until the server is restarted. A client's source for a Gemfile, gems.rb
+  or gemspec is refused. RuboCop's own server does neither. Turn it off with `RBCOP_FALLBACK=0`: the fallback then starts no Ruby at all,
   and rbcop skips those cops (or refuses those options) with a notice.
 - **ERB in config files** (#650): a `.rubocop.yml` (or inherited file) containing `<%` is rendered
   by `ruby -rerb` in that file's directory, which runs the template's code. Only files with ERB tags
@@ -33,8 +37,8 @@ the project being linted (as RuboCop does, since RuboCop runs that same code):
 
 **`--no-ruby`** (or `RBCOP_NO_RUBY=1`; rbcop's own option, #771) guarantees none of the above:
 rbcop then never starts `ruby`, `rubocop` or `bundle`, in any mode (`--lsp`, `--mcp` and the
-server options included). It wins over `RBCOP_FALLBACK` (`=1` too) and `RBCOP_RUBOCOP`. Case by
-case:
+server options included). It wins over `RBCOP_FALLBACK` (`=1` too) and `RBCOP_RUBOCOP`. Any
+value of the variable except an empty one, `0`, `false`, `no` and `off` turns it on. Case by case:
 
 - The RuboCop fallback is skipped and reported, not an error: the stderr notice ends `--no-ruby
   keeps RuboCop from running them`, and `-f json` adds `skipped_cops` and `skipped_ruby_code`
@@ -49,7 +53,7 @@ case:
   `AllCops/ProjectIndexIncludesGems` fail the run with exit 2 and `rbcop: --no-ruby: <what> needs
   Ruby, which --no-ruby (or RBCOP_NO_RUBY=1) forbids`.
 
-`--no-ruby` is not in `-h`, which prints RuboCop's help unchanged. `git` (below) is not Ruby and
+`--no-ruby` and `--rbcop-version` (rbcop's own version) are not in `-h`, which prints RuboCop's help unchanged. `git` (below) is not Ruby and
 still runs for `--changed`.
 
 rbcop also runs `git` for `--changed` and the MCP tools' `changed` scope, as RuboCop does. What
@@ -74,8 +78,17 @@ rbcop pins and refuses there (and nothing beyond it):
   case).
 - The MCP tools refuse to write configuration rbcop would evaluate on a later call: any `.yml` or
   `.yaml` file (a `.rubocop.yml`, or anything one inherits from, has its ERB rendered by `ruby`)
-  and the `.rubocop` options file (`tests/mcp.rs`). Ruby files, Gemfile and gemspecs included, are
-  written as RuboCop writes them.
+  and the `.rubocop` options file (`tests/mcp.rs`). Ruby files are written as RuboCop writes
+  them.
+- Once `rubocop_autocorrection` has written a client's `source_code`, `--mcp` starts no more `ruby`
+  until it is restarted: a config not read yet could load that file (ERB with a `require`). What
+  still needs Ruby then (ERB, a gem lookup, a remote `inherit_from`) fails the call with `rbcop:
+  --mcp: <what> needs Ruby, ...`. Configs already read stay in use. RuboCop has no such limit.
+- `rubocop_autocorrection` with `source_code` never writes over a file Bundler evaluates: the
+  `BUNDLE_GEMFILE` in use, a `Gemfile*` or `*.gemfile`, `gems.rb` or a `*.gemspec`. Under
+  `bundle exec`, the next `ruby` rbcop starts would run what the client wrote. Correcting such a
+  file by `path` alone, and a `dry_run`, work as in RuboCop. Ruby files a Gemfile itself loads are
+  not recognised.
 - `rubocop_autocorrection` with `source_code` and a `path` writes the corrected code only over an
   existing regular file that is Ruby by RuboCop's defaults alone: its extension or exact file name
   is in default.yml's `AllCops: Include`, or it has no extension and a `#!` line. A file with a
@@ -99,18 +112,59 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 
 ## Deliberate differences from RuboCop
 
+- A source whose magic comment names `locale`, `external` or `filesystem` is read as UTF-8. Ruby takes
+  those from the environment, so RuboCop rejects such a file's non-ASCII text under `LC_ALL=C`.
+- A config that names a cop of a newer release than rbcop implements, with that release in the
+  lockfile, is accepted ([plugins.md](plugins.md)); RuboCop at the version rbcop implements would call
+  it an unrecognized cop.
 - The JSON formatter's `metadata` names Ruby 4.0.6 (`ruby_version`, `ruby_patchlevel` 0), the Ruby
   rbcop's RuboCop recordings use (`.ruby-version`): rbcop runs no Ruby to ask. `ruby_platform` is
   the running OS's.
+- Layout/ClosingHeredocIndentation's correction is withheld for a terminator that follows a control
+  character (NUL, Ctrl-D, Ctrl-Z) on its line, with a target Ruby below 3.3 (#851). RuboCop 1.92.2
+  puts the whole line in place of the terminator, so the line keeps its indentation and doubles on
+  every pass: `rubocop -A` never ends and its memory grows. The offense is reported as RuboCop
+  reports it without `-A`, and stays uncorrected.
+- A correction that would make a file larger than 100 times its size plus 1 MiB counts as an
+  infinite loop (#851): the file is left as it was, its offenses are reported as not corrected, and
+  the run ends with the `Infinite loop detected in ...` error. RuboCop goes on for up to 200 passes,
+  which a correction that doubles the file never reaches.
+- `-a`/`-A` never save corrections that leave a syntax error. The last pass finds the error; the file
+  then stays as it was, its offenses are reported as not corrected, and the run ends with an
+  `Autocorrection of ... was not saved` error naming the cops. RuboCop writes the broken file. The
+  parity tests and gates set `RBCOP_TEST_KEEP_BROKEN` to compare those files too.
+- Nor do they save corrections that move an `ascii-8bit` or `binary` magic comment off the line it
+  counts on (Style/Copyright puts a notice above it) in a source with bytes that are not UTF-8: the
+  error says that it would change the source's encoding (#1005). RuboCop writes the file and then
+  reports an `Invalid byte sequence in utf-8.` in it.
+- A source with such a magic comment that holds a character from U+F780 to U+F7FF is inspected but
+  not corrected, and the formatters show the character as U+FFFD: rbcop uses these private-use
+  characters for the bytes that are not UTF-8.
+- `-f json`, `sarif`, `rdjson` and `html` report a source with such a magic comment like any other, with
+  U+FFFD for each byte that is not UTF-8, and the run ends with its normal exit status (#1013). RuboCop's
+  formatters (reviewdog's, for rdjson) raise at the end of the run, which exits 2 without that report:
+  json (`"\xE3" from ASCII-8BIT to UTF-8`) when a message, a correction or the reason of a suppressed
+  offense holds such a byte, sarif for a message or a reason, rdjson for a message or a correction, html
+  (`incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)`) when a quoted line has any
+  character past ASCII, be it valid UTF-8 (`'café'`). One such file would cost the report of every other
+  file. The text formatters print the bytes as they are, as RuboCop's do. Cases:
+  tests/formatters/expected, with RuboCop's output in tests/formatters/rubocop-output.
+- Style/TrailingBodyOnClass, TrailingBodyOnModule and TrailingBodyOnMethodDefinition move a body in
+  parentheses (`class A; (a)`) whole. RuboCop reports the same offense but breaks the line inside the
+  parentheses: the offense is found again on every pass, or (`def a; (b; c)`) the file no longer parses.
 - `-o/--out` pointing at a file being inspected is refused (RuboCop truncates the file).
 - `-o/--out` (or anything that could become it) in a `.rubocop` arguments file is refused.
-- `-a`/`-A` never write a file whose canonical path (symlinks resolved) is outside the canonical
+- `-a`/`-A` never write a file (or make it executable, Lint/ScriptPermission) whose canonical path (symlinks resolved) is outside the canonical
   working directory, a directory given as an argument, or a file given as an argument. RuboCop
   follows symlinked files and directories found while walking and rewrites their targets. Such a
   file is still inspected and reported as without `-a` (no `[Corrected]`), left unchanged, and
   `rbcop: not autocorrecting <file>: it resolves to <path>, outside the project` goes to stderr;
   the exit status follows its offenses. The check is repeated right before the write, which follows
   no symlink after it (directories are opened one by one, relative to the last). `--stdin` is unaffected.
+  The RuboCop fallback corrects only the files inside too: the others go to a RuboCop without `-a`. A
+  run handed to RuboCop as a whole (`-r`, `--plugin`, a custom formatter class) follows RuboCop's rule.
+- `--diff` changes no file mode: Lint/ScriptPermission's correction makes the file executable under
+  RuboCop's `-a --diff`.
 - The result cache keeps a run's offenses with their corrections (RuboCop 1.92.2's
   Offense#corrections, printed by the JSON formatter) only when a JSON formatter is in use, and
   those entries live apart from the others: switching between `-f json` and another formatter is a
@@ -118,7 +172,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   corrections always (recording them on every run cost a warm rails run about 40% more CPU).
   Output is the same either way.
 - Offenses rbcop reports without applying a fix it withholds on purpose (the rubocop-rails,
-  rubocop-rspec, rubocop-factory_bot and rubocop-capybara corrections below that would splice
+  rubocop-rspec, rubocop-factory_bot, rubocop-capybara and rubocop-discourse corrections below that would splice
   content that is not inert) carry no `correction` in the JSON formatter's output, where
   RuboCop's carry the edits it would make. The offense, its message and `correctable` are the same.
 - A bare `+` cop name in a `rubocop:push` or `rubocop:next` directive that two departments share
@@ -132,18 +186,23 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - Style/RedundantFormat evaluates `format` at lint time; a width, precision or result over 10,000
   bytes (`format('%999999999d', 1)`) gets no offense instead of building a huge string
   (`MAX_FORMAT_OUTPUT` in `src/cops/style/redundant_format.rs`).
-- Lint/UselessTimes does not correct a block that assigns its argument with a value (`1.times do |i|
-  i = i * 2 ... end`). RuboCop's `block_reassigns_arg?` matches only a valueless `(lvasgn :i)`
-  (masgn target, op-assign), so it inlines the body with `\bi\b` replaced by `0` and writes
-  `0 = 0 * 2`, a syntax error that its next -A iteration reports as Lint/Syntax and stops on. rbcop
-  treats `i = ...` as a reassignment and reports the offense without `[Correctable]`. Also reached
-  through other cops: Style/ParallelAssignment turning `i, j = i * 2, i * 3` into `i = i * 2`
-  (corpus `specs/lint/useless_times/023.rb`, skipped by the autocorrect gates).
+- Discourse/Plugins/CallRequiresPlugin on a controller whose parent class is looked up as a file already
+  being checked is a cop error on that file: rbcop prints `An error occurred while ...`, inspects the
+  other files and exits 1. RuboCop recurses until SystemStackError, which it does not rescue: its run
+  ends there (exit 1, a backtrace that does not name the file) and reports nothing for the files
+  after that one. The cop looks for the parent's file from the controller's own directory up, so the
+  file itself is enough (`Admin::UsersController < UsersController` in
+  `app/controllers/admin/users_controller.rb`, whether or not `app/controllers/users_controller.rb`
+  exists), as are two files that name each other, or a controller whose parent is such a file. Left
+  as it is: an abort cannot be matched without stopping the run on a file RuboCop cannot lint at all.
+  mastodon has one such file; its recording leaves the cop out there (`config/oracle-aborts.tsv`).
 - A file whose AST is nested more than 1,000 levels deep (`runner::MAX_AST_DEPTH`; the deepest
   corpus file is 46) is not inspected: rbcop prints `rbcop: <file>: nested more than 1000 levels
   deep, not inspected.` and counts it as an error (exit 1). RuboCop dies with SystemStackError on
   such files (10k nested arrays); many cops and helpers recurse over the tree. Prism itself rejects
   10k nested expressions, but left-associative chains (`a.b.b...`, `a + a + ...`) have no limit.
+  `AllCops/UseProjectIndex` leaves a file nested more than 10,000 levels deep out of the index (`MAX_DEPTH`
+  in `vendor/rubydex/src/indexing.rs`); the rubydex gem crashes Ruby on it.
 - Regexps nested more than 1,000 groups or character sets deep are treated as unparsable by
   `helpers::regexp_parser` (the regexp_parser gem parses them), so cops that use it report nothing
   for that regexp. Only interpolated regexps get there: Prism rejects deeper plain literals.
@@ -162,8 +221,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   per pattern and file (32 call budgets, about 2 s): past that the pattern answers no match in that file
   without searching, even where a search would have been cheap. Onigmo finishes such patterns
   (`(a|aa)+(?=c)` on a long run of `a`) and may find a match at a position rbcop gave up on.
-- Lint/UselessTimes leaves the offense uncorrected when the block argument's name is too long for
-  the regex size limit (about 100k characters) instead of failing the cop.
 - `-a/-A` writes a corrected file through a temporary file in the same directory renamed over it
   (`autocorrect::write_source`), so a crash or a full disk never leaves it truncated; RuboCop
   truncates and writes in place. The file is synced, and each directory written in is synced once at
@@ -239,26 +296,43 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   corrected as usual; once it is, the argument is no longer reported (its parent's receiver is not
   `.all` any more), so under `-a`/`-A` rbcop reports only offenses that remain. Fixture:
   tests/autocorrect/rails_all_argument (RuboCop's output in `rubocop-output/`).
+- Style/Not keeps a match with a regexp literal on the left in parentheses: `not /a/ =~ x` becomes
+  `!(/a/ =~ x)`. RuboCop writes `!/a/ =~ x`, which negates the regexp instead of the match (it adds
+  parentheses only for a `send`, and parser has `match_with_lvasgn` there). Offenses are the same.
+  Lint/AmbiguousRegexpLiteral puts parentheses around the match as well, so with both cops correcting
+  the pair is doubled: `!((/a/ =~ x))`, where RuboCop has `!(/a/ =~ x)`.
+  Fixtures: tests/autocorrect/not_regexp_match and ambiguous_regexp_not (RuboCop's output in
+  `rubocop-output/`).
+- Lint/AmbiguousRegexpLiteral puts parentheses around the match in `not /#{a}/ =~ x` too. RuboCop does
+  that only for a regexp without interpolation; here it adds `()` after `x`, so `x` becomes a method call
+  and Lint/UnusedMethodArgument can rename the parameter. Offenses of the cop are the same.
+  Fixture: tests/autocorrect/ambiguous_regexp_not_interpolated (RuboCop's output in `rubocop-output/`).
 - rubocop-minitest corrections were checked against the same rule: none splices string or symbol
   content into new source (they move the source of whole arguments and receivers, and write method
   names and operators, which are identifiers), so none is withheld.
-- rubocop-rspec, rubocop-factory_bot and rubocop-capybara corrections that splice string or symbol
+- rubocop-rspec, rubocop-factory_bot, rubocop-capybara and rubocop-discourse corrections that splice string or symbol
   content into new source are withheld by the same rule (offenses and `[Correctable]` unchanged).
   Corrections are applied only when:
-  RSpec/ExampleWording and RSpec/ExcessiveDocstringSpacing: the docstring text written back between
-  its delimiters has no backslash, none of the delimiter's characters and (when it interpolates) no
-  `#{`/`#@`/`#$`; a `'a' \ 'b'` concatenation is made of plain quoted literals with one quote.
+  RSpec/ExcessiveDocstringSpacing, and RSpec/ExampleWording on a `'a' \ 'b'` concatenation: the
+  docstring text written back between its delimiters has no backslash, none of the delimiter's
+  characters and (when it interpolates) no `#{`/`#@`/`#$`; a concatenation is made of plain quoted
+  literals with one quote; no heredoc is opened on its lines. (Since rubocop-rspec 3.12.0
+  RSpec/ExcessiveDocstringSpacing itself corrects only a docstring whose source is its value, so
+  escapes, percent literals and concatenations are reported without `[Correctable]` in both.)
+  RSpec/ExampleWording on one literal: the rewritten literal still parses as one string with the
+  same delimiters and the same interpolated code (rubocop-rspec 3.11.0 edits the literal's source),
+  and where a heredoc is opened on its lines neither it nor the original has a line break (the
+  heredoc keeps its body).
   RSpec/ExpectChange (block style): the attribute is a method name.
-  RSpec/MatchWithSimpleRegex: the text has no backslash, nor `#{`/`#@`/`#$` when it needs `"..."`.
   RSpec/MetadataStyle (hash style): the symbol is a plain label.
   RSpec/ReceiveMessages: every merged key is a plain label (otherwise the whole group is withheld).
-  RSpec/SharedExamples: the text is a plain symbol name (symbol style) or has no quote or backslash
-  (string style).
-  RSpec/SingleArgumentMessageChain: the symbol key is a plain name.
-  RSpec/VerifiedDoubleReference (constant style): the string is a constant name.
+  RSpec/MatchWithSimpleRegex and RSpec/SharedExamples: the literal they write (escaped since
+  rubocop-rspec 3.11.0) parses as one string and is not a heredoc's, and where a heredoc is opened on
+  its lines neither it nor the code it replaces has a line break.
   FactoryBot/AssociationStyle (implicit style): the association name, keys and factory names are
   plain names.
   FactoryBot/CreateList (block form): the factory name is a plain name.
+  Discourse/FabricatorShorthand (different names): both are plain names.
   Capybara/RSpec/CurrentPathExpectation and Capybara/RSpec/CurrentUrlExpectation: a string turned
   into a regexp literal (`Regexp.new(text).inspect`) is printable ASCII or tabs, and rbcop's regexp
   checks (Prism, `helpers::regexp_parser`, `helpers::onigmo_compile`) model all of it. Text they
@@ -268,12 +342,13 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   Capybara/SpecificFinders and Capybara/RedundantWithinFind withhold nothing: since
   rubocop-capybara 3.1.0 they write escaped `'...'` literals and argument source.
   Fixture: tests/autocorrect/rspec_untrusted_text (RuboCop's output in `rubocop-output/`).
-- The result cache (`src/cache.rs`, #281) follows RuboCop's `AllCops: UseCache`, `--cache`,
+- The result cache (`src/cli/cache.rs`, #281) follows RuboCop's `AllCops: UseCache`, `--cache`,
   root lookup (`RUBOCOP_CACHE_ROOT`, then `--cache-root`, then `AllCops: CacheRootDirectory`, then
   `$XDG_CACHE_HOME/<uid>`, then `~/.cache`), symlink refusal, `MaxFilesInCache` pruning and its
   warnings, with these differences:
   - Entries live in `<root>/rbcop_cache`, in rbcop's own format, so the two tools never read or
-    prune each other's entries.
+    prune each other's entries. With the RuboCop fallback a file has two entries, one for its
+    offenses; `MaxFilesInCache` counts them as one.
   - The key also covers what RuboCop's leaves out: the target Ruby version (from `.ruby-version`,
     `Gemfile.lock`, ...), the locked gem versions, the plugins loaded and the cop registry a file
     sees. Where RuboCop serves a stale result after such a change, rbcop inspects the file again.
@@ -313,6 +388,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   where RuboCop offers its edit. The server's stderr log carries the same lines, but an error while
   handling a request is logged as `[server] Error <message>` without RuboCop's exception class for
   rbcop's own errors and without the backtrace line; as in RuboCop such a request gets no response.
+  Plugin and custom cops rbcop does not implement run only with `RBCOP_FALLBACK=1` (above). If that
+  RuboCop cannot start or ends, stderr says so once and the server goes on with rbcop's own cops; it
+  is started again after the next save.
 - `--mcp` (#293) answers as RuboCop's MCP server does on the `mcp` gem 0.25.0, line for line
   (tests/mcp, recorded with `scripts/mcp.sh`): the same `rubocop_inspection`,
   `rubocop_autocorrection` and `rubocop_explain` tools, schemas, results and JSON-RPC errors.
@@ -358,9 +436,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   `else` returns `nil`); likewise Lint/Void misses `1` in `begin; 1; else; 2; end` (#608).
 - `0.. ..3` at TargetRubyVersion 2.6 (the parser gem's `(0..)..3`): rbcop accepts it, but cops see
   Prism's `0..(..3)`; only Layout/SpaceInsideRangeLiteral skips the inner beginless range (#609).
-- `--lsp` and `--mcp` run only the cops rbcop implements: plugin cops it does not implement are
-  not run (the per-file fallback never runs there, `RBCOP_FALLBACK=1` or not) and the skipped-cops
-  notice is not printed. `--mcp` reads a file that is not UTF-8 lossily, and an I/O error other
+- `--lsp` and `--mcp` run only the cops rbcop implements unless `RBCOP_FALLBACK=1` (above), and
+  print no skipped-cops notice. `--mcp` reads a file that is not UTF-8 lossily, and an I/O error other
   than the ones RuboCop turns into a tool error is reported in Errno's words but not always with
   Ruby's exact message; `Kernel#Integer` cursors such as `0x1` are refused. A buffer with
   an encoding magic comment is inspected as UTF-8 text, as RuboCop inspects it, but a corrected one
@@ -372,26 +449,22 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   standard-1.57.0, because rubocop-1.92.2 conflicts with rubocop (~> 1.91.0)`, where rbcop runs
   and honours its `# standard:` comments. A local `require: ./file.rb` that loads ext.rb is not
   followed, so its comments stay plain comments.
+- standard-performance and standard-rails (docs/plugins.md, "The standard family") run the cops
+  of the rubocop-performance and rubocop-rails versions rbcop implements (1.27.0, 2.38.0), not of
+  the older ones their gemspecs require (`~> 1.26.0`, `~> 2.34.0`) and the project's lockfile
+  therefore has. Where a cop changed between the two, rbcop reports what the newer one reports.
+  rbcop does not check that the upstream gem is installed: RuboCop fails to load standard-performance
+  without it. A Performance or Rails cop the config names that rbcop does not know gets RuboCop's
+  unrecognized-cop error and not the newer-lockfile warning.
 - Static regexp literals Onigmo rejects (RuboCop compiles each with `Regexp.new` and reports
-  Lint/Syntax): `helpers::onigmo_compile` covers group names and references, repeat ranges,
-  character class ranges, POSIX bracket names, `\k<+n>`, and look-behind bodies with quantifiers,
-  backreferences, nested look-arounds or (under a negative look-behind) capture groups. Not
-  modelled, so not reported: `/x` literals and `(?x)`, `\p{..}` names outside the common ones
-  (`onigmo_compile::PROPERTY_NAMES`; an unknown name such as `\p{Foo}` stops the check, so a later
-  error in the pattern is not reported either), `\x{..}`, `\c`/`\M-`/`\C-` escapes, multi-digit
-  backrefs, relative calls `\g<+n>`, `\g<0>` (never ending recursion), invalid group-name
-  characters, alternation of different lengths inside a look-behind's groups (`(?<=(a|bc))`). A
-  pattern with both a bad numbered backref and a bad look-behind reports the backref; Onigmo
-  reports whichever comes first. Below 3.3 the error does not start racc's
-  recovery when nothing else in the file fails, so `if /a{3,2}/ ... end` misses the parser gem's
-  follow-up `unexpected token kEND`. At 3.3+ RuboCop crashes on such a regexp in `=~` (the
-  translation's `match_op`); rbcop reports the Lint/Syntax.
-- `in - 1` (a sign, whitespace, a number in a pattern) below 3.3: the parser gem lexes it as
-  `tUNARY_NUM` and accepts it, but Prism (and Ruby's own parse.y) reject it, so rbcop has no tree
-  for the file and reports Prism's failure as Lint/Syntax (#126).
-- `a&. &.b` (`&.` right after `&.`/`.`) below 3.3: the parser gem reads `(a&.&).b`, a call to `&`,
-  and lints the file; Prism lexes `&.` as one token and rejects it (as MRI does), so rbcop
-  reports Lint/Syntax (#232).
+  Lint/Syntax): `helpers::onigmo_compile` ports the checks of re.c and Onigmo (Ruby 4.0.6). A
+  pattern nested more than 500 levels deep, or whose group calls (`\g<..>`) take more than 200,000
+  steps to follow, is not checked. In a binary source a message that quotes an escaped non-ASCII
+  character (`/\é(/`) has U+FFFD where RuboCop writes the bytes.
+- Escapes the parser gem rejects below 3.3 are checked as its lexer does (`legacy_escapes`). Not
+  reproduced: a character literal whose escape the gem ends earlier or later than Prism
+  (`?\M-é`, `?\c\c\ca`), an escape that takes the literal's closing delimiter in one of the two only
+  (`"\c\c"`), and `?D800`, which the gem reads as `?D` and `800`.
 - A `\` line continuation at the end of a heredoc's opening line below 3.3 (`x = <<~E.strip \`):
   the parser gem's lexer starts the heredoc body on the next line and also resumes the code there,
   so the body's first line is lexed twice, as body and as code (`x = <<~E.strip \` + `  a` + `E`
@@ -411,14 +484,17 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   discourse 2.7 32 (11 of 12609 files), 3.1 1. What remains:
   - The first error's wording, token name or position on invalid code, when both tools reject the
     file: rbcop parses with Prism and maps its errors onto the parser gem's racc messages, but the
-    two lexers and grammars fail at different places on arbitrary broken input (an unclosed `{`
-    or `[` pattern, `BEGIN` inside a def, `a.{}`, `x.0`, a stray `:`, doubled or trailing commas,
-    unary `+`/`-` at end of file, `class ::foo`, Prism's anonymous-parameter errors, a blank or
-    comment line before the `)` of `foo (a` (the parser gem's second tNL, which Prism has no
-    token for: reported at the next token)). Both tools
-    report the file as unparseable and run no other cop on it, so the outcome is the same; only
-    the Lint/Syntax message text or column differs. Differences in WHETHER code parses (rbcop
-    accepting what the parser gem rejects, or the reverse) are bugs, not part of this gap.
+    two lexers and grammars can fail at different places on arbitrary broken input (`%z(a)`, a
+    stray `:` or `?` before a name, a blank line before the `)` of `foo (a`: the parser gem's second
+    tNL, which Prism has no token for). Of 2,500 files of real code with one token changed, 3% had
+    another first error (3.2 and 2.7). Both tools report the file as unparseable and run no other
+    cop on it, so the outcome is the same; only the Lint/Syntax message text or column differs.
+    Differences in WHETHER code parses (rbcop accepting what the parser gem rejects, or the
+    reverse) are bugs, not part of this gap.
+  - One form Ruby itself rejects, as Prism does, but the parser gem accepts, so rbcop alone reports
+    Lint/Syntax: a pattern key interpolating only a string, `in "#{ "a" }":` (#881). For the others
+    (`in - 1`, `a&. &.b`, `def (1.5).foo`, `return a: 1`) cops see the parser gem's code, but a sign
+    and its number in a pattern are one token (Layout/ExtraSpacing misses `-  1`).
   - Follow-up diagnostics after the first error in a file: recovery is modelled (including the
     lexer's cmdarg stack and in_kwarg flag left set by abandoned constructs, and racc's C core
     popping one state too many after a semantic action's yyerror), not the LALR tables, so some
@@ -430,23 +506,21 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     arguments are accepted); no oracle below 2.5 was recorded.
   - A `{` that opens a hash whose contents are invalid (`x == { |i| i }`, `{{#if x ~}}` where `#`
     starts a comment) gets its first error at the `{` instead of the token after it.
-  - Up to 2.5, an `else` without `rescue` whose body is empty (`begin` / `else` / `end`,
-    `def m` / `else` / `end`) makes RuboCop crash (`undefined method 'type' for nil`); rbcop
-    reports Lint/UselessElseWithoutRescue. The parser gem's tree for a non-empty one (the else
-    statements in a `begin` of their own) is Prism's statements with the `else` blanked out
-    (`runner::useless_elses`); Naming/PredicateMethod and
-    Style/ReturnNilInPredicateMethodDefinition take that `begin` as the method's value
-    (`Source::after_lonely_else`), other cops see the flat statements.
-  - The chef corpus (target 2.7) has five syntax-error files with such differences (a missed
-    follow-up `unterminated string meets end of file`; the `{{` template above):
-    `scripts/check-skip.txt` leaves them out of check-cops.sh, and they and two RuboCop -A outputs
-    with the same differences are in `scripts/autocorrect-skip.txt`.
-  - After recovery resumes, the next failure comes from re-parsing the rest of the file, but it is
-    looked up in (and the walk goes on over) the tokens and constructs of Prism's whole-file parse.
-    Where the two lexes differ after the resume point (` %>` after an identifier is a percent
-    literal for the parser gem, not in Prism's error-recovered lex), the follow-ups differ (#753).
-    corpus2's devise ERB migration templates (target 2.7, 13 diff lines) are in
-    `scripts/check-skip.txt` for this.
+  - Up to 2.5, the parser gem's tree for an `else` without `rescue` (the else statements in a `begin`
+    of their own) is Prism's statements with the `else` blanked out (`runner::useless_elses`);
+    Naming/PredicateMethod and Style/ReturnNilInPredicateMethodDefinition take that `begin` as the
+    method's value (`Source::after_lonely_else`), other cops see the flat statements. An empty one
+    ends the run, as in RuboCop (`undefined method 'type' for nil`).
+  - One syntax-error file of the chef corpus (target 2.7) has such a difference (the `{{` template
+    above): it is in `scripts/check-skip.txt`, which check-cops.sh leaves out, and in
+    `scripts/autocorrect-skip.txt`.
+  - After recovery resumes, the rest of the file is parsed again, and where that parse reads other
+    tokens than the whole-file one the walk goes on over its tokens (#753). Not when recovery
+    resumes inside a `#{...}`, or with a heredoc left open further on: there the whole file's
+    tokens are used, and the follow-ups can differ.
+- rbcop is compared with RuboCop 1.93.0 on Prism 1.9.0. A fresh install of RuboCop can resolve a later
+  Prism, which reads a few forms differently (`x = foo 1 or c` under 2.3.0), so its offenses there
+  can differ from rbcop's until rbcop moves to that Prism (#864).
 - `-d/--debug` (#297, tests/debug.rs) prints RuboCop's lines: each config file as it loads
   (`For <dir>: `, `configuration from`, `Inheriting `, `AllCops/Exclude `, `Plugin `, `Ignoring
   AllCops/Exclude from parent folders`), a setting an inherited file's overrides, `Use parallel by
@@ -555,8 +629,17 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   keyed also on the RuboCop command and the contents of the Ruby files the child has loaded once
   its config is read (as ResultCache.source_checksum): the child reports those before inspecting
   any file and skips the files rbcop has offenses for. Nothing is kept for a file a cop raised an
-  error or a warning on, nor when a cop declares an external dependency
-  (`external_dependency_checksum`), which rbcop cannot key on. What a fallback cop's constructor
+  error or a warning on. Where a cop enabled in the file's config declares an external dependency
+  (`external_dependency_checksum`), the key also has the checksum RuboCop's own cache uses, that of
+  the config's cops together (#1001). As there, a cop that returns nil counts as having none, and a
+  checksum that raises ends the run with exit 2 (in rbcop also under `--cache false` when the child
+  inspects in parallel, where RuboCop asks for no checksum). The child takes the checksums of all
+  configs before it inspects the first file, RuboCop as it reaches each config. One case is never
+  kept: a file with a directive that may opt in a cop with an external dependency that its config
+  disables. RuboCop leaves that cop out of its checksum, so its own warm run can report old offenses
+  there; rbcop has the file inspected on every run. An error RuboCop does not rescue
+  (NotImplementedError), in a fallback cop or its checksum, ends rbcop's run with exit 2 and
+  RuboCop's with 1. What a fallback cop's constructor
   does (output, say) may happen a different number of times than in RuboCop, and what cops print
   while inspecting may come in another order: the child inspects
   several files in RuboCop's parallel worker processes, whose count depends on the machine, also
@@ -565,9 +648,22 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   is then a fresh directory of its own, removed after the run, so it never reports cached
   offenses. Side effects inside a fallback cop's `relevant_file?` may run twice per inspected file (rbcop's file
   selection asks it too); output and exit status are unaffected.
+- With `-a`/`-A` the RuboCop fallback corrects first, in as many rounds as it needs, and rbcop then
+  corrects the result; RuboCop runs all the cops in every round. Each fallback offense is located in
+  the source of the round that found it, as RuboCop does (#1007), so positions match when only
+  fallback cops correct a file. When rbcop's own cops correct the same file too, two kinds of
+  position (line, column, the JSON formatter's `begin_pos`/`end_pos`, the source line quoted) can
+  differ, by what the other side's corrections moved or changed:
+  - a fallback offense that is left is located in the source before rbcop's corrections, RuboCop's
+    in the source after all of them: `$a` in `p(:a => $a)`, which Style/HashSyntax corrects to
+    `p(a: $a)`, is at 1:9, for RuboCop at 1:6;
+  - an offense rbcop corrects is located in the source after the fallback's corrections, RuboCop's
+    in that of the round that corrected it, often the first: with a fallback cop correcting `foo` to
+    `barbar`, Style/StringLiterals finds the string of `foo "a"` at 1:8, RuboCop at 1:5.
 - Cops rbcop cannot run (a non-native plugin's, custom cops): Lint/RedundantCopDisableDirective
   never reports a directive naming one, nor a `disable all` while any is loaded, unless the config
-  disables it (#813), since their offenses are unknown (RuboCop reports those that turn out redundant). With custom cops loaded, a
+  disables it (#813), nor a directive naming a department with an enabled one (#905), since their
+  offenses are unknown (RuboCop reports those that turn out redundant). With custom cops loaded, a
   directive naming a cop in a department rbcop does not know is not reported as unknown.
 - A native plugin uses its vendored default.yml and pinned behaviour whatever version of the gem is
   installed, and works when the gem is not installed (RuboCop fails to load it then).
@@ -577,78 +673,67 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   `ruby` the entry is skipped with a warning.
 - ERB in a config file is rendered by `ruby` on PATH (from the file's directory), not inside
   RuboCop: the template sees the standard library and `Gem.loaded_specs["rubocop"]` (version
-  1.91.0), but not RuboCop's own constants (`RuboCop::Version`). A template that raises prints its
+  1.93.0), but not RuboCop's own constants (`RuboCop::Version`). A template that raises prints its
   message and its `(erb)` frames, not RuboCop's backtrace. Without a runnable `ruby` the file is
   parsed as plain YAML with a warning.
-- A duplicated YAML key: the last value wins in the first key's place, as in Psych, but the
-  `... is concealed by line N` warning is not printed. Wrong value types (`Enabled: "true"`) and
-  invalid `Severity` values are not reported (see ConfigValidator below).
 - Sources whose magic comment names another encoding (`# encoding: iso-8859-1`) are transcoded to
   UTF-8 as RuboCop's Ruby does it (tables from `scripts/encodings.rb`), with its Lint/Syntax
   message for a byte sequence the encoding rejects or cannot convert (`"\xa4" followed by "\""
   on euc-jp.`), and autocorrected as RuboCop does: the corrected source is written as UTF-8 and
   read back through the magic comment's encoding again, so its non-ASCII text turns to mojibake
-  on each later pass (or into a transcoding error). The tables cover every single-byte encoding
-  Ruby converts and Shift_JIS, Windows-31J, EUC-JP, eucJP-ms and CP51932. Sources in the other
-  multibyte encodings (Big5, GBK, GB18030, GB2312, EUC-KR, CP949, ...) and in UTF-16/UTF-32/UTF-7
-  (where RuboCop raises `incompatible character encodings`) are inspected with invalid UTF-8 bytes
-  replaced and never autocorrected. `--diff` shows a transcoded source's `-` lines as UTF-8 text
-  where RuboCop prints the bytes as read.
-  Binary (`# encoding: BINARY`) sources with invalid UTF-8 bytes are inspected with those bytes
-  replaced and never autocorrected; each replacement
-  also counts as 3 bytes in later columns of its line (RuboCop: 1 per byte), e.g. the end of
-  Lint/PercentSymbolArray's range on `%i[\xC0 :foo]` (`scripts/cold-skip.txt`).
+  on each later pass (or into a transcoding error). The tables cover every single-byte and
+  multibyte encoding Ruby converts. Sources in UTF-16/UTF-32/UTF-7 (where RuboCop raises
+  `incompatible character encodings`) are inspected with invalid UTF-8 bytes replaced and never
+  autocorrected.
   Sources that must be UTF-8 and are not get RuboCop's `Lint/Syntax: Invalid byte sequence in utf-8.`
-  In a binary source a one-character range on a multibyte character (Layout/
-  EmptyLineAfterMagicComment's `source_range(buffer, line, 0)`) is one byte for RuboCop and the
-  whole character for rbcop.
+  In a binary source the regexp cops report RuboCop's ranges (pattern character indexes used as byte
+  offsets, so a range after a multibyte character is off by its extra bytes), but `-a` and `-A` edit
+  the element itself: RuboCop edits at the shifted offset and can cut a character in half.
+  Style/SymbolArray's correction writes non-ASCII elements as they are (`%i[é]`), where RuboCop's
+  has byte escapes (`%I[\xC3\xA9]`).
 - RuboCop's formatters abort the whole run (`invalid byte sequence in UTF-8` from `String#tr`)
-  when an offense message quotes invalid UTF-8 (from a non-UTF-8 source, or a value such as
-  `%W(a\255)`'s in Style/WordArray's message); rbcop reports the file and goes on.
-- A unary minus separated from a numeric literal (`- 0.09e3`, `-\n1`) is one negative literal for
-  RuboCop (the translation layer's `numeric_negate`, its range starting at the `-`) and a `-@` call
-  on the literal for rbcop's cops: ranges and sources of numeric-literal cops differ there
-  (Style/ExponentialNotation reports at the literal, not the `-`).
-- RuboCop cop crashes on odd input are not reproduced: RuboCop prints `An error occurred while
-  ...` and exits 1 where rbcop's port inspects the file normally (Layout/EmptyLinesAroundMethodBody
-  on `def foo(bar` / `    )end`, Style/NegativeArrayIndex, Style/HashConversion, Style/RequireOrder).
+  when an offense message quotes invalid UTF-8 (from a non-UTF-8 source); rbcop reports the file and
+  goes on. Sources with an `ascii-8bit` or `binary` magic comment: see the deliberate differences above.
+- On Windows, offenses from the RuboCop fallback are not kept in rbcop's result cache (its
+  handshake passes the child a pipe as fd 3), so every run starts RuboCop for them. Files other
+  than corrected sources (`.rubocop_todo.yml`, `--out`) are written with LF; RuboCop writes CRLF.
+- RuboCop cop crashes on odd input are not reproduced: RuboCop prints `An error occurred while ...`
+  and exits 1 where rbcop's port inspects the file normally (Layout/EmptyLinesAroundMethodBody on
+  `def foo(bar` / `    )end`, Style/NegativeArrayIndex, Style/HashConversion, Style/RequireOrder).
   Cop errors from config values (MinBodyLength / MinBranchesCount not a positive Integer,
   SafeNavigationChainLength `Max` 0 or less, a zero indentation width with tabs, #114) are
   reproduced, and so are a cop's numeric settings given as a String, Symbol or Float (`Max: "80"`,
-  `Max: :a`, `Max: 1.5`; #610, #620, #621): each cop reads one where and as its RuboCop
-  counterpart does. A bare `cop_config['Max']` that is compared or added raises on a String or
-  Symbol (a cop error), and a Float is compared as it is and printed as Ruby prints it (`1.5` in
-  `#{}` / `%s`, truncated by `%d`); `Integer(...)` (Minitest/MultipleAssertions,
-  RSpec/MultipleExpectations, RSpec/NestedGroups, Performance/CollectionLiteralInLoop,
-  Performance/RedundantMerge) takes a numeric String (`"3"`, `"0x3"`, `"1_0"`), truncates a
-  Float and raises on a Symbol or another String; a Float `Layout/LineLength` `Max` makes that cop
-  raise at its first too-long line (a Float range), as in RuboCop, and is compared as a Float by
-  the cops reading it. Exceptions: a String `Metrics/ParameterLists` `Max` makes RuboCop crash
-  (`undefined method 'line' for nil`, exit 2) at the first args node without a location, a cop
-  error at the def or block in rbcop; other cops reading a String or Float
-  `Layout/IndentationWidth` `Width` get the default or the truncated width (RuboCop raises or
-  computes with the Float where they use it); a numeric setting set to `~`, `true`, `false` or a
-  list mostly reads as the default where RuboCop raises on comparing it; a Float
+  `Max: :a`, `Max: 1.5`; #610, #620, #621): each cop reads one where and as its RuboCop counterpart
+  does. A bare `cop_config['Max']` that is compared or added raises on anything but a number
+  (`"80"`, `:a`, `~`, `true`, a list; a cop error), and a Float is compared as it is and printed as
+  Ruby prints it (`1.5` in `#{}` / `%s`, truncated by `%d`); `Integer(...)`
+  (Minitest/MultipleAssertions, RSpec/MultipleExpectations, RSpec/NestedGroups,
+  Performance/CollectionLiteralInLoop, Performance/RedundantMerge) takes a numeric String (`"3"`,
+  `"0x3"`, `"1_0"`), truncates a Float and raises on a Symbol or another String; a Float
+  `Layout/LineLength` `Max` makes that cop raise at its first too-long line (a Float range), as in
+  RuboCop, and is compared as a Float by the cops reading it. Exceptions: a String
+  `Metrics/ParameterLists` `Max` makes RuboCop crash (`undefined method 'line' for nil`, exit 2) at
+  the first args node without a location, a cop error at the def or block in rbcop; other cops
+  reading a String or Float `Layout/IndentationWidth` `Width` get the default or the truncated width
+  (RuboCop raises or computes with the Float where they use it); a Float
   `Layout/EmptyLineBetweenDefs` `NumberOfEmptyLines` whose difference to the count truncates to 0
-  (`0.5`, one blank line) gives an offense without `[Correctable]`. And so are list settings given as a YAML String (#440, #474): each cop reads one as
-  its RuboCop counterpart does, a substring test where the cop calls `include?` on the bare
-  setting, a cop error where it calls an Array-only method (`map`, `any?`, `each`, `join`, `+`,
-  `-`), a one-element list where it wraps the setting in `Array()`. A list set to `~` (#500) is
-  removed by the merge: a cop that reads it bare (`cop_config[key]`) raises on nil, one that reads
-  it with `fetch(key, default)` or `|| []` gets the default. A String
-  Naming/PredicatePrefix `ForbiddenPrefixes` ends the run (exit 2) with RuboCop's
-  `undefined method 'each' for an instance of String`, without the backtrace. Order of cop errors: rbcop's `N errors occurred:` summary is sorted, RuboCop's is in
-  raise order; and errors printed as they happen come from on_file cops (RuboCop's
-  on_new_investigation) after the node walk's, where RuboCop prints them first. A directive naming
-  a bare cop name two departments share (AmbiguousCopName) ends the run at its file as in RuboCop,
-  with the same cop errors and `no department given` warnings. The VariableForce cops (Lint/UselessAssignment, the unused-argument cops,
-  ...) run as one force in RuboCop, so only the first hook to add an offense errors, without a
+  (`0.5`, one blank line) gives an offense without `[Correctable]`. And so are list settings given
+  as a YAML String (#440, #474): each cop reads one as its RuboCop counterpart does, a substring
+  test where the cop calls `include?` on the bare setting, a cop error where it calls an Array-only
+  method (`map`, `any?`, `each`, `join`, `+`, `-`), a one-element list where it wraps the setting in
+  `Array()`. A list set to `~` (#500) is removed by the merge: a cop that reads it bare
+  (`cop_config[key]`) raises on nil, one that reads it with `fetch(key, default)` or `|| []` gets
+  the default. A String Naming/PredicatePrefix `ForbiddenPrefixes` ends the run (exit 2) with
+  RuboCop's `undefined method 'each' for an instance of String`, without the backtrace. Order of cop
+  errors: rbcop's `N errors occurred:` summary is sorted, RuboCop's is in raise order; and errors
+  printed as they happen come from on_file cops (RuboCop's on_new_investigation) after the node
+  walk's, where RuboCop prints them first. A directive naming a bare cop name two departments share
+  (AmbiguousCopName) ends the run at its file as in RuboCop, with the same cop errors and `no
+  department given` warnings. The VariableForce cops (Lint/UselessAssignment, the unused-argument
+  cops, ...) run as one force in RuboCop, so only the first hook to add an offense errors, without a
   location: rbcop picks that cop by the earliest force event (a declaration for
   Lint/ShadowingOuterLocalVariable, leaving the innermost scope around the offense for the others,
   then team order), which can pick another cop when the flagged variable belongs to an outer scope.
-- Deliberate: Style/WordArray correcting a `%W[...]` whose value is invalid UTF-8 (`%W[\xff]`)
-  writes the escaped form (`["\xFF"]`); RuboCop writes the raw bytes and then crashes re-parsing
-  its own output. The offense message matches RuboCop.
 - Lint-time cost audit (done; `tests/hostile_inputs.rs` runs the generated inputs). What remains
   is size-driven, not value-driven, and shared with RuboCop's algorithms:
   - Prism is quadratic on long `a && a && ...` chains (100k operands: 16 s, Ruby's Prism 21 s)
@@ -676,16 +761,8 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   runs in its own process: when a config's `inherit_gem` already made RuboCop call
   `Bundler.load`, what Bundler prints (`Resolving dependencies...`) appears at index time in rbcop
   instead of at config load.
-- Metrics/CollectionLiteralLength does not count `rescue A, B` exception lists (parser `array`).
-  Lint/SymbolConversion does not treat a backslash-newline inside `:"..."` as a continuation.
-- LineLength `SplitStrings: true` break points (string splitting) are not modelled. The unbracketed
-  `rescue A, B` array is checked as a breakable collection, but is not an ancestor of calls inside
-  the exception list (`contained_by_breakable_collection_on_same_line?`).
-- `helpers::node_equality` compares tokens: plain `'a'` and `"a"` are equal, but `foo()` vs `foo` or
-  escaped vs unescaped spellings of one string (`"\x41"` vs `"A"`) are not, unlike parser nodes.
-- Cleanup pending: Style/SoleNestedConditional has an inline `correction_parses?` that parses with
-  Prism's default (latest) grammar; `reparsed_equivalence::correction_parses` parses at the target
-  version like RuboCop, so switching is a behaviour change to gate on its own, not a pure dedupe.
+- LineLength: the unbracketed `rescue A, B` array is checked as a breakable collection, but is not an
+  ancestor of calls inside the exception list (`contained_by_breakable_collection_on_same_line?`).
 - Look-alike code kept on purpose (different semantics, not duplicates):
   - Parser-parent walkers: lint/constant_definition_in_block treats a multi-statement body inside
     parentheses as one parser `begin` (the parentheses), where `helpers::parser_parent` stops at the
@@ -721,9 +798,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   on_new_investigation ones, #578.)
 - Style/DirectiveScope treats only ported cops as disabled by default config; an `enable X` ...
   `disable X` pair for an unported, default-disabled cop can differ (not hit by the gates).
-- Lint/RedundantCopDisableDirective judges directives against rbcop's own offenses, so a directive
-  for a cop rbcop has not ported yet (e.g. `# rubocop:disable Style/Send`) is reported as
-  redundant.
 - Config validation (`src/config/validator.rs`: ConfigValidator, ConfigObsoletion,
   Config#deprecation_check, check_target_ruby; scenarios `tests/scenarios/config_*`) matches
   RuboCop's stderr and exit status, with these differences:
@@ -748,11 +822,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     after the files before it are reported (as in RuboCop), unless finding the targets loaded it
     first: an extensionless file there makes TargetFinder#ruby_executable? read its directory's
     `RubyInterpreters`, and the run ends before anything is reported.
-  - RuboCop crashes with a backtrace on a non-Array `Exclude` (NoMethodError in
-    `make_excludes_absolute`); rbcop prints the same first line and exits 2. A non-Array
-    `Include` crashes RuboCop later (per cop or in `FilePatterns`); rbcop treats it as one pattern.
-    Other values RuboCop crashes on (a non-String `FailLevel`, `TargetRubyVersion: true`, a
-    non-Hash section under an unknown name) are not reproduced.
+  - Where RuboCop crashes with a backtrace on a wrong value (a String `Include` or `Exclude`,
+    `TargetRubyVersion: true`), rbcop prints the same first line and exits 2. A non-String
+    `FailLevel` and a non-Hash section under an unknown name are not reproduced.
   - RuboCop's backtrace for a bogus `-f` formatter is not printed.
   - A `plugin_class_name` naming another plugin's plugin class (`rubocop-performance:
     {plugin_class_name: RuboCop::Rails::Plugin}` after rubocop-rails, #590): RuboCop integrates
@@ -787,11 +859,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     its stack: about 1000 mappings, 1400 sequences). Deliberate (#591): RuboCop dies there with an
     uncaught SystemStackError (exit 1); rbcop prints the message and exits 2.
   - The Ruby backtrace RuboCop prints after the message is not reproduced.
-- `DisplayStyleGuide`: the style guide URL is resolved once per run for each `StyleGuide` value,
-  as RuboCop's per-process MessageAnnotator cache does, so the first offense with an anchor fixes
-  its base URL for cops of other departments (#508). rbcop fills the cache in report order (files,
-  then each file's sorted offenses); RuboCop fills it as offenses are added, so a disabled offense
-  or one from a correcting pass can fill it first there.
 - Rails/HttpStatus, Rails/UnusedRenderContent and RSpecRails/HttpStatus read
   `Rack::Utils::SYMBOL_TO_STATUS_CODE` from the Rack RuboCop has loaded, whose names and codes
   differ across releases (Rack 3.1 renamed `:unprocessable_entity` to `:unprocessable_content`).
@@ -807,11 +874,12 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     ObsoleteStrictMemoization's and BuggyObsoleteStrictMemoization's `relevant_file?` the whole run
     stops (`undefined method 'specs' for nil`, exit 2); rbcop reports a cop error per file there
     instead. A lockfile Bundler cannot parse is read as having no sorbet-static.
-  - Sorbet/EnforceSignatures translates between sig blocks and RBS comments as Spoom does
-    (`Style: sig` with RBS comments, `Style: rbs` with sig blocks) for the common forms only: RBS
-    records, literal types, `boolish`, generic bounds, untyped functions, inner `#` comments and
-    sig blocks with `bind`, `checked`, `on_failure` or `override(...)` arguments are not translated.
-    Those offenses are still reported `[Correctable]`, but rbcop withholds the correction.
+  - Sorbet/EnforceSignatures translates between sig blocks and RBS comments as Spoom does. Two kinds
+    of offense are still reported `[Correctable]` with the correction withheld, on purpose: a
+    signature whose quoted name or symbol key is no identifier (Spoom prints it unquoted, which can
+    turn a comment's text into code; RuboCop reports a cop error when the result is no Ruby, and
+    so does rbcop), and a translation with enough non-ASCII text that RuboCop cuts
+    off its end (it slices bytes with a character offset and writes the broken signature).
 - rubocop-rspec family:
   - RSpec/SpecFilePathFormat with `EnforcedInflector: active_support` uses
     ActiveSupport's default inflections; the project's `InflectorPath` file is not evaluated.
@@ -826,9 +894,6 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     per-file error: with rubocop-rails loaded it reports N cop errors where RuboCop reports one
     error and the other files' offenses (checked with RuboCop 1.91, rubocop-rspec 3.10.2 and
     rubocop-rails 2.38.0, #451).
-  - rubocop-rspec_rails loaded without rubocop-rspec: RuboCop fails to load the plugin
-    (`uninitialized constant RuboCop::Cop::RSpec::InsideExampleGroup`); rbcop runs the RSpecRails
-    cops with rubocop-rspec's default `RSpec/Language`.
   - A rubocop-rspec `Language` list set to `~`: a stabby lambda (`-> { }`) is a parser `block`
     whose send part the cops' `(block (send nil? #List ...) ...)` patterns ask the nil list of, so
     RuboCop reports a cop error at each lambda for every block cop that asks it; rbcop's block

@@ -780,6 +780,507 @@ L   find(:css, '.menu', visible: true)
 L 
 L   # good
 L   find('.menu', visible: true)
+C Discourse/FabricatorShorthand
+S Details
+L When fabricating a record without custom attributes, we can use the
+L fabricator shorthand as long as the identifier matches the fabricator
+L name.
+S Example
+L # bad
+L fab!(:user) { Fabricate(:user) }
+L 
+L # good
+L fab!(:user)
+L 
+L When the variable name doesn't match the fabricator name but no custom
+L attributes are used, we can use a more explicit syntax.
+S Example
+L # bad
+L fab!(:other_user) { Fabricate(:user) }
+L 
+L # good
+L fab!(:other_user, :user)
+L 
+L When using custom attributes, the block form must be used.
+S Example
+L # good
+L fab!(:user) { Fabricate(:user, trust_level: TrustLevel[0]) }
+L 
+L # good
+L fab!(:other_user) { Fabricate(:user, trust_level: TrustLevel[0]) }
+C Discourse/NoAddReferenceOrAliasesActiveRecordMigration
+S Details
+L The methods:
+L 
+L * add_reference
+L * add_belongs_to
+L * t.references
+L * t.belongs_to
+L 
+L in ActiveRecord migrations are magic, and they all do
+L some unexpected things in the background. For example, by default
+L add_reference adds an index at the same time, but not concurrently,
+L which is a nightmare for large tables.
+L 
+L Instead, inside a disable_ddl_transaction! migration we should create
+L the new column (with any defaults and options required) and the index
+L concurrently using hand-written SQL. This also allows us to handle
+L IF NOT EXISTS cases, which enable re-runnable migrations. Also we
+L can pick a better name for the index at the same time.
+S Example
+L # bad
+L def up
+L   add_reference :posts, :image_upload
+L   # or add_belongs_to :posts, :image_upload
+L   # or t.references :image_upload when doing create_table do |t|
+L   # or t.belongs_to :image_upload when doing create_table do |t|
+L end
+L 
+L # good
+L disable_ddl_transaction!
+L def up
+L   execute <<~SQL
+L     ALTER TABLE posts
+L     ADD COLUMN IF NOT EXISTS image_upload_id bigint
+L   SQL
+L 
+L   execute <<~SQL
+L     CREATE INDEX CONCURRENTLY IF NOT EXISTS
+L     index_posts_on_image_upload_id ON posts USING btree (image_upload_id)
+L   SQL
+L end
+C Discourse/NoChdir
+S Details
+L Avoid using chdir - it is not thread safe.
+L 
+L Instead, you may be able to use:
+L Discourse::Utils.execute_command(chdir: "test") do |runner|
+L   runner.exec("pwd")
+L end
+S Example
+L   # bad
+L   Dir.chdir("test")
+C Discourse/NoDirectMultisiteManipulation
+S Details
+L Use `type: :multisite` example setting instead of modifying `Rails.configuration.multisite`.
+S Example
+L   # bad
+L   it "works" do
+L     Rails.configuration.multisite = true
+L     do_something
+L   end
+L 
+L   # good
+L   it "works", type: :multisite do
+L     do_something
+L   end
+C Discourse/NoDynamicGsubReplacement
+S Details
+L Disallows passing a dynamic replacement string as the second argument to
+L `gsub`, `gsub!`, `sub`, and `sub!`.
+L 
+L When Ruby receives a string replacement, it parses backslash sequences
+L (`\&`, `\0`, `` \` ``, `\'`, `\+`, `\1`..`\9`, `\k<name>`) as regex
+L backreferences. If the replacement incorporates untrusted or user-derived
+L text (such as titles, display names, markup attributes, or URLs), an
+L attacker can include sequences like `\'` (the entire string after the
+L match) or `` \` `` (the entire string before the match) to:
+L 
+L 1. Inject or relocate surrounding content across structural boundaries
+L    (for example, duplicating text from an escaped or quoted section into
+L    an active context during a rewrite).
+L 2. Trigger exponential string amplification when backreferences expand
+L    across multiple matches, exhausting CPU or memory.
+L 
+L Passing a block (`gsub(pattern) { replacement }`) disables backreference
+L expansion and inserts the returned string literally.
+S Example
+L   # bad
+L   text.gsub(pattern, replacement)
+L   text.sub!(placeholder, "prefix #{user_input}")
+L 
+L   # good
+L   text.gsub(pattern) { replacement }
+L   text.sub!(placeholder) { "prefix #{user_input}" }
+L   text.gsub(/\s+/, " ")
+L   text.gsub(/[ab]/, "a" => "b")
+C Discourse/NoIterationOverRSpecDefinitions
+S Details
+L Define RSpec examples and groups outside iterators so scenarios can be
+L selected by file and line.
+S Example
+L   # bad
+L   %w[latest top].each do |filter|
+L     it "returns the #{filter} list" do
+L       get "/#{filter}"
+L       expect(response.status).to eq(200)
+L     end
+L   end
+L 
+L   # good
+L   it "returns the latest list" do
+L     get "/latest"
+L     expect(response.status).to eq(200)
+L   end
+L 
+L   it "returns the top list" do
+L     get "/top"
+L     expect(response.status).to eq(200)
+L   end
+L 
+L Use shared examples for substantial repeated checks, with named contexts
+L and keyword arguments.
+S Example
+L   # good
+L   shared_examples "a public topic list" do |path:|
+L     before { get path }
+L 
+L     it "returns JSON successfully" do
+L       expect(response.status).to eq(200)
+L       expect(response.media_type).to eq("application/json")
+L     end
+L 
+L     it "includes topic data" do
+L       expect(response.parsed_body["topic_list"]).to include("topics" => be_an(Array))
+L     end
+L 
+L     it "includes user data" do
+L       expect(response.parsed_body["users"]).to be_an(Array)
+L     end
+L   end
+L 
+L   context "with latest topics" do
+L     include_examples "a public topic list", path: "/latest.json"
+L   end
+L 
+L   context "with top topics" do
+L     include_examples "a public topic list", path: "/top.json"
+L   end
+C Discourse/NoJsonParseResponse
+S Details
+L Use `response.parsed_body` instead of `JSON.parse(response.body)` in specs.
+S Example
+L   # bad
+L   expect(::JSON.parse(response.body)).to eq({})
+L 
+L   # good
+L   expect(response.parsed_body).to eq({})
+C Discourse/NoMixingMultisiteAndStandardSpecs
+S Details
+L Use `type: :multisite` only on a top-level `describe`.
+L Mixing multisite and standard specs can lead to errors,
+L e.g. when using `fab!` helper.
+S Example
+L   # bad
+L   describe "x" do
+L   end
+L 
+L   describe "x", type: :multisite do
+L   end
+L 
+L   # good
+L   # x_spec.rb
+L   describe "x" do
+L   end
+L 
+L   # x_multisite_spec.rb
+L   describe "x", type: :multisite do
+L   end
+C Discourse/NoNokogiriHtmlFragment
+S Details
+L Do not use Nokogiri::HTML.fragment
+L Instead use Nokogiri::HTML5.fragment, which is using Nokogumbo parser
+S Example
+L   # bad
+L   Nokogiri::HTML.fragment("<p>test</p>")
+L 
+L   # good
+L   Nokogiri::HTML5.fragment("<p>test</p>")
+C Discourse/NoResetColumnInformationInMigrations
+S Details
+L Do not use `ActiveRecord::ModelSchema.reset_column_information` in
+L migrations. The method is not thread safe and we run migrations
+L concurrently for multisites. Also, we don't encourage the use of
+L ActiveRecord methods in migrations and prefer to write SQL directly.
+C Discourse/NoSystemSpecMetadata
+S Details
+L System spec metadata is inferred from the file path, so explicit
+L `type: :system` and `system: true` metadata on `RSpec.describe` is redundant.
+S Example
+L   # bad
+L   RSpec.describe "login", system: true do
+L   end
+L 
+L   # good
+L   RSpec.describe "login" do
+L   end
+C Discourse/NoTimeNewWithoutArgs
+S Details
+L Use `Time.zone.now` instead of `Time.new` without arguments.
+S Example
+L   # bad
+L   now = Time.new
+L 
+L   # good
+L   now = Time.zone.now
+C Discourse/NoURIEscapeEncode
+S Details
+L Do not use URI.escape and its ilk, they are deprecated
+L with a warning in the ruby source. Instead use
+L Addressable::URI, which has encode, encode_component,
+L and unencode methods. UrlHelper has helper methods for this.
+L 
+L # @example
+L   # bad
+L   URI.encode("https://a%20a.com?a='a%22")
+L 
+L   # good
+L   UrlHelper.encode("https://a%20a.com?a='a%22")
+L   Addressable::URI.encode("https://a%20a.com?a='a%22")
+C Discourse/OnlyTopLevelMultisiteSpecs
+S Details
+L Use `type: :multisite` only on a top-level `describe`.
+L Mixing multisite and standard specs can lead to errors,
+L e.g. when using `fab!` helper.
+S Example
+L   # bad
+L   describe "something" do
+L     describe "x", type: :multisite do
+L     end
+L 
+L     it "does X", type: :multisite do
+L     end
+L   end
+L 
+L   # good
+L   describe "something", type: :multisite do
+L     describe "x" do
+L     end
+L 
+L     it "does X" do
+L     end
+L   end
+C Discourse/Plugins/CallRequiresPlugin
+S Details
+L Plugin controllers must call `requires_plugin` to prevent routes from
+L being accessible when the plugin is disabled.
+S Example
+L   # bad
+L   class MyController
+L     def my_action
+L     end
+L   end
+L 
+L   # good
+L   class MyController
+L     requires_plugin PLUGIN_NAME
+L     def my_action
+L     end
+L   end
+C Discourse/Plugins/NamespaceConstants
+S Details
+L Constants must be defined inside the plugin namespace (module or class).
+S Example
+L   # bad
+L   MY_CONSTANT = :value
+L 
+L   # good
+L   module MyPlugin
+L     MY_CONSTANT = :value
+L   end
+C Discourse/Plugins/NamespaceMethods
+S Details
+L Methods must be defined inside the plugin namespace (module or class).
+S Example
+L   # bad
+L   def my_method
+L   end
+L 
+L   # good
+L   module MyPlugin
+L     def my_method
+L     end
+L   end
+C Discourse/Plugins/NoMonkeyPatching
+S Details
+L Don’t monkey-patch classes directly in `plugin.rb`. Instead, define
+L additional methods in a dedicated mixin (an ActiveSupport concern for
+L example) and use `prepend` (this allows calling `super` from the mixin).
+L 
+L If you’re just adding new methods to an existing serializer, then use
+L `add_to_serializer` instead.
+S Example: generic monkey-patching
+L   # bad
+L   ::Topic.class_eval do
+L     has_many :new_items
+L 
+L     def new_method
+L     end
+L   end
+L 
+L   # good
+L   module MyPlugin::TopicExtension
+L     extend ActiveSupport::Concern
+L 
+L     prepended do
+L       has_many :new_items
+L     end
+L 
+L     def new_method
+L     end
+L   end
+L 
+L   reloadable_patch { ::Topic.prepend(MyPlugin::TopicExtension) }
+S Example: for serializers
+L   # bad
+L   UserSerializer.class_eval do
+L     def new_method
+L       do_processing
+L     end
+L   end
+L 
+L   # good
+L   add_to_serializer(:user, :new_method) { do_processing }
+C Discourse/Plugins/UsePluginInstanceOn
+S Details
+L Using `DiscourseEvent.on` leaves the handler enabled when the plugin is disabled.
+S Example
+L   # bad
+L   DiscourseEvent.on(:event) { do_something }
+L 
+L   # good
+L   on(:event) { do_something }
+C Discourse/Plugins/UseRequireRelative
+S Details
+L Use `require_relative` to load dependencies.
+S Example
+L   # bad
+L   load File.expand_path("../lib/my_file.rb", __FILE__)
+L 
+L   # good
+L   require_relative "lib/my_file"
+C Discourse/RequestSpecStructure
+S Details
+L Makes the request spec for any controller action easy to find. Each file in
+L `spec/requests` tests one controller, and each group directly inside it
+L tests one action.
+L 
+L - The spec path matches the controller path, so
+L   `app/controllers/admin/users_controller.rb` is tested by
+L   `spec/requests/admin/users_controller_spec.rb`.
+L - The outermost group describes the controller by its full name.
+L - Each group directly inside it is named after one action, such as `"#show"`.
+L   Scenarios such as `context "when logged in"` go inside the action's group.
+L 
+L API documentation specs belong in `spec/api`. Other specs that do not test
+L one controller belong elsewhere, such as `spec/integration`.
+L 
+L A plugin spec may test a controller in the plugin, or one in Discourse core
+L when the plugin is checked out under `plugins/`. Multisite specs live in a
+L separate `*_controller_multisite_spec.rb` file.
+S Example
+L   # app/controllers/admin/users_controller.rb
+L   # spec/requests/admin/users_controller_spec.rb
+L 
+L   # bad
+L   RSpec.describe "Admin users" do
+L   end
+L 
+L   # bad
+L   RSpec.describe UsersController do
+L   end
+L 
+L   # good
+L   RSpec.describe Admin::UsersController do
+L   end
+S Example
+L   # bad
+L   RSpec.describe BookmarksController do
+L     describe "#create and #destroy" do
+L     end
+L 
+L     describe "GET #index" do
+L     end
+L 
+L     context "when logged in" do
+L     end
+L   end
+L 
+L   # good
+L   RSpec.describe BookmarksController do
+L     describe "#create" do
+L       context "when logged in" do
+L       end
+L     end
+L 
+L     describe "#destroy" do
+L     end
+L   end
+C Discourse/Services/EmptyLinesAroundBlocks
+S Details
+L Put empty lines around multiline blocks.
+S Example
+L   # bad
+L   model :my_model
+L   params do
+L     attribute :my_attribute
+L     validates :my_attribute, presence: true
+L   end
+L   policy :my_policy
+L   step :another_step
+L 
+L   # good
+L   model :my_model
+L 
+L   params do
+L     attribute :my_attribute
+L     validates :my_attribute, presence: true
+L   end
+L 
+L   policy :my_policy
+L   step :another_step
+C Discourse/Services/GroupKeywords
+S Details
+L Don’t put empty lines between keywords that are not multiline blocks.
+S Example
+L   # bad
+L   model :my_model
+L 
+L   policy :my_policy
+L 
+L   try { step :might_raise }
+L 
+L   # good
+L   model :my_model
+L   policy :my_policy
+L   try { step :might_raise }
+C Discourse/Services/MutableAttributeDefault
+S Details
+L Wrap mutable `attribute` defaults in a proc — `ActiveModel::Attributes`
+L shares the literal across instances, so mutations leak between calls.
+L `:array`-typed attributes are exempt; the type dups on read.
+S Example
+L   # bad
+L   options do
+L   attribute :overrides, default: {}
+L     attribute :ids, default: [1, 2]
+L   end
+L 
+L   # good
+L   options do
+L   attribute :overrides, default: -> { {} }
+L     attribute :ids, default: -> { [1, 2] }
+L     attribute :tags, :array, default: [] # :array dups per read
+L   end
+C Discourse/TimeEqMatcher
+S Details
+L Use `eq_time` matcher with timestamps in specs.
+S Example
+L   # bad
+L   expect(user.created_at).to eq(Time.zone.now)
+L 
+L   # good
+L   expect(user.created_at).to eq_time(Time.zone.now)
 C FactoryBot/AssociationStyle
 S Details
 L Use a consistent style to define associations.
@@ -2419,6 +2920,123 @@ L     def author
 L       object.author
 L     end
 L   end
+C I18n/GetText/DecorateFunctionMessage
+S Details
+L rubocop:disable Metrics/ClassLength
+C I18n/GetText/DecorateString
+S Details
+L Looks for strings that appear to be sentences but are not decorated.
+L Sentences are determined by the STRING_REGEXP. (Upper case character, at least one space,
+L and sentence punctuation at the end)
+S Example
+L   # bad
+L 
+L   "Result is bad."
+S Example
+L   # good
+L 
+L   _("Result is good.")
+C I18n/GetText/DecorateStringFormattingUsingInterpolation
+S Details
+L When using an decorated string to support I18N, any strings inside the decoration should not contain
+L the '#{}' interpolation string as this makes it hard to translate the strings.
+L 
+L Check GetText.supported_decorators for a list of decorators that can be used.
+S Example
+L   # bad
+L 
+L   _("result is #{this_is_the_result}")
+L   n_("a string" + "a string with a #{float_value}")
+S Example
+L   # good
+L 
+L   _("result is %{detail}" % {detail: message})
+C I18n/GetText/DecorateStringFormattingUsingPercent
+S Details
+L When using a decorated string to support I18N, any strings inside the decoration should not contain sprintf
+L style formatting as this makes it hard to translate the string. This cop checks the decorators listed in
+L GetText.supported_decorators and checks for each of the formats in SUPPORTED_FORMATS. NOTE: this cop does not
+L check for all possible sprintf formats.
+S Example
+L   # bad
+L 
+L   _("result is %s" % ["value"])
+L   n_("a string" + "a string with a %-3.1f" % [size])
+L   N_("a string" + "a string with a %04d" % [size])
+S Example
+L   # good
+L 
+L   _("result is %{detail}" % {detail: message})
+C I18n/RailsI18n/DecorateString
+S Details
+L Looks for strings that appear to be sentences but are not decorated.
+L Sentences are determined by the SENTENCE_REGEXP. (Upper case character, at least one space,
+L and sentence punctuation at the end)
+S Example
+L   # bad
+L 
+L   "Result is bad."
+S Example
+L   # good
+L 
+L   t("result_is_good")
+L   I18n.t("result_is_good")
+L 
+L There are several options for configuration.
+S Example: IgnoreExceptions: true
+L   # OK
+L 
+L   raise "Some string sentence"
+S Example: EnforcedSentenceType: sentence
+L   # bad
+L 
+L   "Result is bad."
+L 
+L   # good
+L 
+L   t("result_is_good")
+L   I18n.t("result_is_good")
+S Example: EnforcedSentenceType: fragmented_sentence
+L   # bad
+L 
+L   "Result is bad"   # Contains a capital to start
+L   "result is bad."  # Ends in punctuation
+L 
+L   # good
+L 
+L   t("result_is_good")
+L   I18n.t("result_is_good")
+S Example: EnforcedSentenceType: fragment
+L   # bad
+L 
+L   "result is bad"   # A series of words
+L 
+L   # good
+L 
+L   t("result_is_good")
+L   I18n.t("result_is_good")
+S Example: Regexp: ^only-this-text$
+L   # bad
+L 
+L   "only-this-text"
+L 
+L   # good
+L 
+L   "Any other string is fine now"
+L   t("only_this_text")
+C I18n/RailsI18n/DecorateStringFormattingUsingInterpolation
+S Details
+L When using an decorated string to support I18N, any strings inside the decoration should not contain
+L the '#{}' interpolation string as this makes it hard to translate the strings.
+S Example
+L   # bad
+L 
+L   t("status.#{status_string}")
+L   t("status." + "accepted")
+S Example
+L   # good
+L 
+L   t("status.accepted")
 C Layout/AccessModifierIndentation
 S Details
 L Bare access modifiers (those not applying to specific methods) should be
@@ -6507,6 +7125,8 @@ S Example: EnforcedStyle: compact
 L   # The `compact` style normally requires a space inside
 L   # array brackets, with the exception that successive left
 L   # or right brackets are collapsed together in nested arrays.
+L   # A right bracket on its own line is left there when
+L   # `Layout/MultilineArrayBraceLayout` enforces the `new_line` style.
 L 
 L   # bad
 L   array = [a, b, c, d]
@@ -8154,6 +8774,13 @@ L   def foo
 L     1
 L   end
 L 
+L   # good - `undef`, `undef_method`, and `remove_method` remove the earlier definition
+L   attr_reader :foo
+L   undef foo
+L   def foo
+L     1
+L   end
+L 
 L   # bad
 L   class MyClass
 L     extend Forwardable
@@ -9698,6 +10325,74 @@ L                     some_value
 L                   else
 L                     do_something
 L                   end
+C Lint/NoReturnInMemoization
+S Details
+L Checks for the use of a `return` with a value in `begin..end` blocks
+L in the context of instance variable assignment such as memoization.
+L Using `return` with a value in these blocks can lead to unexpected behavior
+L as the `return` will exit the method that contains and not set the values
+L of the instance variable.
+S Example
+L   # bad
+L   def foo
+L     @foo ||= begin
+L       return 1 if bar
+L       2
+L     end
+L   end
+L 
+L   # bad
+L   def foo
+L     @foo = begin
+L       return 1 if bar
+L       2
+L     end
+L   end
+L 
+L   # bad
+L   def foo
+L     @foo += begin
+L       return 1 if bar
+L       2
+L     end
+L   end
+L 
+L   # bad - using return in rescue blocks still exits the method
+L   def foo
+L     @foo ||= begin
+L       bar
+L     rescue
+L       return 2 if baz
+L     end
+L   end
+L 
+L   # good
+L   def foo
+L     @foo ||= begin
+L       if bar
+L         1
+L       else
+L         2
+L       end
+L     end
+L   end
+L 
+L   # good - not an assignment to an instance variable
+L   def foo
+L     foo = begin
+L       return 1 if bar
+L       2
+L     end
+L   end
+L 
+L   # good - proper exception handling without return
+L   def foo
+L     @foo ||= begin
+L       bar
+L     rescue
+L       baz ? 2 : 3
+L     end
+L   end
 C Lint/NonAtomicFileOperation
 S Details
 L Checks for non-atomic file operation.
@@ -13550,6 +14245,30 @@ L   # good
 L   value(musts).must_equal expected_musts
 L   value(wonts).wont_match expected_wonts
 L   value { musts }.must_raise TypeError
+C Minitest/ImplicitExpectationHash
+S Details
+L Checks for expectations whose only argument is a hash without braces.
+L 
+L The behavior of braceless hash arguments to expectations changed in Minitest 6.1. Prior to the change,
+L `_(actual).must_equal(a: 1)` compared `actual` with `{a: 1}`. From Minitest 6.1 onwards, `a: 1` is treated as
+L keyword arguments, and the expected value becomes `nil`. As a result, `must_equal` fails with
+L "Use assert_nil if expecting nil." and `wont_equal` passes silently.
+L 
+L Only the expectations that pass their argument as the expected value of an equality or identity assertion are
+L checked: `must_equal`, `wont_equal`, `must_be_same_as`, and `wont_be_same_as`.
+S Safety
+L   This cop's autocorrection is unsafe because it changes how the expectation behaves on Minitest 6.1 and later:
+L   an expectation that used to pass (e.g. `wont_equal`) may start failing.
+S Example
+L   # bad
+L   _(actual).must_equal(a: 1)
+L   _(actual).wont_equal(a: 1, **other)
+L   _(actual).must_equal(**expected)
+L 
+L   # good
+L   _(actual).must_equal({a: 1})
+L   _(actual).wont_equal({a: 1, **other})
+L   _(actual).must_equal(expected)
 C Minitest/LifecycleHooksOrder
 S Details
 L Checks that lifecycle hooks are declared in the order in which they will be executed.
@@ -16645,11 +17364,13 @@ L cases it's better to specify what exactly is the expected value.
 S Example
 L   # bad
 L   expect(foo).to be
+L   expect(values).to all be(&:positive?)
 L 
 L   # good
 L   expect(foo).to be_truthy
 L   expect(foo).to be 1.0
 L   expect(foo).to be(true)
+L   expect(values).to all satisfy(&:positive?)
 C RSpec/BeEmpty
 S Details
 L Prefer using `be_empty` when checking for an empty array.
@@ -17305,6 +18026,43 @@ L
 L   after { do_something }
 L 
 L   it { does_something }
+C RSpec/EmptyLineAfterSharedInclusion
+S Details
+L Checks for empty line after shared example inclusion.
+S Example
+L   # bad
+L   RSpec.describe User do
+L     include_context 'with_authentication'
+L     it { does_something }
+L   end
+L 
+L   # bad
+L   RSpec.describe User do
+L     it_behaves_like 'a sortable'
+L     it { does_something }
+L   end
+L 
+L   # good
+L   RSpec.describe User do
+L     include_context 'with_authentication'
+L 
+L     it { does_something }
+L   end
+L 
+L   # good
+L   RSpec.describe User do
+L     it_behaves_like 'a sortable'
+L 
+L     it { does_something }
+L   end
+L 
+L   # good - multiple shared example inclusions grouped together
+L   RSpec.describe User do
+L     include_context 'with_authentication'
+L     include_context 'with_authorization'
+L 
+L     it { does_something }
+L   end
 C RSpec/EmptyLineAfterSubject
 S Details
 L Checks if there is an empty line after subject block.
@@ -17964,10 +18722,16 @@ C RSpec/InstanceVariable
 S Details
 L Checks for instance variable usage in specs.
 L 
+L Only code that runs on the example is checked: examples, hooks,
+L `let` and `subject` blocks, and instance methods defined in an example
+L group.
+L Instance variables elsewhere, such as in an anonymous controller
+L defined with `controller do`, belong to another object.
+L 
 L This cop can be configured with the option `AssignmentOnly` which
 L will configure the cop to only register offenses on instance
 L variable usage if the instance variable is also assigned within
-L the spec
+L the spec.
 S Example
 L   # bad
 L   describe MyClass do
@@ -17979,6 +18743,15 @@ L   # good
 L   describe MyClass do
 L     let(:foo) { [] }
 L     it { expect(foo).to be_empty }
+L   end
+L 
+L   # good
+L   describe MyController do
+L     controller do
+L       def index
+L         render json: @resource
+L       end
+L     end
 L   end
 S Example: with AssignmentOnly configuration
 L   # rubocop.yml
@@ -18315,6 +19088,21 @@ L
 L When `match` is used with a regex that contains only literal characters
 L (no anchors, character classes, quantifiers, alternations, or
 L metacharacters), it's clearer to use the `include` matcher instead.
+S Safety
+L   This cop is unsafe because `match` and `include` behave differently
+L   for values that are not strings. `match` uses `Regexp#===`, which
+L   also matches symbols, while `include` requires the actual value to
+L   respond to `include?`. For collections, `include` checks for an
+L   element (or a key, for hashes) instead of matching a pattern.
+L 
+L   [source,ruby]
+L   ----
+L   expect(:foobar).to match(/foo/)     # passes
+L   expect(:foobar).to include('foo')   # fails
+L 
+L   expect(['foo']).to match(/foo/)     # fails
+L   expect(['foo']).to include('foo')   # passes
+L   ----
 S Example
 L   # bad
 L   expect('foobar').to match(/foo/)
@@ -19092,6 +19880,10 @@ L   # good
 C RSpec/RedundantPredicateMatcher
 S Details
 L Checks for redundant predicate matcher.
+L 
+L The cop reports `be_match` but does not autocorrect it. The predicate
+L calls `match?` on the actual value, whereas `match` can succeed on
+L equality without calling `match?`.
 S Example
 L   # bad
 L   expect(foo).to be_exist(bar)
@@ -19242,6 +20034,9 @@ L   end
 C RSpec/RepeatedIncludeExample
 S Details
 L Check for repeated include of shared examples.
+L 
+L Shared examples with the same arguments are also compared when they
+L customize the examples with identical blocks.
 S Example
 L   # bad
 L   describe 'foo' do
@@ -19259,6 +20054,12 @@ L   # bad
 L   context 'foo' do
 L     it_should_behave_like 'a duck'
 L     it_should_behave_like 'a duck'
+L   end
+L 
+L   # bad
+L   describe 'foo' do
+L     it_behaves_like('a duck') { let(:color) { :green } }
+L     it_behaves_like('a duck') { let(:color) { :green } }
 L   end
 L 
 L   # good
@@ -19316,24 +20117,31 @@ L where the returned value is constant. Ignores dynamic returned values
 L are the result would be different
 L 
 L This cop can be configured using the `EnforcedStyle` option
+L 
+L The cop checks both `allow` and `expect`. When configuring a response,
+L prefer `allow` (see `RSpec/StubbedMock`).
+L 
+L `receive_messages` calls are ignored. The hash form of
+L `receive_message_chain`, e.g. `receive_message_chain(:bar, baz: 42)`,
+L is accepted and not reported.
 S Example: `EnforcedStyle: and_return` (default)
 L   # bad
 L   allow(Foo).to receive(:bar) { "baz" }
-L   expect(Foo).to receive(:bar) { "baz" }
+L   allow(Foo).to receive_message_chain(:bar, :baz) { "qux" }
 L 
 L   # good
 L   allow(Foo).to receive(:bar).and_return("baz")
-L   expect(Foo).to receive(:bar).and_return("baz")
+L   allow(Foo).to receive_message_chain(:bar, :baz).and_return("qux")
 L   # also good as the returned value is dynamic
 L   allow(Foo).to receive(:bar) { bar.baz }
 S Example: `EnforcedStyle: block`
 L   # bad
 L   allow(Foo).to receive(:bar).and_return("baz")
-L   expect(Foo).to receive(:bar).and_return("baz")
+L   allow(Foo).to receive_message_chain(:bar, :baz).and_return("qux")
 L 
 L   # good
 L   allow(Foo).to receive(:bar) { "baz" }
-L   expect(Foo).to receive(:bar) { "baz" }
+L   allow(Foo).to receive_message_chain(:bar, :baz) { "qux" }
 L   # also good as the returned value is dynamic
 L   allow(Foo).to receive(:bar).and_return(bar.baz)
 C RSpec/ScatteredLet
@@ -19341,6 +20149,10 @@ S Details
 L Checks for let scattered across the example group.
 L 
 L Group lets together
+L 
+L Autocorrection does not move a `let!` above a hook, because `let!`
+L runs as a `before` hook and moving it would change the order in which
+L the setup runs.
 S Example
 L   # bad
 L   describe Foo do
@@ -19367,6 +20179,11 @@ L Unify `before` and `after` hooks when possible.
 L However, `around` hooks are allowed to be defined multiple times,
 L as unifying them would typically make the code harder to read.
 L Hooks defined in class methods are also ignored.
+L 
+L Autocorrection does not merge a hook into an earlier one when `let!`,
+L `subject!`, `include_context` or `include_examples` is used between
+L them, because these can define hooks as well and the merge would
+L change the order in which the setup runs.
 S Example
 L   # bad
 L   describe Foo do
@@ -19508,8 +20325,7 @@ L   # good
 L   allow(foo).to receive(:bar).and_return(42)
 L 
 L   # also good
-L   allow(foo).to receive(:bar, :baz)
-L   allow(foo).to receive("bar.baz")
+L   allow(foo).to receive_message_chain(:bar, :baz).and_return(42)
 C RSpec/SkipBlockInsideExample
 S Details
 L Checks for passing a block to `skip` within examples.
@@ -19561,6 +20377,7 @@ L   # good
 L   my_class_spec.rb         # describe MyClass
 L   my_class_method_spec.rb  # describe MyClass, '#method'
 L   my_class/method_spec.rb  # describe MyClass, '#method'
+L   my_class/_partial_spec.rb # describe MyClass
 S Example: `CustomTransform: {RuboCop=>rubocop, RSpec=>rspec}` (default)
 L   # good
 L   rubocop_spec.rb          # describe RuboCop
@@ -19898,9 +20715,20 @@ L   moved or `file_fixture_path` configured before replacing the path.
 S Example
 L   # bad
 L   Rails.root.join('spec', 'fixtures', 'files', 'example.pdf')
+L   Rails.root.join('spec/fixtures/files', 'example.pdf')
+L   Rails.root.join("spec/fixtures/files/#{name}.pdf")
+L   Rails.root.join('spec/fixtures/files/' + name)
+L   Rails.root.join('spec', 'fixtures') / 'files' / 'example.pdf'
+L   Rails.root / 'spec' / 'fixtures' / 'files' / 'example.pdf'
+L   File.join(Rails.root, 'spec', 'fixtures', 'files', 'example.pdf')
+L   "#{Rails.root}/spec/fixtures/files/example.pdf"
 L 
 L   # good
 L   file_fixture('example.pdf')
+L   file_fixture("#{name}.pdf")
+L 
+L   # good - configuring `file_fixture_path` itself
+L   config.file_fixture_path = Rails.root.join('spec/fixtures/files')
 C RSpecRails/HaveHttpStatus
 S Details
 L Checks that tests use `have_http_status` instead of equality matchers.
@@ -20113,6 +20941,127 @@ L   expect { do_something }
 L     .to have_enqueued_job(MyJob)
 L     .on_queue('mailers')
 L     .at(Date.tomorrow.noon)
+C RSpecRails/Timecop
+S Details
+L Enforces use of ActiveSupport TimeHelpers instead of Timecop.
+L 
+L ### Migration
+L 
+L `Timecop.freeze` should be replaced with `freeze_time` when used
+L without arguments. Where a `duration` has been passed to `freeze`, it
+L should be replaced with `travel`. Likewise, where a `time` has been
+L passed to `freeze`, it should be replaced with `travel_to`.
+L 
+L `travel` accepts an `ActiveSupport::Duration`, and is a shorthand for
+L `travel_to(Time.now + duration)`, so it already leaves the clock
+L frozen, exactly as `Timecop.freeze(duration)` does. Neither call is
+L offered as an autocorrection, because a duration and a time are
+L indistinguishable in the source while needing different replacements.
+L 
+L `Timecop.scale` should be replaced by explicitly calling `travel` or
+L `travel_to` with the expected `durations` or `times`, respectively,
+L rather than relying on allowing time to continue to flow.
+L 
+L `Timecop.return` should be replaced with `travel_back`, with or
+L without a block.
+L 
+L `Timecop.travel` should be replaced by `travel` or `travel_to` when
+L passed a `duration` or `time`, respectively. As with `Timecop.scale`,
+L rather than relying on time continuing to flow, it should be travelled
+L to explicitly.
+L 
+L ### Rails version
+L 
+L The cop only runs on Rails 7.1 and newer, where every replacement it
+L suggests exists. The version is taken from `TargetRailsVersion`, then
+L from the `railties` entry of the lock file, and Rails 7.1 is assumed
+L when neither is available.
+S Safety
+L   The autocorrection is unsafe because `TimeHelpers` are not included
+L   by default, and must be manually included by updating `rails_helper`
+L   accordingly:
+L 
+L   ```ruby
+L   RSpec.configure do |config|
+L     config.include ActiveSupport::Testing::TimeHelpers
+L   end
+L   ```
+S Safety
+L   Also, the autocorrection is unsafe because `TimeHelpers` round down
+L   time to a whole second. Use the `with_usec: true` wherever a test
+L   depends on the fractional part of a second.
+S Safety
+L   Also, the autocorrection is unsafe for nested `Timecop` calls.
+S Example
+L   # bad
+L   Timecop.freeze
+L   Timecop.freeze(duration)
+L   Timecop.freeze(time)
+L 
+L   # good
+L   freeze_time
+L   travel(duration)
+L   travel_to(time)
+L 
+L   # bad
+L   Timecop.freeze { expect(neo).to be_caught }
+L   Timecop.freeze(duration) { expect(miller_vacation).to last_years }
+L   Timecop.freeze(time) { expect(top).to spin_forever }
+L 
+L   # good
+L   freeze_time { expect(hand).to stop_bullets }
+L   travel(duration) { expect(cooper).to grow_corn_again }
+L   travel_to(time) { expect(us).to need_to_go_deeper }
+L 
+L   # bad
+L   Timecop.travel(duration)
+L   Timecop.travel(time)
+L 
+L   # good
+L   travel(duration)
+L   travel_to(time)
+L 
+L   # bad
+L   Timecop.return
+L   Timecop.return { expect(melissa).to be_erased }
+L 
+L   # good
+L   travel_back
+L   travel_back { expect(melissa).to be_alive }
+L 
+L   # bad
+L   Timecop.scale(factor)
+L   Timecop.scale(factor) { expect(marty).to see_diplodocus }
+L 
+L   # good
+L   travel(duration)
+L   travel_to(time)
+L   travel(duration) { expect(mccomb).to have_vanished }
+L   travel_to(time) { expect(marty).to see_a_hoverboard }
+S Example: `SpecTypes` configuration
+L   # `TimeHelpers` would leak a frozen clock into subsequent examples,
+L   #  so the cop only inspects those example groups that include the
+L   # `RSpec::Rails::RailsExampleGroup`, which runs the `after_teardown`.
+L 
+L   # Configure the cop to inspect custom types:
+L 
+L   # .rubocop.yml
+L   # RSpecRails/Timecop:
+L   #   SpecTypes:
+L   #     - service
+L 
+L   # spec/rails_helper.rb
+L   RSpec.configure do |config|
+L     config.include RSpec::Rails::RailsExampleGroup, type: :service
+L   end
+L 
+L   # bad
+L   RSpec.describe 'TerminationService', type: :service do
+L     it 'travels to the past' do
+L       Timecop.travel("1984-05-12")
+L       expect(t800).to seek_sarah
+L     end
+L   end
 C RSpecRails/TravelAround
 S Details
 L Checks for time travel helpers in `around` hooks.
@@ -29589,6 +30538,10 @@ L   hash[key]
 L 
 L   # good
 L   hash.fetch(key)
+L 
+L   # good - `Array[]` and `Hash[]` are constructors
+L   Array[element]
+L   Hash[pairs]
 S Example: AllowedReceivers: ['Rails.cache']
 L   # good
 L   Rails.cache.fetch(name, options) { block }
@@ -32142,10 +33095,8 @@ S Details
 L Checks for lambdas and procs that always return nil,
 L which can be replaced with an empty lambda or proc instead.
 L 
-L NOTE: A `proc` that returns nil via an explicit `return` is allowed,
-L because in a `proc` `return` exits the enclosing method, so removing it
-L would change behavior. A lambda is still reported, since there `return`
-L only exits the lambda itself.
+L In a non-lambda proc, `return` and `break` are non-local exits.
+L They cannot be removed even when their argument is `nil`.
 S Example
 L   # bad
 L   -> { nil }
@@ -32155,10 +33106,6 @@ L     next nil
 L   end
 L 
 L   proc { nil }
-L 
-L   Proc.new do
-L     break nil
-L   end
 L 
 L   # good
 L   -> {}
@@ -32171,6 +33118,7 @@ L
 L   proc {}
 L 
 L   Proc.new { nil if x }
+L   proc { break nil }
 C Style/NonNilCheck
 S Details
 L Checks for non-nil checks, which are usually redundant.
@@ -32542,7 +33490,10 @@ C Style/OperatorMethodCall
 S Details
 L Checks for redundant dot before operator method call.
 L The target operator methods are `|`, `^`, `&`, ``<=>``, `==`, `===`, `=~`, `>`, `>=`, `<`,
-L ``<=``, `<<`, `>>`, `+`, `-`, `*`, `/`, `%`, `**`, `~`, `!`, `!=`, and `!~`.
+L ``<=``, `<<`, `>>`, `+`, `-`, `*`, `/`, `%`, `**`, `!=`, and `!~`.
+L 
+L `!` and `~` are not targeted because they have no binary operator form,
+L so `foo.! bar` cannot be written as `foo ! bar`, which means `foo(!bar)`.
 S Example
 L   # bad
 L   foo.+ bar
@@ -32869,6 +33820,60 @@ L   p = Proc.new { |n| puts n }
 L 
 L   # good
 L   p = proc { |n| puts n }
+C Style/ProcCaseWhen
+S Details
+L Checks for `case` statements whose `when` conditions are only proc/lambda
+L literals and value literals (with at least one proc).
+L 
+L Such a `case` is just a harder-to-read `if`/`elsif` tree with a needless
+L performance cost: a `when` clause matches using `pattern === subject`,
+L and for a proc `Proc#===` is an alias for `Proc#call`. Every inline proc
+L literal therefore allocates a brand new `Proc` object each time the
+L `case` is evaluated (on a hot path, once per branch per call) and adds
+L `Proc#call` indirection, where an `if`/`elsif` allocates nothing. For a
+L value literal (number, string, symbol, `nil`, `true`, `false`) `===` is
+L `==`, so the whole statement is exactly equivalent to `if`/`elsif` using
+L `Proc#call` and `==`. Use `if`/`elsif` instead.
+L 
+L Constants assigned a proc literal or a value literal *in the same file*
+L are resolved and treated as such. Constants defined in other files cannot
+L be resolved: a bare `when SOME_CONST` is indistinguishable from matching
+L against a class, so those are left alone to avoid flagging idiomatic
+L `case obj when SomeClass`.
+L 
+L Cases that use class, range, or regexp patterns are also left alone:
+L those rely on `===` in ways that read far worse as `if` conditions
+L (`is_a?`, `cover?`, `match?`), which is exactly what `case` is for.
+S Example
+L   # bad - every `when` is a proc (a new proc is allocated on each call)
+L   case value
+L   when ->(x) { x > 10 } then :big
+L   when ->(x) { x < 0 }  then :negative
+L   else :other
+L   end
+L 
+L   # bad - only procs and value literals (including value-literal constants)
+L   NAME = "widget"
+L   case value
+L   when NAME             then :named
+L   when ->(x) { x > 10 } then :big
+L   end
+L 
+L   # good - no proc allocation, and easier to read
+L   if value > 10
+L     :big
+L   elsif value < 0
+L     :negative
+L   else
+L     :other
+L   end
+L 
+L   # good - a class/range/regexp pattern makes `case` the clearer choice,
+L   # even alongside a proc.
+L   case value
+L   when Integer          then :int
+L   when ->(x) { x > 10 } then :big
+L   end
 C Style/QuotedSymbols
 S Details
 L Checks if the quotes used for quoted symbols match the configured defaults.
@@ -35333,6 +36338,10 @@ L NOTE: When concatenation between two strings is broken over multiple
 L lines, this cop does not register an offense; instead,
 L `Style/LineEndConcatenation` will pick up the offense if enabled.
 L 
+L This cop does not register an offense for concatenation with a heredoc
+L either, because interpolating the heredoc into a string literal would not
+L make the code easier to read.
+L 
 L Two modes are supported:
 L 1. `aggressive` style checks and corrects all occurrences of `+` where
 L either the left or right side of `+` is a string literal.
@@ -35356,6 +36365,11 @@ L
 L   # accepted, line-end concatenation
 L   name = 'First' +
 L     'Last'
+L 
+L   # accepted, concatenation with a heredoc
+L   'Hello' + <<~TEXT
+L     world
+L   TEXT
 S Example: Mode: conservative
 L   # bad
 L   'Hello' + user.name

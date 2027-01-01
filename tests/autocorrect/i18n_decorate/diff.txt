@@ -1,0 +1,783 @@
+decorated.rb:1:1: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:3:1: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:4:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:5:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:6:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:6:15: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:7:17: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:8:4: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:9:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:9:17: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:10:4: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:11:11: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:12:12: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:13:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:14:9: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:15:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:16:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:17:9: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:18:9: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:19:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:20:13: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:21:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:22:11: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:23:12: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:24:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:26:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:27:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:28:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:28:21: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:31:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:32:4: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:34:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:1:12: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:2:15: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:3:12: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:4:17: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:5:11: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:6:11: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:6:31: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:7:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:7:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:8:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:8:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:9:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:9:12: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:10:15: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:11:23: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:12:15: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:13:15: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:14:17: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:15:9: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:16:15: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:17:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:18:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:18:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:19:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:19:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:20:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:21:18: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:22:23: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:22:36: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:23:11: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:23:11: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:24:12: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:25:20: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:26:13: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise=' function, \nmessage string should be decorated. 
+raising.rb:26:13: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:27:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'fail=' function, \nmessage string should be decorated. 
+raising.rb:29:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:30:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:31:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:32:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:33:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:36:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:37:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:41:15: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:43:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:44:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:45:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:46:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:47:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:48:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:49:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:50:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:51:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:53:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:54:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:55:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:56:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:57:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+raising.rb:59:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+raising.rb:61:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. \nmessage should not be a multi-line string. 
+raising.rb:63:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:64:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+raising.rb:66:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. \nmessage should not be a multi-line string. 
+raising.rb:68:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:71:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:75:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:79:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:82:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:87:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:88:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:89:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:90:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:91:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:92:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:93:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:94:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:95:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:96:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:97:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:98:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should not be a concatenated string. 
+raising.rb:100:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:103:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:105:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:107:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:109:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:112:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:113:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:115:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:117:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:118:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:120:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:121:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:122:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:123:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:124:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:125:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:126:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:129:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:130:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:131:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:132:14: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:133:17: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:134:17: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:135:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:136:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:137:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:138:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:139:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:143:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:145:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:146:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:147:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:148:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:149:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:150:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:151:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:152:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:153:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:154:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:155:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:156:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:164:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:170:11: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:172:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:173:14: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:174:14: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+raising.rb:175:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:176:7: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:177:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:179:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:180:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:183:6: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+raising.rb:185:11: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+raising.rb:186:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should not be a concatenated string. \nmessage should use correctly formatted interpolation. 
+raising.rb:187:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:188:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:189:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:190:12: C: [Corrected] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:191:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:192:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:193:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:194:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:195:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:196:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:197:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:198:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:199:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:200:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should not be a concatenated string. 
+raising.rb:203:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:204:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:205:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:206:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:207:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:208:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:209:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+strings.rb:1:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:2:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:3:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:4:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:5:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:6:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:7:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:8:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:9:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:10:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:11:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:14:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:15:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:19:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:20:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:21:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:21:22: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:23:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:25:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:26:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:27:11: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:28:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:29:13: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:30:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:31:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:33:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:34:6: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:36:13: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:37:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:38:1: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:42:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:43:1: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:46:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:47:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:50:17: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:51:19: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:53:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:54:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:55:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:55:21: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:56:6: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:57:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:57:18: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:58:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:59:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:61:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:64:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:66:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:68:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:71:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:73:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:79:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:82:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:86:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:93:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:97:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:101:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:110:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:113:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:118:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:119:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:121:6: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:122:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:123:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:124:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:125:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:126:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:127:9: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:128:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:129:1: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:130:1: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:131:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:133:4: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:134:6: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:135:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:139:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:140:9: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:141:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:142:9: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:143:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:144:6: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:145:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:146:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:146:18: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:147:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:148:2: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:149:5: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:150:6: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:151:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:152:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:153:13: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:153:29: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:154:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:155:8: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:155:28: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:156:15: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:157:10: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:158:1: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:159:2: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:160:1: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:160:14: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:161:3: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:162:6: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:163:7: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:164:6: C: [Corrected] I18n/GetText/DecorateString: decorator is missing around sentence
+
+--- a/decorated.rb
++++ b/decorated.rb
+@@ -1,37 +1,37 @@
+-"Foo bar.".t += 1
++_("Foo bar.").t += 1
+ "Foo bar."._ += 1
+-"Foo bar."&._ += 1
+-t("Foo bar.")
+-t "Foo bar."
+-t("Foo bar.", "Zip zap.")
+-t("a", default: "Foo bar.")
+-t(("Foo bar."))
+-t("Foo bar.") { "Foo bar." }
+-t!("Foo bar.")
+-translate("Foo bar.")
+-translate!("Foo bar.")
+-t = "Foo bar."
+-foo.t = "Foo bar."
+-self.t("Foo bar.")
+-I18n.t("Foo bar.")
+-I18n&.t("Foo bar.")
+-I18n::t("Foo bar.")
+-::I18n.t("Foo bar.")
+-Foo::I18n.t("Foo bar.")
+-I18n().t("Foo bar.")
+-I18n(1).t("Foo bar.")
+-I18n(&b).t("Foo bar.")
+-(I18n).t("Foo bar.")
++_("Foo bar.")&._ += 1
++t(_("Foo bar."))
++t _("Foo bar.")
++t(_("Foo bar."), _("Zip zap."))
++t("a", default: _("Foo bar."))
++t((_("Foo bar.")))
++t(_("Foo bar.")) { _("Foo bar.") }
++t!(_("Foo bar."))
++translate(_("Foo bar."))
++translate!(_("Foo bar."))
++t = _("Foo bar.")
++foo.t = _("Foo bar.")
++self.t(_("Foo bar."))
++I18n.t(_("Foo bar."))
++I18n&.t(_("Foo bar."))
++I18n::t(_("Foo bar."))
++::I18n.t(_("Foo bar."))
++Foo::I18n.t(_("Foo bar."))
++I18n().t(_("Foo bar."))
++I18n(1).t(_("Foo bar."))
++I18n(&b).t(_("Foo bar."))
++(I18n).t(_("Foo bar."))
+ I18n.t("Foo bar. #{x}")
+-Foo.t("Foo bar.")
+-foo.t("Foo bar.")
+-I18n.t("Foo bar." + "Zip zap.")
++Foo.t(_("Foo bar."))
++foo.t(_("Foo bar."))
++I18n.t(_("Foo bar.") + _("Zip zap."))
+ _("Foo bar.")
+ _ "Foo bar."
+-_("Foo bar." % 1)
+-_(("Foo bar."))
++_(_("Foo bar.") % 1)
++_((_("Foo bar.")))
+ foo._("Foo bar.")
+-foo&._("Foo bar.")
++foo&._(_("Foo bar."))
+ n_("Foo bar.", "Foo bars.", 1)
+ foo._ = "Foo bar."
+ foo.s_ = "Foo bar. #{x} %s"
+--- a/raising.rb
++++ b/raising.rb
+@@ -1,30 +1,30 @@
+-def raise; "Foo bar."; end
+-def raise(a = "Foo bar."); end
+-def fail = "Foo bar."
+-def self.fail = "Foo bar."
+-def fail; "Foo bar."; 1; end
+-def fail; "Foo bar."; rescue; "Zip zap."; end
+-raise "Foo bar."
+-raise("Foo bar.")
+-raise Foo, "Foo bar."
+-raise Foo.new("Foo bar.")
+-raise Foo.new(Bar.new("Foo bar."))
+-raise Foo.new("Foo bar.").tap { }
+-raise Foo.new("Foo bar.") { 1 }
+-raise Foo.new { "Foo bar." }
+-raise { "Foo bar." }
+-raise(Foo.new("Foo bar.").foo)
++def raise; _("Foo bar."); end
++def raise(a = _("Foo bar.")); end
++def fail = _("Foo bar.")
++def self.fail = _("Foo bar.")
++def fail; _("Foo bar."); 1; end
++def fail; _("Foo bar."); rescue; _("Zip zap."); end
++raise _(_("Foo bar."))
++raise(_(_("Foo bar.")))
++raise Foo, _(_("Foo bar."))
++raise Foo.new(_("Foo bar."))
++raise Foo.new(Bar.new(_("Foo bar.")))
++raise Foo.new(_("Foo bar.")).tap { }
++raise Foo.new(_("Foo bar.")) { 1 }
++raise Foo.new { _("Foo bar.") }
++raise { _("Foo bar.") }
++raise(Foo.new(_("Foo bar.")).foo)
+ raise Foo, "Foo bar. #{x}"
+ raise "Foo bar." "Zip zap."
+-raise "Foo bar." if x
+-raise ("Foo bar.")
+-raise Foo.new(a: "Foo bar.")
+-raise Foo::Bar.new(1, "Foo bar."), "Zip zap."
+-foo.raise "Foo bar."
+-foo&.raise "Foo bar."
+-foo&.fail Foo&.new("Foo bar.")
+-foo.raise = "Foo bar."
+-foo.fail = "x"
++raise _(_("Foo bar.")) if x
++raise (_("Foo bar."))
++raise Foo.new(a: _("Foo bar."))
++raise Foo::Bar.new(1, _("Foo bar.")), _("Zip zap.")
++foo.raise _(_("Foo bar."))
++foo&.raise _("Foo bar.")
++foo&.fail Foo&.new(_("Foo bar."))
++foo.raise = _(_("Foo bar."))
++foo.fail = _("x")
+ foo.fail = x
+ raise str
+ raise strip
+@@ -42,9 +42,9 @@
+ raise Str.new(foo)
+ raise foo(str: 1)
+ raise foo(string: 1), 2
+-raise "a"
+-raise 'a'
+-raise %q(a)
++raise _("a")
++raise _('a')
++raise _(%q(a))
+ raise "a" + "b"
+ raise "a" + b
+ raise a + "b"
+@@ -58,21 +58,21 @@
+   "b"
+ raise "a
+ b"
+-raise "a
+-"
++raise _("a
++")
+ raise "a #{x}"
+ raise "a #{x}
+  b"
+-raise "a \
+-b"
+-raise <<~X
++raise _("a \
++b")
++raise _(<<~X)
+   a
+ X
+ raise <<~X
+   a
+   b
+ X
+-raise <<~X
++raise _(<<~X)
+   a \
+   b
+ X
+@@ -85,9 +85,9 @@
+ X
+ raise Foo
+ raise Foo, a
+-raise Foo, "a"
++raise Foo, _("a")
+ raise Foo, "a #{x}"
+-raise Foo, "a", caller
++raise Foo, _("a"), caller
+ raise Foo, a: 1
+ raise Foo, a, "b"
+ raise Foo, a + b
+@@ -118,20 +118,20 @@
+ raise Foo, `a
+ b`
+ raise Foo, `a #{"b #{c}"}`
+-raise Foo, __FILE__
+-raise __FILE__
+-raise Foo, ?a
++raise Foo, _(__FILE__)
++raise _(__FILE__)
++raise Foo, _(?a)
+ raise Foo, nil
+ raise Foo, &b
+-raise "a", &b
++raise _("a"), &b
+ raise &b
+ raise *a
+ raise *"a"
+ raise Foo, *a
+ raise(*%w[a b])
+-raise ::Foo, "a"
+-raise Foo::Bar, "a"
+-raise foo::Bar, "a"
++raise ::Foo, _("a")
++raise Foo::Bar, _("a")
++raise foo::Bar, _("a")
+ raise Foo.new("a")
+ raise Foo.new("a"), "b"
+ raise Foo.new("a #{b}")
+@@ -142,9 +142,9 @@
+ raise Foo.new(foo)
+ raise Foo.new(str)
+ raise foo, "a"
+-raise "a", foo
+-raise "a", cause: x
+-raise "a" unless b
++raise _("a"), foo
++raise _("a"), cause: x
++raise _("a") unless b
+ raise ["a"]
+ raise({ "a" => 1 })
+ raise("a" => 1)
+@@ -167,27 +167,27 @@
+ _.raise "a"
+ _("b").raise "a"
+ _("b").foo.raise "a"
+-foo.raise "a"
++foo.raise _("a")
+ foo&.raise "a"
+-self.raise "a"
+-Kernel.raise "a"
+-Kernel::fail "a"
+-raise("a") { _("b") }
+-raise("a") { "b" }
++self.raise _("a")
++Kernel.raise _("a")
++Kernel::fail _("a")
++raise(_("a")) { _("b") }
++raise(_("a")) { "b" }
+ raise(foo { "b" })
+ raise(foo { _("b") })
+ raise(def str; end)
+ raise(begin; "a"; end)
+ raise
+ raise()
+-fail "a"
++fail _("a")
+ fail
+-fail Foo, "a"
++fail Foo, _("a")
+ fail "a" "b #{c}" + d
+ raise "日本 #{x}", 1
+-raise Foo, "日本"
++raise Foo, _("日本")
+ raise Foo, "a".then { |str| str }
+-raise Foo, "a\nb"
++raise Foo, _("a\nb")
+ raise foo[:str]
+ raise foo["a"]
+ raise foo.str = 1
+--- a/strings.rb
++++ b/strings.rb
+@@ -1,18 +1,18 @@
+-a = "Foo bar baz."
+-a = 'Foo bar baz.'
+-a = %q(Foo bar baz.)
+-a = %Q(Foo bar baz.)
+-a = %(Foo bar baz!)
+-a = "Foo bar baz?\n"
+-a = "foo.\nFoo bar baz.\nzip"
+-a = "Foo\tbar."
+-a = "Foo\u00a0bar."
+-a = "Éa bar."
+-a = "Ⅷ bar."
++a = _("Foo bar baz.")
++a = _('Foo bar baz.')
++a = _(%q(Foo bar baz.))
++a = _(%Q(Foo bar baz.))
++a = _(%(Foo bar baz!))
++a = _("Foo bar baz?\n")
++a = _("foo.\nFoo bar baz.\nzip")
++a = _("Foo\tbar.")
++a = _("Foo\u00a0bar.")
++a = _("Éa bar.")
++a = _("Ⅷ bar.")
+ a = "ǅ bar."
+ a = "Foo  \r\n"
+-a = "Foo bar.\r"
+-a = "Foo bar.\n\n"
++a = _("Foo bar.\r")
++a = _("Foo bar.\n\n")
+ a = ""
+ a = %()
+ a = ?F
+@@ -23,42 +23,42 @@
+ a = "#{x} Foo bar."
+ a = "Foo bar. #{x}"
+ a = "#{x}Foo bar."
+-a = "a #{"Foo bar."} b"
+-a = "a #{("Foo bar.")} b"
+-a = "a #{"Foo bar."; 1} b"
+-a = "a #{1; "Foo bar."} b"
+-a = "a #{"Foo bar.".freeze} b"
++a = "a #{_("Foo bar.")} b"
++a = "a #{(_("Foo bar."))} b"
++a = "a #{_("Foo bar."); 1} b"
++a = "a #{1; _("Foo bar.")} b"
++a = "a #{_("Foo bar.").freeze} b"
+ a = "a #{"q #{1} Foo bar."} b"
+ a = "a #{"Foo bar. #{1}"} b"
+ a = "#@x Foo bar."
+-a = `Foo bar.`
++a = `_(Foo bar.)`
+ a = `Foo bar. #{x}`
+-a = `ls #{x} Foo bar.`
+-a = %x(Foo bar.
+-Zip zap.
+-zap)
++a = `ls #{x}_( Foo bar.)`
++a = %x(_(Foo bar.
++)_(Zip zap.
++)zap)
+ a = :"Foo bar."
+ a = :"Foo bar. #{x}"
+-a = :"Foo bar.
+-Zip zap."
++a = :"_(Foo bar.
++)_(Zip zap.)"
+ a = { "Foo bar.": 1 }
+ a = { "Foo bar. #{x}": 1 }
+-a = { "Foo bar." => 1 }
+-a = { b: "Foo bar." }
++a = { _("Foo bar.") => 1 }
++a = { b: _("Foo bar.") }
+ a = /Foo bar./
+ a = /Foo bar. #{x}/
+-a = /Foo bar. #{"Foo bar."}/
+-a = /Foo bar./ =~ "Foo bar."
++a = /Foo bar. #{_("Foo bar.")}/
++a = /Foo bar./ =~ _("Foo bar.")
+ if /Foo bar./ then 1 end
+-a = "Foo bar." =~ /Foo/
+-a = %w[Foo\ bar. b]
+-a = %W[Foo\ bar. #{x}\ Foo\ bar. b]
+-a = ["Foo bar.", "x"]
+-a = "Foo bar." + "Zip zap."
+-a = "Foo bar.".freeze
+-a = "Foo bar.".t
++a = _("Foo bar.") =~ /Foo/
++a = %w[_(Foo\ bar.) b]
++a = %W[_(Foo\ bar.) #{x}\ Foo\ bar. b]
++a = [_("Foo bar."), "x"]
++a = _("Foo bar.") + _("Zip zap.")
++a = _("Foo bar.").freeze
++a = _("Foo bar.").t
+ a = "Foo bar."._
+-a = "Foo bar." % 1
++a = _("Foo bar.") % 1
+ a = "\xff Foo bar."
+ a = "Foo \xE3 bar."
+ a = "Foo bar.
+@@ -70,13 +70,13 @@
+ "
+ a = 'zip
+ Foo bar.'
+-a = "Foo \
+-bar."
++a = _("Foo \
++bar.")
+ a = 'Foo \
+ bar.'
+ a = "zip \
+ Foo bar."
+-a = <<~X
++a = _(<<~X)
+   Foo bar.
+ X
+ a = <<~X
+@@ -94,7 +94,7 @@
+   #{x} Foo bar.
+   Zip zap.
+ X
+-a = <<~X
++a = _(<<~X)
+   Foo \
+   bar.
+ X
+@@ -107,59 +107,59 @@
+   Foo \
+   bar.
+ X
+-a = <<-X
++a = _(<<-X)
+   Foo bar.
+   X
+-a = <<X.strip
++a = _(<<X).strip
+ Foo bar.
+ X
+ a = <<~X
+ X
+-foo.call("Foo bar.")
+-h["Foo bar."]
++foo.call(_("Foo bar."))
++h[_("Foo bar.")]
+ h&.[]("Foo bar.")
+-h.[]("Foo bar.")
+-h["Foo bar."] = 1
+-h[1] = "Foo bar."
+-h["Foo bar."] += 1
+-h["Foo bar."] ||= 1
+-h["Foo bar."] &&= 1
+-h[1] += "Foo bar."
+-h[1] ||= "Foo bar."
+-"Foo bar."[0]
+-"Foo bar."[0] += 1
+-h["Foo bar."], b = 1, 2
++h.[](_("Foo bar."))
++h[_("Foo bar.")] = 1
++h[1] = _("Foo bar.")
++h[_("Foo bar.")] += 1
++h[_("Foo bar.")] ||= 1
++h[_("Foo bar.")] &&= 1
++h[1] += _("Foo bar.")
++h[1] ||= _("Foo bar.")
++_("Foo bar.")[0]
++_("Foo bar.")[0] += 1
++h[_("Foo bar.")], b = 1, 2
+ h["Foo bar. #{x}"]
+-h[["Foo bar."]]
+-h[1, "Foo bar."]
+-h { "Foo bar." }
++h[[_("Foo bar.")]]
++h[1, _("Foo bar.")]
++h { _("Foo bar.") }
+ h[1] { "Foo bar." }
+ def [](x); "Foo bar."; end
+ def [](x) = "Foo bar."
+-def new; "Foo bar."; end
+-Foo.new("Foo bar.")
+-super("Foo bar.")
+-super { "Foo bar." }
+-defined?("Foo bar.")
+--> { "Foo bar." }
+-->(a = "Foo bar.") { }
+-x ? "Foo bar." : "Zip zap."
+-x and "Foo bar."
+-!"Foo bar."
+-not "Foo bar."
+-a += "Foo bar."
+-a.b += "Foo bar."
+-a.b = "Foo bar."
+-case x when "Foo bar." then "Zip zap." end
+-begin; "Foo bar."; end
+-begin; "Foo bar."; ensure; "Zip zap."; end
+-begin; rescue "Foo bar."; end
+-x rescue "Foo bar."
+-"Foo bar."
+-("Foo bar.")
+-"Foo bar." ; "Zip zap."
+-[*"Foo bar."]
+-foo(*"Foo bar.")
+-foo(**"Foo bar.")
+-foo(&"Foo bar.")
++def new; _("Foo bar."); end
++Foo.new(_("Foo bar."))
++super(_("Foo bar."))
++super { _("Foo bar.") }
++defined?(_("Foo bar."))
++-> { _("Foo bar.") }
++->(a = _("Foo bar.")) { }
++x ? _("Foo bar.") : _("Zip zap.")
++x and _("Foo bar.")
++!_("Foo bar.")
++not _("Foo bar.")
++a += _("Foo bar.")
++a.b += _("Foo bar.")
++a.b = _("Foo bar.")
++case x when _("Foo bar.") then _("Zip zap.") end
++begin; _("Foo bar."); end
++begin; _("Foo bar."); ensure; _("Zip zap."); end
++begin; rescue _("Foo bar."); end
++x rescue _("Foo bar.")
++_("Foo bar.")
++(_("Foo bar."))
++_("Foo bar.") ; _("Zip zap.")
++[*_("Foo bar.")]
++foo(*_("Foo bar."))
++foo(**_("Foo bar."))
++foo(&_("Foo bar."))
+ _

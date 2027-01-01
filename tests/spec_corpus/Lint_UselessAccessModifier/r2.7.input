@@ -128,65 +128,7 @@ class SomeClass
   end
 end
 
-==> 015.rb 202 <==
-class SomeClass
-  concerning :FirstThing do
-    def foo
-    end
-    private
-
-    def method
-    end
-  end
-
-  concerning :SecondThing do
-    def omg
-    end
-    private
-    def method
-    end
-  end
- end
-
-==> 016.rb 245 <==
-class SomeClass
-  concerning :FirstThing do
-    def foo
-    end
-    private
-
-    def method
-    end
-  end
-
-  concerning :SecondThing do
-    def omg
-    end
-    private
-    def method
-    end
-    private
-    def another_method
-    end
-  end
- end
-
-==> 017.rb 163 <==
-class SomeClass
-  concerning :SecondThing do
-    p _1
-    def omg
-    end
-    private
-    def method
-    end
-    private
-    def another_method
-    end
-  end
- end
-
-==> 018.rb 265 <==
+==> 015.rb 265 <==
 module SomeModule
   extend ActiveSupport::Concern
   class_methods do
@@ -203,33 +145,19 @@ module SomeModule
   end
 end
 
-==> 019.rb 57 <==
-class SomeClass
-  private
-
-  delegate :foo, to: :bar
-end
-
-==> 020.rb 57 <==
-class SomeClass
-  delegate :foo, to: :bar
-
-  private
-end
-
-==> 021.rb 67 <==
+==> 016.rb 67 <==
 A.class_eval do
   protected
   define_method(:method1) do
   end
 end
 
-==> 022.rb 32 <==
+==> 017.rb 32 <==
 A.class_eval do
   protected
 end
 
-==> 023.rb 72 <==
+==> 018.rb 72 <==
 class A
   protected
   A.class_eval do
@@ -238,7 +166,7 @@ class A
   end
 end
 
-==> 024.rb 62 <==
+==> 019.rb 62 <==
 class A
   protected
   A.class_eval do
@@ -246,77 +174,77 @@ class A
   end
 end
 
-==> 025.rb 70 <==
+==> 020.rb 70 <==
 A.instance_eval do
   protected
   define_method(:method1) do
   end
 end
 
-==> 026.rb 35 <==
+==> 021.rb 35 <==
 A.instance_eval do
   protected
 end
 
-==> 027.rb 78 <==
+==> 022.rb 78 <==
 class A
   protected
   self.instance_eval do
     def method1
     end
+  end
+end
+
+==> 023.rb 68 <==
+class A
+  protected
+  self.instance_eval do
+    protected
+  end
+end
+
+==> 024.rb 65 <==
+A.class_eval do
+  private
+  define_method(:method1) do
+  end
+end
+
+==> 025.rb 30 <==
+A.class_eval do
+  private
+end
+
+==> 026.rb 70 <==
+class A
+  private
+  A.class_eval do
+    def method1
+    end
+  end
+end
+
+==> 027.rb 58 <==
+class A
+  private
+  A.class_eval do
+    private
   end
 end
 
 ==> 028.rb 68 <==
-class A
-  protected
-  self.instance_eval do
-    protected
-  end
-end
-
-==> 029.rb 65 <==
-A.class_eval do
-  private
-  define_method(:method1) do
-  end
-end
-
-==> 030.rb 30 <==
-A.class_eval do
-  private
-end
-
-==> 031.rb 70 <==
-class A
-  private
-  A.class_eval do
-    def method1
-    end
-  end
-end
-
-==> 032.rb 58 <==
-class A
-  private
-  A.class_eval do
-    private
-  end
-end
-
-==> 033.rb 68 <==
 A.instance_eval do
   private
   define_method(:method1) do
   end
 end
 
-==> 034.rb 33 <==
+==> 029.rb 33 <==
 A.instance_eval do
   private
 end
 
-==> 035.rb 76 <==
+==> 030.rb 76 <==
 class A
   private
   self.instance_eval do
@@ -325,7 +253,7 @@ class A
   end
 end
 
-==> 036.rb 64 <==
+==> 031.rb 64 <==
 class A
   private
   self.instance_eval do
@@ -333,168 +261,217 @@ class A
   end
 end
 
-==> 037.rb 45 <==
+==> 032.rb 45 <==
 Class.new do
   protected
   def foo
   end
 end
 
-==> 038.rb 29 <==
+==> 033.rb 29 <==
 Class.new do
   protected
 end
 
-==> 039.rb 43 <==
+==> 034.rb 43 <==
 Class.new do
   private
   def foo
   end
 end
 
-==> 040.rb 27 <==
+==> 035.rb 27 <==
 Class.new do
   private
 end
 
-==> 041.rb 47 <==
+==> 036.rb 47 <==
 ::Class.new do
   protected
   def foo
   end
 end
 
-==> 042.rb 31 <==
+==> 037.rb 31 <==
 ::Class.new do
   protected
 end
 
-==> 043.rb 45 <==
+==> 038.rb 45 <==
 ::Class.new do
   private
   def foo
   end
 end
 
-==> 044.rb 29 <==
+==> 039.rb 29 <==
 ::Class.new do
   private
 end
 
-==> 045.rb 46 <==
+==> 040.rb 46 <==
 Module.new do
   protected
   def foo
   end
 end
 
-==> 046.rb 30 <==
+==> 041.rb 30 <==
 Module.new do
   protected
 end
 
-==> 047.rb 44 <==
+==> 042.rb 44 <==
 Module.new do
   private
   def foo
   end
 end
 
-==> 048.rb 28 <==
+==> 043.rb 28 <==
 Module.new do
   private
 end
 
-==> 049.rb 48 <==
+==> 044.rb 48 <==
 ::Module.new do
   protected
   def foo
   end
 end
 
-==> 050.rb 32 <==
+==> 045.rb 32 <==
 ::Module.new do
   protected
 end
 
-==> 051.rb 46 <==
+==> 046.rb 46 <==
 ::Module.new do
   private
   def foo
   end
 end
 
-==> 052.rb 30 <==
+==> 047.rb 30 <==
 ::Module.new do
   private
 end
 
-==> 053.rb 46 <==
+==> 048.rb 46 <==
 Struct.new do
   protected
   def foo
   end
 end
 
-==> 054.rb 30 <==
+==> 049.rb 30 <==
 Struct.new do
   protected
 end
 
-==> 055.rb 44 <==
+==> 050.rb 44 <==
 Struct.new do
   private
   def foo
   end
 end
 
-==> 056.rb 28 <==
+==> 051.rb 28 <==
 Struct.new do
   private
 end
 
-==> 057.rb 48 <==
+==> 052.rb 48 <==
 ::Struct.new do
   protected
   def foo
   end
 end
 
-==> 058.rb 32 <==
+==> 053.rb 32 <==
 ::Struct.new do
   protected
 end
 
-==> 059.rb 46 <==
+==> 054.rb 46 <==
 ::Struct.new do
   private
   def foo
   end
 end
 
-==> 060.rb 30 <==
+==> 055.rb 30 <==
 ::Struct.new do
   private
 end
 
-==> 061.rb 41 <==
+==> 056.rb 41 <==
 module A
   public
   def method
   end
 end
 
-==> 062.rb 44 <==
+==> 057.rb 44 <==
 module A
   protected
   def method
   end
 end
 
-==> 063.rb 42 <==
+==> 058.rb 42 <==
 module A
   private
   def method
+  end
+end
+
+==> 059.rb 62 <==
+module A
+  def method1
+  end
+  public
+  def method2
+  end
+end
+
+==> 060.rb 65 <==
+module A
+  def method1
+  end
+  protected
+  def method2
+  end
+end
+
+==> 061.rb 63 <==
+module A
+  def method1
+  end
+  private
+  def method2
+  end
+end
+
+==> 062.rb 82 <==
+module A
+  private
+  def method1
+  end
+  public
+  private
+  def method2
+  end
+end
+
+==> 063.rb 81 <==
+module A
+  private
+  def method1
+  end
+  public
+  public
+  def method2
   end
 end
 
@@ -502,61 +479,12 @@ end
 module A
   def method1
   end
-  public
-  def method2
-  end
-end
-
-==> 065.rb 65 <==
-module A
-  def method1
-  end
-  protected
-  def method2
-  end
-end
-
-==> 066.rb 63 <==
-module A
-  def method1
-  end
-  private
-  def method2
-  end
-end
-
-==> 067.rb 82 <==
-module A
-  private
-  def method1
-  end
-  public
-  private
-  def method2
-  end
-end
-
-==> 068.rb 81 <==
-module A
-  private
-  def method1
-  end
-  public
-  public
-  def method2
-  end
-end
-
-==> 069.rb 62 <==
-module A
-  def method1
-  end
   def method2
   end
   public
 end
 
-==> 070.rb 124 <==
+==> 065.rb 124 <==
 module A
   private
   def blah
@@ -571,7 +499,7 @@ module A
   end
 end
 
-==> 071.rb 77 <==
+==> 066.rb 77 <==
 module A
   def foo
   end
@@ -581,7 +509,7 @@ module A
   end
 end
 
-==> 072.rb 59 <==
+==> 067.rb 59 <==
 module A
   public
   if x
@@ -590,7 +518,7 @@ module A
   end
 end
 
-==> 073.rb 63 <==
+==> 068.rb 63 <==
 module A
   public
   unless x
@@ -599,7 +527,7 @@ module A
   end
 end
 
-==> 074.rb 100 <==
+==> 069.rb 100 <==
 module A
   public
   [1, 2].each do |i|
@@ -609,7 +537,7 @@ module A
   end
 end
 
-==> 075.rb 99 <==
+==> 070.rb 99 <==
 module A
   public
   [1, 2].map do |i|
@@ -619,32 +547,32 @@ module A
   end
 end
 
-==> 076.rb 57 <==
+==> 071.rb 57 <==
 module A
   public
   define_method(:method1) do
   end
 end
 
-==> 077.rb 60 <==
+==> 072.rb 60 <==
 module A
   public
   define_method(:method1, lambda { })
 end
 
-==> 078.rb 58 <==
+==> 073.rb 58 <==
 module A
   public
   define_method(:method1, proc { })
 end
 
-==> 079.rb 56 <==
+==> 074.rb 56 <==
 module A
   public
   define_method(:method1, -> { })
 end
 
-==> 080.rb 85 <==
+==> 075.rb 85 <==
 module A
   class << self
     public
@@ -653,7 +581,7 @@ module A
   end
 end
 
-==> 081.rb 99 <==
+==> 076.rb 99 <==
 module A
   public
   def method1
@@ -665,14 +593,14 @@ module A
   end
 end
 
-==> 082.rb 46 <==
+==> 077.rb 46 <==
 module A
   class << self
     public
   end
 end
 
-==> 083.rb 70 <==
+==> 078.rb 70 <==
 module A
   class << self
     def method1
@@ -681,7 +609,7 @@ module A
   end
 end
 
-==> 084.rb 66 <==
+==> 079.rb 66 <==
 module A
   def method1
   end
@@ -690,26 +618,26 @@ module A
   end
 end
 
-==> 085.rb 59 <==
+==> 080.rb 59 <==
 class << A
   public
   define_method(:method1) do
   end
 end
 
-==> 086.rb 24 <==
+==> 081.rb 24 <==
 class << A
   public
 end
 
-==> 087.rb 44 <==
+==> 082.rb 44 <==
 class << A
   def method1
   end
   public
 end
 
-==> 088.rb 118 <==
+==> 083.rb 118 <==
 module A
   public
   def method1
@@ -723,7 +651,7 @@ module A
   end
 end
 
-==> 089.rb 50 <==
+==> 084.rb 50 <==
 module A
   public
   module B
@@ -731,7 +659,7 @@ module A
   end
 end
 
-==> 090.rb 63 <==
+==> 085.rb 63 <==
 module A
   public
   module B
@@ -740,14 +668,14 @@ module A
   end
 end
 
-==> 091.rb 41 <==
+==> 086.rb 41 <==
 module A
   module B
     public
   end
 end
 
-==> 092.rb 87 <==
+==> 087.rb 87 <==
 module A
   private
   def method1
@@ -758,7 +686,7 @@ module A
   end
 end
 
-==> 093.rb 65 <==
+==> 088.rb 65 <==
 module A
   def method1
   end
@@ -767,7 +695,7 @@ module A
   protected
 end
 
-==> 094.rb 130 <==
+==> 089.rb 130 <==
 module A
   private
   def blah
@@ -782,7 +710,7 @@ module A
   end
 end
 
-==> 095.rb 83 <==
+==> 090.rb 83 <==
 module A
   def foo
   end
@@ -792,7 +720,7 @@ module A
   end
 end
 
-==> 096.rb 62 <==
+==> 091.rb 62 <==
 module A
   protected
   if x
@@ -801,7 +729,7 @@ module A
   end
 end
 
-==> 097.rb 66 <==
+==> 092.rb 66 <==
 module A
   protected
   unless x
@@ -810,7 +738,7 @@ module A
   end
 end
 
-==> 098.rb 103 <==
+==> 093.rb 103 <==
 module A
   protected
   [1, 2].each do |i|
@@ -820,7 +748,7 @@ module A
   end
 end
 
-==> 099.rb 102 <==
+==> 094.rb 102 <==
 module A
   protected
   [1, 2].map do |i|
@@ -830,32 +758,32 @@ module A
   end
 end
 
-==> 100.rb 60 <==
+==> 095.rb 60 <==
 module A
   protected
   define_method(:method1) do
   end
 end
 
-==> 101.rb 63 <==
+==> 096.rb 63 <==
 module A
   protected
   define_method(:method1, lambda { })
 end
 
-==> 102.rb 61 <==
+==> 097.rb 61 <==
 module A
   protected
   define_method(:method1, proc { })
 end
 
-==> 103.rb 59 <==
+==> 098.rb 59 <==
 module A
   protected
   define_method(:method1, -> { })
 end
 
-==> 104.rb 88 <==
+==> 099.rb 88 <==
 module A
   class << self
     protected
@@ -864,7 +792,7 @@ module A
   end
 end
 
-==> 105.rb 105 <==
+==> 100.rb 105 <==
 module A
   protected
   def method1
@@ -876,14 +804,14 @@ module A
   end
 end
 
-==> 106.rb 49 <==
+==> 101.rb 49 <==
 module A
   class << self
     protected
   end
 end
 
-==> 107.rb 73 <==
+==> 102.rb 73 <==
 module A
   class << self
     def method1
@@ -892,7 +820,7 @@ module A
   end
 end
 
-==> 108.rb 69 <==
+==> 103.rb 69 <==
 module A
   def method1
   end
@@ -901,26 +829,26 @@ module A
   end
 end
 
-==> 109.rb 62 <==
+==> 104.rb 62 <==
 class << A
   protected
   define_method(:method1) do
   end
 end
 
-==> 110.rb 27 <==
+==> 105.rb 27 <==
 class << A
   protected
 end
 
-==> 111.rb 47 <==
+==> 106.rb 47 <==
 class << A
   def method1
   end
   protected
 end
 
-==> 112.rb 124 <==
+==> 107.rb 124 <==
 module A
   protected
   def method1
@@ -934,7 +862,7 @@ module A
   end
 end
 
-==> 113.rb 56 <==
+==> 108.rb 56 <==
 module A
   protected
   module B
@@ -942,7 +870,7 @@ module A
   end
 end
 
-==> 114.rb 66 <==
+==> 109.rb 66 <==
 module A
   protected
   module B
@@ -951,14 +879,14 @@ module A
   end
 end
 
-==> 115.rb 44 <==
+==> 110.rb 44 <==
 module A
   module B
     protected
   end
 end
 
-==> 116.rb 85 <==
+==> 111.rb 85 <==
 module A
   protected
   def method1
@@ -969,7 +897,7 @@ module A
   end
 end
 
-==> 117.rb 63 <==
+==> 112.rb 63 <==
 module A
   def method1
   end
@@ -978,7 +906,7 @@ module A
   private
 end
 
-==> 118.rb 128 <==
+==> 113.rb 128 <==
 module A
   protected
   def blah
@@ -993,7 +921,7 @@ module A
   end
 end
 
-==> 119.rb 79 <==
+==> 114.rb 79 <==
 module A
   def foo
   end
@@ -1003,7 +931,7 @@ module A
   end
 end
 
-==> 120.rb 60 <==
+==> 115.rb 60 <==
 module A
   private
   if x
@@ -1012,7 +940,7 @@ module A
   end
 end
 
-==> 121.rb 64 <==
+==> 116.rb 64 <==
 module A
   private
   unless x
@@ -1021,7 +949,7 @@ module A
   end
 end
 
-==> 122.rb 101 <==
+==> 117.rb 101 <==
 module A
   private
   [1, 2].each do |i|
@@ -1031,7 +959,7 @@ module A
   end
 end
 
-==> 123.rb 100 <==
+==> 118.rb 100 <==
 module A
   private
   [1, 2].map do |i|
@@ -1041,32 +969,32 @@ module A
   end
 end
 
-==> 124.rb 58 <==
+==> 119.rb 58 <==
 module A
   private
   define_method(:method1) do
   end
 end
 
-==> 125.rb 61 <==
+==> 120.rb 61 <==
 module A
   private
   define_method(:method1, lambda { })
 end
 
-==> 126.rb 59 <==
+==> 121.rb 59 <==
 module A
   private
   define_method(:method1, proc { })
 end
 
-==> 127.rb 57 <==
+==> 122.rb 57 <==
 module A
   private
   define_method(:method1, -> { })
 end
 
-==> 128.rb 86 <==
+==> 123.rb 86 <==
 module A
   class << self
     private
@@ -1075,7 +1003,7 @@ module A
   end
 end
 
-==> 129.rb 101 <==
+==> 124.rb 101 <==
 module A
   private
   def method1
@@ -1087,14 +1015,14 @@ module A
   end
 end
 
-==> 130.rb 47 <==
+==> 125.rb 47 <==
 module A
   class << self
     private
   end
 end
 
-==> 131.rb 71 <==
+==> 126.rb 71 <==
 module A
   class << self
     def method1
@@ -1103,7 +1031,7 @@ module A
   end
 end
 
-==> 132.rb 67 <==
+==> 127.rb 67 <==
 module A
   def method1
   end
@@ -1112,26 +1040,26 @@ module A
   end
 end
 
-==> 133.rb 60 <==
+==> 128.rb 60 <==
 class << A
   private
   define_method(:method1) do
   end
 end
 
-==> 134.rb 25 <==
+==> 129.rb 25 <==
 class << A
   private
 end
 
-==> 135.rb 45 <==
+==> 130.rb 45 <==
 class << A
   def method1
   end
   private
 end
 
-==> 136.rb 120 <==
+==> 131.rb 120 <==
 module A
   private
   def method1
@@ -1145,7 +1073,7 @@ module A
   end
 end
 
-==> 137.rb 52 <==
+==> 132.rb 52 <==
 module A
   private
   module B
@@ -1153,7 +1081,7 @@ module A
   end
 end
 
-==> 138.rb 64 <==
+==> 133.rb 64 <==
 module A
   private
   module B
@@ -1162,31 +1090,80 @@ module A
   end
 end
 
-==> 139.rb 42 <==
+==> 134.rb 42 <==
 module A
   module B
     private
   end
 end
 
-==> 140.rb 40 <==
+==> 135.rb 40 <==
 class A
   public
   def method
   end
 end
 
-==> 141.rb 43 <==
+==> 136.rb 43 <==
 class A
   protected
   def method
   end
 end
 
-==> 142.rb 41 <==
+==> 137.rb 41 <==
 class A
   private
   def method
+  end
+end
+
+==> 138.rb 61 <==
+class A
+  def method1
+  end
+  public
+  def method2
+  end
+end
+
+==> 139.rb 64 <==
+class A
+  def method1
+  end
+  protected
+  def method2
+  end
+end
+
+==> 140.rb 62 <==
+class A
+  def method1
+  end
+  private
+  def method2
+  end
+end
+
+==> 141.rb 81 <==
+class A
+  private
+  def method1
+  end
+  public
+  private
+  def method2
+  end
+end
+
+==> 142.rb 80 <==
+class A
+  private
+  def method1
+  end
+  public
+  public
+  def method2
   end
 end
 
@@ -1194,61 +1171,12 @@ end
 class A
   def method1
   end
-  public
-  def method2
-  end
-end
-
-==> 144.rb 64 <==
-class A
-  def method1
-  end
-  protected
-  def method2
-  end
-end
-
-==> 145.rb 62 <==
-class A
-  def method1
-  end
-  private
-  def method2
-  end
-end
-
-==> 146.rb 81 <==
-class A
-  private
-  def method1
-  end
-  public
-  private
-  def method2
-  end
-end
-
-==> 147.rb 80 <==
-class A
-  private
-  def method1
-  end
-  public
-  public
-  def method2
-  end
-end
-
-==> 148.rb 61 <==
-class A
-  def method1
-  end
   def method2
   end
   public
 end
 
-==> 149.rb 123 <==
+==> 144.rb 123 <==
 class A
   private
   def blah
@@ -1263,7 +1191,7 @@ class A
   end
 end
 
-==> 150.rb 76 <==
+==> 145.rb 76 <==
 class A
   def foo
   end
@@ -1273,7 +1201,7 @@ class A
   end
 end
 
-==> 151.rb 58 <==
+==> 146.rb 58 <==
 class A
   public
   if x
@@ -1282,7 +1210,7 @@ class A
   end
 end
 
-==> 152.rb 62 <==
+==> 147.rb 62 <==
 class A
   public
   unless x
@@ -1291,7 +1219,7 @@ class A
   end
 end
 
-==> 153.rb 99 <==
+==> 148.rb 99 <==
 class A
   public
   [1, 2].each do |i|
@@ -1301,7 +1229,7 @@ class A
   end
 end
 
-==> 154.rb 98 <==
+==> 149.rb 98 <==
 class A
   public
   [1, 2].map do |i|
@@ -1311,32 +1239,32 @@ class A
   end
 end
 
-==> 155.rb 56 <==
+==> 150.rb 56 <==
 class A
   public
   define_method(:method1) do
   end
 end
 
-==> 156.rb 59 <==
+==> 151.rb 59 <==
 class A
   public
   define_method(:method1, lambda { })
 end
 
-==> 157.rb 57 <==
+==> 152.rb 57 <==
 class A
   public
   define_method(:method1, proc { })
 end
 
-==> 158.rb 55 <==
+==> 153.rb 55 <==
 class A
   public
   define_method(:method1, -> { })
 end
 
-==> 159.rb 84 <==
+==> 154.rb 84 <==
 class A
   class << self
     public
@@ -1345,7 +1273,7 @@ class A
   end
 end
 
-==> 160.rb 98 <==
+==> 155.rb 98 <==
 class A
   public
   def method1
@@ -1357,14 +1285,14 @@ class A
   end
 end
 
-==> 161.rb 45 <==
+==> 156.rb 45 <==
 class A
   class << self
     public
   end
 end
 
-==> 162.rb 69 <==
+==> 157.rb 69 <==
 class A
   class << self
     def method1
@@ -1373,7 +1301,7 @@ class A
   end
 end
 
-==> 163.rb 65 <==
+==> 158.rb 65 <==
 class A
   def method1
   end
@@ -1382,7 +1310,7 @@ class A
   end
 end
 
-==> 164.rb 116 <==
+==> 159.rb 116 <==
 class A
   public
   def method1
@@ -1396,7 +1324,7 @@ class A
   end
 end
 
-==> 165.rb 48 <==
+==> 160.rb 48 <==
 class A
   public
   class B
@@ -1404,7 +1332,7 @@ class A
   end
 end
 
-==> 166.rb 61 <==
+==> 161.rb 61 <==
 class A
   public
   class B
@@ -1413,14 +1341,14 @@ class A
   end
 end
 
-==> 167.rb 39 <==
+==> 162.rb 39 <==
 class A
   class B
     public
   end
 end
 
-==> 168.rb 86 <==
+==> 163.rb 86 <==
 class A
   private
   def method1
@@ -1431,7 +1359,7 @@ class A
   end
 end
 
-==> 169.rb 64 <==
+==> 164.rb 64 <==
 class A
   def method1
   end
@@ -1440,7 +1368,7 @@ class A
   protected
 end
 
-==> 170.rb 129 <==
+==> 165.rb 129 <==
 class A
   private
   def blah
@@ -1455,7 +1383,7 @@ class A
   end
 end
 
-==> 171.rb 82 <==
+==> 166.rb 82 <==
 class A
   def foo
   end
@@ -1465,7 +1393,7 @@ class A
   end
 end
 
-==> 172.rb 61 <==
+==> 167.rb 61 <==
 class A
   protected
   if x
@@ -1474,7 +1402,7 @@ class A
   end
 end
 
-==> 173.rb 65 <==
+==> 168.rb 65 <==
 class A
   protected
   unless x
@@ -1483,7 +1411,7 @@ class A
   end
 end
 
-==> 174.rb 102 <==
+==> 169.rb 102 <==
 class A
   protected
   [1, 2].each do |i|
@@ -1493,7 +1421,7 @@ class A
   end
 end
 
-==> 175.rb 101 <==
+==> 170.rb 101 <==
 class A
   protected
   [1, 2].map do |i|
@@ -1503,32 +1431,32 @@ class A
   end
 end
 
-==> 176.rb 59 <==
+==> 171.rb 59 <==
 class A
   protected
   define_method(:method1) do
   end
 end
 
-==> 177.rb 62 <==
+==> 172.rb 62 <==
 class A
   protected
   define_method(:method1, lambda { })
 end
 
-==> 178.rb 60 <==
+==> 173.rb 60 <==
 class A
   protected
   define_method(:method1, proc { })
 end
 
-==> 179.rb 58 <==
+==> 174.rb 58 <==
 class A
   protected
   define_method(:method1, -> { })
 end
 
-==> 180.rb 87 <==
+==> 175.rb 87 <==
 class A
   class << self
     protected
@@ -1537,7 +1465,7 @@ class A
   end
 end
 
-==> 181.rb 104 <==
+==> 176.rb 104 <==
 class A
   protected
   def method1
@@ -1549,14 +1477,14 @@ class A
   end
 end
 
-==> 182.rb 48 <==
+==> 177.rb 48 <==
 class A
   class << self
     protected
   end
 end
 
-==> 183.rb 72 <==
+==> 178.rb 72 <==
 class A
   class << self
     def method1
@@ -1565,7 +1493,7 @@ class A
   end
 end
 
-==> 184.rb 68 <==
+==> 179.rb 68 <==
 class A
   def method1
   end
@@ -1574,7 +1502,7 @@ class A
   end
 end
 
-==> 185.rb 122 <==
+==> 180.rb 122 <==
 class A
   protected
   def method1
@@ -1588,7 +1516,7 @@ class A
   end
 end
 
-==> 186.rb 54 <==
+==> 181.rb 54 <==
 class A
   protected
   class B
@@ -1596,7 +1524,7 @@ class A
   end
 end
 
-==> 187.rb 64 <==
+==> 182.rb 64 <==
 class A
   protected
   class B
@@ -1605,14 +1533,14 @@ class A
   end
 end
 
-==> 188.rb 42 <==
+==> 183.rb 42 <==
 class A
   class B
     protected
   end
 end
 
-==> 189.rb 84 <==
+==> 184.rb 84 <==
 class A
   protected
   def method1
@@ -1623,7 +1551,7 @@ class A
   end
 end
 
-==> 190.rb 62 <==
+==> 185.rb 62 <==
 class A
   def method1
   end
@@ -1632,7 +1560,7 @@ class A
   private
 end
 
-==> 191.rb 127 <==
+==> 186.rb 127 <==
 class A
   protected
   def blah
@@ -1647,7 +1575,7 @@ class A
   end
 end
 
-==> 192.rb 78 <==
+==> 187.rb 78 <==
 class A
   def foo
   end
@@ -1657,7 +1585,7 @@ class A
   end
 end
 
-==> 193.rb 59 <==
+==> 188.rb 59 <==
 class A
   private
   if x
@@ -1666,7 +1594,7 @@ class A
   end
 end
 
-==> 194.rb 63 <==
+==> 189.rb 63 <==
 class A
   private
   unless x
@@ -1675,7 +1603,7 @@ class A
   end
 end
 
-==> 195.rb 100 <==
+==> 190.rb 100 <==
 class A
   private
   [1, 2].each do |i|
@@ -1685,7 +1613,7 @@ class A
   end
 end
 
-==> 196.rb 99 <==
+==> 191.rb 99 <==
 class A
   private
   [1, 2].map do |i|
@@ -1695,32 +1623,32 @@ class A
   end
 end
 
-==> 197.rb 57 <==
+==> 192.rb 57 <==
 class A
   private
   define_method(:method1) do
   end
 end
 
-==> 198.rb 60 <==
+==> 193.rb 60 <==
 class A
   private
   define_method(:method1, lambda { })
 end
 
-==> 199.rb 58 <==
+==> 194.rb 58 <==
 class A
   private
   define_method(:method1, proc { })
 end
 
-==> 200.rb 56 <==
+==> 195.rb 56 <==
 class A
   private
   define_method(:method1, -> { })
 end
 
-==> 201.rb 85 <==
+==> 196.rb 85 <==
 class A
   class << self
     private
@@ -1729,7 +1657,7 @@ class A
   end
 end
 
-==> 202.rb 100 <==
+==> 197.rb 100 <==
 class A
   private
   def method1
@@ -1741,14 +1669,14 @@ class A
   end
 end
 
-==> 203.rb 46 <==
+==> 198.rb 46 <==
 class A
   class << self
     private
   end
 end
 
-==> 204.rb 70 <==
+==> 199.rb 70 <==
 class A
   class << self
     def method1
@@ -1757,7 +1685,7 @@ class A
   end
 end
 
-==> 205.rb 66 <==
+==> 200.rb 66 <==
 class A
   def method1
   end
@@ -1766,7 +1694,7 @@ class A
   end
 end
 
-==> 206.rb 118 <==
+==> 201.rb 118 <==
 class A
   private
   def method1
@@ -1780,7 +1708,7 @@ class A
   end
 end
 
-==> 207.rb 50 <==
+==> 202.rb 50 <==
 class A
   private
   class B
@@ -1788,7 +1716,7 @@ class A
   end
 end
 
-==> 208.rb 62 <==
+==> 203.rb 62 <==
 class A
   private
   class B
@@ -1797,32 +1725,10 @@ class A
   end
 end
 
-==> 209.rb 40 <==
+==> 204.rb 40 <==
 class A
   class B
     private
   end
-end
-
-==> 210.rb 94 <==
-class SomeClass
-  included do
-    private
-    def foo; end
-  end
-  private
-  def bar; end
-end
-
-==> 211.rb 116 <==
-class SomeClass
-  included do
-    private
-    private
-    def foo; end
-  end
-  private
-  private
-  def bar; end
 end
 

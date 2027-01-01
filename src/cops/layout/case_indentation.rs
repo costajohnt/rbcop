@@ -15,14 +15,28 @@ impl Cop for CaseIndentation {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        // (case keyword, end keyword, else keyword, branches as (keyword, then keyword))
+        let src = cx.src;
+        let line = |l: &Location| src.line_of(l.start_offset());
+        // `loc.begin` of a branch: its `then`, or a `;` right after its condition.
+        let begin_line = |then: Option<Location>, condition: usize, body: Option<ruby_prism::StatementsNode>| {
+            then.as_ref().map(line).or_else(|| {
+                let end = body.map_or(src.text.len(), |b| b.location().start_offset());
+                let rest = &src.text[condition..end];
+                let semicolon = rest.trim_start_matches(helpers::ruby_string::is_space);
+                semicolon.starts_with(';').then(|| src.line_of(condition + rest.len() - semicolon.len()))
+            })
+        };
+        // (case keyword, end keyword, else keyword, branches as (keyword, line of `loc.begin`))
         let (case_kw, end_kw, else_kw, branches, branch_type): (Location, Location, Option<Location>, Vec<_>, &str) =
             if let Some(c) = node.as_case_node() {
                 let b = c
                     .conditions()
                     .iter()
                     .filter_map(|w| w.as_when_node())
-                    .map(|w| (w.keyword_loc(), w.then_keyword_loc()))
+                    .map(|w| {
+                        let last = w.conditions().iter().last().map_or(0, |c| c.location().end_offset());
+                        (w.keyword_loc(), begin_line(w.then_keyword_loc(), last, w.statements()))
+                    })
                     .collect();
                 (c.case_keyword_loc(), c.end_keyword_loc(), c.else_clause().map(|e| e.else_keyword_loc()), b, "when")
             } else {
@@ -31,12 +45,13 @@ impl Cop for CaseIndentation {
                     .conditions()
                     .iter()
                     .filter_map(|w| w.as_in_node())
-                    .map(|w| (w.in_loc(), w.then_loc()))
+                    .map(|w| {
+                        let pattern = w.pattern().location().end_offset();
+                        (w.in_loc(), begin_line(w.then_loc(), pattern, w.statements()))
+                    })
                     .collect();
                 (c.case_keyword_loc(), c.end_keyword_loc(), c.else_clause().map(|e| e.else_keyword_loc()), b, "in")
             };
-        let src = cx.src;
-        let line = |l: &Location| src.line_of(l.start_offset());
         if line(&case_kw) == line(&end_kw) {
             return;
         }
@@ -44,7 +59,7 @@ impl Cop for CaseIndentation {
         if end_style {
             let last_conditional = match &else_kw {
                 Some(e) => Some(line(e)),
-                None => branches.last().and_then(|(_, then)| then.as_ref().map(line)),
+                None => branches.last().and_then(|(_, begin)| *begin),
             };
             if last_conditional == Some(line(&end_kw)) {
                 return;

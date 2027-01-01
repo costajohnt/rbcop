@@ -462,21 +462,64 @@ def foo
   baz
 end
 
-==> 055.rb 59 <==
+==> 055.rb 43 <==
+foo(
+  if bar
+    raise baz
+  end,
+  qux
+)
+
+==> 056.rb 40 <==
+[
+  if bar
+    raise baz
+  end,
+  qux
+]
+
+==> 057.rb 32 <==
+begin
+  return if foo
+  bar
+end
+
+==> 058.rb 59 <==
 def foo(item)
   return unless item.positive?; item * 2
 end
 
-==> 056.rb 61 <==
+==> 059.rb 60 <==
+begin
+  return if condition; foo do
+    bar
+  end
+  baz
+end
+
+==> 060.rb 42 <==
+def foo
+  return unless bar(
+  ); baz
+end
+
+==> 061.rb 61 <==
+def foo
+  return unless bar(
+  ); baz.each { |x|
+    x }
+end
+
+==> 062.rb 61 <==
 def foo(item)
   return unless item.positive?;
   item * 2
 end
 
-==> 057.rb 36 <==
+==> 063.rb 36 <==
 if cond then return end.then { 42 }
 
-==> 058.rb 62 <==
+==> 064.rb 62 <==
 def foo(item)
   return unless item.positive?;
 

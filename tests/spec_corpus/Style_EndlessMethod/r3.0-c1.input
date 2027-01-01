@@ -25,27 +25,31 @@ def my_method
   x
 end
 
-==> 004.rb 72 <==
+==> 004.rb 29 <==
+def (foo.bar).baz = x
+  .qux
+
+==> 005.rb 72 <==
 def my_method() = x.foo
                    .bar
                    .baz
 
-==> 005.rb 85 <==
+==> 006.rb 85 <==
 def self.my_method() = x.foo
                        .bar
                        .baz
 
-==> 006.rb 90 <==
+==> 007.rb 90 <==
 def self::my_method() = x.foo
                          .bar
                          .baz
 
-==> 007.rb 41 <==
+==> 008.rb 41 <==
 def my_method() = begin
   foo && bar
 end
 
-==> 008.rb 84 <==
+==> 009.rb 84 <==
 def my_method(a, b) = x.foo
                        .bar
                        .baz

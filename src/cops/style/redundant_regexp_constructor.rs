@@ -1,4 +1,5 @@
 use crate::helpers::parser_parent::is_top_const;
+use crate::helpers::removed_tokens::comment_or_heredoc;
 use crate::prelude::*;
 
 pub const NAME: &str = "Style/RedundantRegexpConstructor";
@@ -35,9 +36,12 @@ impl Cop for RedundantRegexpConstructor {
         }
         let (start, end) = send_range(&call);
         let replacement = node_text(arg);
-        let ambiguous = ambiguous_slash_regexp(cx.ancestors, start, arg);
+        let (arg_start, arg_end) = helpers::node_types::range(arg);
+        let keep = ambiguous_slash_regexp(cx.ancestors, start, arg)
+            || comment_or_heredoc(cx.src, (start, arg_start))
+            || comment_or_heredoc(cx.src, (arg_end, end));
         cx.add_fix(start, end, format!("Remove the redundant `Regexp.{method}`."), |c| {
-            if !ambiguous {
+            if !keep {
                 c.replace(start, end, replacement)
             }
         });

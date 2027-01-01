@@ -1,16 +1,28 @@
-==> offenses exit=1 610 <==
+==> offenses exit=1 1342 <==
 000.rb:1:10: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
 001.rb:1:10: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
 002.rb:1:12: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
 003.rb:1:10: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
-004.rb:1:10: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+004.rb:1:12: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+005.rb:1:10: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+006.rb:1:10: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+007.rb:1:11: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+008.rb:1:23: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+009.rb:1:10: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+010.rb:1:10: W: [Correctable] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
 
-==> autocorrect exit=0 600 <==
+==> autocorrect exit=0 1320 <==
 000.rb:1:10: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
 001.rb:1:10: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
 002.rb:1:12: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
 003.rb:1:10: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
-004.rb:1:10: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+004.rb:1:12: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+005.rb:1:10: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+006.rb:1:10: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+007.rb:1:11: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+008.rb:1:23: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+009.rb:1:10: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
+010.rb:1:10: W: [Corrected] Lint/HashNewWithKeywordArgumentsAsDefault: Use a hash literal instead of keyword arguments.
 
 ==> corrected/000.rb 24 <==
 Hash.new({key: :value})
@@ -21,9 +33,29 @@ Hash.new({capacity: 42, key: :value})
 ==> corrected/002.rb 26 <==
 ::Hash.new({key: :value})
 
-==> corrected/003.rb 27 <==
+==> corrected/003.rb 24 <==
+Hash.new({key: :value})
+
+==> corrected/004.rb 26 <==
+::Hash.new({key: :value})
+
+==> corrected/005.rb 27 <==
+Hash.new({foo: 1, bar: 2})
+
+==> corrected/006.rb 61 <==
+Hash.new({key: :value}) do |hash, key|
+  hash[key] = key
+end
+
+==> corrected/007.rb 39 <==
+(Hash.new({key: :value})).do_something
+
+==> corrected/008.rb 37 <==
+do_something Hash.new({key: :value})
+
+==> corrected/009.rb 27 <==
 Hash.new({:key => :value})
 
-==> corrected/004.rb 27 <==
+==> corrected/010.rb 27 <==
 Hash.new({key => 'value'})
 

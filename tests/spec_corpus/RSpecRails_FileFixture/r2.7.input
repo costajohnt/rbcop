@@ -15,14 +15,89 @@ Rails.root.join('spec', 'fixtures', 'something.pdf')
 ==> 001/001_spec.rb 50 <==
 Rails.root.join('spec/fixtures', 'something.pdf')
 
-==> 002/002_spec.rb 36 <==
-Rails.root.join('spec', 'fixtures')
+==> 002/002_spec.rb 47 <==
+Rails.root.join('spec/fixtures/something.pdf')
 
-==> 003/003_spec.rb 109 <==
+==> 003/003_spec.rb 168 <==
+Rails.root.join('spec/fixtures/files', 'something.pdf')
+Rails.root.join('spec', 'fixtures/files', 'something.pdf')
+Rails.root.join('spec/fixtures/files/something.pdf')
+
+==> 004/004_spec.rb 179 <==
+Rails.root.join('spec', 'fixtures', name)
+Rails.root.join('spec/fixtures', name)
+Rails.root.join('spec', 'fixtures', fixture_name(id))
+Rails.root.join('spec/fixtures', FILE_NAME)
+
+==> 005/005_spec.rb 192 <==
+Rails.root.join('spec/fixtures/' + name)
+Rails.root.join('spec/fixtures/' + 'something.pdf')
+Rails.root.join('spec/' + 'fixtures/' + name + '.pdf')
+Rails.root.join('spec', 'fixtures/' + name)
+
+==> 006/006_spec.rb 94 <==
+Rails.root.join('spec/support/' + name)
+Rails.root.join(dir + '/spec/fixtures/something.pdf')
+
+==> 007/007_spec.rb 209 <==
+Rails.root.join('spec', 'fixtures') / name
+Rails.root.join('spec', 'fixtures').join(name)
+Rails.root.join('spec/fixtures').join('files', 'something.pdf')
+Rails.root.join('spec') / 'fixtures' / 'something.pdf'
+
+==> 008/008_spec.rb 95 <==
+Rails.root.join('spec').join('fixtures')
+Rails.root.join('spec') / 'support' / 'something.pdf'
+
+==> 009/009_spec.rb 83 <==
+Rails.root / 'spec' / 'fixtures' / name
+Rails.root + 'spec/fixtures/something.pdf'
+
+==> 010/010_spec.rb 104 <==
+File.join(Rails.root, 'spec', 'fixtures', 'something.pdf')
+File.join(Rails.root, 'spec/fixtures', name)
+
+==> 011/011_spec.rb 93 <==
+"#{Rails.root}/spec/fixtures/something.pdf"
+File.read("#{Rails.root}/spec/fixtures/#{name}")
+
+==> 012/012_spec.rb 286 <==
+Rails.root / 'spec' / 'fixtures'
+Rails.root / 'spec' / 'support' / name
+File.join(Rails.root, 'spec', 'support', 'something.pdf')
+File.join(dir, 'spec', 'fixtures', 'something.pdf')
+"#{Rails.root}/spec/fixtures"
+"#{Rails.root}/spec/support/#{name}"
+"#{dir}/spec/fixtures/something.pdf"
+
+==> 013/013_spec.rb 197 <==
+Rails.root.join("spec/fixtures/#{name}")
+Rails.root.join('spec', "fixtures/#{name}")
+Rails.root.join("spec/fixtures/files/#{name}.pdf")
+Rails.root.join("spec/fixtures/#{dir}/#{name}", 'other.pdf')
+
+==> 014/014_spec.rb 142 <==
+Rails.root.join("spec/support/#{name}")
+Rails.root.join("spec/fixtures_backup/#{name}")
+Rails.root.join("#{dir}/spec/fixtures/something.pdf")
+
+==> 015/015_spec.rb 103 <==
+Rails.root.join('spec', 'fixtures')
+Rails.root.join('spec/fixtures')
+Rails.root.join('spec/fixtures/')
+
+==> 016/016_spec.rb 155 <==
 Rails.root.join('spec', 'support', 'something.pdf')
 Rails.root.join('spec/fixtures_backup', 'something.pdf')
+Rails.root.join('spec', dir, 'something.pdf')
 
-==> 004/004_spec.rb 83 <==
+==> 017/017_spec.rb 272 <==
+config.file_fixture_path = Rails.root.join('spec/fixtures/files')
+self.file_fixture_path = Rails.root.join('spec', 'fixtures', 'files')
+config.file_fixture_path = Rails.root.join('spec', 'fixtures') / 'files'
+config.file_fixture_path = "#{Rails.root}/spec/fixtures/files"
+
+==> 018/018_spec.rb 83 <==
 Other.root.join('spec', 'fixtures', 'something.pdf')
 file_fixture('something.pdf')
 

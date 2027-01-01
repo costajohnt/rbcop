@@ -8,6 +8,7 @@ static CAMEL1: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([^A-Z])([A-Z]+)"
 static CAMEL2: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([A-Z])([A-Z][^A-Z0-9]+)").unwrap());
 static SPACE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[ \t\n\x0b\x0c\r]").unwrap());
 static NON_WORD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[^A-Za-z0-9_]").unwrap());
+static PARTIAL_SPEC_FILE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"/(_[^/]*_spec\.rb)\z").unwrap());
 
 /// DefaultInflector (ActiveSupport's `underscore` for `active_support`).
 fn snake(name: &str, active_support: bool) -> String {
@@ -90,7 +91,7 @@ fn check(cx: &mut Cx, l: &helpers::rspec::Language, node: &Node, group: &Node) {
     // ActiveSupportInflector.prepare_availability raises when InflectorPath does not exist.
     // ponytail: an existing inflections file is not evaluated; ActiveSupport's default
     // inflections apply (docs/known-gaps.md).
-    if active_support && !cx.cfg.str("InflectorPath").is_some_and(|p| std::path::Path::new(p).exists()) {
+    if active_support && !cx.cfg.str("InflectorPath").is_some_and(|p| cx.config.base_dir.join(p).exists()) {
         crate::runner::cop_error_at(cx.cop, cx.src, None);
         return;
     }
@@ -113,7 +114,9 @@ fn check(cx: &mut Cx, l: &helpers::rspec::Language, node: &Node, group: &Node) {
         format!(".*{}", NON_WORD.replace_all(&SPACE.replace_all(&v, "_"), ""))
     });
     let pattern = format!("{}(?![[:alnum:]]){}[^/]*_spec\\.rb", parts.join("/"), method.unwrap_or_default());
+    // file_path_for_matching: `dir/_partial_spec.rb` counts as `dir_partial_spec.rb`
     let path = cx.src.absolute_path();
+    let path = PARTIAL_SPEC_FILE.replace(&path, "$1");
     let Some(re) = crate::config::value::ruby_regex(&format!("(?:\\A|/){pattern}$")) else { return };
     if re.is_match(&path) {
         return;

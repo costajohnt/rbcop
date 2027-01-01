@@ -70,6 +70,7 @@ struct V<'a, 'pr> {
     skip_blocks: bool,
     /// Plain blocks around the current node, innermost last (parser `each_ancestor(:block)`).
     blocks: Vec<Node<'pr>>,
+    /// Range and constant name: the usage's own, or (explicit style) the described class's.
     found: Vec<(usize, usize, Option<String>)>,
 }
 
@@ -149,7 +150,8 @@ impl<'pr> Visit<'pr> for V<'_, 'pr> {
         }
         if self.explicit && !is_csend(node) && method_name(node) == "described_class" {
             let (s, e) = send_range(node);
-            self.found.push((s, e, None));
+            let current = self.blocks.iter().rev().find_map(described_constant);
+            self.found.push((s, e, current.and_then(|c| helpers::const_name::const_name(&c))));
         }
         let pushed = helpers::rspec::plain_block_call(&node.as_node()).is_some();
         if pushed {
@@ -226,7 +228,9 @@ impl Cop for DescribedClass {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        let Some(described) = described_constant(node) else { return };
+        if described_constant(node).is_none() {
+            return;
+        }
         let call = node.as_call_node().unwrap();
         let Some(body) = helpers::rspec::block_body(&call) else { return };
         let l = helpers::rspec::lang(cx);
@@ -257,12 +261,12 @@ impl Cop for DescribedClass {
         };
         // find_usage(body): the body node itself first
         v.visit(&body);
-        let described_name = helpers::const_name::const_name(&described).unwrap_or_default();
         for (s, e, name) in v.found {
+            let name = name.unwrap_or_default();
             let (msg, replacement) = if explicit {
-                (format!("Use `{described_name}` instead of `described_class`."), described_name.clone())
+                (format!("Use `{name}` instead of `described_class`."), name)
             } else {
-                (format!("Use `described_class` instead of `{}`.", name.unwrap_or_default()), "described_class".to_string())
+                (format!("Use `described_class` instead of `{name}`."), "described_class".to_string())
             };
             cx.add_fix(s, e, msg, |c| c.replace(s, e, &replacement));
         }

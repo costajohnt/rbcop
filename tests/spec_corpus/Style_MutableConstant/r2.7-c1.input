@@ -215,59 +215,62 @@ CONST = [1, 2, 3].count(2) { |n| n > 2 }
 CONST = 'foo'.length
 CONST = 'foo'.size
 
-==> 071.rb 20 <==
+==> 071.rb 35 <==
+CONST = [1, 2, 3].count { _1 > 2 }
+
+==> 072.rb 20 <==
 CONST = FOO + 'bar'
 
-==> 072.rb 30 <==
+==> 073.rb 30 <==
 CONST = 'foo' + 'bar' + 'baz'
 
-==> 073.rb 15 <==
+==> 074.rb 15 <==
 XXX = YYY, ZZZ
 
-==> 074.rb 18 <==
+==> 075.rb 18 <==
 XXX = %w(YYY ZZZ)
 
-==> 075.rb 31 <==
+==> 076.rb 31 <==
 FOO = <<-HERE
   SOMETHING
 HERE
 
-==> 076.rb 18 <==
+==> 077.rb 18 <==
 FOO = BAR = 'baz'
 
-==> 077.rb 15 <==
+==> 078.rb 15 <==
 FOO = bar = []
 
-==> 078.rb 17 <==
+==> 079.rb 17 <==
 FOO = (bar = [])
 
-==> 079.rb 15 <==
+==> 080.rb 15 <==
 CONST = "#{a}"
 
-==> 080.rb 17 <==
+==> 081.rb 17 <==
 CONST ||= "#{a}"
 
-==> 081.rb 44 <==
+==> 082.rb 44 <==
 # frozen_string_literal: true
 CONST = "#{a}"
-==> 082.rb 46 <==
+==> 083.rb 46 <==
 # frozen_string_literal: true
 CONST ||= "#{a}"
-==> 083.rb 63 <==
+==> 084.rb 63 <==
 # frozen_string_literal: true
 CONST = <<~HERE
   foo
   bar
 HERE
 
-==> 084.rb 65 <==
+==> 085.rb 65 <==
 # frozen_string_literal: true
 CONST ||= <<~HERE
   foo
   bar
 HERE
 
-==> 085.rb 85 <==
+==> 086.rb 85 <==
 # frozen_string_literal: true
 
 CONST = <<~HERE
@@ -275,16 +278,16 @@ CONST = <<~HERE
   bar
 HERE
 
-==> 086.rb 59 <==
+==> 087.rb 59 <==
 # frozen_string_literal: true
 
 CONST = 'foo'         'bar'
 
-==> 087.rb 46 <==
+==> 088.rb 46 <==
 # frozen_string_literal: false
 CONST = "#{a}"
 
-==> 088.rb 48 <==
+==> 089.rb 48 <==
 # frozen_string_literal: false
 CONST ||= "#{a}"
 

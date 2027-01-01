@@ -1,4 +1,4 @@
-# Available cops (867) + config for <project>: 
+# Available cops (908) + config for <project>: 
 # Department 'Bundler' (7):
 Bundler/DuplicatedGem:
   Description: Checks for duplicate gem entries in Gemfile.
@@ -291,6 +291,159 @@ Capybara/RSpec/VisibilityMatcher:
   VersionAdded: '1.39'
   VersionChanged: "<<next>>"
   Reference: https://www.rubydoc.info/gems/rubocop-capybara/RuboCop/Cop/Capybara/RSpec/VisibilityMatcher
+
+# Department 'Discourse' (22):
+# Supports --autocorrect
+Discourse/FabricatorShorthand:
+  Enabled: true
+
+Discourse/NoAddReferenceOrAliasesActiveRecordMigration:
+  Enabled: true
+  Include:
+  - "**/db/migrate/*"
+  - "**/db/post_migrate/*"
+
+Discourse/NoChdir:
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+
+Discourse/NoDirectMultisiteManipulation:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoDynamicGsubReplacement:
+  Description: Use block form for `gsub`, `gsub!`, `sub`, and `sub!` with dynamic replacements
+    to prevent regex backreference injection.
+  Enabled: true
+
+Discourse/NoIterationOverRSpecDefinitions:
+  Description: Do not generate RSpec examples or groups with iterators.
+  Enabled: false
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoJsonParseResponse:
+  Enabled: false
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoMixingMultisiteAndStandardSpecs:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoMockingJobs:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoNetHttpSettingsInStartBlock:
+  Description: Do not assign connection settings inside the block given to `Net::HTTP.start`.
+  Enabled: true
+
+Discourse/NoNokogiriHtmlFragment:
+  Enabled: true
+
+Discourse/NoResetColumnInformationInMigrations:
+  Enabled: false
+  Include:
+  - "**/db/migrate/*"
+  - "**/db/post_migrate/*"
+
+# Supports --autocorrect
+Discourse/NoSystemSpecMetadata:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/NoTimeNewWithoutArgs:
+  Enabled: true
+
+Discourse/NoTlsVerificationBypass:
+  Description: Do not disable TLS certificate or hostname verification.
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+
+Discourse/NoURIEscapeEncode:
+  Enabled: true
+
+Discourse/NoUnsandboxedPdfReader:
+  Description: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+  Enabled: true
+
+Discourse/OnlyTopLevelMultisiteSpecs:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/RequestSpecStructure:
+  Description: Test one controller per request spec file, at the matching path, with
+    one group per action.
+  Enabled: false
+  Include:
+  - "**/spec/requests/**/*_spec.rb"
+
+Discourse/TimeEqMatcher:
+  Enabled: true
+  Include:
+  - "**/spec/**/*"
+
+Discourse/UseSafeHttpClient:
+  Description: Use `FinalDestination::HTTP` for outbound HTTP requests.
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+  - "<project>/script/**/*"
+  - "<project>/bin/**/*"
+
+Discourse/UseSafeZipReader:
+  Description: Use `Compression::SafeZipReader.open` for reading ZIP archives.
+  Enabled: true
+
+# Department 'Discourse/Plugins' (6):
+Discourse/Plugins/CallRequiresPlugin:
+  Enabled: true
+  Include:
+  - app/controllers/**/*
+
+Discourse/Plugins/NamespaceConstants:
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+  - "<project>/**/tasks/**/*.rake"
+  - "<project>/**/db/fixtures/**/*"
+
+Discourse/Plugins/NamespaceMethods:
+  Enabled: true
+  Exclude:
+  - "<project>/**/spec/**/*"
+  - "<project>/**/tasks/**/*.rake"
+  - "<project>/**/db/fixtures/**/*"
+
+Discourse/Plugins/NoMonkeyPatching:
+  Enabled: true
+
+Discourse/Plugins/UsePluginInstanceOn:
+  Enabled: true
+
+Discourse/Plugins/UseRequireRelative:
+  Enabled: true
+
+# Department 'Discourse/Services' (3):
+# Supports --autocorrect
+Discourse/Services/EmptyLinesAroundBlocks:
+  Enabled: true
+
+# Supports --autocorrect
+Discourse/Services/GroupKeywords:
+  Enabled: true
+
+# Supports --autocorrect
+Discourse/Services/MutableAttributeDefault:
+  Enabled: true
 
 # Department 'Gemspec' (10):
 # Supports --autocorrect
@@ -626,6 +779,29 @@ GraphQL/UselessMethodOption:
   VersionAdded: 1.8.0
   Description: 'Checks for resolver_method:/method: made ineffective by resolver:, or
     method: shadowed by a same-named def'
+
+# Department 'I18n/GetText' (4):
+# Supports --autocorrect
+I18n/GetText/DecorateFunctionMessage:
+  Enabled: true
+
+# Supports --autocorrect
+I18n/GetText/DecorateString:
+  Enabled: true
+  AutoCorrect: false
+
+I18n/GetText/DecorateStringFormattingUsingInterpolation:
+  Enabled: true
+
+I18n/GetText/DecorateStringFormattingUsingPercent:
+  Enabled: true
+
+# Department 'I18n/RailsI18n' (2):
+I18n/RailsI18n/DecorateString:
+  Enabled: true
+
+I18n/RailsI18n/DecorateStringFormattingUsingInterpolation:
+  Enabled: true
 
 # Department 'Layout' (100):
 # Supports --autocorrect
@@ -1662,7 +1838,7 @@ Layout/TrailingWhitespace:
   VersionChanged: '1.0'
   AllowInHeredoc: false
 
-# Department 'Lint' (160):
+# Department 'Lint' (161):
 Lint/AmbiguousAssignment:
   Description: Checks for mistyped shorthand assignments.
   Enabled: pending
@@ -2278,6 +2454,12 @@ Lint/NoReturnInBeginEndBlocks:
   Description: Do not `return` inside `begin..end` blocks in assignment contexts.
   Enabled: pending
   VersionAdded: '1.2'
+
+Lint/NoReturnInMemoization:
+  Enabled: true
+  VersionAdded: 3.0.0
+  Description: Checks for the use of a `return` with a value in `begin..end` blocks
+    in the context of instance variable assignment such as memoization.
 
 # Supports --autocorrect
 Lint/NonAtomicFileOperation:
@@ -3375,7 +3557,7 @@ Packaging/RequireRelativeHardcodingLib:
   VersionAdded: '0.2'
   VersionChanged: '0.5'
 
-# Department 'RSpec' (115):
+# Department 'RSpec' (116):
 # Supports --autocorrect
 RSpec/AlignLeftLetBrace:
   Description: Checks that left braces for adjacent single line lets are aligned.
@@ -3473,7 +3655,7 @@ RSpec/ChangeByZero:
 # Supports --autocorrect
 RSpec/ClassCheck:
   Description: Enforces consistent use of `be_a` or `be_kind_of`.
-  StyleGuide: "#is-a-vs-kind-of"
+  StyleGuide: https://rubystyle.guide#is-a-vs-kind-of
   Enabled: true
   VersionAdded: '2.13'
   EnforcedStyle: be_a
@@ -3647,6 +3829,13 @@ RSpec/EmptyLineAfterHook:
   StyleGuide: https://rspec.rubystyle.guide/#empty-line-after-let
   Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/EmptyLineAfterHook
   AllowConsecutiveOneLiners: true
+
+# Supports --autocorrect
+RSpec/EmptyLineAfterSharedInclusion:
+  Description: Checks for empty line after shared example inclusion.
+  Enabled: pending
+  VersionAdded: '3.11'
+  Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/EmptyLineAfterSharedInclusion
 
 # Supports --autocorrect
 RSpec/EmptyLineAfterSubject:
@@ -3946,7 +4135,9 @@ RSpec/MatchWithSimpleRegex:
   Description: Enforces the use of `include` matcher instead of `match` when the matcher
     is a simple string literal without regex-specific features.
   Enabled: pending
+  Safe: false
   VersionAdded: '3.10'
+  VersionChanged: '3.12'
   Reference: https://www.rubydoc.info/gems/rubocop-rspec/RuboCop/Cop/RSpec/MatchWithSimpleRegex
 
 RSpec/MessageChain:
@@ -5001,7 +5192,12 @@ Sorbet/VoidCheckedTests:
   Enabled: true
   VersionAdded: 0.7.7
 
-# Department 'Style' (299):
+# Department 'Standard' (1):
+# Supports --autocorrect
+Standard/BlockSingleLineBraces:
+  Enabled: true
+
+# Department 'Style' (300):
 # Supports --autocorrect
 Style/AccessModifierDeclarations:
   Description: Checks style of how access modifiers are used.
@@ -6895,6 +7091,13 @@ Style/Proc:
   Enabled: true
   VersionAdded: '0.9'
   VersionChanged: '0.18'
+
+Style/ProcCaseWhen:
+  Enabled: true
+  VersionAdded: 3.0.2
+  Description: 'Checks for `case`/`when` where every `when` is a proc or value literal:
+    each inline proc literal allocates a new `Proc` every time the `case` runs and adds
+    `Proc#call` overhead, for what is just a harder-to-read `if`/`elsif` tree.'
 
 # Supports --autocorrect
 Style/QuotedSymbols:

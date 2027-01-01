@@ -57,7 +57,8 @@ impl Cop for RedundantPredicateMatcher {
         let (s, e) = send_range(&call);
         let sel = call.message_loc().unwrap();
         let (ss, se) = (sel.start_offset(), sel.end_offset());
-        let fix = name != "be_all";
+        // `match` can pass on equality without calling `match?`: reported, not corrected
+        let fix = !matches!(name, "be_all" | "be_match");
         cx.add_fix(s, e, msg, |c| {
             if fix {
                 c.replace(ss, se, good);

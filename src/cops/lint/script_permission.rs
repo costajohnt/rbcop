@@ -1,14 +1,9 @@
 use crate::prelude::*;
+use std::sync::atomic::Ordering::Relaxed;
 
 pub const NAME: &str = "Lint/ScriptPermission";
 pub static COP: ScriptPermission = ScriptPermission;
 pub struct ScriptPermission;
-
-/// `@options.key?(:stdin)`: the cop is skipped for `-s/--stdin` (and `--lsp`, whose runs are stdin runs).
-/// ponytail: read from argv because Cx does not carry CLI options; misses a combined `-sX` flag.
-fn stdin_mode() -> bool {
-    std::env::args().any(|a| a == "-s" || a == "--stdin" || a.starts_with("--stdin="))
-}
 
 impl Cop for ScriptPermission {
     fn correctable(&self) -> bool {
@@ -16,9 +11,9 @@ impl Cop for ScriptPermission {
     }
 
     fn on_file(&self, cx: &mut Cx) {
-        let stdin = || !cx.config.embedded() && stdin_mode();
         // `return if Platform.windows?`: no execute bit to check there.
-        if cfg!(windows) || !cx.src.text.starts_with("#!") || stdin() || crate::helpers::lsp::serving() {
+        // `@options.key?(:stdin)`: nor for a source that was not read from the file.
+        if cfg!(windows) || !cx.src.text.starts_with("#!") || crate::helpers::lsp::STDIN_RUNS.load(Relaxed) {
             return;
         }
         #[cfg(unix)]
@@ -46,9 +41,8 @@ fn check(cx: &mut Cx) {
         // The block chmods +x but makes no source edit, so the offense is never [Correctable].
         cx.add_fix(s, e, format!("Script file {base} doesn't have execute permission."), |_| {
             if autocorrect {
-                let mode = meta.permissions().mode();
                 // FileUtils.chmod('+x'): no "who" means all three execute bits.
-                let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(mode | 0o111));
+                crate::autocorrect::set_mode(&p, meta.permissions().mode() | 0o111);
             }
         });
     }

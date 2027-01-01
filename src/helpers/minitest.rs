@@ -502,6 +502,34 @@ pub fn multiple_assertions_count(node: &Node) -> usize {
         fn visit_lambda_node(&mut self, n: &ruby_prism::LambdaNode<'pr>) {
             self.0 += count(n.body().as_ref());
         }
+        // An assignment counts its value only, not the target's receiver and arguments.
+        fn visit_index_operator_write_node(&mut self, n: &ruby_prism::IndexOperatorWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_index_or_write_node(&mut self, n: &ruby_prism::IndexOrWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_index_and_write_node(&mut self, n: &ruby_prism::IndexAndWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_call_operator_write_node(&mut self, n: &ruby_prism::CallOperatorWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_call_or_write_node(&mut self, n: &ruby_prism::CallOrWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_call_and_write_node(&mut self, n: &ruby_prism::CallAndWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_constant_path_operator_write_node(&mut self, n: &ruby_prism::ConstantPathOperatorWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_constant_path_or_write_node(&mut self, n: &ruby_prism::ConstantPathOrWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
+        fn visit_constant_path_and_write_node(&mut self, n: &ruby_prism::ConstantPathAndWriteNode<'pr>) {
+            self.0 += count(Some(&n.value()));
+        }
         fn visit_multi_write_node(&mut self, n: &ruby_prism::MultiWriteNode<'pr>) {
             let rhs = n.value();
             let inner = match &rhs {
@@ -540,6 +568,14 @@ pub fn test_case(node: &Node, ancestors: &[Node]) -> bool {
         _ => false,
     };
     ok && nearest_class(ancestors).is_some_and(|c| test_class(&c))
+}
+
+/// MinitestCopRule#single_positional_argument?: neither a splat, a block pass nor bare keywords.
+fn single_positional_argument(args: &[Node]) -> bool {
+    matches!(args, [a] if !matches!(
+        a,
+        Node::SplatNode { .. } | Node::BlockArgumentNode { .. } | Node::KeywordHashNode { .. }
+    ))
 }
 
 /// MinitestCopRule#define_rule's on_send (`targets` empty: AssertEmpty/RefuteEmpty's own on_send,
@@ -581,7 +617,7 @@ pub fn cop_rule(cx: &mut Cx, node: &Node, assertion: &str, targets: &[&str], pre
         if name != "empty?" || !inner_args.is_empty() {
             return;
         }
-    } else if inner_args.is_empty() || !targets.contains(&name) {
+    } else if !targets.contains(&name) || !single_positional_argument(&inner_args) {
         return;
     }
     let mut new_args: Vec<&str> = vec![receiver_source(&inner)];

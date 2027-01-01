@@ -1,0 +1,211 @@
+==> offenses exit=1 3764 <==
+000/000.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `select.first`.
+001/001.rb:1:8: C: [Correctable] Performance/Detect: Use `detect` instead of `select.first`.
+003/003.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `select.last`.
+005/005.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `select.first`.
+006/006.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `select.last`.
+007/007.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `select.first`.
+008/008.rb:1:8: C: [Correctable] Performance/Detect: Use `detect` instead of `select.first`.
+009/009.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `select.last`.
+010/010.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `select[0]`.
+011/011.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `select[-1]`.
+012/012.rb:1:6: C: [Correctable] Performance/Detect: Use `detect` instead of `select.first`.
+013/013.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `select[0]`.
+014/014.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `select[-1]`.
+019/019.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `find_all.first`.
+020/020.rb:1:8: C: [Correctable] Performance/Detect: Use `detect` instead of `find_all.first`.
+022/022.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `find_all.last`.
+024/024.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `find_all.first`.
+025/025.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `find_all.last`.
+026/026.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `find_all.first`.
+027/027.rb:1:8: C: [Correctable] Performance/Detect: Use `detect` instead of `find_all.first`.
+028/028.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `find_all.last`.
+029/029.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `find_all[0]`.
+030/030.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `find_all[-1]`.
+031/031.rb:1:6: C: [Correctable] Performance/Detect: Use `detect` instead of `find_all.first`.
+032/032.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `find_all[0]`.
+033/033.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `find_all[-1]`.
+038/038.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `filter.first`.
+039/039.rb:1:8: C: [Correctable] Performance/Detect: Use `detect` instead of `filter.first`.
+041/041.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `filter.last`.
+043/043.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `filter.first`.
+044/044.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `filter.last`.
+045/045.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `filter.first`.
+046/046.rb:1:8: C: [Correctable] Performance/Detect: Use `detect` instead of `filter.first`.
+047/047.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `filter.last`.
+048/048.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `filter[0]`.
+049/049.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `filter[-1]`.
+050/050.rb:1:6: C: [Correctable] Performance/Detect: Use `detect` instead of `filter.first`.
+051/051.rb:1:11: C: [Correctable] Performance/Detect: Use `detect` instead of `filter[0]`.
+052/052.rb:1:11: C: [Correctable] Performance/Detect: Use `reverse.detect` instead of `filter[-1]`.
+
+==> autocorrect exit=0 3686 <==
+000/000.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `select.first`.
+001/001.rb:1:8: C: [Corrected] Performance/Detect: Use `detect` instead of `select.first`.
+003/003.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `select.last`.
+005/005.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `select.first`.
+006/006.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `select.last`.
+007/007.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `select.first`.
+008/008.rb:1:8: C: [Corrected] Performance/Detect: Use `detect` instead of `select.first`.
+009/009.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `select.last`.
+010/010.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `select[0]`.
+011/011.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `select[-1]`.
+012/012.rb:1:6: C: [Corrected] Performance/Detect: Use `detect` instead of `select.first`.
+013/013.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `select[0]`.
+014/014.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `select[-1]`.
+019/019.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `find_all.first`.
+020/020.rb:1:8: C: [Corrected] Performance/Detect: Use `detect` instead of `find_all.first`.
+022/022.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `find_all.last`.
+024/024.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `find_all.first`.
+025/025.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `find_all.last`.
+026/026.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `find_all.first`.
+027/027.rb:1:8: C: [Corrected] Performance/Detect: Use `detect` instead of `find_all.first`.
+028/028.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `find_all.last`.
+029/029.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `find_all[0]`.
+030/030.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `find_all[-1]`.
+031/031.rb:1:6: C: [Corrected] Performance/Detect: Use `detect` instead of `find_all.first`.
+032/032.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `find_all[0]`.
+033/033.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `find_all[-1]`.
+038/038.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `filter.first`.
+039/039.rb:1:8: C: [Corrected] Performance/Detect: Use `detect` instead of `filter.first`.
+041/041.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `filter.last`.
+043/043.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `filter.first`.
+044/044.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `filter.last`.
+045/045.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `filter.first`.
+046/046.rb:1:8: C: [Corrected] Performance/Detect: Use `detect` instead of `filter.first`.
+047/047.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `filter.last`.
+048/048.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `filter[0]`.
+049/049.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `filter[-1]`.
+050/050.rb:1:6: C: [Corrected] Performance/Detect: Use `detect` instead of `filter.first`.
+051/051.rb:1:11: C: [Corrected] Performance/Detect: Use `detect` instead of `filter[0]`.
+052/052.rb:1:11: C: [Corrected] Performance/Detect: Use `reverse.detect` instead of `filter[-1]`.
+
+==> corrected/000/000.rb 36 <==
+[1, 2, 3].detect { |i| i % 2 == 0 }
+
+==> corrected/001/001.rb 33 <==
+array&.detect { |i| i % 2 == 0 }
+
+==> corrected/003/003.rb 44 <==
+[1, 2, 3].reverse.detect { |i| i % 2 == 0 }
+
+==> corrected/005/005.rb 41 <==
+[1, 2, 3].detect do |i|
+  i % 2 == 0
+end
+
+==> corrected/006/006.rb 49 <==
+[1, 2, 3].reverse.detect do |i|
+  i % 2 == 0
+end
+
+==> corrected/007/007.rb 26 <==
+[1, 2, 3].detect(&:even?)
+
+==> corrected/008/008.rb 23 <==
+array&.detect(&:even?)
+
+==> corrected/009/009.rb 34 <==
+[1, 2, 3].reverse.detect(&:even?)
+
+==> corrected/010/010.rb 26 <==
+[1, 2, 3].detect(&:even?)
+
+==> corrected/011/011.rb 34 <==
+[1, 2, 3].reverse.detect(&:even?)
+
+==> corrected/012/012.rb 21 <==
+lazy.detect(&:even?)
+
+==> corrected/013/013.rb 36 <==
+[1, 2, 3].detect { |i| i % 2 == 0 }
+
+==> corrected/014/014.rb 44 <==
+[1, 2, 3].reverse.detect { |i| i % 2 == 0 }
+
+==> corrected/019/019.rb 36 <==
+[1, 2, 3].detect { |i| i % 2 == 0 }
+
+==> corrected/020/020.rb 33 <==
+array&.detect { |i| i % 2 == 0 }
+
+==> corrected/022/022.rb 44 <==
+[1, 2, 3].reverse.detect { |i| i % 2 == 0 }
+
+==> corrected/024/024.rb 41 <==
+[1, 2, 3].detect do |i|
+  i % 2 == 0
+end
+
+==> corrected/025/025.rb 49 <==
+[1, 2, 3].reverse.detect do |i|
+  i % 2 == 0
+end
+
+==> corrected/026/026.rb 26 <==
+[1, 2, 3].detect(&:even?)
+
+==> corrected/027/027.rb 23 <==
+array&.detect(&:even?)
+
+==> corrected/028/028.rb 34 <==
+[1, 2, 3].reverse.detect(&:even?)
+
+==> corrected/029/029.rb 26 <==
+[1, 2, 3].detect(&:even?)
+
+==> corrected/030/030.rb 34 <==
+[1, 2, 3].reverse.detect(&:even?)
+
+==> corrected/031/031.rb 21 <==
+lazy.detect(&:even?)
+
+==> corrected/032/032.rb 36 <==
+[1, 2, 3].detect { |i| i % 2 == 0 }
+
+==> corrected/033/033.rb 44 <==
+[1, 2, 3].reverse.detect { |i| i % 2 == 0 }
+
+==> corrected/038/038.rb 36 <==
+[1, 2, 3].detect { |i| i % 2 == 0 }
+
+==> corrected/039/039.rb 33 <==
+array&.detect { |i| i % 2 == 0 }
+
+==> corrected/041/041.rb 44 <==
+[1, 2, 3].reverse.detect { |i| i % 2 == 0 }
+
+==> corrected/043/043.rb 41 <==
+[1, 2, 3].detect do |i|
+  i % 2 == 0
+end
+
+==> corrected/044/044.rb 49 <==
+[1, 2, 3].reverse.detect do |i|
+  i % 2 == 0
+end
+
+==> corrected/045/045.rb 26 <==
+[1, 2, 3].detect(&:even?)
+
+==> corrected/046/046.rb 23 <==
+array&.detect(&:even?)
+
+==> corrected/047/047.rb 34 <==
+[1, 2, 3].reverse.detect(&:even?)
+
+==> corrected/048/048.rb 26 <==
+[1, 2, 3].detect(&:even?)
+
+==> corrected/049/049.rb 34 <==
+[1, 2, 3].reverse.detect(&:even?)
+
+==> corrected/050/050.rb 21 <==
+lazy.detect(&:even?)
+
+==> corrected/051/051.rb 36 <==
+[1, 2, 3].detect { |i| i % 2 == 0 }
+
+==> corrected/052/052.rb 44 <==
+[1, 2, 3].reverse.detect { |i| i % 2 == 0 }
+

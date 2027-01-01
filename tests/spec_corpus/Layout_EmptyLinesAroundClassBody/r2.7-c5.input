@@ -64,7 +64,31 @@ class SomeObject
   def do_something; end
 end
 
-==> 007.rb 67 <==
+==> 007.rb 70 <==
+class SomeObject
+
+  private if condition
+  def do_something; end
+
+end
+
+==> 008.rb 73 <==
+class SomeObject
+  private unless condition
+  def do_something; end
+
+end
+
+==> 009.rb 79 <==
+class SomeObject
+  if condition
+    private
+  end
+  def do_something; end
+
+end
+
+==> 010.rb 67 <==
 class SomeObject
   include Something
 
@@ -72,13 +96,13 @@ class SomeObject
 
 end
 
-==> 008.rb 65 <==
+==> 011.rb 65 <==
 class SomeObject
   include Something
   def do_something; end
 end
 
-==> 009.rb 67 <==
+==> 012.rb 67 <==
 class SomeObject
 
   include Something
@@ -86,7 +110,12 @@ class SomeObject
 
 end
 
-==> 010.rb 79 <==
+==> 013.rb 64 <==
+class SomeObject
+  do_something; def do_something_else; end
+end
+
+==> 014.rb 79 <==
 class SomeObject
 
   include Something
@@ -95,7 +124,55 @@ class SomeObject
 
 end
 
-==> 011.rb 95 <==
+==> 015.rb 64 <==
+class SomeObject; do_something
+  def do_something_else; end
+end
+
+==> 016.rb 66 <==
+class SomeObject; do_something
+
+  def do_something_else; end
+
+end
+
+==> 017.rb 78 <==
+class SomeObject; do_something
+
+  # Comment
+  def do_something_else; end
+
+end
+
+==> 018.rb 57 <==
+class SomeObject; do_something
+
+  do_something_else
+
+end
+
+==> 019.rb 78 <==
+class SomeObject; do_something; def do_something_else; end
+  do_something
+end
+
+==> 020.rb 80 <==
+class SomeObject; do_something; def do_something_else; end
+
+  do_something
+
+end
+
+==> 021.rb 35 <==
+class SomeObject; do_something
+end
+
+==> 022.rb 36 <==
+class SomeObject; do_something
+
+end
+
+==> 023.rb 95 <==
 class Parent
   class SomeObject
     include Something
@@ -106,7 +183,7 @@ class Parent
   end
 end
 
-==> 012.rb 93 <==
+==> 024.rb 93 <==
 class Parent
   class SomeObject
     include Something
@@ -115,7 +192,7 @@ class Parent
   end
 end
 
-==> 013.rb 98 <==
+==> 025.rb 98 <==
 class Parent
 
   class SomeObject
@@ -129,7 +206,7 @@ class Parent
 
 end
 
-==> 014.rb 104 <==
+==> 026.rb 104 <==
 class Parent
   class SomeObject
     URL = %q(http://example.com)
@@ -138,7 +215,7 @@ class Parent
   end
 end
 
-==> 015.rb 87 <==
+==> 027.rb 87 <==
 class Parent
 
   class Mom
@@ -153,7 +230,7 @@ class Parent
 
 end
 
-==> 016.rb 114 <==
+==> 028.rb 114 <==
 class Parent
   class SomeObject
     URL = %q(http://example.com)
@@ -161,7 +238,7 @@ class Parent
   end
 end
 
-==> 017.rb 99 <==
+==> 029.rb 99 <==
 class Parent
   URL = %q(http://example.com)
   class SomeObject
@@ -169,12 +246,12 @@ class Parent
   end
 end
 
-==> 018.rb 22 <==
+==> 030.rb 22 <==
 class SomeObject
 
 end
 
-==> 019.rb 21 <==
+==> 031.rb 21 <==
 class SomeObject
 end
 

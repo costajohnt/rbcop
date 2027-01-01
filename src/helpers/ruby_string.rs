@@ -72,6 +72,8 @@ pub fn inspect(bytes: &[u8]) -> String {
 
 /// String#inspect of an ASCII-8BIT (binary) string: bytes >= 0x80 and other non-printables as `\xNN`.
 pub fn inspect_binary(bytes: &[u8]) -> String {
+    let raw = std::str::from_utf8(bytes).map(crate::source::original_bytes);
+    let bytes = raw.as_deref().unwrap_or(bytes);
     let mut out = String::from("\"");
     for (i, &b) in bytes.iter().enumerate() {
         match b {
@@ -94,22 +96,29 @@ pub fn inspect_binary(bytes: &[u8]) -> String {
     out
 }
 
+/// Symbol#inspect of a symbol from a source that may be binary, where non-ASCII bytes are quoted
+/// and escaped.
+pub fn symbol_inspect_in(binary: bool, name: &[u8]) -> String {
+    if binary && !name.is_ascii() { format!(":{}", inspect_binary(name)) } else { symbol_inspect(name) }
+}
+
 /// Symbol#inspect (`:a`, `:"a-b"`, `:[]=`, `:@x`).
 pub fn symbol_inspect(name: &[u8]) -> String {
     let Ok(s) = std::str::from_utf8(name) else { return format!(":{}", inspect(name)) };
     let ident_start = |c: char| c.is_alphabetic() || c == '_' || !c.is_ascii();
     let ident_char = |c: char| c.is_alphanumeric() || c == '_' || !c.is_ascii();
     let ident = |t: &str| t.chars().next().is_some_and(ident_start) && t.chars().all(ident_char);
-    const OPS: [&str; 30] = [
+    // Not `!@` and `~@`: Ruby reads `:!@` as `:!`, so those two are quoted.
+    const OPS: [&str; 28] = [
         "[]", "[]=", "!", "!=", "!~", "=~", "==", "===", "<=>", "<", "<=", ">", ">=", "<<", ">>", "+", "-", "*", "/",
-        "%", "**", "~", "+@", "-@", "!@", "~@", "&", "|", "^", "`",
+        "%", "**", "~", "+@", "-@", "&", "|", "^", "`",
     ];
     let simple = OPS.contains(&s)
         || s.strip_prefix("@@").is_some_and(ident)
         || s.strip_prefix('@').is_some_and(ident)
         || s.strip_prefix('$').is_some_and(|g| {
             ident(g)
-                || (!g.is_empty() && g.bytes().all(|b| b.is_ascii_digit()))
+                || (!g.is_empty() && !g.starts_with('0') && g.bytes().all(|b| b.is_ascii_digit()))
                 || (g.len() == 1 && "~*$?!@/\\;,.=:<>\"&`'+0".contains(g))
                 || (g.len() == 2 && g.starts_with('-') && g[1..].chars().all(ident_char))
         })

@@ -12,10 +12,15 @@ pub struct NativePlugin {
     pub gem: &'static str,
     /// The version in docs/plugins.md (what `-V` lists).
     pub version: &'static str,
-    /// Its `default_lint_roller_plugin` class.
+    /// Its `default_lint_roller_plugin` class; empty for one a host program registered
+    /// (crate::plugin), whose class name nothing checks.
     pub plugin_class: &'static str,
     /// The departments its cops live in.
     pub departments: &'static [&'static str],
+    /// The cops it adds to a department of RuboCop or of another plugin (`Lint/Mine`), which does
+    /// not say whose they are. A built-in plugin lists here the cops its gem puts in such a
+    /// department.
+    pub added: &'static [&'static str],
     /// The gem's config/default.yml at the version in docs/plugins.md.
     pub default_yml: &'static str,
     /// The gem's config/obsoletion.yml (ConfigObsoletion.files), if it ships one.
@@ -28,6 +33,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "1.27.0",
         plugin_class: "RuboCop::Performance::Plugin",
         departments: &["Performance"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-performance.yml"),
         obsoletion: None,
     },
@@ -36,30 +42,34 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "2.38.0",
         plugin_class: "RuboCop::Rails::Plugin",
         departments: &["Rails"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-rails.yml"),
         obsoletion: Some(include_str!("../../config/plugins/rubocop-rails-obsoletion.yml")),
     },
     NativePlugin {
         gem: "rubocop-minitest",
-        version: "0.41.0",
+        version: "0.42.1",
         plugin_class: "RuboCop::Minitest::Plugin",
         departments: &["Minitest"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-minitest.yml"),
         obsoletion: None,
     },
     NativePlugin {
         gem: "rubocop-rspec",
-        version: "3.10.2",
+        version: "3.12.0",
         plugin_class: "RuboCop::RSpec::Plugin",
         departments: &["RSpec"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-rspec.yml"),
         obsoletion: Some(include_str!("../../config/plugins/rubocop-rspec-obsoletion.yml")),
     },
     NativePlugin {
         gem: "rubocop-rspec_rails",
-        version: "2.33.0",
+        version: "2.34.0",
         plugin_class: "RuboCop::RSpecRails::Plugin",
         departments: &["RSpecRails"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-rspec_rails.yml"),
         obsoletion: None,
     },
@@ -68,6 +78,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "2.28.0",
         plugin_class: "RuboCop::FactoryBot::Plugin",
         departments: &["FactoryBot"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-factory_bot.yml"),
         obsoletion: None,
     },
@@ -76,6 +87,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "3.1.0",
         plugin_class: "RuboCop::Capybara::Plugin",
         departments: &["Capybara", "Capybara/RSpec"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-capybara.yml"),
         obsoletion: None,
     },
@@ -84,6 +96,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.8.0",
         plugin_class: "RuboCop::ThreadSafety::Plugin",
         departments: &["ThreadSafety"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-thread_safety.yml"),
         obsoletion: Some(include_str!("../../config/plugins/rubocop-thread_safety-obsoletion.yml")),
     },
@@ -92,6 +105,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.17.2",
         plugin_class: "RuboCop::Sorbet::Plugin",
         departments: &["Sorbet"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-sorbet.yml"),
         obsoletion: Some(include_str!("../../config/plugins/rubocop-sorbet-obsoletion.yml")),
     },
@@ -100,6 +114,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.6.0",
         plugin_class: "RuboCop::Packaging::Plugin",
         departments: &["Packaging"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-packaging.yml"),
         obsoletion: None,
     },
@@ -108,6 +123,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.7.1",
         plugin_class: "RuboCop::Rake::Plugin",
         departments: &["Rake"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-rake.yml"),
         obsoletion: None,
     },
@@ -116,24 +132,99 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "1.9.0",
         plugin_class: "RuboCop::GraphQL::Plugin",
         departments: &["GraphQL"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-graphql.yml"),
+        obsoletion: None,
+    },
+    NativePlugin {
+        gem: "standard-custom",
+        version: "1.0.2",
+        plugin_class: "Standard::Custom::Plugin",
+        departments: &["Standard"],
+        added: &[],
+        // The gem's config/base.yml, which is the file its plugin names.
+        default_yml: include_str!("../../config/plugins/standard-custom.yml"),
+        obsoletion: None,
+    },
+    // No cops and no file of rules: each loads another plugin's cops and builds its config from
+    // config/plugins/<gem>*.yml and that plugin's default.yml (config::object_rules).
+    NativePlugin {
+        gem: "standard-performance",
+        version: "1.9.0",
+        plugin_class: "Standard::Performance::Plugin",
+        departments: &[],
+        added: &[],
+        default_yml: "",
+        obsoletion: None,
+    },
+    NativePlugin {
+        gem: "standard-rails",
+        version: "1.6.0",
+        plugin_class: "Standard::Rails::Plugin",
+        departments: &[],
+        added: &[],
+        default_yml: "",
+        obsoletion: None,
+    },
+    // No department of its own: its cops join RuboCop's Lint and Style (`added`), as
+    // `RuboCop::Cop::Lint.register_cop` does, and exist only once the plugin is loaded.
+    NativePlugin {
+        gem: "rubocop-shopify",
+        version: "3.1.0",
+        plugin_class: "RuboCop::Shopify::Plugin",
+        departments: &[],
+        added: &["Lint/NoReturnInMemoization", "Style/ProcCaseWhen"],
+        default_yml: include_str!("../../config/plugins/rubocop-shopify.yml"),
+        obsoletion: None,
+    },
+    NativePlugin {
+        gem: "rubocop-discourse",
+        version: "4.6.0",
+        plugin_class: "RuboCop::Discourse::Plugin",
+        departments: &["Discourse", "Discourse/Plugins", "Discourse/Services"],
+        added: &[],
+        default_yml: include_str!("../../config/plugins/rubocop-discourse.yml"),
+        obsoletion: None,
+    },
+    NativePlugin {
+        gem: "rubocop-i18n",
+        version: "3.3.0",
+        plugin_class: "RuboCop::I18n::Plugin",
+        departments: &["I18n/GetText", "I18n/RailsI18n"],
+        added: &[],
+        default_yml: include_str!("../../config/plugins/rubocop-i18n.yml"),
         obsoletion: None,
     },
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
-    NATIVE_PLUGINS.iter().find(|p| p.gem == gem)
+    crate::plugin::plugins().find(|p| p.gem == gem)
 }
 
-/// The native plugin a cop belongs to, if any.
+/// The native plugin a cop belongs to, if any: one that adds it to a department of others, else
+/// the one whose department it is in.
 pub fn plugin_of(cop: &str) -> Option<&'static NativePlugin> {
+    if let Some(p) = crate::plugin::plugins().find(|p| p.added.contains(&cop)) {
+        return Some(p);
+    }
     let dept = department_of(cop);
-    NATIVE_PLUGINS.iter().find(|p| p.departments.contains(&dept))
+    crate::plugin::plugins().find(|p| p.departments.contains(&dept))
+}
+
+/// Whose cop `cop` is, loaded or not: `RuboCop`, a built-in plugin's gem, or None (a registered
+/// plugin's, or no cop).
+pub(crate) fn built_in_owner(cop: &str) -> Option<&'static str> {
+    crate::autocorrect::registry_position(cop)?;
+    if let Some(p) = NATIVE_PLUGINS.iter().find(|p| p.added.contains(&cop)) {
+        return Some(p.gem);
+    }
+    let dept = department_of(cop);
+    Some(NATIVE_PLUGINS.iter().find(|p| p.departments.contains(&dept)).map_or("RuboCop", |p| p.gem))
 }
 
 /// Cop names in a default.yml, in file order.
-fn cop_names(yml: &'static str) -> Vec<&'static str> {
-    static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^([A-Z]\w*(?:/\w+)+):").unwrap());
+pub(crate) fn plugin_cop_names(yml: &'static str) -> Vec<&'static str> {
+    static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(?m)^["']?([A-Z]\w*(?:/\w+)+)["']?:"#).unwrap());
     without_departments(RE.captures_iter(yml).map(|c| c.get(1).unwrap().as_str()).collect())
 }
 
@@ -159,8 +250,15 @@ pub struct Registry {
     core: LazyLock<Vec<&'static str>>,
 }
 
+impl Registry {
+    /// RuboCop's own cops.
+    pub(crate) fn core(&self) -> &[&'static str] {
+        &self.core
+    }
+}
+
 pub static REGISTRY: Registry =
-    Registry { core: LazyLock::new(|| in_registry_order(cop_names(crate::config::DEFAULT_YML))) };
+    Registry { core: LazyLock::new(|| in_registry_order(plugin_cop_names(crate::config::DEFAULT_YML))) };
 
 /// What loading configs adds to the registry. RuboCop keeps it for the whole process, and so does
 /// the command line (`RUN`); the library keeps one per config (`scoped`), so that one project's
@@ -173,6 +271,8 @@ pub struct Loaded {
     foreign_autocorrect: RwLock<Vec<String>>,
     open: RwLock<Open>,
     unqualified_cop_names: OnceLock<HashSet<&'static str>>,
+    /// The cops whose plugin's default.yml has joined the default configuration.
+    configured: RwLock<Option<HashSet<&'static str>>>,
 }
 
 impl Loaded {
@@ -183,6 +283,7 @@ impl Loaded {
             foreign_autocorrect: RwLock::new(Vec::new()),
             open: RwLock::new(Open { custom: false, foreign: false, constants: Vec::new() }),
             unqualified_cop_names: OnceLock::new(),
+            configured: RwLock::new(None),
         }
     }
 }
@@ -267,8 +368,11 @@ fn add_plugin(loaded: &Loaded, plugin: &'static NativePlugin) {
     }
     reg.1.push(plugin.gem);
     let mut names = reg.0.unwrap_or_else(|| REGISTRY.core.as_slice()).to_vec();
-    // A plugin's default.yml also configures some of RuboCop's cops: those are registered already.
-    let mut new: Vec<&'static str> = cop_names(plugin.default_yml).into_iter().filter(|n| !names.contains(n)).collect();
+    // A plugin's default.yml also configures some of RuboCop's cops, which are registered already, or
+    // of another plugin's, which that one registers.
+    let own = |n: &str| plugin.departments.contains(&department_of(n)) || plugin.added.contains(&n);
+    let mut new = plugin_cop_names(plugin.default_yml);
+    new.retain(|n| own(n) && !names.contains(n));
     // A cop class the gem defines without a default.yml entry is registered all the same
     // (rubocop-sorbet's Sorbet/ValidGemVersionAnnotations); registry.tsv lists it.
     for n in crate::autocorrect::registry_cops() {
@@ -375,7 +479,7 @@ pub fn is_known(cop: &str) -> bool {
 /// unknowable, so a directive naming it is never judged redundant.
 pub fn is_unrunnable(cop: &str) -> bool {
     static IMPLEMENTED: LazyLock<HashSet<&'static str>> =
-        LazyLock::new(|| crate::cops::ALL.iter().map(|r| r.name).chain(["Lint/Syntax"]).collect());
+        LazyLock::new(|| crate::plugin::cops().iter().map(|r| r.name).chain(["Lint/Syntax"]).collect());
     is_known(cop) && (!IMPLEMENTED.contains(cop) || is_custom(cop))
 }
 
@@ -387,6 +491,12 @@ pub fn has_unrunnable(disabled: &[&str]) -> bool {
         (open.custom || !open.constants.is_empty(), open.foreign)
     });
     unknown || (foreign && REGISTRY.iter().any(|c| !disabled.contains(c) && is_unrunnable(c)))
+}
+
+/// Whether a registered cop of `dept` not in `disabled` is unrunnable (then a directive naming the
+/// department is never judged redundant). Matches names by prefix, as the directive check does.
+pub fn department_has_unrunnable(dept: &str, disabled: &[&str]) -> bool {
+    REGISTRY.iter().any(|c| c.starts_with(dept) && !disabled.contains(c) && is_unrunnable(c))
 }
 
 /// Documentation.builtin?: one of RuboCop's own cops.
@@ -402,6 +512,32 @@ pub fn plugin_loaded(gem: &str) -> bool {
 /// The loaded native plugins, in load order.
 pub fn loaded_plugins() -> Vec<&'static NativePlugin> {
     loaded(|l| l.plugins.read().unwrap().1.iter().filter_map(|g| native_plugin(g)).collect())
+}
+
+/// The error Ruby raises when it loads RSpecRails/AvoidSetupHook, which includes a rubocop-rspec
+/// mixin, and only rubocop-rspec_rails is loaded. Its other cops load without one.
+pub fn rspec_rails_load_error() -> Option<String> {
+    let has = |gem: &str| loaded_plugins().iter().any(|p| p.gem == gem);
+    (has("rubocop-rspec_rails") && !has("rubocop-rspec"))
+        .then(|| "uninitialized constant RuboCop::Cop::RSpec::InsideExampleGroup".to_string())
+}
+
+/// Records that a native plugin's default.yml joined the default configuration.
+pub fn add_plugin_default(plugin: &'static NativePlugin) {
+    add_default_yml(plugin.default_yml);
+}
+
+/// `add_plugin_default` for a config that is no plugin's default.yml: the one a plugin builds from
+/// `yml` (config::object_rules).
+pub fn add_default_yml(yml: &'static str) {
+    loaded(|l| l.configured.write().unwrap().get_or_insert_default().extend(plugin_cop_names(yml)));
+}
+
+/// Whether the default configuration got an entry for the cop from a native plugin's default.yml.
+/// None: a cop its gem defines without one (GraphQL/PrepareMethod), or a plugin whose entry names
+/// another plugin's class.
+pub fn in_plugin_default(cop: &str) -> bool {
+    loaded(|l| l.configured.read().unwrap().as_ref().is_some_and(|c| c.contains(cop)))
 }
 
 /// Whether a cop is registered: RuboCop's own always, a native plugin's once its gem is loaded.

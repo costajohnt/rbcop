@@ -1,4 +1,4 @@
-==> offenses exit=1 3563 <==
+==> offenses exit=1 3884 <==
 000.rb:1:1: C: [Correctable] Style/RedundantException: Redundant `RuntimeError` argument can be removed.
 001.rb:1:1: C: [Correctable] Style/RedundantException: Redundant `RuntimeError` argument can be removed.
 002.rb:1:1: C: [Correctable] Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
@@ -30,8 +30,11 @@
 036.rb:1:1: C: [Correctable] Style/RedundantException: Redundant `RuntimeError` argument can be removed.
 037.rb:1:1: C: [Correctable] Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
 038.rb:1:1: C: Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
+039.rb:1:26: C: Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
+040.rb:1:26: C: Style/RedundantException: Redundant `RuntimeError` argument can be removed.
+041.rb:1:1: C: Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
 
-==> autocorrect exit=1 3503 <==
+==> autocorrect exit=1 3824 <==
 000.rb:1:1: C: [Corrected] Style/RedundantException: Redundant `RuntimeError` argument can be removed.
 001.rb:1:1: C: [Corrected] Style/RedundantException: Redundant `RuntimeError` argument can be removed.
 002.rb:1:1: C: [Corrected] Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
@@ -63,6 +66,9 @@
 036.rb:1:1: C: [Corrected] Style/RedundantException: Redundant `RuntimeError` argument can be removed.
 037.rb:1:1: C: [Corrected] Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
 038.rb:1:1: C: Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
+039.rb:1:26: C: Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
+040.rb:1:26: C: Style/RedundantException: Redundant `RuntimeError` argument can be removed.
+041.rb:1:1: C: Style/RedundantException: Redundant `RuntimeError.new` call can be replaced with just the message.
 
 ==> corrected/000.rb 16 <==
 raise "message"

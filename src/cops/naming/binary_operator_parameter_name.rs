@@ -8,12 +8,12 @@ pub struct BinaryOperatorParameterName;
 const OP_LIKE_METHODS: &[&str] = &["eql?", "equal?"];
 const EXCLUDED: &[&str] = &["+@", "-@", "[]", "[]=", "<<", "===", "`", "=~"];
 
-fn op_method(name: &str) -> bool {
+fn op_method(binary: bool, name: &str) -> bool {
     if EXCLUDED.contains(&name) {
         return false;
     }
-    // !/\A[[:word:]]/
-    !name.chars().next().is_some_and(|c| c.is_alphanumeric() || c == '_') || OP_LIKE_METHODS.contains(&name)
+    // !/\A[[:word:]]/, ASCII only in a binary source
+    !name.chars().next().is_some_and(|c| (c.is_alphanumeric() || c == '_') && (!binary || c.is_ascii())) || OP_LIKE_METHODS.contains(&name)
 }
 
 impl Cop for BinaryOperatorParameterName {
@@ -31,7 +31,7 @@ impl Cop for BinaryOperatorParameterName {
             return;
         }
         let name = std::str::from_utf8(def.name().as_slice()).unwrap_or("");
-        if !op_method(name) {
+        if !op_method(cx.src.binary, name) {
             return;
         }
         let Some(params) = def.parameters() else { return };

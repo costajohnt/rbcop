@@ -1,0 +1,7 @@
+<project>/calls.rb:5:9: C: Rails/NoTouch: Do not use `touch`.
+<project>/calls.rb:5:9: C: Rails/SkipsModelValidations: Avoid using `touch` because it skips validations.
+<project>/calls.rb:6:6: C: [Correctable] Rails/Date: Do not use `Date.today` without zone. Use `Time.zone.today` instead.
+<project>/directives.rb:13:8: C: Rails/SkipsModelValidations: Avoid using `touch` because it skips validations.
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

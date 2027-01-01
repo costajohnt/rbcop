@@ -18,3 +18,89 @@ qux 1, def foo(x)
   bar :baz, x
 end
 
+==> 002.rb 24 <==
+[def foo
+  bar baz
+end]
+
+==> 003.rb 31 <==
+{ key: def foo
+  bar baz
+end }
+
+==> 004.rb 40 <==
+condition ? def foo
+  bar baz
+end : nil
+
+==> 005.rb 35 <==
+condition && def foo
+  bar baz
+end
+
+==> 006.rb 36 <==
+condition and def foo
+  bar baz
+end
+
+==> 007.rb 23 <==
+!def foo
+  bar baz
+end
+
+==> 008.rb 35 <==
+if def foo
+  bar baz
+end
+  qux
+end
+
+==> 009.rb 29 <==
+a, b = def foo
+  bar baz
+end
+
+==> 010.rb 24 <==
+(def foo
+  bar baz
+end)
+
+==> 011.rb 48 <==
+do_something do
+  def foo
+    bar baz
+  end
+end
+
+==> 012.rb 27 <==
+[def foo
+  return bar
+end]
+
+==> 013.rb 48 <==
+condition ? def foo
+  return bar, baz
+end : nil
+
+==> 014.rb 23 <==
+[def foo
+  return
+end]
+
+==> 015.rb 30 <==
+def foo
+  return bar, baz
+end
+
+==> 016.rb 40 <==
+def foo
+  def bar
+    baz qux
+  end
+end
+
+==> 017.rb 32 <==
+def foo
+  def bar = baz qux
+end
+

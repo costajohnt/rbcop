@@ -1,0 +1,12 @@
+==> offenses exit=1 340 <==
+000/000.rb:1:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+001/001.rb:1:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+009/009.rb:1:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+010/010.rb:1:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+
+==> autocorrect exit=1 340 <==
+000/000.rb:1:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+001/001.rb:1:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+009/009.rb:1:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+010/010.rb:1:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+

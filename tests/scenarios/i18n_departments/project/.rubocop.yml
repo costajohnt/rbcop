@@ -1,0 +1,11 @@
+plugins:
+  - rubocop-i18n
+AllCops:
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+I18n/RailsI18n:
+  Enabled: true
+  Exclude:
+    - 'lib/**/*'
+I18n/RailsI18n/DecorateStringFormattingUsingInterpolation:
+  Enabled: false

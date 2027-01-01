@@ -8,9 +8,9 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Rails/Present:
-  NotNilAndNotEmpty: true
+  NotNilAndNotEmpty: false
   NotBlank: true
-  UnlessBlank: false
+  UnlessBlank: true
 
-==> 000/000.rb 27 <==
-something unless foo.blank?
+==> 000/000.rb 22 <==
+foo.nil? || foo.empty?

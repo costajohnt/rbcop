@@ -167,15 +167,8 @@ impl Cop for EmptyStringInsideInterpolation {
             };
             // An `elsif` else branch is an if node, never an empty outcome.
             let else_empty = !matches!(els, Some(Else::Elsif(_))) && empty_outcome(else_branch);
-            let correct = |cx: &mut Cx, outcome: Option<(usize, usize)>, keyword: &str| -> bool {
-                let Some((os, oe)) = outcome else {
-                    // `nil.source_range` raises: RuboCop drops the rest of this interpolation.
-                    if !blocked {
-                        return false;
-                    }
-                    cx.add_fix(s, e, MSG_TERNARY, |_| {});
-                    return true;
-                };
+            let correct = |cx: &mut Cx, outcome: Option<(usize, usize)>, keyword: &str| {
+                let Some((os, oe)) = outcome.filter(|o| cx.src.line_of(o.0) == cx.src.line_of(o.1)) else { return };
                 let tail = format!(" {keyword} {cond_src}");
                 cx.add_fix(s, e, MSG_TERNARY, |c| {
                     if !blocked {
@@ -183,13 +176,12 @@ impl Cop for EmptyStringInsideInterpolation {
                         c.replace(oe, e, &tail);
                     }
                 });
-                true
             };
-            if empty_outcome(if_branch.as_ref()) && !correct(cx, else_range(&els), "unless") {
-                return;
+            if empty_outcome(if_branch.as_ref()) {
+                correct(cx, else_range(&els), "unless");
             }
-            if else_empty && !correct(cx, if_branch.as_ref().map(body_range), "if") {
-                return;
+            if else_empty {
+                correct(cx, if_branch.as_ref().map(body_range), "if");
             }
         }
     }

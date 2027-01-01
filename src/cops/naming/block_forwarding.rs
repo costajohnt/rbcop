@@ -53,7 +53,9 @@ where
 {
     fn visit_call_node(&mut self, node: &ruby_prism::CallNode<'pr>) {
         let n = node.as_node();
-        let paren = node.opening_loc().is_some_and(|l| l.as_slice() == b"(");
+        // index_call?: `foo[&block]` takes no parentheses.
+        let index = node.call_operator_loc().is_none() && matches!(method_name(node), "[]" | "[]=");
+        let paren = index || node.opening_loc().is_some_and(|l| l.as_slice() == b"(");
         self.note_parent(&n, node.block(), paren);
         self.nest(&n, |s| ruby_prism::visit_call_node(s, node));
     }

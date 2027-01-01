@@ -1,0 +1,10 @@
+a.rb:1:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:2:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:3:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:4:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:5:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:6:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:7:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:8:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:9:1: C: [Corrected] Style/Not: Use `!` instead of `not`.
+a.rb:10:1: C: [Corrected] Style/Not: Use `!` instead of `not`.

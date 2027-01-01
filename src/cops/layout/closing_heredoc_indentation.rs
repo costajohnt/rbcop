@@ -126,6 +126,14 @@ impl Cop for ClosingHeredocIndentation {
             strip(opening),
             if argument { " or beginning of method definition" } else { "" }
         );
+        // Deliberate difference (#851): for a terminator after a control character, RuboCop's
+        // correction puts the whole line in place of its tail, so the line keeps its indentation and
+        // doubles on every pass, without end. Indenting the line instead would alternate with
+        // Layout/HeredocIndentation, which counts the text before the character as heredoc body.
+        if start > line_start {
+            cx.add_withheld_fix(start, end, msg);
+            return;
+        }
         // indented_end: `closing_text.gsub(/^\s{closing_indent}/, ' ' * opening_indent)`
         let fixed = format!("{}{}", " ".repeat(oi), &closing[ci..]);
         cx.add_fix(start, end, msg, |c| c.replace(start, end, &fixed));

@@ -1,0 +1,27 @@
+a.rb:11:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:14:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:17:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:20:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:23:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:26:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:29:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:2:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:32:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:35:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:38:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:41:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:44:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:47:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:50:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:53:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:56:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:59:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:5:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:62:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:65:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:68:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:71:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:74:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:77:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:80:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+a.rb:8:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.

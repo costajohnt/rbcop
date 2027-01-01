@@ -28,11 +28,12 @@ impl Cop for VariableName {
         if naming::forbidden_name(cx.cfg, &name) {
             return cx.add(start, end, format!("`{name}` is forbidden, use another name instead."));
         }
+        let binary = cx.src.binary;
         let style = cx.cfg.str("EnforcedStyle").unwrap_or("snake_case");
-        if naming::naming_valid(style, &name) || helpers::allowed::matches_allowed_pattern(cx.cfg, &name) {
+        if naming::naming_valid(binary, style, &name) || helpers::allowed::matches_allowed_pattern(cx.cfg, &name) {
             return cx.correct_style_detected();
         }
-        naming::report_opposing_styles(cx, start, end, |s| naming::naming_valid(s, &name));
+        naming::report_opposing_styles(cx, start, end, |s| naming::naming_valid(binary, s, &name));
         cx.add(start, end, format!("Use {style} for variable names."));
     }
 }

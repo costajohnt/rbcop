@@ -1,0 +1,4 @@
+<root>/tests/formatters/binary/a.rb:2:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+<root>/tests/formatters/binary/a.rb:3:1: C: [Correctable] Style/SingleArgumentDig: Use `x['caf√© È']` instead of `x.dig('caf√© È')`.
+<root>/tests/formatters/binary/a.rb:4:15: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+<root>/tests/formatters/binary/b.rb:1:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.

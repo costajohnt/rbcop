@@ -1,0 +1,24 @@
+== a.rb ==
+C:  2:  6: [Corrected] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+C:  3:  1: [Correctable] Style/SingleArgumentDig: Use x['caf√© È'] instead of x.dig('caf√© È').
+C:  4: 15: [Corrected] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+== b.rb ==
+C:  1:  6: [Corrected] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+
+2 files inspected, 4 offenses detected, 3 offenses corrected, 1 more offense can be corrected with `rubocop -A`
+
+--- a/a.rb
++++ b/a.rb
+@@ -1,5 +1,5 @@
+ # encoding: ascii-8bit
+-puts "„ˇ a", 1
++puts '„ˇ a', 1
+ x.dig('caf√© È')
+-puts 'caf√©', "b"
++puts 'caf√©', 'b'
+ puts '„Å' if !x # rubocop:disable Style/NegatedIf -- cafÈ
+--- a/b.rb
++++ b/b.rb
+@@ -1 +1 @@
+-puts "√© Ôü©"
++puts '√© Ôü©'

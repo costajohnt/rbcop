@@ -1,0 +1,34 @@
+<project>/calls.rb:4:15: W: [Correctable] Lint/Void: Variable `x` used in void context.
+<project>/directives.rb:3:6: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint` department.
+<project>/directives.rb:4:6: W: Lint/CopDirectiveSyntax: Unknown cop name `Lint/NoPp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:4:6: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:5:6: W: Lint/CopDirectiveSyntax: Unknown cop name `NoPp`.
+<project>/directives.rb:5:6: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `NoPp` (unknown cop).
+<project>/directives.rb:5:24: C: Migration/DepartmentName: Department name is missing.
+<project>/directives.rb:6:6: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of all cops.
+<project>/directives.rb:7:6: W: Lint/CopDirectiveSyntax: Unknown cop name `Style/NoPp` (did you mean `Style/Not`?).
+<project>/directives.rb:7:6: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/NoPp` (did you mean `Style/Not`?).
+<project>/directives.rb:8:8: W: Lint/CopDirectiveSyntax: Unknown cop name `Lint/NoPp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:8:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:9:8: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint` department.
+<project>/directives.rb:10:8: W: Lint/CopDirectiveSyntax: Unknown cop name `Style/NoTap` (did you mean `Style/Not`?).
+<project>/directives.rb:10:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/NoTap` (did you mean `Style/Not`?).
+<project>/directives.rb:11:8: W: Lint/CopDirectiveSyntax: Unknown cop name `Lint/NoPp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:11:8: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp` (did you mean `Lint/Loop`?), `Lint/Void`.
+<project>/directives.rb:12:14: W: Lint/CopDirectiveSyntax: Unknown cop name `Rails`.
+<project>/directives.rb:12:14: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Rails` (unknown cop).
+<project>/directives.rb:12:32: C: Migration/DepartmentName: Department name is missing.
+<project>/directives.rb:13:14: W: Lint/CopDirectiveSyntax: Unknown cop name `Rails/NoTouch`.
+<project>/directives.rb:13:14: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Rails/NoTouch` (unknown cop).
+<project>/directives.rb:14:9: W: Lint/CopDirectiveSyntax: Unknown cop name `Rails/NoTouch`.
+<project>/directives.rb:14:9: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Rails/NoTouch` (unknown cop).
+<project>/directives.rb:15:1: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint` department.
+<project>/directives.rb:19:1: W: Lint/CopDirectiveSyntax: Unknown cop name `Lint/NoPp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:19:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:21:1: W: Lint/CopDirectiveSyntax: Unknown cop name `Lint/NoPp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:25:1: W: Lint/CopDirectiveSyntax: Unknown cop name `Style/NoTap` (did you mean `Style/Not`?).
+<project>/directives.rb:26:16: W: [Correctable] Lint/Void: Variable `x` used in void context.
+<project>/directives.rb:27:1: W: Lint/CopDirectiveSyntax: Unknown cop name `Lint/NoPpp` (did you mean `Lint/Loop`?).
+<project>/directives.rb:27:1: W: Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPpp` (did you mean `Lint/Loop`?).
+--- stderr
+--- exit 1

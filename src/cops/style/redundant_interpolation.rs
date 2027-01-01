@@ -1,6 +1,6 @@
 use crate::prelude::*;
 use helpers::select_by::plain_send;
-use helpers::node_types::is_operator_method;
+use helpers::node_types::{is_operator_method, range};
 
 pub const NAME: &str = "Style/RedundantInterpolation";
 pub static COP: RedundantInterpolation = RedundantInterpolation;
@@ -18,6 +18,55 @@ fn is_variable(node: &Node) -> bool {
             | kind::NUMBERED_REFERENCE_READ_NODE
             | kind::BACK_REFERENCE_READ_NODE
     )
+}
+
+/// `void_value?`: `(return).to_s` is a syntax error, unlike `"#{return}"`.
+fn void_value(node: &Node, target_ruby: f64) -> bool {
+    let last = |s: Option<ruby_prism::StatementsNode>| {
+        s.and_then(|s| s.body().iter().last()).is_some_and(|n| void_value(&n, target_ruby))
+    };
+    let else_void = |e: Option<ruby_prism::ElseNode>| e.is_some_and(|e| last(e.statements()));
+    match node {
+        Node::ReturnNode { .. }
+        | Node::BreakNode { .. }
+        | Node::NextNode { .. }
+        | Node::RedoNode { .. }
+        | Node::RetryNode { .. } => true,
+        Node::MatchRequiredNode { .. } => target_ruby >= 3.0,
+        Node::ParenthesesNode { .. } => {
+            last(node.as_parentheses_node().unwrap().body().and_then(|b| b.as_statements_node()))
+        }
+        Node::IfNode { .. } => {
+            let n = node.as_if_node().unwrap();
+            last(n.statements())
+                && n.subsequent().is_some_and(|s| match s.as_else_node() {
+                    Some(e) => last(e.statements()),
+                    None => void_value(&s, target_ruby),
+                })
+        }
+        Node::UnlessNode { .. } => {
+            let n = node.as_unless_node().unwrap();
+            last(n.statements()) && else_void(n.else_clause())
+        }
+        Node::RescueModifierNode { .. } => {
+            let n = node.as_rescue_modifier_node().unwrap();
+            void_value(&n.expression(), target_ruby) && void_value(&n.rescue_expression(), target_ruby)
+        }
+        Node::BeginNode { .. } => {
+            let n = node.as_begin_node().unwrap();
+            let body = last(n.statements());
+            let protected = match n.rescue_clause() {
+                None => body,
+                Some(_) if n.else_clause().is_some() => body && else_void(n.else_clause()),
+                Some(first) => {
+                    let mut clauses = std::iter::successors(Some(first), |r| r.subsequent());
+                    body && clauses.all(|r| last(r.statements()))
+                }
+            };
+            protected || n.ensure_clause().is_some_and(|e| last(e.statements()))
+        }
+        _ => false,
+    }
 }
 
 impl Cop for RedundantInterpolation {
@@ -54,30 +103,30 @@ impl Cop for RedundantInterpolation {
         }
         let Some(e) = part.as_embedded_statements_node() else { return };
         let children: Vec<Node> = e.statements().map(|s| s.body().iter().collect()).unwrap_or_default();
-        if cx.config.target_ruby > 2.7 && children.iter().any(|c| c.as_match_required_node().is_some()) {
+        if children.last().is_some_and(|c| void_value(c, cx.config.target_ruby)) {
             return;
         }
+        // single_variable_interpolation?: the variable or call, and the range between the selector
+        // and the first argument of a call that needs parentheses.
+        let last_line = |n: usize| cx.src.line_of(n);
         let single = match children.as_slice() {
-            [child] if is_variable(child) => Some(node_text(child).to_string()),
+            [child] if last_line(range(child).1) != last_line(e.location().end_offset()) => None,
+            [child] if is_variable(child) => Some((range(child), None)),
             [child] => plain_send(child).filter(|c| !is_operator_method(method_name(c))).map(|call| {
-                let mut args: Vec<&str> = call_args(&call).iter().map(node_text).collect();
-                if let Some(b) = call.block() {
-                    args.push(node_text(&b));
-                }
                 let parenthesized = call.closing_loc().is_some_and(|l| l.as_slice() == b")");
-                match call.message_loc() {
-                    Some(sel) if !args.is_empty() && !parenthesized => {
-                        let src: &str = cx.src.text;
-                        format!("{}({})", &src[child.location().start_offset()..sel.end_offset()], args.join(", "))
-                    }
-                    _ => node_text(child).to_string(),
-                }
+                let first = send_args(&call).first().filter(|_| !parenthesized).map(|a| range(a).0);
+                (range(child), call.message_loc().map(|sel| sel.end_offset()).zip(first))
             }),
             _ => None,
         };
-        if let Some(source) = single {
-            let replacement = format!("{source}.to_s");
-            cx.add_fix(ns, ne, msg, |c| c.replace(ns, ne, &replacement));
+        if let Some(((s, e), args_begin)) = single {
+            cx.add_fix(ns, ne, msg, |c| {
+                if let Some((sel_end, first)) = args_begin {
+                    c.replace(sel_end, first, "(");
+                }
+                c.remove(ns, s);
+                c.replace(e, ne, if args_begin.is_some() { ").to_s" } else { ".to_s" });
+            });
             return;
         }
         let (o, cl) = ((open.start_offset(), open.end_offset()), (close.start_offset(), close.end_offset()));

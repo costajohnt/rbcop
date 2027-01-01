@@ -8,10 +8,10 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 
-==> test/000_test.rb 111 <==
+==> test/000_test.rb 104 <==
 class FooTest < Minitest::Test
   def test_do_something
-    refute(object.respond_to?(:do_something))
+    refute(respond_to?(:do_something))
   end
 end
 
@@ -22,10 +22,10 @@ class FooTest < Minitest::Test
   end
 end
 
-==> test/002_test.rb 122 <==
+==> test/002_test.rb 117 <==
 class FooTest < Minitest::Test
   def test_do_something
-    refute(object.respond_to?(:do_something), 'message')
+    refute(object.respond_to?(:do_something, true))
   end
 end
 
@@ -46,10 +46,17 @@ class FooTest < Minitest::Test
   end
 end
 
-==> test/005_test.rb 104 <==
+==> test/005_test.rb 111 <==
 class FooTest < Minitest::Test
   def test_do_something
-    refute(respond_to?(:do_something))
+    refute(object.respond_to?(:do_something))
+  end
+end
+
+==> test/006_test.rb 122 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute(object.respond_to?(:do_something), 'message')
   end
 end
 

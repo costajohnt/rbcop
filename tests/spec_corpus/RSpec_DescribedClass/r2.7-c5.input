@@ -1,4 +1,4 @@
-==> .rubocop.yml 182 <==
+==> .rubocop.yml 181 <==
 ---
 plugins:
 - rubocop-rspec
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 RSpec/DescribedClass:
-  EnforcedStyle: :explicit
+  EnforcedStyle: explicit
 
 ==> 000/000_spec.rb 137 <==
 describe MyClass do
@@ -48,4 +48,11 @@ end
 ==> 005/005_spec.rb 84 <==
 describe(Foo) { include described_class }
 describe(Bar) { include described_class }
+
+==> 006/006_spec.rb 76 <==
+describe Foo do
+  describe Bar do
+    subject { described_class }
+  end
+end
 

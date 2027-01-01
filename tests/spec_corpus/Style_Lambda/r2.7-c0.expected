@@ -1,4 +1,4 @@
-==> offenses exit=1 1680 <==
+==> offenses exit=1 1835 <==
 000.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
 001.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
 002.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
@@ -16,11 +16,13 @@
 014.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
 015.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
 016.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
+016.rb:1:12: C: Style/Lambda: Use the `lambda` method for all lambdas.
 017.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
 018.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
-022.rb:2:9: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
+019.rb:1:5: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
+023.rb:2:9: C: [Correctable] Style/Lambda: Use the `lambda` method for all lambdas.
 
-==> autocorrect exit=0 1640 <==
+==> autocorrect exit=0 1805 <==
 000.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
 001.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
 002.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
@@ -38,9 +40,11 @@
 014.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
 015.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
 016.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
+016.rb:1:19: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
 017.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
 018.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
-022.rb:2:9: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
+019.rb:1:5: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
+023.rb:2:9: C: [Corrected] Style/Lambda: Use the `lambda` method for all lambdas.
 
 ==> corrected/000.rb 21 <==
 f = lambda { |x| x }
@@ -90,20 +94,23 @@ f = lambda { |x; y| x }
 ==> corrected/015.rb 17 <==
 f = lambda { x }
 
-==> corrected/016.rb 22 <==
+==> corrected/016.rb 40 <==
+f = lambda { |x = lambda { |y| y }| x }
+
+==> corrected/017.rb 22 <==
 f = lambda{ |x| p x }
 
-==> corrected/017.rb 26 <==
+==> corrected/018.rb 26 <==
 f = lambda do |x|
   x
 end
 
-==> corrected/018.rb 22 <==
+==> corrected/019.rb 22 <==
 f = lambda do
   x
 end
 
-==> corrected/022.rb 55 <==
+==> corrected/023.rb 55 <==
 case value
 in x if lambda { _1.positive? }.call(x)
 end

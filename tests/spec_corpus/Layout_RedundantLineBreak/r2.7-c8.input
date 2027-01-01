@@ -1,0 +1,203 @@
+==> .rubocop.yml 248 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/RedundantLineBreak:
+  InspectBlocks: false
+Layout/LineLength:
+  Enabled: true
+  Max: 31
+Layout/SingleLineBlockChain:
+  Enabled: true
+
+==> 000.rb 36 <==
+a =
+  if x
+    1
+  else
+    2
+  end
+
+==> 001.rb 48 <==
+a =
+  case x
+  when :a
+    1
+  else
+    2
+  end
+
+==> 002.rb 36 <==
+a +
+  if x
+    1
+  else
+    2
+  end
+
+==> 003.rb 17 <==
+a do
+  x
+  y
+end
+
+==> 004.rb 24 <==
+a ||= begin
+  x
+  y
+end
+
+==> 005.rb 25 <==
+x def self.y
+    z
+  end
+
+==> 006.rb 21 <==
+my_method(1, 2, "x")
+
+==> 007.rb 22 <==
+my_method(1) \
+  [:a]
+
+==> 008.rb 22 <==
+hash[:foo] \
+  [:bar]
+
+==> 009.rb 22 <==
+{
+  key: value
+}[key]
+
+==> 010.rb 15 <==
+foo && \
+  bar
+
+==> 011.rb 15 <==
+foo \
+  && bar
+
+==> 012.rb 15 <==
+foo || \
+  bar
+
+==> 013.rb 15 <==
+foo \
+  || bar
+
+==> 014.rb 41 <==
+my_method(1,
+          2,
+          "x")
+
+==> 015.rb 66 <==
+some_array.map do |something|
+  my_method(
+    something,
+  )
+end
+
+==> 016.rb 45 <==
+my_method(1,
+          2,
+          "x") # X
+
+==> 017.rb 31 <==
+my_method("a" \
+          "b")
+
+==> 018.rb 38 <==
+puts "(#{pl(i)}, " \
+     "#{pl(f)})"
+
+==> 019.rb 30 <==
+my_method('a'\
+          'b')
+
+==> 020.rb 62 <==
+my_method("a" \
+          'b')
+my_method('a' \
+          "b")
+
+==> 021.rb 41 <==
+my_method(1 +
+          2 +
+          3)
+
+==> 022.rb 100 <==
+a =
+  m(1 +
+    2 +
+    3)
+b = m(4 +
+      5 +
+      6)
+long_variable_name =
+  m(7 +
+    8 +
+    9)
+
+==> 023.rb 21 <==
+a = b ||= {
+  x: 1
+}
+
+==> 024.rb 25 <==
+foo(' .x')
+  .bar
+  .baz
+
+==> 025.rb 35 <==
+foo(x,
+    y,
+    z)
+  .bar
+  .baz
+
+==> 026.rb 39 <==
+foo('....' \
+    '....')
+  .bar
+  .baz
+
+==> 027.rb 36 <==
+foo(<<~EOS)
+  xyz
+EOS
+  .bar
+  .baz
+
+==> 028.rb 29 <==
+foo('
+  xyz
+')
+  .bar
+  .baz
+
+==> 029.rb 3 <==
+%
+
+
+==> 030.rb 7 <==
+x = %
+
+
+==> 031.rb 110 <==
+my_method(11111,
+          22222,
+          "abcxyz")
+my_method(111111 +
+          222222 +
+          333333)
+
+==> 032.rb 40 <==
+		foo('aaaaaaaaaaa' \
+		  'bbbbbbbbbb')
+
+==> 033.rb 10 <==
+foo(:"
+")
+

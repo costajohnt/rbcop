@@ -13,9 +13,21 @@ fn bin() -> &'static str {
 fn implemented() -> BTreeSet<String> {
     // With each native plugin loaded, so their cops are listed too.
     let mut cops = BTreeSet::new();
-    for plugin in
-        ["performance", "rails", "minitest", "rspec", "thread_safety", "sorbet", "packaging", "rake", "graphql"]
-    {
+    for plugin in [
+        "performance",
+        "rails",
+        "minitest",
+        "rspec",
+        "thread_safety",
+        "sorbet",
+        "packaging",
+        "rake",
+        "graphql",
+        "standard_custom",
+        "shopify",
+        "discourse",
+        "i18n",
+    ] {
         let config = format!("{}/config/all-cops-{plugin}.yml", env!("CARGO_MANIFEST_DIR"));
         let out = common::command(bin()).args(["--show-cops", "--config", &config]).output().unwrap();
         // `--show-cops` prints RuboCop's YAML; cop names are the unindented keys.
@@ -40,6 +52,28 @@ fn cop_of(line: &str) -> Option<&str> {
     rest.split(':').next()
 }
 
+/// A cop that never fires in a recording could report nothing and still match RuboCop everywhere.
+#[test]
+fn every_cop_has_a_recorded_offense() {
+    let tests = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests");
+    let mut missing = implemented();
+    let mut dirs = vec![tests.join("spec_corpus"), tests.join("scenarios")];
+    while let Some(dir) = dirs.pop() {
+        for path in std::fs::read_dir(dir).unwrap().flatten().map(|e| e.path()) {
+            if path.is_dir() {
+                dirs.push(path);
+            } else if path.extension().is_some_and(|e| e == "expected") || path.ends_with("expected.txt") {
+                for line in String::from_utf8_lossy(&std::fs::read(path).unwrap()).lines() {
+                    if let Some(cop) = cop_of(line) {
+                        missing.remove(cop);
+                    }
+                }
+            }
+        }
+    }
+    assert!(missing.is_empty(), "no recorded offense for {missing:?}: add one to tests/scenarios");
+}
+
 #[test]
 fn config_scenarios_match_rubocop() {
     let cops = implemented();
@@ -48,13 +82,16 @@ fn config_scenarios_match_rubocop() {
     let mut names: Vec<_> = std::fs::read_dir(&root).unwrap().flatten().map(|e| e.path()).collect();
     names.sort();
     for dir in names {
-        // These need RuboCop, a plugin or Bundler's gems installed; the Windows job installs no gems.
+        // These need a plugin or Bundler's gems installed; the Windows job installs few gems.
         const GEMS: &[&str] = &[
             "plugin_class_name_not_required",
             "plugin_internal_affairs",
             "project_index_gems",
+            "project_index_gems_missing",
             "require_namespace_feature",
             "require_rubocop_gem",
+            "shopify_2x_config",
+            "shopify_inherit_gem",
         ];
         if cfg!(windows) && GEMS.iter().any(|g| dir.ends_with(g)) {
             continue;
@@ -90,7 +127,7 @@ fn config_scenarios_match_rubocop() {
         expected.sort();
         // stderr.txt, when recorded, is compared byte for byte (it covers every RuboCop cop).
         // Absolute paths in it are recorded relative to the project, like stdout.
-        // The skipped-cops notice (src/fallback.rs) is a deliberate difference, tested in tests/fallback.rs.
+        // The skipped-cops notice (src/cli/fallback.rs) is a deliberate difference, tested in tests/fallback.rs.
         let stderr: String = String::from_utf8_lossy(&out.stderr)
             .replace(&prefix, "")
             .split_inclusive('\n')

@@ -1,11 +1,11 @@
 # Switching from RuboCop
 
-rbcop is RuboCop 1.92.2's command line reimplemented in Rust. It reads the same `.rubocop.yml`, takes the same options and prints the same offenses, so switching is mostly a matter of installing it and calling `rbcop` where you called `rubocop`. This guide covers the Gemfile, `bundle exec`, CI and editors.
+rbcop is RuboCop 1.93.0's command line reimplemented in Rust. It reads the same `.rubocop.yml`, takes the same options and prints the same offenses, so switching is mostly a matter of installing it and calling `rbcop` where you called `rubocop`. This guide covers the Gemfile, `bundle exec`, CI and editors.
 
 Before switching, check two things:
 
-- **Plugins and custom cops.** rbcop runs RuboCop's 613 core cops and the plugins listed in [plugins.md](plugins.md) (rubocop-performance, rubocop-rails, rubocop-minitest, rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara, rubocop-thread_safety, rubocop-sorbet, rubocop-packaging, rubocop-rake, rubocop-graphql). Cops from other plugins and custom cops loaded with `require:` are not run natively: rbcop runs them with RuboCop when the bundle has the rubocop gem (or `rubocop` is on `PATH`), and otherwise names them on stderr (see [Plugins and custom cops](#plugins-and-custom-cops) below). A project that uses only core cops needs nothing else and never starts RuboCop.
-- **Options.** Every RuboCop 1.92.2 option is accepted (the `--server` options run in process); [known-gaps.md](known-gaps.md) lists every known difference.
+- **Plugins and custom cops.** rbcop runs RuboCop's 613 core cops and the plugins listed in [plugins.md](plugins.md) (rubocop-performance, rubocop-rails, rubocop-minitest, rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara, rubocop-thread_safety, rubocop-sorbet, rubocop-packaging, rubocop-rake, rubocop-graphql, standard-custom, standard-performance, standard-rails, rubocop-shopify, rubocop-discourse, rubocop-i18n). Cops from other plugins and custom cops loaded with `require:` are not run natively: rbcop runs them with RuboCop when the bundle has the rubocop gem (or `rubocop` is on `PATH`), and otherwise names them on stderr (see [Plugins and custom cops](#plugins-and-custom-cops) below). A project that uses only core cops needs nothing else and never starts RuboCop.
+- **Options.** Every RuboCop 1.93.0 option is accepted (the `--server` options run in process); [known-gaps.md](known-gaps.md) lists every known difference.
 
 ## Gemfile
 
@@ -17,7 +17,7 @@ group :development do
 end
 ```
 
-and run `bundle install`. The gem ships a prebuilt binary, so no Rust toolchain is needed. There are gems for x86_64 and arm64 macOS and for x86_64 and aarch64 Linux (glibc and musl), plus a `ruby` platform gem carrying all of those binaries for lockfiles that list only `PLATFORMS ruby`. Windows is not supported yet.
+and run `bundle install`. The gem ships a prebuilt binary, so no Rust toolchain is needed. There are gems for x86_64 and arm64 macOS and for x86_64 and aarch64 Linux (glibc and musl), plus a `ruby` platform gem carrying all of those binaries for lockfiles that list only `PLATFORMS ruby`. There is no Windows gem: on Windows, use the `x86_64-pc-windows-msvc.zip` archive of a release that has one.
 
 If you replace the `gem "rubocop"` line in place, Bundler/OrderedGems may flag it: `rbcop` sorts before `rdoc` and `rspec`, where `rubocop` sorts after them. Move the line into alphabetical order (or run `bundle exec rbcop -a Gemfile`).
 
@@ -81,7 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: costajohnt/rbcop@v0.4.0
+      - uses: costajohnt/rbcop@v0.11.0
 ```
 
 By default it runs `rbcop --format github --format progress`: offenses become annotations on the pull request, and the log keeps the usual progress output. Inputs:
@@ -91,7 +91,7 @@ By default it runs `rbcop --format github --format progress`: offenses become an
 | `args` | `--format github --format progress` | rbcop's arguments; empty only installs `rbcop` on `PATH` |
 | `version` | the action's version | the rbcop release to run |
 | `fallback` | `auto` | run plugin and custom cops with RuboCop: `auto` when one is found, `true` always (`RBCOP_FALLBACK=1`), `false` never (`RBCOP_FALLBACK=0`). `auto` runs RuboCop, and so the repository's Ruby code, when the config needs it. `false` skips RuboCop only: rbcop still runs `ruby` for ERB in config files, remote `inherit_from` URLs and `AllCops/ProjectIndexIncludesGems` ([known-gaps.md](known-gaps.md#security-when-rbcop-runs-ruby)). |
-| `cache` | `true` | keep the result cache between runs with `actions/cache` (keyed on the rbcop version, runner OS and architecture, the `.rubocop*.yml` and `Gemfile.lock` contents and the commit, restored from the newest entry with the same config), so files unchanged since then are not inspected again. Only `rbcop_cache` is kept, never `rubocop_cache` (remote `inherit_from` downloads, the fallback RuboCop's cache), and nothing is saved from `pull_request_target` or `workflow_run` runs. It sets `RUBOCOP_CACHE_ROOT`, which overrides `--cache-root` and `AllCops: CacheRootDirectory`; `MaxFilesInCache` still prunes it. A run with offenses saves too. `false` leaves the cache settings alone. |
+| `cache` | `true` | keep the result cache between runs with `actions/cache` (keyed on the rbcop version, runner OS and architecture, the `.rubocop*.yml` and `Gemfile.lock` contents and the commit, restored from the newest entry with the same config), so files unchanged since then are not inspected again. Only `rbcop_cache` is kept, never `rubocop_cache` (remote `inherit_from` downloads, the fallback RuboCop's cache), and it is saved only from `push`, `pull_request`, `merge_group`, `schedule` and `workflow_dispatch` runs. It sets `RUBOCOP_CACHE_ROOT`, which overrides `--cache-root` and `AllCops: CacheRootDirectory`; `MaxFilesInCache` still prunes it. A run with offenses saves too. `false` leaves the cache settings alone. |
 | `no-ruby` | `false` | `true` sets `RBCOP_NO_RUBY=1`: rbcop starts no `ruby`, `rubocop` or `bundle`, skipping and reporting the cops the fallback would run and failing (exit 2) on anything else that needs Ruby ([known-gaps.md](known-gaps.md#security-when-rbcop-runs-ruby)); wins over `fallback` |
 | `rubocop` | (found) | the RuboCop command the fallback runs (`RBCOP_RUBOCOP`); by default `bundle exec rubocop` when `Gemfile.lock` has rubocop, else `rubocop` on `PATH` |
 
@@ -102,7 +102,7 @@ With plugins, install the bundle first so the fallback finds RuboCop:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - uses: costajohnt/rbcop@v0.4.0
+      - uses: costajohnt/rbcop@v0.11.0
 ```
 
 If the project already runs `bundle exec rubocop` in a Ruby job, swapping that step for `bundle exec rbcop` (with the gem in the Gemfile) works as well.
@@ -114,7 +114,7 @@ If the project already runs `bundle exec rubocop` in a Ruby job, swapping that s
 ```yaml
       - uses: actions/checkout@v4
       - uses: reviewdog/action-setup@v1
-      - uses: costajohnt/rbcop@v0.4.0
+      - uses: costajohnt/rbcop@v0.11.0
         with:
           args: ''
       - env:
@@ -130,14 +130,14 @@ Use the gem through Bundler (`bundle exec rbcop`), or `scripts/dist/install.sh` 
 
 ## Plugins and custom cops
 
-When the configuration enables cops rbcop cannot run (a plugin it does not implement, custom cops from `require: ./lib/cops/foo.rb`), rbcop runs RuboCop once more for exactly those cops (`--except` every cop rbcop implements), on the same files with the same configuration and options, and merges its offenses into its report: one report, one exit status. That RuboCop is `RBCOP_RUBOCOP` when set, else `bundle exec rubocop` when `Gemfile.lock` has the rubocop gem, else `rubocop` on `PATH`. So keep `gem "rubocop"` and the plugin gems in the Gemfile. The run is slower than core cops alone, since RuboCop still parses every file, but the core cops no longer run in Ruby. A project that needs none of this never starts RuboCop.
+When the configuration enables cops rbcop cannot run (a plugin it does not implement, custom cops from `require: ./lib/cops/foo.rb`), rbcop runs RuboCop once more for exactly those cops (`--except` every cop rbcop implements), on the same files with the same configuration and options, and merges its offenses into its report: one report, one exit status. That RuboCop is `RBCOP_RUBOCOP` when set, else `bundle exec rubocop` when `Gemfile.lock` has the rubocop gem, else `rubocop` on `PATH`. So keep `gem "rubocop"` and the plugin gems in the Gemfile. The run is slower than core cops alone, since RuboCop still parses every file, but the core cops no longer run in Ruby. A project that needs none of this never starts RuboCop. Custom cops can also be written in Rust and linked into a build of rbcop, which then runs them itself: [custom-cops.md](custom-cops.md).
 
 `-r`/`--require`, `--plugin` and custom formatter classes (`--format MyFormatter`) hand the whole run to that RuboCop, with the same arguments, so their output is RuboCop's.
 
 With no RuboCop found, or with `RBCOP_FALLBACK=0`, rbcop skips those cops and prints on stderr, for example:
 
 ```
-rbcop: not running 6 cops it does not implement (I18n/GetText: 4, I18n/RailsI18n: 2) or cops from Ruby code the config requires; set RBCOP_FALLBACK=1 to run them with RuboCop
+rbcop: not running 1 cop it does not implement (Require: 1) or cops from Ruby code the config requires; set RBCOP_FALLBACK=1 to run them with RuboCop
 rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, put rubocop on PATH, or set RBCOP_RUBOCOP
 ```
 
@@ -146,7 +146,7 @@ rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, p
 ## Editors
 
 - Editors that run the `rubocop` executable with `--stdin` (Vim/ALE, Neovim's nvim-lint, Sublime Text's SublimeLinter-rubocop, Emacs flycheck) work with rbcop: point their executable setting at `rbcop` (or `bundle exec rbcop`, or `bin/rubocop` once the binstub runs rbcop). `--stdin` with `-a`/`-A` prints the corrected source as RuboCop does.
-- Editors that start `rubocop --lsp` (vscode-rubocop, Neovim's built-in LSP client, Helix, Zed, Eglot) can start `rbcop --lsp` instead: diagnostics, formatting, quick fixes and the `rubocop.formatAutocorrects` commands answer as RuboCop's server does. ruby-lsp's RuboCop add-on loads RuboCop as a library, so it needs RuboCop.
+- Editors that start `rubocop --lsp` (vscode-rubocop, Neovim's built-in LSP client, Helix, Zed, Eglot) can start `rbcop --lsp` instead: diagnostics, formatting, quick fixes and the `rubocop.formatAutocorrects` commands answer as RuboCop's server does. Plugin and custom cops rbcop does not implement run there only with `RBCOP_FALLBACK=1` in the server's environment: opening a project does not run its Ruby unasked. ruby-lsp's RuboCop add-on loads RuboCop as a library, so it needs RuboCop.
 
 ## Switching back
 

@@ -190,12 +190,21 @@ pub fn collate(mut by_cop: Vec<(&'static str, Corrector)>, source: Arc<str>) -> 
 /// RuboCop's Runner::MAX_ITERATIONS.
 const MAX_ITERATIONS: usize = 200;
 
+/// Deliberate difference (#851): the size past which a corrected source counts as an infinite loop.
+/// A correction that repeats part of its own input doubles the file on each pass, so memory and time
+/// run out long before MAX_ITERATIONS. Far above what real corrections add, even splitting and
+/// indenting a minified file.
+fn growth_limit(original: usize) -> usize {
+    original.saturating_mul(100).saturating_add(1 << 20)
+}
+
 /// The result of autocorrecting one file.
 pub struct Corrected {
     pub report: FileReport,
     /// The new file content, if any correction was made.
     pub source: Option<String>,
-    /// `Infinite loop detected in <path> and caused by <cops>`, if the loop gave up.
+    /// `Infinite loop detected in <path> and caused by <cops>`, if the loop gave up, or that the
+    /// corrections would leave a syntax error; the file is not to be written then.
     pub error: Option<String>,
     /// With a correction from `correct_file`: the bytes read, for `write_source` to check that the
     /// file still holds them.
@@ -206,44 +215,62 @@ pub struct Corrected {
 /// RuboCop keeps each corrected source as UTF-8 and parses it again, so Parser::Source::Buffer
 /// transcodes it from the encoding a magic comment (still or newly) on its first line names once
 /// more: mojibake for non-ASCII text, or a transcoding error.
-fn reread(written: &Arc<str>) -> Result<Arc<str>, String> {
+/// `on_disk`: it is read back from the file, not kept in memory as --stdin and --lsp do.
+fn reread(corrected: &Arc<str>, on_disk: bool) -> Result<Arc<str>, String> {
+    let written = if on_disk { as_written(corrected) } else { (**corrected).into() };
     match crate::source::reencode(written.as_bytes().to_vec()) {
         crate::source::Reencoded::Text(text) => Ok(Arc::from(text)),
         crate::source::Reencoded::Error(_, message) => Err(message),
-        crate::source::Reencoded::AsIs(_) => Ok(written.clone()),
+        crate::source::Reencoded::AsIs(_) => Ok(Arc::from(written)),
+    }
+}
+
+/// Util.emulate_write_read_cycle: a corrected source as `write_source` leaves it on disk. Ruby
+/// writes files in text mode, which on Windows ends each line with CRLF.
+pub fn as_written(corrected: &str) -> std::borrow::Cow<'_, str> {
+    if crate::config::native_crlf() {
+        corrected.replace("\r\n", "\n").replace('\n', "\r\n").into()
+    } else {
+        corrected.into()
     }
 }
 
 /// Runner#do_inspection_loop: inspect and correct until nothing changes. The report holds the
 /// offenses corrected in earlier iterations (each with the source it was found in) plus all
-/// offenses of the last iteration, deduplicated and sorted like RuboCop's. `original` is the source
-/// as parsed; `written` the file as read (another text when transcoded), None when not UTF-8.
+/// offenses of the last iteration, deduplicated and sorted like RuboCop's. `read` is the source as
+/// given; `original` as parsed; `written` as read (another text when transcoded), None when not UTF-8.
+#[allow(clippy::too_many_arguments)]
 fn correct(
     path: &Path,
     display: &str,
+    read: &[u8],
     original: Arc<str>,
     written: Option<Arc<str>>,
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Corrected {
     crate::directives::take_warnings();
     runner::take_abort();
-    let mut pass = inspection_loop(path, display, written, Ok(original.clone()), cfg, selected, mode);
-    // Runner#finalize_corrections: each loop's result against the source it started from.
+    let mut pass = inspection_loop(path, display, written, Ok(original.clone()), cfg, selected, mode, on_disk);
+    // Runner#finalize_corrections: each loop's result against the source it started from. Both sides
+    // are bytes, the file's as read and as they would be written: a text cannot hold all of them.
+    let diff = |written: &str| (Arc::from(read), Arc::from(&*crate::source::original(&as_written(written))));
     let mut diffs = Vec::new();
     if pass.changed {
-        diffs.push((original.clone(), pass.written.clone().unwrap()));
+        diffs.push(diff(pass.written.as_ref().unwrap()));
     }
     let mut changed = pass.changed;
     let mut offenses = std::mem::take(&mut pass.offenses);
     // Runner#add_redundant_disables (skipped when the loop raised): Lint/RedundantCopDisableDirective
     // judges the final source against every offense found and not corrected
     // (`offenses.reject(&:corrected?)`, RuboCop 1.92.2), and when it removed directives the
-    // whole loop runs once more; both offense lists are kept (`offenses |= new_offenses`).
+    // whole loop runs again, then the check, until a source comes back (RuboCop 1.93.0).
     // (Nor when the file ends the run: Runner#check_for_redundant_disables? raised; nor when the
     // final source could not be transcoded: it has no comments.)
-    if let Ok(view) = pass.view.clone()
+    let mut seen_sources: HashSet<Arc<str>> = pass.view.iter().cloned().collect();
+    while let Ok(view) = pass.view.clone()
         && pass.error.is_none()
         && !runner::aborting()
     {
@@ -266,31 +293,41 @@ fn correct(
             o.source = Some(normalised.clone());
         }
         offenses.extend(found);
-        // Runner#file_offenses rejects the disabled offenses unless --display-suppressed.
-        if runner::display_suppressed() && corrector.is_none() {
-            offenses.extend(std::mem::take(&mut pass.disabled));
-        }
+        let mut again = false;
         if let Some(c) = corrector {
             // RuboCop 1.92.2: the loop reruns on the corrected source (kept in memory under
             // `--diff`) and finds what is left again, so only the corrected offenses are kept
             // from before (`offenses.select(&:corrected?) | new_offenses`); `--diff` shows one
             // diff, from the file as read to the source the last loop ended with.
             let rewritten: Arc<str> = Arc::from(c.rewrite());
-            let again =
-                inspection_loop(path, display, Some(rewritten.clone()), reread(&rewritten), cfg, selected, mode);
-            let last = again.written.clone().unwrap_or_else(|| rewritten.clone());
-            diffs = vec![(original.clone(), last)];
+            pass = inspection_loop(
+                path,
+                display,
+                Some(rewritten.clone()),
+                reread(&rewritten, on_disk),
+                cfg,
+                selected,
+                mode,
+                on_disk,
+            );
+            diffs = vec![diff(pass.written.get_or_insert(rewritten))];
             offenses.retain(|o| o.corrected);
-            offenses.extend(again.offenses);
-            if runner::display_suppressed() {
-                offenses.extend(again.disabled);
-            }
-            pass.written = again.written.or(Some(rewritten));
-            pass.view = again.view;
+            offenses.append(&mut pass.offenses);
             changed = true;
-            if let Some(e) = again.error {
-                runner::file_error(e);
+            again = match pass.error.take() {
+                Some(e) => {
+                    runner::file_error(e);
+                    false
+                }
+                None => pass.view.as_ref().is_ok_and(|v| seen_sources.insert(v.clone())),
+            };
+        }
+        if !again {
+            // Runner#file_offenses rejects the disabled offenses unless --display-suppressed.
+            if runner::display_suppressed() {
+                offenses.append(&mut pass.disabled);
             }
+            break;
         }
     }
     let written = pass.written.unwrap_or_else(|| original.clone());
@@ -329,6 +366,7 @@ struct Pass {
 /// Layout/EndOfLine) and the normalised text the corrections apply to, so a CRLF a correction
 /// produced (`a\r` + inserted `\n`) disappears only if a later pass corrects. `written` is the
 /// first source as written (None: bytes no corrected source equals), `view` as parsed.
+#[allow(clippy::too_many_arguments)]
 fn inspection_loop(
     path: &Path,
     display: &str,
@@ -337,6 +375,7 @@ fn inspection_loop(
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Pass {
     // check_for_infinite_loop compares checksums of the sources as written.
     let mut seen: Vec<Option<Arc<str>>> = Vec::new();
@@ -344,6 +383,10 @@ fn inspection_loop(
     let mut by_iteration: Vec<Vec<Offense>> = Vec::new();
     let mut changed = false;
     let mut error = None;
+    let first = (written.clone(), view.clone());
+    let limit = growth_limit(view.as_ref().map_or(0, |v| v.len()));
+    let mut first_found = (Vec::new(), Vec::new());
+    let mut recoded = false;
     loop {
         // check_for_infinite_loop, then the iteration limit.
         if let Some(start) = seen.iter().position(|s| s.is_some() && *s == written) {
@@ -380,12 +423,53 @@ fn inspection_loop(
         match corrector {
             Some(c) => {
                 let w: Arc<str> = Arc::from(c.rewrite());
-                view = reread(&w);
+                if w.len() > limit {
+                    // The source stays as it was given, with what the first pass found in it.
+                    error = Some(infinite_loop(path, &by_iteration[by_iteration.len() - 1..]));
+                    by_iteration.truncate(1);
+                    by_iteration[0].iter_mut().for_each(|o| o.corrected = false);
+                    (written, view) = first.clone();
+                    changed = false;
+                    break;
+                }
+                if !changed {
+                    first_found = (by_iteration[0].clone(), disabled.clone());
+                }
+                if crate::source::misreads_raw_bytes(&current, &w) {
+                    recoded = true;
+                    break;
+                }
+                view = reread(&w, on_disk);
                 written = Some(w);
                 changed = true;
             }
             None => break,
         }
+    }
+    // Nothing is corrected in a file with a syntax error, so one found after a correction is the
+    // corrections' own. RuboCop leaves the broken file; here the source stays as it was given.
+    let broken = |offenses: &Vec<Offense>| offenses.iter().any(|o| o.cop == "Lint/Syntax");
+    let unsaved = if recoded {
+        // No later pass: the text no longer says which bytes it stands for.
+        Some(("change the source's encoding", 1))
+    } else if changed && error.is_none() && by_iteration.last().is_some_and(broken) && !keep_broken_corrections() {
+        Some(("leave a syntax error", 2))
+    } else {
+        None
+    };
+    // `back`: how many passes from the end the cause is.
+    if let Some((what, back)) = unsaved {
+        let cause = by_iteration.len().checked_sub(back).map_or(String::new(), |i| cop_names(&by_iteration[i]));
+        error = Some(format!(
+            "Autocorrection of {} was not saved: it would {what} (caused by {cause})",
+            crate::config::ruby_path(path)
+        ));
+        let mut found;
+        (found, disabled) = first_found;
+        found.iter_mut().chain(disabled.iter_mut()).for_each(|o| o.corrected = false);
+        by_iteration = vec![found];
+        (written, view) = first;
+        changed = false;
     }
     Pass { offenses: by_iteration.concat(), written, view, changed, error, disabled }
 }
@@ -401,7 +485,7 @@ pub fn correct_file(
     mode: Mode,
 ) -> Result<Corrected, String> {
     let bytes = std::fs::read(path).map_err(|e| runner::io_error(&e, path))?;
-    let mut c = correct_bytes(path, display, bytes.clone(), cfg, selected, mode);
+    let mut c = correct_bytes(path, display, bytes.clone(), cfg, selected, mode, true);
     if c.source.is_some() {
         c.read = Some(bytes);
     }
@@ -419,11 +503,11 @@ pub fn correct_text(
     mode: Mode,
 ) -> Corrected {
     let text: Arc<str> = Arc::from(text);
-    correct(path, display, text.clone(), Some(text), cfg, selected, mode)
+    correct(path, display, text.as_bytes(), text.clone(), Some(text.clone()), cfg, selected, mode, false)
 }
 
 /// `correct` for a source as read (a file or stdin), transcoded as `runner::inspect_bytes` does.
-/// The corrected source is UTF-8 whatever the encoding, as RuboCop writes it.
+/// `on_disk`: see `reread`. The corrected source is UTF-8 whatever the encoding, as RuboCop writes it.
 pub fn correct_bytes(
     path: &Path,
     display: &str,
@@ -431,6 +515,7 @@ pub fn correct_bytes(
     cfg: &Resolved,
     selected: &dyn Fn(&str) -> bool,
     mode: Mode,
+    on_disk: bool,
 ) -> Corrected {
     let inspected = |bytes: Vec<u8>| Corrected {
         report: runner::inspect_bytes(path, display, bytes, cfg, selected),
@@ -440,16 +525,16 @@ pub fn correct_bytes(
     };
     match crate::source::reencode(bytes.clone()) {
         crate::source::Reencoded::Text(text) => {
-            let written = String::from_utf8(bytes).ok().map(Arc::from);
-            correct(path, display, Arc::from(text), written, cfg, selected, mode)
+            let written = std::str::from_utf8(&bytes).ok().map(Arc::from);
+            correct(path, display, &bytes, Arc::from(text), written, cfg, selected, mode, on_disk)
         }
-        crate::source::Reencoded::AsIs(_) => match String::from_utf8(bytes) {
+        crate::source::Reencoded::AsIs(read) => match crate::source::lossless(bytes) {
             Ok(text) => {
                 let text: Arc<str> = Arc::from(text);
-                correct(path, display, text.clone(), Some(text), cfg, selected, mode)
+                correct(path, display, &read, text.clone(), Some(text), cfg, selected, mode, on_disk)
             }
             // ponytail: never rewrite a source that is not valid UTF-8 and has no table; it is only inspected.
-            Err(e) => inspected(e.into_bytes()),
+            Err(bytes) => inspected(bytes),
         },
         crate::source::Reencoded::Error(..) => inspected(bytes),
     }
@@ -477,6 +562,7 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
     use std::fs;
     use std::io::Write;
     use std::os::unix::fs::MetadataExt;
+    let new = &*crate::source::original(new);
     static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     let target = fs::canonicalize(path)?;
     let Some(root) = roots.iter().find(|r| target.starts_with(r)) else {
@@ -517,15 +603,14 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
             if std::os::unix::fs::fchown(&f, None, Some(meta.gid())).is_ok() {
                 let written = (|| {
                     f.set_permissions(meta.permissions())?;
-                    f.write_all(new.as_bytes())?;
-                    f.sync_all()?;
+                    f.write_all(new)?;
                     at::rename(&dir, tmp, name)
                 })();
                 if written.is_err() {
                     let _ = at::unlink(&dir, tmp);
                 }
                 written?;
-                WRITTEN_DIRS.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(parent.to_path_buf());
+                WRITTEN.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(target);
                 return Ok(true);
             }
             drop(f);
@@ -535,7 +620,7 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
     // In place: the new content over the old before the file is cut to its length, so a full disk
     // or a kill leaves the old content's tail rather than an empty or short file.
     use std::os::unix::fs::FileExt;
-    file.write_all_at(new.as_bytes(), 0)?;
+    file.write_all_at(new, 0)?;
     file.set_len(new.len() as u64)?;
     file.sync_all()?;
     Ok(true)
@@ -565,24 +650,58 @@ pub fn unchanged(real: &Path, read: &[u8]) -> bool {
     }
 }
 
-/// Directories `write_source` renamed a file in, not yet synced.
-static WRITTEN_DIRS: std::sync::Mutex<std::collections::BTreeSet<PathBuf>> =
+/// Files `write_source` renamed into place, not yet synced.
+static WRITTEN: std::sync::Mutex<std::collections::BTreeSet<PathBuf>> =
     std::sync::Mutex::new(std::collections::BTreeSet::new());
 
-/// Syncs, when dropped, each directory `write_source` renamed a file in, once (a sync per file made
-/// `-a` on thousands of files several times slower), so the renames survive a power loss.
-// ponytail: best effort: a directory that cannot be opened or synced is skipped.
-pub struct SyncWrittenDirs;
+/// Syncs, when dropped, the files `write_source` renamed into place and then each of their
+/// directories once, so the corrections survive a power loss after the run. Waiting for the disk
+/// at each file made `-a` on hundreds of files several times slower; together the filesystem
+/// commits many of them at once.
+// ponytail: best effort: what cannot be opened or synced is skipped. A power loss during the run can
+// leave a file just corrected empty on a filesystem that does not write data before a rename
+// (RuboCop never syncs); a crash of rbcop or a full disk cannot.
+pub struct SyncWritten;
 
-impl Drop for SyncWrittenDirs {
+impl Drop for SyncWritten {
     fn drop(&mut self) {
-        let dirs = std::mem::take(&mut *WRITTEN_DIRS.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
-        for d in dirs {
-            if let Ok(f) = std::fs::File::open(&d) {
-                let _ = f.sync_all();
-            }
-        }
+        let files = std::mem::take(&mut *WRITTEN.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
+        let dirs: std::collections::BTreeSet<&Path> = files.iter().filter_map(|f| f.parent()).collect();
+        sync_each(&files.iter().map(PathBuf::as_path).collect::<Vec<_>>(), false);
+        sync_each(&dirs.into_iter().collect::<Vec<_>>(), true);
     }
+}
+
+/// Syncs `paths`, up to 16 at a time. `flush`: also the drive's own cache, where that is a request
+/// of its own (macOS); asked for the directories, it covers the files synced before them.
+fn sync_each(paths: &[&Path], flush: bool) {
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    std::thread::scope(|s| {
+        for _ in 0..paths.len().min(16) {
+            s.spawn(|| {
+                while let Some(p) = paths.get(next.fetch_add(1, std::sync::atomic::Ordering::Relaxed)) {
+                    let Ok(f) = open_to_sync(p) else { continue };
+                    #[cfg(unix)]
+                    if !flush {
+                        use std::os::fd::AsRawFd;
+                        // SAFETY: fsync on a descriptor `f` owns.
+                        let _ = unsafe { libc::fsync(f.as_raw_fd()) };
+                        continue;
+                    }
+                    let _ = f.sync_all();
+                }
+            });
+        }
+    });
+}
+
+/// Never follows a symlink or blocks on a FIFO put there since.
+fn open_to_sync(path: &Path) -> std::io::Result<std::fs::File> {
+    let mut options = std::fs::OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::custom_flags(&mut options, libc::O_NOFOLLOW | libc::O_NONBLOCK);
+    options.open(path)
 }
 
 /// Create or replace (`append`: append to) `path` with `content`, refusing a file whose directory
@@ -657,12 +776,14 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
 /// Windows: `write_source` by path. The file is canonicalized and checked against the roots as on
 /// Unix (no descriptor walk: Windows paths here are not raced through symlinks the way the Unix
 /// writer guards against), then, as there, the new content goes to an exclusively created
-/// temporary file beside it that is renamed over it (MoveFileEx replaces), so a failed write
-/// leaves the old file whole. In place when no temporary file can be made.
+/// temporary file beside it that replaces it, so a failed write leaves the old file whole. In
+/// place when the file has other hard links or cannot be replaced with its permissions kept.
+/// Lines end with CRLF (`as_written`).
 #[cfg(not(unix))]
 pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBuf]) -> std::io::Result<bool> {
     use std::io::{Seek, Write};
-    static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let new = as_written(new);
+    let new = &*crate::source::original(&new);
     let target = std::fs::canonicalize(path)?;
     if outside_roots(&target, roots) {
         let msg = format!(
@@ -672,40 +793,26 @@ pub fn write_source(path: &Path, new: &str, read: Option<&[u8]>, roots: &[PathBu
         );
         return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, msg));
     }
-    let (Some(parent), Some(name)) = (target.parent(), target.file_name()) else {
-        return Err(std::io::ErrorKind::InvalidInput.into());
-    };
     // Opened for writing as File.open(path, 'w') would be: a read-only file is refused, and the
-    // rename must not get round that.
-    let mut file = std::fs::OpenOptions::new().read(true).write(true).open(&target)?;
-    let meta = file.metadata()?;
+    // replacement must not get round that.
+    let open = || std::fs::OpenOptions::new().read(true).write(true).open(&target);
+    let mut file = open()?;
     if let Some(read) = read
         && !holds(&file, read)?
     {
         return Ok(false);
     }
-    let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
-    let tmp = parent.join(format!(".{}.rbcop-{}-{n}-{nanos:x}.tmp", name.to_string_lossy(), std::process::id()));
-    if let Ok(mut f) = std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
-        // No handle of rbcop's on the file the rename replaces.
+    if windows::links(&file).is_ok_and(|n| n == 1) {
+        // No handle of rbcop's on the file being replaced.
         drop(file);
-        let written = (|| {
-            f.write_all(new.as_bytes())?;
-            f.set_permissions(meta.permissions())?;
-            f.sync_all()?;
-            drop(f);
-            std::fs::rename(&tmp, &target)
-        })();
-        if written.is_err() {
-            let _ = std::fs::remove_file(&tmp);
+        if windows::replace(&target, new)?.is_none() {
+            return Ok(true);
         }
-        written?;
-        return Ok(true);
+        file = open()?;
     }
     // In place: the new content over the old before the file is cut to its length.
     file.seek(std::io::SeekFrom::Start(0))?;
-    file.write_all(new.as_bytes())?;
+    file.write_all(new)?;
     file.set_len(new.len() as u64)?;
     file.sync_all()?;
     Ok(true)
@@ -720,7 +827,7 @@ pub fn unchanged(real: &Path, read: &[u8]) -> bool {
     }
 }
 
-/// Windows: `write_contained` by path, with the same root and symlink checks.
+/// Windows: `write_contained` by path, with the same root, symlink and hard link checks.
 #[cfg(not(unix))]
 pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: bool) -> std::io::Result<std::fs::File> {
     use std::io::Write;
@@ -741,15 +848,103 @@ pub fn write_contained(path: &Path, content: &[u8], roots: &[PathBuf], append: b
         return Err(refuse(format!("{} is a symbolic link", crate::config::ruby_path(path))));
     }
     let target = dir_path.join(path.file_name().unwrap());
-    if std::fs::metadata(&target).is_ok_and(|m| !m.is_file()) {
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).append(append);
+    let mut existing = match options.open(&target) {
+        Ok(f) => f,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            let mut f = options.create_new(true).open(&target)?;
+            f.write_all(content)?;
+            return Ok(f);
+        }
+        Err(e) => return Err(e),
+    };
+    if !existing.metadata()?.is_file() || windows::links(&existing)? != 1 {
         return Err(refuse(format!(
             "{} is not a regular file of its own (a link, or another user's)",
             crate::config::ruby_path(path)
         )));
     }
-    let mut f = std::fs::OpenOptions::new().write(true).create(true).append(append).truncate(!append).open(&target)?;
-    f.write_all(content)?;
-    Ok(f)
+    if append {
+        existing.write_all(content)?;
+        return Ok(existing);
+    }
+    drop(existing);
+    match windows::replace(&target, content)? {
+        None => options.open(&target),
+        Some(e) => Err(e),
+    }
+}
+
+/// Windows: what the two writers above need beyond std.
+#[cfg(not(unix))]
+mod windows {
+    use std::fs::{self, File, OpenOptions};
+    use std::io::{Error, Result, Write};
+    use std::os::windows::{ffi::OsStrExt, io::AsRawHandle};
+    use std::path::Path;
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        /// `info` is a BY_HANDLE_FILE_INFORMATION: 13 DWORDs, nNumberOfLinks the eleventh.
+        fn GetFileInformationByHandle(file: *mut std::ffi::c_void, info: *mut [u32; 13]) -> i32;
+        fn ReplaceFileW(
+            replaced: *const u16,
+            replacement: *const u16,
+            backup: *const u16,
+            flags: u32,
+            exclude: *mut std::ffi::c_void,
+            reserved: *mut std::ffi::c_void,
+        ) -> i32;
+    }
+
+    /// How many hard links the open file has.
+    pub fn links(file: &File) -> Result<u32> {
+        let mut info = [0u32; 13];
+        // SAFETY: an open handle, and a buffer the size and alignment of the struct.
+        if unsafe { GetFileInformationByHandle(file.as_raw_handle(), &mut info) } == 0 {
+            return Err(Error::last_os_error());
+        }
+        Ok(info[10])
+    }
+
+    /// Puts `content` in the existing file `target` (a canonical path) through a new file beside
+    /// it. ReplaceFileW, unlike a rename, keeps the old file's permissions, attributes and
+    /// alternate streams. Ok(Some(error)): the old file could not be replaced and is untouched.
+    /// Err: the content could not be written (the old file is untouched), or the old file is gone
+    /// and the content stays in the new one.
+    pub fn replace(target: &Path, content: &[u8]) -> Result<Option<Error>> {
+        static COUNTER: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let Some(name) = target.file_name() else { return Err(std::io::ErrorKind::InvalidInput.into()) };
+        let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
+        let tmp = format!(".{}.rbcop-{}-{n}-{nanos:x}.tmp", name.to_string_lossy(), std::process::id());
+        let tmp = target.with_file_name(tmp);
+        let mut f = match OpenOptions::new().write(true).create_new(true).open(&tmp) {
+            Ok(f) => f,
+            Err(e) => return Ok(Some(e)),
+        };
+        let written = f.write_all(content).and_then(|()| f.sync_all());
+        // No handle of rbcop's on either file.
+        drop(f);
+        if let Err(e) = written {
+            let _ = fs::remove_file(&tmp);
+            return Err(e);
+        }
+        let wide = |p: &Path| p.as_os_str().encode_wide().chain(Some(0)).collect::<Vec<u16>>();
+        let (to, from, null) = (wide(target), wide(&tmp), std::ptr::null_mut());
+        // SAFETY: two NUL-terminated strings alive for the call; the other pointers may be null.
+        if unsafe { ReplaceFileW(to.as_ptr(), from.as_ptr(), std::ptr::null(), 0, null, null) } != 0 {
+            return Ok(None);
+        }
+        let e = Error::last_os_error();
+        // ERROR_UNABLE_TO_MOVE_REPLACEMENT: the old file is removed, the new one not yet renamed.
+        if matches!(target.try_exists(), Ok(false)) {
+            return fs::rename(&tmp, target).map(|()| None);
+        }
+        let _ = fs::remove_file(&tmp);
+        Ok(Some(e))
+    }
 }
 
 /// `openat`, `renameat` and `unlinkat` relative to an open directory (also the result cache's).
@@ -852,20 +1047,48 @@ pub fn write_roots(cwd: &Path, args: &[PathBuf]) -> Vec<PathBuf> {
         .collect()
 }
 
+/// `write_roots` of the command-line run in progress, for `set_mode`.
+static MODE_ROOTS: std::sync::RwLock<Vec<PathBuf>> = std::sync::RwLock::new(Vec::new());
+
+pub fn allow_modes_in(roots: &[PathBuf]) {
+    *MODE_ROOTS.write().unwrap_or_else(|e| e.into_inner()) = roots.to_vec();
+}
+
+/// `--diff`: files keep their modes too.
+pub static KEEP_MODES: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// chmod for a correction that is not a source edit. As `write_source`, never outside the project.
+#[cfg(unix)]
+pub fn set_mode(path: &Path, mode: u32) {
+    use std::os::unix::fs::PermissionsExt;
+    if KEEP_MODES.load(std::sync::atomic::Ordering::Relaxed) {
+        return;
+    }
+    let Ok(real) = std::fs::canonicalize(path) else { return };
+    if !outside_roots(&real, &MODE_ROOTS.read().unwrap_or_else(|e| e.into_inner())) {
+        let _ = std::fs::set_permissions(&real, std::fs::Permissions::from_mode(mode));
+    }
+}
+
 fn infinite_loop(path: &Path, iterations: &[Vec<Offense>]) -> String {
-    let cause: Vec<String> = iterations
-        .iter()
-        .map(|offenses| {
-            // InfiniteCorrectionLoop maps the team's offenses to cop names: the team reports per
-            // cop, in registry (registration) order; Registry#sort! only runs for --show-cops, so
-            // cop/style.rb lists Style/MissingElse after Style/RedundantAssignment.
-            let mut names: Vec<&str> = offenses.iter().map(|o| o.cop).collect();
-            names.sort_by_key(|n| (registry_index(n), *n));
-            names.dedup();
-            names.join(", ")
-        })
-        .collect();
+    let cause: Vec<String> = iterations.iter().map(|offenses| cop_names(offenses)).collect();
     format!("Infinite loop detected in {} and caused by {}", crate::config::ruby_path(path), cause.join(" -> "))
+}
+
+/// The offenses' cops, comma separated.
+fn cop_names(offenses: &[Offense]) -> String {
+    // InfiniteCorrectionLoop maps the team's offenses to cop names: the team reports per
+    // cop, in registry (registration) order; Registry#sort! only runs for --show-cops, so
+    // cop/style.rb lists Style/MissingElse after Style/RedundantAssignment.
+    let mut names: Vec<&str> = offenses.iter().map(|o| o.cop).collect();
+    names.sort_by_key(|n| (registry_index(n), *n));
+    names.dedup();
+    names.join(", ")
+}
+
+/// The tests and gates that compare corrected files with RuboCop's keep the broken ones too.
+fn keep_broken_corrections() -> bool {
+    std::env::var_os("RBCOP_TEST_KEEP_BROKEN").is_some()
 }
 
 /// Line/column lookups for offenses of a file's sources (one per -A iteration), with each
@@ -941,6 +1164,13 @@ mod tests {
     }
 
     #[test]
+    fn growth_limit_leaves_room_for_real_corrections() {
+        assert_eq!(growth_limit(0), 1 << 20);
+        assert_eq!(growth_limit(10_000), 1_000_000 + (1 << 20));
+        assert_eq!(growth_limit(usize::MAX), usize::MAX);
+    }
+
+    #[test]
     fn collate_follows_registry_order_clobbering_and_incompatibility() {
         let src: Arc<str> = Arc::from("abcdef");
         // Registry order, not argument order: Layout/TrailingWhitespace merges before
@@ -965,6 +1195,49 @@ mod tests {
         ];
         assert_eq!(collate(by_cop, src.clone()).unwrap().rewrite(), "bcdef");
         assert!(collate(vec![("Layout/EmptyLines", fix(&src, |_| {}))], src).is_none());
+    }
+
+    /// Windows: a file keeps its own permissions and its other hard links, and no temporary file
+    /// stays behind, whichever writer replaces it.
+    #[test]
+    #[cfg(windows)]
+    fn windows_writers_keep_permissions_and_links() {
+        let dir = std::env::temp_dir().join(format!("rbcop write source {}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let roots = [std::fs::canonicalize(&dir).unwrap()];
+        let file = dir.join("x.rb");
+        std::fs::write(&file, "old\n").unwrap();
+        // An entry the directory does not give its files: Everyone (S-1-1-0) may read.
+        let icacls = |args: &[&str]| {
+            let out = std::process::Command::new("icacls").arg(&file).args(args).output().unwrap();
+            assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stdout));
+            String::from_utf8_lossy(&out.stdout).into_owned()
+        };
+        let before = icacls(&[]);
+        icacls(&["/grant", "*S-1-1-0:(R)"]);
+        let granted = icacls(&[]);
+        assert_ne!(before, granted);
+        assert!(write_source(&file, "new\n", Some(b"old\n"), &roots).unwrap());
+        assert_eq!(std::fs::read(&file).unwrap(), b"new\r\n");
+        assert_eq!(icacls(&[]), granted);
+        drop(write_contained(&file, b"todo\n", &roots, false).unwrap());
+        assert_eq!(std::fs::read(&file).unwrap(), b"todo\n");
+        assert_eq!(icacls(&[]), granted);
+        drop(write_contained(&file, b"more\n", &roots, true).unwrap());
+        assert_eq!(std::fs::read(&file).unwrap(), b"todo\nmore\n");
+        drop(write_contained(&dir.join("new.yml"), b"n\n", &roots, false).unwrap());
+        assert_eq!(std::fs::read(dir.join("new.yml")).unwrap(), b"n\n");
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 2, "temp file left behind");
+        // A hard-linked file is written in place: both names see the new, shorter content.
+        let link = dir.join("y.rb");
+        std::fs::hard_link(&file, &link).unwrap();
+        assert!(write_source(&file, "z\n", None, &roots).unwrap());
+        assert_eq!(std::fs::read(&link).unwrap(), b"z\r\n");
+        let err = write_contained(&file, b"no\n", &roots, false).unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
+        assert_eq!(std::fs::read(&link).unwrap(), b"z\r\n");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

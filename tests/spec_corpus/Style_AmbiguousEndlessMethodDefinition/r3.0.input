@@ -112,3 +112,13 @@ def foo = true && bar
 ==> 032.rb 22 <==
 def foo = true || bar
 
+==> 033.rb 40 <==
+def foo = bar(<<~EOS) if baz
+  text
+EOS
+
+==> 034.rb 40 <==
+def foo = bar if baz(<<~EOS)
+  text
+EOS
+

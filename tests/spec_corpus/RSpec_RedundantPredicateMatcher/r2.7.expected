@@ -1,4 +1,4 @@
-==> offenses exit=1 1275 <==
+==> offenses exit=1 1447 <==
 000/000_spec.rb:1:16: C: RSpec/RedundantPredicateMatcher: Use `all` instead of `be_all`.
 000/000_spec.rb:2:16: C: RSpec/RedundantPredicateMatcher: Use `all` instead of `be_all`.
 005/005_spec.rb:1:16: C: [Correctable] RSpec/RedundantPredicateMatcher: Use `cover` instead of `be_cover`.
@@ -8,11 +8,13 @@
 009/009_spec.rb:1:16: C: [Correctable] RSpec/RedundantPredicateMatcher: Use `exist` instead of `be_exist`.
 010/010_spec.rb:1:16: C: [Correctable] RSpec/RedundantPredicateMatcher: Use `exist` instead of `be_exists`.
 011/011_spec.rb:1:16: C: [Correctable] RSpec/RedundantPredicateMatcher: Use `include` instead of `be_include`.
-012/012_spec.rb:1:16: C: [Correctable] RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+012/012_spec.rb:1:16: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+012/012_spec.rb:2:29: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+012/012_spec.rb:3:23: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
 013/013_spec.rb:1:21: C: [Correctable] RSpec/RedundantPredicateMatcher: Use `respond_to` instead of `be_respond_to`.
 014/014_spec.rb:1:16: C: [Correctable] RSpec/RedundantPredicateMatcher: Use `start_with` instead of `be_start_with`.
 
-==> autocorrect exit=1 1255 <==
+==> autocorrect exit=1 1429 <==
 000/000_spec.rb:1:16: C: RSpec/RedundantPredicateMatcher: Use `all` instead of `be_all`.
 000/000_spec.rb:2:16: C: RSpec/RedundantPredicateMatcher: Use `all` instead of `be_all`.
 005/005_spec.rb:1:16: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `cover` instead of `be_cover`.
@@ -22,7 +24,9 @@
 009/009_spec.rb:1:16: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `exist` instead of `be_exist`.
 010/010_spec.rb:1:16: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `exist` instead of `be_exists`.
 011/011_spec.rb:1:16: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `include` instead of `be_include`.
-012/012_spec.rb:1:16: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+012/012_spec.rb:1:16: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+012/012_spec.rb:2:29: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
+012/012_spec.rb:3:23: C: RSpec/RedundantPredicateMatcher: Use `match` instead of `be_match`.
 013/013_spec.rb:1:21: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `respond_to` instead of `be_respond_to`.
 014/014_spec.rb:1:16: C: [Corrected] RSpec/RedundantPredicateMatcher: Use `start_with` instead of `be_start_with`.
 
@@ -46,9 +50,6 @@ expect(foo).to exist("bar.txt")
 
 ==> corrected/011/011_spec.rb 33 <==
 expect(foo).to include(bar, baz)
-
-==> corrected/012/012_spec.rb 28 <==
-expect(foo).to match(/bar/)
 
 ==> corrected/013/013_spec.rb 40 <==
 expect("string").to respond_to(:length)

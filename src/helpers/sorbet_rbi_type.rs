@@ -3,6 +3,7 @@
 //! TypePrinter) and `Type#simplify`; plus rubocop-sorbet's `RBSParser` lookups of the RBS
 //! comments attached to a node (`rbs_annotation_after`, `rbs_signatures_before`).
 
+use crate::helpers::rbs;
 use crate::source::Source;
 use ruby_prism::Node;
 
@@ -10,6 +11,8 @@ use ruby_prism::Node;
 pub enum Key {
     Sym(String),
     Str(String),
+    /// Another literal (an RBS record's `1 => T`), which RBI prints as nothing.
+    Other(String),
 }
 
 #[derive(Clone, Debug, PartialEq, Default)]
@@ -339,6 +342,7 @@ impl Type {
                     .map(|(k, t)| match k {
                         Key::Sym(n) => format!("{n}: {}", t.to_rbi()),
                         Key::Str(n) => format!("{} => {}", crate::helpers::ruby_string::inspect(n.as_bytes()), t.to_rbi()),
+                        Key::Other(_) => String::new(),
                     })
                     .collect();
                 format!("{{ {} }}", f.join(", "))
@@ -394,6 +398,7 @@ impl Type {
                         Key::Str(n) => format!("\"{n}\" => "),
                         Key::Sym(n) if is_plain_key(n) => format!("{n}: "),
                         Key::Sym(n) => format!("\"{n}\": "),
+                        Key::Other(_) => String::new(),
                     };
                     f.push(format!("{key}{}", t.rbs_string()?));
                 }
@@ -430,8 +435,9 @@ impl Type {
                 let mut flat: Vec<Type> = Vec::new();
                 for t in ts {
                     match t.normalize() {
-                        Type::All(inner) if all => flat.extend(inner.iter().map(Type::normalize)),
-                        Type::Any(inner) if !all => flat.extend(inner.iter().map(Type::normalize)),
+                        // Normalized already: normalizing again changes nothing and takes exponential time.
+                        Type::All(inner) if all => flat.extend(inner),
+                        Type::Any(inner) if !all => flat.extend(inner),
                         t => flat.push(t),
                     }
                 }
@@ -791,495 +797,153 @@ impl From<Error> for Tr {
     }
 }
 
-// ---- RBS types (a subset of the rbs gem's parser) and RBI's RBS::TypeTranslator ----
-
-struct RbsParser<'a> {
-    s: &'a [u8],
-    i: usize,
-    vars: Vec<String>,
-}
-
-/// An RBS function (parameters and return type): positional (type, name) lists and keywords.
-#[derive(Default)]
-struct Function {
-    required: Vec<(Type, Option<String>)>,
-    optional: Vec<(Type, Option<String>)>,
-    rest: Option<(Type, Option<String>)>,
-    trailing: Vec<(Type, Option<String>)>,
-    req_kw: Vec<(String, Type)>,
-    opt_kw: Vec<(String, Type)>,
-    rest_kw: Option<(Type, Option<String>, bool)>,
-    returns: Type,
-}
-
-/// Parse results: Err(true) unsupported by the port, Err(false) an RBS::ParsingError.
-type R<T> = Result<T, bool>;
-
-const KEYWORDS: &[&str] = &[
-    "void", "untyped", "bool", "nil", "top", "bot", "self", "instance", "class", "boolish", "singleton", "true", "false",
-];
-
-impl<'a> RbsParser<'a> {
-    fn ws(&mut self) {
-        while self.i < self.s.len() && matches!(self.s[self.i], b' ' | b'\t' | b'\n' | b'\r') {
-            self.i += 1;
-        }
-    }
-    fn peek(&mut self, t: &str) -> bool {
-        self.ws();
-        self.s[self.i..].starts_with(t.as_bytes())
-    }
-    fn eat(&mut self, t: &str) -> bool {
-        if self.peek(t) {
-            self.i += t.len();
-            true
-        } else {
-            false
-        }
-    }
-    fn expect(&mut self, t: &str) -> R<()> {
-        if self.eat(t) { Ok(()) } else { Err(false) }
-    }
-    fn ident(&mut self) -> Option<String> {
-        self.ws();
-        let start = self.i;
-        while self.i < self.s.len() && (self.s[self.i].is_ascii_alphanumeric() || self.s[self.i] == b'_') {
-            self.i += 1;
-        }
-        if start == self.i || self.s[start].is_ascii_digit() {
-            self.i = start;
-            return None;
-        }
-        Some(String::from_utf8_lossy(&self.s[start..self.i]).into_owned())
-    }
-    fn at_eof(&mut self) -> bool {
-        self.ws();
-        self.i >= self.s.len()
-    }
-
-    fn union(&mut self) -> R<Type> {
-        let mut ts = vec![self.inter()?];
-        while self.eat("|") {
-            ts.push(self.inter()?);
-        }
-        Ok(if ts.len() == 1 { ts.pop().unwrap() } else { Type::Any(ts).simplify() })
-    }
-    fn inter(&mut self) -> R<Type> {
-        let mut ts = vec![self.optional()?];
-        while self.peek("&") && !self.peek("&&") {
-            self.i += 1;
-            ts.push(self.optional()?);
-        }
-        Ok(if ts.len() == 1 { ts.pop().unwrap() } else { Type::All(ts).simplify() })
-    }
-    fn optional(&mut self) -> R<Type> {
-        let mut t = self.primary()?;
-        while self.s.get(self.i) == Some(&b'?') {
-            self.i += 1;
-            t = Type::Nilable(Box::new(t)).simplify();
-        }
-        Ok(t)
-    }
-    fn args(&mut self) -> R<Vec<Type>> {
-        let mut v = Vec::new();
-        if self.eat("]") {
-            return Err(false);
-        }
-        loop {
-            v.push(self.union()?);
-            if self.eat(",") {
-                continue;
-            }
-            self.expect("]")?;
-            return Ok(v);
-        }
-    }
-    fn primary(&mut self) -> R<Type> {
-        self.ws();
-        if self.eat("(") {
-            let t = self.union()?;
-            self.expect(")")?;
-            return Ok(t);
-        }
-        if self.eat("[") {
-            if self.eat("]") {
-                return Ok(Type::Tuple(Vec::new()));
-            }
-            return Ok(Type::Tuple(self.args()?));
-        }
-        if self.eat("^") {
-            let f = self.function(true)?;
-            return Ok(proc_of(f));
-        }
-        if self.peek("{") || self.peek("\"") || self.peek("'") || self.peek(":") || self.peek("-") || self.peek("`") {
-            return Err(true);
-        }
-        if self.s.get(self.i).is_some_and(u8::is_ascii_digit) {
-            return Err(true);
-        }
-        let absolute = self.eat("::");
-        let Some(first) = self.ident() else { return Err(false) };
-        let mut segs = vec![first];
-        while self.s[self.i..].starts_with(b"::") {
-            self.i += 2;
-            segs.push(self.ident().ok_or(false)?);
-        }
-        let last = segs.last().unwrap().clone();
-        if !absolute && segs.len() == 1 && KEYWORDS.contains(&last.as_str()) {
-            return Ok(match last.as_str() {
-                "void" => Type::Void,
-                "untyped" => Type::Untyped,
-                "bool" => Type::Boolean,
-                "nil" => Type::Simple("NilClass".into()),
-                "top" => Type::Anything,
-                "bot" => Type::NoReturn,
-                "self" => Type::SelfType,
-                "instance" => Type::AttachedClass,
-                "class" => Type::Simple("Class".into()),
-                "singleton" => {
-                    self.expect("(")?;
-                    let abs = self.eat("::");
-                    let mut n = self.ident().ok_or(false)?;
-                    while self.s[self.i..].starts_with(b"::") {
-                        self.i += 2;
-                        n = format!("{n}::{}", self.ident().ok_or(false)?);
-                    }
-                    self.expect(")")?;
-                    if self.peek("[") {
-                        return Err(true);
-                    }
-                    Type::ClassOf(Box::new(Type::Simple(if abs { format!("::{n}") } else { n })), Vec::new())
-                }
-                // `boolish`, literal booleans
-                _ => return Err(true),
-            });
-        }
-        let name = format!("{}{}", if absolute { "::" } else { "" }, segs.join("::"));
-        let first_char = last.as_bytes()[0];
-        if first_char == b'_' {
-            // An interface: untyped (its arguments are parsed and dropped).
-            if self.s.get(self.i) == Some(&b'[') {
-                self.i += 1;
-                self.args()?;
-            }
-            return Ok(Type::Untyped);
-        }
-        if first_char.is_ascii_lowercase() {
-            // A type alias: camelized.
-            if segs.len() > 1 || absolute || self.peek("[") {
-                return Err(true);
-            }
-            static WORD: std::sync::LazyLock<regex::Regex> =
-                std::sync::LazyLock::new(|| regex::Regex::new(r"(?i)(?:^|_)([a-z\d]*)").unwrap());
-            let camel = WORD.replace_all(&last, |c: &regex::Captures| {
-                let m = &c[1];
-                let mut ch = m.chars();
-                ch.next().map(|f| f.to_uppercase().chain(ch).collect::<String>()).unwrap_or_default()
-            });
-            return Ok(Type::Simple(camel.into_owned()));
-        }
-        if !absolute && segs.len() == 1 && self.vars.contains(&last) {
-            return Ok(Type::TypeParameter(last));
-        }
-        if self.s.get(self.i) == Some(&b'[') {
-            self.i += 1;
-            let args = self.args()?;
-            let generic = match name.trim_start_matches("::") {
-                n @ ("Array" | "Class" | "Enumerable" | "Enumerator" | "Enumerator::Chain" | "Enumerator::Lazy" | "Hash"
-                | "Module" | "Set" | "Range") => format!("::T::{n}"),
-                _ => name,
-            };
-            return Ok(Type::Generic(generic, args));
-        }
-        Ok(Type::Simple(name))
-    }
-
-    /// A parameter list `( ... )` (or none) and `-> type`; `proc` for `^`, no block allowed.
-    fn function(&mut self, proc: bool) -> R<Function> {
-        let mut f = Function::default();
-        if self.eat("(") {
-            if self.eat("?") {
-                return Err(true);
-            }
-            if !self.eat(")") {
-                loop {
-                    self.param(&mut f)?;
-                    if self.eat(",") {
-                        continue;
-                    }
-                    self.expect(")")?;
-                    break;
-                }
-            }
-        }
-        if proc && (self.peek("{") || self.peek("?{") || self.peek("[")) {
-            return Err(true);
-        }
-        self.expect("->")?;
-        f.returns = self.optional_return()?;
-        Ok(f)
-    }
-
-    fn optional_return(&mut self) -> R<Type> {
-        self.union()
-    }
-
-    fn param_name(&mut self) -> Option<String> {
-        let save = self.i;
-        self.ws();
-        match self.ident() {
-            Some(n) if n.as_bytes()[0].is_ascii_lowercase() || n.as_bytes()[0] == b'_' => Some(n),
-            _ => {
-                self.i = save;
-                None
-            }
-        }
-    }
-
-    fn param(&mut self, f: &mut Function) -> R<()> {
-        self.ws();
-        // keyword: `name: T` / `?name: T`
-        let save = self.i;
-        let opt = self.eat("?");
-        if let Some(n) = self.ident()
-            && self.s.get(self.i) == Some(&b':')
-            && self.s.get(self.i + 1) != Some(&b':')
-        {
-            self.i += 1;
-            let t = self.union()?;
-            if opt { f.opt_kw.push((n, t)) } else { f.req_kw.push((n, t)) }
-            return Ok(());
-        }
-        self.i = save;
-        if self.eat("**") {
-            let t = self.union()?;
-            let nil = t == Type::Simple("NilClass".into());
-            let n = self.param_name();
-            f.rest_kw = Some((t, n, nil));
-            return Ok(());
-        }
-        if self.eat("*") {
-            let t = self.union()?;
-            let n = self.param_name();
-            f.rest = Some((t, n));
-            return Ok(());
-        }
-        let opt = self.eat("?");
-        let t = self.union()?;
-        let n = self.param_name();
-        if opt {
-            f.optional.push((t, n));
-        } else if f.rest.is_some() || !f.optional.is_empty() {
-            f.trailing.push((t, n));
-        } else {
-            f.required.push((t, n));
-        }
-        Ok(())
-    }
-}
-
-/// TypeTranslator#translate_function: a proc type.
-fn proc_of(f: Function) -> Type {
-    let mut params: Vec<(String, Type)> = Vec::new();
-    let mut set = |n: String, t: Type| match params.iter_mut().find(|(k, _)| *k == n) {
-        Some(slot) => slot.1 = t,
-        None => params.push((n, t)),
-    };
-    let mut index = 0;
-    for (t, n) in f.required.into_iter().chain(f.optional).chain(f.rest).chain(f.trailing) {
-        set(n.unwrap_or(format!("arg{index}")), t);
-        index += 1;
-    }
-    for (n, t) in f.req_kw.into_iter().chain(f.opt_kw) {
-        set(n, t);
-        index += 1;
-    }
-    if let Some((t, n, _)) = f.rest_kw {
-        set(n.unwrap_or(format!("arg_{index}")), t);
-    }
-    Type::Proc { params, returns: Box::new(f.returns), bind: None }
-}
-
-/// A parsed `#:` method signature: type params, function, block (required?, function).
-struct MethodType {
-    type_params: Vec<String>,
-    function: Function,
-    block: Option<(bool, Function)>,
-}
-
-fn parse_method_type(s: &str) -> R<MethodType> {
-    let mut p = RbsParser { s: s.as_bytes(), i: 0, vars: Vec::new() };
-    let mut type_params = Vec::new();
-    if p.eat("[") {
-        loop {
-            let n = p.ident().ok_or(false)?;
-            if p.peek("<") || p.peek("=") {
-                return Err(true);
-            }
-            type_params.push(n);
-            if p.eat(",") {
-                continue;
-            }
-            p.expect("]")?;
-            break;
-        }
-    }
-    p.vars = type_params.clone();
-    let mut function = Function::default();
-    if p.eat("(") {
-        if p.eat("?") {
-            return Err(true);
-        }
-        if !p.eat(")") {
-            loop {
-                p.param(&mut function)?;
-                if p.eat(",") {
-                    continue;
-                }
-                p.expect(")")?;
-                break;
-            }
-        }
-    }
-    let mut block = None;
-    let required = !p.peek("?{");
-    if p.eat("?{") || p.eat("{") {
-        if p.peek("[") {
-            return Err(true);
-        }
-        let f = p.function(true)?;
-        p.expect("}")?;
-        block = Some((required, f));
-    }
-    p.expect("->")?;
-    function.returns = p.union()?;
-    if !p.at_eof() {
-        return Err(false);
-    }
-    Ok(MethodType { type_params, function, block })
-}
-
-fn parse_type_only(s: &str) -> R<Type> {
-    let mut p = RbsParser { s: s.as_bytes(), i: 0, vars: Vec::new() };
-    let t = p.union()?;
-    if !p.at_eof() {
-        return Err(false);
-    }
-    Ok(t)
-}
-
-/// MethodTypeTranslator: the sig of a method type for the def's parameters. Err(()) on an RBI
-/// error (the signature is skipped).
-fn translate_method_type(mt: MethodType, method: &[MethodParam]) -> Result<Sig, ()> {
-    let mut sig = Sig { type_params: mt.type_params, ..Default::default() };
-    let f = mt.function;
-    let anon = |m: &MethodParam| match m {
+/// A parameter's name for RBI's `anonymous_param_name`.
+fn anonymous_name(m: &MethodParam) -> Option<String> {
+    match m {
         MethodParam::Rest(_) => Some("*".to_string()),
         MethodParam::KwRest(_) => Some("**".to_string()),
         MethodParam::Block(_) => Some("&".to_string()),
+        // No name at all, which prints no Ruby.
+        MethodParam::NoKw => Some(String::new()),
         _ => None,
-    };
-    let positional = |t: Type, n: Option<String>, index: usize| -> Result<(String, Type), ()> {
-        let name = match n {
-            Some(n) => n,
-            None => {
-                let m = method.get(index).ok_or(())?;
-                m.name().map(str::to_string).or_else(|| anon(m)).ok_or(())?
-            }
-        };
-        Ok((name, t))
+    }
+}
+
+/// MethodTypeTranslator: the sig of a method type for the def's parameters. None on an RBI error (the
+/// signature is skipped).
+fn translate_method_type(mt: rbs::MethodType, method: &[MethodParam]) -> Option<Sig> {
+    let mut sig = Sig { type_params: mt.type_params, ..Default::default() };
+    let f = mt.function;
+    let positional = |(t, n): rbs::Param, index: usize| {
+        let named = |m: &MethodParam| m.name().map(str::to_string).or_else(|| anonymous_name(m));
+        Some((n.or_else(|| method.get(index).and_then(named))?, t))
     };
     let mut index = 0;
-    for (t, n) in f.required.into_iter().chain(f.optional).chain(f.rest).chain(f.trailing) {
-        sig.params.push(positional(t, n, index)?);
+    for p in f.required.into_iter().chain(f.optional).chain(f.rest).chain(f.trailing) {
+        sig.params.push(positional(p, index)?);
         index += 1;
     }
     for (n, t) in f.req_kw.into_iter().chain(f.opt_kw) {
         sig.params.push((n, t));
         index += 1;
     }
-    if let Some((t, n, nil)) = f.rest_kw
-        && !nil
+    if let Some(p) = f.rest_kw
+        && !f.no_kw
     {
-        sig.params.push(positional(t, n, index)?);
+        sig.params.push(positional(p, index)?);
     }
     sig.returns = f.returns;
-    if let Some((required, bf)) = mt.block {
-        let Some(bp) = method.iter().find(|m| matches!(m, MethodParam::Block(_))) else { return Err(()) };
-        let name = bp.name().unwrap_or("&").to_string();
-        let t = proc_of(bf);
-        sig.params.push((name, if required { t } else { Type::Nilable(Box::new(t)).simplify() }));
+    if let Some(b) = mt.block {
+        let param = method.iter().find(|m| matches!(m, MethodParam::Block(_)))?;
+        let name = param.name().unwrap_or("&").to_string();
+        sig.params.push((name, if b.required { b.proc } else { Type::Nilable(Box::new(b.proc)) }));
     }
-    Ok(sig)
+    Some(sig)
+}
+
+/// The `#` comments written inside an RBS comment, as lines above its translation.
+fn preserve_comments(rbs: &str) -> String {
+    rbs::inner_comments(rbs).iter().map(|c| format!("{c}\n")).collect()
 }
 
 /// Spoom's RBS comment to sig translation (HumanReadableTranslator) of the comment lines above a
-/// def or accessor (`rbs_source`, one comment per line), as the cop's translated prefix. None:
-/// something the port does not translate.
-pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Option<String> {
+/// def or accessor (`rbs_source`, one comment per line), as the cop's translated prefix.
+pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Result<rbs::Parsed<String>, Tr> {
     let lines: Vec<&str> = rbs_source.split('\n').collect();
-    let method = match method_params(node) {
-        Ok(m) => m,
-        Err(_) => return None,
-    };
-    let accessor = node.as_call_node().map(|c| crate::ast::method_name(&c).to_string());
-    // node_rbs_comments: annotations and signatures (a `#: ` line and the `#|` lines below it).
+    let accessor = node.as_call_node();
+    // node_rbs_comments, from the last comment to the first: annotations and signatures (a `#: ` line
+    // and the `#|` lines below it).
     let mut annotations: Vec<&str> = Vec::new();
     let mut signatures: Vec<(usize, usize, String)> = Vec::new();
-    let mut i = 0;
-    while i < lines.len() {
-        let l = lines[i];
+    let mut aliases: Vec<(usize, usize, String)> = Vec::new();
+    let (mut continued, mut alias_continued): (Vec<usize>, Vec<usize>) = (Vec::new(), Vec::new());
+    for (i, l) in lines.iter().enumerate().rev() {
+        let join = |s: &str, more: &mut Vec<usize>| {
+            let (mut s, mut end) = (s.to_string(), i);
+            for j in more.drain(..).rev() {
+                s = format!("{s}\n{}", &lines[j][2..]);
+                end = j;
+            }
+            (i, end, s)
+        };
+        if l.starts_with("#|") {
+            continued.push(i);
+            alias_continued.push(i);
+            continue;
+        }
+        let rbs = l.strip_prefix("#:").map(crate::helpers::ruby_string::strip);
+        // collect_type_aliases
+        match rbs {
+            Some(s) if s.starts_with("type ") => aliases.push(join(s, &mut alias_continued)),
+            _ => alias_continued.clear(),
+        }
         if l.starts_with("# @") {
             annotations.push(crate::helpers::ruby_string::strip(&l[1..]));
         } else if l.starts_with("#: ") {
-            let mut s = crate::helpers::ruby_string::strip(&l[2..]).to_string();
-            let mut end = i;
-            while end + 1 < lines.len() && lines[end + 1].starts_with("#|") {
-                end += 1;
-                s = format!("{s}\n{}", &lines[end][2..]);
+            let signature = join(rbs.unwrap(), &mut continued);
+            if !signature.2.starts_with("type ") {
+                signatures.insert(0, signature);
             }
-            if !s.starts_with("type ") {
-                if s.contains('#') {
-                    return None;
-                }
-                signatures.push((i, end, s));
-            }
-            i = end;
-        } else if !l.starts_with('#') && !l.is_empty() {
-            return None;
+        } else if !l.starts_with('#') {
+            return Err(Tr::Unsupported);
         }
-        i += 1;
     }
-    let mut out: Vec<String> = lines.iter().map(|l| l.to_string()).collect();
-    let mut drop: Vec<usize> = Vec::new();
+    let fail = |f: rbs::Fail| match f {
+        rbs::Fail::Syntax => Ok(()),
+        rbs::Fail::Unsupported => Err(Tr::Unsupported),
+    };
+    let mut odd_name = false;
+    // The lines each translation replaces.
+    let mut edits: Vec<(usize, usize, String)> = Vec::new();
+    for (start, end, s) in &aliases {
+        match rbs::parse_type_alias(s) {
+            Ok(((name, t), odd)) => {
+                odd_name |= odd;
+                let text = format!("{}{name} = ::T.type_alias {{ {} }}", preserve_comments(s), t.to_rbi());
+                edits.push((*start, *end, text));
+            }
+            Err(f) => fail(f)?,
+        }
+    }
+    let method = if signatures.is_empty() { Vec::new() } else { method_params(node).map_err(|_| Tr::Raise)? };
     for (start, end, s) in &signatures {
-        let sig = if let Some(m) = &accessor {
-            let t = match parse_type_only(s) {
-                Ok(t) => t,
-                Err(true) => return None,
-                Err(false) => continue,
+        let odd_here;
+        let mut sig = if let Some(c) = &accessor {
+            let t = match rbs::parse_type(s) {
+                Ok((t, odd)) => {
+                    odd_here = odd;
+                    t
+                }
+                Err(f) => {
+                    fail(f)?;
+                    continue;
+                }
             };
             let mut sig = Sig { returns: t.clone(), ..Default::default() };
-            if m == "attr_writer" {
-                let c = node.as_call_node().unwrap();
-                let args = crate::ast::call_args(&c);
-                let [a] = args.as_slice() else { return None };
-                let name = crate::ast::node_text(a);
-                sig.params.push((name.get(1..).unwrap_or("").to_string(), t));
+            if crate::ast::method_name(c) == "attr_writer" {
+                let args = crate::ast::call_args(c);
+                let [a] = args.as_slice() else { return Err(Tr::Raise) };
+                sig.params.push((crate::ast::node_text(a).chars().skip(1).collect(), t));
             }
             sig
         } else {
-            let mt = match parse_method_type(s) {
-                Ok(mt) => mt,
-                Err(true) => return None,
-                Err(false) => continue,
+            let mt = match rbs::parse_method_type(s) {
+                Ok((mt, odd)) => {
+                    odd_here = odd;
+                    mt
+                }
+                Err(f) => {
+                    fail(f)?;
+                    continue;
+                }
             };
-            match translate_method_type(mt, &method) {
-                Ok(sig) => sig,
-                Err(()) => continue,
+            // `(?) -> T`: MethodTypeTranslator asks the untyped function for its parameters.
+            if mt.function.untyped {
+                return Err(Tr::Raise);
             }
+            let Some(sig) = translate_method_type(mt, &method) else { continue };
+            sig
         };
-        let mut sig = sig;
         for a in &annotations {
             match *a {
                 "@abstract" => sig.is_abstract = true,
@@ -1291,7 +955,7 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Option<String> {
                 }
                 "@override(allow_incompatible: :visibility)" => {
                     sig.is_override = true;
-                    sig.allow_incompatible = Some(":visibility");
+                    sig.allow_incompatible = sig.allow_incompatible.or(Some(":visibility"));
                 }
                 "@overridable" => sig.is_overridable = true,
                 "@without_runtime" => sig.without_runtime = true,
@@ -1303,122 +967,136 @@ pub fn rbs_comments_to_sigs(rbs_source: &str, node: &Node) -> Option<String> {
         {
             sig.without_runtime = true;
         }
-        out[*start] = sig_string(&sig);
-        drop.extend(start + 1..=*end);
+        odd_name |= odd_here;
+        edits.push((*start, *end, format!("{}{}", preserve_comments(s), sig_string(&sig))));
     }
-    let kept: Vec<String> = out.into_iter().enumerate().filter(|(i, _)| !drop.contains(i)).map(|(_, l)| l).collect();
-    Some(kept.join("\n"))
+    edits.sort();
+    if edits.windows(2).any(|w| w[1].0 <= w[0].1) {
+        return Err(Tr::Unsupported);
+    }
+    let mut out: Vec<&str> = Vec::new();
+    let mut at = 0;
+    for (start, end, text) in &edits {
+        out.extend(&lines[at..*start]);
+        out.push(text);
+        at = end + 1;
+    }
+    out.extend(&lines[at..]);
+    Ok((out.join("\n") + "\n", odd_name))
 }
 
-/// A sig as SigBuilder reads it: the sig, its (name, type source) parameters and return type source.
-type BuiltSig = (Sig, Vec<(String, String)>, String);
+/// SigBuilder: an RBI::Sig from a sig call, with its parameter and return types as written.
+struct SigBuilder {
+    sig: Sig,
+    params: Vec<(String, String)>,
+    returns: String,
+}
 
-/// SigBuilder: an RBI::Sig from a sig call (parameter and return types as written).
-fn sig_of(call: &ruby_prism::CallNode) -> Result<BuiltSig, Tr> {
-    let mut sig = Sig::default();
-    let mut params: Vec<(String, String)> = Vec::new();
-    let mut returns = "void".to_string();
-    sig.without_runtime = call.receiver().is_some_and(|r| crate::ast::node_text(&r).contains("T::Sig::WithoutRuntime"));
-    for a in crate::ast::call_args(call) {
-        sig.is_final = crate::ast::node_text(&a) == ":final";
-    }
-    let Some(block) = call.block().and_then(|b| b.as_block_node()) else { return Ok((sig, params, returns)) };
-    let Some(body) = block.body().and_then(|b| b.as_statements_node()) else { return Ok((sig, params, returns)) };
-    let stmts: Vec<Node> = body.body().iter().collect();
-    for stmt in stmts {
-        let mut cur = stmt.as_call_node();
-        while let Some(c) = cur {
-            let args = crate::ast::call_args(&c);
-            match crate::ast::method_name(&c) {
-                "abstract" => sig.is_abstract = true,
-                "override" => {
-                    sig.is_override = true;
-                    if !args.is_empty() {
-                        return Err(Tr::Unsupported);
-                    }
+impl<'pr> ruby_prism::Visit<'pr> for SigBuilder {
+    fn visit_call_node(&mut self, c: &ruby_prism::CallNode<'pr>) {
+        let args = args(c);
+        let argument = || {
+            let a = args.first()?;
+            // type_string: a shape without braces gets them.
+            let braceless = a.as_keyword_hash_node().is_some_and(|h| {
+                h.elements().iter().all(|e| e.as_assoc_node().is_some_and(|e| e.operator_loc().is_some()))
+            });
+            Some(if braceless { format!("{{{}}}", slice(a)) } else { slice(a).to_string() })
+        };
+        let message = c.message_loc().map_or(&b""[..], |l| l.as_slice());
+        match message {
+            b"sig" => {
+                let receiver = c.receiver();
+                self.sig.without_runtime = receiver.is_some_and(|r| slice(&r).contains("T::Sig::WithoutRuntime"));
+                for a in &args {
+                    self.sig.is_final = slice(a) == ":final";
                 }
-                "overridable" => sig.is_overridable = true,
-                "void" => returns = "void".into(),
-                "returns" => {
-                    if let Some(a) = args.first() {
-                        returns = crate::ast::node_text(a).to_string();
-                    }
-                }
-                "params" => {
-                    for a in &args {
-                        let elements: Vec<Node> = match (a.as_keyword_hash_node(), a.as_hash_node()) {
-                            (Some(h), _) => h.elements().iter().collect(),
-                            (_, Some(h)) => h.elements().iter().collect(),
-                            _ => return Err(Tr::Unsupported),
-                        };
-                        for e in elements {
-                            let Some(pair) = e.as_assoc_node() else { return Err(Tr::Unsupported) };
-                            let key = pair.key();
-                            let name = match key.as_symbol_node() {
-                                Some(s) => String::from_utf8_lossy(s.unescaped()).into_owned(),
-                                None => crate::ast::node_text(&key).trim_end_matches(':').to_string(),
-                            };
-                            params.push((name, crate::ast::node_text(&pair.value()).to_string()));
-                        }
-                    }
-                }
-                "type_parameters" => {
-                    for a in &args {
-                        sig.type_params.push(crate::ast::node_text(a).trim_start_matches(':').to_string());
-                    }
-                }
-                _ => return Err(Tr::Unsupported),
             }
-            cur = c.receiver().and_then(|r| r.as_call_node());
-            if c.receiver().is_some() && cur.is_none() {
-                return Err(Tr::Unsupported);
+            b"abstract" => self.sig.is_abstract = true,
+            b"override" => {
+                self.sig.is_override = true;
+                let hash = args.iter().find_map(|a| a.as_keyword_hash_node());
+                let incompatible = |value: &str| {
+                    hash.as_ref().is_some_and(|h| {
+                        h.elements().iter().filter_map(|e| e.as_assoc_node()).any(|e| {
+                            slice(&e.key()) == "allow_incompatible:" && slice(&e.value()) == value
+                        })
+                    })
+                };
+                self.sig.allow_incompatible = ["true", ":visibility"].into_iter().find(|v| incompatible(v));
             }
+            b"overridable" => self.sig.is_overridable = true,
+            b"params" => {
+                if let Some(a) = c.arguments() {
+                    self.visit_arguments_node(&a);
+                }
+            }
+            b"returns" => self.returns = argument().unwrap_or(std::mem::take(&mut self.returns)),
+            b"type_parameters" => {
+                self.sig.type_params.extend(args.iter().map(|a| {
+                    let name = slice(a);
+                    name.strip_prefix(':').unwrap_or(name).to_string()
+                }));
+            }
+            b"void" => self.returns = "void".into(),
+            _ => {}
         }
-        if stmt.as_call_node().is_none() {
-            return Err(Tr::Unsupported);
+        if let Some(r) = c.receiver() {
+            self.visit(&r);
+        }
+        if let Some(b) = c.block() {
+            self.visit(&b);
         }
     }
-    Ok((sig, params, returns))
+
+    fn visit_assoc_node(&mut self, a: &ruby_prism::AssocNode<'pr>) {
+        let key = a.key();
+        let name = match key.as_symbol_node() {
+            Some(s) => String::from_utf8_lossy(s.unescaped()).into_owned(),
+            None => slice(&key).strip_suffix(':').unwrap_or(slice(&key)).to_string(),
+        };
+        self.params.push((name, slice(&a.value()).to_string()));
+    }
 }
 
 /// Spoom's sigs to RBS comments translation (`positional_names: false`) of `source`, the sig nodes'
 /// region with the runtime receivers dropped, for the def or accessor `node`: the translated
 /// prefix. Ok(None): a sig is left untranslated (the cop then makes no correction).
 pub fn sigs_to_rbs_comments(source: &str, node: &Node) -> Result<Option<String>, Tr> {
+    // The translation replaces the character after a sig too, a newline after the last one.
+    let source = format!("{source}\n");
     let result = ruby_prism::parse(source.as_bytes());
     if result.errors().next().is_some() {
-        return Err(Tr::Unsupported);
+        return Err(Tr::Raise);
     }
     let program = result.node();
     let stmts: Vec<Node> = program.as_program_node().unwrap().statements().body().iter().collect();
     let accessor = node.as_call_node().map(|c| crate::ast::method_name(&c).to_string());
-    let method = method_params(node).map_err(|_| Tr::Unsupported)?;
-    let mut parts: Vec<(usize, usize, String)> = Vec::new();
-    // (sig, parameters, return type, start offset, written over several lines)
-    let mut sigs: Vec<(BuiltSig, usize, bool)> = Vec::new();
+    // (builder, start and end offsets, written over several lines)
+    let mut sigs: Vec<(SigBuilder, usize, usize, bool)> = Vec::new();
     for st in &stmts {
-        let Some(c) = st.as_call_node() else { return Err(Tr::Unsupported) };
-        if crate::ast::method_name(&c) != "sig" {
-            return Err(Tr::Unsupported);
-        }
-        let ok_recv = c.receiver().is_none_or(|r| crate::ast::node_text(&r).contains("T::Sig::WithoutRuntime"));
-        if !ok_recv {
+        let Some(c) = st.as_call_node().filter(|c| c.message_loc().is_some_and(|l| l.as_slice() == b"sig")) else {
+            // Code between two sigs, kept unless Spoom translates something in it.
+            if ["sig", "attr_", "def", "type_member"].iter().any(|w| slice(st).contains(w)) {
+                return Err(Tr::Unsupported);
+            }
+            continue;
+        };
+        let receiver = c.receiver();
+        if !receiver.is_none_or(|r| r.as_self_node().is_some() || slice(&r).contains("T::Sig::WithoutRuntime")) {
             return Ok(None);
         }
-        let (sig, params, returns) = sig_of(&c)?;
-        let loc = st.location();
-        let multiline = source[loc.start_offset()..loc.end_offset()].contains('\n');
-        sigs.push(((sig, params, returns), loc.start_offset(), multiline));
-        parts.push((loc.start_offset(), loc.end_offset(), String::new()));
+        let mut b = SigBuilder { sig: Sig::default(), params: Vec::new(), returns: "void".into() };
+        ruby_prism::Visit::visit_call_node(&mut b, &c);
+        let (start, end) = (st.location().start_offset(), st.location().end_offset());
+        sigs.push((b, start, end, source[start..end].contains('\n')));
     }
-    if sigs.is_empty() {
+    if sigs.is_empty() || (accessor.is_some() && sigs.iter().any(|s| s.0.sig.is_abstract)) {
         return Ok(None);
     }
-    if accessor.is_some() && sigs.iter().any(|s| s.0.0.is_abstract) {
-        return Ok(None);
-    }
+    let method = method_params(node).map_err(|_| Tr::Raise)?;
+    let any = |f: &dyn Fn(&Sig) -> bool| sigs.iter().any(|s| f(&s.0.sig));
     let mut annotations = String::new();
-    let any = |f: &dyn Fn(&Sig) -> bool| sigs.iter().any(|s| f(&s.0.0));
     if any(&|s| s.without_runtime) {
         annotations.push_str("# @without_runtime\n");
     }
@@ -1429,42 +1107,42 @@ pub fn sigs_to_rbs_comments(source: &str, node: &Node) -> Result<Option<String>,
         annotations.push_str("# @abstract\n");
     }
     if any(&|s| s.is_override) {
-        annotations.push_str("# @override\n");
+        let value = ["true", ":visibility"].into_iter().find(|v| any(&|s| s.allow_incompatible == Some(v)));
+        annotations.push_str("# @override");
+        if let Some(v) = value {
+            annotations.push_str(&format!("(allow_incompatible: {v})"));
+        }
+        annotations.push('\n');
     }
     if any(&|s| s.is_overridable) {
         annotations.push_str("# @overridable\n");
     }
-    for (k, ((sig, params, returns), start, multiline)) in sigs.into_iter().enumerate() {
-        let mut sig = sig;
+    let mut result = annotations;
+    let mut at = 0;
+    for (b, start, end, multiline) in sigs {
+        let mut sig = b.sig;
         let parse = |s: &str| parse_string(s).map_err(|_| Tr::Raise);
-        sig.params = params.iter().map(|(n, t)| Ok((n.clone(), parse(t)?))).collect::<Result<_, Tr>>()?;
-        sig.returns = parse(&returns)?;
         let text = match &accessor {
-            Some(m) if m == "attr_writer" && !sig.params.is_empty() && sig.returns == Type::Void => {
-                sig.params[0].1.rbs_string()?
+            // print_attr_sig reads one type only.
+            Some(m) if m == "attr_writer" && !b.params.is_empty() && b.returns == "void" => {
+                parse(&b.params[0].1)?.rbs_string()?
             }
-            Some(_) => sig.returns.rbs_string()?,
-            None => print_method_sig(&method, &sig, multiline)?,
+            Some(_) => parse(&b.returns)?.rbs_string()?,
+            None => {
+                sig.params = b.params.iter().map(|(n, t)| Ok((n.clone(), parse(t)?))).collect::<Result<_, Tr>>()?;
+                sig.returns = parse(&b.returns)?;
+                print_method_sig(&method, &sig, multiline)?
+            }
         };
         let line_start = source[..start].rfind('\n').map_or(0, |i| i + 1);
-        let indent = " ".repeat(source[line_start..start].chars().count());
-        let mut out = String::new();
-        for (i, l) in text.split_inclusive('\n').enumerate() {
-            if i == 0 {
-                out.push_str(&format!("#: {l}"));
-            } else {
-                out.push_str(&format!("{indent}#| {l}"));
-            }
-        }
-        if k == 0 {
-            out = format!("{annotations}{out}");
-        }
-        parts[k].2 = out;
+        let indent = " ".repeat(start - line_start);
+        result.push_str(source.get(at..start).unwrap_or(""));
+        result.push_str("#: ");
+        result.push_str(&text.replace('\n', &format!("\n{indent}#| ")));
+        result.push('\n');
+        at = end + source[end..].chars().next().map_or(0, char::len_utf8);
     }
-    let mut result = source.to_string();
-    for (s, e, t) in parts.into_iter().rev() {
-        result.replace_range(s..e, &t);
-    }
+    result.push_str(&source[at..]);
     Ok(Some(result))
 }
 

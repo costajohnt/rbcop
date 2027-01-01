@@ -1,0 +1,440 @@
+	(?i)(?<=x[[:alpha:]é])	invalid pattern in look-behind: /(?i)(?<=x[[:alpha:]é])/
+	(?i)(?<=x[[:alpha:]])	
+	(?i)(?<=x[ßé])	invalid pattern in look-behind: /(?i)(?<=x[ßé])/
+	(?i)(?<=x[ß])	
+	(?i)(?<=x[^ß])	
+	(?i)(?<=x\p{Upper})	invalid pattern in look-behind: /(?i)(?<=x\p{Upper})/
+	(?i)(?<=x\p{Greek})	invalid pattern in look-behind: /(?i)(?<=x\p{Greek})/
+	(?i)(?<=x\p{Nd}é)	
+	(?i)(?<=x[[:digit:]é])	
+	(?i)(?<=x[ߐ-߿])	
+	(?i)(?<=x[À-ÿ])	invalid pattern in look-behind: /(?i)(?<=x[À-ÿ])/
+	(?i)(?<=x[a-zß&&[^ß]])	
+	(?iu)(?<=x[\wé])	invalid pattern in look-behind: /(?iu)(?<=x[\wé])/
+	(?i)(?<=x[\Wé])	invalid pattern in look-behind: /(?i)(?<=x[\Wé])/
+	(?<=(a|bc))	invalid pattern in look-behind: /(?<=(a|bc))/
+	(?<=(a|bc))(?<n>x)	
+	(?<=(?:a|bc))	
+	(?(1)a|b|c)(d)	invalid conditional pattern: /(?(1)a|b|c)(d)/
+	(a)(?(1)a|b|c)	invalid conditional pattern: /(a)(?(1)a|b|c)/
+	(?<a>x)(?<a>y)\g<a>	multiplex definition name <a> call: /(?<a>x)(?<a>y)\g<a>/
+	(?<a>\g<a>)	never ending recursion: /(?<a>\g<a>)/
+	(?<a>x\g<a>?)	
+	(?<=(?<n>\g<n>|x))	never ending recursion: /(?<=(?<n>\g<n>|x))/
+	(x)(?<=\g<1>)	
+	\g<0>	never ending recursion: /\g<0>/
+	a\g<0>?	
+	\p{Script=Greek}	invalid character property name {Script=Greek}: /\p{Script=Greek}/
+	\p{Alpha	invalid character property name {Alph}: /\p{Alpha/
+	(?i-z)	undefined group option: /(?i-z)/
+	あ-\ 	
+s	\␤	
+	|-(?-x)(?:\z-)*+	
+s		
+u		
+	(?=|)b	
+	|b*+|	
+u	|\y|(?x:あ|)(?u)0{1}	
+	\g<é>{1,1}	undefined name <é> reference: /\g<é>{1,1}/
+	ß	
+	\z 	
+		
+x	#\g<{2}?|(?#\))?|ß{100001}a	
+	|\k<2>. 	invalid backref number/name: /|\k<2>. /
+	\-|-	
+n	|	
+s	||\o{17}	
+	a\k'm'	undefined name <m> reference: /a\k'm'/
+ex		
+	\Bß{,3}0	
+	(?x:ab{3,2}ß)あb	upper is smaller than lower in repeat range: /(?x:ab{3,2}ß)あb/
+	(?=){1,1}a{1,2}{3}(b)	
+	\P{L{2,2}?\p{a(b}|	invalid character property name {L}: /\P{L{2,2}?\p{a(b}|/
+	|	
+	0{2\x(?x:(?(3) )あ??)	invalid hex escape: /0{2\x(?x:(?(3) )あ??)/
+n	\q{0}あ{99999999999	U+3042 from UTF-8 to ASCII-8BIT
+n	0{2}+\-*+\R|	
+	\g<0>{2}?\N{2}?-	never ending recursion: /\g<0>{2}?\N{2}?-/
+e	0{2,2}?(?i-m)a	
+e	|\k<1>(?-a: +*\Bé||(?<!))	undefined group option: /|\k<1>(?-a: +*\B\x{8FABB1}||(?<!))/
+s	(?#\))\X(?s:|cß{2,3})|(?a)*+c??|0	U+00DF from UTF-8 to Windows-31J
+	\q*+a	
+x	|-	
+ex	\\\g'0'\␤{1,1}	never ending recursion: /\\\g'0'\␤{1,1}/x
+	a(?((?mi-x:){2}?ß{2,3}-|あ|)0	invalid conditional pattern: /a(?((?mi-x:){2}?ß{2,3}-|あ|)0/
+	|c\o{17}	
+	(?s:あ{3,}-{100001|[^]|\k<a.b>c)?	undefined group option: /(?s:あ{3,}-{100001|[^]|\k<a.b>c)?/
+e		
+ex	b{3,}a?	
+u	|[^\p{^Foo}]\8\A]\(	invalid character property name {Foo}: /|[^\p{^Foo}]\8\A]\(/
+	b[あ]	
+x	0a{2(?i){2,3}|	target of repeat operator is not specified: /0a{2(?i){2,3}|/x
+s	|(?(\d)(?m-i)b*+	invalid conditional pattern: /|(?(\d)(?m-i)b*+/
+	|b\(	
+	é	
+	ßß(|\Z-{,3})|-ß{2,3}	
+s	|é (?i:)|b{3,}é+*0?	U+00E9 from UTF-8 to Windows-31J
+	a(?'n'0{0}||aß)0{1,1}	
+n	-あ|\k''0{,}	U+3042 from UTF-8 to ASCII-8BIT
+	0	
+n	あ+	U+3042 from UTF-8 to ASCII-8BIT
+	|(?(<n>)0)	undefined name <n> reference: /|(?(<n>)0)/
+n	é(?<=c{2) { 2}|c	U+00E9 from UTF-8 to ASCII-8BIT
+	\o{17}	
+	<b{2}+ |(?~)(?#\))あ	
+	|(?:|\303\251{,}(a{2}?\w)){100001	too big number for repeat range: /|(?:|\303\251{,}(a{2}?\w)){100001/
+	ß{3,2}|\kn+	upper is smaller than lower in repeat range: /ß{3,2}|\kn+/
+	 0	
+n	\ |\k<1>\g<00>b{1,2}{3}	invalid group name <0>: /\ |\k<1>\g<00>b{1,2}{3}/
+	\H*a{1,2}{3}	
+	(?#\)){,3}|あ{2}?b	target of repeat operator is not specified: /(?#\)){,3}|あ{2}?b/
+	b	
+s	a\C-é	U+00E9 from UTF-8 to Windows-31J
+x	{[{$&]	
+ex	|	
+	ああ(?~é+(?i-あ+*\g<0>*(?#é)|[$&\B])	undefined group option: /ああ(?~é+(?i-あ+*\g<0>*(?#é)|[$&\B])/
+n	(?-a:\[あ{100001})*+ a	U+3042 from UTF-8 to ASCII-8BIT
+n	(?:b\b0{3,}|(?u)){2}+b*+|	
+n	[=z-ß>\P{L u}]{2}?b(?a)||a\k'n+'	U+00DF from UTF-8 to ASCII-8BIT
+u	\k<-1>{2}|c+*\w{,3}	invalid backref number/name: /\k<-1>{2}|c+*\w{,3}/
+	(?'n')é(?a)+	target of repeat operator is not specified: /(?'n')é(?a)+/
+s	(?^:ß-)	U+00DF from UTF-8 to Windows-31J
+	\# 	
+	||	
+n		
+	\xE3\x81\x82*	
+e	|b 	
+n	aa{,3}|	
+n	a{100001}	too big number for repeat range: /a{100001}/
+ex	\/\k<-1>{2}|	invalid backref number/name: /\/\k<-1>{2}|/x
+x	[\R\v\P{L u}[:^alphax:]]{|#?	invalid POSIX bracket type: /[\R\v\P{L u}[:^alphax:]]{|#?/x
+	--{100001}|\x41	too big number for repeat range: /--{100001}|\x41/
+e	|\kn{2}+a\Z	
+x	-(?s:|é.c?)|あ(?>\k<|é{,})?c| .	undefined group option: /-(?s:|é.c?)|あ(?>\k<|é{,})?c| ./x
+	|\b\kn\12	
+u	\u0041 {,}	
+ex	é{100001	too big number for repeat range: /\x{8FABB1}{100001/x
+	(?([^,&&]{2c(?i){99999999999)	invalid conditional pattern: /(?([^,&&]{2c(?i){99999999999)/
+e	|	
+s	a|あ\k<+	invalid char in group name <+>: /a|\x{82A0}\k<+/
+x	(?<=-)\k<1>	invalid backref number/name: /(?<=-)\k<1>/x
+e	a(?^:)(?#é	undefined group option: /a(?^:)(?#\x{8FABB1}/
+e	a	
+s	\M-?|\g<00>	invalid group name <0>: /\M-?|\g<00>/
+	(|a{2,2}?(?i-b{2,3}\g<n>|))	undefined group option: /(|a{2,2}?(?i-b{2,3}\g<n>|))/
+	あ|	
+n	a{2}0|	
+	\kn{0}\){2,2}?0	
+	(?m-i){a{2}(é)	
+e	b-(?<=[\C-&]ß|){,3}|a	
+	\gn	
+	a\u	too short escape sequence: /a\u/
+n	a|[^]	empty char-class: /a|[^]/
+	|ß{1,1}\Q(?u:bc)	
+u	(?(1))	invalid backref number/name: /(?(1))/
+x	c{100001}-	too big number for repeat range: /c{100001}-/x
+	(?u){0}|\p{}b\H	target of repeat operator is not specified: /(?u){0}|\p{}b\H/
+	(?^:-)||\a	undefined group option: /(?^:-)||\a/
+	|\H{2}?	
+ex	b	
+ex	\/|	
+ex	|a{1}a\g'2'	undefined group <2> reference: /|a{1}a\g'2'/x
+	(?<n>\g<||'){é{2}-|	invalid group name <||'){é{2}-|>: /(?<n>\g<||'){é{2}-|/
+s	(?R)){3,}\(	undefined group option: /(?R)){3,}\(/
+n	é |	U+00E9 from UTF-8 to ASCII-8BIT
+e	\d{1,2}{3}	
+u	|	
+n	[\e]{2,2}?\ {0}	
+ex	a{ 2}	
+	(?()é\[*+	invalid conditional pattern: /(?()é\[*+/
+e	|(?<n>-)\q|ß{0}[^\[]ß	
+u	(?a){2}+b {2}	target of repeat operator is not specified: /(?a){2}+b {2}/
+ex	>|c*+\#{100001} {2,3}	too big number for repeat range: />|c*+\#{100001} {2,3}/x
+	\k<-1>{,3}b|a[]é|	invalid backref number/name: /\k<-1>{,3}b|a[]é|/
+ex	\p{Hiragana}a(?&n)ßa)|	undefined group option: /\p{Hiragana}a(?&n)\x{8FA9CE}a)|/x
+x	\X{1}(?s:)\Q{2,3}	undefined group option: /\X{1}(?s:)\Q{2,3}/x
+	\q{ 2}	
+x	\kn	
+x	(?P<n>){ 2}	undefined group option: /(?P<n>){ 2}/x
+	\t|[],0{3,2}|0\cA0*	empty char-class: /\t|[],0{3,2}|0\cA0*/
+s	(?<=-*-|)0+*|éb	U+00E9 from UTF-8 to Windows-31J
+s	é|c|={2}?	U+00E9 from UTF-8 to Windows-31J
+	\Nあ*	
+n	|(?#é*+|	U+00E9 from UTF-8 to ASCII-8BIT
+u	(?(x)|){0}(?-a:)+|/{3,}.	invalid conditional pattern: /(?(x)|){0}(?-a:)+|\/{3,}./
+	a	
+x		
+s	\k<n+1>\uc|[a<ß-[:alpha:]]*bあ*	U+00DF from UTF-8 to Windows-31J
+	ß\u{41 42}	
+	(?u:\n+\k<1>}{2,2}?){ 2}(?<n>)	numbered backref/call is not allowed. (use name): /(?u:\n+\k<1>}{2,2}?){ 2}(?<n>)/
+u	[]\z{3,}	empty char-class: /[]\z{3,}/
+e	ca\R|\k<{|	invalid group name <{|>: /ca\R|\k<{|/
+	|\g<0>	never ending recursion: /|\g<0>/
+	(?<=b)a{2}?	
+	0(?-a:(){100001)	undefined group option: /0(?-a:(){100001)/
+e	a{\p{a(b}{2}+	invalid character property name {a}: /a{\p{a(b}{2}+/
+u	[^\d]	
+x	(?<=#\e0)(?!) {2}?	end pattern with unmatched parenthesis: /(?<=#\e0)(?!) {2}?/x
+	\g<*+(?<n>\v(?x:>)\[{3,2}|a)*あ	upper is smaller than lower in repeat range: /\g<*+(?<n>\v(?x:>)\[{3,2}|a)*あ/
+u	a?]??	
+e	b	
+x	\h[]	empty char-class: /\h[]/x
+e	ß*+\N{	
+e	[]|(?<n>(?=)\u{41+*(?<|あc)){,3}	invalid Unicode list: /[]|(?<n>(?=)\u{41+*(?<|\x{A4A2}c)){,3}/
+	,{1}\y|-\Z{2,3}	
+	\g<-1>	invalid backref number/name: /\g<-1>/
+	[]0{2}+\k<*||\s	empty char-class: /[]0{2}+\k<*||\s/
+x	é{3,2}a{3,2}a|b	upper is smaller than lower in repeat range: /é{3,2}a{3,2}a|b/x
+	é{,}|\kn(?(x)あb)?(a){2,2}?	invalid conditional pattern: /é{,}|\kn(?(x)あb)?(a){2,2}?/
+s	\-{b(?P<n>é(?u)\t{2}){3,2}	U+00E9 from UTF-8 to Windows-31J
+ex	あ{0}	
+e	\(	
+	(?-x)ß{2}||\Ma	too short meta escape: /(?-x)ß{2}||\Ma/
+	(?<=ß)ß{99999999999\a	too big number for repeat range: /(?<=ß)ß{99999999999\a/
+ex	(?<0|\N-{ 2}c)\p{^Alpha}||	invalid group name <0|\N-{ 2}c>: /(?<0|\N-{ 2}c)\p{^Alpha}||/x
+u	[^&&0\e]\g<00>{3,}\k<n>{2}	invalid group name <0>: /[^&&0\e]\g<00>{3,}\k<n>{2}/
+	(?i--|)あ	undefined group option: /(?i--|)あ/
+u	a+*(?!-|\p{Hiragana}){2}a	
+u	\s(?(<n>))+*||	undefined name <n> reference: /\s(?(<n>))+*||/
+	-{100001|(?&n)){1}[\10/]\E|\g<0>	too big number for repeat range: /-{100001|(?&n)){1}[\10\/]\E|\g<0>/
+	|(?<=)|\g<00>	invalid group name <0>: /|(?<=)|\g<00>/
+	(?^:-{3,2})|a	undefined group option: /(?^:-{3,2})|a/
+n	-{100001|[#\Z\B#] {,3}|a	too big number for repeat range: /-{100001|[#\Z\B#] {,3}|a/
+e	[^あ-z\M-]|-a{2,2}?	too short escaped multibyte character: /[^\x{A4A2}-z\M-]|-a{2,2}?/
+	b\g<{	invalid group name <{>: /b\g<{/
+	(?#\)){2,2}?b{0	target of repeat operator is not specified: /(?#\)){2,2}?b{0/
+u	|\H|(?i-)+ß	target of repeat operator is not specified: /|\H|(?i-)+ß/
+	\g<{100001}||(?d:(?(<n>)\s{1})*+あ)	unmatched close parenthesis: /\g<{100001}||(?d:(?(<n>)\s{1})*+あ)/
+	é|\g<-x>|\y(?<!b)*+c??	invalid group name <-x>: /é|\g<-x>|\y(?<!b)*+c??/
+x	|あ\Z[]{2	empty char-class: /|あ\Z[]{2/x
+	 {1}\M{99999999999	too short meta escape: / {1}\M{99999999999/
+	()\X{100001	too big number for repeat range: /()\X{100001/
+s	a(?u){100001}	too big number for repeat range: /a(?u){100001}/
+u	ßß{ 2}\k<n>{2}?|	undefined name <n> reference: /ßß{ 2}\k<n>{2}?|/
+n	ab{1}(?u){2}+|[:\x61-あ]{1}-あ+*	U+3042 from UTF-8 to ASCII-8BIT
+	-(?u:)+){100001}	unmatched close parenthesis: /-(?u:)+){100001}/
+e	あ{99999999999あc??	too big number for repeat range: /\x{A4A2}{99999999999\x{A4A2}c??/
+	\uD800(?<aa{100001}b)|-{3,}	invalid Unicode range: /\uD800(?<aa{100001}b)|-{3,}/
+	c{3,2}	upper is smaller than lower in repeat range: /c{3,2}/
+	(?~\p{L u{2 é){100001|-{ 2}\xC3	too short escaped multibyte character: /(?~\p{L u{2 é){100001|-{ 2}\xC3/
+s	|\Nb{99999999999|	too big number for repeat range: /|\Nb{99999999999|/
+n	\g<->?	invalid group name <->?>: /\g<->?/
+u	\p{word}\K{3,2}	upper is smaller than lower in repeat range: /\p{word}\K{3,2}/
+u	(?:(?<){1,1}ab){0} 	invalid group name <){1,1}ab){0} >: /(?:(?<){1,1}ab){0} /
+	|b0{0}(?(<n>)||b)+	undefined name <n> reference: /|b0{0}(?(<n>)||b)+/
+	\A{2,3}[^\P{Greek&&]{2|\){3,2}a	invalid character property name {Greek&&]}: /\A{2,3}[^\P{Greek&&]{2|\){3,2}a/
+	|[[^\P{alnum}]\N\9\b]|\M*+	too short meta escape: /|[[^\P{alnum}]\N\9\b]|\M*+/
+	\g<0>\H	never ending recursion: /\g<0>\H/
+ex	ßa\B|[&a-a]\k<n>{2,2}?(?0{1,1})	undefined name <n> reference: /\x{8FA9CE}a\B|[&a-a]\k<n>{2,2}?(?0{1,1})/x
+	(?#c)(?a:0{2}\g<1>0|b{2,3}){0}	undefined group <1> reference: /(?#c)(?a:0{2}\g<1>0|b{2,3}){0}/
+x	a\k'n+1'b	undefined name <n> reference: /a\k'n+1'b/x
+n	|\K(?i-z:\xA9{2\#{2})|é{3,2}	U+00E9 from UTF-8 to ASCII-8BIT
+s	あ\k<n>|(?@)0{99999999999|\e0ß	U+00DF from UTF-8 to Windows-31J
+s	\p{emoji}	invalid character property name {emoji}: /\p{emoji}/
+	あ{2}+|\u{1234567}	invalid Unicode range: /あ{2}+|\u{1234567}/
+n	|[\0[あ-\t␤]] 	U+3042 from UTF-8 to ASCII-8BIT
+	[^]|b{1,1}	empty char-class: /[^]|b{1,1}/
+e	 c*\g<0	group name is empty: / c*\g<0/
+e	\N\k<-1>{|\\{,}	invalid backref number/name: /\N\k<-1>{|\\{,}/
+	[^[][&&\B]&-z]\\	premature end of char-class: /[^[][&&\B]&-z]\\/
+s	b:(?<m>aa|あ?[]b{1,1})	empty char-class: /b:(?<m>aa|\x{82A0}?[]b{1,1})/
+ex	 0{100001}	too big number for repeat range: / 0{100001}/x
+n	|\p{Greek}{1,2}{3}(?m-i)	invalid character property name {Greek}: /|\p{Greek}{1,2}{3}(?m-i)/
+	c{2\gn\g'é'{,3}	undefined name <é> reference: /c{2\gn\g'é'{,3}/
+	(?<m>あ{2}+(?u: { 2}c{0})\k'-1')|\s	numbered backref/call is not allowed. (use name): /(?<m>あ{2}+(?u: { 2}c{0})\k'-1')|\s/
+s	|(?i-[]+*|(?~)0é{ 2})\kn{2,2}?	U+00E9 from UTF-8 to Windows-31J
+	あ|\g'0'{,3}[あ\#]	never ending recursion: /あ|\g'0'{,3}[あ\#]/
+x	(?a:\xA9{1}) {2}+	invalid multibyte escape: /(?a:\xA9{1}) {2}+/x
+x	b(?=){3,2}|\s	upper is smaller than lower in repeat range: /b(?=){3,2}|\s/x
+s	(?'n'a *é|é){2}-{2(?u)|	U+00E9 from UTF-8 to Windows-31J
+ex	a{2}?\P{^Alpha}{3,2}	upper is smaller than lower in repeat range: /a{2}?\P{^Alpha}{3,2}/x
+s	\P{In_Basic_Latin}\sb{2,3}	invalid character property name {In_Basic_Latin}: /\P{In_Basic_Latin}\sb{2,3}/
+	(?-x:|ß*+)?|[]	empty char-class: /(?-x:|ß*+)?|[]/
+x	(?<!-\k'-x')|	invalid group name <-x>: /(?<!-\k'-x')|/x
+	-\g'm'|	undefined name <m> reference: /-\g'm'|/
+e	|\g<a1>	undefined name <a1> reference: /|\g<a1>/
+s	(?-x:0\é)	U+00E9 from UTF-8 to Windows-31J
+n	[^]{2(?&n))0	empty char-class: /[^]{2(?&n))0/
+x	-?[??(?'n'(?-a:){2})	premature end of char-class: /-?[??(?'n'(?-a:){2})/x
+x	(?(x)\u{110000}?)	invalid Unicode range: /(?(x)\u{110000}?)/x
+n	\Gß|\u0041	U+00DF from UTF-8 to ASCII-8BIT
+	(?x){2,3}	target of repeat operator is not specified: /(?x){2,3}/
+x	|\g'n␤'*é	undefined name <n␤> reference: /|\g'n␤'*\u00E9/x
+ex	b\g<-	invalid group name <->: /b\g<-/x
+	(?!(?<=\e{2,2}?(?#\))??|b|)あ )0\h	invalid pattern in look-behind: /(?!(?<=\e{2,2}?(?#\))??|b|)あ )0\h/
+n	 {100001|(?<=\K|(?(x)\u12)\H){2}c	invalid Unicode escape: / {100001|(?<=\K|(?(x)\u12)\H){2}c/
+e	\g<-1>|(?=aa*){ 2}	invalid backref number/name: /\g<-1>|(?=aa*){ 2}/
+s	 ß{\kn	U+00DF from UTF-8 to Windows-31J
+u	|-[^]|-	empty char-class: /|-[^]|-/
+n	-{,}éa{	U+00E9 from UTF-8 to ASCII-8BIT
+x	\g<00>{1,1}	invalid group name <0>: /\g<00>{1,1}/x
+ex	|(?<=[&&&&\d-あ>]|)	unmatched range specifier in char-class: /|(?<=[&&&&\d-\x{A4A2}>]|)/x
+u	\g<0-{100001	invalid char in group name <-{100001>: /\g<0-{100001/
+x	é){2,2}?(?i:){1,2}{3}|	unmatched close parenthesis: /é){2,2}?(?i:){1,2}{3}|/x
+s	|ß	U+00DF from UTF-8 to Windows-31J
+	c\N{3,2}|ß	upper is smaller than lower in repeat range: /c\N{3,2}|ß/
+	|(?<=(?-x)\Q{ 2}|あ|(?<=))a	invalid pattern in look-behind: /|(?<=(?-x)\Q{ 2}|あ|(?<=))a/
+e	c\C-é0{2,2}?|\gn	too short control escape: /c\C-\x{8FABB1}0{2,2}?|\gn/
+ex	 +(?(x)あ*+a{99999999999|a{3,})\w	target of repeat operator is not specified: / +(?(x)\x{A4A2}*+a{99999999999|a{3,})\w/x
+	\xA4\xA2 (?('n'))	invalid multibyte escape: /\xA4\xA2 (?('n'))/
+n	(?<![␤]{3,}あ{2,3})*\ 	U+3042 from UTF-8 to ASCII-8BIT
+e	\M-a+|ß*+	too short escaped multibyte character: /\M-a+|\x{8FA9CE}*+/
+u	\v(?(.\W){3,}||	invalid conditional pattern: /\v(?(.\W){3,}||/
+	\z{2,3}(?('n')0{100001})(?P<n>)|	undefined name <n> reference: /\z{2,3}(?('n')0{100001})(?P<n>)|/
+e	(?( *+(?>)(a#*\d){3,})é\g<00>|a	invalid conditional pattern: /(?( *+(?>)(a#*\d){3,})\x{8FABB1}\g<00>|a/
+	あ(?a:-{2}?)[ [:alpha:&&]	premature end of char-class: /あ(?a:-{2}?)[ [:alpha:&&]/
+	|[]\p{greek}	empty char-class: /|[]\p{greek}/
+	(?(x))\]\A	invalid conditional pattern: /(?(x))\]\A/
+ex	ß{1,2}{3}(?|\k<-0>|\Q)\uD800	invalid Unicode range: /\x{8FA9CE}{1,2}{3}(?|\k<-0>|\Q)\uD800/x
+n	あ\N{,3}a*	U+3042 from UTF-8 to ASCII-8BIT
+	|(?'n'a*a*+|\k<-1-0>{3,2}0*)|)	upper is smaller than lower in repeat range: /|(?'n'a*a*+|\k<-1-0>{3,2}0*)|)/
+e	(?m-i)[\Qb\xA9]+*(?'n')	too short escaped multibyte character: /(?m-i)[\Qb\xA9]+*(?'n')/
+	\u{ 2}b(?<!\N{2}?a)*	invalid pattern in look-behind: /\u{ 2}b(?<!\N{2}?a)*/
+e	{{3,2}b{,}é|\gnあ	upper is smaller than lower in repeat range: /{{3,2}b{,}\x{8FABB1}|\gn\x{A4A2}/
+	\g<0>(?!ß(?a))*+0{2,2}?|	never ending recursion: /\g<0>(?!ß(?a))*+0{2,2}?|/
+e	\nc{2}?[]{3,}|	empty char-class: /\nc{2}?[]{3,}|/
+n	.ßé	U+00DF from UTF-8 to ASCII-8BIT
+	\o{17}b{2}?(?(3)-)|	invalid backref number/name: /\o{17}b{2}?(?(3)-)|/
+	(?-a:\g<00|\x82\xA0)(?i-z:ßa)	invalid multibyte escape: /(?-a:\g<00|\x82\xA0)(?i-z:ßa)/
+x	|(?(3)|)\-{2}+	invalid backref number/name: /|(?(3)|)\-{2}+/x
+s	(?|)??(?#é{99999999999|	U+00E9 from UTF-8 to Windows-31J
+x	(?a){2}-(?a)|	target of repeat operator is not specified: /(?a){2}-(?a)|/x
+s	 {3,2}	upper is smaller than lower in repeat range: / {3,2}/
+ex	[[\#a-\t]]][^=\w]é|あ{1,2}{3}0	empty range in char class: /[[\#a-\t]]][^=\w]\x{8FABB1}|\x{A4A2}{1,2}{3}0/x
+n	0{1,1}\k''|#bc	group name is empty: /0{1,1}\k''|#bc/
+n	\Ca0	too short control escape: /\Ca0/
+e	(?#\)){,}(?<=|){2}+\k<-1>{2,3}	invalid backref number/name: /(?#\)){,}(?<=|){2}+\k<-1>{2,3}/
+e	(?a:)*|-\u{41+*\gn	invalid Unicode list: /(?a:)*|-\u{41+*\gn/
+ex	\x{41}b{99999999999|a0(?x)	invalid hex escape: /\x{41}b{99999999999|a0(?x)/x
+u	|\E(?-x){2}	target of repeat operator is not specified: /|\E(?-x){2}/
+	\gn{1,1}(?^:é-| )\u{110000}	invalid Unicode range: /\gn{1,1}(?^:é-| )\u{110000}/
+	0?(?=|\sb\p{^Alpha}{)|\xC3	too short escaped multibyte character: /0?(?=|\sb\p{^Alpha}{)|\xC3/
+u	b|\M-\M-a*	duplicate meta escape: /b|\M-\M-a*/
+u	|あ\g<n>{2}?	undefined name <n> reference: /|あ\g<n>{2}?/
+	\c\q|-{3,2}	unexpected escape sequence: /\c\q|-{3,2}/
+x	 {2,3}-(?#\))+*	target of repeat operator is not specified: / {2,3}-(?#\))+*/x
+	\Xa|\M-\M-a{2}\t{2,2}?	duplicate meta escape: /\Xa|\M-\M-a{2}\t{2,2}?/
+s	|(?#c)??あ*	target of repeat operator is not specified: /|(?#c)??\x{82A0}*/
+n	(a{,}){99999999999|あ{,}	U+3042 from UTF-8 to ASCII-8BIT
+ex	\k<1>{ 2}|c	invalid backref number/name: /\k<1>{ 2}|c/x
+	|\k<-1>| {3,} c	invalid backref number/name: /|\k<-1>| {3,} c/
+	\k<1>{3,}\o{17}|c{,}(?i:b {3,2})0	upper is smaller than lower in repeat range: /\k<1>{3,}\o{17}|c{,}(?i:b {3,2})0/
+ex	(?<=\P{In_Basic_Latin}{2})	invalid character property name {In_Basic_Latin}: /(?<=\P{In_Basic_Latin}{2})/x
+	[[:^space:\Eß0-9]|	premature end of char-class: /[[:^space:\Eß0-9]|/
+x	[^]{1,1}0\p{é}{100001}	empty char-class: /[^]{1,1}0\p{é}{100001}/x
+n	|ß??[]	U+00DF from UTF-8 to ASCII-8BIT
+n	\xß{2,3}|(?-x)(?@)|((?&n) a{1}|))a	U+00DF from UTF-8 to ASCII-8BIT
+n	aé{	U+00E9 from UTF-8 to ASCII-8BIT
+n	[&&&&[=a-ß]b-ß]ß\2+	U+00DF from UTF-8 to ASCII-8BIT
+n	é(?(<n>)é|)(?a:){2	U+00E9 from UTF-8 to ASCII-8BIT
+e	\xA9	too short escaped multibyte character: /\xA9/
+x	\Z\g<0>?	never ending recursion: /\Z\g<0>?/x
+	b|\g<+1>\-	undefined group <1> reference: /b|\g<+1>\-/
+	\g<(?<n>a\(|é{ 2}ああ)+a{1,2}{3}	unmatched close parenthesis: /\g<(?<n>a\(|é{ 2}ああ)+a{1,2}{3}/
+	[\p{Greek}\/\x61-b\P{é}]	invalid character property name {é}: /[\p{Greek}\/\x61-b\P{\u00E9}]/
+e	\␤\M-\C-a	invalid multibyte escape: /\␤\M-\C-a/
+u	0+*é| { 2}|\xA9{,}(?i){,}	invalid multibyte escape: /0+*é| { 2}|\xA9{,}(?i){,}/
+e	(?<=é{2ß)(?(|(?a)*\g<n>*a)b{2}	invalid conditional pattern: /(?<=\x{8FABB1}{2\x{8FA9CE})(?(|(?a)*\g<n>*a)b{2}/
+e	-{0}\Gß|\t(?(x))	invalid conditional pattern: /-{0}\G\x{8FA9CE}|\t(?(x))/
+n	\k<{0}ß{0}	U+00DF from UTF-8 to ASCII-8BIT
+x	|(?a){3,}|(?#\))	target of repeat operator is not specified: /|(?a){3,}|(?#\))/x
+n	é[&&\H/]	U+00E9 from UTF-8 to ASCII-8BIT
+u	\g'0'\é	never ending recursion: /\g'0'\é/
+n	(?|é)(?<=c++*b|\W| {100001}bß?	U+00E9 from UTF-8 to ASCII-8BIT
+u	\(あ||)\k<{2}?(?i-z:)	unmatched close parenthesis: /\(あ||)\k<{2}?(?i-z:)/
+n	ß{100001}[] 	U+00DF from UTF-8 to ASCII-8BIT
+s	é{2}\#a|	U+00E9 from UTF-8 to Windows-31J
+e	\u12a(?'n'-){1,2}{3}	invalid Unicode escape: /\u12a(?'n'-){1,2}{3}/
+	|é(?(x))|\z[][]	invalid conditional pattern: /|é(?(x))|\z[][]/
+e	[\x41b-[:alpha:]0]{2\Q(?#c)	char-class value at end of range: /[\x41b-[:alpha:]0]{2\Q(?#c)/
+s	éb(?u:\g<{2}||){100001}	U+00E9 from UTF-8 to Windows-31J
+s	0?a? +*||\P{é}	U+00E9 from UTF-8 to Windows-31J
+	\p{greek}{1,1}(?<n+>あ{3,2}|ß{3,2})	upper is smaller than lower in repeat range: /\p{greek}{1,1}(?<n+>あ{3,2}|ß{3,2})/
+s	\g<0>+#	never ending recursion: /\g<0>+#/
+n	aéc|	U+00E9 from UTF-8 to ASCII-8BIT
+s	ß|	U+00DF from UTF-8 to Windows-31J
+n	\N{2,3}あ?||ß\]{,3}(?<!\Ké\é??)	U+3042 from UTF-8 to ASCII-8BIT
+	(?<!||(?=)b)|(?:[^^0](?a)é)	invalid pattern in look-behind: /(?<!||(?=)b)|(?:[^^0](?a)é)/
+s	\k<*+||(?(|)\u{41	invalid Unicode list: /\k<*+||(?(|)\u{41/
+x	\uD800?	invalid Unicode range: /\uD800?/x
+	|\Ca??0*+	too short control escape: /|\Ca??0*+/
+ex	[\p{emoji}]{100001-{99999999999	invalid character property name {emoji}: /[\p{emoji}]{100001-{99999999999/x
+s	|\h\M-\C-a{100001\s{1,1}	too short escaped multibyte character: /|\h\M-\C-a{100001\s{1,1}/
+n	 0|é\gn *+	U+00E9 from UTF-8 to ASCII-8BIT
+s	(?^:)*+é	U+00E9 from UTF-8 to Windows-31J
+n	ß\G{99999999999|\#(?<n>\Ac+|)	U+00DF from UTF-8 to ASCII-8BIT
+s	あ{0}é	U+00E9 from UTF-8 to Windows-31J
+s	[= \cあ]a{2,3}\Z|	too short control escape: /[= \c\x{82A0}]a{2,3}\Z|/
+x	\u{41	invalid Unicode list: /\u{41/x
+e	|(?<!é{bあ)(?(x)|\/{3,})ß?	invalid conditional pattern: /|(?<!\x{8FABB1}{b\x{A4A2})(?(x)|\/{3,})\x{8FA9CE}?/
+x	(?<m>a{,}é{|\377-+){1,2}{3}あ??	invalid multibyte escape: /(?<m>a{,}é{|\377-+){1,2}{3}あ??/x
+	[é-z\e#]b	empty range in char class: /[é-z\e#]b/
+ex	\\b |(?#é+*a{99999999999	end pattern in group: /\\b |(?#\x{8FABB1}+*a{99999999999/x
+ex	\p{Foo}{2}(?u:(?^:){2)|b{2}?\A\g<|	invalid character property name {Foo}: /\p{Foo}{2}(?u:(?^:){2)|b{2}?\A\g<|/x
+	é\w(?#c)|\g<1+1>{1,1}0|(?@ß??)0[]	invalid char in group name <1+1>: /é\w(?#c)|\g<1+1>{1,1}0|(?@ß??)0[]/
+	(?(0)){2}?ßß??|(?i)\xA4\xA2{0}é	invalid multibyte escape: /(?(0)){2}?ßß??|(?i)\xA4\xA2{0}é/
+e	\P{In_Basic_Latin}{2,3}0	invalid character property name {In_Basic_Latin}: /\P{In_Basic_Latin}{2,3}0/
+	\g'0'	never ending recursion: /\g'0'/
+n	cあ|a|é	U+3042 from UTF-8 to ASCII-8BIT
+	\g<0>ß	never ending recursion: /\g<0>ß/
+ex	\C-é{(?'n'(?a)*) 	too short control escape: /\C-\x{8FABB1}{(?'n'(?a)*) /x
+n	あ 0	U+3042 from UTF-8 to ASCII-8BIT
+	\P{*+0{1,1}	invalid character property name {*+0}: /\P{*+0{1,1}/
+	\H{100001(?a:\u{41{0}b)	invalid Unicode list: /\H{100001(?a:\u{41{0}b)/
+n	ß{1}\é	U+00DF from UTF-8 to ASCII-8BIT
+	\g'+1'ß(?<n-1>|)	numbered backref/call is not allowed. (use name): /\g'+1'ß(?<n-1>|)/
+x	\g<1>é+*(?~\k''|)	group name is empty: /\g<1>é+*(?~\k''|)/x
+	|\g<+1>	undefined group <1> reference: /|\g<+1>/
+n	あ*+あ{3,2}|	U+3042 from UTF-8 to ASCII-8BIT
+e	\t{2(?'n'\P{emoji}{0}\h)[^\H\E,␤]	invalid character property name {emoji}: /\t{2(?'n'\P{emoji}{0}\h)[^\H\E,␤]/
+u	é+*\M-\xff{,3}\q{2,2}?	invalid multibyte escape: /é+*\M-\xff{,3}\q{2,2}?/
+x	\B|(?>\g<0>??\kn*+a*)	never ending recursion: /\B|(?>\g<0>??\kn*+a*)/x
+ex	\c\|\A\g<	unexpected escape sequence: /\c\|\A\g</x
+	\[?(?#é{1,1}	end pattern in group: /\[?(?#é{1,1}/
+	)a	unmatched close parenthesis: /)a/
+	|\xC3\xA9(?<!0{3,}ß){2}?a	invalid pattern in look-behind: /|\xC3\xA9(?<!0{3,}ß){2}?a/
+x	\g'0'c	never ending recursion: /\g'0'c/x
+n	(?R)あ{b{1,2}{3})[é-]:]{100001(?i)	U+3042 from UTF-8 to ASCII-8BIT
+s	ßa*+	U+00DF from UTF-8 to Windows-31J
+n	|é*+␤|ß{2}?\␤{2}+	U+00E9 from UTF-8 to ASCII-8BIT
+	[z-\t:\/\x61-b]	empty range in char class: /[z-\t:\/\x61-b]/
+u	|c|é\xA9	invalid multibyte escape: /|c|é\xA9/
+s	(?u:\g<+1>{1})ß{	U+00DF from UTF-8 to Windows-31J
+	\knああ{2}?|\M-(?@|0){1,1} {3,}|)\8	invalid multibyte escape: /\knああ{2}?|\M-(?@|0){1,1} {3,}|)\8/
+	&|(?<!a{,3}b+\X)é	invalid pattern in look-behind: /&|(?<!a{,3}b+\X)é/
+s	ß{2,3}\é\g<2>||/あ{2}?\]{,}	U+00DF from UTF-8 to Windows-31J
+	b{2}+ {99999999999a{2}?||é\M-a	too short escaped multibyte character: /b{2}+ {99999999999a{2}?||é\M-a/
+	 |\e-\u{110000}{2}|	invalid Unicode range: / |\e-\u{110000}{2}|/
+	 |\h(?u:\c\q{b{100001})	unexpected escape sequence: / |\h(?u:\c\q{b{100001})/
+	\g<+1>{2}?|b	undefined group <1> reference: /\g<+1>{2}?|b/
+x	ß|あ{0}|あ{1}(?=a|\400a| ){1,1}\A	invalid escape code: /ß|あ{0}|あ{1}(?=a|\400a| ){1,1}\A/x
+s	ß	U+00DF from UTF-8 to Windows-31J
+e	\c\ca\q{ 2}ß	duplicate control escape: /\c\ca\q{ 2}\x{8FA9CE}/
+s	\c	too short control escape: /\c/
+n	é|\E{2}|あ	U+00E9 from UTF-8 to ASCII-8BIT
+	^0|-{2}?\g<2>	undefined group <2> reference: /^0|-{2}?\g<2>/
+n	ß\-	U+00DF from UTF-8 to ASCII-8BIT
+u	a\g<>(?R)){2,3}|	group name is empty: /a\g<>(?R)){2,3}|/
+	\M\s|[あ-]<]\M-\xff	too short meta escape: /\M\s|[あ-]<]\M-\xff/
+	(?mi-x:a\d{1}(?#é){1,2}{3}|é{,3}	end pattern with unmatched parenthesis: /(?mi-x:a\d{1}(?#é){1,2}{3}|é{,3}/
+	 [\ z-\d\t]{1,2}{3}|-	char-class value at end of range: / [\ z-\d\t]{1,2}{3}|-/
+	(?<n>ßa\u3042)|\k<-1>[]ß0]{c{2	numbered backref/call is not allowed. (use name): /(?<n>ßa\u3042)|\k<-1>[]ß0]{c{2/
+x	|あ\k<	group name is empty: /|あ\k</x
+n	(?<!é{,})é	U+00E9 from UTF-8 to ASCII-8BIT
+	c(?<=\v|c\y*+ )|'\C-\M-a\R	invalid multibyte escape: /c(?<=\v|c\y*+ )|'\C-\M-a\R/
+	\g<99999999999>	too big number: /\g<99999999999>/
+n	ß\K{0}	U+00DF from UTF-8 to ASCII-8BIT
+n	|ß|a^{1}\q{1}	U+00DF from UTF-8 to ASCII-8BIT
+n	-\k<0>|0*+ß| 	U+00DF from UTF-8 to ASCII-8BIT
+e	 \k'99999999999'*\k<{3,2}	too big number: / \k'99999999999'*\k<{3,2}/
+ex	(?(<n>)\xE3\x81\x82{3,}){2,3}	invalid multibyte escape: /(?(<n>)\xE3\x81\x82{3,}){2,3}/x
+x	é{2}\377	invalid multibyte escape: /é{2}\377/x
+s	0[\-ß:[^]]{100001c|a{	U+00DF from UTF-8 to Windows-31J
+u	a|\ \u{1234567}??\E{2}?|あ	invalid Unicode range: /a|\ \u{1234567}??\E{2}?|あ/
+	a é|){1,2}{3}[]|あß{2}?	unmatched close parenthesis: /a é|){1,2}{3}[]|あß{2}?/
+	||\u{a	invalid Unicode list: /||\u{a/
+u	)a{3,}	unmatched close parenthesis: /)a{3,}/
+e	\xff{3,2}ß??	invalid multibyte escape: /\xff{3,2}\x{8FA9CE}??/
+	-)\b	unmatched close parenthesis: /-)\b/
+e	\777?[=]	invalid escape code: /\777?[=]/
+	\g'n'{(?#é\p{L u}||	end pattern in group: /\g'n'{(?#é\p{L u}||/

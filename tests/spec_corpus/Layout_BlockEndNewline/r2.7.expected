@@ -1,4 +1,4 @@
-==> offenses exit=1 1400 <==
+==> offenses exit=1 2481 <==
 003.rb:2:7: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 7 should be on its own line.
 004.rb:2:7: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 7 should be on its own line.
 005.rb:2:9: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 9 should be on its own line.
@@ -9,12 +9,23 @@
 009.rb:2:28: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 28 should be on its own line.
 010.rb:2:19: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
 011.rb:2:32: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 32 should be on its own line.
-012.rb:2:17: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 17 should be on its own line.
-013.rb:2:19: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
-014.rb:2:6: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 6 should be on its own line.
-015.rb:2:19: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
+012.rb:5:7: C: [Correctable] Layout/BlockEndNewline: Expression at 5, 7 should be on its own line.
+013.rb:2:15: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+014.rb:2:15: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+015.rb:2:15: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+016.rb:2:15: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+017.rb:2:15: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+018.rb:2:15: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+019.rb:3:17: C: [Correctable] Layout/BlockEndNewline: Expression at 3, 17 should be on its own line.
+019.rb:3:19: C: Layout/BlockEndNewline: Expression at 3, 19 should be on its own line.
+020.rb:3:17: C: [Correctable] Layout/BlockEndNewline: Expression at 3, 17 should be on its own line.
+020.rb:3:21: C: Layout/BlockEndNewline: Expression at 3, 21 should be on its own line.
+021.rb:2:17: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 17 should be on its own line.
+022.rb:2:19: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
+023.rb:2:6: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 6 should be on its own line.
+024.rb:2:19: C: [Correctable] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
 
-==> autocorrect exit=0 1372 <==
+==> autocorrect exit=0 2455 <==
 003.rb:2:7: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 7 should be on its own line.
 004.rb:2:7: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 7 should be on its own line.
 005.rb:2:9: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 9 should be on its own line.
@@ -25,10 +36,21 @@
 009.rb:2:28: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 28 should be on its own line.
 010.rb:2:19: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
 011.rb:2:32: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 32 should be on its own line.
-012.rb:2:17: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 17 should be on its own line.
-013.rb:2:19: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
-014.rb:2:6: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 6 should be on its own line.
-015.rb:2:19: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
+012.rb:5:7: C: [Corrected] Layout/BlockEndNewline: Expression at 5, 7 should be on its own line.
+013.rb:2:15: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+014.rb:2:15: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+015.rb:2:15: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+016.rb:2:15: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+017.rb:2:15: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+018.rb:2:15: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 15 should be on its own line.
+019.rb:3:17: C: [Corrected] Layout/BlockEndNewline: Expression at 3, 17 should be on its own line.
+019.rb:6:3: C: [Corrected] Layout/BlockEndNewline: Expression at 6, 3 should be on its own line.
+020.rb:3:17: C: [Corrected] Layout/BlockEndNewline: Expression at 3, 17 should be on its own line.
+020.rb:6:5: C: [Corrected] Layout/BlockEndNewline: Expression at 6, 5 should be on its own line.
+021.rb:2:17: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 17 should be on its own line.
+022.rb:2:19: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
+023.rb:2:6: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 6 should be on its own line.
+024.rb:2:19: C: [Corrected] Layout/BlockEndNewline: Expression at 2, 19 should be on its own line.
 
 ==> corrected/003.rb 18 <==
 test do
@@ -89,22 +111,90 @@ test {
   SECOND
 }
 
-==> corrected/012.rb 24 <==
+==> corrected/012.rb 54 <==
+test {
+  foo(<<~EOS).
+    Heredoc text.
+  EOS
+  bar
+}
+
+==> corrected/013.rb 57 <==
+x = test {
+  foo(<<~EOS)
+    Heredoc text.
+  EOS
+} + bar
+
+==> corrected/014.rb 51 <==
+test {
+  foo(<<~EOS)
+    Heredoc text.
+  EOS
+}.bar
+
+==> corrected/015.rb 66 <==
+do_something(test {
+  foo(<<~EOS)
+    Heredoc text.
+  EOS
+}, bar)
+
+==> corrected/016.rb 57 <==
+test {
+  foo(<<~EOS) # comment
+    Heredoc text.
+  EOS
+}
+
+==> corrected/017.rb 67 <==
+x = test {
+  foo(<<~EOS) # comment
+    Heredoc text.
+  EOS
+} + bar
+
+==> corrected/018.rb 54 <==
+test do
+  foo(<<~EOS)
+    Heredoc text.
+  EOS
+end.bar
+
+==> corrected/019.rb 72 <==
+test {
+  do_something {
+    foo(<<~EOS)
+      Heredoc text.
+    EOS
+}
+}
+
+==> corrected/020.rb 78 <==
+test do
+  do_something do
+    foo(<<~EOS)
+      Heredoc text.
+    EOS
+end
+end
+
+==> corrected/021.rb 24 <==
 foo {
   { bar: :baz }
 }
 
-==> corrected/013.rb 26 <==
+==> corrected/022.rb 26 <==
 foo {
   bar(baz: :quux)
 }
 
-==> corrected/014.rb 22 <==
+==> corrected/023.rb 22 <==
 test {
   _1
 }.bar.baz
 
-==> corrected/015.rb 51 <==
+==> corrected/024.rb 51 <==
 test {
   _1.push(<<~EOS)
     Heredoc text.

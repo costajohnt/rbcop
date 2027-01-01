@@ -1,0 +1,810 @@
+==> .rubocop.yml 132 <==
+---
+plugins:
+- rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 23 <==
+Object.method(:to_s).()
+==> 008/008.rb 28 <==
+_("a %b string" % ["thing"])
+==> 016/016.rb 33 <==
+_("a %-5.2b string" % ["abcdef"])
+==> 024/024.rb 30 <==
+_("a %1B string" % ["abcdef"])
+==> 032/032.rb 15 <==
+_ 'a %d string'
+==> 040/040.rb 16 <==
+_("a %i string")
+==> 048/048.rb 30 <==
+_ "a %-1i string" % ["abcdef"]
+==> 056/056.rb 39 <==
+_ "a string" + "second string with %o" 
+==> 065/065.rb 15 <==
+_ 'a %u string'
+==> 073/073.rb 16 <==
+_("a %x string")
+==> 081/081.rb 30 <==
+_ "a %-1x string" % ["abcdef"]
+==> 089/089.rb 39 <==
+_ "a string" + "second string with %X" 
+==> 097/097.rb 27 <==
+_ "a %e string" % ["thing"]
+==> 1004/1004.rb 34 <==
+N_("a %-5.2p string" % ["abcdef"])
+==> 1011/1011.rb 40 <==
+N_ "a string" + "second string with %s" 
+==> 1019/1019.rb 34 <==
+Nn_("a string" + "another string")
+==> 1027/1027.rb 41 <==
+Nn_ "a string" + "second string with %b" 
+==> 1034/1034.rb 30 <==
+Nn_("a %B string" % ["thing"])
+==> 1041/1041.rb 32 <==
+Nn_ "a %-1B string" % ["abcdef"]
+==> 1049/1049.rb 41 <==
+Nn_ "a string" + "second string with %d" 
+==> 1056/1056.rb 30 <==
+Nn_("a %i string" % ["thing"])
+==> 1063/1063.rb 32 <==
+Nn_ "a %-1i string" % ["abcdef"]
+==> 1070/1070.rb 41 <==
+Nn_("a string" + "second string with %o")
+==> 1078/1078.rb 30 <==
+Nn_("a %u string" % ["thing"])
+==> 1086/1086.rb 35 <==
+Nn_("a %-5.2u string" % ["abcdef"])
+==> 1093/1093.rb 41 <==
+Nn_ "a string" + "second string with %x" 
+==> 1100/1100.rb 30 <==
+Nn_("a %X string" % ["thing"])
+==> 1108/1108.rb 35 <==
+Nn_("a %-5.2X string" % ["abcdef"])
+==> 1115/1115.rb 41 <==
+Nn_ "a string" + "second string with %e" 
+==> 1122/1122.rb 30 <==
+Nn_("a %E string" % ["thing"])
+==> 113/113.rb 32 <==
+_("a %3.2E string" % ["abcdef"])
+==> 1137/1137.rb 41 <==
+Nn_ "a string" + "second string with %f" 
+==> 1145/1145.rb 29 <==
+Nn_ "a %g string" % ["thing"]
+==> 1152/1152.rb 35 <==
+Nn_("a %-5.2g string" % ["abcdef"])
+==> 116/116.rb 33 <==
+_("a %+5.2E string" % ["abcdef"])
+==> 1167/1167.rb 29 <==
+Nn_ "a %a string" % ["thing"]
+==> 1174/1174.rb 35 <==
+Nn_("a %-5.2a string" % ["abcdef"])
+==> 1181/1181.rb 41 <==
+Nn_ "a string" + "second string with %A" 
+==> 1189/1189.rb 29 <==
+Nn_ "a %c string" % ["thing"]
+==> 1196/1196.rb 35 <==
+Nn_("a %-5.2c string" % ["abcdef"])
+==> 1204/1204.rb 32 <==
+Nn_("a %1p string" % ["abcdef"])
+==> 1211/1211.rb 29 <==
+Nn_ "a %s string" % ["thing"]
+==> 1219/1219.rb 35 <==
+Nn_("a %+5.2s string" % ["abcdef"])
+==> 1226/1226.rb 29 <==
+D_("a %b string" % ["thing"])
+==> 1233/1233.rb 31 <==
+D_ "a %-1b string" % ["abcdef"]
+==> 1240/1240.rb 40 <==
+D_("a string" + "second string with %B")
+==> 1248/1248.rb 29 <==
+D_("a %d string" % ["thing"])
+==> 1255/1255.rb 31 <==
+D_ "a %-1d string" % ["abcdef"]
+==> 1263/1263.rb 40 <==
+D_ "a string" + "second string with %i" 
+==> 1270/1270.rb 29 <==
+D_("a %o string" % ["thing"])
+==> 1278/1278.rb 34 <==
+D_("a %-5.2o string" % ["abcdef"])
+==> 1285/1285.rb 40 <==
+D_ "a string" + "second string with %u" 
+==> 1292/1292.rb 29 <==
+D_("a %x string" % ["thing"])
+==> 130/130.rb 27 <==
+_ "a %g string" % ["thing"]
+==> 1307/1307.rb 40 <==
+D_ "a string" + "second string with %X" 
+==> 1314/1314.rb 29 <==
+D_("a %e string" % ["thing"])
+==> 1322/1322.rb 34 <==
+D_("a %-5.2e string" % ["abcdef"])
+==> 133/133.rb 39 <==
+_ "a string" + "second string with %g" 
+==> 1337/1337.rb 28 <==
+D_ "a %f string" % ["thing"]
+==> 1344/1344.rb 34 <==
+D_("a %-5.2f string" % ["abcdef"])
+==> 1351/1351.rb 40 <==
+D_ "a string" + "second string with %g" 
+==> 1359/1359.rb 28 <==
+D_ "a %G string" % ["thing"]
+==> 1366/1366.rb 34 <==
+D_("a %-5.2G string" % ["abcdef"])
+==> 1373/1373.rb 40 <==
+D_ "a string" + "second string with %a" 
+==> 1381/1381.rb 28 <==
+D_ "a %A string" % ["thing"]
+==> 1389/1389.rb 34 <==
+D_("a %+5.2A string" % ["abcdef"])
+==> 1396/1396.rb 31 <==
+D_("a %1c string" % ["abcdef"])
+==> 1403/1403.rb 28 <==
+D_ "a %p string" % ["thing"]
+==> 1410/1410.rb 34 <==
+D_("a %-5.2p string" % ["abcdef"])
+==> 1418/1418.rb 31 <==
+D_("a %1s string" % ["abcdef"])
+==> 1425/1425.rb 34 <==
+Dn_("a string" + "another string")
+==> 1432/1432.rb 41 <==
+Dn_("a string" + "second string with %b")
+==> 1440/1440.rb 30 <==
+Dn_("a %B string" % ["thing"])
+==> 1448/1448.rb 35 <==
+Dn_("a %-5.2B string" % ["abcdef"])
+==> 1455/1455.rb 41 <==
+Dn_ "a string" + "second string with %d" 
+==> 1462/1462.rb 30 <==
+Dn_("a %i string" % ["thing"])
+==> 147/147.rb 30 <==
+_ "a %-1G string" % ["abcdef"]
+==> 1477/1477.rb 41 <==
+Dn_ "a string" + "second string with %o" 
+==> 1484/1484.rb 30 <==
+Dn_("a %u string" % ["thing"])
+==> 1491/1491.rb 32 <==
+Dn_ "a %-1u string" % ["abcdef"]
+==> 150/150.rb 16 <==
+_("a %a string")
+==> 1507/1507.rb 29 <==
+Dn_ "a %X string" % ["thing"]
+==> 1514/1514.rb 35 <==
+Dn_("a %-5.2X string" % ["abcdef"])
+==> 1521/1521.rb 41 <==
+Dn_ "a string" + "second string with %e" 
+==> 1529/1529.rb 29 <==
+Dn_ "a %E string" % ["thing"]
+==> 1536/1536.rb 35 <==
+Dn_("a %-5.2E string" % ["abcdef"])
+==> 1543/1543.rb 41 <==
+Dn_ "a string" + "second string with %f" 
+==> 1550/1550.rb 30 <==
+Dn_("a %g string" % ["thing"])
+==> 1559/1559.rb 35 <==
+Dn_("a %+5.2g string" % ["abcdef"])
+==> 1566/1566.rb 32 <==
+Dn_("a %1G string" % ["abcdef"])
+==> 1573/1573.rb 29 <==
+Dn_ "a %a string" % ["thing"]
+==> 1580/1580.rb 35 <==
+Dn_("a %-5.2a string" % ["abcdef"])
+==> 1588/1588.rb 32 <==
+Dn_("a %1A string" % ["abcdef"])
+==> 1595/1595.rb 29 <==
+Dn_ "a %c string" % ["thing"]
+==> 1602/1602.rb 35 <==
+Dn_("a %-5.2c string" % ["abcdef"])
+==> 161/161.rb 16 <==
+_("a %A string")
+==> 1618/1618.rb 17 <==
+Dn_ 'a %s string'
+==> 1625/1625.rb 35 <==
+Dn_("a %+5.2s string" % ["abcdef"])
+==> 1632/1632.rb 30 <==
+Ds_("a %b string" % ["thing"])
+==> 164/164.rb 15 <==
+_ 'a %A string'
+==> 1647/1647.rb 41 <==
+Ds_ "a string" + "second string with %B" 
+==> 1654/1654.rb 30 <==
+Ds_("a %d string" % ["thing"])
+==> 1661/1661.rb 32 <==
+Ds_ "a %-1d string" % ["abcdef"]
+==> 1669/1669.rb 41 <==
+Ds_ "a string" + "second string with %i" 
+==> 1677/1677.rb 29 <==
+Ds_ "a %o string" % ["thing"]
+==> 1684/1684.rb 35 <==
+Ds_("a %-5.2o string" % ["abcdef"])
+==> 1691/1691.rb 41 <==
+Ds_ "a string" + "second string with %u" 
+==> 1699/1699.rb 29 <==
+Ds_ "a %x string" % ["thing"]
+==> 1706/1706.rb 35 <==
+Ds_("a %-5.2x string" % ["abcdef"])
+==> 1713/1713.rb 41 <==
+Ds_ "a string" + "second string with %X" 
+==> 1720/1720.rb 30 <==
+Ds_("a %e string" % ["thing"])
+==> 1728/1728.rb 35 <==
+Ds_("a %-5.2e string" % ["abcdef"])
+==> 1736/1736.rb 32 <==
+Ds_("a %1E string" % ["abcdef"])
+==> 1743/1743.rb 29 <==
+Ds_ "a %f string" % ["thing"]
+==> 1750/1750.rb 35 <==
+Ds_("a %-5.2f string" % ["abcdef"])
+==> 1758/1758.rb 32 <==
+Ds_("a %1g string" % ["abcdef"])
+==> 1765/1765.rb 29 <==
+Ds_ "a %G string" % ["thing"]
+==> 1772/1772.rb 35 <==
+Ds_("a %-5.2G string" % ["abcdef"])
+==> 178/178.rb 30 <==
+_("a %1c string" % ["abcdef"])
+==> 1787/1787.rb 29 <==
+Ds_ "a %A string" % ["thing"]
+==> 1795/1795.rb 35 <==
+Ds_("a %+5.2A string" % ["abcdef"])
+==> 1802/1802.rb 32 <==
+Ds_("a %1c string" % ["abcdef"])
+==> 181/181.rb 33 <==
+_("a %-5.2c string" % ["abcdef"])
+==> 1817/1817.rb 35 <==
+Ds_("a %+5.2p string" % ["abcdef"])
+==> 1824/1824.rb 32 <==
+Ds_("a %1s string" % ["abcdef"])
+==> 1831/1831.rb 35 <==
+Dns_("a string" + "another string")
+==> 1839/1839.rb 42 <==
+Dns_ "a string" + "second string with %b" 
+==> 1846/1846.rb 31 <==
+Dns_("a %B string" % ["thing"])
+==> 1854/1854.rb 36 <==
+Dns_("a %-5.2B string" % ["abcdef"])
+==> 1861/1861.rb 42 <==
+Dns_ "a string" + "second string with %d" 
+==> 1869/1869.rb 30 <==
+Dns_ "a %i string" % ["thing"]
+==> 1876/1876.rb 36 <==
+Dns_("a %-5.2i string" % ["abcdef"])
+==> 1883/1883.rb 42 <==
+Dns_ "a string" + "second string with %o" 
+==> 1890/1890.rb 31 <==
+Dns_("a %u string" % ["thing"])
+==> 1898/1898.rb 36 <==
+Dns_("a %-5.2u string" % ["abcdef"])
+==> 1905/1905.rb 42 <==
+Dns_ "a string" + "second string with %x" 
+==> 1913/1913.rb 30 <==
+Dns_ "a %X string" % ["thing"]
+==> 1920/1920.rb 36 <==
+Dns_("a %-5.2X string" % ["abcdef"])
+==> 1928/1928.rb 33 <==
+Dns_("a %1e string" % ["abcdef"])
+==> 1935/1935.rb 30 <==
+Dns_ "a %E string" % ["thing"]
+==> 1942/1942.rb 36 <==
+Dns_("a %-5.2E string" % ["abcdef"])
+==> 195/195.rb 28 <==
+_("a %s string" % ["thing"])
+==> 1957/1957.rb 30 <==
+Dns_ "a %g string" % ["thing"]
+==> 1964/1964.rb 36 <==
+Dns_("a %-5.2g string" % ["abcdef"])
+==> 1972/1972.rb 33 <==
+Dns_("a %1G string" % ["abcdef"])
+==> 198/198.rb 39 <==
+_("a string" + "second string with %s")
+==> 1987/1987.rb 36 <==
+Dns_("a %+5.2a string" % ["abcdef"])
+==> 1994/1994.rb 33 <==
+Dns_("a %1A string" % ["abcdef"])
+==> 2001/2001.rb 30 <==
+Dns_ "a %c string" % ["thing"]
+==> 2009/2009.rb 36 <==
+Dns_("a %+5.2c string" % ["abcdef"])
+==> 2016/2016.rb 33 <==
+Dns_("a %1p string" % ["abcdef"])
+==> 2023/2023.rb 30 <==
+Dns_ "a %s string" % ["thing"]
+==> 2031/2031.rb 36 <==
+Dns_("a %+5.2s string" % ["abcdef"])
+==> 2039/2039.rb 28 <==
+d_ "a %b string" % ["thing"]
+==> 2046/2046.rb 34 <==
+d_("a %-5.2b string" % ["abcdef"])
+==> 2053/2053.rb 40 <==
+d_ "a string" + "second string with %B" 
+==> 2060/2060.rb 29 <==
+d_("a %d string" % ["thing"])
+==> 2068/2068.rb 34 <==
+d_("a %-5.2d string" % ["abcdef"])
+==> 2075/2075.rb 40 <==
+d_ "a string" + "second string with %i" 
+==> 2082/2082.rb 29 <==
+d_("a %o string" % ["thing"])
+==> 2090/2090.rb 34 <==
+d_("a %-5.2o string" % ["abcdef"])
+==> 2098/2098.rb 31 <==
+d_("a %1u string" % ["abcdef"])
+==> 2105/2105.rb 28 <==
+d_ "a %x string" % ["thing"]
+==> 2112/2112.rb 34 <==
+d_("a %-5.2x string" % ["abcdef"])
+==> 212/212.rb 28 <==
+n_ "a %b string" % ["thing"]
+==> 2127/2127.rb 28 <==
+d_ "a %e string" % ["thing"]
+==> 2134/2134.rb 34 <==
+d_("a %-5.2e string" % ["abcdef"])
+==> 2141/2141.rb 40 <==
+d_ "a string" + "second string with %E" 
+==> 215/215.rb 40 <==
+n_ "a string" + "second string with %b" 
+==> 2157/2157.rb 34 <==
+d_("a %+5.2f string" % ["abcdef"])
+==> 2164/2164.rb 31 <==
+d_("a %1g string" % ["abcdef"])
+==> 2171/2171.rb 28 <==
+d_ "a %G string" % ["thing"]
+==> 2179/2179.rb 34 <==
+d_("a %+5.2G string" % ["abcdef"])
+==> 2186/2186.rb 31 <==
+d_("a %1a string" % ["abcdef"])
+==> 2193/2193.rb 28 <==
+d_ "a %A string" % ["thing"]
+==> 2200/2200.rb 34 <==
+d_("a %-5.2A string" % ["abcdef"])
+==> 2209/2209.rb 33 <==
+d_("a %3.2c string" % ["abcdef"])
+==> 2216/2216.rb 16 <==
+d_ 'a %p string'
+==> 2223/2223.rb 34 <==
+d_("a %+5.2p string" % ["abcdef"])
+==> 2230/2230.rb 31 <==
+d_("a %1s string" % ["abcdef"])
+==> 2238/2238.rb 31 <==
+dn_("a %-5.2.s thing s string")
+==> 2245/2245.rb 41 <==
+dn_ "a string" + "second string with %b" 
+==> 2252/2252.rb 30 <==
+dn_("a %B string" % ["thing"])
+==> 226/226.rb 40 <==
+n_ "a string" + "second string with %B" 
+==> 2268/2268.rb 32 <==
+dn_("a %1d string" % ["abcdef"])
+==> 2275/2275.rb 29 <==
+dn_ "a %i string" % ["thing"]
+==> 2282/2282.rb 35 <==
+dn_("a %-5.2i string" % ["abcdef"])
+==> 229/229.rb 31 <==
+n_ "a %-1B string" % ["abcdef"]
+==> 2297/2297.rb 29 <==
+dn_ "a %u string" % ["thing"]
+==> 2304/2304.rb 35 <==
+dn_("a %-5.2u string" % ["abcdef"])
+==> 2311/2311.rb 41 <==
+dn_ "a string" + "second string with %x" 
+==> 2319/2319.rb 29 <==
+dn_ "a %X string" % ["thing"]
+==> 2327/2327.rb 35 <==
+dn_("a %+5.2X string" % ["abcdef"])
+==> 2334/2334.rb 32 <==
+dn_("a %1e string" % ["abcdef"])
+==> 2341/2341.rb 29 <==
+dn_ "a %E string" % ["thing"]
+==> 2349/2349.rb 35 <==
+dn_("a %+5.2E string" % ["abcdef"])
+==> 2356/2356.rb 32 <==
+dn_("a %1f string" % ["abcdef"])
+==> 2363/2363.rb 29 <==
+dn_ "a %g string" % ["thing"]
+==> 2370/2370.rb 35 <==
+dn_("a %-5.2g string" % ["abcdef"])
+==> 2378/2378.rb 32 <==
+dn_("a %1G string" % ["abcdef"])
+==> 2386/2386.rb 17 <==
+dn_ 'a %a string'
+==> 2393/2393.rb 35 <==
+dn_("a %+5.2a string" % ["abcdef"])
+==> 2400/2400.rb 32 <==
+dn_("a %1A string" % ["abcdef"])
+==> 2408/2408.rb 17 <==
+dn_ 'a %c string'
+==> 2415/2415.rb 35 <==
+dn_("a %+5.2c string" % ["abcdef"])
+==> 2422/2422.rb 32 <==
+dn_("a %1p string" % ["abcdef"])
+==> 243/243.rb 17 <==
+n_("a %i string")
+==> 2437/2437.rb 35 <==
+dn_("a %+5.2s string" % ["abcdef"])
+==> 2445/2445.rb 29 <==
+ds_ "a %b string" % ["thing"]
+==> 2452/2452.rb 35 <==
+ds_("a %-5.2b string" % ["abcdef"])
+==> 246/246.rb 16 <==
+n_ 'a %i string'
+==> 2467/2467.rb 29 <==
+ds_ "a %d string" % ["thing"]
+==> 2474/2474.rb 35 <==
+ds_("a %-5.2d string" % ["abcdef"])
+==> 2481/2481.rb 41 <==
+ds_ "a string" + "second string with %i" 
+==> 2489/2489.rb 29 <==
+ds_ "a %o string" % ["thing"]
+==> 2496/2496.rb 35 <==
+ds_("a %-5.2o string" % ["abcdef"])
+==> 2504/2504.rb 32 <==
+ds_("a %1u string" % ["abcdef"])
+==> 2511/2511.rb 29 <==
+ds_ "a %x string" % ["thing"]
+==> 2519/2519.rb 35 <==
+ds_("a %+5.2x string" % ["abcdef"])
+==> 2526/2526.rb 32 <==
+ds_("a %1X string" % ["abcdef"])
+==> 2533/2533.rb 29 <==
+ds_ "a %e string" % ["thing"]
+==> 2540/2540.rb 35 <==
+ds_("a %-5.2e string" % ["abcdef"])
+==> 2548/2548.rb 32 <==
+ds_("a %1E string" % ["abcdef"])
+==> 2555/2555.rb 29 <==
+ds_ "a %f string" % ["thing"]
+==> 2563/2563.rb 35 <==
+ds_("a %+5.2f string" % ["abcdef"])
+==> 2570/2570.rb 32 <==
+ds_("a %1g string" % ["abcdef"])
+==> 2578/2578.rb 17 <==
+ds_ 'a %G string'
+==> 2585/2585.rb 35 <==
+ds_("a %+5.2G string" % ["abcdef"])
+==> 2592/2592.rb 32 <==
+ds_("a %1a string" % ["abcdef"])
+==> 260/260.rb 31 <==
+n_("a %1o string" % ["abcdef"])
+==> 2607/2607.rb 35 <==
+ds_("a %+5.2A string" % ["abcdef"])
+==> 2614/2614.rb 32 <==
+ds_("a %1c string" % ["abcdef"])
+==> 2622/2622.rb 17 <==
+ds_ 'a %p string'
+==> 263/263.rb 34 <==
+n_("a %-5.2o string" % ["abcdef"])
+==> 2637/2637.rb 34 <==
+ds_("a %3.2s string" % ["abcdef"])
+==> 2644/2644.rb 32 <==
+dns_("a %-5.2.s thing s string")
+==> 2651/2651.rb 42 <==
+dns_ "a string" + "second string with %b" 
+==> 2659/2659.rb 30 <==
+dns_ "a %B string" % ["thing"]
+==> 2666/2666.rb 36 <==
+dns_("a %-5.2B string" % ["abcdef"])
+==> 2673/2673.rb 42 <==
+dns_ "a string" + "second string with %d" 
+==> 2681/2681.rb 30 <==
+dns_ "a %i string" % ["thing"]
+==> 2689/2689.rb 36 <==
+dns_("a %+5.2i string" % ["abcdef"])
+==> 2696/2696.rb 33 <==
+dns_("a %1o string" % ["abcdef"])
+==> 2703/2703.rb 30 <==
+dns_ "a %u string" % ["thing"]
+==> 2710/2710.rb 36 <==
+dns_("a %-5.2u string" % ["abcdef"])
+==> 2718/2718.rb 33 <==
+dns_("a %1x string" % ["abcdef"])
+==> 2725/2725.rb 30 <==
+dns_ "a %X string" % ["thing"]
+==> 2732/2732.rb 36 <==
+dns_("a %-5.2X string" % ["abcdef"])
+==> 2740/2740.rb 33 <==
+dns_("a %1e string" % ["abcdef"])
+==> 2748/2748.rb 18 <==
+dns_ 'a %E string'
+==> 2755/2755.rb 36 <==
+dns_("a %+5.2E string" % ["abcdef"])
+==> 2762/2762.rb 33 <==
+dns_("a %1f string" % ["abcdef"])
+==> 277/277.rb 29 <==
+n_("a %x string" % ["thing"])
+==> 2777/2777.rb 36 <==
+dns_("a %+5.2g string" % ["abcdef"])
+==> 2784/2784.rb 33 <==
+dns_("a %1G string" % ["abcdef"])
+==> 2791/2791.rb 30 <==
+dns_ "a %a string" % ["thing"]
+==> 280/280.rb 40 <==
+n_("a string" + "second string with %x")
+==> 2807/2807.rb 35 <==
+dns_("a %3.2A string" % ["abcdef"])
+==> 2814/2814.rb 18 <==
+dns_ 'a %c string'
+==> 2821/2821.rb 36 <==
+dns_("a %+5.2c string" % ["abcdef"])
+==> 2829/2829.rb 35 <==
+dns_("a %3.2p string" % ["abcdef"])
+==> 2836/2836.rb 18 <==
+dns_ 'a %s string'
+==> 2843/2843.rb 36 <==
+dns_("a %+5.2s string" % ["abcdef"])
+==> 2850/2850.rb 29 <==
+p_("a %b string" % ["thing"])
+==> 2859/2859.rb 34 <==
+p_("a %+5.2b string" % ["abcdef"])
+==> 2866/2866.rb 31 <==
+p_("a %1B string" % ["abcdef"])
+==> 2873/2873.rb 28 <==
+p_ "a %d string" % ["thing"]
+==> 2880/2880.rb 34 <==
+p_("a %-5.2d string" % ["abcdef"])
+==> 2888/2888.rb 31 <==
+p_("a %1i string" % ["abcdef"])
+==> 2895/2895.rb 28 <==
+p_ "a %o string" % ["thing"]
+==> 2902/2902.rb 34 <==
+p_("a %-5.2o string" % ["abcdef"])
+==> 291/291.rb 40 <==
+n_("a string" + "second string with %X")
+==> 2918/2918.rb 16 <==
+p_ 'a %x string'
+==> 2925/2925.rb 34 <==
+p_("a %+5.2x string" % ["abcdef"])
+==> 2932/2932.rb 31 <==
+p_("a %1X string" % ["abcdef"])
+==> 294/294.rb 33 <==
+n_("a %3.2X string" % ["abcdef"])
+==> 2947/2947.rb 34 <==
+p_("a %+5.2e string" % ["abcdef"])
+==> 2954/2954.rb 31 <==
+p_("a %1E string" % ["abcdef"])
+==> 2961/2961.rb 28 <==
+p_ "a %f string" % ["thing"]
+==> 2969/2969.rb 34 <==
+p_("a %+5.2f string" % ["abcdef"])
+==> 2977/2977.rb 33 <==
+p_("a %3.2g string" % ["abcdef"])
+==> 2984/2984.rb 16 <==
+p_ 'a %G string'
+==> 2991/2991.rb 34 <==
+p_("a %+5.2G string" % ["abcdef"])
+==> 2999/2999.rb 33 <==
+p_("a %3.2a string" % ["abcdef"])
+==> 3006/3006.rb 16 <==
+p_ 'a %A string'
+==> 3013/3013.rb 34 <==
+p_("a %+5.2A string" % ["abcdef"])
+==> 3020/3020.rb 31 <==
+p_("a %1c string" % ["abcdef"])
+==> 3028/3028.rb 16 <==
+p_ 'a %p string'
+==> 3036/3036.rb 17 <==
+p_("a %s string")
+==> 3043/3043.rb 33 <==
+p_("a %3.2s string" % ["abcdef"])
+==> 3050/3050.rb 30 <==
+s_("a %-5.2.s thing s string")
+==> 3058/3058.rb 31 <==
+s_("a %1b string" % ["abcdef"])
+==> 3065/3065.rb 28 <==
+s_ "a %B string" % ["thing"]
+==> 3072/3072.rb 34 <==
+s_("a %-5.2B string" % ["abcdef"])
+==> 308/308.rb 34 <==
+n_("a %+5.2e string" % ["abcdef"])
+==> 3087/3087.rb 28 <==
+s_ "a %i string" % ["thing"]
+==> 3095/3095.rb 34 <==
+s_("a %+5.2i string" % ["abcdef"])
+==> 3102/3102.rb 31 <==
+s_("a %1o string" % ["abcdef"])
+==> 311/311.rb 28 <==
+n_ "a %E string" % ["thing"]
+==> 3117/3117.rb 34 <==
+s_("a %+5.2u string" % ["abcdef"])
+==> 3124/3124.rb 31 <==
+s_("a %1x string" % ["abcdef"])
+==> 3131/3131.rb 28 <==
+s_ "a %X string" % ["thing"]
+==> 3139/3139.rb 34 <==
+s_("a %+5.2X string" % ["abcdef"])
+==> 3146/3146.rb 31 <==
+s_("a %1e string" % ["abcdef"])
+==> 3154/3154.rb 16 <==
+s_ 'a %E string'
+==> 3161/3161.rb 34 <==
+s_("a %+5.2E string" % ["abcdef"])
+==> 3169/3169.rb 33 <==
+s_("a %3.2f string" % ["abcdef"])
+==> 3176/3176.rb 16 <==
+s_ 'a %g string'
+==> 3183/3183.rb 34 <==
+s_("a %+5.2g string" % ["abcdef"])
+==> 3190/3190.rb 31 <==
+s_("a %1G string" % ["abcdef"])
+==> 3198/3198.rb 16 <==
+s_ 'a %a string'
+==> 3205/3205.rb 34 <==
+s_("a %+5.2a string" % ["abcdef"])
+==> 3213/3213.rb 33 <==
+s_("a %3.2A string" % ["abcdef"])
+==> 3220/3220.rb 16 <==
+s_ 'a %c string'
+==> 3228/3228.rb 17 <==
+s_("a %p string")
+==> 3235/3235.rb 33 <==
+s_("a %3.2p string" % ["abcdef"])
+==> 3242/3242.rb 16 <==
+s_ 'a %s string'
+==> 325/325.rb 40 <==
+n_ "a string" + "second string with %f" 
+==> 333/333.rb 28 <==
+n_ "a %g string" % ["thing"]
+==> 341/341.rb 34 <==
+n_("a %+5.2g string" % ["abcdef"])
+==> 350/350.rb 31 <==
+n_ "a %-1G string" % ["abcdef"]
+==> 358/358.rb 40 <==
+n_ "a string" + "second string with %a" 
+==> 366/366.rb 28 <==
+n_ "a %A string" % ["thing"]
+==> 374/374.rb 34 <==
+n_("a %+5.2A string" % ["abcdef"])
+==> 382/382.rb 33 <==
+n_("a %3.2c string" % ["abcdef"])
+==> 390/390.rb 40 <==
+n_("a string" + "second string with %p")
+==> 398/398.rb 29 <==
+n_("a %s string" % ["thing"])
+==> 406/406.rb 34 <==
+n_("a %-5.2s string" % ["abcdef"])
+==> 415/415.rb 29 <==
+np_ "a %b string" % ["thing"]
+==> 423/423.rb 35 <==
+np_("a %+5.2b string" % ["abcdef"])
+==> 431/431.rb 34 <==
+np_("a %3.2B string" % ["abcdef"])
+==> 439/439.rb 41 <==
+np_("a string" + "second string with %d")
+==> 447/447.rb 30 <==
+np_("a %i string" % ["thing"])
+==> 455/455.rb 35 <==
+np_("a %-5.2i string" % ["abcdef"])
+==> 463/463.rb 32 <==
+np_("a %1o string" % ["abcdef"])
+==> 471/471.rb 17 <==
+np_ 'a %u string'
+==> 480/480.rb 30 <==
+np_("a %x string" % ["thing"])
+==> 488/488.rb 35 <==
+np_("a %-5.2x string" % ["abcdef"])
+==> 496/496.rb 32 <==
+np_("a %1X string" % ["abcdef"])
+==> 504/504.rb 17 <==
+np_ 'a %e string'
+==> 512/512.rb 18 <==
+np_("a %E string")
+==> 520/520.rb 32 <==
+np_ "a %-1E string" % ["abcdef"]
+==> 528/528.rb 41 <==
+np_ "a string" + "second string with %f" 
+==> 536/536.rb 29 <==
+np_ "a %g string" % ["thing"]
+==> 545/545.rb 18 <==
+np_("a %G string")
+==> 553/553.rb 32 <==
+np_ "a %-1G string" % ["abcdef"]
+==> 561/561.rb 41 <==
+np_ "a string" + "second string with %a" 
+==> 569/569.rb 29 <==
+np_ "a %A string" % ["thing"]
+==> 577/577.rb 35 <==
+np_("a %+5.2A string" % ["abcdef"])
+==> 585/585.rb 34 <==
+np_("a %3.2c string" % ["abcdef"])
+==> 593/593.rb 41 <==
+np_("a string" + "second string with %p")
+==> 601/601.rb 30 <==
+np_("a %s string" % ["thing"])
+==> 610/610.rb 35 <==
+np_("a %+5.2s string" % ["abcdef"])
+==> 618/618.rb 29 <==
+ns_ "a %b string" % ["thing"]
+==> 626/626.rb 35 <==
+ns_("a %+5.2b string" % ["abcdef"])
+==> 634/634.rb 34 <==
+ns_("a %3.2B string" % ["abcdef"])
+==> 642/642.rb 41 <==
+ns_("a string" + "second string with %d")
+==> 650/650.rb 30 <==
+ns_("a %i string" % ["thing"])
+==> 658/658.rb 35 <==
+ns_("a %-5.2i string" % ["abcdef"])
+==> 666/666.rb 32 <==
+ns_("a %1o string" % ["abcdef"])
+==> 675/675.rb 41 <==
+ns_("a string" + "second string with %u")
+==> 683/683.rb 30 <==
+ns_("a %x string" % ["thing"])
+==> 691/691.rb 35 <==
+ns_("a %-5.2x string" % ["abcdef"])
+==> 699/699.rb 32 <==
+ns_("a %1X string" % ["abcdef"])
+==> 707/707.rb 17 <==
+ns_ 'a %e string'
+==> 715/715.rb 18 <==
+ns_("a %E string")
+==> 723/723.rb 32 <==
+ns_ "a %-1E string" % ["abcdef"]
+==> 731/731.rb 41 <==
+ns_ "a string" + "second string with %f" 
+==> 740/740.rb 17 <==
+ns_ 'a %g string'
+==> 748/748.rb 18 <==
+ns_("a %G string")
+==> 756/756.rb 32 <==
+ns_ "a %-1G string" % ["abcdef"]
+==> 764/764.rb 41 <==
+ns_ "a string" + "second string with %a" 
+==> 772/772.rb 29 <==
+ns_ "a %A string" % ["thing"]
+==> 780/780.rb 35 <==
+ns_("a %+5.2A string" % ["abcdef"])
+==> 788/788.rb 34 <==
+ns_("a %3.2c string" % ["abcdef"])
+==> 796/796.rb 41 <==
+ns_("a string" + "second string with %p")
+==> 805/805.rb 29 <==
+ns_ "a %s string" % ["thing"]
+==> 813/813.rb 35 <==
+ns_("a %+5.2s string" % ["abcdef"])
+==> 821/821.rb 28 <==
+N_ "a %b string" % ["thing"]
+==> 829/829.rb 34 <==
+N_("a %+5.2b string" % ["abcdef"])
+==> 837/837.rb 33 <==
+N_("a %3.2B string" % ["abcdef"])
+==> 845/845.rb 40 <==
+N_("a string" + "second string with %d")
+==> 853/853.rb 29 <==
+N_("a %i string" % ["thing"])
+==> 861/861.rb 34 <==
+N_("a %-5.2i string" % ["abcdef"])
+==> 870/870.rb 33 <==
+N_("a %3.2o string" % ["abcdef"])
+==> 878/878.rb 40 <==
+N_("a string" + "second string with %u")
+==> 886/886.rb 29 <==
+N_("a %x string" % ["thing"])
+==> 894/894.rb 34 <==
+N_("a %-5.2x string" % ["abcdef"])
+==> 902/902.rb 31 <==
+N_("a %1X string" % ["abcdef"])
+==> 910/910.rb 16 <==
+N_ 'a %e string'
+==> 918/918.rb 17 <==
+N_("a %E string")
+==> 926/926.rb 31 <==
+N_ "a %-1E string" % ["abcdef"]
+==> 935/935.rb 31 <==
+N_("a %1f string" % ["abcdef"])
+==> 943/943.rb 16 <==
+N_ 'a %g string'
+==> 951/951.rb 17 <==
+N_("a %G string")
+==> 959/959.rb 31 <==
+N_ "a %-1G string" % ["abcdef"]
+==> 967/967.rb 40 <==
+N_ "a string" + "second string with %a" 
+==> 975/975.rb 28 <==
+N_ "a %A string" % ["thing"]
+==> 983/983.rb 34 <==
+N_("a %+5.2A string" % ["abcdef"])
+==> 991/991.rb 33 <==
+N_("a %3.2c string" % ["abcdef"])

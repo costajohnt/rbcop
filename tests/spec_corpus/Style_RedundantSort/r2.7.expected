@@ -1,4 +1,4 @@
-==> offenses exit=1 3982 <==
+==> offenses exit=1 4163 <==
 000.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...first`.
 001.rb:1:12: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...first`.
 002.rb:1:12: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...first`.
@@ -22,29 +22,31 @@
 020.rb:1:9: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
 021.rb:1:5: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...first`.
 022.rb:1:9: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...first`.
-026.rb:1:8: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
-027.rb:1:11: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...last`.
-028.rb:1:8: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
-029.rb:1:9: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
-030.rb:1:9: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
-031.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...slice(0)`.
-032.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...[0]`.
-033.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...[](0)`.
-034.rb:1:5: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...[](-1)`.
-035.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
-036.rb:1:8: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...slice(0)`.
-037.rb:1:11: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...slice(-1)`.
-038.rb:1:11: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...[-1]`.
-039.rb:1:8: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...[0]`.
-040.rb:1:5: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...[-1]`.
-049.rb:1:3: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...last`.
-053.rb:1:5: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...last`.
-054.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
-055.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
-056.rb:1:12: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
-057.rb:1:12: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+026.rb:1:9: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...first`.
+028.rb:1:8: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
+029.rb:1:11: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...last`.
+030.rb:1:8: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
+031.rb:1:9: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
+032.rb:1:9: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
+033.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...slice(0)`.
+034.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...[0]`.
+035.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...[](0)`.
+036.rb:1:5: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...[](-1)`.
+037.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+038.rb:1:12: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+039.rb:1:8: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...slice(0)`.
+040.rb:1:11: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...slice(-1)`.
+041.rb:1:11: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...[-1]`.
+042.rb:1:8: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...[0]`.
+043.rb:1:5: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...[-1]`.
+052.rb:1:3: C: [Correctable] Style/RedundantSort: Use `max_by` instead of `sort_by...last`.
+056.rb:1:5: C: [Correctable] Style/RedundantSort: Use `max` instead of `sort...last`.
+057.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
+058.rb:1:11: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+059.rb:1:12: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+060.rb:1:12: C: [Correctable] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
 
-==> autocorrect exit=0 3894 <==
+==> autocorrect exit=0 4071 <==
 000.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...first`.
 001.rb:1:12: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...first`.
 002.rb:1:12: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...first`.
@@ -68,27 +70,29 @@
 020.rb:1:9: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
 021.rb:1:5: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...first`.
 022.rb:1:9: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...first`.
-026.rb:1:8: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
-027.rb:1:11: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...last`.
-028.rb:1:8: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
-029.rb:1:9: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
-030.rb:1:9: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
-031.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...slice(0)`.
-032.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...[0]`.
-033.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...[](0)`.
-034.rb:1:5: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...[](-1)`.
-035.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
-036.rb:1:8: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...slice(0)`.
-037.rb:1:11: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...slice(-1)`.
-038.rb:1:11: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...[-1]`.
-039.rb:1:8: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...[0]`.
-040.rb:1:5: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...[-1]`.
-049.rb:1:3: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...last`.
-053.rb:1:5: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...last`.
-054.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
-055.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
-056.rb:1:12: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
-057.rb:1:12: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+026.rb:1:9: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...first`.
+028.rb:1:8: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
+029.rb:1:11: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...last`.
+030.rb:1:8: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
+031.rb:1:9: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
+032.rb:1:9: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...at(-1)`.
+033.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...slice(0)`.
+034.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...[0]`.
+035.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min` instead of `sort...[](0)`.
+036.rb:1:5: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...[](-1)`.
+037.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+038.rb:1:12: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+039.rb:1:8: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...slice(0)`.
+040.rb:1:11: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...slice(-1)`.
+041.rb:1:11: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...[-1]`.
+042.rb:1:8: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...[0]`.
+043.rb:1:5: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...[-1]`.
+052.rb:1:3: C: [Corrected] Style/RedundantSort: Use `max_by` instead of `sort_by...last`.
+056.rb:1:5: C: [Corrected] Style/RedundantSort: Use `max` instead of `sort...last`.
+057.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...first`.
+058.rb:1:11: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+059.rb:1:12: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
+060.rb:1:12: C: [Corrected] Style/RedundantSort: Use `min_by` instead of `sort_by...at(0)`.
 
 ==> corrected/000.rb 14 <==
 [1, 2, 3].min
@@ -169,66 +173,73 @@ obj.min || # comment
 x = obj.min # comment
   
 
-==> corrected/026.rb 27 <==
+==> corrected/026.rb 26 <==
+foo(obj.min # comment
+  )
+
+==> corrected/028.rb 27 <==
 [1, 2].min_by(&:something)
 
-==> corrected/027.rb 27 <==
+==> corrected/029.rb 27 <==
 [1, 2, 3].max_by(&:length)
 
-==> corrected/028.rb 11 <==
+==> corrected/030.rb 11 <==
 [1, 2].max
 
-==> corrected/029.rb 12 <==
+==> corrected/031.rb 12 <==
 [1, 2]&.max
 
-==> corrected/030.rb 12 <==
+==> corrected/032.rb 12 <==
 [1, 2]&.max
-
-==> corrected/031.rb 14 <==
-[1, 2, 3].min
-
-==> corrected/032.rb 14 <==
-[1, 2, 3].min
 
 ==> corrected/033.rb 14 <==
 [1, 2, 3].min
 
-==> corrected/034.rb 25 <==
+==> corrected/034.rb 14 <==
+[1, 2, 3].min
+
+==> corrected/035.rb 14 <==
+[1, 2, 3].min
+
+==> corrected/036.rb 25 <==
 foo.max_by { |x| x.foo }
 
-==> corrected/035.rb 24 <==
+==> corrected/037.rb 24 <==
 [1, 2, 3].min_by(&:foo)
 
-==> corrected/036.rb 21 <==
-[1, 2].min_by(&:foo)
-
-==> corrected/037.rb 24 <==
-[1, 2, 3].max_by(&:foo)
-
-==> corrected/038.rb 14 <==
-[1, 2, 3].max
+==> corrected/038.rb 25 <==
+[1, 2, 3]&.min_by(&:foo)
 
 ==> corrected/039.rb 21 <==
 [1, 2].min_by(&:foo)
 
-==> corrected/040.rb 25 <==
+==> corrected/040.rb 24 <==
+[1, 2, 3].max_by(&:foo)
+
+==> corrected/041.rb 14 <==
+[1, 2, 3].max
+
+==> corrected/042.rb 21 <==
+[1, 2].min_by(&:foo)
+
+==> corrected/043.rb 25 <==
 foo.max_by { |x| x.foo }
 
-==> corrected/049.rb 30 <==
+==> corrected/052.rb 30 <==
 x.max_by { |y| y.foo || bar }
 
-==> corrected/053.rb 22 <==
+==> corrected/056.rb 22 <==
 foo.max { _2 <=> _1 }
 
-==> corrected/054.rb 31 <==
+==> corrected/057.rb 31 <==
 [1, 2, 3].min_by { _1.length }
 
-==> corrected/055.rb 28 <==
+==> corrected/058.rb 28 <==
 [1, 2, 3].min_by { _1.foo }
 
-==> corrected/056.rb 29 <==
+==> corrected/059.rb 29 <==
 [1, 2, 3]&.min_by { _1.foo }
 
-==> corrected/057.rb 29 <==
+==> corrected/060.rb 29 <==
 [1, 2, 3]&.min_by { _1.foo }
 

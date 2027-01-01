@@ -1,0 +1,9 @@
+==> offenses exit=1 88 <==
+001.rb:1:7: C: [Correctable] Layout/SpaceBeforeSemicolon: Space found before semicolon.
+
+==> autocorrect exit=0 86 <==
+001.rb:1:7: C: [Corrected] Layout/SpaceBeforeSemicolon: Space found before semicolon.
+
+==> corrected/001.rb 10 <==
+test {; }
+

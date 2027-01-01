@@ -1,4 +1,4 @@
-==> .rubocop.yml 210 <==
+==> .rubocop.yml 209 <==
 ---
 plugins:
 - rubocop-factory_bot
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 FactoryBot/CreateList:
-  EnforcedStyle: :n_times
+  EnforcedStyle: n_times
   ExplicitOnly: false
 
 ==> 000/000_spec.rb 21 <==

@@ -141,7 +141,14 @@ rescue
 
 end
 
-==> 020.rb 184 <==
+==> 020.rb 34 <==
+do_something do
+
+rescue
+  foo
+end
+
+==> 021.rb 184 <==
 begin
 
   do_something1
@@ -168,7 +175,7 @@ ensure
 
 end
 
-==> 021.rb 186 <==
+==> 022.rb 186 <==
 def foo
 
   do_something1

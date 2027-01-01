@@ -38,18 +38,37 @@ def m
   require 'foo'
 end
 
-==> 006.rb 28 <==
+==> 006.rb 33 <==
+"#{require 'foo'
+require 'foo'}"
+
+==> 007.rb 52 <==
+require 'foo'
+require 'foo' # comment
+require 'bar'
+
+==> 008.rb 32 <==
+require 'foo' and require 'foo'
+
+==> 009.rb 45 <==
+do_something(require('foo'), require('foo'))
+
+==> 010.rb 28 <==
 require 'foo'
 require 'bar'
 
-==> 007.rb 14 <==
+==> 011.rb 14 <==
 require 'foo'
 
-==> 008.rb 45 <==
+==> 012.rb 45 <==
 require 'feature'
 require_relative 'feature'
 
-==> 009.rb 44 <==
+==> 013.rb 44 <==
 params.require(:user)
 params.require(:user)
+
+==> 014.rb 39 <==
+require 'foo'
+My::Kernel.require 'foo'
 

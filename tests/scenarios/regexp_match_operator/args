@@ -1,0 +1,1 @@
+--only Style/FetchEnvVar,Lint/OutOfRangeRegexpRef,Lint/AssignmentInCondition,Style/GuardClause,Lint/MixedRegexpCaptureTypes

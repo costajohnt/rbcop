@@ -1,3 +1,4 @@
+use crate::helpers::parser_block::{Block, block_of};
 use crate::helpers::range_help::{range_with_surrounding_space, Side, Surrounding};
 use crate::prelude::*;
 use std::cell::Cell;
@@ -9,53 +10,6 @@ pub struct BlockDelimiters;
 /// Ranges passed to `ignore_node`.
 #[derive(Default)]
 struct Ignored(Vec<(usize, usize)>);
-
-/// A parser block node seen from its owner (call, super, lambda).
-struct Block<'pr> {
-    /// Parser block range (the whole Prism owner).
-    range: (usize, usize),
-    opening: (usize, usize),
-    closing: (usize, usize),
-    body: Option<Node<'pr>>,
-    /// Plain block (not numblock / itblock).
-    plain: bool,
-    method: String,
-    /// The owner's send has arguments and no parentheses.
-    unparenthesized_args: bool,
-}
-
-fn block_of<'pr>(node: &Node<'pr>) -> Option<Block<'pr>> {
-    let range = (node.location().start_offset(), node.location().end_offset());
-    if let Some(l) = node.as_lambda_node() {
-        return Some(Block {
-            range,
-            opening: (l.opening_loc().start_offset(), l.opening_loc().end_offset()),
-            closing: (l.closing_loc().start_offset(), l.closing_loc().end_offset()),
-            plain: l.parameters().is_none_or(|p| p.as_block_parameters_node().is_some()),
-            body: l.body(),
-            method: "lambda".into(),
-            unparenthesized_args: false,
-        });
-    }
-    let (block, method, unparenthesized_args) = if let Some(c) = node.as_call_node() {
-        let paren = c.opening_loc().is_some_and(|o| o.as_slice() == b"(");
-        (c.block()?.as_block_node()?, method_name(&c).to_string(), !send_args(&c).is_empty() && !paren)
-    } else if let Some(s) = node.as_super_node() {
-        let has_args = s.arguments().is_some();
-        (s.block()?.as_block_node()?, "super".into(), has_args && s.lparen_loc().is_none())
-    } else {
-        (node.as_forwarding_super_node()?.block()?, "super".into(), false)
-    };
-    Some(Block {
-        range,
-        opening: (block.opening_loc().start_offset(), block.opening_loc().end_offset()),
-        closing: (block.closing_loc().start_offset(), block.closing_loc().end_offset()),
-        plain: block.parameters().is_none_or(|p| p.as_block_parameters_node().is_some()),
-        body: block.body(),
-        method,
-        unparenthesized_args,
-    })
-}
 
 impl Cop for BlockDelimiters {
     fn correctable(&self) -> bool {
@@ -243,8 +197,13 @@ fn on_block(cx: &mut Cx, b: &Block, node: &Node) {
         });
     let begin_required = !braces
         && multiline
-        && b.body.as_ref().and_then(|n| n.as_begin_node()).is_some_and(|n| {
-            n.begin_keyword_loc().is_none() && (n.rescue_clause().is_some() || n.ensure_clause().is_some())
+        && b.body.as_ref().is_some_and(|n| match (n.as_begin_node(), n.as_statements_node()) {
+            (Some(n), _) => {
+                n.begin_keyword_loc().is_none() && (n.rescue_clause().is_some() || n.ensure_clause().is_some())
+            }
+            // A body that is only `x rescue y` is a parser `rescue` as well.
+            (_, Some(s)) => s.body().len() == 1 && s.body().first().is_some_and(|n| n.as_rescue_modifier_node().is_some()),
+            _ => false,
         });
     // wrap_body_with_begin: `end` goes after the last heredoc body in the block body.
     let body_range = b.body.as_ref().map(|n| {
@@ -413,7 +372,7 @@ fn return_value_of_scope(src: &crate::source::Source, ancestors: &[Node], range:
         | kind::ARRAY_NODE
         | kind::RANGE_NODE => true,
         kind::RESCUE_MODIFIER_NODE => false,
-        // ponytail: `parent.children.last == node` approximated as "only closers follow in the parent",
+        // ponytail: `parent.children.last == node` approximated as "only closers and comments follow in the parent",
         // plus rubocop-ast's structural `==` against a statements list's last statement.
         _ => {
             if let Some(last) = p.as_statements_node().and_then(|s| s.body().last()) {
@@ -424,7 +383,14 @@ fn return_value_of_scope(src: &crate::source::Source, ancestors: &[Node], range:
             }
             // The bodies of heredocs opened in the node come after it in the source (#582).
             let after = helpers::heredoc::last_heredoc_end(node).map_or(range.1, |h| h.1.max(range.1));
-            let rest = src.slice(after.min(p.location().end_offset()), p.location().end_offset());
+            let end = p.location().end_offset();
+            let mut pos = after.min(end);
+            let mut rest = String::new();
+            for c in src.comments.iter().filter(|c| c.start >= after && c.end <= end) {
+                rest.push_str(src.slice(pos, c.start));
+                pos = c.end;
+            }
+            rest.push_str(src.slice(pos, end));
             rest.split(|c: char| c.is_whitespace() || matches!(c, ')' | ']' | '}' | ';'))
                 .all(|w| w.is_empty() || w == "end")
         }

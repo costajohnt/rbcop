@@ -59,9 +59,6 @@ fn uncorrectable(src: &Source, part: &Node) -> bool {
     if src.line_of(l.start_offset()) != src.line_of(l.end_offset()) {
         return true;
     }
-    if matches!(kind::of(part), kind::STRING_NODE | kind::INTERPOLATED_STRING_NODE) && is_heredoc(part) {
-        return true;
-    }
     let mut v = Blocks::default();
     v.visit(part);
     // `each_descendant` excludes the node itself (a parser block wraps its call).
@@ -173,12 +170,16 @@ impl Cop for StringConcatenation {
             anc = &cx.ancestors[..i];
         }
         let top_node = top.map_or(node, |i| &cx.ancestors[i]);
+        let top_call = top_node.as_call_node().unwrap();
+        if top_call.receiver().into_iter().chain(send_args(&top_call)).any(|n| !helpers::heredoc::heredoc_starts(&n).is_empty()) {
+            return;
+        }
         let mut parts = Vec::new();
-        collect_parts(top_node.as_call_node().unwrap().as_node(), &mut parts);
+        collect_parts(top_call.as_node(), &mut parts);
         if cx.cfg.str("Mode") == Some("conservative") && !parts.first().is_some_and(is_str) {
             return;
         }
-        let range = send_range(&top_node.as_call_node().unwrap());
+        let range = send_range(&top_call);
         // corrected_ancestor?: a parser `send` ancestor of the topmost node already corrected.
         let above = &cx.ancestors[..top.unwrap_or(cx.ancestors.len())];
         let corrected = cx.state::<HashSet<(usize, usize)>>();

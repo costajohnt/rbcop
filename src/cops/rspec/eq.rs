@@ -26,6 +26,24 @@ impl Cop for Eq {
         }
         let s = matcher.location().start_offset();
         let e = matcher.message_loc().unwrap().end_offset();
-        cx.add_fix(s, e, "Use `eq` instead of `be ==` to compare objects.", |c| c.replace(s, e, "eq"));
+        // parenthesized_prefix: the argument follows `==` directly, starts on a later line, or is a
+        // braced hash (a block to `eq` otherwise)
+        let arg = &send_args(&matcher)[0];
+        let start = arg.location().start_offset();
+        let prefix = if e == start || cx.src.line_of(e) != cx.src.line_of(start) {
+            Some(e)
+        } else if arg.as_hash_node().is_some() {
+            Some(start)
+        } else {
+            None
+        };
+        let (ms, me) = send_range(&matcher);
+        cx.add_fix(s, e, "Use `eq` instead of `be ==` to compare objects.", |c| match prefix {
+            Some(pe) => {
+                c.replace(s, pe, "eq(");
+                c.insert_after(ms, me, ")");
+            }
+            None => c.replace(s, e, "eq"),
+        });
     }
 }

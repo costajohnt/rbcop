@@ -1,0 +1,1 @@
+--only Style/RedundantParentheses,Layout/SpaceInsideArrayLiteralBrackets,Lint/TopLevelReturnWithArgument,Layout/CaseIndentation,Style/For,Style/CombinableLoops,Layout/ClosingParenthesisIndentation,Lint/SymbolConversion,Naming/MethodName,Lint/DuplicateMethods

@@ -1,0 +1,24 @@
+==> .rubocop.yml 343 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Style/InverseMethods:
+  InverseMethods:
+    :any?: :none?
+    :even?: :odd?
+    :present?: :blank?
+    :include?: :exclude?
+    :==: :!=
+    :=~: :!~
+    :<: :>=
+    :>: :<=
+  InverseBlocks:
+    :select: :reject
+    :select!: :reject!
+
+==> 000.rb 24 <==
+!foo.none? { it.even? }
+

@@ -1,4 +1,4 @@
-==> .rubocop.yml 158 <==
+==> .rubocop.yml 238 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,8 +6,13 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Layout/LineLength:
+  URISchemes:
+  - http
+  - https
   Max: 80
   AllowHeredoc: true
+Layout/IndentationStyle:
+  IndentationWidth: 2
 
 ==> 000.rb 110 <==
 <<-SQL

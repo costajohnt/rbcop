@@ -36,24 +36,50 @@ end
 class MyClass < ::Safemode::Jail
 end
 
-==> 007.rb 36 <==
+==> 007.rb 33 <==
+class Foo < bar(:baz) do end
+end
+
+==> 008.rb 32 <==
+class Foo < bar :baz do end
+end
+
+==> 009.rb 40 <==
+class Foo < obj.bar :baz do end.qux
+end
+
+==> 010.rb 40 <==
+class Foo < bar { baz :qux do end }
+end
+
+==> 011.rb 39 <==
+class Foo < bar((baz :qux do end))
+end
+
+==> 012.rb 45 <==
+class Foo < if bar
+  baz :qux do end
+end
+end
+
+==> 013.rb 36 <==
 FooError = Class.new(StandardError)
 
-==> 008.rb 20 <==
+==> 014.rb 20 <==
 MyClass = Class.new
 
-==> 009.rb 38 <==
+==> 015.rb 38 <==
 module Foo
   class Bar < Baz; end
 end
 
-==> 010.rb 77 <==
+==> 016.rb 77 <==
 class FooError < StandardError
   def initialize(message)
     super
   end
 end
 
-==> 011.rb 57 <==
+==> 017.rb 57 <==
 class FooError < StandardError; def initialize; end; end
 

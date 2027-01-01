@@ -1,0 +1,26 @@
+==> .rubocop.yml 250 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Layout/RedundantLineBreak:
+  InspectBlocks: false
+Layout/LineLength:
+  Enabled: true
+  Max: 100
+Layout/SingleLineBlockChain:
+  Enabled: false
+
+==> 000.rb 105 <==
+e.select do
+  it.cond?
+end.join
+a = e.select do
+  it.cond?
+end.join
+e.select do
+  it.cond?
+end.join + []
+

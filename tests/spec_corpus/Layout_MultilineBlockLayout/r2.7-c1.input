@@ -1,0 +1,16 @@
+==> .rubocop.yml 144 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/LineLength:
+  Enabled: false
+
+==> 000.rb 39 <==
+test do
+|(x, y)|
+  play_with(x, y)
+end
+

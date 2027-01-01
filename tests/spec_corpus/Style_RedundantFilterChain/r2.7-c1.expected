@@ -1,0 +1,14 @@
+==> offenses exit=1 194 <==
+000.rb:1:5: C: [Correctable] Style/RedundantFilterChain: Use `many?` instead of `select.many?`.
+001.rb:1:5: C: [Correctable] Style/RedundantFilterChain: Use `any?` instead of `select.present?`.
+
+==> autocorrect exit=0 190 <==
+000.rb:1:5: C: [Corrected] Style/RedundantFilterChain: Use `many?` instead of `select.many?`.
+001.rb:1:5: C: [Corrected] Style/RedundantFilterChain: Use `any?` instead of `select.present?`.
+
+==> corrected/000.rb 24 <==
+arr.many? { |x| x > 1 }
+
+==> corrected/001.rb 23 <==
+arr.any? { |x| x > 1 }
+

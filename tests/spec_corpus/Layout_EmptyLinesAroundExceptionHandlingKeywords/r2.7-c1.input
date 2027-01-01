@@ -15,14 +15,51 @@ rescue
 
 end
 
-==> 001.rb 35 <==
+==> 001.rb 40 <==
+do_something do |foo|
+
+rescue
+  bar
+end
+
+==> 002.rb 62 <==
+do_something do |foo,
+                 bar|
+
+ensure
+  baz
+end
+
+==> 003.rb 35 <==
+def do_something
+
+rescue
+  foo
+end
+
+==> 004.rb 24 <==
+begin
+
+rescue
+  foo
+end
+
+==> 005.rb 46 <==
+do_something do
+  # comment
+
+rescue
+  foo
+end
+
+==> 006.rb 35 <==
 def do_something
   foo
 ensure
 
 end
 
-==> 002.rb 24 <==
+==> 007.rb 24 <==
 begin
   foo
 rescue

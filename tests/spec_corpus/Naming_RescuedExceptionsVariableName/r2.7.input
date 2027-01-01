@@ -231,7 +231,44 @@ rescue StandardError => e1
 end
 foo(e1)
 
-==> 030.rb 67 <==
+==> 030.rb 53 <==
+begin
+  something
+rescue StandardError => e1
+end.foo
+
+==> 031.rb 60 <==
+begin
+  something
+rescue StandardError => e1
+end.foo { e1 }
+
+==> 032.rb 61 <==
+begin
+  something
+rescue StandardError => e1
+end.foo.bar(e1)
+
+==> 033.rb 61 <==
+begin
+  something
+rescue StandardError => e1
+end.foo
+bar(e1)
+
+==> 034.rb 58 <==
+begin
+  something
+rescue StandardError => e1
+end&.foo(e1)
+
+==> 035.rb 59 <==
+begin
+  something
+rescue StandardError => e1
+end::Foo = e1
+
+==> 036.rb 67 <==
 begin
   something
 rescue => storage.exception

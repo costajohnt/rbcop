@@ -1,8 +1,8 @@
-==> offenses exit=1 4279 <==
+==> offenses exit=1 4577 <==
 000.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 001.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+002.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 003.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-004.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 005.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 006.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 007.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
@@ -10,30 +10,32 @@
 009.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 010.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 011.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-011.rb:7:5: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-011.rb:9:5: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+012.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 013.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-014.rb:2:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-015.rb:3:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-016.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-021.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-022.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+013.rb:7:5: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+013.rb:9:5: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+015.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+016.rb:2:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+017.rb:3:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+018.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 023.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 024.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 025.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 026.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+027.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 028.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-029.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-030.rb:2:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+030.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 031.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-031.rb:6:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-032.rb:3:5: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+032.rb:2:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+033.rb:2:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+033.rb:6:3: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+034.rb:3:5: C: [Correctable] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 
-==> autocorrect exit=1 4227 <==
+==> autocorrect exit=1 4521 <==
 000.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 001.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+002.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 003.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-004.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 005.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 006.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 007.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
@@ -41,24 +43,26 @@
 009.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 010.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 011.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-011.rb:7:5: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-011.rb:9:5: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+012.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 013.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-014.rb:2:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-015.rb:3:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-016.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-021.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-022.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+013.rb:7:5: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+013.rb:9:5: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+015.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+016.rb:2:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+017.rb:3:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+018.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 023.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 024.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 025.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 026.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+027.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 028.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-029.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-030.rb:2:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+030.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 031.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-031.rb:6:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
-032.rb:3:5: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+032.rb:2:3: C: Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+033.rb:2:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+033.rb:6:3: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
+034.rb:3:5: C: [Corrected] Style/ExplicitBlockArgument: Consider using explicit block argument in the surrounding method's signature over `yield`.
 
 ==> corrected/000.rb 55 <==
 def m(&block)
@@ -70,47 +74,57 @@ def m(&block)
   items.something(first_arg, &block)
 end
 
-==> corrected/003.rb 40 <==
+==> corrected/002.rb 46 <==
+def m(&block)
+  foo Bar.new(1, 2), &block
+end
+
+==> corrected/003.rb 38 <==
+def m(&block)
+  foo a + b, &block
+end
+
+==> corrected/005.rb 40 <==
 def m(&blk)
   items.something(&blk)
 end
 
-==> corrected/004.rb 50 <==
+==> corrected/006.rb 50 <==
 def m(&block)
   items.something(a, b, &block)
 end
 
-==> corrected/005.rb 51 <==
+==> corrected/007.rb 51 <==
 def do_something(&block)
   array&.each(&block)
 end
 
-==> corrected/006.rb 49 <==
+==> corrected/008.rb 49 <==
 def do_something(&block)
   callable.(&block)
 end
 
-==> corrected/007.rb 50 <==
+==> corrected/009.rb 50 <==
 def do_something(&block)
   array.each(&block)
 end
 
-==> corrected/008.rb 43 <==
+==> corrected/010.rb 43 <==
 def do_something(&block)
   foo[&block]
 end
 
-==> corrected/009.rb 46 <==
+==> corrected/011.rb 46 <==
 def do_something(&block)
   foo.[](&block)
 end
 
-==> corrected/010.rb 33 <==
+==> corrected/012.rb 33 <==
 def [](&block)
   foo(&block)
 end
 
-==> corrected/011.rb 163 <==
+==> corrected/013.rb 163 <==
 def m(&block)
   items.something(&block)
 
@@ -123,57 +137,57 @@ def m(&block)
   end
 end
 
-==> corrected/013.rb 36 <==
+==> corrected/015.rb 36 <==
 def m(&block)
   3.times(&block)
 end
 
-==> corrected/016.rb 45 <==
+==> corrected/018.rb 45 <==
 def do_something(&block)
   super(&block)
 end
 
-==> corrected/021.rb 40 <==
+==> corrected/023.rb 40 <==
 def my_method(&block)
   foo(&block)
 end
 
-==> corrected/022.rb 42 <==
+==> corrected/024.rb 42 <==
 def my_method(&block)
   super(&block)
 end
 
-==> corrected/023.rb 46 <==
+==> corrected/025.rb 46 <==
 def my_method(x, &block)
   foo(x, &block)
 end
 
-==> corrected/024.rb 95 <==
+==> corrected/026.rb 95 <==
 def my_method(x, y = 42, *args, **options, &block)
   super(x, y, *args, **options, &block)
 end
 
-==> corrected/025.rb 100 <==
+==> corrected/027.rb 100 <==
 def self.my_method(x, y = 42, *args, **options, &block)
   super(x, y, *args, **options, &block)
 end
 
-==> corrected/026.rb 70 <==
+==> corrected/028.rb 70 <==
 def my_method(x, k: 1, j:, &block)
   super(x, k: k, j: j, &block)
 end
 
-==> corrected/028.rb 55 <==
+==> corrected/030.rb 55 <==
 def my_method(x, **nil, &block)
   super(x, &block)
 end
 
-==> corrected/029.rb 44 <==
+==> corrected/031.rb 44 <==
 def my_method(x, &blk)
   super(x, &blk)
 end
 
-==> corrected/031.rb 69 <==
+==> corrected/033.rb 69 <==
 def foo(&block)
   bar(&block)
 end
@@ -182,7 +196,7 @@ def foo(&block)
   bar(&block)
 end
 
-==> corrected/032.rb 56 <==
+==> corrected/034.rb 56 <==
 def foo
   def bar.baz(&block)
     qux(&block)

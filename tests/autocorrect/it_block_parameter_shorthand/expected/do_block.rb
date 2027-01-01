@@ -1,3 +1,3 @@
 foo.each do 
-  bar(it:)
+  bar(post: it)
 end

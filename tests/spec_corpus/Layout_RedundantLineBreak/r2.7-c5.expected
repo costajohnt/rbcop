@@ -1,0 +1,24 @@
+==> offenses exit=1 348 <==
+000.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+001.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+002.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+003.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> autocorrect exit=0 340 <==
+000.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+001.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+002.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+003.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> corrected/000.rb 9 <==
+f do end
+
+==> corrected/001.rb 33 <==
+e.select do |i| i.cond? end.join
+
+==> corrected/002.rb 37 <==
+a = e.select do |i| i.cond? end.join
+
+==> corrected/003.rb 38 <==
+e.select do |i| i.cond? end.join + []
+

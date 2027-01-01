@@ -25,7 +25,7 @@ impl Cop for StartWith {
             return;
         };
         let dot = call.call_operator_loc().map_or(".", |d| text(&d));
-        let value = helpers::percent_array::safe_string_literal(&interpret_string_escapes(drop_start(regex)));
+        let value = helpers::percent_array::safe_string_literal(&interpret_string_escapes(drop_start(regex)), cx.src.binary);
         let new_source = format!("{}{dot}start_with?({value})", node_text(&receiver));
         let (start, end) = send_range(&call);
         cx.add_fix(

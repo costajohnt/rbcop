@@ -1,0 +1,2 @@
+a.rb:23:12: C: [Correctable] Style/BlockDelimiters: Prefer `do...end` over `{...}` for procedural blocks.
+a.rb:61:12: C: [Correctable] Style/BlockDelimiters: Prefer `do...end` over `{...}` for procedural blocks.

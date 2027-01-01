@@ -1,0 +1,28 @@
+==> .rubocop.yml 180 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Lint/UselessAccessModifier:
+  ContextCreatingMethods:
+  - class_methods
+
+==> 000.rb 265 <==
+module SomeModule
+  extend ActiveSupport::Concern
+  class_methods do
+    def some_public_class_method
+    end
+    private
+    def some_private_class_method
+    end
+  end
+  def some_public_instance_method
+  end
+  private
+  def some_private_instance_method
+  end
+end
+

@@ -1,0 +1,64 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/my_class.rb 118 <==
+class ::MyClass
+  def my_method
+    "my_value"
+  end
+end
+
+class AnotherClass
+  def my_method
+    "my_value"
+  end
+end
+
+==> 001/plugin.rb 246 <==
+after_initialize do
+  module MyPlugin
+    class Engine < Rails::Engine
+      isolate_namespace MyPlugin
+    end
+  end
+
+  class ::Topic
+    def self.new_method
+      :new_value
+    end
+
+    def my_new_method
+      "my_new_value"
+    end
+  end
+end
+
+==> 002/plugin.rb 73 <==
+class ::TopicSerializer
+  def new_attribute
+    "my_attribute"
+  end
+end
+
+==> 003/003.rb 63 <==
+User.class_eval do
+  def a_new_method
+    :new_value
+  end
+end
+
+==> 004/004.rb 73 <==
+UserSerializer.class_eval do
+  def a_new_method
+    :new_value
+  end
+end
+

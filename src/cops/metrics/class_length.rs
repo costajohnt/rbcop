@@ -9,8 +9,9 @@ fn msg(len: usize, max: i64) -> String {
     format!("Class has too many lines. [{len}/{max}]")
 }
 
-/// The value a constant assignment (or a shorthand / multiple assignment of a constant) assigns.
-fn casgn_value<'pr>(node: &Node<'pr>) -> Option<Node<'pr>> {
+/// The value a constant assignment (or a shorthand assignment of a constant) assigns; a constant of
+/// a multiple assignment has all of its right side.
+fn casgn_value<'pr>(node: &Node<'pr>, parent: Option<&Node<'pr>>) -> Option<Node<'pr>> {
     macro_rules! value {
         ($($as:ident),*) => {
             $(if let Some(n) = node.$as() {
@@ -28,14 +29,10 @@ fn casgn_value<'pr>(node: &Node<'pr>) -> Option<Node<'pr>> {
         as_constant_path_and_write_node,
         as_constant_path_operator_write_node
     );
-    let m = node.as_multi_write_node()?;
-    let casgn = m
-        .lefts()
-        .iter()
-        .chain(crate::ast::parser_rest(m.rest()))
-        .chain(m.rights().iter())
-        .any(|t| matches!(kind::of(&t), kind::CONSTANT_TARGET_NODE | kind::CONSTANT_PATH_TARGET_NODE));
-    casgn.then(|| m.value())
+    if matches!(kind::of(node), kind::CONSTANT_TARGET_NODE | kind::CONSTANT_PATH_TARGET_NODE) {
+        return Some(parent?.as_multi_write_node()?.value());
+    }
+    None
 }
 
 impl Cop for ClassLength {
@@ -51,7 +48,8 @@ impl Cop for ClassLength {
             kind::CONSTANT_PATH_OR_WRITE_NODE,
             kind::CONSTANT_PATH_AND_WRITE_NODE,
             kind::CONSTANT_PATH_OPERATOR_WRITE_NODE,
-            kind::MULTI_WRITE_NODE,
+            kind::CONSTANT_TARGET_NODE,
+            kind::CONSTANT_PATH_TARGET_NODE,
         ]
     }
 
@@ -69,7 +67,7 @@ impl Cop for ClassLength {
             }
             _ => {
                 // class_definition?: (any_block (send #global_const?({:Struct :Class}) :new ...) _ $_)
-                let Some(value) = casgn_value(node) else { return };
+                let Some(value) = casgn_value(node, cx.ancestors.last()) else { return };
                 let Some(call) = value.as_call_node() else { return };
                 let Some(block) = call.block().and_then(|b| b.as_block_node()) else { return };
                 if call.name().as_slice() != b"new"

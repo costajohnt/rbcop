@@ -17,6 +17,6 @@ print 1
 ==> test/001/some/allowed/directory/file.rbi 8 <==
 print 1
 
-==> test/002/home/ci/scratch/sorbet-s2/src/some/allowed/directory/file.rbi 8 <==
+==> test/002/home/ci/scratch/u193/main/some/allowed/directory/file.rbi 8 <==
 print 1
 

@@ -1,34 +1,52 @@
-==> offenses exit=1 572 <==
+==> offenses exit=1 1009 <==
 000.rb:1:1: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-001.rb:1:15: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-004.rb:1:1: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-006.rb:1:1: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-007.rb:1:1: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-008.rb:1:19: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+001.rb:1:8: C: Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+002.rb:1:14: C: Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+003.rb:1:22: C: Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+004.rb:1:14: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+005.rb:1:15: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+006.rb:1:15: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+009.rb:1:1: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+011.rb:1:1: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+012.rb:1:1: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+013.rb:1:19: C: [Correctable] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
 
-==> autocorrect exit=0 560 <==
+==> autocorrect exit=1 993 <==
 000.rb:1:1: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-001.rb:1:15: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-004.rb:1:1: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-006.rb:1:1: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-007.rb:1:1: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
-008.rb:1:19: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+001.rb:1:8: C: Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+002.rb:1:14: C: Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+003.rb:1:22: C: Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+004.rb:1:14: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+005.rb:1:15: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+006.rb:1:15: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+009.rb:1:1: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+011.rb:1:1: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+012.rb:1:1: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
+013.rb:1:19: C: [Corrected] Style/NonNilCheck: Explicit non-nil checks are usually redundant.
 
 ==> corrected/000.rb 2 <==
 x
 
-==> corrected/001.rb 12 <==
+==> corrected/004.rb 32 <==
+use(<<~TEXT, lookup)
+  key
+TEXT
+
+==> corrected/005.rb 12 <==
 puts b if x
 
-==> corrected/004.rb 2 <==
+==> corrected/006.rb 15 <==
+puts b if self
+
+==> corrected/009.rb 2 <==
 x
 
-==> corrected/006.rb 2 <==
+==> corrected/011.rb 2 <==
 x
 
-==> corrected/007.rb 5 <==
+==> corrected/012.rb 5 <==
 self
 
-==> corrected/008.rb 31 <==
+==> corrected/013.rb 31 <==
 return nil unless (line =~ //)
 

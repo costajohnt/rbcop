@@ -150,7 +150,13 @@ protected
   def test; end
 end
 
-==> 020.rb 94 <==
+==> 020.rb 45 <==
+x = class Foo
+private
+      def bar; end
+end
+
+==> 021.rb 94 <==
 class Test
 
   class Nested

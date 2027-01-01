@@ -57,14 +57,17 @@ impl Cop for MultilineMethodSignature {
         }
         let Some(lparen) = def.lparen_loc() else { return };
         let Some(rparen) = def.rparen_loc() else { return };
-        let mut joined = args.iter().map(node_text).collect::<Vec<_>>().join(", ");
+        let joined = args.iter().map(node_text).collect::<Vec<_>>().join(", ");
         let last_line = src.lines.get(closing_line - 1).copied().unwrap_or("");
         let last_line = last_line.trim_matches(|c| is_space(c) || c == '\0');
-        let remove_close = last_line.starts_with(')').then(|| {
-            joined.push_str(last_line);
-            range_by_whole_lines(src.text, rparen.start_offset(), rparen.end_offset(), true)
-        });
         let (first, last) = (args[0].location().start_offset(), args[args.len() - 1].location().end_offset());
+        // remove_line_break_before_closing_parenthesis: what stood between the last argument and
+        // the `)` line (a comment) moves to the end of that line.
+        let close = last_line.starts_with(')').then(|| {
+            let (ls, le) = range_by_whole_lines(src.text, rparen.start_offset(), rparen.end_offset(), false);
+            let between = src.slice(last, ls);
+            (le, between.strip_suffix('\n').unwrap_or(between))
+        });
         let range = range_with_surrounding_space(src.text, first, last, Surrounding { side: Side::Left, ..Default::default() });
         let keyword_end = def.def_keyword_loc().end_offset();
         let prefix = (src.line_of(range.0) != opening_line).then(|| {
@@ -73,8 +76,9 @@ impl Cop for MultilineMethodSignature {
         });
         let (lp0, lp1) = (lparen.start_offset(), lparen.end_offset());
         cx.add_fix(start, node.location().end_offset(), "Avoid multi-line method signatures.", |c| {
-            if let Some((a, b)) = remove_close {
-                c.remove(a, b);
+            if let Some((line_end, between)) = close {
+                c.remove(last, rparen.start_offset());
+                c.insert_after(line_end, line_end, between);
             }
             if let Some(p) = &prefix {
                 c.replace(keyword_end, lp0, p);

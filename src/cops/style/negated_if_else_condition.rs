@@ -1,5 +1,8 @@
 use crate::helpers::if_node::{Else, is_elsif, parts};
 use crate::helpers::node_types::range;
+use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
+use crate::helpers::ruby_string::{rstrip, strip};
+use crate::helpers::whole_lines::range_by_whole_lines;
 use crate::prelude::*;
 use std::cell::Cell;
 
@@ -23,6 +26,16 @@ fn unwrap_begin(node: Node) -> Option<Node> {
             s.body().iter().next()?
         };
     }
+}
+
+/// `else_removal_range`: the whole line of a lone `else`, else the keyword and the spaces around it.
+fn else_removal_range(text: &str, s: usize, e: usize) -> (usize, usize) {
+    let (ls, le) = range_by_whole_lines(text, s, e, false);
+    if strip(&text[ls..le]) == "else" {
+        return range_by_whole_lines(text, s, e, true);
+    }
+    let side = if rstrip(&text[e..le]).is_empty() { Side::Both } else { Side::Right };
+    range_with_surrounding_space(text, s, e, Surrounding { side, newlines: false, ..Default::default() })
 }
 
 impl Cop for NegatedIfElseCondition {
@@ -107,7 +120,7 @@ impl Cop for NegatedIfElseCondition {
             let (Some(e), Some(end)) = (&else_kw, &end_kw) else { return };
             Some(((if_start, e.start_offset()), (e.end_offset(), end.start_offset())))
         };
-        let remove_else = else_kw.map(|e| helpers::whole_lines::range_by_whole_lines(src.text, e.start_offset(), e.end_offset(), true));
+        let remove_else = else_kw.map(|e| else_removal_range(src.text, e.start_offset(), e.end_offset()));
         let corrected = cx.state::<Vec<(usize, usize)>>().clone();
         let ancestor_corrected = cx.ancestors.iter().any(|a| {
             matches!(kind::of(a), kind::IF_NODE | kind::UNLESS_NODE) && corrected.contains(&range(a))

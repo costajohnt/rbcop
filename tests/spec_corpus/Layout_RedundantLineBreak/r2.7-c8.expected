@@ -1,0 +1,96 @@
+==> offenses exit=1 1653 <==
+007.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+009.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+010.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+012.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+014.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+015.rb:2:3: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+017.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+018.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+019.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+020.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+020.rb:3:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+021.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+022.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+022.rb:5:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+022.rb:9:3: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+023.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+024.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+025.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+026.rb:1:1: C: [Correctable] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> autocorrect exit=0 1615 <==
+007.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+009.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+010.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+012.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+014.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+015.rb:2:3: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+017.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+018.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+019.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+020.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+020.rb:3:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+021.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+022.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+022.rb:5:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+022.rb:9:3: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+023.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+024.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+025.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+026.rb:1:1: C: [Corrected] Layout/RedundantLineBreak: Redundant line break detected.
+
+==> corrected/007.rb 18 <==
+my_method(1) [:a]
+
+==> corrected/009.rb 20 <==
+{ key: value }[key]
+
+==> corrected/010.rb 11 <==
+foo && bar
+
+==> corrected/012.rb 11 <==
+foo || bar
+
+==> corrected/014.rb 21 <==
+my_method(1, 2, "x")
+
+==> corrected/015.rb 60 <==
+some_array.map do |something|
+  my_method( something, )
+end
+
+==> corrected/017.rb 16 <==
+my_method("ab")
+
+==> corrected/018.rb 28 <==
+puts "(#{pl(i)}, #{pl(f)})"
+
+==> corrected/019.rb 16 <==
+my_method('ab')
+
+==> corrected/020.rb 42 <==
+my_method("a" + 'b')
+my_method('a' + "b")
+
+==> corrected/021.rb 21 <==
+my_method(1 + 2 + 3)
+
+==> corrected/022.rb 70 <==
+a = m(1 + 2 + 3)
+b = m(4 + 5 + 6)
+long_variable_name =
+  m(7 + 8 + 9)
+
+==> corrected/023.rb 19 <==
+a = b ||= { x: 1 }
+
+==> corrected/024.rb 19 <==
+foo(' .x').bar.baz
+
+==> corrected/025.rb 21 <==
+foo(x, y, z).bar.baz
+
+==> corrected/026.rb 24 <==
+foo('........').bar.baz
+

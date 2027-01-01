@@ -1,0 +1,31 @@
+==> .rubocop.yml 148 <==
+---
+AllCops:
+  ActiveSupportExtensionsEnabled: false
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000.rb 94 <==
+class SomeClass
+  included do
+    private
+    def foo; end
+  end
+  private
+  def bar; end
+end
+
+==> 001.rb 116 <==
+class SomeClass
+  included do
+    private
+    private
+    def foo; end
+  end
+  private
+  private
+  def bar; end
+end
+

@@ -1,26 +1,19 @@
 ==> offenses exit=1 507 <==
-test/000_test.rb:3:5: C: [Correctable] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(object, :do_something)`.
-test/002_test.rb:3:5: C: [Correctable] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(object, :do_something, 'message')`.
+test/000_test.rb:3:5: C: [Correctable] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(self, :do_something)`.
 test/004_test.rb:3:5: C: [Correctable] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(self, :do_something, <<~MESSAGE)`.
-test/005_test.rb:3:5: C: [Correctable] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(self, :do_something)`.
+test/005_test.rb:3:5: C: [Correctable] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(object, :do_something)`.
+test/006_test.rb:3:5: C: [Correctable] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(object, :do_something, 'message')`.
 
 ==> autocorrect exit=0 499 <==
-test/000_test.rb:3:5: C: [Corrected] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(object, :do_something)`.
-test/002_test.rb:3:5: C: [Corrected] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(object, :do_something, 'message')`.
+test/000_test.rb:3:5: C: [Corrected] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(self, :do_something)`.
 test/004_test.rb:3:5: C: [Corrected] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(self, :do_something, <<~MESSAGE)`.
-test/005_test.rb:3:5: C: [Corrected] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(self, :do_something)`.
+test/005_test.rb:3:5: C: [Corrected] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(object, :do_something)`.
+test/006_test.rb:3:5: C: [Corrected] Minitest/RefuteRespondTo: Prefer using `refute_respond_to(object, :do_something, 'message')`.
 
-==> corrected/test/000_test.rb 110 <==
+==> corrected/test/000_test.rb 108 <==
 class FooTest < Minitest::Test
   def test_do_something
-    refute_respond_to(object, :do_something)
-  end
-end
-
-==> corrected/test/002_test.rb 121 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    refute_respond_to(object, :do_something, 'message')
+    refute_respond_to(self, :do_something)
   end
 end
 
@@ -34,10 +27,17 @@ class FooTest < Minitest::Test
   end
 end
 
-==> corrected/test/005_test.rb 108 <==
+==> corrected/test/005_test.rb 110 <==
 class FooTest < Minitest::Test
   def test_do_something
-    refute_respond_to(self, :do_something)
+    refute_respond_to(object, :do_something)
+  end
+end
+
+==> corrected/test/006_test.rb 121 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute_respond_to(object, :do_something, 'message')
   end
 end
 

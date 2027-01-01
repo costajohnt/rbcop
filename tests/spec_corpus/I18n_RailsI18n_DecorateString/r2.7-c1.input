@@ -1,0 +1,24 @@
+==> .rubocop.yml 188 <==
+---
+plugins:
+- rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+I18n/RailsI18n/DecorateString:
+  IgnoreExceptions: true
+
+==> 000/000.rb 40 <==
+fail "A sentence that is not decorated."
+==> 001/001.rb 55 <==
+fail StandardError, "A sentence that is not decorated."
+==> 002/002.rb 59 <==
+fail StandardError.new("A sentence that is not decorated.")
+==> 003/003.rb 41 <==
+raise "A sentence that is not decorated."
+==> 004/004.rb 56 <==
+raise StandardError, "A sentence that is not decorated."
+==> 005/005.rb 60 <==
+raise StandardError.new("A sentence that is not decorated.")

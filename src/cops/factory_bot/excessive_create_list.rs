@@ -28,7 +28,7 @@ impl Cop for ExcessiveCreateList {
             return;
         }
         // `number_node.value <= max_amount`, `%<max_amount>s` in the message
-        let Some(max) = cx.cfg.num("MaxAmount") else { return };
+        let Some(max) = cx.cfg.limit("MaxAmount") else { return };
         let Some(value) = int_literal_value(number) else { return };
         if value as f64 <= max.f64() {
             return;

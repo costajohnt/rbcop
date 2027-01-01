@@ -1,23 +1,26 @@
-use crate::helpers::range_help::{Surrounding, range_with_surrounding_space};
+use crate::helpers::range_help::{Side, Surrounding, range_with_surrounding_space};
+use crate::helpers::ruby_string::strip;
+use crate::helpers::whole_lines::range_by_whole_lines;
 use crate::prelude::*;
 
 pub const NAME: &str = "Style/NilLambda";
 pub static COP: NilLambda = NilLambda;
 pub struct NilLambda;
 
-/// `{ ({return next break} nil) (nil) }`; the bool is "is a return".
+/// `{ ({return next break} nil) (nil) }`; the bool is "is a return or break", a non-local exit in a
+/// proc.
 fn nil_return(node: &Node) -> Option<bool> {
     if node.as_nil_node().is_some() {
         return Some(false);
     }
-    let (args, is_return) = match kind::of(node) {
+    let (args, exits) = match kind::of(node) {
         kind::RETURN_NODE => (node.as_return_node().unwrap().arguments(), true),
         kind::NEXT_NODE => (node.as_next_node().unwrap().arguments(), false),
-        kind::BREAK_NODE => (node.as_break_node().unwrap().arguments(), false),
+        kind::BREAK_NODE => (node.as_break_node().unwrap().arguments(), true),
         _ => return None,
     };
     let args: Vec<Node> = args?.arguments().iter().collect();
-    matches!(args.as_slice(), [a] if a.as_nil_node().is_some()).then_some(is_return)
+    matches!(args.as_slice(), [a] if a.as_nil_node().is_some()).then_some(exits)
 }
 
 impl Cop for NilLambda {
@@ -59,8 +62,8 @@ impl Cop for NilLambda {
         }) else {
             return;
         };
-        let Some(is_return) = nil_return(&stmt) else { return };
-        if is_return && !lambda {
+        let Some(exits) = nil_return(&stmt) else { return };
+        if exits && !lambda {
             return;
         }
         let loc = node.location();
@@ -68,10 +71,19 @@ impl Cop for NilLambda {
         let src = cx.src;
         let (bs, be) = (stmt.location().start_offset(), stmt.location().end_offset());
         let single = src.line_of(open.start_offset()) == src.line_of(loc.end_offset());
-        let (rs, re) = if single {
-            range_with_surrounding_space(src.text, bs, be, Surrounding::default())
+        if single {
+            let (rs, re) = range_with_surrounding_space(src.text, bs, be, Surrounding::default());
+            let space = if open.as_slice() == b"{" { "" } else { " " };
+            cx.add_fix(loc.start_offset(), loc.end_offset(), msg, |c| c.replace(rs, re, space));
+            return;
+        }
+        let (ls, le) = range_by_whole_lines(src.text, bs, be, false);
+        let (rs, re) = if strip(&src.text[ls..le]) == &src.text[bs..be] {
+            range_by_whole_lines(src.text, bs, be, true)
         } else {
-            helpers::whole_lines::range_by_whole_lines(src.text, bs, be, true)
+            // body_range_on_shared_line
+            let side = if src.begins_its_line(bs) { Side::Right } else { Side::Left };
+            range_with_surrounding_space(src.text, bs, be, Surrounding { side, newlines: false, ..Default::default() })
         };
         cx.add_fix(loc.start_offset(), loc.end_offset(), msg, |c| c.remove(rs, re));
     }

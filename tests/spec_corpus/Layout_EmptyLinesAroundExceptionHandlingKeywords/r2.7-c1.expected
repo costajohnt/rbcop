@@ -1,18 +1,43 @@
-==> offenses exit=1 250 <==
-001.rb:4:1: C: [Correctable] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected after the `ensure`.
-002.rb:4:1: C: [Correctable] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected after the `rescue`.
+==> offenses exit=1 628 <==
+003.rb:2:1: C: [Correctable] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected before the `rescue`.
+004.rb:2:1: C: [Correctable] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected before the `rescue`.
+005.rb:3:1: C: [Correctable] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected before the `rescue`.
+006.rb:4:1: C: [Correctable] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected after the `ensure`.
+007.rb:4:1: C: [Correctable] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected after the `rescue`.
 
-==> autocorrect exit=0 246 <==
-001.rb:4:1: C: [Corrected] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected after the `ensure`.
-002.rb:4:1: C: [Corrected] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected after the `rescue`.
+==> autocorrect exit=0 618 <==
+003.rb:2:1: C: [Corrected] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected before the `rescue`.
+004.rb:2:1: C: [Corrected] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected before the `rescue`.
+005.rb:3:1: C: [Corrected] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected before the `rescue`.
+006.rb:4:1: C: [Corrected] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected after the `ensure`.
+007.rb:4:1: C: [Corrected] Layout/EmptyLinesAroundExceptionHandlingKeywords: Extra empty line detected after the `rescue`.
 
-==> corrected/001.rb 34 <==
+==> corrected/003.rb 34 <==
+def do_something
+rescue
+  foo
+end
+
+==> corrected/004.rb 23 <==
+begin
+rescue
+  foo
+end
+
+==> corrected/005.rb 45 <==
+do_something do
+  # comment
+rescue
+  foo
+end
+
+==> corrected/006.rb 34 <==
 def do_something
   foo
 ensure
 end
 
-==> corrected/002.rb 23 <==
+==> corrected/007.rb 23 <==
 begin
   foo
 rescue

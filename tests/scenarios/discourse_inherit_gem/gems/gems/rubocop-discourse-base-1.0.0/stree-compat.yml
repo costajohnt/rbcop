@@ -1,0 +1,7 @@
+inherit_from:
+  - ./rubocop-core.yml
+
+AllCops:
+  TargetRubyVersion: "3.3"
+  SuggestExtensions: false
+  DisabledByDefault: true

@@ -55,9 +55,9 @@ impl Ctx<'_, '_, '_> {
             Style::RelativeToReceiver => return true,
             _ => {}
         }
-        // eligible_method_call?: (send _ !:[]= ...)
+        // eligible_method_call?: (call _ !:[]= ...)
         let Some(parent) = self.parent.and_then(|p| p.as_call_node()) else { return false };
-        if is_csend(&parent) || method_name(&parent) == "[]=" {
+        if method_name(&parent) == "[]=" {
             return false;
         }
         let parenthesized = parent.opening_loc().is_some_and(|l| l.as_slice() == b"(");

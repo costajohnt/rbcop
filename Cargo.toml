@@ -1,6 +1,6 @@
 [package]
 name = "rbcop"
-version = "0.4.0"
+version = "0.11.0"
 description = "RuboCop reimplemented in Rust, aiming for byte-identical output"
 repository = "https://github.com/costajohnt/rbcop"
 readme = "README.md"
@@ -15,22 +15,22 @@ categories = ["development-tools"]
 
 [dependencies]
 libc = "0.2"
-fancy-regex = "0.21.0"
+fancy-regex = "0.22.0"
 regex = "1.13.1"
 # crates.io's ruby-prism plus vendor/ruby-prism.patches (scripts/prism-patch.sh), under a name of its
 # own: crates that depend on rbcop would not see a [patch] table.
-ruby-prism = { package = "rbcop-ruby-prism", version = "=1.9.0", path = "vendor/ruby-prism" }
+ruby-prism = { package = "rbcop-ruby-prism", version = "=1.9.100", path = "vendor/ruby-prism" }
 ruby-prism-sys = "1.9.0"
 # AllCops/UseProjectIndex (#295): RuboCop builds its project index with the rubydex gem;
 # vendor/rubydex is that gem's Rust core, so the index resolves exactly as RuboCop's does.
-rubydex = { package = "rbcop-rubydex", version = "=0.4.1", path = "vendor/rubydex" }
-# The result cache's build digest (src/cache.rs); already built for rubydex.
+rubydex = { package = "rbcop-rubydex", version = "=0.4.102", path = "vendor/rubydex" }
+# The result cache's build digest (src/cli/cache.rs); already built for rubydex.
 xxhash-rust = { version = "0.8.15", features = ["xxh3"] }
 
 # musl's allocator serializes rbcop's worker threads (several times slower than glibc's), and
 # mimalloc also beats glibc's malloc on Linux (#781).
 [target.'cfg(target_os = "linux")'.dependencies]
-mimalloc = { version = "0.1", default-features = false }
+mimalloc = { version = "3.7", default-features = false }
 
 [workspace]
 members = ["vendor/ruby-prism", "vendor/rubydex"]

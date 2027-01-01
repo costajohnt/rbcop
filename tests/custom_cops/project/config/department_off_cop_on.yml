@@ -1,0 +1,6 @@
+inherit_from: acme.yml
+
+Lint:
+  Enabled: false
+Lint/NoPp:
+  Enabled: true

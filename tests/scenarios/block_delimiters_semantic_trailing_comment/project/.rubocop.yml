@@ -1,0 +1,7 @@
+# A comment after a scope's last block doesn't stop the block from being its return value (#871).
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Style/BlockDelimiters:
+  EnforcedStyle: semantic

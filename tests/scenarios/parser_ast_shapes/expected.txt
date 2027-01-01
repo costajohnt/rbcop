@@ -1,0 +1,70 @@
+array_pattern.rb:10:5: C: [Correctable] Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+array_pattern.rb:10:7: C: Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+array_pattern.rb:12:4: C: [Correctable] Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+array_pattern.rb:12:9: C: Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+array_pattern.rb:15:5: C: [Correctable] Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+array_pattern.rb:15:8: C: Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+array_pattern.rb:6:4: C: [Correctable] Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+array_pattern.rb:6:6: C: Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+case.rb:17:3: C: [Correctable] Layout/CaseIndentation: Indent `when` as deep as `end`.
+case.rb:23:3: C: [Correctable] Layout/CaseIndentation: Indent `when` as deep as `end`.
+case.rb:24:3: C: [Correctable] Layout/CaseIndentation: Indent `when` as deep as `end`.
+loops.rb:11:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:16:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:16:1: C: [Correctable] Style/For: Prefer `for` over `each`.
+loops.rb:21:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:23:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:25:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:27:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:29:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:31:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:32:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:34:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:36:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:38:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:4:1: C: Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:4:1: C: [Correctable] Style/For: Prefer `for` over `each`.
+loops.rb:8:1: C: [Correctable] Style/CombinableLoops: Combine this loop with the previous loop.
+loops.rb:8:1: C: [Correctable] Style/For: Prefer `for` over `each`.
+loops.rb:9:3: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around block body.
+no_space/symbols.rb:13:15: C: Naming/MethodName: Use snake_case for method names.
+no_space/symbols.rb:16:15: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:ab` instead.
+no_space/symbols.rb:20:15: C: Naming/MethodName: Use snake_case for method names.
+no_space/symbols.rb:22:17: C: Naming/MethodName: Use snake_case for method names.
+no_space/symbols.rb:4:5: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:ab` instead.
+no_space/symbols.rb:8:10: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `a:` instead.
+no_space/symbols.rb:9:3: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `a:` instead.
+parentheses.rb:10:3: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method argument.
+parentheses.rb:10:4: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:11:3: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method argument.
+parentheses.rb:11:4: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:12:6: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:13:6: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a literal.
+parentheses.rb:14:7: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:15:2: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:16:3: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:17:4: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:18:7: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:19:10: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a method call.
+parentheses.rb:1:1: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a keyword.
+parentheses.rb:2:1: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a keyword.
+parentheses.rb:4:5: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a keyword.
+parentheses.rb:6:4: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a literal.
+parentheses.rb:7:14: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a literal.
+parentheses.rb:7:4: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a literal.
+parentheses.rb:8:4: C: [Correctable] Style/RedundantParentheses: Don't use parentheses around a literal.
+pin.rb:11:6: C: [Correctable] Layout/ClosingParenthesisIndentation: Align `)` with `(`.
+pin.rb:4:1: C: [Correctable] Layout/ClosingParenthesisIndentation: Align `)` with `(`.
+pin.rb:8:5: C: [Correctable] Layout/ClosingParenthesisIndentation: Indent `)` to column 0 (not 4)
+return.rb:3:1: W: [Correctable] Lint/TopLevelReturnWithArgument: Top level return with argument detected.
+return.rb:4:1: W: [Correctable] Lint/TopLevelReturnWithArgument: Top level return with argument detected.
+return.rb:5:1: W: [Correctable] Lint/TopLevelReturnWithArgument: Top level return with argument detected.
+return.rb:8:1: W: [Correctable] Lint/TopLevelReturnWithArgument: Top level return with argument detected.
+symbols.rb:13:15: C: Naming/MethodName: Use snake_case for method names.
+symbols.rb:16:15: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:ab` instead.
+symbols.rb:20:15: C: Naming/MethodName: Use snake_case for method names.
+symbols.rb:22:17: C: Naming/MethodName: Use snake_case for method names.
+symbols.rb:2:12: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:a` instead.
+symbols.rb:2:17: C: Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+symbols.rb:2:5: C: [Correctable] Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
+symbols.rb:4:5: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:ab` instead.

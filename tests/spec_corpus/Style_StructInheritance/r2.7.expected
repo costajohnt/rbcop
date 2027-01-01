@@ -1,4 +1,4 @@
-==> offenses exit=1 1314 <==
+==> offenses exit=1 4526 <==
 000.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 001.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 002.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
@@ -6,10 +6,32 @@
 004.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 005.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 006.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
-007.rb:2:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
-008.rb:2:18: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+007.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+008.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+009.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+010.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+011.rb:2:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+012.rb:2:18: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+022.rb:1:20: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+023.rb:1:20: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+024.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+025.rb:1:20: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+026.rb:1:20: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+027.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+028.rb:1:20: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+029.rb:2:18: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+030.rb:1:23: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+031.rb:2:18: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+032.rb:2:18: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+033.rb:3:18: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+034.rb:4:18: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+035.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+036.rb:1:19: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+037.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+038.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+039.rb:1:16: C: [Correctable] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 
-==> autocorrect exit=0 1296 <==
+==> autocorrect exit=0 4464 <==
 000.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 001.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 002.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
@@ -17,8 +39,30 @@
 004.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 005.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 006.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
-007.rb:2:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
-008.rb:2:18: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+007.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+008.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+009.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+010.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+011.rb:2:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+012.rb:2:18: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+022.rb:1:20: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+023.rb:1:20: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+024.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+025.rb:1:20: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+026.rb:1:20: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+027.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+028.rb:1:20: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+029.rb:2:18: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+030.rb:1:23: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+031.rb:2:18: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+032.rb:2:18: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+033.rb:3:18: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+034.rb:4:18: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+035.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+036.rb:1:19: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+037.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+038.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
+039.rb:1:16: C: [Corrected] Style/StructInheritance: Don't extend an instance initialized by `Struct.new`. Use a block to customize the struct.
 
 ==> corrected/000.rb 67 <==
 Person = Struct.new(:first_name, :last_name) do
@@ -45,19 +89,117 @@ Person = Struct.new(:first_name, :last_name)
 ==> corrected/005.rb 45 <==
 Person = Struct.new(:first_name, :last_name)
 
-==> corrected/006.rb 54 <==
+==> corrected/006.rb 52 <==
+Person = Struct.new(:first_name, :last_name) do
+end
+
+==> corrected/007.rb 71 <==
+Person = Struct.new(:first_name, :last_name) do include Comparable
+end
+
+==> corrected/008.rb 71 <==
+Person = Struct.new(:first_name, :last_name) do include Comparable
+end
+
+==> corrected/009.rb 74 <==
+Person = Struct.new(:first_name, :last_name) do
+  include Comparable
+
+end
+
+==> corrected/010.rb 54 <==
 Person = ::Struct.new(:first_name, :last_name) do
 end
 
-==> corrected/007.rb 62 <==
+==> corrected/011.rb 62 <==
 # comment
 Person = Struct.new(:first_name, :last_name) do
 end
 
-==> corrected/008.rb 93 <==
+==> corrected/012.rb 93 <==
 module MyModule
   Person = Struct.new(:first_name, :last_name) do
     def foo; end
   end
 end
+
+==> corrected/022.rb 55 <==
+foo(Person = Struct.new(:first_name, :last_name), bar)
+
+==> corrected/023.rb 55 <==
+foo(Person = Struct.new(:first_name, :last_name), bar)
+
+==> corrected/024.rb 55 <==
+Person = Struct.new(:first_name, :last_name) # comment
+
+==> corrected/025.rb 72 <==
+foo(Person = Struct.new(:first_name, :last_name) do # comment
+end, bar)
+
+==> corrected/026.rb 64 <==
+foo(Person = Struct.new(<<~NAME) do
+  first_name
+NAME
+end, bar)
+
+==> corrected/027.rb 44 <==
+Person = Struct.new :first_name, :last_name
+
+==> corrected/028.rb 71 <==
+foo(Person = Struct.new(:first_name, # comment
+      :last_name), bar)
+
+==> corrected/029.rb 54 <==
+foo(
+  Person = Struct.new(:first_name, :last_name)
+)
+
+==> corrected/030.rb 54 <==
+{ key: Person = Struct.new(:first_name, :last_name)
+}
+
+==> corrected/031.rb 57 <==
+foo do
+  Person = Struct.new :first_name, :last_name
+end
+
+==> corrected/032.rb 61 <==
+module Foo
+  Person = Struct.new :first_name, :last_name
+end
+
+==> corrected/033.rb 68 <==
+case foo
+when bar
+  Person = Struct.new :first_name, :last_name
+end
+
+==> corrected/034.rb 69 <==
+begin
+  foo
+rescue
+  Person = Struct.new :first_name, :last_name
+end
+
+==> corrected/035.rb 54 <==
+Person = Struct.new :first_name, :last_name while foo
+
+==> corrected/036.rb 58 <==
+if Person = Struct.new(:first_name, :last_name)
+  foo
+end
+
+==> corrected/037.rb 42 <==
+(Person = Struct.new(:first_name)) && foo
+
+==> corrected/038.rb 71 <==
+(Person = Struct.new(:first_name) do
+  def age
+  end
+end).do_something
+
+==> corrected/039.rb 68 <==
+(Person = Struct.new(:first_name) do # comment
+end)
+  .do_something
 

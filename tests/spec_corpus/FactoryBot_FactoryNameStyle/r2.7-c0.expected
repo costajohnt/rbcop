@@ -1,4 +1,26 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 405 <==
+000/000_spec.rb:1:8: C: [Correctable] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
+001/001_spec.rb:1:8: C: [Correctable] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
+002/002_spec.rb:1:7: C: [Correctable] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
+003/003_spec.rb:1:19: C: [Correctable] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 397 <==
+000/000_spec.rb:1:8: C: [Corrected] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
+001/001_spec.rb:1:8: C: [Corrected] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
+002/002_spec.rb:1:7: C: [Corrected] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
+003/003_spec.rb:1:19: C: [Corrected] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
+
+==> corrected/000/000_spec.rb 14 <==
+create(:user)
+
+==> corrected/001/001_spec.rb 56 <==
+create(:user,
+  username: "PETER",
+  peter: "USERNAME")
+
+==> corrected/002/002_spec.rb 12 <==
+build :user
+
+==> corrected/003/003_spec.rb 25 <==
+FactoryBot.create(:user)
 

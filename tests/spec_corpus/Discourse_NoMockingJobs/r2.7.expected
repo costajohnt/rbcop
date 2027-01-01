@@ -1,0 +1,8 @@
+==> offenses exit=1 270 <==
+spec/000/000.rb:1:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+spec/001/001.rb:1:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+
+==> autocorrect exit=1 270 <==
+spec/000/000.rb:1:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+spec/001/001.rb:1:1: C: Discourse/NoMockingJobs: Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`.
+

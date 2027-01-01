@@ -1,6 +1,7 @@
 # Differential-fuzz runner: compare rbcop with RuboCop on a directory of variants (scripts/fuzz/mutate.rb).
-# usage: RUBOCOP=... RBENV_VERSION=4.0.6 rbenv exec ruby scripts/fuzz/run.rb <variant-dir> [--no-default] [--no-timing]
-# Two passes (rbcop-oracle format: range ends, scrubbed messages): config/all-cops.yml and --force-default-config.
+# usage: RUBOCOP=... RBENV_VERSION=4.0.6 rbenv exec ruby scripts/fuzz/run.rb <variant-dir> [--no-default] [--no-timing] [--config=<file>]
+# Two passes (rbcop-oracle format: range ends, scrubbed messages): config/all-cops.yml (or --config) and
+# --force-default-config.
 # Writes <dir>/{all,default}.diff ("<" only RuboCop, ">" only rbcop), <dir>/errors.txt (rbcop cop errors
 # RuboCop did not have, panics) and <dir>/slow.txt (files rbcop needed over 5 s for); prints buckets by cop.
 require 'open3'
@@ -12,8 +13,9 @@ RUBOCOP = Shellwords.split(ENV.fetch('RUBOCOP', 'rubocop'))
 
 dir = File.expand_path(ARGV[0] || abort('usage: run.rb <dir>'))
 root = File.expand_path('../..', __dir__)
-bin = File.join(root, 'target/release/rbcop')
-cfg = File.join(root, 'config/all-cops.yml')
+bin = File.join(ENV.fetch('CARGO_TARGET_DIR', File.join(root, 'target')), 'release/rbcop')
+cfg = ARGV.filter_map { _1[/\A--config=(.*)/, 1] }.last || File.join(root, 'config/all-cops.yml')
+cfg = File.expand_path(cfg)
 fmt = File.join(root, 'scripts/oracle_formatter.rb')
 File.write(File.join(dir, '.ruby-version'), "3.4\n") unless File.exist?(File.join(dir, '.ruby-version'))
 File.write(File.join(dir, 'Gemfile'), "source 'https://rubygems.org'\n") unless File.exist?(File.join(dir, 'Gemfile'))
@@ -25,15 +27,23 @@ end
 
 CRASH = /^An error occurred while (\S+) cop was inspecting (.*):\d+:\d+\.$/
 def crashes(err) = err.scan(CRASH).to_set { |cop, file| [cop, File.basename(file)] }
-def cop_of(line) = line[/: [CWEFRI]: (?:\[Correctable\] )?([A-Za-z]+\/[A-Za-z0-9\/]+)/, 1] || line[/: [CWEFRI]: ([^:]+)/, 1]
+def cop_of(line) = line[/: [CWEFRI]: (?:\[Correctable\] )?([A-Za-z0-9]+\/[A-Za-z0-9\/]+)/, 1] || line[/: [CWEFRI]: ([^:]+)/, 1]
 def file_of(line) = line[/\A(.*?\.rb):\d+:/, 1]
 
+# `a - b` counting repeats: Array#- would hide an offense one side reports twice.
+def minus(a, b)
+  left = Hash.new(0).merge(b.tally)
+  a.reject { (left[_1] -= 1) >= 0 }
+end
+
 def compare(name, dir, rubo, rb)
+  # Both tools rejecting the config alike would otherwise compare as a match.
+  abort "#{name}: RuboCop reported no offense: nothing to compare\n#{rubo[1].lines.last(5).join}" if rubo[0].empty?
   rc = crashes(rubo[1])
   keep = ->(l) { !rc.include?([cop_of(l), File.basename(file_of(l).to_s)]) }
   a = rubo[0].lines.map(&:chomp).sort
   b = rb[0].lines.map(&:chomp).select(&keep).sort
-  diff = (a - b).map { "< #{_1}" } + (b - a).map { "> #{_1}" }
+  diff = minus(a, b).map { "< #{_1}" } + minus(b, a).map { "> #{_1}" }
   File.write(File.join(dir, "#{name}.diff"), diff.sort_by { [file_of(_1[2..]).to_s, _1] }.join("\n") + "\n")
   buckets = diff.group_by { |l| [l[0], cop_of(l)] }
   puts "#{name}: rubocop #{a.size} rbcop #{b.size} diff #{diff.size}"

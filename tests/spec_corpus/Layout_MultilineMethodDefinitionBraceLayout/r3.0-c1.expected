@@ -1,0 +1,11 @@
+==> offenses exit=1 154 <==
+000.rb:4:1: C: [Correctable] Layout/MultilineMethodDefinitionBraceLayout: Closing method definition brace must be on the same line as the last parameter.
+
+==> autocorrect exit=0 152 <==
+000.rb:4:1: C: [Corrected] Layout/MultilineMethodDefinitionBraceLayout: Closing method definition brace must be on the same line as the last parameter.
+
+==> corrected/000.rb 34 <==
+def foo(
+  bar) = bar
+  # comment
+

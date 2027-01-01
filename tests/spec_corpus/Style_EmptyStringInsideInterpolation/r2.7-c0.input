@@ -83,3 +83,22 @@ Style/EmptyStringInsideInterpolation:
 ==> 024.rb 52 <==
 "#{"#{inner ? 'bar' : 'baz'}".empty? ? 'foo' : ''}"
 
+==> 025.rb 70 <==
+"#{if condition
+     foo(
+       bar
+     )
+   else
+     nil
+   end}"
+
+==> 026.rb 35 <==
+"#{condition ? '' : foo(
+  bar
+)}"
+
+==> 027.rb 34 <==
+"#{if condition
+     nil
+   end}"
+

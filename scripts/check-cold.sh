@@ -15,7 +15,6 @@ corpus=${RBCOP_CORPUS:?set RBCOP_CORPUS to the corpus directory}/cold
 oracle=${RBCOP_ORACLE:?set RBCOP_ORACLE to the oracle directory}/cold.txt
 out=${OUT:-${TMPDIR:-/tmp}/rbcop-cold-$(basename "$root")}
 variants() { find "$corpus${1:+/$1}" -name .rubocop.yml | sed 's|/\.rubocop\.yml$||' | sort; }
-crashes() { sed -n 's/^An error occurred while \([^ ]*\) cop was inspecting \(.*\):[0-9]*:[0-9]*\.$/\1	\2/p' "$@"; }
 
 if [ "${1:-}" = oracle ]; then
   : > "$oracle.tmp"
@@ -29,7 +28,7 @@ if [ "${1:-}" = oracle ]; then
   done
   LC_ALL=C sort "$oracle.tmp" > "$oracle"
   rm -f "$oracle.tmp"
-  crashes "$oracle.err" | sort -u > "$oracle.crashes"
+  cop_crashes "$oracle.err" | sort -u > "$oracle.crashes"
   echo "$(wc -l < "$oracle" | tr -d ' ') offenses, $(wc -l < "$oracle.crashes" | tr -d ' ') crashes recorded in $oracle"
   exit 0
 fi
@@ -47,8 +46,11 @@ sed "s|^|$corpus/|" "$out/skip.rel" > "$out/skip"
 
 # Offenses: every cop on (like the oracle), compared for the cold cops only.
 : > "$out/rbcop.raw"
+: > "$out/failures"
 for v in $(variants); do
-  (cd "$v" && "$bin" --config .rubocop.yml --format rbcop-oracle . >> "$out/rbcop.raw" 2>> "$out/rbcop.err") || true
+  rc=0
+  (cd "$v" && "$bin" --config .rubocop.yml --format rbcop-oracle . >> "$out/rbcop.raw" 2> "$out/rbcop.err") || rc=$?
+  rbcop_failures "$rc" "$out/rbcop.err" "$oracle.crashes" | sed "s|^|${v#"$corpus"/}: |" >> "$out/failures"
 done
 awk -F'\t' 'FILENAME == ARGV[1] { skip[$1 "\t" $2] = 1; next }
     { path = $0; sub(/:[0-9]+:[0-9]+:[0-9]+:[0-9]+: .*/, "", path)
@@ -81,10 +83,19 @@ for c in $cops; do
       cp -R "$v/." "$out/ac/$side/$rel/"
       (cd "$out/ac/$side" && xargs rm -f < "$out/skip.rel")
     done
+    name=$(echo "$rel" | tr / _)
+    rc=0
     (cd "$out/ac/rubocop/$rel" && rubocop -A --only "$cop" --config .rubocop.yml --cache false --format emacs . \
-      2>/dev/null | sed "s|$(pwd -P)/||g" | LC_ALL=C sort > "$out/ac/rubocop.$(echo "$rel" | tr / _).out") || true
+      > "$out/ac/raw" 2>/dev/null) || rc=$?
+    sed "s|$(cd "$out/ac/rubocop/$rel" && pwd -P)/||g" "$out/ac/raw" | LC_ALL=C sort > "$out/ac/rubocop.$name.out"
+    rb=0
     (cd "$out/ac/rbcop/$rel" && "$bin" -A --only "$cop" --config .rubocop.yml --format emacs . \
-      2>/dev/null | sed "s|$(pwd -P)/||g" | LC_ALL=C sort > "$out/ac/rbcop.$(echo "$rel" | tr / _).out") || true
+      > "$out/ac/raw" 2>/dev/null) || rb=$?
+    sed "s|$(cd "$out/ac/rbcop/$rel" && pwd -P)/||g" "$out/ac/raw" | LC_ALL=C sort > "$out/ac/rbcop.$name.out"
+    # 2 and above is an error; both failing alike would compare as a match (as check-autocorrect.sh).
+    if [ "$rc" -ge 2 ] || [ "$rb" -ge 2 ]; then
+      echo "$rel: -A: rubocop exited $rc, rbcop $rb" >> "$out/failures"
+    fi
   done
 done
 (cd "$out/ac" && for f in rubocop.*.out; do diff "$f" "rbcop.${f#rubocop.}" | sed "s|^|$f: |"; done) > "$out/ac-report.diff" || true
@@ -94,5 +105,10 @@ rd=$(grep -c ': [<>]' "$out/ac-report.diff" || true)
 fd=$(grep -cE '^(diff |Only in |Binary files )' "$out/ac-files.diff" || true)
 printf 'autocorrect report diff %4s  files differing %4s\n' "$rd" "$fd"
 if [ "$rd" != 0 ] || [ "$fd" != 0 ]; then status=1; fi
+if [ -s "$out/failures" ]; then
+  echo "check-cold: runs that failed:" >&2
+  head -n 20 "$out/failures" >&2
+  status=1
+fi
 [ $status = 0 ] && echo "cold corpus matches" || echo "diffs in $out/{offenses,ac-report,ac-files}.diff (< rubocop, > rbcop)"
 exit $status

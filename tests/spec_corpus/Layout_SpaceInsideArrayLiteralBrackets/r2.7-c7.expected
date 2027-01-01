@@ -1,0 +1,10 @@
+==> offenses exit=1 109 <==
+000.rb:3:1: C: [Correctable] Layout/SpaceInsideArrayLiteralBrackets: Do not use space inside array brackets.
+
+==> autocorrect exit=0 107 <==
+000.rb:3:1: C: [Corrected] Layout/SpaceInsideArrayLiteralBrackets: Do not use space inside array brackets.
+
+==> corrected/000.rb 35 <==
+multiline = [[ 1, 2 ],
+  [ 3, 4 ]]
+

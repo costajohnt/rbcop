@@ -1,4 +1,4 @@
-==> offenses exit=1 1038 <==
+==> offenses exit=1 1506 <==
 001.rb:1:8: C: [Correctable] Style/EmptyLiteral: Use array literal `[]` instead of `Array.new`.
 017.rb:1:8: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
 018.rb:1:8: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
@@ -10,8 +10,13 @@
 022.rb:1:14: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash[]`.
 023.rb:1:6: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash([])`.
 024.rb:2:9: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
+025.rb:1:5: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash[]`.
+026.rb:1:5: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
+027.rb:1:8: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
+028.rb:1:8: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
+029.rb:1:8: C: [Correctable] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
 
-==> autocorrect exit=0 1016 <==
+==> autocorrect exit=0 1474 <==
 001.rb:1:8: C: [Corrected] Style/EmptyLiteral: Use array literal `[]` instead of `Array.new`.
 017.rb:1:8: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
 018.rb:1:8: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
@@ -23,6 +28,11 @@
 022.rb:1:14: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash[]`.
 023.rb:1:6: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash([])`.
 024.rb:2:9: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
+025.rb:1:5: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash[]`.
+026.rb:1:5: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
+027.rb:1:8: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
+028.rb:1:8: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
+029.rb:1:8: C: [Corrected] Style/EmptyLiteral: Use hash literal `{}` instead of `Hash.new`.
 
 ==> corrected/001.rb 12 <==
 puts { [] }
@@ -56,4 +66,19 @@ puts({})
 def foo
   super({}, something)
 end
+
+==> corrected/025.rb 8 <==
+foo[{}]
+
+==> corrected/026.rb 14 <==
+foo[{}] = bar
+
+==> corrected/027.rb 10 <==
+foo == {}
+
+==> corrected/028.rb 11 <==
+foo.==({})
+
+==> corrected/029.rb 16 <==
+foo.[]({}, bar)
 

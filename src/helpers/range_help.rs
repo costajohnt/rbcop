@@ -9,7 +9,7 @@ pub fn first_line_to_last_column(src: &Source, start: usize, end: usize) -> (usi
     let last_column = src.column(end);
     let line_start = src.line_start(src.line_of(start));
     // ponytail: RuboCop raises (cop crash) when last_column < column on a multi-line node; we clamp.
-    let stop = src.text[line_start..].char_indices().nth(last_column).map_or(src.text.len(), |(i, _)| line_start + i);
+    let stop = src.advance(line_start, last_column);
     (start, stop.max(start))
 }
 
@@ -42,6 +42,18 @@ pub fn range_with_surrounding_space(src: &str, start: usize, end: usize, opts: S
     let b = if left { final_pos(src, start as isize, -1, opts) } else { start };
     let e = if right { final_pos(src, end as isize, 1, opts) } else { end };
     (b, e)
+}
+
+/// `range_for_statement_removal(range)`: the whole lines of `start..end`, with a trailing comment and
+/// the final newline, when no other code shares them; else the range with the spaces after it.
+pub fn range_for_statement_removal(src: &Source, start: usize, end: usize) -> (usize, usize) {
+    let rest = src.text[end..].split('\n').next().unwrap_or("").trim_start_matches(crate::helpers::ruby_string::is_space);
+    if src.begins_its_line(start) && (rest.is_empty() || rest.starts_with('#')) {
+        crate::helpers::whole_lines::range_by_whole_lines(src.text, start, end, true)
+    } else {
+        let opts = Surrounding { side: Side::Right, newlines: false, ..Default::default() };
+        range_with_surrounding_space(src.text, start, end, opts)
+    }
 }
 
 fn final_pos(src: &str, pos: isize, step: isize, o: Surrounding) -> usize {
@@ -88,5 +100,15 @@ mod tests {
         assert_eq!(range_with_surrounding_space(s, 3, 6, Surrounding::default()), (1, 10));
         let o = Surrounding { newlines: false, ..Default::default() };
         assert_eq!(range_with_surrounding_space(s, 3, 6, o), (1, 8));
+    }
+
+    #[test]
+    fn statement_removal() {
+        let s = "  foo # x\n  foo; bar\nfoo";
+        let src = Source::new("t.rb", s, Vec::new(), None, "3.4.0");
+        assert_eq!(range_for_statement_removal(&src, 2, 5), (0, 10));
+        assert_eq!(range_for_statement_removal(&src, 12, 15), (12, 15));
+        assert_eq!(range_for_statement_removal(&src, 17, 20), (17, 20));
+        assert_eq!(range_for_statement_removal(&src, 21, 24), (21, 24));
     }
 }

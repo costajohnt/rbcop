@@ -38,6 +38,38 @@ fn class_method_bodies(node: &Node) -> Vec<(usize, usize)> {
     v.0
 }
 
+/// `node.right_siblings` of the call at `target` below `node`: the parser children after it in
+/// its parent (None when it is not found among `child_nodes`, as for a node in a block's send).
+fn right_siblings<'pr>(node: &Node<'pr>, target: (usize, usize)) -> Option<Vec<Node<'pr>>> {
+    let mut kids = helpers::rspec::child_nodes(node).into_iter();
+    while let Some(k) = kids.next() {
+        let (s, e) = helpers::rspec::node_range(&k);
+        if (s, e) == target && k.as_call_node().is_some() {
+            return Some(kids.collect());
+        }
+        if s <= target.0 && target.1 <= e {
+            return right_siblings(&k, target);
+        }
+    }
+    None
+}
+
+/// let_bang?: `(let?(node) || subject?(node)) && node.bang_method?`
+fn let_bang(l: &helpers::rspec::Language, node: &Node) -> bool {
+    (helpers::rspec::let_(l, node) || helpers::rspec::subject(l, node))
+        && node.as_call_node().is_some_and(|c| method_name(&c).ends_with('!'))
+}
+
+/// direct_include?: `{(block (send nil? {#Includes.context :include_examples} ...) ...)
+/// (send nil? {#Includes.context :include_examples} ...)}`
+fn direct_include(l: &helpers::rspec::Language, node: &Node) -> bool {
+    node.as_call_node().is_some_and(|c| {
+        c.receiver().is_none()
+            && helpers::rspec::block_of(&c).is_none_or(|b| helpers::rspec::is_plain(&b))
+            && (l.inc_context.has(method_name(&c)) || method_name(&c) == "include_examples")
+    })
+}
+
 impl Cop for ScatteredSetup {
     fn correctable(&self) -> bool {
         true
@@ -110,7 +142,23 @@ impl Cop for ScatteredSetup {
             let lines: Vec<usize> = group.iter().map(|h| src.line_of(h.location().start_offset())).collect();
             let first = &group[0];
             let first_call = first.as_call_node().unwrap();
-            let first_body = helpers::rspec::block_body(&first_call).map(|b| body_range(&b));
+            let first_range = helpers::rspec::node_range(first);
+            // final_body_location: the first hook's body, or the heredoc terminator below it (the
+            // lowest line wins, the body on a tie)
+            let first_body = helpers::rspec::block_body(&first_call).map(|b| {
+                let mut best = body_range(&b);
+                let mut best_line = src.line_of(best.1);
+                for (hs, he) in helpers::rspec::heredoc_ends(&b) {
+                    if src.line_of(hs) > best_line {
+                        best = (hs, he);
+                        best_line = src.line_of(hs);
+                    }
+                }
+                best
+            });
+            // heredoc_after_end?: `before { foo(<<~TEXT) }`, the heredoc ends after the hook
+            let heredoc_after_end = src.line_of(helpers::rspec::final_end_location(first).0) > src.line_of(first_range.1);
+            let siblings = right_siblings(node, first_range).unwrap_or_default();
             let hook_name = method_name(&first_call).to_string();
             for occ in &group {
                 let me = src.line_of(occ.location().start_offset());
@@ -125,12 +173,21 @@ impl Cop for ScatteredSetup {
                 );
                 // autocorrect: move this body into the first hook (not for one equal to the first)
                 let same = helpers::rspec::skey(src, Some(first)) == helpers::rspec::skey(src, Some(occ));
+                // setup_between?: a `let!`, `subject!`, `include_context` or `include_examples`
+                // between the two would run in another order
+                let occ_range = helpers::rspec::node_range(occ);
+                let setup_between = || {
+                    siblings
+                        .iter()
+                        .take_while(|sib| helpers::rspec::node_range(sib) != occ_range)
+                        .any(|sib| let_bang(&l, sib) || direct_include(&l, sib))
+                };
                 let fix = match first_body {
-                    Some((fbs, fbe)) if !same => {
+                    Some((fbs, fbe)) if !same && !setup_between() && !heredoc_after_end => {
                         let occ_call = occ.as_call_node().unwrap();
                         let body = helpers::rspec::block_body(&occ_call).map(|b| {
                             let (bs, _) = body_range(&b);
-                            let end = helpers::rspec::final_end_location(occ).map_or(bs, |r| r.0);
+                            let end = helpers::rspec::final_end_location(occ).0;
                             src.slice(bs, end.max(bs)).to_string()
                         });
                         let (os, oe) = helpers::rspec::node_range(occ);

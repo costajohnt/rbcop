@@ -376,7 +376,17 @@ def foo(*, **, &)
   bar(*, **, &)
 end
 
-==> 062.rb 75 <==
+==> 062.rb 43 <==
+def self.foo(*, **, &)
+  bar(*, **, &)
+end
+
+==> 063.rb 43 <==
+def foo(*, **, &)
+  bar&.baz(*, **, &)
+end
+
+==> 064.rb 75 <==
 def foo(*, **, &)
   if x
     bar(*, **, &)
@@ -385,39 +395,39 @@ def foo(*, **, &)
   end
 end
 
-==> 063.rb 42 <==
+==> 065.rb 42 <==
 def foo(*, **, &)
   bar(*, **, &).baz
 end
 
-==> 064.rb 44 <==
+==> 066.rb 44 <==
 def foo(m, *, **, &)
   bar(m, *, **, &)
 end
 
-==> 065.rb 47 <==
+==> 067.rb 47 <==
 def foo(m, *, **, &)
   bar(self, *, **, &)
 end
 
-==> 066.rb 30 <==
+==> 068.rb 30 <==
 def foo(*, &)
   bar(*, &)
 end
 
-==> 067.rb 32 <==
+==> 069.rb 32 <==
 def foo(*, **)
   bar(*, **)
 end
 
-==> 068.rb 74 <==
+==> 070.rb 74 <==
 def foo(*args, &block)
   do_something do
     bar(*args, &block)
   end
 end
 
-==> 069.rb 86 <==
+==> 071.rb 86 <==
 def foo(*args, &block)
   do_something do
     bar(*args, &block)
@@ -425,14 +435,14 @@ def foo(*args, &block)
   end
 end
 
-==> 070.rb 80 <==
+==> 072.rb 80 <==
 def foo(**kwargs, &block)
   do_something do
     bar(**kwargs, &block)
   end
 end
 
-==> 071.rb 92 <==
+==> 073.rb 92 <==
 def foo(**kwargs, &block)
   do_something do
     bar(**kwargs, &block)
@@ -440,61 +450,61 @@ def foo(**kwargs, &block)
   end
 end
 
-==> 072.rb 78 <==
+==> 074.rb 78 <==
 def foo(*args, **kwargs)
   block_method do
     bar(*args, **kwargs)
   end
 end
 
-==> 073.rb 52 <==
+==> 075.rb 52 <==
 def foo(*args, &block)
   obj.bar(*args, &block)
 end
 
-==> 074.rb 49 <==
+==> 076.rb 49 <==
 def foo(*args, &block)
   bar.(*args, &block)
 end
 
-==> 075.rb 40 <==
+==> 077.rb 40 <==
 def foo(*args, &block)
   bar(*args)
 end
 
-==> 076.rb 28 <==
+==> 078.rb 28 <==
 def foo(...)
   bar(...)
 end
 
-==> 077.rb 33 <==
+==> 079.rb 33 <==
 def foo(arg)
   bar(argument)
 end
 
-==> 078.rb 53 <==
+==> 080.rb 53 <==
 def foo(*args, &block)
   bar(*arguments, &block)
 end
 
-==> 079.rb 59 <==
+==> 081.rb 59 <==
 def foo(**kwargs, &block)
   bar(**kwarguments, &block)
 end
 
-==> 080.rb 61 <==
+==> 082.rb 61 <==
 def foo(*args, &block)
   var = args
   foo(*args, &block)
 end
 
-==> 081.rb 55 <==
+==> 083.rb 55 <==
 def foo(*args, &block)
   args
   foo(*args, &block)
 end
 
-==> 082.rb 27 <==
+==> 084.rb 27 <==
 def foo(*args, &block)
 end
 

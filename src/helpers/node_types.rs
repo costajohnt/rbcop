@@ -61,6 +61,17 @@ const ASSIGNMENTS: &[usize] = &[
     kind::MULTI_WRITE_NODE,
 ];
 
+/// rubocop-ast ENUMERABLE_METHODS: `Enumerable.instance_methods + [:each]` (Ruby 4.0).
+pub const ENUMERABLE_METHODS: &[&str] = &[
+    "all?", "any?", "chain", "chunk", "chunk_while", "collect", "collect_concat", "compact", "count", "cycle",
+    "detect", "drop", "drop_while", "each", "each_cons", "each_entry", "each_slice", "each_with_index",
+    "each_with_object", "entries", "filter", "filter_map", "find", "find_all", "find_index", "first", "flat_map",
+    "grep", "grep_v", "group_by", "include?", "inject", "lazy", "map", "max", "max_by", "member?", "min", "min_by",
+    "minmax", "minmax_by", "none?", "one?", "partition", "reduce", "reject", "reverse_each", "select", "slice_after",
+    "slice_before", "slice_when", "sort", "sort_by", "sum", "take", "take_while", "tally", "to_a", "to_h", "to_set",
+    "uniq", "zip",
+];
+
 const OPERATOR_METHODS: &[&str] = &[
     "|", "^", "&", "<=>", "==", "===", "=~", ">", ">=", "<", "<=", "<<", ">>", "+", "-", "*", "/", "%", "**", "~",
     "+@", "-@", "!@", "~@", "[]", "[]=", "!", "!=", "!~", "`",
@@ -153,5 +164,18 @@ pub fn lambda_or_proc(node: &Node) -> bool {
             };
             proc_const && name == "new" && (block.is_none() || plain_block)
         }
+    }
+}
+
+/// A block or method body that is parser's `rescue` or `ensure`: with clauses of its own, or only
+/// `a rescue b`.
+pub fn rescue_or_ensure_body(body: &Node) -> bool {
+    match body {
+        Node::BeginNode { .. } => body.as_begin_node().unwrap().begin_keyword_loc().is_none(),
+        Node::StatementsNode { .. } => {
+            let stmts = body.as_statements_node().unwrap().body();
+            stmts.len() == 1 && stmts.iter().all(|n| n.as_rescue_modifier_node().is_some())
+        }
+        _ => false,
     }
 }

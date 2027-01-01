@@ -1,18 +1,22 @@
-==> offenses exit=1 490 <==
+==> offenses exit=1 645 <==
 000.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions.
 000.rb:1:9: C: Style/EndlessMethod: Avoid endless method definitions.
 001.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions.
+001.rb:1:13: C: Style/EndlessMethod: Avoid endless method definitions.
 002.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions.
 003.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions.
 004.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions.
+005.rb:1:1: C: [Correctable] Style/EndlessMethod: Avoid endless method definitions.
 
-==> autocorrect exit=0 492 <==
+==> autocorrect exit=0 656 <==
 000.rb:1:1: C: [Corrected] Style/EndlessMethod: Avoid endless method definitions.
 000.rb:2:3: C: [Corrected] Style/EndlessMethod: Avoid endless method definitions.
 001.rb:1:1: C: [Corrected] Style/EndlessMethod: Avoid endless method definitions.
+001.rb:2:7: C: [Corrected] Style/EndlessMethod: Avoid endless method definitions.
 002.rb:1:1: C: [Corrected] Style/EndlessMethod: Avoid endless method definitions.
 003.rb:1:1: C: [Corrected] Style/EndlessMethod: Avoid endless method definitions.
 004.rb:1:1: C: [Corrected] Style/EndlessMethod: Avoid endless method definitions.
+005.rb:1:1: C: [Corrected] Style/EndlessMethod: Avoid endless method definitions.
 
 ==> corrected/000.rb 30 <==
 def a
@@ -21,22 +25,29 @@ def a
   end
 end
 
-==> corrected/001.rb 22 <==
+==> corrected/001.rb 43 <==
+def a
+  foo(def b
+        1
+      end)
+end
+
+==> corrected/002.rb 22 <==
 def my_method
   x
 end
 
-==> corrected/002.rb 27 <==
+==> corrected/003.rb 27 <==
 def self.my_method
   x
 end
 
-==> corrected/003.rb 28 <==
+==> corrected/004.rb 28 <==
 def self::my_method
   x
 end
 
-==> corrected/004.rb 28 <==
+==> corrected/005.rb 28 <==
 def my_method(a, b)
   x
 end

@@ -1,4 +1,4 @@
-==> offenses exit=1 2101 <==
+==> offenses exit=1 3103 <==
 000.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 001.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 002.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
@@ -17,11 +17,21 @@
 015.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 016.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 017.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
-018.rb:1:10: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
-019.rb:1:2: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+018.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+018.rb:1:22: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+019.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+019.rb:1:22: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 020.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+021.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+022.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+023.rb:1:10: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+024.rb:1:2: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+025.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+031.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+033.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+036.rb:1:1: C: [Correctable] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 
-==> autocorrect exit=0 2059 <==
+==> autocorrect exit=0 3041 <==
 000.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 001.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 002.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
@@ -40,9 +50,19 @@
 015.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 016.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 017.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
-018.rb:1:10: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
-019.rb:1:2: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+018.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+018.rb:1:22: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+019.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+019.rb:1:22: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 020.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+021.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+022.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+023.rb:1:10: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+024.rb:1:2: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+025.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+031.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+033.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
+036.rb:1:1: C: [Corrected] Style/RedundantInterpolation: Prefer `to_s` over string interpolation.
 
 ==> corrected/000.rb 13 <==
 (1 + 1).to_s
@@ -98,12 +118,46 @@ do_something(42).to_s
 ==> corrected/017.rb 26 <==
 foo.do_something(42).to_s
 
-==> corrected/018.rb 18 <==
+==> corrected/018.rb 33 <==
+do_something(foo, bar.to_s).to_s
+
+==> corrected/019.rb 33 <==
+do_something(foo, bar.to_s).to_s
+
+==> corrected/020.rb 35 <==
+(lookup(<<~TEXT)
+  key
+TEXT
+).to_s
+
+==> corrected/021.rb 32 <==
+lookup(<<~TEXT).to_s
+  key
+TEXT
+
+==> corrected/022.rb 40 <==
+do_something(foo, # comment
+  bar).to_s
+
+==> corrected/023.rb 18 <==
 var = 1; var.to_s
 
-==> corrected/019.rb 19 <==
+==> corrected/024.rb 19 <==
 [@var.to_s, 'foo']
 
-==> corrected/020.rb 17 <==
+==> corrected/025.rb 17 <==
 (42 in var).to_s
+
+==> corrected/031.rb 19 <==
+(return; foo).to_s
+
+==> corrected/033.rb 21 <==
+(return if foo).to_s
+
+==> corrected/036.rb 43 <==
+(begin
+  return foo
+rescue
+  bar
+end).to_s
 

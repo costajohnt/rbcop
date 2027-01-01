@@ -30,18 +30,19 @@ impl Cop for AccessModifierIndentation {
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        let (body, start, end_loc) = match kind::of(node) {
+        // indentation_base_range: the keyword of a class or module, the `end` of a block.
+        let (body, start, base) = match kind::of(node) {
             kind::CLASS_NODE => {
                 let n = node.as_class_node().unwrap();
-                (n.body(), node.location().start_offset(), n.end_keyword_loc())
+                (n.body(), node.location().start_offset(), n.class_keyword_loc())
             }
             kind::MODULE_NODE => {
                 let n = node.as_module_node().unwrap();
-                (n.body(), node.location().start_offset(), n.end_keyword_loc())
+                (n.body(), node.location().start_offset(), n.module_keyword_loc())
             }
             kind::SINGLETON_CLASS_NODE => {
                 let n = node.as_singleton_class_node().unwrap();
-                (n.body(), node.location().start_offset(), n.end_keyword_loc())
+                (n.body(), node.location().start_offset(), n.class_keyword_loc())
             }
             kind::BLOCK_NODE => {
                 let n = node.as_block_node().unwrap();
@@ -80,7 +81,7 @@ impl Cop for AccessModifierIndentation {
         let src = cx.src;
         let style = cx.cfg.str("EnforcedStyle").unwrap_or("indent").to_string();
         let expected = if style == "outdent" { 0 } else { helpers::alignment::configured_indentation_width(cx) };
-        let end_col = effective_column(src, end_loc.start_offset());
+        let base_col = effective_column(src, base.start_offset());
         let node_line = src.line_of(start);
         let label = if style == "outdent" { "Outdent" } else { "Indent" };
         let set = helpers::alignment_corrector::Settings::of(cx);
@@ -89,7 +90,7 @@ impl Cop for AccessModifierIndentation {
             if src.line_of(loc.start_offset()) == node_line {
                 continue;
             }
-            let offset = effective_column(src, loc.start_offset()) - end_col;
+            let offset = effective_column(src, loc.start_offset()) - base_col;
             let delta = expected - offset;
             if delta == 0 {
                 cx.correct_style_detected();

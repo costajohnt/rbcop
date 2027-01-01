@@ -48,9 +48,22 @@ x = <<HELLO
 		
 hello
 HELLO
-==> 011.rb 9 <==
+==> 011.rb 33 <==
+x = <<~`HELLO`
+  echo hello
+HELLO
+==> 012.rb 49 <==
+foo(<<~A, <<~B)
+  #{bar(<<~C)}
+    c
+  C
+A
+  b
+B
+
+==> 013.rb 9 <==
    x = 0
 
-==> 012.rb 12 <==
+==> 014.rb 12 <==
   (x = "	")
 

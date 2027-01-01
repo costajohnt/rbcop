@@ -169,20 +169,118 @@ cond ? baz : user&.team.name
 ==> 059.rb 20 <==
 { foo: a&.baz - 1 }
 
-==> 060.rb 25 <==
+==> 060.rb 30 <==
+do_something(a&.baz - 1, foo)
+
+==> 061.rb 30 <==
+do_something(
+  a&.baz > 1,
+)
+
+==> 062.rb 26 <==
+do_something(a&.baz > 1,)
+
+==> 063.rb 25 <==
+do_something(a&.baz - 1)
+
+==> 064.rb 29 <==
+do_something(
+  a&.baz - 1
+)
+
+==> 065.rb 24 <==
+do_something a&.baz - 1
+
+==> 066.rb 33 <==
+do_something(a&.baz - 1, &block)
+
+==> 067.rb 40 <==
+def do_something
+  yield a&.baz - 1
+end
+
+==> 068.rb 14 <==
+x[a&.baz - 1]
+
+==> 069.rb 15 <==
+a&.baz + 1 + 2
+
+==> 070.rb 40 <==
+case a&.baz - 1
+when 1
+  a&.baz - 1
+end
+
+==> 071.rb 34 <==
+while a&.baz > 1
+  a&.baz - 1
+end
+
+==> 072.rb 63 <==
+begin
+  a&.baz - 1
+rescue
+  a&.baz - 1
+ensure
+  a&.baz - 1
+end
+
+==> 073.rb 26 <==
+x = foo rescue a&.baz - 1
+
+==> 074.rb 27 <==
+class Foo
+  a&.baz - 1
+end
+
+==> 075.rb 23 <==
+foo and x = a&.baz - 1
+
+==> 076.rb 24 <==
+cond ? a&.baz - 1 : foo
+
+==> 077.rb 18 <==
+foo && a&.baz - 1
+
+==> 078.rb 15 <==
+x = a&.baz - 1
+
+==> 079.rb 30 <==
+cond ? x ||= a&.baz - 1 : foo
+
+==> 080.rb 29 <==
+do_something(x = a&.baz - 1)
+
+==> 081.rb 23 <==
+x[1, a&.baz - 1] = foo
+
+==> 082.rb 18 <==
+x[1] = a&.baz - 1
+
+==> 083.rb 34 <==
+def do_something
+  a&.baz - 1
+end
+
+==> 084.rb 24 <==
+if a&.baz > 1
+  foo
+end
+
+==> 085.rb 25 <==
 x&.foo.bar.baz
 something
 
-==> 061.rb 35 <==
+==> 086.rb 35 <==
 def something
   x&.foo.bar.baz
 end
 
-==> 062.rb 27 <==
+==> 087.rb 27 <==
 begin
   x&.foo.bar.baz
 end
 
-==> 063.rb 28 <==
+==> 088.rb 28 <==
 x&.foo.bar.baz if something
 

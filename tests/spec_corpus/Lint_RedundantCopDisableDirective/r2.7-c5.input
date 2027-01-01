@@ -1,0 +1,18 @@
+==> .rubocop.yml 186 <==
+---
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+  DisabledByDefault: true
+Metrics:
+  Enabled: false
+Lint/RedundantCopDisableDirective:
+  Enabled: true
+
+==> 000.rb 26 <==
+# rubocop:disable Metrics
+
+==> 001.rb 39 <==
+# rubocop:disable Metrics/MethodLength
+

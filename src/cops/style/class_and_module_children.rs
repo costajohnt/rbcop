@@ -207,12 +207,15 @@ impl Cop for ClassAndModuleChildren {
                 .map(|r| r.1)
                 .max()
                 .unwrap();
-            let (is, ie) = span(&inner);
+            let ie = span(&inner).1;
             for cm in &src.comments {
                 let interior = cm.start >= last_child_end
                     && src.line_of(cm.start) > src.line_of(last_child_end)
                     && cm.end <= ie;
-                let decorating = cm.start >= ie && src.line_of(cm.start) == src.line_of(ie);
+                // A child that ends on the same line takes the comment first.
+                let decorating = cm.start >= ie
+                    && src.line_of(cm.start) == src.line_of(ie)
+                    && src.line_of(last_child_end) < src.line_of(ie);
                 if interior || decorating {
                     texts.push(src.slice(cm.start, cm.end));
                 }
@@ -227,8 +230,10 @@ impl Cop for ClassAndModuleChildren {
             let inner_name = span(&b.ident);
             // remove_end
             let raw = src.text.as_bytes();
-            let remove = if src.line_of(inner_name.1) == src.line_of(b.end_kw.0) {
-                // single_line_end_range: the `end` with the spaces and one `;` before it
+            let remove = if src.begins_its_line(b.end_kw.0) {
+                (src.line_start(src.line_of(b.end_kw.0)), b.end_kw.1 + 1)
+            } else {
+                // inline_end_range: the `end` with the spaces and one `;` before it
                 let mut pos = b.end_kw.0;
                 while pos > 0 && raw[pos - 1] == b' ' {
                     pos -= 1;
@@ -237,10 +242,6 @@ impl Cop for ClassAndModuleChildren {
                     pos -= 1;
                 }
                 (pos, b.end_kw.1)
-            } else {
-                let remove_begin = b.end_kw.0 - leading_spaces(src, is).len();
-                let adjust = if raw.get(remove_begin) == Some(&b';') { 0 } else { 1 };
-                (remove_begin, b.end_kw.1 + adjust)
             };
             // unindent: only to the left, over the inner definition's body lines
             let tab = |s: &str| s.chars().map(|ch| if ch == '\t' { width } else { 1 }).sum::<i64>();

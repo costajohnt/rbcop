@@ -51,8 +51,8 @@ fn autocorrect_matches_rubocop() {
             let actual = fs::read(work.join(e.file_name())).unwrap();
             assert_eq!(actual, fs::read(e.path()).unwrap(), "{case}: {:?}", e.file_name());
         }
-        // 1 (uncorrected offenses remain) unless the case records RuboCop's status (`<case>/status`).
-        let status = fs::read_to_string(dir.join("status")).map_or(1, |s| s.trim().parse().unwrap());
+        let status = fs::read_to_string(dir.join("status")).unwrap_or_else(|e| panic!("{case}/status: {e}"));
+        let status: i32 = status.trim().parse().unwrap();
         assert_eq!(out.status.code(), Some(status), "{case}: status");
         fs::remove_dir_all(&work).unwrap();
     }
@@ -84,8 +84,10 @@ fn diff_matches_rubocop() {
             .output()
             .unwrap();
         let prefix = format!("{}/", rbcop::config::ruby_path(&work.canonicalize().unwrap()));
-        let report = String::from_utf8(out.stdout).unwrap().replace(&prefix, "");
-        assert_eq!(report, fs::read_to_string(dir.join("diff.txt")).unwrap(), "{case}: --diff output");
+        // A diff has the bytes of its file, which need not be UTF-8 (#1013).
+        let report = common::visible(&out.stdout).replace(&prefix, "");
+        let expected = common::visible(&fs::read(dir.join("diff.txt")).unwrap());
+        assert_eq!(report, expected, "{case}: --diff output");
         for e in fs::read_dir(dir.join("input")).unwrap().flatten() {
             assert_eq!(fs::read(work.join(e.file_name())).unwrap(), fs::read(e.path()).unwrap(), "{case}: written");
         }

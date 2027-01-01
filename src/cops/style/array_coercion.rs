@@ -55,7 +55,7 @@ impl Cop for ArrayCoercion {
         }
         let Some(var_a) = call.receiver().and_then(|r| r.as_local_variable_read_node()) else { return };
         let args = call_args(&call);
-        if args.len() != 1 || args[0].as_constant_read_node().is_none_or(|c| c.name().as_slice() != b"Array") {
+        if args.len() != 1 || !helpers::parser_parent::is_top_const(&args[0], "Array") {
             return;
         }
         let Some(w) = asgn.as_local_variable_write_node() else { return };

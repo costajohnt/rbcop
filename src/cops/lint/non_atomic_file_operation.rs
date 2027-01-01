@@ -149,11 +149,28 @@ impl Cop for NonAtomicFileOperation {
         };
         let Some(keyword) = keyword else { return };
         let (rs, re) = (keyword.start_offset(), condition.location().end_offset());
+        // condition_range: with the `then` or `;` after the condition.
+        let removal_end = helpers::if_node::parser_begin_end(parent).map_or(re, |b| b.max(re));
         let msg = format!("Remove unnecessary existence check `{exist_name}`.");
         let elsif = keyword.as_slice() == b"elsif";
         let modifier = end_kw.is_none() && !elsif;
         let kw_start = keyword.start_offset();
-        let end_range = end_kw.map(|e| (e.start_offset(), e.end_offset()));
+        let src = cx.src;
+        // The terminator's newline is not part of parser's `loc.heredoc_end`.
+        let heredoc_end = helpers::heredoc::last_heredoc_end(node).map(|(s, e)| s + src.slice(s, e).trim_end_matches(['\r', '\n']).len());
+        let mut end_range = None;
+        let mut autocorrectable = !elsif;
+        if let Some(end_kw) = end_kw.filter(|_| !elsif) {
+            // body_to_end_range
+            let (bs, be) = (heredoc_end.map_or(ne, |h| h.max(ne)), end_kw.end_offset());
+            let comment = !src.comments_in_lines(src.line_of(bs), src.line_of(be) + 1).is_empty();
+            let rest = src.text[be..].split('\n').next().unwrap_or("").trim_start_matches(helpers::ruby_string::is_space);
+            if !rest.is_empty() && !rest.starts_with('#') {
+                let parenthesized = call.closing_loc().is_some_and(|l| l.as_slice() == b")");
+                autocorrectable = parenthesized && heredoc_end.is_none() && !comment;
+            }
+            end_range = Some((if comment { end_kw.start_offset() } else { bs }, be));
+        }
         let sel = call.message_loc().map(|m| (m.start_offset(), m.end_offset()));
         let mode = recv_name == "Dir"
             && (receiver.as_constant_read_node().is_some() || receiver.as_constant_path_node().is_some_and(|p| p.parent().is_none()))
@@ -161,10 +178,10 @@ impl Cop for NonAtomicFileOperation {
             && args.len() == 2;
         let last_arg = args.last().map(|a| (a.location().start_offset(), a.location().end_offset()));
         cx.add_fix(rs, re, msg, |c| {
-            if elsif {
+            if !autocorrectable {
                 return;
             }
-            c.remove(rs, re);
+            c.remove(rs, removal_end);
             if !force_method {
                 c.replace(recv_name_range.0, recv_name_range.1, "FileUtils");
                 if let Some((s, e)) = sel {

@@ -1,0 +1,10 @@
+# A `begin` with its own keyword and a rescue or ensure clause is one node (parser's kwbegin), not a
+# method body: as the expression of a modifier rescue, and around a `!!` that is a return value.
+AllCops:
+  TargetRubyVersion: 3.4
+  SuggestExtensions: false
+  DisabledByDefault: true
+Layout/IndentationWidth:
+  Enabled: true
+Style/DoubleNegation:
+  Enabled: true

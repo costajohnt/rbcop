@@ -1,0 +1,17 @@
+a.rb:2:6: C: [Corrected] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+puts "„ˇ a", 1
+     ^^^^^^
+a.rb:3:1: C: [Corrected] Style/SingleArgumentDig: Use x['caf√© È'] instead of x.dig('caf√© È').
+x.dig('caf√© È')
+^^^^^^^^^^^^^^^^
+a.rb:4:15: C: [Corrected] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+puts 'caf√©', "b"
+             ^^^
+
+1 file inspected, 3 offenses detected, 3 offenses corrected
+====================
+# encoding: ascii-8bit
+puts '„ˇ a', 1
+x['caf√© È']
+puts 'caf√©', 'b'
+puts '„Å' if !x # rubocop:disable Style/NegatedIf -- cafÈ

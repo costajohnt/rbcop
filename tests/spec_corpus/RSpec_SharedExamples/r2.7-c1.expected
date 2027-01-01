@@ -1,4 +1,4 @@
-==> offenses exit=1 1189 <==
+==> offenses exit=1 1311 <==
 000/000_spec.rb:1:17: C: [Correctable] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
 000/000_spec.rb:2:23: C: [Correctable] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
 000/000_spec.rb:3:17: C: [Correctable] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
@@ -8,8 +8,9 @@
 000/000_spec.rb:7:18: C: [Correctable] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
 000/000_spec.rb:9:17: C: [Correctable] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
 000/000_spec.rb:13:23: C: [Correctable] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
+001/001_spec.rb:1:17: C: [Correctable] RSpec/SharedExamples: Prefer :"a_`b`" over `"a `b`"` to symbolize shared examples.
 
-==> autocorrect exit=0 1171 <==
+==> autocorrect exit=0 1291 <==
 000/000_spec.rb:1:17: C: [Corrected] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
 000/000_spec.rb:2:23: C: [Corrected] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
 000/000_spec.rb:3:17: C: [Corrected] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
@@ -19,6 +20,7 @@
 000/000_spec.rb:7:18: C: [Corrected] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
 000/000_spec.rb:9:17: C: [Corrected] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
 000/000_spec.rb:13:23: C: [Corrected] RSpec/SharedExamples: Prefer :foo_bar_baz over `"foo bar baz"` to symbolize shared examples.
+001/001_spec.rb:1:17: C: [Corrected] RSpec/SharedExamples: Prefer :"a_`b`" over `"a `b`"` to symbolize shared examples.
 
 ==> corrected/000/000_spec.rb 333 <==
 it_behaves_like :foo_bar_baz
@@ -34,4 +36,7 @@ shared_examples :foo_bar_baz, 'foo', 'bar' do |param|
 end
 
 RSpec.shared_examples :foo_bar_baz
+
+==> corrected/001/001_spec.rb 25 <==
+shared_examples :"a_`b`"
 

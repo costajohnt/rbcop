@@ -22,7 +22,10 @@ end
 
 RSpec.shared_examples :foo_bar_baz
 
-==> 001/001_spec.rb 274 <==
+==> 001/001_spec.rb 25 <==
+shared_examples :"a's_b"
+
+==> 002/002_spec.rb 274 <==
 it_behaves_like 'foo bar baz'
 it_should_behave_like 'foo bar baz'
 shared_examples 'foo bar baz'
@@ -34,7 +37,7 @@ shared_examples 'foo bar baz', 'foo', 'bar' do |param|
   # ...
 end
 
-==> 002/002_spec.rb 246 <==
+==> 003/003_spec.rb 246 <==
 it_behaves_like FooBarBaz
 it_should_behave_like FooBarBaz
 shared_examples FooBarBaz

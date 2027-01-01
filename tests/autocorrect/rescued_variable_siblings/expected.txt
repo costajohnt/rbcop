@@ -1,0 +1,108 @@
+begin_.rb:3:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+class_body.rb:4:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+class_super.rb:3:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+const_path.rb:3:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+const_path_op.rb:3:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+program_one.rb:3:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+program_two.rb:3:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:4:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:12:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:20:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:28:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:36:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:44:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:54:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:65:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:73:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:81:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:92:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:103:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:114:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:122:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:130:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:138:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:146:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:155:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:164:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:177:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:188:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:201:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:209:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:219:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:227:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:237:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:245:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:257:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:265:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:278:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:292:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:304:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:316:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:326:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:334:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:342:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:350:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:359:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:367:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:375:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:385:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:397:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:406:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:415:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:423:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:431:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:439:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:447:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:458:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:471:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:479:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:487:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:496:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:506:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:515:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:523:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:531:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:539:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:549:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:557:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:563:22: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:569:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:582:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:593:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:619:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:622:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:632:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:642:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:650:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:656:22: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:663:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:675:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:687:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:699:13: C: Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:707:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:722:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:731:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:739:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:751:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:763:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:774:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:784:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:792:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:801:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:808:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:816:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:826:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:833:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:841:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:850:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:862:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:874:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:887:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:895:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:904:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:915:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:923:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:931:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:939:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:947:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.
+siblings.rb:955:13: C: [Corrected] Naming/RescuedExceptionsVariableName: Use `e` instead of `ex`.

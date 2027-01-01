@@ -1,23 +1,39 @@
-==> offenses exit=1 487 <==
-test/000_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object)`.
-test/002_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object, <<~MESSAGE)`.
-test/003_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object, 'message')`.
-test/008_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object)`.
+==> offenses exit=1 607 <==
+test/004_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object)`.
+test/007_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object, 'message')`.
+test/009_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object)`.
+test/012_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object, <<~MESSAGE)`.
+test/013_test.rb:3:5: C: [Correctable] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, { key: 1 })`.
 
-==> autocorrect exit=0 479 <==
-test/000_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object)`.
-test/002_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object, <<~MESSAGE)`.
-test/003_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object, 'message')`.
-test/008_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object)`.
+==> autocorrect exit=0 597 <==
+test/004_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object)`.
+test/007_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object, 'message')`.
+test/009_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object)`.
+test/012_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, object, <<~MESSAGE)`.
+test/013_test.rb:3:5: C: [Corrected] Minitest/RefuteIncludes: Prefer using `refute_includes(collection, { key: 1 })`.
 
-==> corrected/test/000_test.rb 105 <==
+==> corrected/test/004_test.rb 105 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute_includes(collection, object)
   end
 end
 
-==> corrected/test/002_test.rb 148 <==
+==> corrected/test/007_test.rb 116 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute_includes(collection, object, 'message')
+  end
+end
+
+==> corrected/test/009_test.rb 105 <==
+class FooTest < Minitest::Test
+  def test_do_something
+    refute_includes(collection, object)
+  end
+end
+
+==> corrected/test/012_test.rb 148 <==
 class FooTest < Minitest::Test
   def test_do_something
     refute_includes(collection, object, <<~MESSAGE
@@ -27,17 +43,10 @@ class FooTest < Minitest::Test
   end
 end
 
-==> corrected/test/003_test.rb 116 <==
+==> corrected/test/013_test.rb 109 <==
 class FooTest < Minitest::Test
   def test_do_something
-    refute_includes(collection, object, 'message')
-  end
-end
-
-==> corrected/test/008_test.rb 105 <==
-class FooTest < Minitest::Test
-  def test_do_something
-    refute_includes(collection, object)
+    refute_includes(collection, { key: 1 })
   end
 end
 

@@ -1,4 +1,4 @@
-==> offenses exit=1 1450 <==
+==> offenses exit=1 1569 <==
 004.rb:1:1: C: [Correctable] Style/AmbiguousEndlessMethodDefinition: Avoid using `and` statements with endless methods.
 005.rb:1:1: C: [Correctable] Style/AmbiguousEndlessMethodDefinition: Avoid using `and` statements with endless methods.
 009.rb:1:1: C: [Correctable] Style/AmbiguousEndlessMethodDefinition: Avoid using `or` statements with endless methods.
@@ -11,8 +11,9 @@
 025.rb:1:1: C: [Correctable] Style/AmbiguousEndlessMethodDefinition: Avoid using `while` statements with endless methods.
 029.rb:1:1: C: [Correctable] Style/AmbiguousEndlessMethodDefinition: Avoid using `until` statements with endless methods.
 030.rb:1:1: C: [Correctable] Style/AmbiguousEndlessMethodDefinition: Avoid using `until` statements with endless methods.
+034.rb:1:1: C: [Correctable] Style/AmbiguousEndlessMethodDefinition: Avoid using `if` statements with endless methods.
 
-==> autocorrect exit=0 1426 <==
+==> autocorrect exit=0 1543 <==
 004.rb:1:1: C: [Corrected] Style/AmbiguousEndlessMethodDefinition: Avoid using `and` statements with endless methods.
 005.rb:1:1: C: [Corrected] Style/AmbiguousEndlessMethodDefinition: Avoid using `and` statements with endless methods.
 009.rb:1:1: C: [Corrected] Style/AmbiguousEndlessMethodDefinition: Avoid using `or` statements with endless methods.
@@ -25,6 +26,7 @@
 025.rb:1:1: C: [Corrected] Style/AmbiguousEndlessMethodDefinition: Avoid using `while` statements with endless methods.
 029.rb:1:1: C: [Corrected] Style/AmbiguousEndlessMethodDefinition: Avoid using `until` statements with endless methods.
 030.rb:1:1: C: [Corrected] Style/AmbiguousEndlessMethodDefinition: Avoid using `until` statements with endless methods.
+034.rb:1:1: C: [Corrected] Style/AmbiguousEndlessMethodDefinition: Avoid using `if` statements with endless methods.
 
 ==> corrected/004.rb 27 <==
 def foo
@@ -85,4 +87,11 @@ end until bar
 def self.foo
   true
 end until bar
+
+==> corrected/034.rb 44 <==
+def foo
+  bar
+end if baz(<<~EOS)
+  text
+EOS
 

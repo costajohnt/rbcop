@@ -120,6 +120,13 @@ impl Cop for RaiseArgs {
             [arg] if has_heredoc(arg) && (node_parenthesized || !parens) => {
                 let mut edits = vec![(recv.location().end_offset(), arg.location().start_offset(), ", ".to_string())];
                 if let Some(close) = new.closing_loc() {
+                    // remove_trailing_comma
+                    let arg_end = arg.location().end_offset();
+                    let tokens = helpers::parser_tokens::translated_sorted(cx.src);
+                    let next = tokens.iter().find(|t| t.start >= arg_end);
+                    if let Some(comma) = next.filter(|t| t.kind == sys::PM_TOKEN_COMMA) {
+                        edits.push((arg_end, comma.end, String::new()));
+                    }
                     edits.push((close.start_offset(), close.end_offset(), String::new()));
                 }
                 edits

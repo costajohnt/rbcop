@@ -1,0 +1,11 @@
+# config/all-cops.yml plus the rubocop-discourse plugin: the oracle config for plugin parity
+# (scripts/check-plugins.sh). Paths resolve against the current directory, as in all-cops.yml.
+# rubocop-rspec is loaded too: two of the cops subclass its base class and read `RSpec: Language`,
+# which only that plugin's default.yml sets (docs/discourse-port-status.md).
+plugins:
+  - rubocop-rspec
+  - rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false

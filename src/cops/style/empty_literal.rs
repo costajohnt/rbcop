@@ -94,6 +94,8 @@ impl Cop for EmptyLiteral {
         if is_hash {
             let parent = parser_parent(cx.ancestors);
             let parent_args = parent.and_then(|p| match p.as_call_node() {
+                // `a << Hash.new`: an operator without a dot needs no parentheses.
+                Some(c) if helpers::node_types::is_operator_method(method_name(&c)) && c.call_operator_loc().is_none() => None,
                 Some(c) if !is_csend(&c) => {
                     Some((send_args(&c), c.closing_loc().is_some_and(|l| l.as_slice() == b")")))
                 }

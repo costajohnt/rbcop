@@ -1,4 +1,4 @@
-==> offenses exit=1 1049 <==
+==> offenses exit=1 1170 <==
 000/000_spec.rb:1:17: C: [Correctable] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
 000/000_spec.rb:2:23: C: [Correctable] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
 000/000_spec.rb:3:17: C: [Correctable] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
@@ -7,8 +7,9 @@
 000/000_spec.rb:6:18: C: [Correctable] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
 000/000_spec.rb:8:17: C: [Correctable] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
 000/000_spec.rb:12:23: C: [Correctable] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
+001/001_spec.rb:1:17: C: [Correctable] RSpec/SharedExamples: Prefer "a's b" over `:"a's_b"` to titleize shared examples.
 
-==> autocorrect exit=0 1033 <==
+==> autocorrect exit=0 1152 <==
 000/000_spec.rb:1:17: C: [Corrected] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
 000/000_spec.rb:2:23: C: [Corrected] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
 000/000_spec.rb:3:17: C: [Corrected] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
@@ -17,6 +18,7 @@
 000/000_spec.rb:6:18: C: [Corrected] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
 000/000_spec.rb:8:17: C: [Corrected] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
 000/000_spec.rb:12:23: C: [Corrected] RSpec/SharedExamples: Prefer 'foo bar baz' over `:foo_bar_baz` to titleize shared examples.
+001/001_spec.rb:1:17: C: [Corrected] RSpec/SharedExamples: Prefer "a's b" over `:"a's_b"` to titleize shared examples.
 
 ==> corrected/000/000_spec.rb 324 <==
 it_behaves_like 'foo bar baz'
@@ -31,4 +33,7 @@ shared_examples 'foo bar baz', 'foo', 'bar', :foo_bar, 5 do |param|
 end
 
 RSpec.shared_examples 'foo bar baz'
+
+==> corrected/001/001_spec.rb 24 <==
+shared_examples "a's b"
 

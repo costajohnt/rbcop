@@ -1,0 +1,31 @@
+==> offenses exit=1 372 <==
+000.rb:2:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+001.rb:2:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+002.rb:2:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+002.rb:6:3: C: [Correctable] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+
+==> autocorrect exit=0 364 <==
+000.rb:2:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+001.rb:2:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+002.rb:2:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+002.rb:6:3: C: [Corrected] Layout/IndentationWidth: Use 2 (not -4) spaces for indentation.
+
+==> corrected/000.rb 25 <==
+var = if a
+        0
+end
+
+==> corrected/001.rb 28 <==
+var = while a
+        b
+end
+
+==> corrected/002.rb 54 <==
+var = if a
+        b
+end
+
+var = while a
+        b
+end
+

@@ -1,0 +1,4 @@
+<project>/calls.rb:5:9: C: Rails/NoTouch: Do not use `touch`.
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

@@ -41,6 +41,8 @@ pub struct Source<'a> {
     pub target_ruby: f64,
     /// Magic comment says binary/ASCII-8BIT: Ruby counts columns in bytes (see `binary_encoding`).
     pub binary: bool,
+    /// A binary source with bytes that are no UTF-8 (`lossless`).
+    raw_bytes: bool,
     tokens: OnceCell<Vec<Token>>,
     lex_tokens: OnceCell<Vec<Token>>,
     /// variable_force's tree of the program, built once for the cops that walk it.
@@ -103,6 +105,7 @@ impl<'a> Source<'a> {
             parser_gem: false,
             target_ruby: 3.4,
             binary: binary_encoding(text),
+            raw_bytes: binary_encoding(text) && !text.is_ascii() && has_raw_byte(text),
             tokens: OnceCell::new(),
             lex_tokens: OnceCell::new(),
             variable_tree: OnceCell::new(),
@@ -168,8 +171,36 @@ impl<'a> Source<'a> {
 
     /// 0-based character column of byte offset (RuboCop's `column`).
     pub fn column(&self, off: usize) -> usize {
-        let segment = &self.text[self.line_start(self.line_of(off))..off];
-        if self.binary { segment.len() } else { segment.chars().count() }
+        self.char_len(&self.text[self.line_start(self.line_of(off))..off])
+    }
+
+    /// Ruby's `String#length` of a piece of this source: bytes in a binary source.
+    pub fn char_len(&self, s: &str) -> usize {
+        char_len(self.binary, s)
+    }
+
+    /// The byte offset `n` characters after `from`, at most the end of the text. In a binary source
+    /// it may fall inside a UTF-8 character: not one to slice or edit at.
+    pub fn advance(&self, from: usize, n: usize) -> usize {
+        if self.raw_bytes {
+            // Bytes used as character indexes (`shown_range`) can point inside a character.
+            let (mut from, mut left) = (from, n);
+            while left > 0 && !self.text.is_char_boundary(from) {
+                (from, left) = (from + 1, left - 1);
+            }
+            for (i, c) in self.text.get(from..).unwrap_or("").char_indices() {
+                let len = char_len(true, c.encode_utf8(&mut [0; 4]));
+                if left < len {
+                    return from + i + left;
+                }
+                left -= len;
+            }
+            return self.text.len();
+        }
+        if self.binary {
+            return (from + n).min(self.text.len());
+        }
+        self.text[from..].char_indices().nth(n).map_or(self.text.len(), |(i, _)| from + i)
     }
 
     /// Number of physical lines (a trailing newline starts one more, empty line).
@@ -179,6 +210,12 @@ impl<'a> Source<'a> {
 
     pub fn slice(&self, start: usize, end: usize) -> &'a str {
         &self.text[start..end]
+    }
+
+    /// The end of the one-character range at `start` (`source_range(buffer, line, 0)`, `resize(1)`):
+    /// a byte in a binary source, so it may fall inside a UTF-8 character. Not one to slice or edit at.
+    pub fn char_end(&self, start: usize) -> usize {
+        start + self.text[start..].chars().next().filter(|_| !self.binary).map_or(1, char::len_utf8)
     }
 
     /// Prism lexer tokens in source order (rubocop-ast's `sorted_tokens`), computed on first use
@@ -331,6 +368,125 @@ static ENCODING_RE: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new
         .unwrap()
 });
 
+/// `String#length`: bytes for a binary string, else characters.
+pub fn char_len(binary: bool, s: &str) -> usize {
+    match binary {
+        true if s.is_ascii() => s.len(),
+        true => s.chars().map(|c| if raw_byte(c).is_some() { 1 } else { c.len_utf8() }).sum(),
+        false => s.chars().count(),
+    }
+}
+
+/// The byte a character of a binary source's text stands for (`lossless`).
+fn raw_byte(c: char) -> Option<u8> {
+    matches!(c, '\u{f780}'..='\u{f7ff}').then_some(c as u8)
+}
+
+/// A piece of a binary source's text has a byte that is no UTF-8.
+pub fn has_raw_byte(piece: &str) -> bool {
+    piece.chars().any(|c| raw_byte(c).is_some())
+}
+
+/// A source's text. In a binary source each byte that is no UTF-8 becomes a private-use character
+/// (U+F780 to U+F7FF, so three bytes) that counts as one byte; `original` gives the bytes back.
+/// Err (the bytes) for any other source with such a byte, or a text that has one of these characters.
+pub fn lossless(bytes: Vec<u8>) -> Result<String, Vec<u8>> {
+    let lossy = String::from_utf8_lossy(&bytes);
+    let binary = binary_encoding(&lossy);
+    let clash = binary && !lossy.is_ascii() && has_raw_byte(&lossy);
+    if clash {
+        return Err(bytes);
+    }
+    match String::from_utf8(bytes) {
+        Ok(text) => Ok(text),
+        Err(e) if binary => Ok(raw_text(e.as_bytes())),
+        Err(e) => Err(e.into_bytes()),
+    }
+}
+
+/// The text of bytes `lossless` refused, which is only inspected. In a binary source its characters
+/// that would stand for a byte are U+FFFD too: nothing may take them for one.
+pub fn lossy(bytes: &[u8]) -> String {
+    let text = String::from_utf8_lossy(bytes);
+    if binary_encoding(&text) { displayed(&text) } else { text.into_owned() }
+}
+
+/// Bytes as a piece of a binary source's text (`lossless`).
+pub fn raw_text(bytes: &[u8]) -> String {
+    let mut text = String::with_capacity(bytes.len());
+    for chunk in bytes.utf8_chunks() {
+        text.push_str(chunk.valid());
+        text.extend(chunk.invalid().iter().map(|&b| char::from_u32(0xF700 + b as u32).unwrap()));
+    }
+    text
+}
+
+/// The bytes of a `lossless` text.
+pub fn original(text: &str) -> std::borrow::Cow<'_, [u8]> {
+    if !binary_encoding(text) || !has_raw_byte(text) {
+        return text.as_bytes().into();
+    }
+    original_bytes(text).into()
+}
+
+/// Whether `original` would give `corrected` other bytes than its characters stand for in `text`,
+/// which it corrects: the magic comment that makes a source binary was moved off its line, or onto it.
+pub fn misreads_raw_bytes(text: &str, corrected: &str) -> bool {
+    binary_encoding(text) != binary_encoding(corrected) && has_raw_byte(corrected)
+}
+
+/// `original` for a piece of a binary source's text.
+pub fn original_bytes(piece: &str) -> Vec<u8> {
+    let mut bytes = Vec::with_capacity(piece.len());
+    for c in piece.chars() {
+        match raw_byte(c) {
+            Some(b) => bytes.push(b),
+            None => bytes.extend(c.encode_utf8(&mut [0; 4]).as_bytes()),
+        }
+    }
+    bytes
+}
+
+/// A piece of a binary source's text for display: its invalid bytes read U+FFFD.
+pub fn displayed(piece: &str) -> String {
+    piece.chars().map(|c| if raw_byte(c).is_some() { '\u{fffd}' } else { c }).collect()
+}
+
+/// A piece of a binary source's text for the formatters: each invalid byte as one character from
+/// U+10FF80 to U+10FFFF, which `printed` turns back into the byte. Not `lossless`'s characters:
+/// formatter text also has paths and other files' sources, where icon fonts use those.
+pub fn marked(piece: &str) -> String {
+    piece.chars().map(|c| raw_byte(c).map_or(c, |b| char::from_u32(0x10_FF00 + b as u32).unwrap())).collect()
+}
+
+/// The byte a character of `marked` text stands for.
+fn marked_byte(c: char) -> Option<u8> {
+    (c >= '\u{10ff80}').then_some(c as u8)
+}
+
+/// `marked` text as it is written out.
+pub fn printed(text: &str) -> Vec<u8> {
+    let mut bytes = Vec::with_capacity(text.len());
+    for c in text.chars() {
+        match marked_byte(c) {
+            Some(b) => bytes.push(b),
+            None => bytes.extend(c.encode_utf8(&mut [0; 4]).as_bytes()),
+        }
+    }
+    bytes
+}
+
+/// `marked` text for a format that must be UTF-8: each byte as U+FFFD.
+pub fn readable(text: &str) -> String {
+    text.chars().map(|c| if marked_byte(c).is_some() { '\u{fffd}' } else { c }).collect()
+}
+
+/// CachedData#encode_to_utf8 for a piece of a binary source's text: String#scrub, U+FFFD for what is
+/// no UTF-8 (one for a truncated character).
+pub fn scrubbed(piece: &str) -> String {
+    String::from_utf8_lossy(&original_bytes(piece)).into_owned()
+}
+
 /// Parser::Source::Buffer.recognize_encoding: the magic comment on the first line (the second
 /// after a shebang) names the source encoding. For binary (ASCII-8BIT) sources Ruby's String#length
 /// counts bytes, so every column RuboCop reports is a byte offset.
@@ -417,6 +573,32 @@ mod tests {
     use super::*;
 
     #[test]
+    fn bytes_survive_the_round_trip() {
+        for bytes in [&b"# encoding: binary\n'\xE9\xC3\xA9'\n"[..], b"# encoding: binary\n'\xC3\xA9'\n", b"x\n"] {
+            assert_eq!(*original(&lossless(bytes.to_vec()).unwrap()), *bytes);
+        }
+        // A character that stands for a byte is refused, valid as it is.
+        let own = "# encoding: binary\n'\u{f7e9}'\n".as_bytes().to_vec();
+        assert_eq!(lossy(&own), "# encoding: binary\n'\u{fffd}'\n");
+        assert_eq!(lossy("'\u{f7e9}'\n".as_bytes()), "'\u{f7e9}'\n");
+        assert_eq!(lossless(own.clone()), Err(own));
+        assert!(lossless(b"'\xE9'\n".to_vec()).is_err());
+        assert_eq!(lossless("'\u{f7e9}'\n".as_bytes().to_vec()).unwrap(), "'\u{f7e9}'\n");
+    }
+
+    #[test]
+    fn marked_bytes_are_printed() {
+        let bytes: Vec<u8> = b"# encoding: binary\n\xC3\xA9".iter().copied().chain(0x80..=0xFF).collect();
+        let text = marked(&lossless(bytes.clone()).unwrap());
+        assert_eq!(printed(&text), bytes);
+        // One character, so one column, for each byte.
+        assert_eq!(text.chars().count(), bytes.len() - 1);
+        assert_eq!(readable(&text), format!("# encoding: binary\n\u{e9}{}", "\u{fffd}".repeat(128)));
+        assert_eq!(printed("\u{f7e3}\u{fffd}"), "\u{f7e3}\u{fffd}".as_bytes());
+        assert_eq!(scrubbed(&raw_text(b"\xE3\x81 \xFF")), "\u{fffd} \u{fffd}");
+    }
+
+    #[test]
     fn lexer_order_puts_heredoc_bodies_after_their_opener() {
         use ruby_prism_sys::*;
         let src = Source::new("t.rb", "x <<-EOT, 1\n  a\nEOT\n", Vec::new(), None, "3.4");
@@ -439,7 +621,7 @@ mod tests {
         let text = "x <<-EOT, 1\n  a #{b}\nEOT\ndef f = yield\n%w[a b].map { _1 } # c\n=begin\n=end\n__END__\nd\n";
         let lexed = Source::new("t.rb", text, Vec::new(), None, "3.4");
         let given = Source::new("t.rb", text, Vec::new(), None, "3.4");
-        let (_, tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), "3.4", true);
+        let (_, tokens) = ruby_prism::parse_with_version_and_tokens(text.as_bytes(), "3.4", true, false);
         given.set_lex_tokens(&tokens);
         assert_eq!(given.lex_tokens.get().unwrap(), lexed.lex_tokens());
     }

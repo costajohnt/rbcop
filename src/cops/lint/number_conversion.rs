@@ -6,7 +6,9 @@ use crate::ast::{is_csend, node_text, send_args, send_range};
 use crate::helpers::allowed;
 use crate::helpers::const_name::const_name;
 use crate::helpers::node_types::plain_call;
+use crate::helpers::parser_tokens;
 use crate::prelude::*;
+use ruby_prism_sys::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
 
 pub const NAME: &str = "Lint/NumberConversion";
 pub static COP: NumberConversion = NumberConversion;
@@ -65,6 +67,13 @@ fn handle_conversion_method(cx: &mut Cx, call: &ruby_prism::CallNode, name: &[u8
     let msg = message(&format!("{src}{op}{}", String::from_utf8_lossy(name)), &fixed);
     let (start, end) = send_range(call);
     let skip = is_csend(call) || has_csend(&receiver) || cx.state::<Ignored>().0.iter().any(|&(s, e)| s <= start && e >= end);
+    // conversion_removes_content?: a comment or a heredoc body after the receiver would be lost.
+    let receiver_end = receiver.location().end_offset();
+    let skip = skip
+        || cx.src.line_of(receiver_end) != cx.src.line_of(end)
+            && parser_tokens::within(&parser_tokens::translated_sorted(cx.src), receiver_end, end)
+                .iter()
+                .any(|t| matches!(t.kind, PM_TOKEN_COMMENT | PM_TOKEN_STRING_END));
     let ignored = Cell::new(false);
     let fix = |c: &mut Corrector| {
         if skip {

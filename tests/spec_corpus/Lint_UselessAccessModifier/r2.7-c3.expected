@@ -1,0 +1,12 @@
+==> offenses exit=1 92 <==
+001.rb:4:3: W: [Correctable] Lint/UselessAccessModifier: Useless `private` access modifier.
+
+==> autocorrect exit=0 90 <==
+001.rb:4:3: W: [Corrected] Lint/UselessAccessModifier: Useless `private` access modifier.
+
+==> corrected/001.rb 47 <==
+class SomeClass
+  delegate :foo, to: :bar
+
+end
+

@@ -1,4 +1,4 @@
-==> offenses exit=1 846 <==
+==> offenses exit=1 1559 <==
 000.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 001.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 002.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
@@ -8,8 +8,16 @@
 006.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 007.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 008.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+009.rb:1:1: C: Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+010.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+011.rb:1:14: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+012.rb:1:13: C: Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+013.rb:1:10: C: Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+014.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+015.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+016.rb:1:1: C: [Correctable] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 
-==> autocorrect exit=0 828 <==
+==> autocorrect exit=1 1531 <==
 000.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 001.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 002.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
@@ -19,6 +27,14 @@
 006.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 007.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 008.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+009.rb:1:1: C: Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+010.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+011.rb:1:14: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+012.rb:1:13: C: Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+013.rb:1:10: C: Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+014.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+015.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
+016.rb:1:1: C: [Corrected] Style/SingleLineDoEndBlock: Prefer multiline `do`...`end` block.
 
 ==> corrected/000.rb 17 <==
 foo do
@@ -63,12 +79,48 @@ ONE
 TWO
 end
 
-==> corrected/007.rb 25 <==
+==> corrected/007.rb 45 <==
+foo(<<~EOS) do |arg|
+  text
+EOS
+bar(arg)
+end
+
+==> corrected/008.rb 29 <==
+<<~EOS.foo do
+  text
+EOS
+end
+
+==> corrected/010.rb 55 <==
+foo(<<~EOS) do |arg| # comment
+  text
+EOS
+bar(arg)
+end
+
+==> corrected/011.rb 39 <==
+x = <<~EOS + foo do
+  text
+EOS
+bar
+end
+
+==> corrected/014.rb 51 <==
+foo(<<~ONE) do
+  one
+ONE
+bar(<<~TWO)
+  two
+TWO
+end
+
+==> corrected/015.rb 25 <==
 ->(arg) do
  foo arg 
 end
 
-==> corrected/008.rb 31 <==
+==> corrected/016.rb 31 <==
 lambda do |arg|
  foo(arg) 
 end

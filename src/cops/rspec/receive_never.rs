@@ -5,8 +5,8 @@ pub const NAME: &str = "RSpec/ReceiveNever";
 pub static COP: ReceiveNever = ReceiveNever;
 pub struct ReceiveNever;
 
-/// expect_to_receive?: `(send {(send #rspec? {:expect :expect_any_instance_of} ...)
-/// (block (send #rspec? :expect) ...) (send nil? :is_expected)} :to ...)`
+/// expect_to_receive?: `(send {(send nil? {:expect :expect_any_instance_of} ...)
+/// (send nil? :is_expected)} :to ...)`
 fn expect_to_receive(call: &ruby_prism::CallNode) -> bool {
     if is_csend(call) || method_name(call) != "to" {
         return false;
@@ -14,13 +14,9 @@ fn expect_to_receive(call: &ruby_prism::CallNode) -> bool {
     let Some(recv) = call.receiver() else { return false };
     let Some(r) = recv.as_call_node() else { return false };
     let name = method_name(&r);
-    match helpers::rspec::block_of(&r) {
-        None => {
-            (helpers::rspec::rspec_recv(&r) && matches!(name, "expect" | "expect_any_instance_of"))
-                || (r.receiver().is_none() && name == "is_expected" && send_args(&r).is_empty())
-        }
-        Some(b) => helpers::rspec::is_plain(&b) && helpers::rspec::rspec_recv(&r) && name == "expect" && send_args(&r).is_empty(),
-    }
+    helpers::rspec::block_of(&r).is_none()
+        && r.receiver().is_none()
+        && (matches!(name, "expect" | "expect_any_instance_of") || (name == "is_expected" && send_args(&r).is_empty()))
 }
 
 impl Cop for ReceiveNever {

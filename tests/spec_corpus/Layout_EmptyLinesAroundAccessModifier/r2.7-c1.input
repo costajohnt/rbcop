@@ -27,54 +27,182 @@ Module.new do
   private
 end
 
-==> 003.rb 30 <==
+==> 003.rb 33 <==
+Module.new do
+  _1
+  private
+end
+
+==> 004.rb 41 <==
+Module.new do
+  private if condition
+end
+
+==> 005.rb 64 <==
+Module.new do
+  private if condition unless other_condition
+end
+
+==> 006.rb 46 <==
+Module.new do
+  condition ? foo : private
+end
+
+==> 007.rb 43 <==
+Module.new do
+  (private) if condition
+end
+
+==> 008.rb 51 <==
+Module.new do
+  foo
+  private unless condition
+end
+
+==> 009.rb 30 <==
 Module.new do
   protected
 end
 
-==> 004.rb 36 <==
+==> 010.rb 36 <==
 Module.new do
   protected
   foo
 end
 
-==> 005.rb 36 <==
+==> 011.rb 36 <==
 Module.new do
   foo
   protected
 end
 
-==> 006.rb 27 <==
+==> 012.rb 35 <==
+Module.new do
+  _1
+  protected
+end
+
+==> 013.rb 43 <==
+Module.new do
+  protected if condition
+end
+
+==> 014.rb 66 <==
+Module.new do
+  protected if condition unless other_condition
+end
+
+==> 015.rb 48 <==
+Module.new do
+  condition ? foo : protected
+end
+
+==> 016.rb 45 <==
+Module.new do
+  (protected) if condition
+end
+
+==> 017.rb 53 <==
+Module.new do
+  foo
+  protected unless condition
+end
+
+==> 018.rb 27 <==
 Module.new do
   public
 end
 
-==> 007.rb 33 <==
+==> 019.rb 33 <==
 Module.new do
   public
   foo
 end
 
-==> 008.rb 33 <==
+==> 020.rb 33 <==
 Module.new do
   foo
   public
 end
 
-==> 009.rb 36 <==
+==> 021.rb 32 <==
+Module.new do
+  _1
+  public
+end
+
+==> 022.rb 40 <==
+Module.new do
+  public if condition
+end
+
+==> 023.rb 63 <==
+Module.new do
+  public if condition unless other_condition
+end
+
+==> 024.rb 45 <==
+Module.new do
+  condition ? foo : public
+end
+
+==> 025.rb 42 <==
+Module.new do
+  (public) if condition
+end
+
+==> 026.rb 50 <==
+Module.new do
+  foo
+  public unless condition
+end
+
+==> 027.rb 36 <==
 Module.new do
   module_function
 end
 
-==> 010.rb 42 <==
+==> 028.rb 42 <==
 Module.new do
   module_function
   foo
 end
 
-==> 011.rb 42 <==
+==> 029.rb 42 <==
 Module.new do
   foo
   module_function
+end
+
+==> 030.rb 41 <==
+Module.new do
+  _1
+  module_function
+end
+
+==> 031.rb 49 <==
+Module.new do
+  module_function if condition
+end
+
+==> 032.rb 72 <==
+Module.new do
+  module_function if condition unless other_condition
+end
+
+==> 033.rb 54 <==
+Module.new do
+  condition ? foo : module_function
+end
+
+==> 034.rb 51 <==
+Module.new do
+  (module_function) if condition
+end
+
+==> 035.rb 59 <==
+Module.new do
+  foo
+  module_function unless condition
 end
 

@@ -1,0 +1,11 @@
+==> offenses exit=1 98 <==
+000.rb:3:1: C: [Correctable] Layout/ClosingParenthesisIndentation: Indent `)` to column 1 (not 0)
+
+==> autocorrect exit=0 96 <==
+000.rb:3:1: C: [Corrected] Layout/ClosingParenthesisIndentation: Indent `)` to column 1 (not 0)
+
+==> corrected/000.rb 20 <==
+some_method(
+  a
+ )
+

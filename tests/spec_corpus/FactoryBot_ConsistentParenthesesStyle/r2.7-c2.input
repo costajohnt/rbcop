@@ -1,4 +1,4 @@
-==> .rubocop.yml 237 <==
+==> .rubocop.yml 236 <==
 ---
 plugins:
 - rubocop-factory_bot
@@ -8,7 +8,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 FactoryBot/ConsistentParenthesesStyle:
-  EnforcedStyle: :require_parentheses
+  EnforcedStyle: require_parentheses
   ExplicitOnly: true
 
 ==> 000/000_spec.rb 24 <==

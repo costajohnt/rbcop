@@ -33,11 +33,12 @@ impl Cop for VerifiedDoubleReference {
         let value = String::from_utf8_lossy(arg.as_string_node().unwrap().unescaped()).into_owned();
         let (s, e) = helpers::rspec::node_range(&arg);
         let msg = "Use a constant class reference for verified doubles. String references are not verifying unless the class is loaded.";
-        // The string's value is written as code: only a constant name is.
-        if !CONSTANT.is_match(&value) {
-            cx.add_withheld_fix(s, e, msg);
-            return;
-        }
-        cx.add_fix(s, e, msg, |c| c.replace(s, e, &value));
+        // `next unless CONSTANT_NAME.match?(value)`: only a constant name is written as code
+        let constant = CONSTANT.is_match(&value);
+        cx.add_fix(s, e, msg, |c| {
+            if constant {
+                c.replace(s, e, &value);
+            }
+        });
     }
 }

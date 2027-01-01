@@ -1,0 +1,12 @@
+# A call that is written to (`a.b += 1`, `rescue => a.b`, `a[*b] ||= 1`) is a send in parser and a
+# node of its own in Prism (#868, #878).
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
+Lint/RedundantSafeNavigation:
+  Enabled: true
+Layout/SingleLineBlockChain:
+  Enabled: true
+Lint/RedundantSplatExpansion:
+  Enabled: true

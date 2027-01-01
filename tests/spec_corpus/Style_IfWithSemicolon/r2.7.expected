@@ -1,4 +1,4 @@
-==> offenses exit=1 5837 <==
+==> offenses exit=1 7241 <==
 000.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 001.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if a = b;` - use a ternary operator instead.
 002.rb:1:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if a and b;` - use a ternary operator instead.
@@ -11,51 +11,64 @@
 003.rb:4:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 004.rb:1:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if !foo a;` - use a ternary operator instead.
 005.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-006.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if !foo(a);` - use a ternary operator instead.
+006.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+006.rb:2:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+006.rb:3:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 007.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-007.rb:2:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-008.rb:1:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-008.rb:2:6: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-009.rb:1:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-009.rb:2:11: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-010.rb:1:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-010.rb:2:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-010.rb:3:9: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-011.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+008.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+008.rb:2:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+009.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+010.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+010.rb:2:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+010.rb:3:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+011.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if !foo(a);` - use a ternary operator instead.
 012.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-013.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-014.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-015.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+012.rb:2:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+013.rb:1:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+013.rb:2:6: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+014.rb:1:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+014.rb:2:11: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+015.rb:1:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+015.rb:2:5: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+015.rb:3:9: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 016.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 017.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 018.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 019.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 020.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 021.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-022.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
-024.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
-025.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
-026.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
-027.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
-028.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
-029.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
-030.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
-031.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
-032.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
-033.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo;` - use `if/else` instead.
-034.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo;` - use `if/else` instead.
-035.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
+022.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+023.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+024.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+025.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+026.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+027.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+028.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+029.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+030.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
+032.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
+033.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
+034.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
+035.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
 036.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
-037.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a newline instead.
-038.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-039.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond1;` - use a ternary operator instead.
-040.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
-041.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
-042.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
-043.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
-044.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a newline instead.
+037.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
+038.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
+039.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
+040.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
+041.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo;` - use `if/else` instead.
+042.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if foo;` - use `if/else` instead.
+043.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
+044.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
+045.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a newline instead.
+046.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+047.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `if cond1;` - use a ternary operator instead.
+048.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
+049.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
+050.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
+051.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
+052.rb:1:1: C: [Correctable] Style/IfWithSemicolon: Do not use `unless cond;` - use a newline instead.
 
-==> autocorrect exit=0 6363 <==
+==> autocorrect exit=0 7741 <==
 000.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 001.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if a = b;` - use a ternary operator instead.
 002.rb:1:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if a and b;` - use a ternary operator instead.
@@ -68,55 +81,68 @@
 003.rb:4:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 004.rb:1:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if !foo a;` - use a ternary operator instead.
 005.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-006.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if !foo(a);` - use a ternary operator instead.
+006.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+006.rb:2:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+006.rb:3:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 007.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-007.rb:2:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-008.rb:1:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-008.rb:2:6: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-009.rb:1:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-009.rb:2:11: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-010.rb:1:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-010.rb:2:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-010.rb:3:9: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-011.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+008.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+008.rb:2:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+009.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+010.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+010.rb:2:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+010.rb:3:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+011.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if !foo(a);` - use a ternary operator instead.
 012.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-013.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-014.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-015.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+012.rb:2:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+013.rb:1:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+013.rb:2:6: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+014.rb:1:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+014.rb:2:11: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+015.rb:1:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+015.rb:2:5: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+015.rb:3:9: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 016.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 017.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 018.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 019.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 020.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
 021.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-022.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
-024.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
-025.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
-026.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
-027.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
-028.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
-028.rb:3:3: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-029.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
-029.rb:2:8: C: [Corrected] Style/IfWithSemicolon: Do not use `if qux?;` - use a ternary operator instead.
-030.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
-030.rb:2:17: C: [Corrected] Style/IfWithSemicolon: Do not use `if qux?;` - use a ternary operator instead.
-031.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
-031.rb:2:8: C: [Corrected] Style/IfWithSemicolon: Do not use `if _1;` - use a ternary operator instead.
-032.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
-032.rb:2:17: C: [Corrected] Style/IfWithSemicolon: Do not use `if _1;` - use a ternary operator instead.
-033.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo;` - use `if/else` instead.
-034.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo;` - use `if/else` instead.
-035.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
+022.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+023.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+024.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+025.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+026.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+027.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+028.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+029.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+030.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
+032.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
+033.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
+034.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
+035.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use `if/else` instead.
 036.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
-037.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a newline instead.
-038.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
-039.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond1;` - use a ternary operator instead.
-039.rb:1:15: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond2;` - use a ternary operator instead.
-040.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
-041.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
-042.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
-043.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
-044.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a newline instead.
+036.rb:3:3: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+037.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
+037.rb:2:8: C: [Corrected] Style/IfWithSemicolon: Do not use `if qux?;` - use a ternary operator instead.
+038.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
+038.rb:2:17: C: [Corrected] Style/IfWithSemicolon: Do not use `if qux?;` - use a ternary operator instead.
+039.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
+039.rb:2:8: C: [Corrected] Style/IfWithSemicolon: Do not use `if _1;` - use a ternary operator instead.
+040.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo?;` - use `if/else` instead.
+040.rb:2:17: C: [Corrected] Style/IfWithSemicolon: Do not use `if _1;` - use a ternary operator instead.
+041.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo;` - use `if/else` instead.
+042.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if foo;` - use `if/else` instead.
+043.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
+044.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a newline instead.
+045.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a newline instead.
+046.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond;` - use a ternary operator instead.
+047.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond1;` - use a ternary operator instead.
+047.rb:1:15: C: [Corrected] Style/IfWithSemicolon: Do not use `if cond2;` - use a ternary operator instead.
+048.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
+049.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
+050.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
+051.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a ternary operator instead.
+052.rb:1:1: C: [Corrected] Style/IfWithSemicolon: Do not use `unless cond;` - use a newline instead.
 
 ==> corrected/000.rb 18 <==
 cond ? run : dont
@@ -142,78 +168,107 @@ x = (!foo a) ? run : dont
 ==> corrected/005.rb 31 <==
 cond ? (!foo a) : (!bar.baz b)
 
-==> corrected/006.rb 25 <==
+==> corrected/006.rb 116 <==
+cond ? (x = foo a) : (@y ||= bar b)
+cond ? (x += foo a) : (Y = z = bar b)
+cond ? (obj.x = foo a) : (obj[k] = bar b)
+
+==> corrected/007.rb 51 <==
+cond ? (x = foo a do end) : (y = bar a rescue nil)
+
+==> corrected/008.rb 56 <==
+cond ? (x = 1, 2) : (y = *a)
+cond ? (obj.x = 1, *a) : y
+
+==> corrected/009.rb 30 <==
+cond ? x = foo(a) : y ||= bar
+
+==> corrected/010.rb 104 <==
+cond ? x = a || b : y = a ? b : c
+cond ? x = a == b : y = a rescue b
+cond ? x = defined? a : y = [1, 2]
+
+==> corrected/011.rb 25 <==
 !foo(a) ? !bar[b] : dont
 
-==> corrected/007.rb 82 <==
+==> corrected/012.rb 82 <==
 cond ? (begin foo end while bar) : baz
 x = cond ? foo : (begin bar end until baz)
 
-==> corrected/008.rb 51 <==
+==> corrected/013.rb 51 <==
 x = (cond ? foo : bar).baz
 x = !(cond ? foo : bar)
 
-==> corrected/009.rb 59 <==
+==> corrected/014.rb 59 <==
 x = (cond ? foo : bar) || baz
 x = foo + (cond ? bar : baz)
 
-==> corrected/010.rb 70 <==
+==> corrected/015.rb 70 <==
 foo(cond ? bar : baz)
 foo[cond ? bar : baz]
 x = not(cond ? bar : baz)
 
-==> corrected/011.rb 18 <==
+==> corrected/016.rb 18 <==
 cond ? nil : dont
 
-==> corrected/012.rb 17 <==
+==> corrected/017.rb 17 <==
 cond ? run : nil
 
-==> corrected/013.rb 31 <==
+==> corrected/018.rb 31 <==
 cond ? do_something(arg) : nil
 
-==> corrected/014.rb 16 <==
+==> corrected/019.rb 16 <==
 cond ? [] : nil
 
-==> corrected/015.rb 31 <==
+==> corrected/020.rb 31 <==
 cond ? do_something(arg) : nil
 
-==> corrected/016.rb 36 <==
+==> corrected/021.rb 36 <==
 cond ? obj&.do_something(arg) : nil
 
-==> corrected/017.rb 35 <==
+==> corrected/022.rb 35 <==
 cond ? foo(foo_arg) : bar(bar_arg)
 
-==> corrected/018.rb 45 <==
+==> corrected/023.rb 45 <==
 cond ? foo(obj&.foo_arg) : bar(obj&.bar_arg)
 
-==> corrected/019.rb 32 <==
+==> corrected/024.rb 32 <==
 cond ? do_something - arg : nil
 
-==> corrected/020.rb 22 <==
+==> corrected/025.rb 22 <==
 cond ? foo[key] : bar
 
-==> corrected/021.rb 30 <==
+==> corrected/026.rb 30 <==
 cond ? foo[key] = value : bar
 
-==> corrected/022.rb 36 <==
+==> corrected/027.rb 29 <==
+cond ? foo.bar = value : baz
+
+==> corrected/028.rb 30 <==
+cond ? baz : foo&.bar = value
+
+==> corrected/029.rb 40 <==
+cond ? foo.bar = value rescue nil : baz
+
+==> corrected/030.rb 36 <==
 if cond
  foo else bar'arg'; baz end
 
-==> corrected/024.rb 30 <==
+==> corrected/032.rb 30 <==
 if cond
   
 elsif cond2
   
 end
 
-==> corrected/025.rb 37 <==
+==> corrected/033.rb 37 <==
 if cond
   run
 elsif cond2
   run2
 end
 
-==> corrected/026.rb 68 <==
+==> corrected/034.rb 68 <==
 if cond
   run
 elsif cond2
@@ -224,7 +279,7 @@ else
   dont
 end
 
-==> corrected/027.rb 49 <==
+==> corrected/035.rb 49 <==
 if cond
   run
 elsif cond2
@@ -233,67 +288,67 @@ else
   dont
 end
 
-==> corrected/028.rb 36 <==
+==> corrected/036.rb 36 <==
 if cond
  run
   cond ? run : nil
 end
 
-==> corrected/029.rb 39 <==
+==> corrected/037.rb 39 <==
 if foo?
  bar { qux? ? quux : nil } end
 
-==> corrected/030.rb 48 <==
+==> corrected/038.rb 48 <==
 if foo?
  bar else baz { qux? ? quux : nil } end
 
-==> corrected/031.rb 37 <==
+==> corrected/039.rb 37 <==
 if foo?
  bar { _1 ? quux : nil } end
 
-==> corrected/032.rb 46 <==
+==> corrected/040.rb 46 <==
 if foo?
  bar else baz { _1 ? quux : nil } end
 
-==> corrected/033.rb 37 <==
+==> corrected/041.rb 37 <==
 if foo
  bar, baz = qux else quux end
 
-==> corrected/034.rb 37 <==
+==> corrected/042.rb 37 <==
 if foo
  bar else baz, qux = quux end
 
-==> corrected/035.rb 26 <==
+==> corrected/043.rb 26 <==
 if cond
  return value end
 
-==> corrected/036.rb 35 <==
+==> corrected/044.rb 35 <==
 if cond
  run else return value end
 
-==> corrected/037.rb 39 <==
+==> corrected/045.rb 39 <==
 unless cond
  run else return value end
 
-==> corrected/038.rb 20 <==
+==> corrected/046.rb 20 <==
 cond ? return : nil
 
-==> corrected/039.rb 40 <==
+==> corrected/047.rb 40 <==
 cond1 ? foo + (cond2 ? bar : nil) : nil
 
-==> corrected/040.rb 17 <==
+==> corrected/048.rb 17 <==
 cond ? nil : run
 
-==> corrected/041.rb 18 <==
+==> corrected/049.rb 18 <==
 cond ? dont : run
 
-==> corrected/042.rb 18 <==
+==> corrected/050.rb 18 <==
 cond ? dont : nil
 
-==> corrected/043.rb 31 <==
+==> corrected/051.rb 31 <==
 cond ? nil : do_something(arg)
 
-==> corrected/044.rb 40 <==
+==> corrected/052.rb 40 <==
 unless cond
  foo else bar'arg'; baz end
 

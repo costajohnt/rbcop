@@ -26,7 +26,7 @@ fn project(name: &str, config: &str) -> PathBuf {
         fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
     }
     fs::write(dir.join("Gemfile"), "").unwrap();
-    fs::write(dir.join("Gemfile.lock"), "GEM\n  specs:\n    rubocop (1.92.2)\n").unwrap();
+    fs::write(dir.join("Gemfile.lock"), "GEM\n  specs:\n    rubocop (1.93.0)\n").unwrap();
     fs::write(dir.join("no_foo.rb"), COP).unwrap();
     fs::write(dir.join(".rubocop.yml"), config).unwrap();
     fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1\n").unwrap();
@@ -112,6 +112,27 @@ fn config_needing_ruby_fails() {
         &["-f", "e"],
         fails(&format!("rbcop: --no-ruby: AllCops/ProjectIndexIncludesGems {forbids}")),
     );
+}
+
+/// The variable fails closed: only a value that says no leaves Ruby on.
+#[test]
+fn any_value_but_no_turns_ruby_off() {
+    let dir = project("values", "AllCops:\n  NewCops: <%= 'enable' %>\n");
+    for (value, starts) in [
+        ("1", false),
+        ("true", false),
+        ("yes", false),
+        ("1 ", false),
+        ("", true),
+        ("0", true),
+        ("false", true),
+        ("No", true),
+        ("off", true),
+    ] {
+        rbcop(&dir, &[("RBCOP_NO_RUBY", value)], &["-f", "e"]);
+        assert_eq!(!ran(&dir).is_empty(), starts, "RBCOP_NO_RUBY={value:?}");
+    }
+    let _ = fs::remove_dir_all(&dir);
 }
 
 #[test]

@@ -1,0 +1,16 @@
+==> offenses exit=1 345 <==
+000.rb:1:11: C: Style/EmptyElse: Redundant `else`-clause.
+001.rb:3:1: C: Style/EmptyElse: Redundant `else`-clause.
+005.rb:4:3: C: Style/EmptyElse: Redundant `else`-clause.
+006.rb:3:1: C: Style/EmptyElse: Redundant `else`-clause.
+007.rb:1:18: C: Style/EmptyElse: Redundant `else`-clause.
+011.rb:1:21: C: Style/EmptyElse: Redundant `else`-clause.
+
+==> autocorrect exit=1 345 <==
+000.rb:1:11: C: Style/EmptyElse: Redundant `else`-clause.
+001.rb:3:1: C: Style/EmptyElse: Redundant `else`-clause.
+005.rb:4:3: C: Style/EmptyElse: Redundant `else`-clause.
+006.rb:3:1: C: Style/EmptyElse: Redundant `else`-clause.
+007.rb:1:18: C: Style/EmptyElse: Redundant `else`-clause.
+011.rb:1:21: C: Style/EmptyElse: Redundant `else`-clause.
+

@@ -1,4 +1,9 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 102 <==
+000/000_spec.rb:1:19: C: [Correctable] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=0 100 <==
+000/000_spec.rb:1:19: C: [Corrected] FactoryBot/FactoryNameStyle: Use symbol to refer to a factory.
+
+==> corrected/000/000_spec.rb 25 <==
+FactoryBot.create(:user)
 

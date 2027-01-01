@@ -9,3 +9,7 @@ AllCops:
 ==> 000.rb 16 <==
 top.test (a; b)
 
+==> 001.rb 29 <==
+top.test (a;)
+top.test (; a)
+

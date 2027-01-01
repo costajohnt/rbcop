@@ -1,0 +1,15 @@
+==> .rubocop.yml 161 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+Style/EndlessMethod:
+  EnforcedStyle: require_always
+
+==> 000.rb 33 <==
+obj.attr = def foo
+  bar baz
+end
+

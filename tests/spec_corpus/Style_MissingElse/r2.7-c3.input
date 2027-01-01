@@ -1,0 +1,35 @@
+==> .rubocop.yml 379 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/MissingElse:
+  Enabled: true
+  EnforcedStyle: if
+  SupportedStyles:
+  - if
+  - case
+  - both
+Style/EmptyElse:
+  Enabled: true
+  EnforcedStyle: empty
+  SupportedStyles:
+  - empty
+  - nil
+  - both
+Style/GuardClause:
+  Enabled: true
+Style/UnlessElse:
+  Enabled: false
+
+==> 000.rb 24 <==
+if a; raise 'boom'; end
+
+==> 001.rb 26 <==
+unless a; return foo; end
+
+==> 002.rb 15 <==
+if a; foo; end
+

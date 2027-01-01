@@ -1,48 +1,190 @@
-==> offenses exit=1 465 <==
-000.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before and after `private`.
-002.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before and after `protected`.
-004.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before and after `public`.
-006.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before and after `module_function`.
+==> offenses exit=1 1907 <==
+001.rb:4:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Remove a blank line after `private`.
+006.rb:2:1: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+009.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+011.rb:4:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Remove a blank line after `protected`.
+016.rb:2:1: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+019.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+022.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+023.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+024.rb:4:5: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+026.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+027.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+028.rb:4:5: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+030.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `public`.
+031.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `public`.
+032.rb:4:5: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `public`.
+034.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `module_function`.
+035.rb:3:3: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `module_function`.
+036.rb:4:5: C: [Correctable] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `module_function`.
 
-==> autocorrect exit=0 457 <==
-000.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before and after `private`.
-002.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before and after `protected`.
-004.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before and after `public`.
-006.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before and after `module_function`.
+==> autocorrect exit=0 1871 <==
+001.rb:4:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Remove a blank line after `private`.
+006.rb:2:1: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+009.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+011.rb:4:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Remove a blank line after `protected`.
+016.rb:2:1: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+019.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+022.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+023.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+024.rb:4:5: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `private`.
+026.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+027.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+028.rb:4:5: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `protected`.
+030.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `public`.
+031.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `public`.
+032.rb:4:5: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `public`.
+034.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `module_function`.
+035.rb:3:3: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `module_function`.
+036.rb:4:5: C: [Corrected] Layout/EmptyLinesAroundAccessModifier: Keep a blank line before `module_function`.
 
-==> corrected/000.rb 49 <==
-included do
-  _1
+==> corrected/001.rb 54 <==
+class Test
+  something
+
+  private
+  def test; end
+end
+
+==> corrected/006.rb 20 <==
+something
+
+private
+
+
+==> corrected/009.rb 38 <==
+class Test
+  something
+
+  private
+end
+
+==> corrected/011.rb 56 <==
+class Test
+  something
+
+  protected
+  def test; end
+end
+
+==> corrected/016.rb 22 <==
+something
+
+protected
+
+
+==> corrected/019.rb 40 <==
+class Test
+  something
+
+  protected
+end
+
+==> corrected/022.rb 54 <==
+class Test
+  something
+
+  private
+  def test; end
+end
+
+==> corrected/023.rb 65 <==
+class Test
+  something
 
   private
 
+  private
   def test; end
 end
 
-==> corrected/002.rb 51 <==
-included do
-  _1
+==> corrected/024.rb 61 <==
+module Foo
+  class Test
+    something
+
+    private
+  end
+end
+
+==> corrected/026.rb 56 <==
+class Test
+  something
+
+  protected
+  def test; end
+end
+
+==> corrected/027.rb 67 <==
+class Test
+  something
 
   protected
 
+  private
   def test; end
 end
 
-==> corrected/004.rb 48 <==
-included do
-  _1
+==> corrected/028.rb 63 <==
+module Foo
+  class Test
+    something
+
+    protected
+  end
+end
+
+==> corrected/030.rb 53 <==
+class Test
+  something
+
+  public
+  def test; end
+end
+
+==> corrected/031.rb 64 <==
+class Test
+  something
 
   public
 
+  private
   def test; end
 end
 
-==> corrected/006.rb 57 <==
-included do
-  _1
+==> corrected/032.rb 60 <==
+module Foo
+  class Test
+    something
+
+    public
+  end
+end
+
+==> corrected/034.rb 62 <==
+class Test
+  something
+
+  module_function
+  def test; end
+end
+
+==> corrected/035.rb 73 <==
+class Test
+  something
 
   module_function
 
+  private
   def test; end
+end
+
+==> corrected/036.rb 69 <==
+module Foo
+  class Test
+    something
+
+    module_function
+  end
 end
 

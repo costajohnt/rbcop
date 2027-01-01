@@ -1,0 +1,44 @@
+guard_if.rb:3:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:7:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a variable.
+guard_if.rb:11:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:19:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:23:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:27:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a logical expression.
+guard_if.rb:39:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:43:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:51:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a literal.
+guard_if.rb:63:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a one-line pattern matching.
+guard_if.rb:71:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a keyword.
+guard_if.rb:83:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a keyword.
+guard_if.rb:87:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:95:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around an expression.
+guard_if.rb:99:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a variable.
+guard_if.rb:103:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a constant.
+guard_if.rb:107:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_if.rb:111:16: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a unary operation.
+guard_other.rb:2:15: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:4:4: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a constant.
+guard_other.rb:7:11: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:7:12: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:9:9: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:14:9: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:15:9: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_other.rb:20:14: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:3:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:7:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a variable.
+guard_unless.rb:11:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:19:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:23:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:27:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a logical expression.
+guard_unless.rb:39:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:43:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:51:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a literal.
+guard_unless.rb:63:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a one-line pattern matching.
+guard_unless.rb:71:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a keyword.
+guard_unless.rb:83:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a keyword.
+guard_unless.rb:87:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:95:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around an expression.
+guard_unless.rb:99:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a variable.
+guard_unless.rb:103:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a constant.
+guard_unless.rb:107:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a method call.
+guard_unless.rb:111:20: C: [Corrected] Style/RedundantParentheses: Don't use parentheses around a unary operation.

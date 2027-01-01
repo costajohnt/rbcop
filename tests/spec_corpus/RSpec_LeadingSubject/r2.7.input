@@ -140,3 +140,33 @@ module Support
   end
 end
 
+==> 016/016_spec.rb 96 <==
+RSpec.describe User do
+  let(:foo) { bar }
+  subject(:a) { first }
+  subject(:b) { second }
+end
+
+==> 017/017_spec.rb 121 <==
+RSpec.describe User do
+  before { prepare }
+  subject(:a) { first }
+  subject(:b) { second }
+  subject(:c) { third }
+end
+
+==> 018/018_spec.rb 108 <==
+RSpec.describe User do
+  let(:x) { 1 }
+  subject(:a) { first }
+  let(:y) { 2 }
+  subject(:b) { second }
+end
+
+==> 019/019_spec.rb 96 <==
+RSpec.describe User do
+  subject(:a) { first }
+  subject(:b) { second }
+  let(:foo) { bar }
+end
+

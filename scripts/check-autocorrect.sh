@@ -5,7 +5,8 @@
 # usage: scripts/check-autocorrect.sh Cop1/Name[,Cop2/Name...] [corpus...]
 #   env: RBCOP_CORPUS, RBCOP_ORACLE (as for check-cops.sh); MODE=-A (default) or -a;
 #        LIMIT=n files per corpus (default all); OUT=scratch dir (default $TMPDIR/rbcop-autocorrect-<worktree name>, so parallel worktrees never share it)
-# Corpus files are only parsed, never executed. Exit 0 only if everything matches.
+#        ALLOW_EMPTY_ORACLE=1: pass though no corpus has a file to correct
+# Corpus files are only parsed, never executed. Exit 0 only if everything matches and something was compared.
 set -eu
 . "$(dirname "$0")/rubocop.sh"
 cops=$1
@@ -30,7 +31,9 @@ only="--only $cops"
 case ",$cops," in *,Lint/RedundantCopDisableDirective,*) only= ;; esac
 
 status=0
+compared=0
 for c in $corpora; do
+  [ -f "$oracle_root/$c.txt" ] || { echo "check-autocorrect: oracle $oracle_root/$c.txt is missing" >&2; exit 1; }
   dir=$out/$c
   rm -rf "$dir"
   mkdir -p "$dir/rubocop" "$dir/rbcop"
@@ -39,6 +42,14 @@ for c in $corpora; do
     | sed "s|^$corpus_root/$c/||" | head -n "${LIMIT:-1000000}" > "$dir/files.all"
   # Files on which RuboCop itself crashes under -A (scripts/autocorrect-skip.txt).
   sed -n "s|^$c/||p" "$root/scripts/autocorrect-skip.txt" > "$dir/skip"
+  # And those where a cop that runs here ends RuboCop's run, with or without -A (config/oracle-aborts.tsv).
+  rubocop_aborts "$c" > "$dir/aborts"
+  while IFS='	' read -r cop f; do
+    case ",$cops," in
+      *",$cop,"*) echo "$f" ;;
+      *) if [ -z "$only" ] && rubocop_loads "$cop" $cfg_args; then echo "$f"; fi ;;
+    esac
+  done < "$dir/aborts" >> "$dir/skip"
   grep -vxF -f "$dir/skip" "$dir/files.all" > "$dir/files" || true
   # Keep the corpus's target Ruby (TargetRuby reads these at its root; a root gemspec's
   # required_ruby_version takes precedence over .ruby-version, so it must come along too).
@@ -72,6 +83,13 @@ for c in $corpora; do
     status=1
     continue
   fi
+  # An exception RuboCop does not rescue is status 1 too, with the files after it left alone.
+  exception=$(rubocop_exception "$dir/rubocop.err")
+  if [ -n "$exception" ]; then
+    echo "check-autocorrect: $c: RuboCop's run ended early (see $dir/rubocop.err): $exception" >&2
+    status=1
+    continue
+  fi
   # Both tools print physical paths (getcwd), e.g. /private/var on macOS.
   phys=$(cd "$dir" && pwd -P)
   sed "s|^$phys/rubocop/||; s|^$dir/rubocop/||" "$dir/rubocop.out" | LC_ALL=C sort > "$dir/rubocop.norm"
@@ -79,6 +97,7 @@ for c in $corpora; do
   diff "$dir/rubocop.norm" "$dir/rbcop.norm" > "$dir/report.diff" || true
   diff -r "$dir/rubocop" "$dir/rbcop" > "$dir/files.diff" || true
   files=$(wc -l < "$dir/files" | tr -d ' ')
+  compared=$((compared + files))
   rd=$(grep -c '^[<>]' "$dir/report.diff" || true)
   # diff -r reports a file only one side has as "Only in" and NUL-containing files as "Binary
   # files ... differ", neither with a "diff " header: count all three, one line per file.
@@ -87,5 +106,9 @@ for c in $corpora; do
     "$c" "$files" "$(wc -l < "$dir/rubocop.norm" | tr -d ' ')" "$rd" "$fd"
   if [ "$rd" != 0 ] || [ "$fd" != 0 ]; then status=1; fi
 done
+if [ "$compared" = 0 ] && [ $status = 0 ] && [ -z "${ALLOW_EMPTY_ORACLE:-}" ]; then
+  echo "check-autocorrect: no corpus has a file to correct: nothing was compared" >&2
+  exit 1
+fi
 [ $status = 0 ] && echo "autocorrect matches" || echo "diffs in $out/<corpus>/{report,files}.diff (< rubocop, > rbcop)"
 exit $status

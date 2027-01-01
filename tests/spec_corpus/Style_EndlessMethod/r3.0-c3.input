@@ -11,97 +11,107 @@ Layout/LineLength:
   Enabled: true
   Max: 80
 
-==> 000.rb 27 <==
+==> 000.rb 22 <==
+def a = def b
+  1
+end
+
+==> 001.rb 27 <==
+def a = foo(def b
+  1
+end)
+
+==> 002.rb 27 <==
 def my_method
   x if y
 end
 
-==> 001.rb 32 <==
+==> 003.rb 32 <==
 def my_method
   super and x
 end
 
-==> 002.rb 20 <==
+==> 004.rb 20 <==
 def my_method() = x
 
-==> 003.rb 25 <==
+==> 005.rb 25 <==
 def self.my_method() = x
 
-==> 004.rb 24 <==
+==> 006.rb 24 <==
 def my_method(a, b) = x
 
-==> 005.rb 39 <==
+==> 007.rb 39 <==
 def my_method foo, bar
   foo + bar
 end
 
-==> 006.rb 72 <==
+==> 008.rb 72 <==
 def my_method() = x.foo
                    .bar
                    .baz
 
-==> 007.rb 87 <==
+==> 009.rb 87 <==
 def self.my_method() = x.foo
                         .bar
                         .baz
 
-==> 008.rb 92 <==
+==> 010.rb 92 <==
 def self::my_method() = x.foo
                           .bar
                           .baz
 
-==> 009.rb 18 <==
+==> 011.rb 18 <==
 def my_method
 end
 
-==> 010.rb 34 <==
+==> 012.rb 34 <==
 def my_method
   x.foo
   x.bar
 end
 
-==> 011.rb 47 <==
+==> 013.rb 47 <==
 def my_method
   begin
     foo && bar
   end
 end
 
-==> 012.rb 36 <==
+==> 014.rb 36 <==
 def my_method
   foo, bar = 1, 2
 end
 
-==> 013.rb 32 <==
+==> 015.rb 32 <==
 def my_method
   @foo = 1, 2
 end
 
-==> 014.rb 32 <==
+==> 016.rb 32 <==
 def my_method
   @foo = *bar
 end
 
-==> 015.rb 28 <==
+==> 017.rb 28 <==
 def my_method
   foo = 1
 end
 
-==> 016.rb 51 <==
+==> 018.rb 51 <==
 def my_method
   <<~HEREDOC
     hello
   HEREDOC
 end
 
-==> 017.rb 56 <==
+==> 019.rb 56 <==
 def my_method
   puts <<~HEREDOC
     hello
   HEREDOC
 end
 
-==> 018.rb 57 <==
+==> 020.rb 57 <==
 def my_method
   <<~HEREDOC
     foo
@@ -109,7 +119,7 @@ def my_method
   HEREDOC
 end
 
-==> 019.rb 62 <==
+==> 021.rb 62 <==
 def my_method
   puts <<~HEREDOC
     foo
@@ -117,76 +127,76 @@ def my_method
   HEREDOC
 end
 
-==> 020.rb 60 <==
+==> 022.rb 60 <==
 def my_method
   puts <<~`HEREDOC`
     command
   HEREDOC
 end
 
-==> 021.rb 38 <==
+==> 023.rb 38 <==
 def my_method
   puts("#{foo}bar")
 end
 
-==> 022.rb 55 <==
+==> 024.rb 55 <==
 def my_method
   <<~`HEREDOC`
     command
   HEREDOC
 end
 
-==> 023.rb 22 <==
+==> 025.rb 22 <==
 def my_method
   x
 end
-
-==> 024.rb 27 <==
-def my_method
-  x
-end if y
-
-==> 025.rb 28 <==
-def my_method
-  x
-end and y
 
 ==> 026.rb 27 <==
 def my_method
   x
+end if y
+
+==> 027.rb 28 <==
+def my_method
+  x
+end and y
+
+==> 028.rb 27 <==
+def my_method
+  x
 end && y
 
-==> 027.rb 27 <==
+==> 029.rb 27 <==
 def my_method
   x
 end || y
 
-==> 028.rb 30 <==
+==> 030.rb 30 <==
 def my_method
   x
 end while y
 
-==> 029.rb 32 <==
+==> 031.rb 32 <==
 def self.my_method
   x
 end && y
 
-==> 030.rb 30 <==
+==> 032.rb 30 <==
 private def my_method
   x
 end
 
-==> 031.rb 34 <==
+==> 033.rb 34 <==
 def my_method=(arg)
   arg.foo
 end
 
-==> 032.rb 93 <==
+==> 034.rb 93 <==
 def my_method
   'this_string_ends_at_column_75_________________________________________'
 end
 
-==> 033.rb 124 <==
+==> 035.rb 124 <==
 module A
   module B
     def my_method
@@ -195,64 +205,64 @@ module A
   end
 end
 
-==> 034.rb 82 <==
+==> 036.rb 82 <==
 def my_method
   'this_string_puts_the_endless_form_just_over_the_limit______'
 end
 
-==> 035.rb 87 <==
+==> 037.rb 87 <==
 	def my_method
 	  'this_string_puts_the_endless_form_over_the_limit_____________'
 	end
 
-==> 036.rb 86 <==
+==> 038.rb 86 <==
 	def my_method
 	  'this_string_keeps_the_endless_form_within_the_limit_________'
 	end
 
-==> 037.rb 98 <==
+==> 039.rb 98 <==
 def my_method
   'this_string_is_short'
 end # this_trailing_comment_pushes_the_line_past_the_limit
 
-==> 038.rb 93 <==
+==> 040.rb 93 <==
 private def my_method
   'this_string_ends_at_column_75_________________________________'
 end
 
-==> 039.rb 28 <==
+==> 041.rb 28 <==
 def my_method(a, b)
   x
 end
 
-==> 040.rb 84 <==
+==> 042.rb 84 <==
 def my_method(a, b) = x.foo
                        .bar
                        .baz
 
-==> 041.rb 32 <==
+==> 043.rb 32 <==
 def my_method # comment
   x
 end
 
-==> 042.rb 34 <==
+==> 044.rb 34 <==
 def my_method
   # comment
   x
 end
 
-==> 043.rb 32 <==
+==> 045.rb 32 <==
 def my_method
   x # comment
 end
 
-==> 044.rb 34 <==
+==> 046.rb 34 <==
 def my_method
   x
   # comment
 end
 
-==> 045.rb 32 <==
+==> 047.rb 32 <==
 def my_method
   x
 end # comment

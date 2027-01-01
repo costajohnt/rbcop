@@ -4,7 +4,8 @@
 use crate::config::value::Num;
 use crate::cop::Cx;
 use crate::helpers::node_types::range;
-use crate::helpers::ruby_string::inspect;
+use crate::helpers::ruby_string::{inspect, inspect_binary};
+use crate::source::{original_bytes, raw_text};
 use crate::source::Source;
 use ruby_prism::{ArrayNode, Node};
 
@@ -31,60 +32,37 @@ pub fn double_quotes_required(s: &str) -> bool {
     false
 }
 
-/// Util#escape_string: `string.inspect[1..-2]` with `\"` unescaped.
-pub fn escape_string(s: &[u8]) -> String {
-    let i = inspect(s);
+/// Util#escape_string: `string.inspect[1..-2]` with `\"` unescaped. `binary`: of an ASCII-8BIT
+/// source, whose strings inspect every non-ASCII byte as `\xNN`.
+pub fn escape_string(s: &[u8], binary: bool) -> String {
+    let i = if binary { inspect_binary(s) } else { inspect(s) };
     i[1..i.len() - 1].replace("\\\"", "\"")
 }
 
 /// Util#needs_escaping?
-pub fn needs_escaping(s: &[u8]) -> bool {
-    double_quotes_required(&escape_string(s))
+pub fn needs_escaping(s: &[u8], binary: bool) -> bool {
+    double_quotes_required(&escape_string(s, binary))
 }
 
 /// Util#to_string_literal.
-pub fn to_string_literal(s: &[u8]) -> String {
-    // Invalid UTF-8 falls to the single-quoted branch like Ruby (compatible_external_encoding_for?
-    // is false); RuboCop's message then shows the raw bytes as U+FFFD. Code written to a file must
-    // use `safe_string_literal` instead.
-    if needs_escaping(s) && std::str::from_utf8(s).is_ok() {
+pub fn to_string_literal(s: &[u8], binary: bool) -> String {
+    let quoted = |s: &str| format!("'{}'", s.replace('\\', "\\\\").replace("\\\"", "\""));
+    if binary {
+        // compatible_external_encoding_for?: bytes that are no UTF-8 are quoted as they are.
+        let text = raw_text(s);
+        let compatible = std::str::from_utf8(&original_bytes(&text)).is_ok();
+        return if compatible && needs_escaping(s, true) { inspect_binary(s) } else { quoted(&text) };
+    }
+    if needs_escaping(s, false) || std::str::from_utf8(s).is_err() {
         inspect(s)
     } else {
-        let s = String::from_utf8_lossy(s);
-        format!("'{}'", s.replace('\\', "\\\\").replace("\\\"", "\""))
+        quoted(&String::from_utf8_lossy(s))
     }
 }
 
-/// `to_string_literal` for code written back to a file. For an invalid-UTF-8 value RuboCop writes
-/// the raw bytes and then crashes re-parsing its own output; the escaped `inspect` form keeps the
-/// same value in a valid file instead of a lossy U+FFFD. Deliberate difference (docs/known-gaps.md).
-pub fn safe_string_literal(s: &[u8]) -> String {
-    if std::str::from_utf8(s).is_err() { inspect(s) } else { to_string_literal(s) }
-}
-
-/// Util#trim_string_interpolation_escape_character: `\#{x}` -> `#{x}` (lazy up to the first `}`).
-pub fn trim_string_interpolation_escape_character(s: &str) -> String {
-    let mut out = String::new();
-    let mut rest = s;
-    while let Some(i) = rest.find("\\#{") {
-        let after = &rest[i + 3..];
-        // `.` does not match a newline.
-        match after.find('}').filter(|&j| !after[..j].contains('\n')) {
-            Some(j) => {
-                out.push_str(&rest[..i]);
-                out.push_str("#{");
-                out.push_str(&after[..j]);
-                out.push('}');
-                rest = &after[j + 1..];
-            }
-            None => {
-                out.push_str(&rest[..i + 1]);
-                rest = &rest[i + 1..];
-            }
-        }
-    }
-    out.push_str(rest);
-    out
+/// `to_string_literal`, which escapes invalid UTF-8 itself since RuboCop 1.93.
+pub fn safe_string_literal(s: &[u8], binary: bool) -> String {
+    to_string_literal(s, binary)
 }
 
 /// PercentArray#invalid_percent_array_context?: an argument of an unparenthesized call that
@@ -116,7 +94,7 @@ pub fn allowed_bracket_array(cx: &Cx, node: &Node) -> bool {
     let size = node.as_array_node().unwrap().elements().len() as f64;
     // ArrayMinSize: `node.values.length < cop_config['MinSize']`
     comments_in_array(cx.src, node)
-        || size < cx.cfg.num("MinSize").map_or(0.0, Num::f64)
+        || size < cx.cfg.limit("MinSize").map_or(0.0, Num::f64)
         || invalid_percent_array_context(cx.ancestors)
 }
 
@@ -126,14 +104,21 @@ pub fn bracketed_message(code: &str, what: &str) -> String {
     format!("Use {prefer} for an array of {what}.")
 }
 
+/// PercentArray#element_begin: Prism starts `#@foo#{x}` in `%I[]` at its last interpolation.
+fn element_begin(element: &Node) -> usize {
+    let start = range(element).0;
+    let first_part = element.as_interpolated_symbol_node().and_then(|s| s.parts().iter().next());
+    first_part.map_or(start, |p| start.min(range(&p).0))
+}
+
 /// PercentArray#build_bracketed_array_with_appropriate_whitespace.
 pub fn bracketed_with_whitespace(src: &Source, node: &ArrayNode, elements: &[String]) -> String {
     let els: Vec<Node> = node.elements().iter().collect();
     let text = src.text;
     let open_end = node.opening_loc().map_or(0, |l| l.end_offset());
     let close_start = node.closing_loc().map_or(0, |l| l.start_offset());
-    let leading = &text[open_end..range(&els[0]).0];
-    let between = if els.len() >= 2 { &text[range(&els[0]).1..range(&els[1]).0] } else { " " };
+    let leading = &text[open_end..element_begin(&els[0])];
+    let between = if els.len() >= 2 { &text[range(&els[0]).1..element_begin(&els[1])] } else { " " };
     let trailing = &text[range(els.last().unwrap()).1..close_start];
     format!("[{leading}{}{trailing}]", elements.join(&format!(",{between}")))
 }
@@ -152,12 +137,13 @@ pub fn delimiters(cx: &Cx, ty: &str) -> (String, String) {
 /// PercentLiteralCorrector#correct as a precomputed replacement for the array node:
 /// `values` holds each element's value (`children[0]`).
 pub fn percent_literal_replacement(cx: &Cx, node: &Node, values: &[Vec<u8>], char: char) -> String {
+    let binary = cx.src.binary;
     // Invalid UTF-8 values are escaped too, never written lossily (see to_string_literal).
-    let escape = values.iter().any(|v| std::str::from_utf8(v).is_err() || needs_escaping(v));
+    let escape = values.iter().any(|v| (!binary && std::str::from_utf8(v).is_err()) || needs_escaping(v, binary));
     let char = if escape { char.to_ascii_uppercase() } else { char };
     let (d0, d1) = delimiters(cx, &format!("%{char}"));
     let fix = |v: &[u8]| -> String {
-        let content = if escape { escape_string(v) } else { String::from_utf8_lossy(v).into_owned() };
+        let content = if escape { escape_string(v, binary) } else { String::from_utf8_lossy(v).into_owned() };
         if d0 != d1 && content.matches(d0.as_str()).count() == content.matches(d1.as_str()).count() {
             return content;
         }

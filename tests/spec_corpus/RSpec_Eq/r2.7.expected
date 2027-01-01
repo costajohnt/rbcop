@@ -1,12 +1,31 @@
-==> offenses exit=1 194 <==
+==> offenses exit=1 582 <==
 000/000_spec.rb:1:21: C: [Correctable] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
 000/000_spec.rb:2:25: C: [Correctable] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+001/001_spec.rb:1:21: C: [Correctable] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+002/002_spec.rb:1:21: C: [Correctable] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+003/003_spec.rb:1:21: C: [Correctable] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+003/003_spec.rb:2:21: C: [Correctable] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
 
-==> autocorrect exit=0 190 <==
+==> autocorrect exit=0 570 <==
 000/000_spec.rb:1:21: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
 000/000_spec.rb:2:25: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+001/001_spec.rb:1:21: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+002/002_spec.rb:1:21: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+003/003_spec.rb:1:21: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
+003/003_spec.rb:2:21: C: [Corrected] RSpec/Eq: Use `eq` instead of `be ==` to compare objects.
 
 ==> corrected/000/000_spec.rb 61 <==
 it { expect(foo).to eq true }
 it { expect(bar).not_to eq 1 }
+
+==> corrected/001/001_spec.rb 29 <==
+it { expect(foo).to eq(42) }
+
+==> corrected/002/002_spec.rb 49 <==
+it { expect(foo).to eq( # expected value
+  42) }
+
+==> corrected/003/003_spec.rb 64 <==
+it { expect(foo).to eq({ a: 1 }) }
+it { expect(bar).to eq({}) }
 

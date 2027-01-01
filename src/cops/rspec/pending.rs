@@ -28,7 +28,7 @@ impl Cop for Pending {
             (skippable() && helpers::rspec::skipped_in_metadata(cx, &call))
                 || (skippable_example() && helpers::rspec::block_of(&call).is_none())
         };
-        if pending_block() || skipped() {
+        if (pending_block() || skipped()) && helpers::rspec::inside_example_group(&l, cx.ancestors, node) {
             let (s, e) = send_range(&call);
             cx.add(s, e, "Pending spec found.");
         }

@@ -1,9 +1,17 @@
-==> offenses exit=1 115 <==
+==> offenses exit=1 345 <==
 000.rb:1:1: C: [Correctable] Style/MethodCallWithArgsParentheses: Use parentheses for method calls with arguments.
+001.rb:1:1: C: [Correctable] Style/MethodCallWithArgsParentheses: Use parentheses for method calls with arguments.
+001.rb:2:1: C: [Correctable] Style/MethodCallWithArgsParentheses: Use parentheses for method calls with arguments.
 
-==> autocorrect exit=0 113 <==
+==> autocorrect exit=0 339 <==
 000.rb:1:1: C: [Corrected] Style/MethodCallWithArgsParentheses: Use parentheses for method calls with arguments.
+001.rb:1:1: C: [Corrected] Style/MethodCallWithArgsParentheses: Use parentheses for method calls with arguments.
+001.rb:2:1: C: [Corrected] Style/MethodCallWithArgsParentheses: Use parentheses for method calls with arguments.
 
 ==> corrected/000.rb 17 <==
 top.test((a; b))
+
+==> corrected/001.rb 31 <==
+top.test((a;))
+top.test((; a))
 

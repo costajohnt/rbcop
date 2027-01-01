@@ -187,9 +187,10 @@ impl Cop for SaveBang {
         let anc = cx.ancestors;
         let len = anc.len();
         let name = method_name(&call);
-        // assignable_node: the call (with its block), widened over enclosing hashes and arrays.
+        // assignable_node: the call, widened over enclosing hashes and arrays, or its block.
         let mut a = len;
-        while let Some(p) = parser_parent_index(anc, a) {
+        let own_block_literal = call.block().is_some_and(|b| b.as_block_node().is_some());
+        while let Some(p) = parser_parent_index(anc, a).filter(|_| !own_block_literal) {
             if anc[p].as_assoc_node().is_some()
                 && let Some(h) = parser_parent_index(anc, p)
                 && (anc[h].as_hash_node().is_some() || anc[h].as_keyword_hash_node().is_some())
@@ -273,7 +274,9 @@ impl Cop for SaveBang {
                 }
                 (c.location().start_offset(), c.location().end_offset())
             });
-            let is_cond = deparen.is_some_and(|r| r == range_at(anc, node, len)) && !is_pattern_guard(par, &anc[..i]);
+            // `node == deparenthesize(parent.condition)`: also a body equal to the condition.
+            let is_cond = deparen.is_some_and(|r| helpers::node_equality::same(cx.src, r, range_at(anc, node, len)))
+                && !is_pattern_guard(par, &anc[..i]);
             if par.as_and_node().is_some() || par.as_or_node().is_some() || single_negative || is_cond {
                 if !MODIFY.contains(&name) {
                     let sel = call.message_loc().unwrap();

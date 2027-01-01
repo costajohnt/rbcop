@@ -1,4 +1,9 @@
-==> offenses exit=0 0 <==
+==> offenses exit=1 117 <==
+008.rb:1:14: C: [Correctable] Style/MethodCallWithArgsParentheses: Omit parentheses for method calls with arguments.
 
-==> autocorrect exit=0 0 <==
+==> autocorrect exit=0 115 <==
+008.rb:1:14: C: [Corrected] Style/MethodCallWithArgsParentheses: Omit parentheses for method calls with arguments.
+
+==> corrected/008.rb 27 <==
+x = foo { bar baz } in qux
 

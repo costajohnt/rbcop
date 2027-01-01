@@ -1,26 +1,30 @@
-==> offenses exit=1 920 <==
+==> offenses exit=1 1104 <==
 000.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 001.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 003.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 004.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 006.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 007.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+008.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 009.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
-010.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
-014.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
-015.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+011.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+012.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+016.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+017.rb:3:1: C: [Correctable] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 
-==> autocorrect exit=0 900 <==
+==> autocorrect exit=0 1080 <==
 000.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 001.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 003.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 004.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 006.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 007.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+008.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 009.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
-010.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
-014.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
-015.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+011.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+012.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+016.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
+017.rb:3:1: C: [Corrected] Naming/HeredocDelimiterCase: Use uppercase heredoc delimiters.
 
 ==> corrected/000.rb 17 <==
 <<-SQL
@@ -42,32 +46,42 @@ SQL
   foo
 SQL
 
-==> corrected/006.rb 19 <==
-<<-"SQL"
+==> corrected/006.rb 23 <==
+<<-'SQL"X'
   foo
-SQL
+SQL"X
 
-==> corrected/007.rb 19 <==
+==> corrected/007.rb 23 <==
+<<-'SQL"X'
+  foo
+SQL"X
+
+==> corrected/008.rb 19 <==
 <<-"SQL"
   foo
 SQL
 
 ==> corrected/009.rb 19 <==
+<<-"SQL"
+  foo
+SQL
+
+==> corrected/011.rb 19 <==
 <<-`SQL`
   foo
 SQL
 
-==> corrected/010.rb 19 <==
+==> corrected/012.rb 19 <==
 <<-`SQL`
   foo
 SQL
 
-==> corrected/014.rb 17 <==
+==> corrected/016.rb 17 <==
 <<~SQL
   foo
 SQL
 
-==> corrected/015.rb 17 <==
+==> corrected/017.rb 17 <==
 <<~SQL
   foo
 SQL

@@ -1,4 +1,4 @@
-==> offenses exit=1 1429 <==
+==> offenses exit=1 1540 <==
 000.rb:2:3: C: [Correctable] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 001.rb:2:3: C: [Correctable] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 002.rb:2:3: C: [Correctable] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
@@ -12,8 +12,9 @@
 009.rb:2:3: C: [Correctable] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 010.rb:2:3: C: [Correctable] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 011.rb:2:3: C: [Correctable] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
+021.rb:2:3: C: [Correctable] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 
-==> autocorrect exit=0 1417 <==
+==> autocorrect exit=0 1526 <==
 000.rb:2:3: C: [Corrected] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 001.rb:2:3: C: [Corrected] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 002.rb:2:3: C: [Corrected] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
@@ -27,6 +28,7 @@
 009.rb:2:3: C: [Corrected] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 010.rb:2:3: C: [Corrected] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 011.rb:2:3: C: [Corrected] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
+021.rb:2:3: C: [Corrected] Style/ClassMethodsDefinitions: Do not define public methods within class << self.
 
 ==> corrected/000.rb 80 <==
 class A
@@ -138,5 +140,10 @@ end
 class Foo
   def self.do_something
   end; # TODO
+end
+
+==> corrected/021.rb 31 <==
+class A
+  ;def self.b; end
 end
 

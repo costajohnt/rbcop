@@ -1,4 +1,11 @@
-==> offenses exit=2 0 <==
+==> offenses exit=1 252 <==
+000.rb:1:9: C: [Correctable] Style/FormatStringToken: Prefer template tokens (like `%{foo}`) over annotated tokens (like `%<foo>s`).
+002.rb:1:2: C: Style/FormatStringToken: Prefer template tokens (like `%{foo}`) over annotated tokens (like `%<foo>s`).
 
-==> autocorrect exit=2 0 <==
+==> autocorrect exit=1 250 <==
+000.rb:1:9: C: [Corrected] Style/FormatStringToken: Prefer template tokens (like `%{foo}`) over annotated tokens (like `%<foo>s`).
+002.rb:1:2: C: Style/FormatStringToken: Prefer template tokens (like `%{foo}`) over annotated tokens (like `%<foo>s`).
+
+==> corrected/000.rb 23 <==
+format("%{a}", a: foo)
 

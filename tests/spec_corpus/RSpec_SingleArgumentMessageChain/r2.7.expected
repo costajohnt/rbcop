@@ -1,22 +1,26 @@
-==> offenses exit=1 1202 <==
+==> offenses exit=1 1530 <==
 000/000_spec.rb:2:17: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 002/002_spec.rb:2:17: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
-006/006_spec.rb:2:17: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+006/006_spec.rb:2:17: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
+007/007_spec.rb:2:17: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
 008/008_spec.rb:2:17: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 008/008_spec.rb:3:17: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 008/008_spec.rb:4:17: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
-010/010_spec.rb:2:7: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
+009/009_spec.rb:2:17: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 012/012_spec.rb:2:7: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
+014/014_spec.rb:2:7: C: [Correctable] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
 
-==> autocorrect exit=0 1186 <==
+==> autocorrect exit=1 1514 <==
 000/000_spec.rb:2:17: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 002/002_spec.rb:2:17: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
-006/006_spec.rb:2:17: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
+006/006_spec.rb:2:17: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
+007/007_spec.rb:2:17: C: RSpec/SingleArgumentMessageChain: Pass the messages as separate arguments to `receive_message_chain` instead of wrapping them in an array.
 008/008_spec.rb:2:17: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 008/008_spec.rb:3:17: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 008/008_spec.rb:4:17: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
-010/010_spec.rb:2:7: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
+009/009_spec.rb:2:17: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `receive` instead of calling `receive_message_chain` with a single argument.
 012/012_spec.rb:2:7: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
+014/014_spec.rb:2:7: C: [Corrected] RSpec/SingleArgumentMessageChain: Use `stub` instead of calling `stub_chain` with a single argument.
 
 ==> corrected/000/000_spec.rb 53 <==
 before do
@@ -28,24 +32,24 @@ before do
   allow(foo).to receive("one") { :two }
 end
 
-==> corrected/006/006_spec.rb 53 <==
-before do
-  allow(foo).to receive(:one) { :two }
-end
-
-==> corrected/008/008_spec.rb 155 <==
+==> corrected/008/008_spec.rb 156 <==
 before do
   allow(foo).to receive(:bar).and_return(42)
   allow(foo).to receive("bar").and_return(42)
-  allow(foo).to receive(:"#{foo}").and_return(42)
+  allow(foo).to receive(:"bar-baz").and_return(42)
 end
 
-==> corrected/010/010_spec.rb 40 <==
+==> corrected/009/009_spec.rb 60 <==
+before do
+  allow(foo).to(receive(:bar).and_return(42))
+end
+
+==> corrected/012/012_spec.rb 40 <==
 before do
   foo.stub(:one) { :two }
 end
 
-==> corrected/012/012_spec.rb 41 <==
+==> corrected/014/014_spec.rb 41 <==
 before do
   foo.stub("one") { :two }
 end

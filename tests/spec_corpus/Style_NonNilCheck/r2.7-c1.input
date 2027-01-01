@@ -11,24 +11,52 @@ Style/NonNilCheck:
 ==> 000.rb 8 <==
 !x.nil?
 
-==> 001.rb 21 <==
+==> 001.rb 54 <==
+unless lookup(<<~TEXT)
+  key
+TEXT
+.nil?
+  publish
+end
+
+==> 002.rb 39 <==
+use(<<~TEXT, !lookup
+  key
+TEXT
+.nil?)
+
+==> 003.rb 45 <==
+puts(<<~TEXT) unless lookup
+  key
+TEXT
+.nil?
+
+==> 004.rb 38 <==
+use(<<~TEXT, !lookup.nil?)
+  key
+TEXT
+
+==> 005.rb 21 <==
 puts b unless x.nil?
 
-==> 002.rb 6 <==
-x.nil?
-==> 003.rb 2 <==
-!x
-==> 004.rb 11 <==
-not x.nil?
-
-==> 005.rb 19 <==
-my_var.nil? ? 1 : 0
-==> 006.rb 9 <==
-x != nil
+==> 006.rb 19 <==
+puts b unless nil?
 
 ==> 007.rb 6 <==
+x.nil?
+==> 008.rb 2 <==
+!x
+==> 009.rb 11 <==
+not x.nil?
+
+==> 010.rb 19 <==
+my_var.nil? ? 1 : 0
+==> 011.rb 9 <==
+x != nil
+
+==> 012.rb 6 <==
 !nil?
 
-==> 008.rb 38 <==
+==> 013.rb 38 <==
 return nil unless (line =~ //) != nil
 

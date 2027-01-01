@@ -156,23 +156,27 @@ A = Regexp.union(
 run(:foo, defaults.merge(
                         bar: 3))
 
-==> 025.rb 89 <==
+==> 025.rb 69 <==
+foo&.run(:bar, defaults.merge(
+                             baz: 3))
+
+==> 026.rb 89 <==
 run(:foo, Diagnostic.where(
               'limit >= 10',
             )
             .ids)
 
-==> 026.rb 46 <==
+==> 027.rb 46 <==
 run :foo, defaults.merge(
             bar: 3)
 
-==> 027.rb 88 <==
+==> 028.rb 88 <==
 run :foo, Diagnostic.where(
               'limit >= 10',
             )
             .ids
 
-==> 028.rb 145 <==
+==> 029.rb 145 <==
 sequences = CourseSequence
   .includes(
       course_sequence_memberships: {
@@ -181,14 +185,14 @@ sequences = CourseSequence
     )
   .joins(:courses)
 
-==> 029.rb 37 <==
+==> 030.rb 37 <==
 result = Foo
   .bar(
 x: 1
   )
   .baz
 
-==> 030.rb 137 <==
+==> 031.rb 137 <==
 sequences = CourseSequence
   .includes(
     course_sequence_memberships: {

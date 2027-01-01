@@ -1,24 +1,29 @@
-==> offenses exit=1 1036 <==
+==> offenses exit=1 1353 <==
 000/000_spec.rb:4:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 001/001_spec.rb:7:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 002/002_spec.rb:8:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 003/003_spec.rb:10:5: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 005/005_spec.rb:4:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
-006/006_spec.rb:4:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+006/006_spec.rb:4:3: C: RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+007/007_spec.rb:4:3: C: RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 007/007_spec.rb:5:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
-007/007_spec.rb:6:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
-007/007_spec.rb:8:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+008/008_spec.rb:4:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+009/009_spec.rb:5:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+009/009_spec.rb:6:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+009/009_spec.rb:8:3: C: [Correctable] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 
-==> autocorrect exit=0 1018 <==
+==> autocorrect exit=1 1232 <==
 000/000_spec.rb:4:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 001/001_spec.rb:7:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 002/002_spec.rb:8:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 003/003_spec.rb:10:5: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 005/005_spec.rb:4:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
-006/006_spec.rb:4:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+006/006_spec.rb:4:3: C: RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 007/007_spec.rb:5:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
-007/007_spec.rb:6:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
-007/007_spec.rb:8:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+008/008_spec.rb:4:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+009/009_spec.rb:5:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+009/009_spec.rb:6:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
+009/009_spec.rb:8:3: C: [Corrected] RSpec/ScatteredLet: Group all let/let! blocks in the example group together.
 
 ==> corrected/000/000_spec.rb 97 <==
 RSpec.describe User do
@@ -71,14 +76,22 @@ describe User do
   it { expect(subject.foo).to eq(a) }
 end
 
-==> corrected/006/006_spec.rb 108 <==
+==> corrected/007/007_spec.rb 91 <==
+describe User do
+  let(:a) { a }
+  let(:c) { c }
+  before { prepare }
+  let!(:b) { b }
+end
+
+==> corrected/008/008_spec.rb 108 <==
 describe User do
   let(:a) { a }
   let(:user, &args[:build_user])
   it { expect(subject.foo).to eq(a) }
 end
 
-==> corrected/007/007_spec.rb 177 <==
+==> corrected/009/009_spec.rb 177 <==
 describe User do
   let(:a) { a }
   let(:b) { b }

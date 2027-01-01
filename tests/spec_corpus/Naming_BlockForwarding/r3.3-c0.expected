@@ -1,0 +1,13 @@
+==> offenses exit=1 170 <==
+000.rb:1:9: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
+000.rb:2:7: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
+
+==> autocorrect exit=0 166 <==
+000.rb:1:9: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
+000.rb:2:7: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
+
+==> corrected/000.rb 30 <==
+def foo(&)
+  bar[&] = baz
+end
+

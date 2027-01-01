@@ -1,49 +1,1091 @@
-==> .rubocop.yml 173 <==
+==> .rubocop.yml 147 <==
 ---
 AllCops:
+  ActiveSupportExtensionsEnabled: true
   EnabledByDefault: true
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
-Lint/DuplicateMethods:
-  AllowedCrossFilePaths:
-  - scripts/**/*
 
-==> 000/scripts/import.rb 52 <==
+==> 000/first.rb 52 <==
 class A
   def some_method
     implement 1
   end
 end
 
-==> 001/app/model.rb 52 <==
+==> 001/second.rb 98 <==
 class A
+  silence_redefinition_of_method :some_method
   def some_method
     implement 2
   end
 end
 
-==> 002/app/model.rb 52 <==
+==> 002/second.rb 99 <==
+class A
+  silence_redefinition_of_method 'some_method'
+  def some_method
+    implement 2
+  end
+end
+
+==> 003/second.rb 110 <==
+class A
+  redefine_method(:some_method) do
+    implement 2
+  end
+
+  def some_method
+    implement 3
+  end
+end
+
+==> 004/second.rb 99 <==
+class A
+  silence_redefinition_of_method :other_method
+  def some_method
+    implement 2
+  end
+end
+
+==> 005/test.rb 138 <==
+class A
+  silence_redefinition_of_method :some_method
+  def some_method
+    implement 1
+  end
+  def some_method
+    implement 2
+  end
+end
+
+==> 006/example.rb 86 <==
 class A
   def some_method
     implement 1
   end
+  delegate :some_method, to: :foo
 end
 
-==> 003/app/other.rb 52 <==
-class A
-  def some_method
-    implement 2
-  end
-end
-
-==> 004/scripts/import.rb 92 <==
+==> 007/example.rb 87 <==
 class A
   def some_method
     implement 1
   end
+  delegate 'some_method', to: :foo
+end
+
+==> 008/example.rb 87 <==
+class A
   def some_method
-    implement 2
+    implement 1
   end
+  delegate :some_method, to: 'foo'
+end
+
+==> 009/example.rb 96 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: :some
+end
+
+==> 010/example.rb 97 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: 'some'
+end
+
+==> 011/example.rb 96 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :some, prefix: true
+end
+
+==> 012/example.rb 119 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 013/example.rb 101 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :other_method, :some_method, to: :foo
+end
+
+==> 014/example.rb 97 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :method, prefix: false, to: :some
+end
+
+==> 015/example.rb 139 <==
+class A
+  def some_method
+    implement 1
+  end
+
+  %w[any none some].each do |type|
+    delegate :method, prefix: true, to: type
+  end
+end
+
+==> 016/example.rb 107 <==
+class A
+  def some_method
+    implement 1
+  end
+
+  delegate :method, prefix: some_condition, to: :some
+end
+
+==> 017/example.rb 87 <==
+class A
+  def some_method
+    implement 1
+  end
+  delegate :other_method, to: :foo
+end
+
+==> 018/example.rb 105 <==
+class A
+  def some_method
+    implement 1
+  end
+
+  if cond
+    delegate :some_method, to: :foo
+  end
+end
+
+==> 019/example.rb 88 <==
+class A
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, **options
+end
+
+==> 020/example.rb 77 <==
+class A
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method
+end
+
+==> 021/example.rb 91 <==
+class A
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, prefix: true
+end
+
+==> 022/example.rb 85 <==
+class A
+  def some_method
+    implement 1
+  end
+
+  expose :some_method, to: :foo
+end
+
+==> 023/example.rb 87 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 024/example.rb 88 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate 'some_method', to: :foo
+end
+
+==> 025/example.rb 88 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: 'foo'
+end
+
+==> 026/example.rb 97 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: :some
+end
+
+==> 027/example.rb 98 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: 'some'
+end
+
+==> 028/example.rb 97 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :some, prefix: true
+end
+
+==> 029/example.rb 120 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 030/example.rb 102 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :other_method, :some_method, to: :foo
+end
+
+==> 031/example.rb 98 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :method, prefix: false, to: :some
+end
+
+==> 032/example.rb 140 <==
+module A
+  def some_method
+    implement 1
+  end
+
+  %w[any none some].each do |type|
+    delegate :method, prefix: true, to: type
+  end
+end
+
+==> 033/example.rb 108 <==
+module A
+  def some_method
+    implement 1
+  end
+
+  delegate :method, prefix: some_condition, to: :some
+end
+
+==> 034/example.rb 88 <==
+module A
+  def some_method
+    implement 1
+  end
+  delegate :other_method, to: :foo
+end
+
+==> 035/example.rb 106 <==
+module A
+  def some_method
+    implement 1
+  end
+
+  if cond
+    delegate :some_method, to: :foo
+  end
+end
+
+==> 036/example.rb 89 <==
+module A
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, **options
+end
+
+==> 037/example.rb 78 <==
+module A
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method
+end
+
+==> 038/example.rb 92 <==
+module A
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, prefix: true
+end
+
+==> 039/example.rb 86 <==
+module A
+  def some_method
+    implement 1
+  end
+
+  expose :some_method, to: :foo
+end
+
+==> 040/example.rb 95 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 041/example.rb 96 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate 'some_method', to: :foo
+end
+
+==> 042/example.rb 96 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: 'foo'
+end
+
+==> 043/example.rb 105 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: :some
+end
+
+==> 044/example.rb 106 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: 'some'
+end
+
+==> 045/example.rb 105 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :some, prefix: true
+end
+
+==> 046/example.rb 128 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 047/example.rb 110 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, :some_method, to: :foo
+end
+
+==> 048/example.rb 106 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, prefix: false, to: :some
+end
+
+==> 049/example.rb 148 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+
+  %w[any none some].each do |type|
+    delegate :method, prefix: true, to: type
+  end
+end
+
+==> 050/example.rb 116 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :method, prefix: some_condition, to: :some
+end
+
+==> 051/example.rb 96 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, to: :foo
+end
+
+==> 052/example.rb 114 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+
+  if cond
+    delegate :some_method, to: :foo
+  end
+end
+
+==> 053/example.rb 97 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, **options
+end
+
+==> 054/example.rb 86 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method
+end
+
+==> 055/example.rb 100 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, prefix: true
+end
+
+==> 056/example.rb 94 <==
+A = Class.new do
+  def some_method
+    implement 1
+  end
+
+  expose :some_method, to: :foo
+end
+
+==> 057/example.rb 96 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 058/example.rb 97 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate 'some_method', to: :foo
+end
+
+==> 059/example.rb 97 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: 'foo'
+end
+
+==> 060/example.rb 106 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: :some
+end
+
+==> 061/example.rb 107 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: 'some'
+end
+
+==> 062/example.rb 106 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :some, prefix: true
+end
+
+==> 063/example.rb 129 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 064/example.rb 111 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, :some_method, to: :foo
+end
+
+==> 065/example.rb 107 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, prefix: false, to: :some
+end
+
+==> 066/example.rb 149 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+
+  %w[any none some].each do |type|
+    delegate :method, prefix: true, to: type
+  end
+end
+
+==> 067/example.rb 117 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :method, prefix: some_condition, to: :some
+end
+
+==> 068/example.rb 97 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, to: :foo
+end
+
+==> 069/example.rb 115 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+
+  if cond
+    delegate :some_method, to: :foo
+  end
+end
+
+==> 070/example.rb 98 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, **options
+end
+
+==> 071/example.rb 87 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method
+end
+
+==> 072/example.rb 101 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, prefix: true
+end
+
+==> 073/example.rb 95 <==
+A = Module.new do
+  def some_method
+    implement 1
+  end
+
+  expose :some_method, to: :foo
+end
+
+==> 074/example.rb 94 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 075/example.rb 95 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate 'some_method', to: :foo
+end
+
+==> 076/example.rb 95 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: 'foo'
+end
+
+==> 077/example.rb 104 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: :some
+end
+
+==> 078/example.rb 105 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: 'some'
+end
+
+==> 079/example.rb 104 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :some, prefix: true
+end
+
+==> 080/example.rb 127 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 081/example.rb 109 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, :some_method, to: :foo
+end
+
+==> 082/example.rb 105 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :method, prefix: false, to: :some
+end
+
+==> 083/example.rb 147 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+
+  %w[any none some].each do |type|
+    delegate :method, prefix: true, to: type
+  end
+end
+
+==> 084/example.rb 115 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+
+  delegate :method, prefix: some_condition, to: :some
+end
+
+==> 085/example.rb 95 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, to: :foo
+end
+
+==> 086/example.rb 113 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+
+  if cond
+    delegate :some_method, to: :foo
+  end
+end
+
+==> 087/example.rb 96 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, **options
+end
+
+==> 088/example.rb 85 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method
+end
+
+==> 089/example.rb 99 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, prefix: true
+end
+
+==> 090/example.rb 93 <==
+A.class_eval do
+  def some_method
+    implement 1
+  end
+
+  expose :some_method, to: :foo
+end
+
+==> 091/example.rb 91 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 092/example.rb 92 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate 'some_method', to: :foo
+end
+
+==> 093/example.rb 92 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: 'foo'
+end
+
+==> 094/example.rb 101 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: :some
+end
+
+==> 095/example.rb 102 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: 'some'
+end
+
+==> 096/example.rb 101 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :some, prefix: true
+end
+
+==> 097/example.rb 124 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 098/example.rb 106 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, :some_method, to: :foo
+end
+
+==> 099/example.rb 102 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, prefix: false, to: :some
+end
+
+==> 100/example.rb 144 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+
+  %w[any none some].each do |type|
+    delegate :method, prefix: true, to: type
+  end
+end
+
+==> 101/example.rb 112 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :method, prefix: some_condition, to: :some
+end
+
+==> 102/example.rb 92 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, to: :foo
+end
+
+==> 103/example.rb 110 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+
+  if cond
+    delegate :some_method, to: :foo
+  end
+end
+
+==> 104/example.rb 93 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, **options
+end
+
+==> 105/example.rb 82 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method
+end
+
+==> 106/example.rb 96 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, prefix: true
+end
+
+==> 107/example.rb 90 <==
+Class.new do
+  def some_method
+    implement 1
+  end
+
+  expose :some_method, to: :foo
+end
+
+==> 108/example.rb 92 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: :foo
+end
+
+==> 109/example.rb 93 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate 'some_method', to: :foo
+end
+
+==> 110/example.rb 93 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :some_method, to: 'foo'
+end
+
+==> 111/example.rb 102 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: :some
+end
+
+==> 112/example.rb 103 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :foo, prefix: 'some'
+end
+
+==> 113/example.rb 102 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, to: :some, prefix: true
+end
+
+==> 114/example.rb 125 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, key => 1, "#{key}": 2, to: :some, prefix: true
+end
+
+==> 115/example.rb 107 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, :some_method, to: :foo
+end
+
+==> 116/example.rb 103 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :method, prefix: false, to: :some
+end
+
+==> 117/example.rb 145 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+
+  %w[any none some].each do |type|
+    delegate :method, prefix: true, to: type
+  end
+end
+
+==> 118/example.rb 113 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :method, prefix: some_condition, to: :some
+end
+
+==> 119/example.rb 93 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+  delegate :other_method, to: :foo
+end
+
+==> 120/example.rb 111 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+
+  if cond
+    delegate :some_method, to: :foo
+  end
+end
+
+==> 121/example.rb 94 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, **options
+end
+
+==> 122/example.rb 83 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method
+end
+
+==> 123/example.rb 97 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+
+  delegate :some_method, prefix: true
+end
+
+==> 124/example.rb 91 <==
+Module.new do
+  def some_method
+    implement 1
+  end
+
+  expose :some_method, to: :foo
 end
 

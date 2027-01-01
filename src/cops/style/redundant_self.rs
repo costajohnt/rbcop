@@ -208,6 +208,21 @@ impl Walker {
         self.offenses.push((s, e, dot.start_offset(), dot.end_offset()));
     }
 
+    /// `rescue => self.a` and `for self.a in b`: a `send` of `a=` in parser, which no local variable
+    /// or keyword name matches. (A multiple assignment's targets are allowed.)
+    fn check_target(&mut self, target: Option<Node>) {
+        let Some(t) = target.and_then(|t| t.as_call_target_node()) else { return };
+        let (recv, dot) = (t.receiver(), t.call_operator_loc());
+        if recv.as_self_node().is_none()
+            || dot.as_slice() == b"&."
+            || t.message_loc().as_slice().first().is_some_and(u8::is_ascii_uppercase)
+        {
+            return;
+        }
+        let (s, e) = loc(&recv);
+        self.offenses.push((s, e, dot.start_offset(), dot.end_offset()));
+    }
+
     /// on_if / on_while / on_until: every lvasgn/masgn below goes to the condition.
     fn on_conditional(&mut self, node: &Node, cond: &Node) {
         let mut c = LvasgnNames { names: Vec::new(), pattern_depth: 0 };
@@ -429,6 +444,11 @@ impl<'pr> Visit<'pr> for Walker {
         }
     }
 
+    fn visit_for_node(&mut self, node: &ruby_prism::ForNode<'pr>) {
+        self.check_target(Some(node.index()));
+        ruby_prism::visit_for_node(self, node);
+    }
+
     fn visit_def_node(&mut self, node: &ruby_prism::DefNode<'pr>) {
         self.add_params(node.parameters().map(|p| p.as_node()));
         ruby_prism::visit_def_node(self, node);
@@ -506,6 +526,7 @@ impl<'pr> Visit<'pr> for Walker {
     }
 
     fn visit_rescue_node(&mut self, node: &ruby_prism::RescueNode<'pr>) {
+        self.check_target(node.reference());
         // Parser resbodies are siblings: this clause's frame ends before the next one.
         let (s, e) = loc(&node.as_node());
         self.push((s, e, kind::RESCUE_NODE), Fk::Other);

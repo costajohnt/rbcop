@@ -1,4 +1,4 @@
-==> offenses exit=1 1770 <==
+==> offenses exit=1 1932 <==
 000.rb:2:5: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
 003.rb:1:11: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
 003.rb:1:16: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
@@ -18,11 +18,13 @@
 025.rb:2:8: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
 026.rb:1:8: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
 026.rb:2:8: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
-029.rb:6:12: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
-030.rb:2:6: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
-030.rb:5:6: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+030.rb:2:10: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+030.rb:3:10: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+032.rb:6:12: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+033.rb:2:6: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
+033.rb:5:6: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
 
-==> autocorrect exit=0 1726 <==
+==> autocorrect exit=0 1884 <==
 000.rb:2:5: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
 003.rb:1:11: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
 003.rb:1:16: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
@@ -42,9 +44,11 @@
 025.rb:2:8: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
 026.rb:1:8: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
 026.rb:2:8: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
-029.rb:6:12: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
-030.rb:2:6: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
-030.rb:5:6: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
+030.rb:2:10: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
+030.rb:3:10: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
+032.rb:6:12: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
+033.rb:2:6: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
+033.rb:5:6: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.
 
 ==> corrected/000.rb 37 <==
 website("example.org")
@@ -106,7 +110,13 @@ foo(:b) { bar }
 xy    = 1
 abcde = 2
 
-==> corrected/029.rb 64 <==
+==> corrected/030.rb 142 <==
+result << "class: #{self.class}\n"
+result << "task needed: #{needed?}\n"
+result << "timestamp: #{timestamp}\n"
+result << "pre-requisites: \n"
+
+==> corrected/032.rb 64 <==
 foo do
   bar(:abcd) { it.qux }
 end
@@ -115,7 +125,7 @@ foo do
   bar(:b) { it }
 end
 
-==> corrected/030.rb 42 <==
+==> corrected/033.rb 42 <==
 if foo
   aaa = 1
 end

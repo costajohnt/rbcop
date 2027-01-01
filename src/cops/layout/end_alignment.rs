@@ -144,24 +144,10 @@ fn variable_alignment_column(cx: &Cx, node: &Node) -> usize {
     if case_arg {
         return src.column(anc[0].1);
     }
-    // assignment_or_operator_method (1.92): the innermost ancestor whose leading node is (or, for
-    // an operator method, is not) the node.
+    // assignment_or_method_call: the innermost assignment or call whose value or last argument
+    // leads with the node.
     let is_node = |n: Option<Node>| n.is_some_and(|n| kind::of(&n) == kind::of(node) && span(&n) == span(node));
-    let found = anc.iter().find(|&&(i, _, _)| {
-        let a = &cx.ancestors[i];
-        let send = a.as_call_node().filter(|c| !is_csend(c));
-        if helpers::node_types::is_assignment(a) || send.as_ref().is_some_and(|c| method_name(c) == "<<") {
-            is_node(extract_rhs(a, true).and_then(leading_node))
-        } else if let Some(c) = send {
-            if helpers::node_types::is_operator_method(method_name(&c)) {
-                !is_node(leading_node(c.as_node()))
-            } else {
-                is_node(send_args(&c).pop().and_then(leading_node))
-            }
-        } else {
-            false
-        }
-    });
+    let found = anc.iter().find(|&&(i, _, _)| is_node(extract_rhs(&cx.ancestors[i], true).and_then(leading_node)));
     // line_break_before_keyword?: fall back to the node itself.
     match found {
         Some(&(_, s, _)) if line(start) <= line(s) => src.column(s),
@@ -270,8 +256,8 @@ impl Cop for EndAlignment {
                 check_other(cx, node);
             }
             _ => {
-                // CheckAssignment: on_*asgn / on_send (not csend).
-                let Some(rhs) = extract_rhs(node, false).and_then(leading_node) else { return };
+                // CheckAssignment: on_*asgn / on_send / on_csend.
+                let Some(rhs) = extract_rhs(node, true).and_then(leading_node) else { return };
                 if !is_conditional(&rhs) {
                     return;
                 }

@@ -20,18 +20,19 @@ impl Cop for HeredocDelimiterCase {
         let upper = cx.cfg.str("EnforcedStyle").unwrap_or("uppercase") == "uppercase";
         let fix = |s: &str| if upper { s.to_uppercase() } else { s.to_lowercase() };
         let opening = &cx.src.text[os..oe];
-        let delim = heredoc::delimiter_string(opening);
-        let new_end = fix(delim);
-        if delim == new_end {
+        let terminator = &cx.src.text[es..ee];
+        let delim = strip(terminator);
+        let new_delim = fix(delim);
+        if delim == new_delim {
             return;
         }
         // corrected_delimiter_in_body?: a body line that is the corrected delimiter would end the
         // heredoc early after the fix.
         let (bs, be) = heredoc::body_range(node).unwrap_or((es, es));
-        if cx.src.text[bs..be].split_inclusive('\n').any(|l| strip(l) == new_end) {
+        if cx.src.text[bs..be].split_inclusive('\n').any(|l| strip(l) == new_delim) {
             return;
         }
-        let new_open = fix(opening);
+        let (new_open, new_end) = (fix(opening), fix(terminator));
         let style = if upper { "uppercase" } else { "lowercase" };
         cx.add_fix(es, ee, format!("Use {style} heredoc delimiters."), |c| {
             c.replace(os, oe, &new_open);

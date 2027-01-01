@@ -1,0 +1,14 @@
+Gemfile:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+a.rb:10:1: W: [Correctable] Lint/AmbiguousBlockAssociation: Parenthesize the param `[1, 2].reverse.each { |i| puts i }` to make sure that the block will be associated with the `[1, 2].reverse.each` method call.
+a.rb:11:6: C: [Correctable] Performance/InefficientHashSearch: Use `#key?` instead of `#keys.include?`.
+a.rb:12:6: C: [Correctable] Style/StringConcatenation: Prefer string interpolation to string concatenation.
+a.rb:15:1: C: [Correctable] Style/DirectiveScope: Use `disable-next` instead of a `disable`/`enable` pair around a single statement.
+a.rb:18:12: C: [Correctable] Performance/StringReplacement: Use `tr` instead of `gsub`.
+a.rb:18:27: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of `Performance/Casecmp`.
+a.rb:3:12: C: [Correctable] Style/RedundantSort: Use `min` instead of `sort...first`.
+a.rb:4:11: C: [Correctable] Performance/StringReplacement: Use `tr` instead of `gsub`.
+a.rb:5:12: C: [Correctable] Performance/Detect: Use `find` instead of `select.first`.
+a.rb:7:13: C: [Correctable] Performance/FlatMap: Use `flat_map` instead of `map...flatten`.
+a.rb:8:6: C: [Correctable] Performance/ConcurrentMonotonicTime: Use `Process.clock_gettime(Process::CLOCK_MONOTONIC)` instead of `Concurrent.monotonic_time`.
+a.rb:9:6: C: [Correctable] Performance/RegexpMatch: Use `match?` instead of `=~` when `MatchData` is not used.
+a.rb:9:6: C: [Correctable] Performance/StartWith: Use `String#start_with?` instead of a regex match anchored to the beginning of the string.

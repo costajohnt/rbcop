@@ -1,4 +1,4 @@
-==> offenses exit=1 1198 <==
+==> offenses exit=1 1454 <==
 000.rb:1:9: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
 000.rb:2:7: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
 000.rb:3:12: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
@@ -11,10 +11,13 @@
 005.rb:1:14: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
 005.rb:2:7: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
 005.rb:3:12: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
-006.rb:1:14: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
-006.rb:2:28: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
+006.rb:1:9: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
+006.rb:2:7: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
+006.rb:3:10: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
+007.rb:1:14: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
+007.rb:2:28: C: [Correctable] Naming/BlockForwarding: Use anonymous block forwarding.
 
-==> autocorrect exit=0 1170 <==
+==> autocorrect exit=0 1420 <==
 000.rb:1:9: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
 000.rb:2:7: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
 000.rb:3:12: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
@@ -27,8 +30,11 @@
 005.rb:1:14: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
 005.rb:2:7: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
 005.rb:3:12: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
-006.rb:1:14: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
-006.rb:2:28: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
+006.rb:1:9: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
+006.rb:2:7: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
+006.rb:3:10: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
+007.rb:1:14: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
+007.rb:2:28: C: [Corrected] Naming/BlockForwarding: Use anonymous block forwarding.
 
 ==> corrected/000.rb 38 <==
 def foo(&)
@@ -62,7 +68,13 @@ def foo(arg, &)
   baz(qux, &)
 end
 
-==> corrected/006.rb 50 <==
+==> corrected/006.rb 36 <==
+def foo(&)
+  bar[&]
+  baz.[](&)
+end
+
+==> corrected/007.rb 50 <==
 def foo(bar, &)
   delegator.foo(&bar).each(&)
 end

@@ -5,7 +5,7 @@ pub const NAME: &str = "Style/RedundantSort";
 pub static COP: RedundantSort = RedundantSort;
 pub struct RedundantSort;
 
-static KEPT_APART_OK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A(#|&?\.|[)\]},])").unwrap());
+static KEPT_APART_OK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A(#|&?\.|[)\]}])").unwrap());
 
 fn has_block(call: &CallNode) -> bool {
     call.block().is_some_and(|b| b.as_block_node().is_some())
@@ -62,8 +62,7 @@ impl Cop for RedundantSort {
         let ok = if has_block(&sort) || sorter == "sort" {
             sort_args.is_empty()
         } else {
-            // sort_by with one argument; the [] form only for plain sends.
-            sort_args.len() == 1 && (!index_accessor || (!is_csend(&outer) && !is_csend(&sort)))
+            sort_args.len() == 1
         };
         if !ok {
             return;

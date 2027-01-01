@@ -1,10 +1,14 @@
-==> offenses exit=1 294 <==
+==> offenses exit=1 490 <==
+test/003_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/005_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
 test/007_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
-test/008_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
-test/009_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/010_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/011_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
 
-==> autocorrect exit=1 294 <==
+==> autocorrect exit=1 490 <==
+test/003_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/005_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
 test/007_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
-test/008_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
-test/009_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/010_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
+test/011_test.rb:5:1: W: Minitest/SkipEnsure: `ensure` is called even though the test is skipped.
 

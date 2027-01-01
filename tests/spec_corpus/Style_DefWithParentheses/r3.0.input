@@ -18,3 +18,25 @@ def foo()= do_something
 ==> 003.rb 23 <==
 def foo()=do_something
 
+==> 004.rb 93 <==
+def foo()
+  = do_something
+
+def self.bar()
+  = do_something
+
+baz(def qux()
+  = do_something)
+
+==> 005.rb 37 <==
+def foo() # comment
+  = do_something
+
+==> 006.rb 29 <==
+def foo() \
+  = do_something
+
+==> 007.rb 26 <==
+def foo(
+) = do_something
+

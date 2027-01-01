@@ -1,0 +1,6 @@
+==> offenses exit=1 111 <==
+000/000.rb:1:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+
+==> autocorrect exit=1 111 <==
+000/000.rb:1:1: C: Discourse/Plugins/NamespaceConstants: Don’t define constants outside a class or a module.
+

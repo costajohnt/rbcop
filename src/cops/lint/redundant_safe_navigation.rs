@@ -16,13 +16,23 @@ impl Cop for RedundantSafeNavigation {
     }
 
     fn kinds(&self) -> &'static [usize] {
-        &[kind::CALL_NODE, kind::OR_NODE]
+        &[
+            kind::CALL_NODE,
+            kind::OR_NODE,
+            kind::CALL_OPERATOR_WRITE_NODE,
+            kind::CALL_OR_WRITE_NODE,
+            kind::CALL_AND_WRITE_NODE,
+            kind::CALL_TARGET_NODE,
+        ]
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        match node.as_call_node() {
-            Some(call) => on_csend(cx, &call),
-            None => on_or(cx, node),
+        if let Some(call) = node.as_call_node() {
+            on_csend(cx, &call);
+        } else if let Some(call) = crate::ast::written_call(node) {
+            on_written_csend(cx, &call);
+        } else {
+            on_or(cx, node);
         }
     }
 }
@@ -32,21 +42,36 @@ fn on_csend(cx: &mut Cx, call: &ruby_prism::CallNode) {
         return;
     }
     let dot = call.call_operator_loc().unwrap();
-    let (s, e) = (dot.start_offset(), dot.end_offset());
     let Some(receiver) = call.receiver() else { return };
+    let guarded = guarded_by_nil_receiver(cx, call, &receiver);
+    report(cx, &dot, send_range(call), guarded);
+}
+
+/// The csend in `a&.b ||= 1` or `rescue => a&.b`. Its parent is never a condition or an `and`/`or`,
+/// so `check?` is false.
+fn on_written_csend(cx: &mut Cx, call: &crate::ast::WrittenCall) {
+    let (true, Some(receiver), Some(dot), Some(selector)) = (call.csend, &call.receiver, &call.dot, &call.selector) else {
+        return;
+    };
+    let guarded = !assume_receiver_instance_exists(receiver) && !guaranteed_instance(receiver);
+    report(cx, dot, (receiver.location().start_offset(), selector.end_offset()), guarded);
+}
+
+/// The offense on the `&.` of the csend spanning `range`.
+fn report(cx: &mut Cx, dot: &ruby_prism::Location, range: (usize, usize), guarded: bool) {
+    let (s, e) = (dot.start_offset(), dot.end_offset());
     if cx.cfg.bool("InferNonNilReceiver").unwrap_or(false) {
         // `Array(cop_config.fetch('AdditionalNilMethods', []).map(&:to_sym))`: `map` on a String
         // raises (a cop error).
         let additional = cx.cfg.array("AdditionalNilMethods");
-        if helpers::nil_receiver_checker::cant_be_nil(cx.src, cx.ancestors, call, &additional) {
+        if helpers::nil_receiver_checker::cant_be_nil(cx.src, cx.ancestors, range, &additional) {
             cx.add_fix(s, e, MSG_NON_NIL, |c| c.replace(s, e, "."));
             return;
         }
     }
-    if guarded_by_nil_receiver(cx, call, &receiver) {
-        return;
+    if !guarded {
+        cx.add_fix(s, e, MSG, |c| c.replace(s, e, "."));
     }
-    cx.add_fix(s, e, MSG, |c| c.replace(s, e, "."));
 }
 
 fn guarded_by_nil_receiver(cx: &Cx, call: &ruby_prism::CallNode, receiver: &Node) -> bool {

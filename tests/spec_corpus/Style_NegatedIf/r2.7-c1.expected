@@ -1,0 +1,10 @@
+==> offenses exit=1 96 <==
+000.rb:1:1: C: [Correctable] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+
+==> autocorrect exit=0 94 <==
+000.rb:1:1: C: [Corrected] Style/NegatedIf: Favor `unless` over `if` for negative conditions.
+
+==> corrected/000.rb 15 <==
+unless foo
+end
+

@@ -1,0 +1,299 @@
+s00.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s02.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s03.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s04.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s05.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s06.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s07.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s08.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s09.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s11.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s12.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s13.rb:5:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s14.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s15.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s16.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s17.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s18.rb:5:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s19.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s20.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s21.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s22.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s23.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s24.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s25.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s26.rb:5:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s27.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s28.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s29.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s30.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s31.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s32.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s33.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s34.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s35.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s36.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s37.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s38.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s39.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s40.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s41.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s42.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s44.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s46.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s47.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s48.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s49.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s50.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s51.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s53.rb:7:27: F: Lint/Syntax: unexpected **nil; no keywords marker disallowed after keywords (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s54.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s55.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s56.rb:2:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s57.rb:3:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s58.rb:5:3: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+s59.rb:4:1: C: [Corrected] Sorbet/EnforceSignatures: Use sig block signatures rather than RBS signature comments.
+
+--- a/s03.rb
++++ b/s03.rb
+@@ -1,3 +1,3 @@
+ # typed: true
+-#: ([], untyped a, *singleton(::Array)) -> void
++sig { params(a: [], a: ::T.untyped, blk: ::T.class_of(::Array)).void }
+ def foo(a, b, &blk); end
+--- a/s04.rb
++++ b/s04.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ # @override(allow_incompatible: :visibility)
+ # @param x
+-#: (?T, *NilClass e, my_alias b) -> { e: return? }
++sig { override(allow_incompatible: :visibility).params(a: T, e: NilClass, b: MyAlias).returns({ e: ::T.nilable(Return) }) }
+ def foo(a, b, *r); end
+--- a/s05.rb
++++ b/s05.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ # @final
+ # @abstract
+-#: :a?
++sig(:final) { abstract.params(x: Symbol).returns(Symbol) }
+ attr_writer :x
+--- a/s06.rb
++++ b/s06.rb
+@@ -1,6 +1,6 @@
+ # typed: true
+ # @overridable
+ # @override(allow_incompatible: :visibility)
+-#: boolish
++sig { override(allow_incompatible: :visibility).overridable.returns(Boolish) }
+ # @final
+ attr_reader :x
+--- a/s07.rb
++++ b/s07.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ class A
+-  #: -> void
++  sig { void }
+   private def initialize; end
+ end
+--- a/s11.rb
++++ b/s11.rb
+@@ -1,6 +1,6 @@
+ # typed: true
+ class A
+   # @without_runtime
+-  #: (^(Ea[my_alias?, Enumerator::Lazy?], ?Foo["#", my_alias, Integer]?, ?in: Foo::my_alias, type: return) -> void, *Foo::_Each) -> void
++  ::T::Sig::WithoutRuntime.sig { params(a: ::T.proc.params(arg0: Ea[::T.nilable(MyAlias), ::T.nilable(Enumerator::Lazy)], arg1: ::T.nilable(Foo[String, MyAlias, Integer]), type: Return, in: Foo::MyAlias).void, b: ::T.untyped).void }
+   def foo=(a, b); end
+ end
+--- a/s12.rb
++++ b/s12.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ class A
+-  #: ((:"a ?b"), Array, b: String a, **top) -> void
++  ::T::Sig::WithoutRuntime.sig { params(a: Symbol, b: Array, b: String, blk: ::T.anything).void }
+   def method_added(a, b, k:, &blk); end
+ end
+--- a/s15.rb
++++ b/s15.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ # @private
+ # @override
+-#: [foo_bar__baz]
++sig { override.params(x: [FooBarBaz]).returns([FooBarBaz]) }
+ attr_writer :x
+--- a/s16.rb
++++ b/s16.rb
+@@ -1,6 +1,6 @@
+ # typed: true
+ class A
+   # @private
+-  #: { "\n\x41\101\u00e9\q" => NilClass[Integer] }??
++  sig { returns(::T.nilable({ "\nAAé\u0000q" => NilClass[Integer] })) }
+   attr_reader :x
+ end
+--- a/s18.rb
++++ b/s18.rb
+@@ -2,6 +2,6 @@
+ class A
+   # @override(allow_incompatible: true)
+   # @override
+-  #: (((Foo::my_alias & Integer & NilClass))? if, ?void: U?) -> Integer[::Foo[Integer | Array], Foo::my_alias[["a", bool, NilClass], void],]
++  sig { override(allow_incompatible: true).params(if: ::T.nilable(::T.all(Foo::MyAlias, Integer, NilClass)), void: ::T.nilable(U)).returns(Integer[::Foo[::T.any(Integer, Array)], Foo::MyAlias]) }
+   def self.foo(a, b, o = 1, l: 1); end
+ end
+--- a/s20.rb
++++ b/s20.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ # @override(allow_incompatible: true)
+ # @param x
+-#: (Array & Integer)
++sig { override(allow_incompatible: true).returns(::T.all(Array, Integer)) }
+ attr_reader :x
+--- a/s24.rb
++++ b/s24.rb
+@@ -1,4 +1,4 @@
+ # typed: true
+-#: []
+-#: Ea
++sig { returns([]) }
++sig { returns(Ea) }
+ attr_accessor :x
+--- a/s26.rb
++++ b/s26.rb
+@@ -1,9 +1,6 @@
+ # typed: true
+ class A
+-  # @without_runtime
+-  # @private
+-  #: [U < { "\n\x41\101\u00e9\q" => Integer, foo?: Foo::Bar }] (String, ?e: ^({ Foo: T::Array[true, _Each, ::Foo], 1 => untyped?, nil => Array[Integer, Integer, untyped] }, T::Array Foo) -> untyped?, **{  }) -> my_alias[(::Foo & Set & U)]?
+   # @final
+-  #: -> {  }
++  ::T::Sig::WithoutRuntime.sig(:final) { returns({}) }
+   def method_added(a, k:, &blk); end
+ end
+--- a/s28.rb
++++ b/s28.rb
+@@ -1,4 +1,4 @@
+ # typed: true
+-#: [bot]
+-#: my_alias?
++sig { params(x: [::T.noreturn]).returns([::T.noreturn]) }
++sig { params(x: ::T.nilable(MyAlias)).returns(::T.nilable(MyAlias)) }
+ attr_writer :x
+--- a/s29.rb
++++ b/s29.rb
+@@ -1,6 +1,3 @@
+ # typed: true
+-# @final
+-# @private
+-#: [U = ^(T::Array, class: _Each, a: skip) -> void, U > Integer] (untyped a, (T & Array & bot) | untyped? | ^(?return, ?Foo: "#{x}", type: Integer `q`) -> void? Foo) -> void
+-#: (skip, **Ea c) -> void
++sig(:final) { params("&": Skip, c: Ea).void }
+ def foo=(&); end
+--- a/s32.rb
++++ b/s32.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ # @param x
+ # @override(allow_incompatible: true)
+-#: ({  }?, ?{ 'b c' => (T & untyped) }? `q`, **{ ?'\'\\ \n' => T } `q`) -> :a?
++sig { override(allow_incompatible: true).params(a: ::T.nilable({}), q: ::T.nilable({ "b c" => ::T.all(T, ::T.untyped) }), q: { "'\\ \\n" => ::T.nilable(T) }).returns(Symbol) }
+ def foo(a, b, o = 1, l: 1); end
+--- a/s36.rb
++++ b/s36.rb
+@@ -1,7 +1,6 @@
+ # typed: true
+ # @final
+-#: (^(boolish, # note
+-#| *singleton(::Array),
+-#| (my_alias? & 'b' & Integer)) -> void, # e
+-#| String) -> void
++# note
++# e
++sig(:final) { params(a: ::T.proc.params(arg0: Boolish, arg1: ::T.class_of(::Array), arg2: ::T.all(::T.nilable(MyAlias), String, Integer)).void, l: String).void }
+ def foo=(a, l: 1, **); end
+--- a/s42.rb
++++ b/s42.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ # @final
+ # @overridable
+-#: ({  } | untyped? | nil)
++sig(:final) { overridable.returns(::T.untyped) }
+ attr_accessor :x
+--- a/s44.rb
++++ b/s44.rb
+@@ -1,6 +1,6 @@
+ # typed: true
+ class A
+   # @final
+-  #: [T] (skip, Ea, void: Integer?, ?type: ^(Integer e,) -> { ?void: untyped }, **nil) -> skip?
++  ::T::Sig::WithoutRuntime.sig(:final) { type_parameters(:T).params(a: Skip, b: Ea, void: ::T.nilable(Integer), type: ::T.proc.params(e: Integer).returns({ void: ::T.untyped })).returns(::T.nilable(Skip)) }
+   private def method_added(a, b, *r); end
+ end
+--- a/s46.rb
++++ b/s46.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ # @without_runtime
+-#: type foo_bar = T
+-#: -> Foo::_Each
++FooBar = ::T.type_alias { T }
++::T::Sig::WithoutRuntime.sig { returns(::T.untyped) }
+ def self.foo(a, &); end
+--- a/s49.rb
++++ b/s49.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ class A
+-  #: (U | Integer)
++  sig { returns(::T.any(U, Integer)) }
+   attr_reader :x, :y
+ end
+--- a/s50.rb
++++ b/s50.rb
+@@ -1,4 +1,4 @@
+ # typed: true
+-#: untyped
+-#: []
++sig { returns(::T.untyped) }
++sig { returns([]) }
+ attr_accessor :x, :y
+--- a/s51.rb
++++ b/s51.rb
+@@ -1,4 +1,4 @@
+ # typed: true
+ # @overridable
+-#: (void: NilClass if) -> void
++sig { overridable.params(void: NilClass).void }
+ def foo(a, *r, &blk); end
+--- a/s55.rb
++++ b/s55.rb
+@@ -1,4 +1,3 @@
+ # typed: true
+-#: (?(Ea), untyped, **nil) -> bool
+-#| x
++sig { params(a: Ea, b: ::T.untyped).returns(::T::Boolean) }
+ def foo=(a, b); end
+--- a/s56.rb
++++ b/s56.rb
+@@ -1,3 +1,3 @@
+ # typed: true
+-#: () -> void
++sig { void }
+ def initialize(a, b, k:, &); end
+--- a/s57.rb
++++ b/s57.rb
+@@ -1,5 +1,5 @@
+ # typed: true
+ class A
+-  #: -> Integer
++  sig { returns(Integer) }
+   def foo=(a, k:); end
+ end

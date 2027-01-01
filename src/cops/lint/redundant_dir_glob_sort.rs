@@ -58,7 +58,13 @@ impl Cop for RedundantDirGlobSort {
         let (first, last) = (cx.src.line_of(ds), cx.src.line_of(e));
         let commented = helpers::comments_help::contains_comments(cx, first, last + 1);
         let opts = helpers::range_help::Surrounding { side: helpers::range_help::Side::Left, ..Default::default() };
-        let (rs, _) = helpers::range_help::range_with_surrounding_space(cx.src.text, ds, e, opts);
+        let (mut rs, _) = helpers::range_help::range_with_surrounding_space(cx.src.text, ds, e, opts);
+        // comment_line_joined_with_code?: code after `.sort` would end up in the comment above it.
+        if cx.src.comment_on_line(cx.src.line_of(rs)).is_some_and(|c| c.end == rs)
+            && !helpers::ruby_string::blank(cx.src.text[e..].split('\n').next().unwrap_or(""))
+        {
+            rs = ds;
+        }
         cx.add_fix(s, e, "Remove redundant `sort`.", |c| {
             if commented {
                 c.remove(ds, de);

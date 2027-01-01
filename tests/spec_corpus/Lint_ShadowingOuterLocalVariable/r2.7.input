@@ -306,3 +306,9 @@ def foo(*args)
   end
 end
 
+==> 032.rb 58 <==
+def foo(*args)
+  ::Ractor.new(*args) do |*args|
+  end
+end
+

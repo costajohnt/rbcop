@@ -28,7 +28,7 @@ impl Cop for DuplicatedMetadata {
                 if !dup {
                     continue;
                 }
-                let (s, e) = helpers::rails::left_space_and_comma(cx.src.text, me.0, me.1);
+                let (s, e) = helpers::rspec::with_preceding_comma(cx.src.text, me.0, me.1);
                 cx.add_fix(me.0, me.1, "Avoid duplicated metadata.", |c| c.remove(s, e));
             }
         }

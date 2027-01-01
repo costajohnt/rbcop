@@ -137,19 +137,50 @@ foo.bar(:baz,
   }
 )
 
-==> 018.rb 42 <==
+==> 018.rb 53 <==
+foo.bar(<<~SQL)
+  #{baz(<<~TEXT)}
+    qux
+  TEXT
+SQL
+
+==> 019.rb 35 <==
+foo.bar(<<~SQL
+  baz
+SQL
+) if cond
+
+==> 020.rb 33 <==
+foo.bar(<<~SQL
+  baz
+SQL
+) + qux
+
+==> 021.rb 32 <==
+foo.bar(<<~SQL
+  baz
+SQL
+)..qux
+
+==> 022.rb 35 <==
+foo.bar(<<~SQL
+  baz
+SQL
+) { qux }
+
+==> 023.rb 42 <==
 foo.bar(
   <<-SQL.tr("z", "t"))
   baz
 SQL
 
-==> 019.rb 41 <==
+==> 024.rb 41 <==
 foo.bar(
   <<-TEXT.foo)
   foobarbaz
 TEXT
 
-==> 020.rb 43 <==
+==> 025.rb 43 <==
 foo.bar(
   <<-TEXT
   foobarbaz
@@ -157,19 +188,34 @@ TEXT
 .foo
 )
 
-==> 021.rb 27 <==
+==> 026.rb 40 <==
+foo(bar(<<~SQL)
+  baz
+SQL
+  .qux, quux)
+
+==> 027.rb 56 <==
+foo(
+  bar(<<~SQL).each { |x|
+    baz
+  SQL
+    x
+  }
+)
+
+==> 028.rb 27 <==
 foo&.bar(<<-SQL)
   foo
 SQL
 
-==> 022.rb 49 <==
+==> 029.rb 49 <==
 foo&.bar(<<-SQL, <<-NOSQL)
   foo
 SQL
   bar
 NOSQL
 
-==> 023.rb 104 <==
+==> 030.rb 104 <==
 do_something(
   Model
     .foo&.bar(<<~CODE)
@@ -179,7 +225,7 @@ do_something(
       code
     CODE
 
-==> 024.rb 105 <==
+==> 031.rb 105 <==
 do_something(
   Model
     .foo&.bar(<<~CODE)
@@ -189,14 +235,14 @@ do_something(
       code
     CODE
 
-==> 025.rb 68 <==
+==> 032.rb 68 <==
 outer_method(-> {
   inner_method&.chain(<<~CODE)
     code
   CODE
 })
 
-==> 026.rb 80 <==
+==> 033.rb 80 <==
 outer_method(
   -> {
     inner_method&.chain(<<~CODE)
@@ -205,21 +251,21 @@ outer_method(
   }
 )
 
-==> 027.rb 72 <==
+==> 034.rb 72 <==
 outer_method( -> {
   inner_method&.chain( <<~CODE )
     code
   CODE
 } )
 
-==> 028.rb 59 <==
+==> 035.rb 59 <==
 baz(bar(foo&.bar(<<-SQL, <<-NOSQL)))
   foo
 SQL
   bar
 NOSQL
 
-==> 029.rb 52 <==
+==> 036.rb 52 <==
 foo&.bar(
   <<-SQL, <<-NOSQL)
   foo
@@ -227,7 +273,7 @@ SQL
   bar
 NOSQL
 
-==> 030.rb 86 <==
+==> 037.rb 86 <==
 foo&.bar(<<~TEXT,
     Lots of
     Lovely
@@ -236,42 +282,42 @@ foo&.bar(<<~TEXT,
   some_arg: { foo: "bar" }
 )
 
-==> 031.rb 41 <==
+==> 038.rb 41 <==
 foo(bar do
   baz&.quux <<~EOS
   EOS
 end)
 
-==> 032.rb 60 <==
+==> 039.rb 60 <==
 foo(unless condition
   bar&.baz(<<~EOS)
     text
   EOS
 end)
 
-==> 033.rb 66 <==
+==> 040.rb 66 <==
 foo(unless condition
   bar(baz&.quux(<<~EOS))
     text
   EOS
 end)
 
-==> 034.rb 32 <==
+==> 041.rb 32 <==
 foo&.bar(<<-SQL, 123)
   foo
 SQL
 
-==> 035.rb 32 <==
+==> 042.rb 32 <==
 foo&.bar(123, <<-SQL)
   foo
 SQL
 
-==> 036.rb 32 <==
+==> 043.rb 32 <==
 foo&.bar(foo: <<-SQL)
   foo
 SQL
 
-==> 037.rb 50 <==
+==> 044.rb 50 <==
 foo&.bar(
   baz: <<-SQL,
     foo
@@ -279,7 +325,7 @@ foo&.bar(
   qux: 1
 )
 
-==> 038.rb 65 <==
+==> 045.rb 65 <==
 foo&.bar(:baz,
   foo: {
     qux: <<-SQL,
@@ -288,19 +334,50 @@ foo&.bar(:baz,
   }
 )
 
-==> 039.rb 43 <==
+==> 046.rb 54 <==
+foo&.bar(<<~SQL)
+  #{baz(<<~TEXT)}
+    qux
+  TEXT
+SQL
+
+==> 047.rb 36 <==
+foo&.bar(<<~SQL
+  baz
+SQL
+) if cond
+
+==> 048.rb 34 <==
+foo&.bar(<<~SQL
+  baz
+SQL
+) + qux
+
+==> 049.rb 33 <==
+foo&.bar(<<~SQL
+  baz
+SQL
+)..qux
+
+==> 050.rb 36 <==
+foo&.bar(<<~SQL
+  baz
+SQL
+) { qux }
+
+==> 051.rb 43 <==
 foo&.bar(
   <<-SQL.tr("z", "t"))
   baz
 SQL
 
-==> 040.rb 42 <==
+==> 052.rb 42 <==
 foo&.bar(
   <<-TEXT.foo)
   foobarbaz
 TEXT
 
-==> 041.rb 44 <==
+==> 053.rb 44 <==
 foo&.bar(
   <<-TEXT
   foobarbaz
@@ -308,67 +385,94 @@ TEXT
 .foo
 )
 
-==> 042.rb 27 <==
+==> 054.rb 41 <==
+foo(bar(<<~SQL)
+  baz
+SQL
+  &.qux, quux)
+
+==> 055.rb 57 <==
+foo(
+  bar(<<~SQL)&.each { |x|
+    baz
+  SQL
+    x
+  }
+)
+
+==> 056.rb 27 <==
 foo.bar(<<-SQL
   foo
 SQL
 )
 
-==> 043.rb 31 <==
+==> 057.rb 31 <==
 foo.bar(<<~SQL
   foo
 SQL
 ).baz
 
-==> 044.rb 32 <==
+==> 058.rb 32 <==
 foo.bar(<<~SQL
   foo
 SQL
 )&.baz
 
-==> 045.rb 32 <==
+==> 059.rb 37 <==
+foo.bar(<<~SQL
+  foo
+SQL
+) # comment
+
+==> 060.rb 32 <==
+foo.bar(<<~SQL
+  foo
+SQL
+); baz
+
+==> 061.rb 32 <==
 foo.bar(<<~SQL,
   foo
 SQL
 ).baz
 
-==> 046.rb 32 <==
+==> 062.rb 32 <==
 foo.bar(foo: <<-SQL
   foo
 SQL
 )
 
-==> 047.rb 32 <==
+==> 063.rb 32 <==
 foo(foo.bar(<<-SQL)
   foo
 SQL
 )
 
-==> 048.rb 27 <==
+==> 064.rb 27 <==
 foo.bar(<<~SQL
   foo
 SQL
 )
 
-==> 049.rb 28 <==
+==> 065.rb 28 <==
 foo.bar(<<-SQL,
   foo
 SQL
 )
 
-==> 050.rb 32 <==
+==> 066.rb 32 <==
 foo.bar(<<-SQL    ,
   foo
 SQL
 )
 
-==> 051.rb 33 <==
+==> 067.rb 33 <==
 foo.bar(<<-SQL    ,
   foo,
 SQL
 )
 
-==> 052.rb 49 <==
+==> 068.rb 49 <==
 foo.bar(<<-SQL, <<-NOSQL
   foo
 SQL
@@ -376,7 +480,7 @@ SQL
 NOSQL
 )
 
-==> 053.rb 68 <==
+==> 069.rb 68 <==
 foo.bar(<<-SQL, <<-NOSQL
   foo
 SQL
@@ -384,31 +488,31 @@ SQL
 NOSQL
 ).baz(123).quux(456)
 
-==> 054.rb 32 <==
+==> 070.rb 32 <==
 foo.bar(<<-SQL, 123
   foo
 SQL
 )
 
-==> 055.rb 32 <==
+==> 071.rb 32 <==
 foo.bar(123, <<-SQL
   foo
 SQL
 )
 
-==> 056.rb 32 <==
+==> 072.rb 32 <==
 Foo.new(123, <<-SQL
   foo
 SQL
 )
 
-==> 057.rb 38 <==
+==> 073.rb 38 <==
 raise Foo.new(123, <<-SQL
   foo
 SQL
 )
 
-==> 058.rb 62 <==
+==> 074.rb 62 <==
 bar(
   foo.bar(123, <<-SQL
     foo
@@ -418,7 +522,7 @@ bar(
   789,
 )
 
-==> 059.rb 65 <==
+==> 075.rb 65 <==
 [
   foo.bar(123, <<-SQL
     foo
@@ -428,7 +532,7 @@ bar(
   789,
 ]
 
-==> 060.rb 102 <==
+==> 076.rb 102 <==
 [
   foo.bar(123, <<-SQL, 456, 789, <<-NOSQL,
     foo
@@ -440,7 +544,7 @@ bar(
   789,
 ]
 
-==> 061.rb 122 <==
+==> 077.rb 122 <==
 [
   foo(foo(foo.bar(123, <<-SQL, 456, 789, <<-NOSQL), 456), 400,
     foo
@@ -452,19 +556,19 @@ bar(
   789,
 ]
 
-==> 062.rb 61 <==
+==> 078.rb 61 <==
 query.order(foo.bar(<<-SQL,
   foo
 SQL
                     ))
 
-==> 063.rb 60 <==
+==> 079.rb 60 <==
 query.order(foo.bar(<<-SQL)
   foo
 SQL
                     )
 
-==> 064.rb 70 <==
+==> 080.rb 70 <==
 query.joins({
   foo: []
 }).order(foo.bar(<<-SQL),
@@ -472,7 +576,7 @@ query.joins({
 SQL
         )
 
-==> 065.rb 52 <==
+==> 081.rb 52 <==
 foo.bar(
   <<-SQL, <<-NOSQL
   foo
@@ -481,67 +585,86 @@ SQL
 NOSQL
 )
 
-==> 066.rb 28 <==
+==> 082.rb 41 <==
+foo(bar.baz(
+  <<-SQL
+  qux
+SQL
+), quux)
+
+==> 083.rb 28 <==
 foo&.bar(<<-SQL
   foo
 SQL
 )
 
-==> 067.rb 32 <==
+==> 084.rb 32 <==
 foo&.bar(<<~SQL
   foo
 SQL
 ).baz
 
-==> 068.rb 33 <==
+==> 085.rb 33 <==
 foo&.bar(<<~SQL
   foo
 SQL
 )&.baz
 
-==> 069.rb 33 <==
+==> 086.rb 38 <==
+foo&.bar(<<~SQL
+  foo
+SQL
+) # comment
+
+==> 087.rb 33 <==
+foo&.bar(<<~SQL
+  foo
+SQL
+); baz
+
+==> 088.rb 33 <==
 foo&.bar(<<~SQL,
   foo
 SQL
 ).baz
 
-==> 070.rb 33 <==
+==> 089.rb 33 <==
 foo&.bar(foo: <<-SQL
   foo
 SQL
 )
 
-==> 071.rb 33 <==
+==> 090.rb 33 <==
 foo(foo&.bar(<<-SQL)
   foo
 SQL
 )
 
-==> 072.rb 28 <==
+==> 091.rb 28 <==
 foo&.bar(<<~SQL
   foo
 SQL
 )
 
-==> 073.rb 29 <==
+==> 092.rb 29 <==
 foo&.bar(<<-SQL,
   foo
 SQL
 )
 
-==> 074.rb 33 <==
+==> 093.rb 33 <==
 foo&.bar(<<-SQL    ,
   foo
 SQL
 )
 
-==> 075.rb 34 <==
+==> 094.rb 34 <==
 foo&.bar(<<-SQL    ,
   foo,
 SQL
 )
 
-==> 076.rb 50 <==
+==> 095.rb 50 <==
 foo&.bar(<<-SQL, <<-NOSQL
   foo
 SQL
@@ -549,7 +672,7 @@ SQL
 NOSQL
 )
 
-==> 077.rb 69 <==
+==> 096.rb 69 <==
 foo&.bar(<<-SQL, <<-NOSQL
   foo
 SQL
@@ -557,19 +680,19 @@ SQL
 NOSQL
 ).baz(123).quux(456)
 
-==> 078.rb 33 <==
+==> 097.rb 33 <==
 foo&.bar(<<-SQL, 123
   foo
 SQL
 )
 
-==> 079.rb 33 <==
+==> 098.rb 33 <==
 foo&.bar(123, <<-SQL
   foo
 SQL
 )
 
-==> 080.rb 63 <==
+==> 099.rb 63 <==
 bar(
   foo&.bar(123, <<-SQL
     foo
@@ -579,7 +702,7 @@ bar(
   789,
 )
 
-==> 081.rb 66 <==
+==> 100.rb 66 <==
 [
   foo&.bar(123, <<-SQL
     foo
@@ -589,7 +712,7 @@ bar(
   789,
 ]
 
-==> 082.rb 103 <==
+==> 101.rb 103 <==
 [
   foo&.bar(123, <<-SQL, 456, 789, <<-NOSQL,
     foo
@@ -601,7 +724,7 @@ bar(
   789,
 ]
 
-==> 083.rb 123 <==
+==> 102.rb 123 <==
 [
   foo(foo(foo&.bar(123, <<-SQL, 456, 789, <<-NOSQL), 456), 400,
     foo
@@ -613,19 +736,19 @@ bar(
   789,
 ]
 
-==> 084.rb 62 <==
+==> 103.rb 62 <==
 query.order(foo&.bar(<<-SQL,
   foo
 SQL
                     ))
 
-==> 085.rb 61 <==
+==> 104.rb 61 <==
 query.order(foo&.bar(<<-SQL)
   foo
 SQL
                     )
 
-==> 086.rb 71 <==
+==> 105.rb 71 <==
 query.joins({
   foo: []
 }).order(foo&.bar(<<-SQL),
@@ -633,7 +756,7 @@ query.joins({
 SQL
         )
 
-==> 087.rb 53 <==
+==> 106.rb 53 <==
 foo&.bar(
   <<-SQL, <<-NOSQL
   foo
@@ -641,4 +764,11 @@ SQL
   bar
 NOSQL
 )
+
+==> 107.rb 42 <==
+foo(bar&.baz(
+  <<-SQL
+  qux
+SQL
+), quux)
 

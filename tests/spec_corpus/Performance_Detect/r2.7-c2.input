@@ -1,0 +1,67 @@
+==> .rubocop.yml 201 <==
+---
+plugins:
+- rubocop-performance
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/CollectionMethods:
+  PreferredMethods:
+    detect: find
+
+==> 000/000.rb 47 <==
+[1, 2, 3].select do |i|
+  i % 2 == 0
+end.first
+
+==> 001/001.rb 46 <==
+[1, 2, 3].select do |i|
+  i % 2 == 0
+end.last
+
+==> 002/002.rb 38 <==
+[1, 2, 3].select { true }
+.first['x']
+
+==> 003/003.rb 39 <==
+[1, 2, 3].select(&:blank?)
+.first['x']
+
+==> 004/004.rb 49 <==
+[1, 2, 3].find_all do |i|
+  i % 2 == 0
+end.first
+
+==> 005/005.rb 48 <==
+[1, 2, 3].find_all do |i|
+  i % 2 == 0
+end.last
+
+==> 006/006.rb 40 <==
+[1, 2, 3].find_all { true }
+.first['x']
+
+==> 007/007.rb 41 <==
+[1, 2, 3].find_all(&:blank?)
+.first['x']
+
+==> 008/008.rb 47 <==
+[1, 2, 3].filter do |i|
+  i % 2 == 0
+end.first
+
+==> 009/009.rb 46 <==
+[1, 2, 3].filter do |i|
+  i % 2 == 0
+end.last
+
+==> 010/010.rb 38 <==
+[1, 2, 3].filter { true }
+.first['x']
+
+==> 011/011.rb 39 <==
+[1, 2, 3].filter(&:blank?)
+.first['x']
+

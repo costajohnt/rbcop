@@ -302,6 +302,3 @@ elsif b.present?
   b
 end
 
-==> 064/20190101010101_add_column_to_table.rb 21 <==
-a.present? ? a : nil
-

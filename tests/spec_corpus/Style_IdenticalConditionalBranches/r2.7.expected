@@ -1,4 +1,4 @@
-==> offenses exit=1 6590 <==
+==> offenses exit=1 9436 <==
 000.rb:2:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
 000.rb:4:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
 001.rb:4:5: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
@@ -39,34 +39,64 @@
 035.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
 035.rb:6:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
 035.rb:9:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
-042.rb:1:5: C: Style/IdenticalConditionalBranches: Move `y` out of the conditional.
-042.rb:1:9: C: Style/IdenticalConditionalBranches: Move `y` out of the conditional.
-043.rb:2:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-043.rb:4:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-044.rb:1:11: C: Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-044.rb:1:17: C: Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-045.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-045.rb:5:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-045.rb:7:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-046.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-046.rb:5:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-046.rb:7:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-047.rb:2:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-047.rb:5:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-048.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-048.rb:6:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-048.rb:9:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-049.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-049.rb:6:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-049.rb:9:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-050.rb:2:17: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-050.rb:3:8: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-051.rb:2:17: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-051.rb:4:5: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-052.rb:3:5: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-052.rb:4:8: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+039.rb:3:7: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+039.rb:6:7: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+040.rb:2:4: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+040.rb:5:4: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+041.rb:3:11: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+041.rb:6:11: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+042.rb:3:6: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+042.rb:6:6: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+043.rb:2:15: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+043.rb:5:15: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+044.rb:3:3: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+044.rb:6:3: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+045.rb:6:5: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+045.rb:9:5: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+046.rb:3:5: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+046.rb:6:5: C: [Correctable] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+050.rb:1:5: C: Style/IdenticalConditionalBranches: Move `y` out of the conditional.
+050.rb:1:9: C: Style/IdenticalConditionalBranches: Move `y` out of the conditional.
+051.rb:2:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+051.rb:4:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+052.rb:1:11: C: Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+052.rb:1:17: C: Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+053.rb:4:7: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+053.rb:7:7: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+054.rb:4:9: C: Style/IdenticalConditionalBranches: Move `next` out of the conditional.
+054.rb:7:9: C: Style/IdenticalConditionalBranches: Move `next` out of the conditional.
+055.rb:3:7: C: Style/IdenticalConditionalBranches: Move `return if qux` out of the conditional.
+055.rb:6:7: C: Style/IdenticalConditionalBranches: Move `return if qux` out of the conditional.
+056.rb:3:3: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+056.rb:5:3: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+057.rb:4:5: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+057.rb:6:5: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+058.rb:4:5: C: [Correctable] Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+058.rb:6:5: C: [Correctable] Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+059.rb:3:7: C: [Correctable] Style/IdenticalConditionalBranches: Move `items.each { next }` out of the conditional.
+059.rb:5:7: C: [Correctable] Style/IdenticalConditionalBranches: Move `items.each { next }` out of the conditional.
+060.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+060.rb:5:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+060.rb:7:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+061.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+061.rb:5:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+061.rb:7:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+062.rb:2:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+062.rb:5:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+063.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+063.rb:6:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+063.rb:9:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+064.rb:3:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+064.rb:6:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+064.rb:9:3: C: [Correctable] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+065.rb:2:17: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+065.rb:3:8: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+066.rb:2:17: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+066.rb:4:5: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+067.rb:3:5: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+067.rb:4:8: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
 
-==> autocorrect exit=1 6478 <==
+==> autocorrect exit=1 9300 <==
 000.rb:2:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
 000.rb:4:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
 001.rb:4:5: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
@@ -107,32 +137,62 @@
 035.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
 035.rb:6:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
 035.rb:9:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_x` out of the conditional.
-042.rb:1:5: C: Style/IdenticalConditionalBranches: Move `y` out of the conditional.
-042.rb:1:9: C: Style/IdenticalConditionalBranches: Move `y` out of the conditional.
-043.rb:2:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-043.rb:4:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-044.rb:1:11: C: Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-044.rb:1:17: C: Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-045.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-045.rb:5:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-045.rb:7:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-046.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-046.rb:5:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-046.rb:7:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-047.rb:2:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-047.rb:5:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-048.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-048.rb:6:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-048.rb:9:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-049.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-049.rb:6:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-049.rb:9:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
-050.rb:2:17: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-050.rb:3:8: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-051.rb:2:17: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-051.rb:4:5: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-052.rb:3:5: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
-052.rb:4:8: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+039.rb:3:7: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+039.rb:6:7: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+040.rb:2:4: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+040.rb:5:4: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+041.rb:3:11: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+041.rb:6:11: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+042.rb:3:6: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+042.rb:6:6: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+043.rb:2:15: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+043.rb:5:15: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+044.rb:3:3: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+044.rb:6:3: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+045.rb:6:5: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+045.rb:9:5: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+046.rb:3:5: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+046.rb:6:5: C: [Corrected] Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+050.rb:1:5: C: Style/IdenticalConditionalBranches: Move `y` out of the conditional.
+050.rb:1:9: C: Style/IdenticalConditionalBranches: Move `y` out of the conditional.
+051.rb:2:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+051.rb:4:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+052.rb:1:11: C: Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+052.rb:1:17: C: Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+053.rb:4:7: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+053.rb:7:7: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+054.rb:4:9: C: Style/IdenticalConditionalBranches: Move `next` out of the conditional.
+054.rb:7:9: C: Style/IdenticalConditionalBranches: Move `next` out of the conditional.
+055.rb:3:7: C: Style/IdenticalConditionalBranches: Move `return if qux` out of the conditional.
+055.rb:6:7: C: Style/IdenticalConditionalBranches: Move `return if qux` out of the conditional.
+056.rb:3:3: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+056.rb:5:3: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+057.rb:4:5: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+057.rb:6:5: C: Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+058.rb:4:5: C: [Corrected] Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+058.rb:6:5: C: [Corrected] Style/IdenticalConditionalBranches: Move `return` out of the conditional.
+059.rb:3:7: C: [Corrected] Style/IdenticalConditionalBranches: Move `items.each { next }` out of the conditional.
+059.rb:5:7: C: [Corrected] Style/IdenticalConditionalBranches: Move `items.each { next }` out of the conditional.
+060.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+060.rb:5:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+060.rb:7:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+061.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+061.rb:5:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+061.rb:7:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+062.rb:2:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+062.rb:5:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+063.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+063.rb:6:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+063.rb:9:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+064.rb:3:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+064.rb:6:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+064.rb:9:3: C: [Corrected] Style/IdenticalConditionalBranches: Move `bar` out of the conditional.
+065.rb:2:17: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+065.rb:3:8: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+066.rb:2:17: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+066.rb:4:5: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+067.rb:3:5: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
+067.rb:4:8: C: Style/IdenticalConditionalBranches: Move `value` out of the conditional.
 
 ==> corrected/000.rb 27 <==
 if something
@@ -281,13 +341,68 @@ else
   x3
 end
 
-==> corrected/043.rb 24 <==
+==> corrected/042.rb 61 <==
+"#{if condition
+     do_x
+   else
+     do_y
+   end
+   do_z}"
+
+==> corrected/043.rb 114 <==
+foo = 1 if (do_z
+            if condition
+              do_x
+            else
+              do_y
+            end)
+
+==> corrected/045.rb 76 <==
+begin
+  foo
+rescue
+  if condition
+    do_x
+  else
+    do_y
+  end
+  do_z
+end
+
+==> corrected/046.rb 64 <==
+foo do
+  do_z
+  if condition
+    do_x
+  else
+    do_y
+  end
+end
+
+==> corrected/051.rb 24 <==
 if foo
 else
 end
 x = bar
 
-==> corrected/045.rb 48 <==
+==> corrected/058.rb 58 <==
+begin
+  case foo
+  when bar
+  else
+  end
+  return
+end
+qux
+
+==> corrected/059.rb 63 <==
+case foo
+    when bar
+    else
+    end
+x = items.each { next }
+
+==> corrected/060.rb 48 <==
 case something
 when :a
 when :b
@@ -295,7 +410,7 @@ else
 end
 x = bar
 
-==> corrected/046.rb 44 <==
+==> corrected/061.rb 44 <==
 case something
 in :a
 in :b
@@ -303,7 +418,7 @@ else
 end
 x = bar
 
-==> corrected/047.rb 44 <==
+==> corrected/062.rb 44 <==
 bar
 x = if foo
   do_x(1)
@@ -311,7 +426,7 @@ else
   do_x(2)
 end
 
-==> corrected/048.rb 78 <==
+==> corrected/063.rb 78 <==
 bar
 x = case something
 when :a
@@ -322,7 +437,7 @@ else
   do_x(3)
 end
 
-==> corrected/049.rb 74 <==
+==> corrected/064.rb 74 <==
 bar
 x = case something
 in :a

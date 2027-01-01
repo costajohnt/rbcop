@@ -1,0 +1,207 @@
+==> .rubocop.yml 147 <==
+---
+AllCops:
+  TargetRubyVersion: 2.5
+  ActiveSupportExtensionsEnabled: true
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+
+==> 000.rb 53 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| k == :bar }
+
+==> 001.rb 53 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| :bar == k }
+
+==> 002.rb 53 <==
+{foo: 1, bar: 2, baz: 3}.reject { |k, v| k != :bar }
+
+==> 003.rb 53 <==
+{foo: 1, bar: 2, baz: 3}.reject { |k, v| :bar != k }
+
+==> 004.rb 34 <==
+hash.select { |k, v| k == 'str' }
+
+==> 005.rb 35 <==
+hash.select { |k, v| k.eql?(0.0) }
+
+==> 006.rb 53 <==
+{foo: 1, bar: 2, baz: 3}.filter { |k, v| k == :bar }
+
+==> 007.rb 68 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !%i[foo bar].include?(k) }
+
+==> 008.rb 68 <==
+{foo: 1, bar: 2, baz: 3}.reject { |k, v| !%i[foo bar].include?(k) }
+
+==> 009.rb 68 <==
+{foo: 1, bar: 2, baz: 3}.filter { |k, v| [:foo, :bar].include?(k) }
+
+==> 010.rb 70 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| %I[#{foo} bar].include?(k) }
+
+==> 011.rb 70 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| %W[#{foo} bar].include?(k) }
+
+==> 012.rb 52 <==
+{'a' => 1}.select { |k, v| %w[a'b cd].include?(k) }
+
+==> 013.rb 82 <==
+array = %i[foo bar]
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.include?(k) }
+
+==> 014.rb 62 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.include?(k) }
+
+==> 015.rb 62 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| [:bar].include?(k) }
+
+==> 016.rb 63 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| ![1, 2].include?(v) }
+
+==> 017.rb 60 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| k.include?('oo') }
+
+==> 018.rb 61 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !k.include?('oo') }
+
+==> 019.rb 69 <==
+{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| (:baa..:bbb).include?(k) }
+
+==> 020.rb 70 <==
+{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| (:baa...:bbb).include?(k) }
+
+==> 021.rb 41 <==
+hash.select { |k, v| k.include?('foo') }
+
+==> 022.rb 37 <==
+hash.select { |k, v| v.include?(k) }
+
+==> 023.rb 62 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(%i[foo bar]) }
+
+==> 024.rb 63 <==
+{foo: 1, bar: 2, baz: 3}&.select { |k, v| k.in?(%i[foo bar]) }
+
+==> 025.rb 63 <==
+{foo: 1, bar: 2, baz: 3}.reject { |k, v| !k.in?(%i[foo bar]) }
+
+==> 026.rb 62 <==
+{foo: 1, bar: 2, baz: 3}.filter { |k, v| k.in?(%i[foo bar]) }
+
+==> 027.rb 65 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(%I[#{foo} bar]) }
+
+==> 028.rb 65 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(%W[#{foo} bar]) }
+
+==> 029.rb 76 <==
+array = %i[foo bar]
+{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(array) }
+
+==> 030.rb 56 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(array) }
+
+==> 031.rb 63 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !k.in?(%i[foo bar]) }
+
+==> 032.rb 62 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| %i[foo bar].in?(k) }
+
+==> 033.rb 57 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| v.in?([1, 2]) }
+
+==> 034.rb 62 <==
+{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| k.in?(:baa..:bbb) }
+
+==> 035.rb 63 <==
+{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| k.in?(:baa...:bbb) }
+
+==> 036.rb 36 <==
+hash.select { |k, v| 'foo'.in?(k) }
+
+==> 037.rb 32 <==
+hash.select { |k, v| k.in?(v) }
+
+==> 038.rb 37 <==
+hash.reject { |k, v| !'foo'.in?(k) }
+
+==> 039.rb 33 <==
+hash.reject { |k, v| !k.in?(v) }
+
+==> 040.rb 68 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !%i[foo bar].exclude?(k) }
+
+==> 041.rb 69 <==
+{foo: 1, bar: 2, baz: 3}&.select { |k, v| !%i[foo bar].exclude?(k) }
+
+==> 042.rb 67 <==
+{foo: 1, bar: 2, baz: 3}.reject { |k, v| %i[foo bar].exclude?(k) }
+
+==> 043.rb 68 <==
+{foo: 1, bar: 2, baz: 3}.reject { |k, v| !%i[foo bar].exclude?(k) }
+
+==> 044.rb 69 <==
+{foo: 1, bar: 2, baz: 3}.filter { |k, v| ![:foo, :bar].exclude?(k) }
+
+==> 045.rb 71 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !%I[#{foo} bar].exclude?(k) }
+
+==> 046.rb 71 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !%W[#{foo} bar].exclude?(k) }
+
+==> 047.rb 82 <==
+array = %i[foo bar]
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.exclude?(k) }
+
+==> 048.rb 62 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.exclude?(k) }
+
+==> 049.rb 63 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| ![1, 2].exclude?(v) }
+
+==> 050.rb 60 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| k.exclude?('oo') }
+
+==> 051.rb 61 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| !k.exclude?('oo') }
+
+==> 052.rb 42 <==
+hash.select { |k, v| !k.exclude?('foo') }
+
+==> 053.rb 38 <==
+hash.select { |k, v| !v.exclude?(k) }
+
+==> 054.rb 41 <==
+hash.reject { |k, v| k.exclude?('foo') }
+
+==> 055.rb 37 <==
+hash.reject { |k, v| v.exclude?(k) }
+
+==> 056.rb 32 <==
+hash.select { |k, v| k == 0.0 }
+
+==> 057.rb 32 <==
+hash.reject { |k, v| k != 0.0 }
+
+==> 058.rb 35 <==
+hash.reject { |k, v| !(k == 0.0) }
+
+==> 059.rb 35 <==
+hash.select { |k, v| !(k != 0.0) }
+
+==> 060.rb 56 <==
+{foo: 1, bar: 2, baz: 3}.delete_if { |k, v| k == :bar }
+
+==> 061.rb 54 <==
+{foo: 1, bar: 2, baz: 3}.keep_if { |k, v| k != :bar }
+
+==> 062.rb 55 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| v.eql? :bar }
+
+==> 063.rb 56 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v, z| k == :bar }
+
+==> 064.rb 64 <==
+{foo: 1, bar: 2, baz: 3}.select { |k, v| %i[foo bar].include? }
+

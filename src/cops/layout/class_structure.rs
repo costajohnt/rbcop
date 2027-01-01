@@ -310,9 +310,9 @@ fn comment_starts_on(src: &Source, line: usize) -> bool {
     src.comments.get(i).is_some_and(|c| src.line_of(c.start) == line)
 }
 
-/// source_range_with_comment with ClassStructure's begin/end positions; None where RuboCop's range
-/// would start before the buffer (an element on line 1), which raises in the corrector.
-fn range_with_comment(src: &Source, node: &Node) -> Option<(usize, usize)> {
+/// The first line of a node with its comment (`begin_pos_with_comment`), and the last line of the
+/// node or its heredocs (`end_position_for`).
+fn lines_with_comment(src: &Source, node: &Node) -> (usize, usize) {
     let loc = node.location();
     let first_line = src.line_of(loc.start_offset());
     let mut start_line = first_line;
@@ -320,18 +320,94 @@ fn range_with_comment(src: &Source, node: &Node) -> Option<(usize, usize)> {
         if !comment_starts_on(src, line) {
             break;
         }
-        if src.lines[line - 1].trim_start_matches([' ', '\t', '\n', '\x0b', '\x0c', '\r']).starts_with('#') {
+        if whole_line_comment(src, line) {
             start_line = line;
         }
     }
-    let begin = src.line_start(start_line).checked_sub(1)?;
-    // end_position_for: the end of the node's last line or of its last heredoc terminator line.
     let mut line = src.line_of(loc.end_offset());
     if let Some((heredoc_end, _)) = helpers::heredoc::last_heredoc_end(node) {
         line = line.max(src.line_of(heredoc_end));
     }
-    let end = if line < src.line_count() { src.line_start(line + 1) - 1 } else { src.text.len() };
-    Some((begin, end))
+    (start_line, line)
+}
+
+/// whole_line_comment_at_line?
+fn whole_line_comment(src: &Source, line: usize) -> bool {
+    line_text(src, line).trim_start_matches(helpers::ruby_string::is_space).starts_with('#')
+}
+
+/// `buffer.source_line(line)` for a line in the buffer.
+fn line_text<'a>(src: &Source<'a>, line: usize) -> &'a str {
+    src.lines.get(line - 1).copied().unwrap_or("")
+}
+
+/// The end of `line`, before its line break.
+fn line_end(src: &Source, line: usize) -> usize {
+    if line < src.line_count() { src.line_start(line + 1) - 1 } else { src.text.len() }
+}
+
+/// source_range_with_comment with ClassStructure's begin/end positions; None where RuboCop's range
+/// would start before the buffer (an element on line 1), which raises.
+fn range_with_comment(src: &Source, node: &Node) -> Option<(usize, usize)> {
+    let (first, last) = lines_with_comment(src, node);
+    Some((src.line_start(first).checked_sub(1)?, line_end(src, last)))
+}
+
+/// An offense's correction: the insertion anchor and moved_group, as indexes into its Body.
+type Move = Option<(usize, Vec<usize>)>;
+
+/// collapsing_nodes: the moved elements whose removal takes the blank lines above them, as
+/// structural keys (a Ruby Set of nodes). `moves` holds each offense's body and correction. None
+/// where RuboCop raises.
+fn collapsing_nodes(cx: &Cx, bodies: &[Body], moves: &[(usize, usize, Move)]) -> Option<HashSet<Vec<String>>> {
+    let src = cx.src;
+    let node = |(b, i): (usize, usize)| &bodies[b].sibs[i];
+    let key = |at: (usize, usize)| {
+        let loc = node(at).location();
+        helpers::node_equality::hash_shape(src, loc.start_offset(), loc.end_offset())
+    };
+    let mut keys = HashSet::new();
+    let mut moved = Vec::new();
+    let mut anchors = Vec::new();
+    for (b, i, mv) in moves {
+        let loc = node((*b, *i)).location();
+        if let Some((anchor, group)) = mv
+            && cx.block_runs(loc.start_offset(), loc.end_offset())
+        {
+            moved.extend(group.iter().map(|&j| (*b, j)).filter(|&at| keys.insert(key(at))));
+            anchors.push((*b, *anchor));
+        }
+    }
+    // moved_runs: siblings with only blank lines between them.
+    moved.sort_by_key(|&at| node(at).location().start_offset());
+    let blank = |line: usize| helpers::ruby_string::blank(line_text(src, line));
+    let runs = moved.chunk_by(|&a, &b| {
+        let between = lines_with_comment(src, node(a)).1 + 1..lines_with_comment(src, node(b)).0;
+        a.0 == b.0 && a.1 + 1 == b.1 && between.into_iter().all(blank)
+    });
+    // separators: the first element with a blank line above it, in each run that a remaining
+    // element or a comment directly follows.
+    for run in runs {
+        let &(b, i) = run.last()?;
+        let next = lines_with_comment(src, node((b, i))).1 + 1;
+        if next > src.line_count() {
+            return None;
+        }
+        if blank(next) || !(i + 1 < bodies[b].sibs.len() || whole_line_comment(src, next)) {
+            continue;
+        }
+        for &at in run {
+            let above = lines_with_comment(src, node(at)).0.checked_sub(1).filter(|&l| l > 0)?;
+            if blank(above) {
+                anchors.push(at);
+                break;
+            }
+        }
+    }
+    for at in anchors {
+        keys.remove(&key(at));
+    }
+    Some(keys)
 }
 
 impl Cop for ClassStructure {
@@ -393,27 +469,46 @@ impl Cop for ClassStructure {
             previous = Some(category);
         }
 
+        if out.is_empty() {
+            return;
+        }
         let src = cx.src;
+        let moves: Vec<(usize, usize, Move)> = out
+            .iter()
+            .map(|&(bi, i, _)| {
+                let body = &mut bodies[bi];
+                let anchor = if body.dynamic[i] { None } else { body.insertion_anchor(i) };
+                (bi, i, anchor.map(|a| (a, body.movable_group(i))))
+            })
+            .collect();
+        let Some(collapsing) = collapsing_nodes(cx, &bodies, &moves) else { return };
         // Registered in reverse source order, like RuboCop.
-        for (bi, i, msg) in out.into_iter().rev() {
-            let body = &mut bodies[bi];
-            let mut edits: Vec<((usize, usize), (usize, usize))> = Vec::new();
-            if !body.dynamic[i]
-                && let Some(anchor) = body.insertion_anchor(i)
-            {
+        for ((bi, i, msg), (_, _, mv)) in out.into_iter().zip(moves).rev() {
+            let body = &bodies[bi];
+            // (anchor, the element with its comment, the removed range)
+            let mut edits: Vec<(helpers::heredoc::Span, helpers::heredoc::Span, helpers::heredoc::Span)> = Vec::new();
+            if let Some((anchor, group)) = mv {
                 // A range starting before the buffer raises in the corrector: RuboCop's on_class
                 // stops there, losing this offense and the earlier ones.
                 let Some(anchor_range) = range_with_comment(src, &body.sibs[anchor]) else { return };
-                for j in body.movable_group(i).into_iter().rev() {
+                for j in group.into_iter().rev() {
                     let Some(r) = range_with_comment(src, &body.sibs[j]) else { return };
-                    edits.push((anchor_range, r));
+                    // vacated_range
+                    let l = body.sibs[j].location();
+                    let shape = || helpers::node_equality::hash_shape(src, l.start_offset(), l.end_offset());
+                    let mut vacated = r;
+                    if !collapsing.is_empty() && collapsing.contains(&shape()) {
+                        let above = (1..=src.line_of(r.0)).rev().find(|&l| !helpers::ruby_string::blank(line_text(src, l)));
+                        vacated.0 = above.map_or(r.0, |l| line_end(src, l));
+                    }
+                    edits.push((anchor_range, r, vacated));
                 }
             }
             let loc = body.sibs[i].location();
             cx.add_fix(loc.start_offset(), loc.end_offset(), msg, |c| {
-                for (anchor, r) in edits {
+                for (anchor, r, vacated) in edits {
                     c.insert_before(anchor.0, anchor.1, &src.text[r.0..r.1]);
-                    c.remove(r.0, r.1);
+                    c.remove(vacated.0, vacated.1);
                 }
             });
         }

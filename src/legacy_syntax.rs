@@ -13,17 +13,21 @@
 //! shifted since the last one. Constructs popped this way leave their closers unmatched
 //! (`unexpected token kEND`, `$end`), and a popped def leaves the parser's in_def flag set (`class
 //! definition in method body`, `dynamic constant assignment`). Where the resumed parse fails next
-//! comes from re-parsing the rest of the file with Prism behind the open constructs' headers.
+//! comes from re-parsing the rest of the file with Prism behind the open constructs' headers; where
+//! that parse reads other tokens than the whole-file one, the simulation goes on over its tokens.
 //! ponytail: an approximation of the LALR automaton, not a port of its tables; the remaining
 //! differences are listed in docs/known-gaps.md.
 
+use regex::Regex;
 use ruby_prism::{Node, Token, Visit};
 use std::collections::{HashMap, HashSet};
+use std::sync::LazyLock;
 
 /// (start, end, message) of each parser-gem diagnostic, before Lint/Syntax's location adjustment.
 /// `seed`: where the source fails to parse even with Prism (see `failure_offset`); `actions`: end
 /// offsets of the semantic errors (reported by the caller), whose yyerror also starts recovery;
 /// `circular`: the reads of circular argument references, reported here unless recovery skips them.
+/// Also the offset from which `prism_tokens` are not what the parser gem's lexer reads.
 pub fn diagnostics(
     root: &Node,
     prism_tokens: &[Token],
@@ -32,7 +36,7 @@ pub fn diagnostics(
     seed: Option<usize>,
     actions: &[usize],
     circular: &[(usize, usize)],
-) -> Vec<(usize, usize, String)> {
+) -> (Vec<(usize, usize, String)>, usize) {
     let toks = convert(prism_tokens, text, target);
     let sorted = by_start(&toks);
     let mut w = Walk { target, text, toks: &sorted, ..Walk::default() };
@@ -59,7 +63,7 @@ pub fn diagnostics(
         }
     }
     if w.violations.is_empty() && seed.is_none() && circular.is_empty() && w.semantic.is_empty() && !w.dynamic_const {
-        return Vec::new();
+        return (Vec::new(), usize::MAX);
     }
     // The walk's builder errors, reported as they reduce: before the first grammar failure.
     let cut = w.violations.keys().copied().chain(seed).min().unwrap_or(usize::MAX);
@@ -67,9 +71,9 @@ pub fn diagnostics(
     let mut actions = actions.to_vec();
     actions.extend(semantic.iter().map(|s| s.1));
     actions.sort_unstable();
-    let mut out = simulate(&toks, &w, text, target, seed.unwrap_or(usize::MAX), &actions, circular);
+    let (mut out, relexed) = simulate(toks, &w, text, target, seed.unwrap_or(usize::MAX), &actions, circular);
     out.extend(semantic);
-    out
+    (out, relexed)
 }
 
 /// `text` with the whitespace-only lines between a receiver and a leading `.`/`&.` (of the
@@ -78,13 +82,15 @@ pub fn diagnostics(
 /// the statement there too, so a dot after one keeps its error. Parse the copy with
 /// `parse_with_version_and_tokens_restoring` so no slice of the AST reads a `#` (#169).
 pub fn continue_over_blank_lines(text: &str, dots: &[usize]) -> Option<(Vec<u8>, Vec<usize>)> {
+    // The gem's `c_space`.
+    const SPACE: [char; 5] = [' ', '\t', '\r', '\x0c', '\x0b'];
     let mut fake = Vec::new();
     for &dot in dots {
         if !text[dot..].starts_with('.') && !text[dot..].starts_with("&.") {
             continue;
         }
         // Walk back over the indentation only: an rfind per dot is quadratic on one long line (#316).
-        let mut line_start = text[..dot].trim_end_matches([' ', '\t']).len();
+        let mut line_start = text[..dot].trim_end_matches(SPACE).len();
         if line_start > 0 && text.as_bytes()[line_start - 1] != b'\n' {
             continue;
         }
@@ -96,7 +102,7 @@ pub fn continue_over_blank_lines(text: &str, dots: &[usize]) -> Option<(Vec<u8>,
                 blank.clear();
                 break;
             }
-            let rest = line.trim_start_matches([' ', '\t']);
+            let rest = line.trim_start_matches(SPACE);
             if rest.is_empty() {
                 blank.push(prev);
             } else if !rest.starts_with('#') {
@@ -353,6 +359,208 @@ pub fn defs_and_dots(text: &str, tokens: &[Token], target: f64) -> Vec<usize> {
 
 const LEX_SPACE: &[u8] = b" \t\r\x0b\x0c";
 
+/// The `&` of each `&.` after a `.`, `&.` or `::`: a method name for the parser gem (`a&. &.b` is
+/// `(a&.&).b`), where Prism reads one token. Parse a copy with another operator, `|`, there (#232).
+pub fn ampersand_calls(tokens: &[Token]) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut after_dot = false;
+    for t in tokens.iter().filter(|t| !matches!(t.kind, "COMMENT" | "IGNORED_NEWLINE")) {
+        let name = after_dot && t.kind == "AMPERSAND_DOT";
+        if name {
+            out.push(t.start);
+        }
+        after_dot = !name && matches!(t.kind, "DOT" | "AMPERSAND_DOT" | "COLON_COLON");
+    }
+    out
+}
+
+/// Errors found: (start, end, message).
+pub type Found = Vec<(usize, usize, String)>;
+
+/// Prism's errors (kind, start, end) that `pattern_edits` and `lexer_edits` look at.
+pub fn pattern_errors(result: &ruby_prism::ParseResult) -> Vec<(&'static str, usize, usize)> {
+    let kind = |k: &str| match k {
+        "unexpected_token_ignore" => Some("token"),
+        k if k.starts_with("pattern_expression_after_") || k == "expect_in_delimiter" => Some("operand"),
+        _ => None,
+    };
+    result
+        .errors()
+        .filter_map(|e| Some((kind(e.type_name())?, e.location().start_offset(), e.location().end_offset())))
+        .collect()
+}
+
+/// Byte rewrites for a number after a sign and whitespace in a pattern, which only the parser gem
+/// accepts (`in - 1`, #126): the copy has digits in the gap, `in -11`.
+pub fn pattern_edits(text: &str, errors: &[(&str, usize, usize)]) -> Vec<(usize, u8)> {
+    let b = text.as_bytes();
+    let code = |from: usize| from + b[from..].iter().take_while(|c| c.is_ascii_whitespace()).count();
+    let mut out = Vec::new();
+    for &(_, start, end) in errors.iter().filter(|e| e.0 == "operand") {
+        // Located at the operand, or (after `..`) at the end of what precedes it.
+        let sign = |i: &usize| matches!(b.get(*i), Some(b'-' | b'+'));
+        let Some(start) = [start, code(end)].into_iter().find(sign) else { continue };
+        let digits = code(start + 1);
+        if digits > start + 1 && b.get(digits).is_some_and(u8::is_ascii_digit) {
+            // `0x1F`: its digits too, or the gap's would end the number at the `x`.
+            let radix = b[digits] == b'0' && b.get(digits + 1).is_some_and(|c| c.is_ascii_alphanumeric());
+            let to = if radix {
+                digits + b[digits..].iter().take_while(|c| c.is_ascii_alphanumeric() || **c == b'_').count()
+            } else {
+                digits
+            };
+            out.extend((start + 1..to).map(|i| (i, b'1')));
+        }
+    }
+    out
+}
+
+/// What the parser gem's lexer reports and reads on after, and the byte rewrites for a copy without it:
+/// `.5` without a digit before the dot (skipped), a number it cannot read (`0x`, `1_`, `08`), a
+/// variable name that starts with a digit (`@1`) and a stray backslash (skipped).
+pub fn lexer_edits(text: &str, tokens: &[Token], errors: &[(&str, usize, usize)]) -> (Vec<(usize, u8)>, Found) {
+    static NO_INTEGER: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"\A\.[0-9]+(?:_[0-9]+)*(?:[eE][+-]?[0-9]+(?:_[0-9]+)*)?").unwrap());
+    static NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A@@?[0-9]\w*").unwrap());
+    let b = text.as_bytes();
+    let (mut edits, mut found) = (Vec::new(), Vec::new());
+    let blank = |edits: &mut Vec<(usize, u8)>, from: usize, to: usize| edits.extend((from..to).map(|i| (i, b' ')));
+    for t in tokens {
+        // Prism can split a character between two tokens (#250).
+        let Some(rest) = text.get(t.start..) else { continue };
+        if t.kind == "DOT" {
+            if let Some(m) = NO_INTEGER.find(rest) {
+                let end = t.start + m.end();
+                found.push((t.start, end, "no .<digit> floating literal anymore; put 0 before dot".to_string()));
+                blank(&mut edits, t.start, end);
+            }
+        } else if t.kind.starts_with("INTEGER") {
+            let start = t.start + usize::from(rest.starts_with(['-', '+']));
+            if let Some((end, error)) = bad_number(b, start) {
+                found.push(error);
+                edits.push((start, b'1'));
+                blank(&mut edits, start + 1, end);
+            }
+        } else if rest.starts_with('@')
+            && let Some(m) = NAME.find(rest)
+        {
+            let kind = if rest.starts_with("@@") { "a class" } else { "an instance" };
+            let end = t.start + m.end();
+            found.push((t.start, end, format!("`{}' is not allowed as {kind} variable name", m.as_str())));
+            edits.push((t.start + m.as_str().rfind('@').unwrap_or(0) + 1, b'x'));
+        }
+    }
+    for &(_, at, _) in errors.iter().filter(|e| e.0 == "token" && b.get(e.1) == Some(&b'\\')) {
+        found.push((at, at + 1, "bare backslash only allowed before newline".to_string()));
+        blank(&mut edits, at, at + 1);
+    }
+    (edits, found)
+}
+
+/// Heredoc terminators Prism finds after a vertical tab, form feed or CR (`<<~A` closed by `\fA`): the
+/// parser gem takes only spaces and tabs before one. The copy has a letter there, so the body goes on.
+pub fn heredoc_end_indents(text: &str, tokens: &[Token]) -> Vec<(usize, u8)> {
+    let mut edits = Vec::new();
+    for t in tokens.iter().filter(|t| t.kind == "HEREDOC_END") {
+        let line = text[..t.start].rfind('\n').map_or(0, |n| n + 1);
+        let indent =
+            text.as_bytes()[line..t.end].iter().take_while(|b| matches!(b, b' ' | b'\t' | 0x0b | 0x0c | b'\r'));
+        if let Some(i) = indent.enumerate().find(|(_, b)| !matches!(b, b' ' | b'\t')).map(|(i, _)| line + i) {
+            edits.push((i, b'x'));
+        }
+    }
+    edits
+}
+
+/// Backslashes before CR CR LF (`\r\n` here: `text` has CRLF made LF), where Prism continues the line and
+/// the parser gem's lexer reports a stray backslash. It then ends the line even where an operand must
+/// follow (`1 + \`): the copy has a `;` for that newline, which `convert` names tNL. As `lexer_edits`.
+pub fn backslash_before_cr(text: &str, tokens: &[Token]) -> (Vec<(usize, u8)>, Found) {
+    let (mut edits, mut found) = (Vec::new(), Vec::new());
+    for (at, _) in text.match_indices("\\\r\n") {
+        // In a string, comment or heredoc body it belongs to a token.
+        if tokens.iter().any(|t| t.start <= at && at < t.end) {
+            continue;
+        }
+        found.push((at, at + 1, "bare backslash only allowed before newline".to_string()));
+        edits.push((at, b' '));
+        if tokens.iter().rfind(|t| t.end <= at).is_some_and(|t| t.state & NEWLINE_IGNORED != 0) {
+            edits.push((at + 2, b';'));
+        }
+    }
+    (edits, found)
+}
+
+/// The integer at `start` when lexer.rl reports it: where it ends, and the error.
+fn bad_number(b: &[u8], start: usize) -> Option<(usize, (usize, usize, String))> {
+    let at = |i: usize| b.get(i).copied().unwrap_or(0);
+    let (digit, digits): (fn(&u8) -> bool, usize) = match (at(start), at(start + 1)) {
+        (b'0', b'x' | b'X') => (u8::is_ascii_hexdigit, start + 2),
+        (b'0', b'b' | b'B') => (|c| matches!(c, b'0' | b'1'), start + 2),
+        (b'0', b'o' | b'O' | b'd' | b'D') => (u8::is_ascii_digit, start + 2),
+        _ => (u8::is_ascii_digit, start),
+    };
+    // (digit+ '_')* digit* '_'?
+    let mut end = digits;
+    loop {
+        let run = end + b[end..].iter().take_while(|c| digit(c)).count();
+        let more = run > end;
+        end = run + usize::from(at(run) == b'_');
+        if !more || end == run {
+            break;
+        }
+    }
+    let octal = at(start) == b'0' && !matches!(at(start + 1), b'x' | b'X' | b'b' | b'B' | b'd' | b'D');
+    let error = if at(end - 1) == b'_' {
+        (end - 1, end, "trailing `_' in number".to_string())
+    } else if end == digits {
+        (start, end, "numeric literal without digits".to_string())
+    } else if octal && let Some(i) = b[digits..end].iter().position(|c| matches!(c, b'8' | b'9')) {
+        (digits + i, digits + i + 1, "invalid octal digit".to_string())
+    } else {
+        return None;
+    };
+    Some((end, error))
+}
+
+/// `nil = 1`, `self += 1`: for Prism's error at the operator, the offsets of the keyword, of the
+/// operator and of what follows it.
+pub fn keyword_target(kind: &str, start: usize, tokens: &[Token]) -> Option<(usize, usize, usize)> {
+    if !kind.starts_with("expression_not_writable_") && !kind.starts_with("expect_expression_after_") {
+        return None;
+    }
+    let i = tokens.iter().position(|t| t.start == start)?;
+    if !matches!(parser_type(tokens[i].kind), Some("tEQL" | "tOP_ASGN")) {
+        return None;
+    }
+    let keyword = tokens.get(i.checked_sub(1)?)?;
+    let value = matches!(
+        keyword.kind,
+        "KEYWORD_SELF"
+            | "KEYWORD_NIL"
+            | "KEYWORD_TRUE"
+            | "KEYWORD_FALSE"
+            | "KEYWORD___FILE__"
+            | "KEYWORD___LINE__"
+            | "KEYWORD___ENCODING__"
+    );
+    value.then(|| (keyword.start, start, tokens.get(i + 1).map_or(start, |t| t.start)))
+}
+
+/// Whether an `else` without `rescue` that the parsed copy has blanked out (`edits`) has no
+/// statement after it.
+pub fn empty_lonely_else(text: &str, tokens: &[Token], edits: &[(usize, u8)]) -> bool {
+    edits.iter().filter(|&&(o, _)| text.as_bytes()[o..].starts_with(b"else")).any(|&(o, _)| {
+        let next = tokens.iter().filter(|t| t.start >= o + 4).find(|t| {
+            !matches!(
+                t.kind,
+                "NEWLINE" | "SEMICOLON" | "COMMENT" | "IGNORED_NEWLINE" | "EMBDOC_BEGIN" | "EMBDOC_LINE" | "EMBDOC_END"
+            )
+        });
+        next.is_some_and(|t| matches!(t.kind, "KEYWORD_END" | "KEYWORD_ENSURE"))
+    })
+}
+
 /// lexer.rl after an expression: the offset in `b` past spaces, `\` newlines and a comment.
 fn skip_trivia(b: &[u8], mut i: usize) -> usize {
     loop {
@@ -557,18 +765,6 @@ pub fn semantic_location(kind: &str, start: usize, end: usize, tokens: &[Token],
     (start, end)
 }
 
-/// Builders::Default#static_regexp: the parser gem compiles a literal regexp with
-/// `Regexp.new(source, EXTENDED if /x)` and reports the RegexpError (`empty char-class: /[]/`) on
-/// the regexp. Prism's regexp_parse_error (at `at`) carries Onigmo's message; the source is the
-/// literal's content with line continuations removed.
-pub fn invalid_regexp(message: &str, at: usize, tokens: &[Token], text: &str) -> Option<(usize, usize, String)> {
-    let i = tokens.iter().rposition(|t| t.kind == "REGEXP_BEGIN" && t.start <= at)?;
-    let close = tokens[i..].iter().find(|t| t.kind == "REGEXP_END")?;
-    let source = text.get(tokens[i].end..close.start)?.replace("\\\n", "");
-    let extended = text.get(close.start..close.end)?.get(1..)?.contains('x');
-    Some((tokens[i].start, close.end, format!("{message}: /{source}/{}", if extended { "x" } else { "" })))
-}
-
 /// Where the parser gem's lexer raises "unterminated string meets end of file": the opener of the
 /// innermost string-like literal (string, symbol, regexp, xstring, %w/%i list) still open at the
 /// end of the input. Prism reports some of these at the end of the file, others with their own
@@ -595,14 +791,28 @@ pub fn unterminated_literal<'a>(mut kinds: impl Iterator<Item = &'a str>, tokens
             }
             "STRING_BEGIN" | "SYMBOL_BEGIN" | "REGEXP_BEGIN" | "BACKTICK" | "PERCENT_LOWER_X" | "PERCENT_LOWER_W"
             | "PERCENT_UPPER_W" | "PERCENT_LOWER_I" | "PERCENT_UPPER_I" => open.push(t.start),
-            "STRING_END" | "REGEXP_END" | "LABEL_END" => {
+            // Code again: the input ending there is the grammar's error, not the literal's.
+            "EMBEXPR_BEGIN" => open.push(usize::MAX),
+            "STRING_END" | "REGEXP_END" | "LABEL_END" | "EMBEXPR_END" => {
                 open.pop();
             }
             "__END__" => break,
             _ => {}
         }
     }
-    Some((*open.first()?, *open.last()?))
+    let outer = *open.iter().find(|&&o| o != usize::MAX)?;
+    open.last().filter(|&&o| o != usize::MAX).map(|&inner| (outer, inner))
+}
+
+/// `@`, `@@` or `$` without a name: the lexer's fatal "unexpected `@'" ends the parse there.
+pub fn bare_variable(kind: &str, start: usize, text: &str) -> bool {
+    // Bytes: Prism can place an error inside a multibyte character (#250).
+    let after = text.as_bytes()[start..].iter().find(|b| !matches!(b, b'@' | b'$'));
+    match kind.trim_end_matches("_3_3") {
+        "incomplete_variable_instance" | "incomplete_variable_class" => !after.is_some_and(|c| c.is_ascii_digit()),
+        "invalid_variable_global" | "instance_variable_bare" | "class_variable_bare" | "global_variable_bare" => true,
+        _ => false,
+    }
 }
 
 /// Prism's `class_name`/`module_name` when the parser gem fails the grammar instead of reporting
@@ -648,11 +858,76 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
                 )
         })
     };
+    // `not` without its operand, located at the `not` or at what follows it: fails on the next token.
+    if kind == "not_expression" {
+        let skipped = |k| matches!(k, "KEYWORD_NOT" | "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT" | "EOF");
+        return tokens.iter().find(|t| t.start >= start && !skipped(t.kind)).map_or(eof, |t| t.start);
+    }
+    let code = |t: &&Token| !matches!(t.kind, "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT");
+    let next_code = |from: usize| tokens.iter().filter(code).find(|t| t.start >= from).map_or(eof, |t| t.start);
+    match kind {
+        // A significant newline right there is a token of its own (tNL).
+        "for_in" | "begin_upcase_brace" | "end_upcase_brace" | "hash_rocket" | "lambda_open" => {
+            // (`->(a` misses its `)` first.)
+            let open_paren = || {
+                let opener = tokens.iter().rposition(|t| t.start < start && t.kind == "MINUS_GREATER");
+                opener.is_some_and(|i| {
+                    let depth = |k: &str| tokens[i..].iter().filter(|t| t.start < start && t.kind == k).count();
+                    let opened =
+                        tokens[i..].iter().filter(|t| t.start < start && t.kind.starts_with("PARENTHESIS_LEFT"));
+                    opened.count() > depth("PARENTHESIS_RIGHT")
+                })
+            };
+            if kind == "lambda_open" && open_paren() {
+                return eof;
+            }
+            if tokens.iter().any(|t| t.kind == "NEWLINE" && t.start == start) {
+                return start;
+            }
+        }
+        // Reported at the opener whatever is wrong inside, which has an error of its own.
+        "pattern_term_brace"
+        | "pattern_term_bracket"
+        | "pattern_term_paren"
+        | "string_interpolated_term"
+        | "block_term_brace"
+        | "lambda_term_brace"
+        | "lambda_term_end"
+        | "begin_upcase_term"
+        | "conditional_term_else" => {
+            return eof;
+        }
+        // Located at the token before the one that fails.
+        "array_expression" | "class_superclass" | "for_index" | "hash_key" => return next_code(end),
+        k if k.starts_with("conditional_") && k.ends_with("_predicate") => return next_code(end),
+        // `case a` without a clause.
+        "case_missing_conditions" => {
+            return tokens.iter().find(|t| t.start >= end && t.kind == "KEYWORD_END").map_or(eof, |t| t.start);
+        }
+        // Nothing but the `)` follows `&` and `...`.
+        "parameter_order" => {
+            let i = tokens.iter().rposition(|t| t.start < start && t.kind == "COMMA");
+            let last = |i: usize| {
+                let before = tokens[..i].iter().rev().filter(code).take(2).map(|t| t.kind).collect::<Vec<_>>();
+                let block = |k: &str| matches!(k, "AMPERSAND" | "UAMPERSAND");
+                before.first().is_some_and(|k| block(k) || k.ends_with("DOT_DOT_DOT"))
+                    || (before.first() == Some(&"IDENTIFIER") && before.get(1).is_some_and(|k| block(k)))
+            };
+            if let Some(i) = i.filter(|&i| last(i)) {
+                return tokens[i].start;
+            }
+        }
+        // `foo() = 1`, `a? = 1`: at the `=`.
+        "write_target_unexpected" if tokens.iter().any(|t| t.start == start && t.kind == "EQUAL") => return start,
+        _ => {}
+    }
     // Most errors sit on the construct missing something; these sit on the token that failed.
     let at_failing_token = kind.contains("unexpected")
         || kind.contains("_term")
         || kind.starts_with("expect_eol")
-        || kind == "expect_expression_after_operator"
+        || matches!(kind, "expect_expression_after_operator" | "expect_message" | "alias_argument" | "hash_value")
+        // `[not]`, `foo(1, not)`
+        || kind == "expect_lparen_after_not_other"
         // a second `else` up to 2.5 (`runner::useless_elses` blanks the first)
         || kind == "begin_lonely_else";
     let truncated =
@@ -668,7 +943,8 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
         // fails on what follows.
         "write_target_unexpected" => end,
         // A trailing `,` in parameters: `f_args` shifts it and fails on the `)` / `|` after it.
-        "parameter_wild_loose_comma" => tokens
+        // A unary operator without its operand: fails on the token after it.
+        "parameter_wild_loose_comma" | "unary_receiver" => tokens
             .iter()
             .find(|t| t.start >= end && !matches!(t.kind, "NEWLINE" | "IGNORED_NEWLINE" | "COMMENT"))
             .map_or(end, |t| t.start),
@@ -693,7 +969,10 @@ pub fn failure_offset(kind: &str, start: usize, end: usize, tokens: &[Token]) ->
 
 /// Where the parse that resumes at `from` (inside the constructs whose headers are `prefix`) fails
 /// first: the earliest Prism error or construct the target rejects, as an offset into `text`.
+/// `current`: the tokens the simulation has from `from` on; `Relexed` when that parse reads others.
+/// `frames`: where in `prefix` the open constructs start, and their openers in `text`.
 /// ponytail: one Prism parse of the rest of the file per resume point, capped by the caller.
+#[allow(clippy::too_many_arguments)]
 fn first_error_after(
     text: &str,
     prefix: &str,
@@ -701,7 +980,9 @@ fn first_error_after(
     target: f64,
     skip: impl Fn(usize) -> bool,
     blank: &[(usize, usize)],
-) -> (Option<usize>, Vec<usize>) {
+    current: &[Tok],
+    frames: &[(usize, usize)],
+) -> (Option<usize>, Vec<usize>, Option<Relexed>) {
     // Heredoc bodies whose opener is before `from` are text, not code: blanked (offsets kept).
     let mut rest = text[from..].to_string();
     for &(s, e) in blank {
@@ -715,13 +996,14 @@ fn first_error_after(
     let src = format!("{prefix}{rest}");
     let version = crate::config::target_ruby::prism_version(target);
     let (result, tokens) =
-        ruby_prism::parse_with_version_and_tokens(src.as_bytes(), version, !crate::source::binary_encoding(text));
-    let sorted = by_start(&convert(&tokens, &src, target));
+        ruby_prism::parse_with_version_and_tokens(src.as_bytes(), version, !crate::source::binary_encoding(text), true);
+    let toks = convert(&tokens, &src, target);
+    let sorted = by_start(&toks);
     let mut w = Walk { target, text: &src, toks: &sorted, ..Walk::default() };
     w.visit(&result.node());
     let p = prefix.len();
     // `return` directly in the class body recovery left open: the builder's error (and yyerror).
-    let sclass = crate::syntax::sclass_returns(&result);
+    let sclass = crate::syntax::accepted_offsets(&result);
     let returns = result
         .errors()
         .filter(|e| {
@@ -751,7 +1033,58 @@ fn first_error_after(
         .filter(|&o| o > p && !skip(o - p + from))
         .min()
         .map(|o| o - p + from);
-    (first, returns)
+    // The same tokens up to the failure (names aside, which depend on what is open): the
+    // simulation keeps its own. A newline counts for nothing here.
+    let toks: Vec<Tok> = toks
+        .into_iter()
+        .filter(|t| t.start >= p)
+        .map(|t| Tok { start: t.start - p + from, end: t.end - p + from, ..t })
+        .collect();
+    let bounds = |toks: &[Tok]| -> Vec<(usize, usize)> {
+        let toks = toks.iter().filter(|t| !matches!(t.name, "tNL" | "tLABEL_NL" | "$end"));
+        let mut failed = false;
+        toks.take_while(|t| !std::mem::replace(&mut failed, first.is_some_and(|f| t.start >= f)))
+            .map(|t| (t.start, t.end))
+            .collect()
+    };
+    let (old, new) = (bounds(current), bounds(&toks));
+    // ponytail: a heredoc left open (`unterminated_heredoc`) is only read off the whole file.
+    let open_heredoc = result.errors().any(|e| e.type_name() == "heredoc_term");
+    if old == new || old.first() != new.first() || open_heredoc {
+        return (first, returns, None);
+    }
+    let shift = |o: usize| match o.checked_sub(p) {
+        // (An offset the walk leaves open.)
+        _ if o == usize::MAX => o,
+        Some(o) => o + from,
+        None => frames.iter().find(|f| f.0 == o).map_or(usize::MAX, |f| f.1),
+    };
+    let open_literal = unterminated_literal(result.errors().map(|e| e.type_name()), &tokens)
+        .map(|(outer, inner)| (inner, outer, "unterminated string meets end of file".to_string()));
+    let bare = result
+        .errors()
+        .map(|e| (e.type_name(), e.location().start_offset()))
+        .filter(|&(k, o)| o >= p && bare_variable(k, o, &src))
+        .map(|(_, o)| (o, o, format!("unexpected `{}'", src.get(o..o + 1).unwrap_or(""))))
+        .min();
+    let lexer_error = open_literal
+        .filter(|o| o.1 >= p)
+        .into_iter()
+        .chain(bare)
+        .min_by_key(|e| e.0)
+        .map(|(at, outer, msg)| (shift(at), shift(outer), msg));
+    (first, returns, Some(Relexed { from, toks, walk: w.shifted(shift), lexer_error }))
+}
+
+/// What a resumed parse reads where it lexes the text differently from the parse before it.
+struct Relexed {
+    /// Where it resumed.
+    from: usize,
+    toks: Vec<Tok>,
+    walk: Walk<'static>,
+    /// Where the parser gem's lexer stops (`unterminated_literal`, `bare_variable`): the offset, the
+    /// one from which other errors are dropped, and the message.
+    lexer_error: Option<(usize, usize, String)>,
 }
 
 /// A token as the parser gem's lexer for the target would produce it.
@@ -1205,7 +1538,12 @@ fn convert(tokens: &[Token], text: &str, target: f64) -> Vec<Tok> {
                     i += 1;
                 }
             }
-            // (Not after an operator method name: `alias % {`.)
+            // `a && && b`: two `&` for the lexer where an expression starts.
+            "tANDOP" if t.kind == "AMPERSAND_AMPERSAND" && state_before & EXPR_BEG_ANY != 0 => {
+                (name, end) = ("tAMPER", t.start + 1);
+            }
+            // (Not after an operator method name: `alias % {`. Nor after a dot.)
+            "tLCURLY" if out.last().is_some_and(|p| matches!(p.name, "tDOT" | "tANDDOT")) => {}
             "tLCURLY"
                 if t.state == EXPR_BEG | EXPR_LABEL
                     && !out.len().checked_sub(2).is_some_and(|k| matches!(out[k].name, "kALIAS" | "kUNDEF")) =>
@@ -1237,6 +1575,8 @@ fn convert(tokens: &[Token], text: &str, target: f64) -> Vec<Tok> {
             {
                 name = "tIDENTIFIER"
             }
+            // See `backslash_before_cr`.
+            "tSEMI" if text.as_bytes()[t.start] == b'\n' => name = "tNL",
             "kDO" => {
                 let lambda = out.iter().rev().find(|p| matches!(p.name, "kDO_LAMBDA" | "tLAMBDA" | "tLAMBEG"));
                 if lambda.is_some_and(|p| p.name == "tLAMBDA") {
@@ -1527,7 +1867,7 @@ fn is_closer(name: &str) -> bool {
     matches!(name, "tRPAREN" | "tRBRACK" | "tRCURLY" | "tSTRING_DEND" | "kEND")
 }
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 struct Walk<'t> {
     target: f64,
     text: &'t str,
@@ -1580,6 +1920,52 @@ struct Walk<'t> {
 }
 
 impl Walk<'_> {
+    /// What the simulation reads of this walk, with its offsets moved by `at`.
+    fn shifted(&self, at: impl Fn(usize) -> usize) -> Walk<'static> {
+        let map = |m: &HashMap<usize, usize>| m.iter().map(|(&k, &v)| (at(k), at(v))).collect();
+        let set = |s: &HashSet<usize>| s.iter().map(|&o| at(o)).collect();
+        Walk {
+            violations: map(&self.violations),
+            body: map(&self.body),
+            endless: set(&self.endless),
+            owner: map(&self.owner),
+            forwarding: map(&self.forwarding),
+            const_writes: self.const_writes.iter().map(|(&k, v)| (at(k), (at(v.0), at(v.1)))).collect(),
+            endless_const_writes: map(&self.endless_const_writes),
+            do_block: set(&self.do_block),
+            brace_arg: set(&self.brace_arg),
+            term_headers: set(&self.term_headers),
+            cmd_args: map(&self.cmd_args),
+            heredocs: self.heredocs.iter().map(|h| (at(h.0), (at(h.1.0), at(h.1.1)))).collect(),
+            ..Walk::default()
+        }
+    }
+
+    /// Takes `new`'s constructs from offset `from` on.
+    fn replace_from(&mut self, from: usize, new: Walk) {
+        fn map<V>(old: &mut HashMap<usize, V>, new: HashMap<usize, V>, from: usize) {
+            old.retain(|&k, _| k < from);
+            old.extend(new.into_iter().filter(|e| e.0 >= from && e.0 != usize::MAX));
+        }
+        fn set(old: &mut HashSet<usize>, new: HashSet<usize>, from: usize) {
+            old.retain(|&k| k < from);
+            old.extend(new.into_iter().filter(|&k| k >= from && k != usize::MAX));
+        }
+        map(&mut self.violations, new.violations, from);
+        map(&mut self.body, new.body, from);
+        set(&mut self.endless, new.endless, from);
+        map(&mut self.owner, new.owner, from);
+        map(&mut self.forwarding, new.forwarding, from);
+        map(&mut self.const_writes, new.const_writes, from);
+        map(&mut self.endless_const_writes, new.endless_const_writes, from);
+        set(&mut self.do_block, new.do_block, from);
+        set(&mut self.brace_arg, new.brace_arg, from);
+        set(&mut self.term_headers, new.term_headers, from);
+        map(&mut self.cmd_args, new.cmd_args, from);
+        self.heredocs.retain(|h| h.0 < from);
+        self.heredocs.extend(new.heredocs.into_iter().filter(|h| h.0 >= from && h.0 != usize::MAX));
+    }
+
     /// The first token after the one ending at `end`, skipping newlines (ignored after an operator by
     /// the older lexers).
     /// Below 3.3 a `block_command` is no call argument: as the only argument in `(...)` or `[...]`
@@ -1764,15 +2150,14 @@ impl<'pr> Visit<'pr> for Walk<'_> {
         let params = n.parameters();
         if n.equal_loc().is_some() && self.target >= 3.0 {
             self.endless.insert(kw);
-            // 3.0 takes only an `arg` as the body: a command call fails at its first argument.
-            if (3.0..3.1).contains(&self.target) {
-                let body = n.body().and_then(|b| b.as_statements_node()).and_then(|s| s.body().iter().next());
-                if let Some(c) = body.as_ref().and_then(|b| b.as_call_node()) {
-                    let name = String::from_utf8_lossy(c.name().as_slice()).into_owned();
-                    let command = c.opening_loc().is_none() && !crate::helpers::node_types::is_operator_method(&name);
-                    if let Some(a) = c.arguments().and_then(|a| a.arguments().iter().next()).filter(|_| command) {
-                        self.violation(a.location().start_offset(), 3.1);
-                    }
+            let body = n.body().and_then(|b| b.as_statements_node()).and_then(|s| s.body().iter().next());
+            if let Some((arg, block)) = body.as_ref().and_then(command_parts) {
+                // 3.0 takes only an `arg` as the body: a command fails at its first argument. 3.1 and
+                // 3.2 take a command, but not its `do` block.
+                if self.target < 3.1 {
+                    self.violation(arg, 3.1);
+                } else if let Some(at) = block {
+                    self.violation(at, 3.3);
                 }
             }
         } else {
@@ -1838,6 +2223,13 @@ impl<'pr> Visit<'pr> for Walk<'_> {
 
     fn visit_module_node(&mut self, n: &ruby_prism::ModuleNode<'pr>) {
         let kw = n.module_keyword_loc().start_offset();
+        // `module A.B`, which Prism accepts: the grammar's name is a constant path.
+        if n.constant_path().as_call_node().is_some() {
+            let end = n.constant_path().location().end_offset();
+            if let Some(t) = self.toks.iter().find(|t| t.start >= end) {
+                self.violations.entry(t.start).or_insert(t.start);
+            }
+        }
         let body = self.term_after(n.constant_path().location().end_offset());
         self.with_owner(kw, body, |s| {
             if let Some(b) = n.body().and_then(|b| b.as_begin_node()) {
@@ -2174,6 +2566,10 @@ impl<'pr> Visit<'pr> for Walk<'_> {
             self.sole_block_command(n.arguments());
         } else {
             self.command_args(n.arguments(), n.block().filter(|b| b.as_block_argument_node().is_some()));
+            // As a command call's `do`.
+            if let Some(b) = n.block().and_then(|b| b.as_block_node()).filter(|b| b.opening_loc().as_slice() == b"do") {
+                self.do_block.insert(b.opening_loc().start_offset());
+            }
         }
         self.in_ctx(n.keyword_loc().start_offset(), |s| ruby_prism::visit_super_node(s, n));
     }
@@ -2530,6 +2926,40 @@ fn setter_value<'pr>(node: &Node<'pr>) -> Option<Node<'pr>> {
     setter.arguments()?.arguments().last()
 }
 
+/// The first argument of `node` when it is a command (a call, `super`, `yield`, `return`, `break` or
+/// `next` whose arguments have no parentheses; also before a modifier `rescue`, or before a call on
+/// its `do` block), and that block's start.
+fn command_parts(node: &Node) -> Option<(usize, Option<usize>)> {
+    if let Some(r) = node.as_rescue_modifier_node() {
+        return command_parts(&r.expression());
+    }
+    let (args, block) = if let Some(c) = node.as_call_node() {
+        // `puts x do ... end.foo`
+        if let Some(parts) = c.receiver().and_then(|r| command_parts(&r)).filter(|p| p.1.is_some()) {
+            return Some(parts);
+        }
+        let name = String::from_utf8_lossy(c.name().as_slice());
+        if c.opening_loc().is_some() || crate::helpers::node_types::is_operator_method(&name) || name.ends_with('=') {
+            return None;
+        }
+        (c.arguments(), c.block())
+    } else if let Some(s) = node.as_super_node() {
+        (s.arguments().filter(|_| s.lparen_loc().is_none()), s.block())
+    } else if let Some(y) = node.as_yield_node() {
+        (y.arguments().filter(|_| y.lparen_loc().is_none()), None)
+    } else {
+        let args = (node.as_return_node().map(|n| n.arguments()))
+            .or_else(|| node.as_break_node().map(|n| n.arguments()))
+            .or_else(|| node.as_next_node().map(|n| n.arguments()))??;
+        let first = args.arguments().iter().next()?;
+        // `return foo x do ... end`
+        return Some((first.location().start_offset(), command_parts(&first).and_then(|p| p.1)));
+    };
+    let first = args?.arguments().iter().next()?.location().start_offset();
+    let block = block.and_then(|b| b.as_block_node()).map(|b| b.opening_loc()).filter(|o| o.as_slice() == b"do");
+    Some((first, block.map(|o| o.start_offset())))
+}
+
 /// `command_asgn`'s command (a call, `super`, `yield`, `return`, `break`, `next` with arguments
 /// and no parentheses, also before a `rescue` modifier): the start of its first argument.
 fn command_asgn_arg(node: &Node) -> Option<usize> {
@@ -2631,16 +3061,17 @@ fn gave_up(offset: usize) -> (usize, usize, String) {
     (offset, offset, String::new())
 }
 
-/// Runs racc's error recovery over the token stream (see the module doc).
+/// Runs racc's error recovery over the token stream (see the module doc). Returns the diagnostics
+/// and where the first resumed parse that lexes the text differently from `toks` begins.
 fn simulate(
-    toks: &[Tok],
+    mut toks: Vec<Tok>,
     w: &Walk,
     text: &str,
     target: f64,
     seed: usize,
     actions: &[usize],
     circular: &[(usize, usize)],
-) -> Vec<(usize, usize, String)> {
+) -> (Vec<(usize, usize, String)>, usize) {
     const MAX_REPARSES: usize = 256;
     let mut out = Vec::new();
     // A circular argument reference's yyerror leaves the parser's current argument set: later
@@ -2659,51 +3090,68 @@ fn simulate(
     // `return`s the current resumed parse finds directly in a class body.
     let mut bad_returns: Vec<usize> = Vec::new();
     let mut reparses = 0;
-    let mut first_failure = |stack: &[Frame], from: usize| {
+    let mut w = w.shifted(|o| o);
+    let mut relexed = usize::MAX;
+    // Where the parser gem's lexer stops, in tokens from a resumed parse.
+    let mut lexer_error: Option<(usize, usize, String)> = None;
+    // In an interpolation the lexer goes on inside the string, which a resumed parse knows only when
+    // the parser still has it open: then the whole file's tokens are the closer ones.
+    let interpolated = |read: &[Tok]| {
+        let count = |name| read.iter().filter(|t| t.name == name).count();
+        count("tSTRING_DBEG") > count("tSTRING_DEND")
+    };
+    let mut first_failure = |stack: &[Frame], w: &Walk, current: &[Tok]| {
+        let from = current[0].start;
         reparses += 1;
         if reparses > MAX_REPARSES {
-            return (usize::MAX, Vec::new());
+            return (usize::MAX, Vec::new(), None);
         }
         // Each open construct's header, made to parse on its own.
-        let prefix: String = stack[1..]
-            .iter()
-            .map(|f| {
-                let header = match (f.body, f.name) {
-                    (Some(b), _) => text.get(f.key..b).unwrap_or(""),
-                    // Brackets left open around a construct recovery stays in (`foo(bar do`).
-                    (None, "tLPAREN2" | "tLPAREN_ARG") => "_(",
-                    (None, "tLBRACK2") => "_[",
-                    (None, "tLBRACK") => "[",
-                    (None, "tLBRACE") => "{_:",
-                    _ => "",
-                };
-                let lead = match f.name {
-                    "kDO" | "tLCURLY" => "_ ",
-                    "tLAMBEG" | "kDO_LAMBDA" => "-> ",
-                    "tSTRING_DBEG" => "\"",
-                    _ => "",
-                };
-                format!("{lead}{header}\n")
-            })
-            .collect();
+        let mut prefix = String::new();
+        let mut frames = Vec::new();
+        for f in &stack[1..] {
+            let header = match (f.body, f.name) {
+                (Some(b), _) => text.get(f.key..b).unwrap_or(""),
+                // Brackets left open around a construct recovery stays in (`foo(bar do`).
+                (None, "tLPAREN2" | "tLPAREN_ARG") => "_(",
+                (None, "tLBRACK2") => "_[",
+                (None, "tLBRACK") => "[",
+                (None, "tLBRACE") => "{_:",
+                _ => "",
+            };
+            let lead = match f.name {
+                "kDO" | "tLCURLY" => "_ ",
+                "tLAMBEG" | "kDO_LAMBDA" => "-> ",
+                "tSTRING_DBEG" => "\"",
+                _ => "",
+            };
+            frames.push((prefix.len() + lead.len(), f.key));
+            prefix.push_str(&format!("{lead}{header}\n"));
+        }
         // Clause keywords of popped constructs are judged by the simulation.
         let blank: Vec<(usize, usize)> =
             w.heredocs.iter().filter(|h| h.0 < from && h.1.0 >= from).map(|h| h.1).collect();
-        let (first, returns) = first_error_after(text, &prefix, from, target, |o| w.owner.contains_key(&o), &blank);
-        (first.unwrap_or(usize::MAX), returns)
+        let skip = |o| w.owner.contains_key(&o);
+        let (first, returns, relexed) = first_error_after(text, &prefix, from, target, skip, &blank, current, &frames);
+        (first.unwrap_or(usize::MAX), returns, relexed)
     };
     // A failure offset fails at the first token at or after it in source order, reached in lexer
     // order (a heredoc's body is lexed before the rest of its opening line).
-    let mut by_offset: Vec<(usize, usize)> = toks.iter().enumerate().map(|(i, t)| (t.start, i)).collect();
-    by_offset.sort_unstable();
-    let fail_index = |at: usize| by_offset.get(by_offset.partition_point(|&(s, _)| s < at)).map_or(usize::MAX, |p| p.1);
+    let index = |toks: &[Tok]| {
+        let mut by_offset: Vec<(usize, usize)> = toks.iter().enumerate().map(|(i, t)| (t.start, i)).collect();
+        by_offset.sort_unstable();
+        by_offset
+    };
+    let mut by_offset = index(&toks);
+    let fail_index = |by_offset: &[(usize, usize)], at: usize| {
+        by_offset.get(by_offset.partition_point(|&(s, _)| s < at)).map_or(usize::MAX, |p| p.1)
+    };
     // A semantic action's yyerror (racc's C core) cuts the reduced rule's states but searches for
     // an `error` shift from the stale current state, so it first pops one more: the state the
     // construct starting at `key` was parsed in. When that is the first state of the enclosing
     // body, the enclosing construct is lost too.
-    let at_body_start = |stack: &[Frame], key: usize| {
+    let at_body_start = |toks: &[Tok], i: usize, w: &Walk, stack: &[Frame]| {
         let top = stack.last().unwrap();
-        let i = fail_index(key);
         stack.len() > 1
             && i > 0
             && i != usize::MAX
@@ -2753,7 +3201,16 @@ fn simulate(
     // Constructs whose `rescue` recovery discarded, and those with a useless `else` (2.6+).
     let mut lost_rescue: HashSet<usize> = HashSet::new();
     let mut useless_else: HashSet<usize> = HashSet::new();
-    for (i, t) in toks.iter().enumerate() {
+    let mut next = 0;
+    while let Some(&t) = toks.get(next) {
+        let i = next;
+        next += 1;
+        if let Some((at, outer, msg)) = lexer_error.take_if(|e| t.start >= e.1) {
+            out.retain(|d: &(usize, usize, String)| d.0 < outer);
+            out.push((at, at + 1, msg));
+            out.push(gave_up(at));
+            break;
+        }
         if t.name == "tLABEL_NL" && !in_kwarg {
             continue;
         }
@@ -2791,7 +3248,17 @@ fn simulate(
             discarding = false;
             resumed = true;
             resume = t.start;
-            (fails_at, bad_returns) = first_failure(&stack, resume);
+            let resumed_parse = first_failure(&stack, &w, &toks[i..]);
+            (fails_at, bad_returns) = (resumed_parse.0, resumed_parse.1);
+            if let Some(new) = resumed_parse.2.filter(|_| !interpolated(&toks[..i])) {
+                // (The token it resumes at is the one already read.)
+                toks.truncate(i + 1);
+                toks.extend_from_slice(&new.toks[1..]);
+                by_offset = index(&toks);
+                w.replace_from(new.from, new.walk);
+                lexer_error = new.lexer_error;
+                relexed = relexed.min(new.from);
+            }
             (stmt_depth, mlhs_ok, mlhs_comma) = (stack.len(), true, None);
             item.clear();
         }
@@ -2847,7 +3314,7 @@ fn simulate(
             }
         }
         let error = (!resumed && w.violations.get(&t.start).is_some_and(|&ctx| ctx >= resume))
-            || i >= fail_index(fails_at)
+            || i >= fail_index(&by_offset, fails_at)
             || (is_closer(t.name) && t.name != top.closer)
             || (misplaced && !clause_fits)
             || w.forwarding.get(&t.start).is_some_and(|kw| !stack.iter().any(|f| f.key == *kw))
@@ -2878,7 +3345,8 @@ fn simulate(
             if t.name == "kTHEN" {
                 dangling_then = false;
             }
-            if status == 0 && error {
+            // The reduction's error comes first: racc is recovering when it reads the token.
+            if status == 0 && error && !yyerror {
                 let name = match t.name {
                     _ if w.do_block.contains(&t.start) || kdo_block => "kDO_BLOCK",
                     _ if w.brace_arg.contains(&t.start) => "tLBRACE_ARG",
@@ -2936,7 +3404,17 @@ fn simulate(
                 continue;
             }
             resume = t.start;
-            (fails_at, bad_returns) = first_failure(&stack, resume);
+            let resumed_parse = first_failure(&stack, &w, &toks[i..]);
+            (fails_at, bad_returns) = (resumed_parse.0, resumed_parse.1);
+            if let Some(new) = resumed_parse.2.filter(|_| !interpolated(&toks[..i])) {
+                // (The token it resumes at is the one already read.)
+                toks.truncate(i + 1);
+                toks.extend_from_slice(&new.toks[1..]);
+                by_offset = index(&toks);
+                w.replace_from(new.from, new.walk);
+                lexer_error = new.lexer_error;
+                relexed = relexed.min(new.from);
+            }
             (stmt_depth, mlhs_ok, mlhs_comma) = (stack.len(), true, None);
             item.clear();
         }
@@ -2947,7 +3425,7 @@ fn simulate(
             }
             item.clear();
         } else if stack.len() == stmt_depth || (is_closer(t.name) && stack.len() == stmt_depth + 1) {
-            item.push(*t);
+            item.push(t);
         }
         // Assigning a constant while the parser believes it is in a def (see in_def): the
         // builder's error, then recovery from the `=`.
@@ -2958,7 +3436,7 @@ fn simulate(
             while stack.len() > 1 && stack.last().unwrap().body.is_none_or(|b| t.start < b) {
                 stack.pop();
             }
-            if at_body_start(&stack, s) {
+            if at_body_start(&toks, fail_index(&by_offset, s), &w, &stack) {
                 stack.pop();
             }
             regions.retain(|r| r.1 < stack.len());
@@ -3004,7 +3482,7 @@ fn simulate(
                             out.push(gave_up(t.start));
                             break;
                         }
-                        if at_body_start(&stack, f.key) {
+                        if at_body_start(&toks, fail_index(&by_offset, f.key), &w, &stack) {
                             stack.pop();
                         }
                         regions.retain(|r| r.1 < stack.len());
@@ -3041,5 +3519,5 @@ fn simulate(
             item.clear();
         }
     }
-    out
+    (out, relexed)
 }

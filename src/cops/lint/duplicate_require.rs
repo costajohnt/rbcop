@@ -27,13 +27,12 @@ impl Cop for DuplicateRequire {
         if !matches!(name, "require" | "require_relative") || is_csend(&call) {
             return;
         }
-        // (send {nil? (const _ :Kernel)} %REQUIRE_METHODS _)
-        let kernel = |r: &Node| match kind::of(r) {
-            kind::CONSTANT_READ_NODE => r.as_constant_read_node().unwrap().name().as_slice() == b"Kernel",
-            kind::CONSTANT_PATH_NODE => r.as_constant_path_node().unwrap().name().is_some_and(|n| n.as_slice() == b"Kernel"),
-            _ => false,
-        };
-        if call.receiver().is_some_and(|r| !kernel(&r)) {
+        // (send {nil? (const {nil? cbase} :Kernel)} %REQUIRE_METHODS _)
+        if call.receiver().is_some_and(|r| !helpers::parser_parent::is_top_const(&r, "Kernel")) {
+            return;
+        }
+        // statement_sequence?: only a statement list can hold a second one; a block's call is no statement.
+        if cx.parent().is_none_or(|p| p.as_statements_node().is_none()) || call.block().is_some_and(|b| b.as_block_node().is_some()) {
             return;
         }
         let args = send_args(&call);
@@ -54,7 +53,7 @@ impl Cop for DuplicateRequire {
             return;
         }
         let (start, end) = send_range(&call);
-        let (rs, re) = helpers::whole_lines::range_by_whole_lines(cx.src.text, start, end, true);
+        let (rs, re) = helpers::range_help::range_for_statement_removal(cx.src, start, end);
         cx.add_fix(start, end, format!("Duplicate `{name}` detected."), |c| c.remove(rs, re));
     }
 }

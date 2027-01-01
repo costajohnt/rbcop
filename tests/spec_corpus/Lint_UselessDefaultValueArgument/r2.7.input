@@ -78,3 +78,6 @@ Array.new(size) { |arg1, arg2| block_value }
 ==> 023.rb 63 <==
 Array.new(size, default_value, third_argument) { block_value }
 
+==> 024.rb 51 <==
+My::Array.new(size, default_value) { block_value }
+

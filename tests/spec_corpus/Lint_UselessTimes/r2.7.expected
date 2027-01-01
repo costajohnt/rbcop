@@ -1,66 +1,102 @@
-==> offenses exit=1 2355 <==
+==> offenses exit=1 3727 <==
 000.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
 001.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
 002.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `-1.times` detected.
 003.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `-1.times` detected.
 004.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
 005.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
-006.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-007.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
-008.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
-010.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
-011.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `-1.times` detected.
-012.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
-014.rb:2:1: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
-015.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
-016.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-017.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-018.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
-019.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
-020.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
-021.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
-022.rb:1:5: W: Lint/UselessTimes: Useless call to `0.times` detected.
-023.rb:1:5: W: Lint/UselessTimes: Useless call to `1.times` detected.
-024.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-025.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-026.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-027.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-028.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-029.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-030.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-031.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+006.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+007.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+008.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+009.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+010.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+012.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
+013.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `-1.times` detected.
+014.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+016.rb:2:1: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
+017.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+018.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+019.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+020.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+021.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+022.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+023.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+024.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
+025.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
+026.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+027.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+028.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+029.rb:2:3: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+030.rb:1:5: W: Lint/UselessTimes: Useless call to `0.times` detected.
+031.rb:1:5: W: Lint/UselessTimes: Useless call to `1.times` detected.
+032.rb:2:1: W: Lint/UselessTimes: Useless call to `0.times` detected.
+033.rb:1:1: W: Lint/UselessTimes: Useless call to `0.times` detected.
+034.rb:2:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+035.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
+036.rb:2:1: W: [Correctable] Lint/UselessTimes: Useless call to `0.times` detected.
+037.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+038.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+039.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+040.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+041.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+042.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+043.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+044.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+045.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+046.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+047.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+048.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+049.rb:1:1: W: [Correctable] Lint/UselessTimes: Useless call to `1.times` detected.
 
-==> autocorrect exit=1 2319 <==
+==> autocorrect exit=1 3675 <==
 000.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
 001.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
 002.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `-1.times` detected.
 003.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `-1.times` detected.
 004.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
 005.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
-006.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-007.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
-008.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
-010.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
-011.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `-1.times` detected.
-012.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
-014.rb:2:1: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
-015.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
-016.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-017.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-018.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
-019.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
-020.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
-021.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
-022.rb:1:5: W: Lint/UselessTimes: Useless call to `0.times` detected.
-023.rb:1:5: W: Lint/UselessTimes: Useless call to `1.times` detected.
-024.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-025.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-026.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-027.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-028.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-029.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-030.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
-031.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+006.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+007.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+008.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+009.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+010.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+012.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
+013.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `-1.times` detected.
+014.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+016.rb:2:1: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
+017.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+018.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+019.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+020.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+021.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+022.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+023.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+024.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
+025.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
+026.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+027.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+028.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+029.rb:2:3: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+030.rb:1:5: W: Lint/UselessTimes: Useless call to `0.times` detected.
+031.rb:1:5: W: Lint/UselessTimes: Useless call to `1.times` detected.
+032.rb:2:1: W: Lint/UselessTimes: Useless call to `0.times` detected.
+033.rb:1:1: W: Lint/UselessTimes: Useless call to `0.times` detected.
+034.rb:2:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+035.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
+036.rb:2:1: W: [Corrected] Lint/UselessTimes: Useless call to `0.times` detected.
+037.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+038.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+039.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+040.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+041.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+042.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+043.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+044.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+045.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+046.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+047.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+048.rb:1:1: W: Lint/UselessTimes: Useless call to `1.times` detected.
+049.rb:1:1: W: [Corrected] Lint/UselessTimes: Useless call to `1.times` detected.
 
 ==> corrected/000.rb 0 <==
 
@@ -76,51 +112,86 @@ something
 ==> corrected/005.rb 13 <==
 something(0)
 
-==> corrected/007.rb 12 <==
+==> corrected/006.rb 44 <==
+log.i(:i, "i = #{0}")
+items.each { use(0) }
+
+==> corrected/009.rb 12 <==
 def foo
 end
 
-==> corrected/008.rb 25 <==
+==> corrected/010.rb 25 <==
 def foo
   bar
 
   baz
 end
 
-==> corrected/010.rb 0 <==
+==> corrected/012.rb 0 <==
 
-==> corrected/011.rb 0 <==
+==> corrected/013.rb 0 <==
 
-==> corrected/012.rb 10 <==
+==> corrected/014.rb 10 <==
 something
 
-==> corrected/014.rb 27 <==
+==> corrected/016.rb 27 <==
 precondition
 postcondition
 
-==> corrected/015.rb 37 <==
+==> corrected/017.rb 37 <==
 do_something(0)
 do_something_else(0)
 
-==> corrected/018.rb 43 <==
+==> corrected/021.rb 18 <==
+/(?<j>\d)/ =~ str
+
+==> corrected/023.rb 43 <==
 do_something(0)
 j = 1
 do_something_else(j)
 
-==> corrected/019.rb 18 <==
+==> corrected/024.rb 18 <==
 def my_method
 end
 
-==> corrected/020.rb 18 <==
+==> corrected/025.rb 18 <==
 def my_method
 end
 
-==> corrected/021.rb 53 <==
+==> corrected/026.rb 53 <==
 def my_method
   do_something
   do_something_else
 end
 
-==> corrected/031.rb 21 <==
+==> corrected/027.rb 70 <==
+def my_method
+  do_something
+  foo = bar
+  do_something_else(foo)
+end
+
+==> corrected/028.rb 21 <==
+do_something(
+  foo)
+
+==> corrected/029.rb 63 <==
+def my_method
+  do_something
+  do_something_else(
+    foo)
+end
+
+==> corrected/034.rb 22 <==
+"#{foo
+do_something}"
+
+==> corrected/035.rb 18 <==
+do_something; foo
+
+==> corrected/036.rb 4 <==
+foo
+
+==> corrected/049.rb 21 <==
 [1, 2].each { next }
 

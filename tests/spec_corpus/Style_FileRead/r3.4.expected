@@ -1,0 +1,9 @@
+==> offenses exit=1 62 <==
+000.rb:1:1: C: [Correctable] Style/FileRead: Use `File.read`.
+
+==> autocorrect exit=0 60 <==
+000.rb:1:1: C: [Corrected] Style/FileRead: Use `File.read`.
+
+==> corrected/000.rb 20 <==
+File.read(filename)
+

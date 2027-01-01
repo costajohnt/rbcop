@@ -1,0 +1,65 @@
+==> .rubocop.yml 581 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/IndentationWidth:
+  Width: 2
+  EnforcedStyleAlignWith: start_of_line
+  SupportedStylesAlignWith:
+  - start_of_line
+  - relative_to_receiver
+  AllowedPatterns: []
+Layout/AccessModifierIndentation:
+  EnforcedStyle: indent
+Layout/IndentationConsistency:
+  EnforcedStyle: normal
+Layout/EndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: variable
+Layout/DefEndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: def
+Layout/IndentationStyle:
+  EnforcedStyle: spaces
+
+==> 000.rb 68 <==
+def test
+    func1
+     func2 # No offense registered for this.
+end
+
+==> 001.rb 26 <==
+def self.test
+   func
+end
+
+==> 002.rb 13 <==
+def test
+end
+
+==> 003.rb 18 <==
+def self.test
+end
+
+==> 004.rb 29 <==
+something = def self.foo
+end
+
+==> 005.rb 33 <==
+foo def test
+      something
+end
+
+==> 006.rb 33 <==
+foo def test
+  something
+    end
+
+==> 007.rb 38 <==
+foo def self.test
+  something
+    end
+

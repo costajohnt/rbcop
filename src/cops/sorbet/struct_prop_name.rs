@@ -47,11 +47,12 @@ impl Cop for StructPropName {
         if forbidden_name(cx.cfg, &name) {
             return cx.add(s, e, format!("`{name}` is forbidden, use another property name instead."));
         }
+        let binary = cx.src.binary;
         let style = cx.cfg.str("EnforcedStyle").unwrap_or("snake_case").to_string();
-        if naming_valid(&style, &name) {
+        if naming_valid(binary, &style, &name) {
             cx.correct_style_detected();
         } else {
-            report_opposing_styles(cx, s, e, |st| naming_valid(st, &name));
+            report_opposing_styles(cx, s, e, |st| naming_valid(binary, st, &name));
             cx.add(s, e, format!("Use {style} for T::Struct property names."));
         }
     }

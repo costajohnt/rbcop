@@ -101,92 +101,103 @@ x = obj.sort
   # comment
   .first if foo
 
-==> 025.rb 36 <==
+==> 025.rb 38 <==
+foo(obj.sort # comment
+  .first, bar)
+
+==> 026.rb 33 <==
+foo(obj.sort # comment
+  .first)
+
+==> 027.rb 36 <==
 x = obj.sort # comment
   .first + 1
 
-==> 026.rb 34 <==
+==> 028.rb 34 <==
 [1, 2].sort_by(&:something).first
 
-==> 027.rb 33 <==
+==> 029.rb 33 <==
 [1, 2, 3].sort_by(&:length).last
 
-==> 028.rb 19 <==
+==> 030.rb 19 <==
 [1, 2].sort.at(-1)
 
-==> 029.rb 20 <==
+==> 031.rb 20 <==
 [1, 2]&.sort.at(-1)
 
-==> 030.rb 21 <==
+==> 032.rb 21 <==
 [1, 2]&.sort&.at(-1)
 
-==> 031.rb 24 <==
+==> 033.rb 24 <==
 [1, 2, 3].sort.slice(0)
 
-==> 032.rb 18 <==
+==> 034.rb 18 <==
 [1, 2, 3].sort[0]
 
-==> 033.rb 21 <==
+==> 035.rb 21 <==
 [1, 2, 3].sort.[](0)
 
-==> 034.rb 33 <==
+==> 036.rb 33 <==
 foo.sort_by { |x| x.foo }.[](-1)
 
-==> 035.rb 31 <==
+==> 037.rb 31 <==
 [1, 2, 3].sort_by(&:foo).at(0)
 
-==> 036.rb 31 <==
+==> 038.rb 33 <==
+[1, 2, 3]&.sort_by(&:foo)&.at(0)
+
+==> 039.rb 31 <==
 [1, 2].sort_by(&:foo).slice(0)
 
-==> 037.rb 35 <==
+==> 040.rb 35 <==
 [1, 2, 3].sort_by(&:foo).slice(-1)
 
-==> 038.rb 19 <==
+==> 041.rb 19 <==
 [1, 2, 3].sort[-1]
 
-==> 039.rb 25 <==
+==> 042.rb 25 <==
 [1, 2].sort_by(&:foo)[0]
 
-==> 040.rb 30 <==
+==> 043.rb 30 <==
 foo.sort_by { |x| x.foo }[-1]
 
-==> 041.rb 23 <==
+==> 044.rb 23 <==
 [1, 2, 3].sort.first(1)
-==> 042.rb 45 <==
+==> 045.rb 45 <==
 mongo_client["users"].find.sort(_id: 1).first
-==> 043.rb 21 <==
+==> 046.rb 21 <==
 [1, 2, 3].sort!.first
-==> 044.rb 36 <==
+==> 047.rb 36 <==
 [1, 2, 3].sort_by!(&:something).last
-==> 045.rb 28 <==
+==> 048.rb 28 <==
 [1, 2, 3].sort_by { |x| -x }
-==> 046.rb 15 <==
+==> 049.rb 15 <==
 [1, 2, 3].first
-==> 047.rb 27 <==
+==> 050.rb 27 <==
 [[1, 2], [3, 4]].first.sort
-==> 048.rb 23 <==
+==> 051.rb 23 <==
 [2, 1, 3].sort_by.first
-==> 049.rb 36 <==
+==> 052.rb 36 <==
 x.sort_by { |y| y.foo || bar }.last
 
-==> 050.rb 17 <==
+==> 053.rb 17 <==
 [1, 2, 3].sort[1]
-==> 051.rb 31 <==
+==> 054.rb 31 <==
 [1, 2, 3].sort_by(&:foo).at(-2)
-==> 052.rb 43 <==
+==> 055.rb 43 <==
 mongo_client["users"].find.sort(_id: 1)[-1]
-==> 053.rb 28 <==
+==> 056.rb 28 <==
 foo.sort { _2 <=> _1 }.last
 
-==> 054.rb 38 <==
+==> 057.rb 38 <==
 [1, 2, 3].sort_by { _1.length }.first
 
-==> 055.rb 35 <==
+==> 058.rb 35 <==
 [1, 2, 3].sort_by { _1.foo }.at(0)
 
-==> 056.rb 36 <==
+==> 059.rb 36 <==
 [1, 2, 3]&.sort_by { _1.foo }.at(0)
 
-==> 057.rb 37 <==
+==> 060.rb 37 <==
 [1, 2, 3]&.sort_by { _1.foo }&.at(0)
 

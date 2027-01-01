@@ -12,71 +12,44 @@ Style/SafeNavigation:
 foo.bar
 ==> 001.rb 8 <==
 foo&.bar
-==> 002.rb 8 <==
-nil&.bar
 ==> 003.rb 16 <==
 x.foo? && x.bar?
 ==> 004.rb 18 <==
 x&.foo? && x&.bar?
-==> 005.rb 16 <==
-foo && foo[:bar]
 ==> 006.rb 39 <==
 return if foo[:bar] && foo[:baz].blank?
 ==> 007.rb 16 <==
 foo && !foo.bar?
-==> 008.rb 23 <==
-user && user.thing.nil?
 ==> 009.rb 26 <==
 user && user.one.two.three
 ==> 010.rb 52 <==
 user && user.thing.plus.another { |a| a}.other_thing
-==> 011.rb 45 <==
-user && user.thing.plus.some.other_thing.nil?
 ==> 012.rb 25 <==
 user && user.thing.blank?
 ==> 013.rb 20 <==
 foo && !foo.bar.baz?
-==> 014.rb 18 <==
-foo.bar > 2 if foo
 ==> 015.rb 23 <==
 foo.bar =~ /baz/ if foo
 ==> 016.rb 23 <==
 foo.bar !~ /baz/ if foo
-==> 017.rb 22 <==
-foo.bar <=> baz if foo
 ==> 018.rb 18 <==
 foo && foo.bar > 2
-==> 019.rb 23 <==
-foo && foo.bar =~ /baz/
 ==> 020.rb 23 <==
 foo && foo.bar !~ /baz/
 ==> 021.rb 17 <==
 foo && foo.empty?
-==> 022.rb 22 <==
-foo && foo.bar <=> baz
 ==> 023.rb 22 <==
 foo && foo.bar.baz > 2
 ==> 024.rb 22 <==
 foo.bar.baz > 2 if foo
-==> 025.rb 27 <==
-obj.do_something unless obj
 ==> 026.rb 24 <==
 obj.do_something if !obj
 ==> 027.rb 16 <==
 foo + bar if foo
-==> 028.rb 20 <==
-foo.baz + bar if foo
 ==> 029.rb 20 <==
 foo.baz = bar if foo
 ==> 030.rb 25 <==
 obj && !obj&.do_something
-==> 031.rb 43 <==
-if foo
-  something
-elsif bar
-  bar.baz
-end
-
 ==> 032.rb 64 <==
 if foo
   # a random comment
@@ -85,33 +58,14 @@ end
 
 ==> 033.rb 19 <==
 foo(bar.baz) if bar
-==> 034.rb 16 <==
-foo unless nil?
-
 ==> 035.rb 36 <==
 foo? && !((x.bar? || y.baz?) && z?)
-
-==> 036.rb 39 <==
-x? && y? do |b|
-  b.foo? && b.bar?
-end
 
 ==> 037.rb 25 <==
 (x? + (y? && z?)) && !w?
 
 ==> 038.rb 23 <==
 x? && (y? || z? && w?)
-
-==> 039.rb 99 <==
-# Comment 1
-if x
-  # Comment 2
-  x.each do
-    # Comment 3
-    # Comment 4
-  end
-  # Comment 5
-end
 
 ==> 040.rb 45 <==
 something.each do
@@ -121,11 +75,6 @@ end
 ==> 041.rb 44 <==
 something.each do
   fail foo.bar if foo
-end
-
-==> 042.rb 44 <==
-something.each do
-  next foo.bar if foo
 end
 
 ==> 043.rb 45 <==
@@ -138,11 +87,6 @@ something.each do
   return foo.bar if foo
 end
 
-==> 045.rb 45 <==
-something.each do
-  throw foo.bar if foo
-end
-
 ==> 046.rb 45 <==
 something.each do
   yield foo.bar if foo
@@ -151,23 +95,14 @@ end
 ==> 047.rb 16 <==
 foo.to_i if foo
 
-==> 048.rb 25 <==
-foo && foo&.do_something
-
 ==> 049.rb 21 <==
 foo[1].bar if foo[1]
 
 ==> 050.rb 15 <==
 foo.bar if foo
 
-==> 051.rb 20 <==
-foo.bar(baz) if foo
-
 ==> 052.rb 29 <==
 foo.bar { |e| e.qux } if foo
-
-==> 053.rb 34 <==
-foo.bar(baz) { |e| e.qux } if foo
 
 ==> 054.rb 38 <==
 foo.one.two(baz) { |e| e.qux } if foo
@@ -175,17 +110,11 @@ foo.one.two(baz) { |e| e.qux } if foo
 ==> 055.rb 35 <==
 foo.one.two(baz) { _1.qux } if foo
 
-==> 056.rb 20 <==
-foo.bar unless !foo
-
 ==> 057.rb 25 <==
 foo.bar(baz) unless !foo
 
 ==> 058.rb 34 <==
 foo.bar { |e| e.qux } unless !foo
-
-==> 059.rb 39 <==
-foo.bar(baz) { |e| e.qux } unless !foo
 
 ==> 060.rb 24 <==
 foo.bar unless foo.nil?
@@ -193,17 +122,11 @@ foo.bar unless foo.nil?
 ==> 061.rb 29 <==
 foo.bar(baz) unless foo.nil?
 
-==> 062.rb 38 <==
-foo.bar { |e| e.qux } unless foo.nil?
-
 ==> 063.rb 43 <==
 foo.bar(baz) { |e| e.qux } unless foo.nil?
 
 ==> 064.rb 47 <==
 foo.one.two(baz) { |e| e.qux } unless foo.nil?
-
-==> 065.rb 21 <==
-foo.bar if !foo.nil?
 
 ==> 066.rb 26 <==
 foo.bar(baz) if !foo.nil?
@@ -211,14 +134,8 @@ foo.bar(baz) if !foo.nil?
 ==> 067.rb 35 <==
 foo.bar { |e| e.qux } if !foo.nil?
 
-==> 068.rb 40 <==
-foo.bar(baz) { |e| e.qux } if !foo.nil?
-
 ==> 069.rb 44 <==
 foo.one.two(baz) { |e| e.qux } if !foo.nil?
-
-==> 070.rb 32 <==
-foo if foo && foo.bar # comment
 
 ==> 071.rb 21 <==
 if foo
@@ -228,11 +145,6 @@ end
 ==> 072.rb 26 <==
 if foo
   foo.bar(baz)
-end
-
-==> 073.rb 35 <==
-if foo
-  foo.bar { |e| e.qux }
 end
 
 ==> 074.rb 40 <==
@@ -245,11 +157,6 @@ if !foo.nil?
   foo.bar
 end
 
-==> 076.rb 32 <==
-if !foo.nil?
-  foo.bar(baz)
-end
-
 ==> 077.rb 41 <==
 if !foo.nil?
   foo.bar { |e| e.qux }
@@ -258,11 +165,6 @@ end
 ==> 078.rb 46 <==
 if !foo.nil?
   foo.bar(baz) { |e| e.qux }
-end
-
-==> 079.rb 30 <==
-unless foo.nil?
-  foo.bar
 end
 
 ==> 080.rb 35 <==
@@ -275,11 +177,6 @@ unless foo.nil?
   foo.bar { |e| e.qux }
 end
 
-==> 082.rb 49 <==
-unless foo.nil?
-  foo.bar(baz) { |e| e.qux }
-end
-
 ==> 083.rb 26 <==
 unless !foo
   foo.bar
@@ -290,22 +187,10 @@ unless !foo
   foo.bar(baz)
 end
 
-==> 085.rb 40 <==
-unless !foo
-  foo.bar { |e| e.qux }
-end
-
 ==> 086.rb 45 <==
 unless !foo
   foo.bar(baz) { |e| e.qux }
 end
-
-==> 087.rb 78 <==
-if foo # hello
-  # this is a comment
-  # another comment
-  foo.bar
-end # bye!
 
 ==> 088.rb 72 <==
 # comment one
@@ -323,26 +208,17 @@ else
   something
 end
 
-==> 090.rb 32 <==
-!foo.nil? ? foo.bar : something
-
 ==> 091.rb 23 <==
 foo ? foo[index] : nil
 
 ==> 092.rb 36 <==
 foo ? foo[index].do_something : nil
 
-==> 093.rb 27 <==
-foo ? foo[index] = 1 : nil
-
 ==> 094.rb 32 <==
 foo.nil? ? nil : foo.foo[index]
 
 ==> 095.rb 21 <==
 foo ? foo::foo : nil
-
-==> 096.rb 26 <==
-foo.nil? ? nil : foo * 42
 
 ==> 097.rb 46 <==
 %{variable}.nil? ? nil : %{variable}.foo * 42
@@ -352,17 +228,11 @@ puts(foo ? foo.bar : nil)
 
 results << (foo ? foo.bar : nil)
 
-==> 099.rb 27 <==
-foo ? foo&.[](index) : nil
-
 ==> 100.rb 28 <==
 foo ? foo&.[]=(index) : nil
 
 ==> 101.rb 27 <==
 foo.nil? ? nil : foo.*(42)
-
-==> 102.rb 33 <==
-results[0] = foo ? foo.bar : nil
 
 ==> 103.rb 95 <==
 foo ? foo.bar : nil
@@ -373,15 +243,10 @@ foo.nil? ? nil : foo.bar
 
 !foo ? nil : foo.bar
 
-==> 104.rb 20 <==
-!foo.nil? && foo.bar
 ==> 105.rb 25 <==
 !foo.nil? && foo.bar(baz)
 ==> 106.rb 35 <==
 !foo.nil? && foo.bar { |e| e.qux }
-
-==> 107.rb 40 <==
-!foo.nil? && foo.bar(baz) { |e| e.qux }
 
 ==> 108.rb 16 <==
 foo && foo.to_i
@@ -389,17 +254,11 @@ foo && foo.to_i
 ==> 109.rb 15 <==
 foo && foo.bar
 
-==> 110.rb 24 <==
-foo&.bar && foo.bar.baz
-
 ==> 111.rb 33 <==
 foo.bar&.baz && foo.bar.baz.quux
 
 ==> 112.rb 30 <==
 foo && foo.bar && foo.bar.baz
-
-==> 113.rb 20 <==
-foo && foo.bar(baz)
 
 ==> 114.rb 29 <==
 foo && foo.bar { |e| e.qux }
@@ -407,34 +266,20 @@ foo && foo.bar { |e| e.qux }
 ==> 115.rb 34 <==
 foo && foo.bar(baz) { |e| e.qux }
 
-==> 116.rb 34 <==
-if foo && foo.bar
-  something
-end
-
 ==> 117.rb 22 <==
 foo && foo.bar && bar
 
 ==> 118.rb 23 <==
 foo && foo.bar && bar?
 
-==> 119.rb 22 <==
-bar && foo && foo.bar
-
 ==> 120.rb 23 <==
 bar? && foo && foo.bar
-
-==> 121.rb 19 <==
-foo && foo.one.two
 
 ==> 122.rb 24 <==
 foo && foo.one.two(baz)
 
 ==> 123.rb 26 <==
 foo && foo.one.two(&:baz)
-
-==> 124.rb 38 <==
-foo && foo.one.two(baz) { |e| e.qux }
 
 ==> 125.rb 29 <==
 foo&.bar ? foo.bar.baz : nil
@@ -444,22 +289,15 @@ if foo&.bar
   foo.bar.baz
 end
 
-==> 127.rb 19 <==
-foo.nil? || foo.bar
 ==> 128.rb 24 <==
 foo.nil? || foo.bar(baz)
 ==> 129.rb 34 <==
 foo.nil? || foo.bar { |e| e.qux }
 
-==> 130.rb 39 <==
-foo.nil? || foo.bar(baz) { |e| e.qux }
-
 ==> 131.rb 15 <==
 !foo || foo.bar
 ==> 132.rb 20 <==
 !foo || foo.bar(baz)
-==> 133.rb 29 <==
-!foo || foo.bar { |e| e.qux }
 ==> 134.rb 35 <==
 !foo || foo.bar(baz) { |e| e.qux }
 
@@ -468,19 +306,9 @@ something.each do
   break FOO.bar if FOO
 end
 
-==> 136.rb 44 <==
-something.each do
-  fail FOO.bar if FOO
-end
-
 ==> 137.rb 44 <==
 something.each do
   next FOO.bar if FOO
-end
-
-==> 138.rb 45 <==
-something.each do
-  raise FOO.bar if FOO
 end
 
 ==> 139.rb 46 <==
@@ -493,19 +321,11 @@ something.each do
   throw FOO.bar if FOO
 end
 
-==> 141.rb 45 <==
-something.each do
-  yield FOO.bar if FOO
-end
-
 ==> 142.rb 16 <==
 FOO.to_i if FOO
 
 ==> 143.rb 25 <==
 FOO && FOO&.do_something
-
-==> 144.rb 21 <==
-FOO[1].bar if FOO[1]
 
 ==> 145.rb 15 <==
 FOO.bar if FOO
@@ -513,17 +333,11 @@ FOO.bar if FOO
 ==> 146.rb 20 <==
 FOO.bar(baz) if FOO
 
-==> 147.rb 29 <==
-FOO.bar { |e| e.qux } if FOO
-
 ==> 148.rb 34 <==
 FOO.bar(baz) { |e| e.qux } if FOO
 
 ==> 149.rb 38 <==
 FOO.one.two(baz) { |e| e.qux } if FOO
-
-==> 150.rb 35 <==
-FOO.one.two(baz) { _1.qux } if FOO
 
 ==> 151.rb 20 <==
 FOO.bar unless !FOO
@@ -531,14 +345,8 @@ FOO.bar unless !FOO
 ==> 152.rb 25 <==
 FOO.bar(baz) unless !FOO
 
-==> 153.rb 34 <==
-FOO.bar { |e| e.qux } unless !FOO
-
 ==> 154.rb 39 <==
 FOO.bar(baz) { |e| e.qux } unless !FOO
-
-==> 155.rb 24 <==
-FOO.bar unless FOO.nil?
 
 ==> 156.rb 29 <==
 FOO.bar(baz) unless FOO.nil?
@@ -546,17 +354,11 @@ FOO.bar(baz) unless FOO.nil?
 ==> 157.rb 38 <==
 FOO.bar { |e| e.qux } unless FOO.nil?
 
-==> 158.rb 43 <==
-FOO.bar(baz) { |e| e.qux } unless FOO.nil?
-
 ==> 159.rb 47 <==
 FOO.one.two(baz) { |e| e.qux } unless FOO.nil?
 
 ==> 160.rb 21 <==
 FOO.bar if !FOO.nil?
-
-==> 161.rb 26 <==
-FOO.bar(baz) if !FOO.nil?
 
 ==> 162.rb 35 <==
 FOO.bar { |e| e.qux } if !FOO.nil?
@@ -564,20 +366,12 @@ FOO.bar { |e| e.qux } if !FOO.nil?
 ==> 163.rb 40 <==
 FOO.bar(baz) { |e| e.qux } if !FOO.nil?
 
-==> 164.rb 44 <==
-FOO.one.two(baz) { |e| e.qux } if !FOO.nil?
-
 ==> 165.rb 32 <==
 foo if FOO && FOO.bar # comment
 
 ==> 166.rb 21 <==
 if FOO
   FOO.bar
-end
-
-==> 167.rb 26 <==
-if FOO
-  FOO.bar(baz)
 end
 
 ==> 168.rb 35 <==
@@ -590,19 +384,9 @@ if FOO
   FOO.bar(baz) { |e| e.qux }
 end
 
-==> 170.rb 27 <==
-if !FOO.nil?
-  FOO.bar
-end
-
 ==> 171.rb 32 <==
 if !FOO.nil?
   FOO.bar(baz)
-end
-
-==> 172.rb 41 <==
-if !FOO.nil?
-  FOO.bar { |e| e.qux }
 end
 
 ==> 173.rb 46 <==
@@ -615,11 +399,6 @@ unless FOO.nil?
   FOO.bar
 end
 
-==> 175.rb 35 <==
-unless FOO.nil?
-  FOO.bar(baz)
-end
-
 ==> 176.rb 44 <==
 unless FOO.nil?
   FOO.bar { |e| e.qux }
@@ -630,11 +409,6 @@ unless FOO.nil?
   FOO.bar(baz) { |e| e.qux }
 end
 
-==> 178.rb 26 <==
-unless !FOO
-  FOO.bar
-end
-
 ==> 179.rb 31 <==
 unless !FOO
   FOO.bar(baz)
@@ -643,11 +417,6 @@ end
 ==> 180.rb 40 <==
 unless !FOO
   FOO.bar { |e| e.qux }
-end
-
-==> 181.rb 45 <==
-unless !FOO
-  FOO.bar(baz) { |e| e.qux }
 end
 
 ==> 182.rb 78 <==
@@ -666,27 +435,14 @@ def foobar
   end
 end
 
-==> 184.rb 38 <==
-if FOO
-  FOO.bar
-else
-  something
-end
-
 ==> 185.rb 32 <==
 !FOO.nil? ? FOO.bar : something
 
 ==> 186.rb 23 <==
 FOO ? FOO[index] : nil
 
-==> 187.rb 36 <==
-FOO ? FOO[index].do_something : nil
-
 ==> 188.rb 27 <==
 FOO ? FOO[index] = 1 : nil
-
-==> 189.rb 32 <==
-FOO.nil? ? nil : FOO.foo[index]
 
 ==> 190.rb 21 <==
 FOO ? FOO::foo : nil
@@ -694,19 +450,11 @@ FOO ? FOO::foo : nil
 ==> 191.rb 26 <==
 FOO.nil? ? nil : FOO * 42
 
-==> 192.rb 60 <==
-puts(FOO ? FOO.bar : nil)
-
-results << (FOO ? FOO.bar : nil)
-
 ==> 193.rb 27 <==
 FOO ? FOO&.[](index) : nil
 
 ==> 194.rb 28 <==
 FOO ? FOO&.[]=(index) : nil
-
-==> 195.rb 27 <==
-FOO.nil? ? nil : FOO.*(42)
 
 ==> 196.rb 33 <==
 results[0] = FOO ? FOO.bar : nil
@@ -720,15 +468,10 @@ FOO.nil? ? nil : FOO.bar
 
 !FOO ? nil : FOO.bar
 
-==> 198.rb 20 <==
-!FOO.nil? && FOO.bar
 ==> 199.rb 25 <==
 !FOO.nil? && FOO.bar(baz)
 ==> 200.rb 35 <==
 !FOO.nil? && FOO.bar { |e| e.qux }
-
-==> 201.rb 40 <==
-!FOO.nil? && FOO.bar(baz) { |e| e.qux }
 
 ==> 202.rb 16 <==
 FOO && FOO.to_i
@@ -736,23 +479,14 @@ FOO && FOO.to_i
 ==> 203.rb 15 <==
 FOO && FOO.bar
 
-==> 204.rb 24 <==
-FOO&.bar && FOO.bar.baz
-
 ==> 205.rb 33 <==
 FOO.bar&.baz && FOO.bar.baz.quux
-
-==> 206.rb 30 <==
-FOO && FOO.bar && FOO.bar.baz
 
 ==> 207.rb 20 <==
 FOO && FOO.bar(baz)
 
 ==> 208.rb 29 <==
 FOO && FOO.bar { |e| e.qux }
-
-==> 209.rb 34 <==
-FOO && FOO.bar(baz) { |e| e.qux }
 
 ==> 210.rb 34 <==
 if FOO && FOO.bar
@@ -762,26 +496,17 @@ end
 ==> 211.rb 22 <==
 FOO && FOO.bar && bar
 
-==> 212.rb 23 <==
-FOO && FOO.bar && bar?
-
 ==> 213.rb 22 <==
 bar && FOO && FOO.bar
 
 ==> 214.rb 23 <==
 bar? && FOO && FOO.bar
 
-==> 215.rb 19 <==
-FOO && FOO.one.two
-
 ==> 216.rb 24 <==
 FOO && FOO.one.two(baz)
 
 ==> 217.rb 26 <==
 FOO && FOO.one.two(&:baz)
-
-==> 218.rb 38 <==
-FOO && FOO.one.two(baz) { |e| e.qux }
 
 ==> 219.rb 29 <==
 FOO&.bar ? FOO.bar.baz : nil
@@ -791,29 +516,17 @@ if FOO&.bar
   FOO.bar.baz
 end
 
-==> 221.rb 19 <==
-FOO.nil? || FOO.bar
 ==> 222.rb 24 <==
 FOO.nil? || FOO.bar(baz)
-==> 223.rb 34 <==
-FOO.nil? || FOO.bar { |e| e.qux }
-
 ==> 224.rb 39 <==
 FOO.nil? || FOO.bar(baz) { |e| e.qux }
 
 ==> 225.rb 15 <==
 !FOO || FOO.bar
-==> 226.rb 20 <==
-!FOO || FOO.bar(baz)
 ==> 227.rb 29 <==
 !FOO || FOO.bar { |e| e.qux }
 ==> 228.rb 35 <==
 !FOO || FOO.bar(baz) { |e| e.qux }
-
-==> 229.rb 55 <==
-something.each do
-  break FOO::BAR.bar if FOO::BAR
-end
 
 ==> 230.rb 54 <==
 something.each do
@@ -823,11 +536,6 @@ end
 ==> 231.rb 54 <==
 something.each do
   next FOO::BAR.bar if FOO::BAR
-end
-
-==> 232.rb 55 <==
-something.each do
-  raise FOO::BAR.bar if FOO::BAR
 end
 
 ==> 233.rb 56 <==
@@ -840,25 +548,14 @@ something.each do
   throw FOO::BAR.bar if FOO::BAR
 end
 
-==> 235.rb 55 <==
-something.each do
-  yield FOO::BAR.bar if FOO::BAR
-end
-
 ==> 236.rb 26 <==
 FOO::BAR.to_i if FOO::BAR
 
 ==> 237.rb 35 <==
 FOO::BAR && FOO::BAR&.do_something
 
-==> 238.rb 31 <==
-FOO::BAR[1].bar if FOO::BAR[1]
-
 ==> 239.rb 25 <==
 FOO::BAR.bar if FOO::BAR
-
-==> 240.rb 30 <==
-FOO::BAR.bar(baz) if FOO::BAR
 
 ==> 241.rb 39 <==
 FOO::BAR.bar { |e| e.qux } if FOO::BAR
@@ -866,17 +563,11 @@ FOO::BAR.bar { |e| e.qux } if FOO::BAR
 ==> 242.rb 44 <==
 FOO::BAR.bar(baz) { |e| e.qux } if FOO::BAR
 
-==> 243.rb 48 <==
-FOO::BAR.one.two(baz) { |e| e.qux } if FOO::BAR
-
 ==> 244.rb 45 <==
 FOO::BAR.one.two(baz) { _1.qux } if FOO::BAR
 
 ==> 245.rb 30 <==
 FOO::BAR.bar unless !FOO::BAR
-
-==> 246.rb 35 <==
-FOO::BAR.bar(baz) unless !FOO::BAR
 
 ==> 247.rb 44 <==
 FOO::BAR.bar { |e| e.qux } unless !FOO::BAR
@@ -884,17 +575,11 @@ FOO::BAR.bar { |e| e.qux } unless !FOO::BAR
 ==> 248.rb 49 <==
 FOO::BAR.bar(baz) { |e| e.qux } unless !FOO::BAR
 
-==> 249.rb 34 <==
-FOO::BAR.bar unless FOO::BAR.nil?
-
 ==> 250.rb 39 <==
 FOO::BAR.bar(baz) unless FOO::BAR.nil?
 
 ==> 251.rb 48 <==
 FOO::BAR.bar { |e| e.qux } unless FOO::BAR.nil?
-
-==> 252.rb 53 <==
-FOO::BAR.bar(baz) { |e| e.qux } unless FOO::BAR.nil?
 
 ==> 253.rb 57 <==
 FOO::BAR.one.two(baz) { |e| e.qux } unless FOO::BAR.nil?
@@ -902,25 +587,14 @@ FOO::BAR.one.two(baz) { |e| e.qux } unless FOO::BAR.nil?
 ==> 254.rb 31 <==
 FOO::BAR.bar if !FOO::BAR.nil?
 
-==> 255.rb 36 <==
-FOO::BAR.bar(baz) if !FOO::BAR.nil?
-
 ==> 256.rb 45 <==
 FOO::BAR.bar { |e| e.qux } if !FOO::BAR.nil?
-
-==> 257.rb 50 <==
-FOO::BAR.bar(baz) { |e| e.qux } if !FOO::BAR.nil?
 
 ==> 258.rb 54 <==
 FOO::BAR.one.two(baz) { |e| e.qux } if !FOO::BAR.nil?
 
 ==> 259.rb 42 <==
 foo if FOO::BAR && FOO::BAR.bar # comment
-
-==> 260.rb 31 <==
-if FOO::BAR
-  FOO::BAR.bar
-end
 
 ==> 261.rb 36 <==
 if FOO::BAR
@@ -930,11 +604,6 @@ end
 ==> 262.rb 45 <==
 if FOO::BAR
   FOO::BAR.bar { |e| e.qux }
-end
-
-==> 263.rb 50 <==
-if FOO::BAR
-  FOO::BAR.bar(baz) { |e| e.qux }
 end
 
 ==> 264.rb 37 <==
@@ -947,11 +616,6 @@ if !FOO::BAR.nil?
   FOO::BAR.bar(baz)
 end
 
-==> 266.rb 51 <==
-if !FOO::BAR.nil?
-  FOO::BAR.bar { |e| e.qux }
-end
-
 ==> 267.rb 56 <==
 if !FOO::BAR.nil?
   FOO::BAR.bar(baz) { |e| e.qux }
@@ -960,11 +624,6 @@ end
 ==> 268.rb 40 <==
 unless FOO::BAR.nil?
   FOO::BAR.bar
-end
-
-==> 269.rb 45 <==
-unless FOO::BAR.nil?
-  FOO::BAR.bar(baz)
 end
 
 ==> 270.rb 54 <==
@@ -977,19 +636,9 @@ unless FOO::BAR.nil?
   FOO::BAR.bar(baz) { |e| e.qux }
 end
 
-==> 272.rb 36 <==
-unless !FOO::BAR
-  FOO::BAR.bar
-end
-
 ==> 273.rb 41 <==
 unless !FOO::BAR
   FOO::BAR.bar(baz)
-end
-
-==> 274.rb 50 <==
-unless !FOO::BAR
-  FOO::BAR.bar { |e| e.qux }
 end
 
 ==> 275.rb 55 <==
@@ -1004,15 +653,6 @@ if FOO::BAR # hello
   FOO::BAR.bar
 end # bye!
 
-==> 277.rb 82 <==
-# comment one
-def foobar
-  if FOO::BAR
-    # comment 2
-    FOO::BAR.bar
-  end
-end
-
 ==> 278.rb 48 <==
 if FOO::BAR
   FOO::BAR.bar
@@ -1023,17 +663,11 @@ end
 ==> 279.rb 42 <==
 !FOO::BAR.nil? ? FOO::BAR.bar : something
 
-==> 280.rb 33 <==
-FOO::BAR ? FOO::BAR[index] : nil
-
 ==> 281.rb 46 <==
 FOO::BAR ? FOO::BAR[index].do_something : nil
 
 ==> 282.rb 37 <==
 FOO::BAR ? FOO::BAR[index] = 1 : nil
-
-==> 283.rb 42 <==
-FOO::BAR.nil? ? nil : FOO::BAR.foo[index]
 
 ==> 284.rb 31 <==
 FOO::BAR ? FOO::BAR::foo : nil
@@ -1041,47 +675,24 @@ FOO::BAR ? FOO::BAR::foo : nil
 ==> 285.rb 36 <==
 FOO::BAR.nil? ? nil : FOO::BAR * 42
 
-==> 286.rb 80 <==
-puts(FOO::BAR ? FOO::BAR.bar : nil)
-
-results << (FOO::BAR ? FOO::BAR.bar : nil)
-
 ==> 287.rb 37 <==
 FOO::BAR ? FOO::BAR&.[](index) : nil
 
 ==> 288.rb 38 <==
 FOO::BAR ? FOO::BAR&.[]=(index) : nil
 
-==> 289.rb 37 <==
-FOO::BAR.nil? ? nil : FOO::BAR.*(42)
-
 ==> 290.rb 43 <==
 results[0] = FOO::BAR ? FOO::BAR.bar : nil
-
-==> 291.rb 135 <==
-FOO::BAR ? FOO::BAR.bar : nil
-
-FOO::BAR.nil? ? nil : FOO::BAR.bar
-
-!FOO::BAR.nil? ? FOO::BAR.bar : nil
-
-!FOO::BAR ? nil : FOO::BAR.bar
 
 ==> 292.rb 30 <==
 !FOO::BAR.nil? && FOO::BAR.bar
 ==> 293.rb 35 <==
 !FOO::BAR.nil? && FOO::BAR.bar(baz)
-==> 294.rb 45 <==
-!FOO::BAR.nil? && FOO::BAR.bar { |e| e.qux }
-
 ==> 295.rb 50 <==
 !FOO::BAR.nil? && FOO::BAR.bar(baz) { |e| e.qux }
 
 ==> 296.rb 26 <==
 FOO::BAR && FOO::BAR.to_i
-
-==> 297.rb 25 <==
-FOO::BAR && FOO::BAR.bar
 
 ==> 298.rb 34 <==
 FOO::BAR&.bar && FOO::BAR.bar.baz
@@ -1089,17 +700,11 @@ FOO::BAR&.bar && FOO::BAR.bar.baz
 ==> 299.rb 43 <==
 FOO::BAR.bar&.baz && FOO::BAR.bar.baz.quux
 
-==> 300.rb 45 <==
-FOO::BAR && FOO::BAR.bar && FOO::BAR.bar.baz
-
 ==> 301.rb 30 <==
 FOO::BAR && FOO::BAR.bar(baz)
 
 ==> 302.rb 39 <==
 FOO::BAR && FOO::BAR.bar { |e| e.qux }
-
-==> 303.rb 44 <==
-FOO::BAR && FOO::BAR.bar(baz) { |e| e.qux }
 
 ==> 304.rb 44 <==
 if FOO::BAR && FOO::BAR.bar
@@ -1109,14 +714,8 @@ end
 ==> 305.rb 32 <==
 FOO::BAR && FOO::BAR.bar && bar
 
-==> 306.rb 33 <==
-FOO::BAR && FOO::BAR.bar && bar?
-
 ==> 307.rb 32 <==
 bar && FOO::BAR && FOO::BAR.bar
-
-==> 308.rb 33 <==
-bar? && FOO::BAR && FOO::BAR.bar
 
 ==> 309.rb 29 <==
 FOO::BAR && FOO::BAR.one.two
@@ -1124,43 +723,25 @@ FOO::BAR && FOO::BAR.one.two
 ==> 310.rb 34 <==
 FOO::BAR && FOO::BAR.one.two(baz)
 
-==> 311.rb 36 <==
-FOO::BAR && FOO::BAR.one.two(&:baz)
-
 ==> 312.rb 48 <==
 FOO::BAR && FOO::BAR.one.two(baz) { |e| e.qux }
 
 ==> 313.rb 39 <==
 FOO::BAR&.bar ? FOO::BAR.bar.baz : nil
 
-==> 314.rb 40 <==
-if FOO::BAR&.bar
-  FOO::BAR.bar.baz
-end
-
 ==> 315.rb 29 <==
 FOO::BAR.nil? || FOO::BAR.bar
 ==> 316.rb 34 <==
 FOO::BAR.nil? || FOO::BAR.bar(baz)
-==> 317.rb 44 <==
-FOO::BAR.nil? || FOO::BAR.bar { |e| e.qux }
-
 ==> 318.rb 49 <==
 FOO::BAR.nil? || FOO::BAR.bar(baz) { |e| e.qux }
 
 ==> 319.rb 25 <==
 !FOO::BAR || FOO::BAR.bar
-==> 320.rb 30 <==
-!FOO::BAR || FOO::BAR.bar(baz)
 ==> 321.rb 39 <==
 !FOO::BAR || FOO::BAR.bar { |e| e.qux }
 ==> 322.rb 45 <==
 !FOO::BAR || FOO::BAR.bar(baz) { |e| e.qux }
-
-==> 323.rb 47 <==
-something.each do
-  break @foo.bar if @foo
-end
 
 ==> 324.rb 46 <==
 something.each do
@@ -1172,19 +753,9 @@ something.each do
   next @foo.bar if @foo
 end
 
-==> 326.rb 47 <==
-something.each do
-  raise @foo.bar if @foo
-end
-
 ==> 327.rb 48 <==
 something.each do
   return @foo.bar if @foo
-end
-
-==> 328.rb 47 <==
-something.each do
-  throw @foo.bar if @foo
 end
 
 ==> 329.rb 47 <==
@@ -1195,17 +766,11 @@ end
 ==> 330.rb 18 <==
 @foo.to_i if @foo
 
-==> 331.rb 27 <==
-@foo && @foo&.do_something
-
 ==> 332.rb 23 <==
 @foo[1].bar if @foo[1]
 
 ==> 333.rb 17 <==
 @foo.bar if @foo
-
-==> 334.rb 22 <==
-@foo.bar(baz) if @foo
 
 ==> 335.rb 31 <==
 @foo.bar { |e| e.qux } if @foo
@@ -1213,17 +778,11 @@ end
 ==> 336.rb 36 <==
 @foo.bar(baz) { |e| e.qux } if @foo
 
-==> 337.rb 40 <==
-@foo.one.two(baz) { |e| e.qux } if @foo
-
 ==> 338.rb 37 <==
 @foo.one.two(baz) { _1.qux } if @foo
 
 ==> 339.rb 22 <==
 @foo.bar unless !@foo
-
-==> 340.rb 27 <==
-@foo.bar(baz) unless !@foo
 
 ==> 341.rb 36 <==
 @foo.bar { |e| e.qux } unless !@foo
@@ -1231,14 +790,8 @@ end
 ==> 342.rb 41 <==
 @foo.bar(baz) { |e| e.qux } unless !@foo
 
-==> 343.rb 26 <==
-@foo.bar unless @foo.nil?
-
 ==> 344.rb 31 <==
 @foo.bar(baz) unless @foo.nil?
-
-==> 345.rb 40 <==
-@foo.bar { |e| e.qux } unless @foo.nil?
 
 ==> 346.rb 45 <==
 @foo.bar(baz) { |e| e.qux } unless @foo.nil?
@@ -1246,28 +799,17 @@ end
 ==> 347.rb 49 <==
 @foo.one.two(baz) { |e| e.qux } unless @foo.nil?
 
-==> 348.rb 23 <==
-@foo.bar if !@foo.nil?
-
 ==> 349.rb 28 <==
 @foo.bar(baz) if !@foo.nil?
 
 ==> 350.rb 37 <==
 @foo.bar { |e| e.qux } if !@foo.nil?
 
-==> 351.rb 42 <==
-@foo.bar(baz) { |e| e.qux } if !@foo.nil?
-
 ==> 352.rb 46 <==
 @foo.one.two(baz) { |e| e.qux } if !@foo.nil?
 
 ==> 353.rb 34 <==
 foo if @foo && @foo.bar # comment
-
-==> 354.rb 23 <==
-if @foo
-  @foo.bar
-end
 
 ==> 355.rb 28 <==
 if @foo
@@ -1277,11 +819,6 @@ end
 ==> 356.rb 37 <==
 if @foo
   @foo.bar { |e| e.qux }
-end
-
-==> 357.rb 42 <==
-if @foo
-  @foo.bar(baz) { |e| e.qux }
 end
 
 ==> 358.rb 29 <==
@@ -1294,19 +831,9 @@ if !@foo.nil?
   @foo.bar(baz)
 end
 
-==> 360.rb 43 <==
-if !@foo.nil?
-  @foo.bar { |e| e.qux }
-end
-
 ==> 361.rb 48 <==
 if !@foo.nil?
   @foo.bar(baz) { |e| e.qux }
-end
-
-==> 362.rb 32 <==
-unless @foo.nil?
-  @foo.bar
 end
 
 ==> 363.rb 37 <==
@@ -1319,11 +846,6 @@ unless @foo.nil?
   @foo.bar { |e| e.qux }
 end
 
-==> 365.rb 51 <==
-unless @foo.nil?
-  @foo.bar(baz) { |e| e.qux }
-end
-
 ==> 366.rb 28 <==
 unless !@foo
   @foo.bar
@@ -1332,11 +854,6 @@ end
 ==> 367.rb 33 <==
 unless !@foo
   @foo.bar(baz)
-end
-
-==> 368.rb 42 <==
-unless !@foo
-  @foo.bar { |e| e.qux }
 end
 
 ==> 369.rb 47 <==
@@ -1351,15 +868,6 @@ if @foo # hello
   @foo.bar
 end # bye!
 
-==> 371.rb 74 <==
-# comment one
-def foobar
-  if @foo
-    # comment 2
-    @foo.bar
-  end
-end
-
 ==> 372.rb 40 <==
 if @foo
   @foo.bar
@@ -1370,23 +878,14 @@ end
 ==> 373.rb 34 <==
 !@foo.nil? ? @foo.bar : something
 
-==> 374.rb 25 <==
-@foo ? @foo[index] : nil
-
 ==> 375.rb 38 <==
 @foo ? @foo[index].do_something : nil
 
 ==> 376.rb 29 <==
 @foo ? @foo[index] = 1 : nil
 
-==> 377.rb 34 <==
-@foo.nil? ? nil : @foo.foo[index]
-
 ==> 378.rb 23 <==
 @foo ? @foo::foo : nil
-
-==> 379.rb 28 <==
-@foo.nil? ? nil : @foo * 42
 
 ==> 380.rb 64 <==
 puts(@foo ? @foo.bar : nil)
@@ -1396,39 +895,21 @@ results << (@foo ? @foo.bar : nil)
 ==> 381.rb 29 <==
 @foo ? @foo&.[](index) : nil
 
-==> 382.rb 30 <==
-@foo ? @foo&.[]=(index) : nil
-
 ==> 383.rb 29 <==
 @foo.nil? ? nil : @foo.*(42)
 
 ==> 384.rb 35 <==
 results[0] = @foo ? @foo.bar : nil
 
-==> 385.rb 103 <==
-@foo ? @foo.bar : nil
-
-@foo.nil? ? nil : @foo.bar
-
-!@foo.nil? ? @foo.bar : nil
-
-!@foo ? nil : @foo.bar
-
 ==> 386.rb 22 <==
 !@foo.nil? && @foo.bar
 ==> 387.rb 27 <==
 !@foo.nil? && @foo.bar(baz)
-==> 388.rb 37 <==
-!@foo.nil? && @foo.bar { |e| e.qux }
-
 ==> 389.rb 42 <==
 !@foo.nil? && @foo.bar(baz) { |e| e.qux }
 
 ==> 390.rb 18 <==
 @foo && @foo.to_i
-
-==> 391.rb 17 <==
-@foo && @foo.bar
 
 ==> 392.rb 26 <==
 @foo&.bar && @foo.bar.baz
@@ -1436,14 +917,8 @@ results[0] = @foo ? @foo.bar : nil
 ==> 393.rb 35 <==
 @foo.bar&.baz && @foo.bar.baz.quux
 
-==> 394.rb 33 <==
-@foo && @foo.bar && @foo.bar.baz
-
 ==> 395.rb 22 <==
 @foo && @foo.bar(baz)
-
-==> 396.rb 31 <==
-@foo && @foo.bar { |e| e.qux }
 
 ==> 397.rb 36 <==
 @foo && @foo.bar(baz) { |e| e.qux }
@@ -1453,6 +928,511 @@ if @foo && @foo.bar
   something
 end
 
-==> 399.rb 24 <==
-@foo && @foo.bar && bar
+==> 400.rb 25 <==
+@foo && @foo.bar && bar?
 
+==> 401.rb 24 <==
+bar && @foo && @foo.bar
+
+==> 403.rb 21 <==
+@foo && @foo.one.two
+
+==> 404.rb 26 <==
+@foo && @foo.one.two(baz)
+
+==> 406.rb 40 <==
+@foo && @foo.one.two(baz) { |e| e.qux }
+
+==> 407.rb 31 <==
+@foo&.bar ? @foo.bar.baz : nil
+
+==> 409.rb 21 <==
+@foo.nil? || @foo.bar
+==> 410.rb 26 <==
+@foo.nil? || @foo.bar(baz)
+==> 412.rb 41 <==
+@foo.nil? || @foo.bar(baz) { |e| e.qux }
+
+==> 414.rb 22 <==
+!@foo || @foo.bar(baz)
+==> 415.rb 31 <==
+!@foo || @foo.bar { |e| e.qux }
+==> 417.rb 49 <==
+something.each do
+  break @@foo.bar if @@foo
+end
+
+==> 418.rb 48 <==
+something.each do
+  fail @@foo.bar if @@foo
+end
+
+==> 420.rb 49 <==
+something.each do
+  raise @@foo.bar if @@foo
+end
+
+==> 421.rb 50 <==
+something.each do
+  return @@foo.bar if @@foo
+end
+
+==> 423.rb 49 <==
+something.each do
+  yield @@foo.bar if @@foo
+end
+
+==> 424.rb 20 <==
+@@foo.to_i if @@foo
+
+==> 426.rb 25 <==
+@@foo[1].bar if @@foo[1]
+
+==> 427.rb 19 <==
+@@foo.bar if @@foo
+
+==> 429.rb 33 <==
+@@foo.bar { |e| e.qux } if @@foo
+
+==> 431.rb 42 <==
+@@foo.one.two(baz) { |e| e.qux } if @@foo
+
+==> 432.rb 39 <==
+@@foo.one.two(baz) { _1.qux } if @@foo
+
+==> 434.rb 29 <==
+@@foo.bar(baz) unless !@@foo
+
+==> 435.rb 38 <==
+@@foo.bar { |e| e.qux } unless !@@foo
+
+==> 437.rb 28 <==
+@@foo.bar unless @@foo.nil?
+
+==> 438.rb 33 <==
+@@foo.bar(baz) unless @@foo.nil?
+
+==> 440.rb 47 <==
+@@foo.bar(baz) { |e| e.qux } unless @@foo.nil?
+
+==> 441.rb 51 <==
+@@foo.one.two(baz) { |e| e.qux } unless @@foo.nil?
+
+==> 443.rb 30 <==
+@@foo.bar(baz) if !@@foo.nil?
+
+==> 444.rb 39 <==
+@@foo.bar { |e| e.qux } if !@@foo.nil?
+
+==> 446.rb 48 <==
+@@foo.one.two(baz) { |e| e.qux } if !@@foo.nil?
+
+==> 448.rb 25 <==
+if @@foo
+  @@foo.bar
+end
+
+==> 449.rb 30 <==
+if @@foo
+  @@foo.bar(baz)
+end
+
+==> 451.rb 44 <==
+if @@foo
+  @@foo.bar(baz) { |e| e.qux }
+end
+
+==> 452.rb 31 <==
+if !@@foo.nil?
+  @@foo.bar
+end
+
+==> 454.rb 45 <==
+if !@@foo.nil?
+  @@foo.bar { |e| e.qux }
+end
+
+==> 455.rb 50 <==
+if !@@foo.nil?
+  @@foo.bar(baz) { |e| e.qux }
+end
+
+==> 457.rb 39 <==
+unless @@foo.nil?
+  @@foo.bar(baz)
+end
+
+==> 458.rb 48 <==
+unless @@foo.nil?
+  @@foo.bar { |e| e.qux }
+end
+
+==> 460.rb 30 <==
+unless !@@foo
+  @@foo.bar
+end
+
+==> 461.rb 35 <==
+unless !@@foo
+  @@foo.bar(baz)
+end
+
+==> 463.rb 49 <==
+unless !@@foo
+  @@foo.bar(baz) { |e| e.qux }
+end
+
+==> 465.rb 76 <==
+# comment one
+def foobar
+  if @@foo
+    # comment 2
+    @@foo.bar
+  end
+end
+
+==> 466.rb 42 <==
+if @@foo
+  @@foo.bar
+else
+  something
+end
+
+==> 468.rb 27 <==
+@@foo ? @@foo[index] : nil
+
+==> 469.rb 40 <==
+@@foo ? @@foo[index].do_something : nil
+
+==> 471.rb 36 <==
+@@foo.nil? ? nil : @@foo.foo[index]
+
+==> 472.rb 25 <==
+@@foo ? @@foo::foo : nil
+
+==> 474.rb 68 <==
+puts(@@foo ? @@foo.bar : nil)
+
+results << (@@foo ? @@foo.bar : nil)
+
+==> 475.rb 31 <==
+@@foo ? @@foo&.[](index) : nil
+
+==> 477.rb 31 <==
+@@foo.nil? ? nil : @@foo.*(42)
+
+==> 478.rb 37 <==
+results[0] = @@foo ? @@foo.bar : nil
+
+==> 480.rb 24 <==
+!@@foo.nil? && @@foo.bar
+==> 482.rb 39 <==
+!@@foo.nil? && @@foo.bar { |e| e.qux }
+
+==> 483.rb 44 <==
+!@@foo.nil? && @@foo.bar(baz) { |e| e.qux }
+
+==> 485.rb 19 <==
+@@foo && @@foo.bar
+
+==> 486.rb 28 <==
+@@foo&.bar && @@foo.bar.baz
+
+==> 488.rb 36 <==
+@@foo && @@foo.bar && @@foo.bar.baz
+
+==> 489.rb 24 <==
+@@foo && @@foo.bar(baz)
+
+==> 491.rb 38 <==
+@@foo && @@foo.bar(baz) { |e| e.qux }
+
+==> 492.rb 38 <==
+if @@foo && @@foo.bar
+  something
+end
+
+==> 494.rb 27 <==
+@@foo && @@foo.bar && bar?
+
+==> 495.rb 26 <==
+bar && @@foo && @@foo.bar
+
+==> 497.rb 23 <==
+@@foo && @@foo.one.two
+
+==> 499.rb 30 <==
+@@foo && @@foo.one.two(&:baz)
+
+==> 500.rb 42 <==
+@@foo && @@foo.one.two(baz) { |e| e.qux }
+
+==> 502.rb 34 <==
+if @@foo&.bar
+  @@foo.bar.baz
+end
+
+==> 503.rb 23 <==
+@@foo.nil? || @@foo.bar
+==> 505.rb 38 <==
+@@foo.nil? || @@foo.bar { |e| e.qux }
+
+==> 506.rb 43 <==
+@@foo.nil? || @@foo.bar(baz) { |e| e.qux }
+
+==> 508.rb 24 <==
+!@@foo || @@foo.bar(baz)
+==> 509.rb 33 <==
+!@@foo || @@foo.bar { |e| e.qux }
+==> 511.rb 47 <==
+something.each do
+  break $FOO.bar if $FOO
+end
+
+==> 512.rb 46 <==
+something.each do
+  fail $FOO.bar if $FOO
+end
+
+==> 514.rb 47 <==
+something.each do
+  raise $FOO.bar if $FOO
+end
+
+==> 516.rb 47 <==
+something.each do
+  throw $FOO.bar if $FOO
+end
+
+==> 517.rb 47 <==
+something.each do
+  yield $FOO.bar if $FOO
+end
+
+==> 519.rb 27 <==
+$FOO && $FOO&.do_something
+
+==> 520.rb 23 <==
+$FOO[1].bar if $FOO[1]
+
+==> 522.rb 22 <==
+$FOO.bar(baz) if $FOO
+
+==> 523.rb 31 <==
+$FOO.bar { |e| e.qux } if $FOO
+
+==> 525.rb 40 <==
+$FOO.one.two(baz) { |e| e.qux } if $FOO
+
+==> 526.rb 37 <==
+$FOO.one.two(baz) { _1.qux } if $FOO
+
+==> 528.rb 27 <==
+$FOO.bar(baz) unless !$FOO
+
+==> 529.rb 36 <==
+$FOO.bar { |e| e.qux } unless !$FOO
+
+==> 531.rb 26 <==
+$FOO.bar unless $FOO.nil?
+
+==> 533.rb 40 <==
+$FOO.bar { |e| e.qux } unless $FOO.nil?
+
+==> 534.rb 45 <==
+$FOO.bar(baz) { |e| e.qux } unless $FOO.nil?
+
+==> 536.rb 23 <==
+$FOO.bar if !$FOO.nil?
+
+==> 537.rb 28 <==
+$FOO.bar(baz) if !$FOO.nil?
+
+==> 539.rb 42 <==
+$FOO.bar(baz) { |e| e.qux } if !$FOO.nil?
+
+==> 540.rb 46 <==
+$FOO.one.two(baz) { |e| e.qux } if !$FOO.nil?
+
+==> 542.rb 23 <==
+if $FOO
+  $FOO.bar
+end
+
+==> 543.rb 28 <==
+if $FOO
+  $FOO.bar(baz)
+end
+
+==> 545.rb 42 <==
+if $FOO
+  $FOO.bar(baz) { |e| e.qux }
+end
+
+==> 546.rb 29 <==
+if !$FOO.nil?
+  $FOO.bar
+end
+
+==> 548.rb 43 <==
+if !$FOO.nil?
+  $FOO.bar { |e| e.qux }
+end
+
+==> 550.rb 32 <==
+unless $FOO.nil?
+  $FOO.bar
+end
+
+==> 551.rb 37 <==
+unless $FOO.nil?
+  $FOO.bar(baz)
+end
+
+==> 553.rb 51 <==
+unless $FOO.nil?
+  $FOO.bar(baz) { |e| e.qux }
+end
+
+==> 554.rb 28 <==
+unless !$FOO
+  $FOO.bar
+end
+
+==> 556.rb 42 <==
+unless !$FOO
+  $FOO.bar { |e| e.qux }
+end
+
+==> 557.rb 47 <==
+unless !$FOO
+  $FOO.bar(baz) { |e| e.qux }
+end
+
+==> 559.rb 74 <==
+# comment one
+def foobar
+  if $FOO
+    # comment 2
+    $FOO.bar
+  end
+end
+
+==> 560.rb 40 <==
+if $FOO
+  $FOO.bar
+else
+  something
+end
+
+==> 562.rb 25 <==
+$FOO ? $FOO[index] : nil
+
+==> 563.rb 38 <==
+$FOO ? $FOO[index].do_something : nil
+
+==> 565.rb 34 <==
+$FOO.nil? ? nil : $FOO.foo[index]
+
+==> 567.rb 28 <==
+$FOO.nil? ? nil : $FOO * 42
+
+==> 568.rb 64 <==
+puts($FOO ? $FOO.bar : nil)
+
+results << ($FOO ? $FOO.bar : nil)
+
+==> 570.rb 30 <==
+$FOO ? $FOO&.[]=(index) : nil
+
+==> 571.rb 29 <==
+$FOO.nil? ? nil : $FOO.*(42)
+
+==> 573.rb 103 <==
+$FOO ? $FOO.bar : nil
+
+$FOO.nil? ? nil : $FOO.bar
+
+!$FOO.nil? ? $FOO.bar : nil
+
+!$FOO ? nil : $FOO.bar
+
+==> 574.rb 22 <==
+!$FOO.nil? && $FOO.bar
+==> 576.rb 37 <==
+!$FOO.nil? && $FOO.bar { |e| e.qux }
+
+==> 577.rb 42 <==
+!$FOO.nil? && $FOO.bar(baz) { |e| e.qux }
+
+==> 579.rb 17 <==
+$FOO && $FOO.bar
+
+==> 580.rb 26 <==
+$FOO&.bar && $FOO.bar.baz
+
+==> 582.rb 33 <==
+$FOO && $FOO.bar && $FOO.bar.baz
+
+==> 584.rb 31 <==
+$FOO && $FOO.bar { |e| e.qux }
+
+==> 585.rb 36 <==
+$FOO && $FOO.bar(baz) { |e| e.qux }
+
+==> 587.rb 24 <==
+$FOO && $FOO.bar && bar
+
+==> 588.rb 25 <==
+$FOO && $FOO.bar && bar?
+
+==> 590.rb 25 <==
+bar? && $FOO && $FOO.bar
+
+==> 591.rb 21 <==
+$FOO && $FOO.one.two
+
+==> 593.rb 28 <==
+$FOO && $FOO.one.two(&:baz)
+
+==> 594.rb 40 <==
+$FOO && $FOO.one.two(baz) { |e| e.qux }
+
+==> 596.rb 32 <==
+if $FOO&.bar
+  $FOO.bar.baz
+end
+
+==> 597.rb 21 <==
+$FOO.nil? || $FOO.bar
+==> 599.rb 36 <==
+$FOO.nil? || $FOO.bar { |e| e.qux }
+
+==> 601.rb 17 <==
+!$FOO || $FOO.bar
+==> 602.rb 22 <==
+!$FOO || $FOO.bar(baz)
+==> 604.rb 37 <==
+!$FOO || $FOO.bar(baz) { |e| e.qux }
+
+==> 605.rb 23 <==
+foo && (bar && bar.y?)
+
+==> 607.rb 31 <==
+foo && foo.x? && bar && bar.y?
+
+==> 608.rb 17 <==
+foo and foo.bar?
+
+==> 610.rb 45 <==
+foo && (foo.bar? && (foo.baz? && foo.quux?))
+
+==> 611.rb 45 <==
+foo && (foo.bar? && (foo.baz? || foo.quux?))
+
+==> 613.rb 32 <==
+foo.bar if foo.respond_to?(:bar)
+==> 614.rb 35 <==
+foo.bar if foo.respond_to?(:foobar)
+==> 616.rb 32 <==
+foo.bar if baz.respond_to?(:foo)

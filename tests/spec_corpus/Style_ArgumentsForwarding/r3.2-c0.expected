@@ -1,4 +1,4 @@
-==> offenses exit=1 27099 <==
+==> offenses exit=1 27537 <==
 003.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
 003.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
 003.rb:2:7: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
@@ -227,32 +227,36 @@
 060.rb:3:7: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
 061.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
 061.rb:2:7: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+062.rb:1:14: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+062.rb:2:7: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
 063.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-063.rb:2:7: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-064.rb:1:12: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-064.rb:2:10: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-065.rb:1:12: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-065.rb:2:13: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-073.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-073.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-073.rb:2:11: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-073.rb:2:18: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-074.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-074.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-074.rb:2:8: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-074.rb:2:15: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+063.rb:2:12: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+065.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+065.rb:2:7: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+066.rb:1:12: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+066.rb:2:10: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+067.rb:1:12: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+067.rb:2:13: C: [Correctable] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
 075.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-075.rb:2:7: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-078.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-078.rb:2:19: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-079.rb:1:19: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-079.rb:2:22: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+075.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+075.rb:2:11: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
+075.rb:2:18: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+076.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
+076.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+076.rb:2:8: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
+076.rb:2:15: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+077.rb:1:9: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
+077.rb:2:7: C: [Correctable] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
 080.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-080.rb:3:14: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-081.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-081.rb:3:14: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+080.rb:2:19: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+081.rb:1:19: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+081.rb:2:22: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+082.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+082.rb:3:14: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+083.rb:1:16: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+083.rb:3:14: C: [Correctable] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
 
-==> autocorrect exit=0 26595 <==
+==> autocorrect exit=0 27025 <==
 003.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
 003.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
 003.rb:2:7: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
@@ -481,30 +485,34 @@
 060.rb:3:7: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
 061.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
 061.rb:2:7: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+062.rb:1:14: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+062.rb:2:7: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
 063.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-063.rb:2:7: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-064.rb:1:12: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-064.rb:2:10: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-065.rb:1:12: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-065.rb:2:13: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
-073.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-073.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-073.rb:2:11: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-073.rb:2:18: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-074.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-074.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-074.rb:2:8: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-074.rb:2:15: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+063.rb:2:12: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+065.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+065.rb:2:7: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+066.rb:1:12: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+066.rb:2:10: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+067.rb:1:12: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
+067.rb:2:13: C: [Corrected] Style/ArgumentsForwarding: Use shorthand syntax `...` for arguments forwarding.
 075.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-075.rb:2:7: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
-078.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-078.rb:2:19: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-079.rb:1:19: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-079.rb:2:22: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+075.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+075.rb:2:11: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
+075.rb:2:18: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+076.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
+076.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+076.rb:2:8: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
+076.rb:2:15: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+077.rb:1:9: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
+077.rb:2:7: C: [Corrected] Style/ArgumentsForwarding: Use anonymous positional arguments forwarding (`*`).
 080.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-080.rb:3:14: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-081.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
-081.rb:3:14: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+080.rb:2:19: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+081.rb:1:19: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+081.rb:2:22: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+082.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+082.rb:3:14: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+083.rb:1:16: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
+083.rb:3:14: C: [Corrected] Style/ArgumentsForwarding: Use anonymous block arguments forwarding (`&`).
 
 ==> corrected/003.rb 30 <==
 def foo(*, &)
@@ -841,53 +849,63 @@ def foo(...)
   bar(...)
 end
 
-==> corrected/063.rb 32 <==
+==> corrected/062.rb 33 <==
+def self.foo(...)
+  bar(...)
+end
+
+==> corrected/063.rb 33 <==
+def foo(...)
+  bar&.baz(...)
+end
+
+==> corrected/065.rb 32 <==
 def foo(...)
   bar(...).baz
 end
 
-==> corrected/064.rb 34 <==
+==> corrected/066.rb 34 <==
 def foo(m, ...)
   bar(m, ...)
 end
 
-==> corrected/065.rb 37 <==
+==> corrected/067.rb 37 <==
 def foo(m, ...)
   bar(self, ...)
 end
 
-==> corrected/073.rb 34 <==
+==> corrected/075.rb 34 <==
 def foo(*, &)
   obj.bar(*, &)
 end
 
-==> corrected/074.rb 31 <==
+==> corrected/076.rb 31 <==
 def foo(*, &)
   bar.(*, &)
 end
 
-==> corrected/075.rb 32 <==
+==> corrected/077.rb 32 <==
 def foo(*, &block)
   bar(*)
 end
 
-==> corrected/078.rb 43 <==
+==> corrected/080.rb 43 <==
 def foo(*args, &)
   bar(*arguments, &)
 end
 
-==> corrected/079.rb 49 <==
+==> corrected/081.rb 49 <==
 def foo(**kwargs, &)
   bar(**kwarguments, &)
 end
 
-==> corrected/080.rb 51 <==
+==> corrected/082.rb 51 <==
 def foo(*args, &)
   var = args
   foo(*args, &)
 end
 
-==> corrected/081.rb 45 <==
+==> corrected/083.rb 45 <==
 def foo(*args, &)
   args
   foo(*args, &)

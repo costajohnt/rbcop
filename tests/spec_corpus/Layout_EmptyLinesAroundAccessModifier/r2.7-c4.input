@@ -1,56 +1,266 @@
-==> .rubocop.yml 108 <==
+==> .rubocop.yml 176 <==
 ---
 AllCops:
   EnabledByDefault: true
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
+Layout/EmptyLinesAroundAccessModifier:
+  EnforcedStyle: only_before
 
-==> 000.rb 47 <==
-included do
-  _1
+==> 000.rb 54 <==
+class Test
+  something
+
   private
   def test; end
 end
 
-==> 001.rb 29 <==
-def foo
-  private { _1 }
+==> 001.rb 55 <==
+class Test
+  something
+
+  private
+
+  def test; end
 end
 
-==> 002.rb 49 <==
-included do
-  _1
+==> 002.rb 25 <==
+class Test
+  private
+end
+
+==> 003.rb 52 <==
+class Test
+  private
+
+  public
+
+  def test; end
+end
+
+==> 004.rb 9 <==
+private
+
+
+==> 005.rb 22 <==
+private if condition
+
+
+==> 006.rb 19 <==
+something
+private
+
+
+==> 007.rb 48 <==
+foo(class Test
+  something
+
+  private
+end, bar)
+
+==> 008.rb 61 <==
+module Foo
+  class Test
+    something
+
+    private
+  end
+end
+
+==> 009.rb 37 <==
+class Test
+  something
+  private
+end
+
+==> 010.rb 56 <==
+class Test
+  something
+
   protected
   def test; end
 end
 
-==> 003.rb 31 <==
-def foo
-  protected { _1 }
+==> 011.rb 57 <==
+class Test
+  something
+
+  protected
+
+  def test; end
 end
 
-==> 004.rb 46 <==
-included do
-  _1
+==> 012.rb 27 <==
+class Test
+  protected
+end
+
+==> 013.rb 54 <==
+class Test
+  protected
+
+  public
+
+  def test; end
+end
+
+==> 014.rb 11 <==
+protected
+
+
+==> 015.rb 24 <==
+protected if condition
+
+
+==> 016.rb 21 <==
+something
+protected
+
+
+==> 017.rb 50 <==
+foo(class Test
+  something
+
+  protected
+end, bar)
+
+==> 018.rb 63 <==
+module Foo
+  class Test
+    something
+
+    protected
+  end
+end
+
+==> 019.rb 39 <==
+class Test
+  something
+  protected
+end
+
+==> 020.rb 53 <==
+module Kernel
+  public
+
+  def do_something
+  end
+end
+
+==> 021.rb 62 <==
+module Kernel
+  module_function
+
+  def do_something
+  end
+end
+
+==> 022.rb 53 <==
+class Test
+  something
+  private
+  def test; end
+end
+
+==> 023.rb 64 <==
+class Test
+  something
+  private
+
+  private
+  def test; end
+end
+
+==> 024.rb 60 <==
+module Foo
+  class Test
+    something
+    private
+  end
+end
+
+==> 025.rb 8 <==
+private
+
+==> 026.rb 55 <==
+class Test
+  something
+  protected
+  def test; end
+end
+
+==> 027.rb 66 <==
+class Test
+  something
+  protected
+
+  private
+  def test; end
+end
+
+==> 028.rb 62 <==
+module Foo
+  class Test
+    something
+    protected
+  end
+end
+
+==> 029.rb 10 <==
+protected
+
+==> 030.rb 52 <==
+class Test
+  something
   public
   def test; end
 end
 
-==> 005.rb 28 <==
-def foo
-  public { _1 }
+==> 031.rb 63 <==
+class Test
+  something
+  public
+
+  private
+  def test; end
 end
 
-==> 006.rb 55 <==
-included do
-  _1
+==> 032.rb 59 <==
+module Foo
+  class Test
+    something
+    public
+  end
+end
+
+==> 033.rb 7 <==
+public
+
+==> 034.rb 61 <==
+class Test
+  something
   module_function
   def test; end
 end
 
-==> 007.rb 37 <==
-def foo
-  module_function { _1 }
+==> 035.rb 72 <==
+class Test
+  something
+  module_function
+
+  private
+  def test; end
 end
+
+==> 036.rb 68 <==
+module Foo
+  class Test
+    something
+    module_function
+  end
+end
+
+==> 037.rb 16 <==
+module_function
 

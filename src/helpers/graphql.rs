@@ -235,10 +235,16 @@ const CONFLICT_FIELD_NAMES: &str = include_str!("graphql_conflict_names.txt");
 const PP_METHODS: &[&str] =
     &["pretty_inspect", "pretty_print", "pretty_print_cycle", "pretty_print_inspect", "pretty_print_instance_variables"];
 
+/// What ActiveSupport's core extensions add to `Object`. rubocop-discourse loads them, so these count
+/// when it is loaded before rubocop-graphql.
+const ACTIVE_SUPPORT_METHODS: &[&str] = &["blank?", "duplicable?", "presence", "present?"];
+
 /// `CONFLICT_FIELD_NAMES.include?(name)`
 pub fn is_conflict_field_name(name: &str) -> bool {
+    use crate::helpers::cop_registry::loaded_before;
     CONFLICT_FIELD_NAMES.lines().any(|l| l == name)
-        || (PP_METHODS.contains(&name) && crate::helpers::cop_registry::loaded_before("rubocop-sorbet", "rubocop-graphql"))
+        || (PP_METHODS.contains(&name) && loaded_before("rubocop-sorbet", "rubocop-graphql"))
+        || (ACTIVE_SUPPORT_METHODS.contains(&name) && loaded_before("rubocop-discourse", "rubocop-graphql"))
 }
 
 /// Field#schema_member.body: the statements of the nearest class or module around the field (none

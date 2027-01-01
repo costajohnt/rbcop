@@ -57,7 +57,19 @@ FOO = %w(
 ==> 013.rb 18 <==
 %W(#{foo}bar baz)
 
-==> 014.rb 80 <==
+==> 014.rb 42 <==
+%W(CFLAGS=#{ENV.fetch("CFLAGS", "")} -O2)
+
+==> 015.rb 20 <==
+%W(#@foo bar #@baz)
+
+==> 016.rb 20 <==
+%W(tab\there#{x} y)
+
+==> 017.rb 16 <==
+%W(foo\xff bar)
+
+==> 018.rb 80 <==
 ["\xC0",
  "\xC2\x4a",
  "\xC2\xC2",
@@ -66,7 +78,7 @@ FOO = %w(
  "\xe1\x82\x4a",
 ]
 
-==> 015.rb 118 <==
+==> 019.rb 118 <==
 # -*- encoding: binary -*-
 ["\xC0"] # Invalid as UTF-8
 ['a']    # Valid as UTF-8 and ASCII

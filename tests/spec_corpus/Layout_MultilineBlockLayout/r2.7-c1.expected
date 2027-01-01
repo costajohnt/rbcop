@@ -1,0 +1,11 @@
+==> offenses exit=1 128 <==
+000.rb:2:1: C: [Correctable] Layout/MultilineBlockLayout: Block argument expression is not on the same line as the block start.
+
+==> autocorrect exit=0 126 <==
+000.rb:2:1: C: [Corrected] Layout/MultilineBlockLayout: Block argument expression is not on the same line as the block start.
+
+==> corrected/000.rb 39 <==
+test do |(x, y)|
+  play_with(x, y)
+end
+

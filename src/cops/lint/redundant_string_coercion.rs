@@ -12,15 +12,22 @@ fn to_s_without_args<'pr>(node: &Node<'pr>) -> Option<ruby_prism::CallNode<'pr>>
 
 fn register(cx: &mut Cx, call: &ruby_prism::CallNode, context: &str) {
     let Some(sel) = call.message_loc() else { return };
-    let receiver = call.receiver().map(|r| node_text(&r).to_string());
-    let msg = match receiver {
+    let receiver = call.receiver();
+    let msg = match &receiver {
         Some(_) => format!("Redundant use of `Object#to_s` in {context}."),
         None => format!("Use `self` instead of `Object#to_s` in {context}."),
     };
     let l = call.location();
     let (start, end) = (l.start_offset(), l.end_offset());
-    cx.add_fix(sel.start_offset(), sel.end_offset(), msg, |c| {
-        c.replace(start, end, receiver.as_deref().unwrap_or("self"));
+    cx.add_fix(sel.start_offset(), sel.end_offset(), msg, |c| match &receiver {
+        Some(r) => {
+            // removal_range: from the dot when the receiver's heredoc body is in between.
+            let receiver_end = r.location().end_offset();
+            let heredoc = helpers::heredoc::last_heredoc_end(r).is_some_and(|(_, e)| e > receiver_end);
+            let from = call.call_operator_loc().filter(|_| heredoc).map_or(receiver_end, |d| d.start_offset());
+            c.remove(from, end);
+        }
+        None => c.replace(start, end, "self"),
     });
 }
 

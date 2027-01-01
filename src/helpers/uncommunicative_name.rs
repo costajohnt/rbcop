@@ -105,7 +105,7 @@ pub fn check(cx: &mut Cx, args: &[Node], name_type: &str) {
         // long_enough? reads MinNameLength for each name, after those offenses (a String one
         // raises there)
         // `name.size >= min_length`, `%<min>s` in the message: a Float one as it is
-        let min = cx.cfg.num("MinNameLength").unwrap_or(Num::Int(1));
+        let min = cx.cfg.limit("MinNameLength").unwrap_or(Num::Int(1));
         if found {
             continue;
         }

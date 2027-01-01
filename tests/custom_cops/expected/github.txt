@@ -1,0 +1,21 @@
+
+::error file=calls.rb,line=3,col=1::Lint/NoPp: Do not use `pp`.
+::error file=calls.rb,line=4,col=5::Style/NoTap: Do not use `tap`.
+::error file=calls.rb,line=4,col=15::Lint/Void: Variable `x` used in void context.
+::error file=calls.rb,line=5,col=9::Rails/NoTouch: Do not use `touch`.
+::error file=calls.rb,line=6,col=6::Rails/Date: Do not use `Date.today` without zone. Use `Time.zone.today` instead.
+::error file=directives.rb,line=7,col=1::Lint/NoPp: Do not use `pp`.
+::error file=directives.rb,line=7,col=6::Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/NoPp` (did you mean `Lint/NoPp`?).
+::error file=directives.rb,line=8,col=8::Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp`.
+::error file=directives.rb,line=9,col=8::Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint` department.
+::error file=directives.rb,line=10,col=8::Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/NoTap`.
+::error file=directives.rb,line=11,col=8::Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp`, `Lint/Void`.
+::error file=directives.rb,line=14,col=9::Lint/RedundantCopDisableDirective: Unnecessary disabling of `Rails/NoTouch`.
+::error file=directives.rb,line=18,col=1::Lint/NoPp: Do not use `pp`.
+::error file=directives.rb,line=26,col=6::Style/NoTap: Do not use `tap`.
+::error file=directives.rb,line=26,col=16::Lint/Void: Variable `x` used in void context.
+::error file=directives.rb,line=27,col=1::Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPpp` (did you mean `Lint/NoPp`?).
+::error file=directives.rb,line=28,col=1::Lint/NoPp: Do not use `pp`.
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

@@ -1,0 +1,121 @@
+and.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+and.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+and.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+args_in.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+args_in.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+args_in.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+arr.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 1.
+arr.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 4.
+arr.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 7.
+arr.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 10.
+array_el.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+array_el.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+array_el.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+asg.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+asg.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 4.
+asg.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 10.
+block.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.map` on line 1.
+block.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.map` on line 4.
+block.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.map` on line 7.
+block.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.map` on line 10.
+call.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+call.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+call.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+chain.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+chain.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+chain.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+chain2.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 1.
+chain2.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 4.
+chain2.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 7.
+chain2.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 10.
+chain3.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 1.
+chain3.rb:7:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 5.
+chain3.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 9.
+chain3.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.baz` on line 13.
+colon.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+colon.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+colon.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+comment.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+comment.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+comment.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+cond.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+cond.rb:7:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 6.
+cond.rb:12:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 11.
+cond.rb:17:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 16.
+csend.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+csend.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+csend.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+defbody.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not -2) spaces for indenting an expression spanning multiple lines.
+defbody.rb:8:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+defbody.rb:18:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 5) spaces for indenting an expression spanning multiple lines.
+for.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+for.rb:12:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+for.rb:17:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+hash2.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+hash2.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 4.
+hash2.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 7.
+hash2.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 10.
+hashrecv.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 1.
+hashrecv.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 4.
+hashrecv.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 7.
+hashrecv.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `.first` on line 10.
+index.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+index.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+index.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+inner.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+inner.rb:10:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+inner.rb:14:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+masgn.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+masgn.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+masgn.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+masgn2.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+masgn2.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+masgn2.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+mchain.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.b` on line 1.
+mchain.rb:7:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.b` on line 5.
+mchain.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.b` on line 9.
+mchain.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.d` with `.b` on line 13.
+multival.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+multival.rb:12:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+multival.rb:17:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+nested.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+nested.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+nested.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+op.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+op.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+op.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+opr.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+opr.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 4.
+opr.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 10.
+or.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+or.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+or.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+paren.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+paren.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+paren.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+rescue.rb:4:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+rescue.rb:18:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+rescue.rb:25:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+ret.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 1.
+ret.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 4.
+ret.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 7.
+setter.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+setter.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+setter.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+splat.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+splat.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+splat.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+trail.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 0) spaces for indenting an expression spanning multiple lines.
+trail.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 4) spaces for indenting an expression spanning multiple lines.
+trail.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Use 2 (not 7) spaces for indenting an expression spanning multiple lines.
+val.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 2.
+val.rb:7:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 6.
+val.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 10.
+val.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.bar` with `foo` on line 14.
+valop.rb:2:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 1.
+valop.rb:5:3: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 4.
+valop.rb:8:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 7.
+valop.rb:11:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 10.
+valop2.rb:3:1: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 2.
+valop2.rb:11:5: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 10.
+valop2.rb:15:8: C: [Corrected] Layout/MultilineMethodCallIndentation: Align `.qux` with `baz` on line 14.

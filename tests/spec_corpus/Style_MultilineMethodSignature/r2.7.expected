@@ -1,74 +1,94 @@
-==> offenses exit=1 1164 <==
+==> offenses exit=1 1455 <==
 000.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-001.rb:2:3: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+001.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 002.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 003.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-004.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-008.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+004.rb:2:3: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+005.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+006.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+007.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 011.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-012.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-013.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 014.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 015.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 016.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+017.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+018.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+019.rb:1:1: C: [Correctable] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 
-==> autocorrect exit=0 1140 <==
+==> autocorrect exit=0 1425 <==
 000.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-001.rb:2:3: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+001.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 002.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 003.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-004.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-008.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+004.rb:2:3: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+005.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+006.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+007.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 011.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-012.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
-013.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 014.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 015.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 016.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+017.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+018.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
+019.rb:1:1: C: [Corrected] Style/MultilineMethodSignature: Avoid multi-line method signatures.
 
 ==> corrected/000.rb 17 <==
 def foo(bar)
 end
 
-==> corrected/001.rb 35 <==
+==> corrected/001.rb 33 <==
+def foo(bar, baz); end # comment
+
+==> corrected/002.rb 40 <==
+def foo(bar, baz)
+        # comment
+end
+
+==> corrected/003.rb 60 <==
+def foo(bar, baz = <<~TEXT)
+          text
+        TEXT
+end
+
+==> corrected/004.rb 35 <==
 class Foo
   def foo(arg)
   end
 end
 
-==> corrected/002.rb 17 <==
+==> corrected/005.rb 17 <==
 def foo(bar)
 end
 
-==> corrected/003.rb 17 <==
+==> corrected/006.rb 17 <==
 def foo(bar)
 end
 
-==> corrected/004.rb 22 <==
+==> corrected/007.rb 22 <==
 def foo(bar, baz)
-end
-
-==> corrected/008.rb 22 <==
-def self.foo(bar)
 end
 
 ==> corrected/011.rb 22 <==
+def self.foo(bar)
+end
+
+==> corrected/014.rb 22 <==
 def foo(bar, baz)
 end
 
-==> corrected/012.rb 23 <==
+==> corrected/015.rb 23 <==
 def foo(bar, baz); end
 
-==> corrected/013.rb 23 <==
+==> corrected/016.rb 23 <==
 def foo(bar, baz); end
 
-==> corrected/014.rb 27 <==
+==> corrected/017.rb 27 <==
 def self.foo(bar, baz)
 end
 
-==> corrected/015.rb 28 <==
+==> corrected/018.rb 28 <==
 def self.foo(bar, baz); end
 
-==> corrected/016.rb 28 <==
+==> corrected/019.rb 28 <==
 def self.foo(bar, baz); end
 

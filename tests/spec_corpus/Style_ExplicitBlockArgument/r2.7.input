@@ -16,54 +16,68 @@ def m
   items.something(first_arg) { |i, j| yield i, j }
 end
 
-==> 002.rb 61 <==
+==> 002.rb 48 <==
+def m
+  foo Bar.new 1, 2 do
+    yield
+  end
+end
+
+==> 003.rb 41 <==
+def m
+  foo a + b do
+    yield
+  end
+end
+
+==> 004.rb 61 <==
 def m
   items.something(first_arg) { |i, j| yield j, i }
 end
 
-==> 003.rb 50 <==
+==> 005.rb 50 <==
 def m(&blk)
   items.something { |i| yield i }
 end
 
-==> 004.rb 51 <==
+==> 006.rb 51 <==
 def m
   items.something(a, b,) { |i| yield i }
 end
 
-==> 005.rb 64 <==
+==> 007.rb 64 <==
 def do_something
   array&.each do |row|
     yield row
   end
 end
 
-==> 006.rb 55 <==
+==> 008.rb 55 <==
 def do_something
   callable.() { |row| yield row }
 end
 
-==> 007.rb 56 <==
+==> 009.rb 56 <==
 def do_something
   array.each() { |row| yield row }
 end
 
-==> 008.rb 49 <==
+==> 010.rb 49 <==
 def do_something
   foo[] { |row| yield row }
 end
 
-==> 009.rb 50 <==
+==> 011.rb 50 <==
 def do_something
   foo.[] { |row| yield row }
 end
 
-==> 010.rb 37 <==
+==> 012.rb 37 <==
 def []
   foo { |row| yield row }
 end
 
-==> 011.rb 179 <==
+==> 013.rb 179 <==
 def m
   items.something { |i| yield i }
 
@@ -76,33 +90,33 @@ def m
   end
 end
 
-==> 012.rb 20 <==
+==> 014.rb 20 <==
 def m
   yield i
 end
 
-==> 013.rb 30 <==
+==> 015.rb 30 <==
 def m
   3.times { yield }
 end
 
-==> 014.rb 68 <==
+==> 016.rb 68 <==
 def m(scope, block = nil)
   constraints(scope, block) { yield }
 end
 
-==> 015.rb 46 <==
+==> 017.rb 46 <==
 def m
   block = build
   3.times { yield }
 end
 
-==> 016.rb 39 <==
+==> 018.rb 39 <==
 def do_something
   super { yield }
 end
 
-==> 017.rb 70 <==
+==> 019.rb 70 <==
 def m
   items.something do |i|
     do_something
@@ -110,72 +124,72 @@ def m
   end
 end
 
-==> 018.rb 53 <==
+==> 020.rb 53 <==
 def m
   items.something { |i, j, k| yield j, k }
 end
 
-==> 019.rb 47 <==
+==> 021.rb 47 <==
 def m
   items.something { |i, j| yield i }
 end
 
-==> 020.rb 33 <==
+==> 022.rb 33 <==
 render("partial") do
   yield
 end
 
-==> 021.rb 38 <==
+==> 023.rb 38 <==
 def my_method()
   foo() { yield }
 end
 
-==> 022.rb 38 <==
+==> 024.rb 38 <==
 def my_method
   super() { yield }
 end
 
-==> 023.rb 40 <==
+==> 025.rb 40 <==
 def my_method(x)
   foo(x) { yield }
 end
 
-==> 024.rb 65 <==
+==> 026.rb 65 <==
 def my_method(x, y = 42, *args, **options)
   super { yield }
 end
 
-==> 025.rb 70 <==
+==> 027.rb 70 <==
 def self.my_method(x, y = 42, *args, **options)
   super { yield }
 end
 
-==> 026.rb 49 <==
+==> 028.rb 49 <==
 def my_method(x, k: 1, j:)
   super { yield }
 end
 
-==> 027.rb 45 <==
+==> 029.rb 45 <==
 def my_method(...)
   bar { |x| yield x }
 end
 
-==> 028.rb 46 <==
+==> 030.rb 46 <==
 def my_method(x, **nil)
   super { yield }
 end
 
-==> 029.rb 45 <==
+==> 031.rb 45 <==
 def my_method(x, &blk)
   super { yield }
 end
 
-==> 030.rb 44 <==
+==> 032.rb 44 <==
 def my_method((a, b))
   super { yield }
 end
 
-==> 031.rb 77 <==
+==> 033.rb 77 <==
 def foo
   bar { |baz| yield baz }
 end
@@ -184,7 +198,7 @@ def foo
   bar { |baz| yield baz }
 end
 
-==> 032.rb 62 <==
+==> 034.rb 62 <==
 def foo
   def bar.baz
     qux { |quux| yield quux }

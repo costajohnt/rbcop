@@ -1,13 +1,17 @@
-==> .rubocop.yml 159 <==
+==> .rubocop.yml 147 <==
 ---
 AllCops:
+  ActiveSupportExtensionsEnabled: true
   EnabledByDefault: true
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
-Style/SymbolProc:
-  AllowedMethods:
-  - respond_to
 
-==> 000.rb 34 <==
-respond_to { |format| format.xml }
+==> 000.rb 18 <==
+->(x) { x.method }
+==> 001.rb 21 <==
+proc { |x| x.method }
+==> 002.rb 25 <==
+Proc.new { |x| x.method }
+==> 003.rb 27 <==
+::Proc.new { |x| x.method }

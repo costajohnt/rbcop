@@ -19,6 +19,7 @@
 # The rspec family (rubocop-rspec, rubocop-rspec_rails, rubocop-factory_bot, rubocop-capybara)
 # shares one oracle set (config/all-cops-rspec.yml loads all four) and also changes
 # Metrics/BlockLength's Exclude.
+# rubocop-discourse's oracle and -A configs load rubocop-rspec too (docs/discourse-port-status.md).
 # Exit 0 only if every plugin matches everywhere.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -30,13 +31,15 @@ status=0
 # The cops rbcop implements (src/cops): a plugin ported in batches (rubocop-sorbet,
 # docs/sorbet-port-status.md) registers all its cops, and the unported ones go to the fallback.
 implemented=$(sed -n 's/^pub const NAME: &str = "\(.*\)";$/\1/p' "$root"/src/cops/*/*.rs)
-for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RSpecRails,FactoryBot,Capybara thread_safety:ThreadSafety sorbet:Sorbet packaging:Packaging rake:Rake graphql:GraphQL; do
+for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RSpecRails,FactoryBot,Capybara thread_safety:ThreadSafety sorbet:Sorbet packaging:Packaging rake:Rake graphql:GraphQL standard_custom:Standard shopify:Lint,Style discourse:Discourse i18n:I18n; do
   plugin=${spec%%:*} dept=${spec#*:}
   oracle=${RBCOP_PLUGIN_ORACLE:-${RBCOP_ORACLE:?set RBCOP_ORACLE}/../oracle-$plugin}
   [ -d "$oracle" ] || { echo "check-plugins: no oracles for rubocop-$plugin in $oracle" >&2; exit 1; }
   cops=$(CONFIG="$root/config/all-cops-$plugin.yml" rbcop_cops | tr , '\n' | grep -E "^($(echo "$dept" | tr , '|'))/" | grep -Fx "$implemented" | paste -sd, -)
   [ -n "$cops" ] || { echo "check-plugins: no $dept cops in --show-cops" >&2; exit 1; }
   [ "$plugin" = rspec ] && cops="$cops,Metrics/BlockLength"
+  # rubocop-shopify has no department: its two cops are in RuboCop's Lint and Style.
+  [ "$plugin" = shopify ] && cops=Lint/NoReturnInMemoization,Style/ProcCaseWhen
   # rubocop-sorbet's default.yml sets AllowRBSInlineAnnotation for Layout/LeadingCommentSpace and
   # Lint/SelfAssignment, and loading it patches Style/MutableConstant and Lint/Void.
   [ "$plugin" = sorbet ] && cops="$cops,Layout/LeadingCommentSpace,Lint/SelfAssignment,Style/MutableConstant,Lint/Void"
@@ -46,8 +49,10 @@ for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RS
   # As the sorbet oracles were recorded: rubocop-sorbet's TargetSorbetVersion cops read the
   # sorbet-static version from Bundler.locked_gems, which stops RuboCop in a lockless corpus.
   [ "$plugin" = sorbet ] && export BUNDLE_GEMFILE="$root/config/sorbet-oracle/Gemfile"
+  # rubocop-graphql's cops only inspect **/graphql/** paths, which only graphql-ruby (below) has.
+  [ "$plugin" = graphql ] && export ALLOW_EMPTY_ORACLE=1
   RBCOP_ORACLE=$oracle sh "$root/scripts/check-cops.sh" "$cops" || status=1
-  RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 sh "$root/scripts/check-cops.sh" "$cops" \
+  ALLOW_EMPTY_ORACLE='' RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 sh "$root/scripts/check-cops.sh" "$cops" \
     sidekiq puma devise rspec graphql-ruby solidus || status=1
   CONFIG="$root/config/plugin-$plugin.yml" RBCOP_ORACLE=$oracle \
     sh "$root/scripts/check-autocorrect.sh" "$cops" ${PLUGIN_AC_CORPORA:-specs rails discourse mastodon brew} || status=1
@@ -55,8 +60,8 @@ for spec in performance:Performance rails:Rails minitest:Minitest rspec:RSpec,RS
     CONFIG="$root/config/plugin-$plugin.yml" RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 \
       sh "$root/scripts/check-autocorrect.sh" "$cops" rspec graphql-ruby || status=1
   fi
-  # rubocop-graphql's cops only inspect **/graphql/** paths, which graphql-ruby's own tree has.
   if [ "$plugin" = graphql ]; then
+    unset ALLOW_EMPTY_ORACLE
     CONFIG="$root/config/plugin-$plugin.yml" RBCOP_ORACLE=$oracle RBCOP_CORPUS=$corpus2 \
       sh "$root/scripts/check-autocorrect.sh" "$cops" graphql-ruby || status=1
   fi

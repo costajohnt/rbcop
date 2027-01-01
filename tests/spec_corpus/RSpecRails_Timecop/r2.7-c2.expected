@@ -1,0 +1,13 @@
+==> offenses exit=1 104 <==
+000/000_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+
+==> autocorrect exit=0 102 <==
+000/000_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+
+==> corrected/000/000_spec.rb 70 <==
+RSpec.describe Foo, type: :model do
+  it do
+    freeze_time
+  end
+end
+

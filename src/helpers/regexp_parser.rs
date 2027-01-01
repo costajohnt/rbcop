@@ -174,6 +174,9 @@ impl<'a> Scanner<'a> {
                         }
                     }
                 }
+                // The gem's scanner has no rule for a raw NUL here (#922); escapes, sets and
+                // comments take one.
+                0 => return None,
                 _ => self.bump(),
             }
         }
@@ -582,9 +585,21 @@ impl Literal {
         advance_chars(src, self.open.1, k)
     }
 
+    /// The range RuboCop reports for `n` characters from a pattern byte: pattern character indexes
+    /// used as source offsets, which are bytes in a binary source. There it can be off the element
+    /// it names, so corrections keep `source_offset`.
+    pub fn shown_range(&self, src: &crate::source::Source, pattern_byte: usize, n: usize) -> (usize, usize) {
+        let start = src.advance(self.open.1, self.char_index(pattern_byte));
+        (start, src.advance(start, n))
+    }
+
     /// `contents_range(node).source[index]` for a character index (negative counts from the end).
-    pub fn content_char(&self, src: &str, index: isize) -> Option<char> {
-        let content = &src[self.content.0..self.content.1];
+    pub fn content_char(&self, src: &crate::source::Source, index: isize) -> Option<char> {
+        let content = &src.text[self.content.0..self.content.1];
+        if src.binary {
+            let i = if index < 0 { content.len().checked_add_signed(index)? } else { index as usize };
+            return content.as_bytes().get(i).map(|&b| char::from(b));
+        }
         if index < 0 {
             let n = content.chars().count() as isize;
             if n + index < 0 {
@@ -882,6 +897,12 @@ mod tests {
         assert!(parse("a)", false).is_none());
         assert!(parse("[a", false).is_none());
         assert!(parse(r"(x)\2", false).is_none());
+        for raises in ["a\0", "(a\0)", "a|\0", "a \0", "a.\0+"] {
+            assert!(parse(raises, true).is_none(), "{raises:?}");
+        }
+        for parses in ["[a\0]", "a\\\0", "(?#\0)a", "a # \0\nb", "a\x01"] {
+            assert!(parse(parses, true).is_some(), "{parses:?}");
+        }
         let x = parse("a # \\.\n\\.", true).unwrap();
         assert_eq!(x.escapes.len(), 1);
         let r = parse("[a-z][[:alpha:]][a&&b]", false).unwrap();

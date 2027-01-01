@@ -105,10 +105,33 @@ pub fn frames<'pr>(chain: &[&Node<'pr>], target: &Node<'pr>) -> Vec<Frame<'pr>> 
                     });
                 }
             }
-            _ => out.push(frame_of(n)),
+            _ => {
+                let send = written_send_frame(n, next);
+                // A target (`rescue => a.b`) is the send itself, an assignment (`a.b += 1`) holds it.
+                if send.is_none() || n.as_call_target_node().is_none() {
+                    out.push(frame_of(n));
+                }
+                out.extend(send);
+            }
         }
     }
     out
+}
+
+/// The send in a call that is written to (`a.b` in `a.b += 1`), above its receiver `child`.
+fn written_send_frame<'pr>(n: &Node<'pr>, child: &Node) -> Option<Frame<'pr>> {
+    let call = written_call(n)?;
+    let (dot, selector) = (call.dot?, call.selector?);
+    if !call.receiver.is_some_and(|r| same_node(&r, child)) {
+        return None;
+    }
+    Some(Frame {
+        tag: if call.csend { Tag::Csend } else { Tag::Send },
+        range: (n.location().start_offset(), selector.end_offset()),
+        name: std::str::from_utf8(selector.as_slice()).unwrap_or(""),
+        dot: Some((dot.start_offset(), dot.end_offset(), dot.as_slice())),
+        setter: n.as_call_target_node().is_some(),
+    })
 }
 
 struct Finder<'a, 'pr> {

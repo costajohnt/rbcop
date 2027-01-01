@@ -1,0 +1,97 @@
+==> .rubocop.yml 610 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/IndentationWidth:
+  Width: 2
+  EnforcedStyleAlignWith: start_of_line
+  SupportedStylesAlignWith:
+  - start_of_line
+  - relative_to_receiver
+  AllowedPatterns: []
+Layout/AccessModifierIndentation:
+  EnforcedStyle: indent
+Layout/IndentationConsistency:
+  EnforcedStyle: indented_internal_methods
+Layout/EndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: variable
+Layout/DefEndAlignment:
+  Enabled: true
+  EnforcedStyleAlignWith: start_of_line
+Layout/IndentationStyle:
+  EnforcedStyle: spaces
+
+==> 000.rb 93 <==
+class Test
+  public
+
+  def e
+  end
+
+  protected
+
+  def f
+  end
+
+  private
+
+  def g
+  end
+end
+
+==> 001.rb 96 <==
+class << self
+  public
+
+  def e
+  end
+
+  protected
+
+  def f
+  end
+
+  private
+
+  def g
+  end
+end
+
+==> 002.rb 62 <==
+module Test
+   def func1
+   end
+  private
+ def func2
+ end
+end
+
+==> 003.rb 51 <==
+module Test
+  module_function
+  def func
+  end
+end
+
+==> 004.rb 106 <==
+concern :Authenticatable do
+  def foo
+    puts "foo"
+  end
+
+  private
+
+  def bar
+    puts "bar"
+  end
+end
+
+==> 005.rb 47 <==
+some_block do
+  # intentionally left empty
+end
+

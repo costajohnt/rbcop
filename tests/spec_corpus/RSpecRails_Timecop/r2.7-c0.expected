@@ -1,0 +1,196 @@
+==> offenses exit=1 2519 <==
+002/002_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+003/003_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+004/004_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `travel_back` instead of `Timecop.return`
+005/005_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `travel_back` instead of `Timecop.return`
+006/006_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+008/008_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+009/009_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+010/010_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+011/011_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+012/012_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+013/013_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+014/014_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+015/015_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+016/016_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+017/017_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+018/018_spec.rb:4:7: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+019/019_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+020/020_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+025/025_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+025/025_spec.rb:4:5: C: [Correctable] RSpecRails/Timecop: Use `travel_back` instead of `Timecop.return`
+025/025_spec.rb:5:5: C: RSpecRails/Timecop: Use `travel` or `travel_to` instead of `Timecop.scale`. If you need time to keep flowing, simulate it by travelling again.
+025/025_spec.rb:6:5: C: RSpecRails/Timecop: Use `travel` or `travel_to` instead of `Timecop.travel`. If you need time to keep flowing, simulate it by travelling again.
+026/026_spec.rb:3:5: C: [Correctable] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+
+==> autocorrect exit=1 2477 <==
+002/002_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+003/003_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+004/004_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `travel_back` instead of `Timecop.return`
+005/005_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `travel_back` instead of `Timecop.return`
+006/006_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+008/008_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+009/009_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+010/010_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+011/011_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+012/012_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+013/013_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+014/014_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+015/015_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+016/016_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+017/017_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+018/018_spec.rb:4:7: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+019/019_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+020/020_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+025/025_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+025/025_spec.rb:4:5: C: [Corrected] RSpecRails/Timecop: Use `travel_back` instead of `Timecop.return`
+025/025_spec.rb:5:5: C: RSpecRails/Timecop: Use `travel` or `travel_to` instead of `Timecop.scale`. If you need time to keep flowing, simulate it by travelling again.
+025/025_spec.rb:6:5: C: RSpecRails/Timecop: Use `travel` or `travel_to` instead of `Timecop.travel`. If you need time to keep flowing, simulate it by travelling again.
+026/026_spec.rb:3:5: C: [Corrected] RSpecRails/Timecop: Use `freeze_time` instead of `Timecop.freeze`
+
+==> corrected/002/002_spec.rb 70 <==
+RSpec.describe Foo, type: :model do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/003/003_spec.rb 86 <==
+RSpec.describe Foo, type: :model do
+  it do
+    freeze_time { assert true }
+  end
+end
+
+==> corrected/004/004_spec.rb 70 <==
+RSpec.describe Foo, type: :model do
+  it do
+    travel_back
+  end
+end
+
+==> corrected/005/005_spec.rb 86 <==
+RSpec.describe Foo, type: :model do
+  it do
+    travel_back { assert true }
+  end
+end
+
+==> corrected/006/006_spec.rb 70 <==
+RSpec.describe Foo, type: :model do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/008/008_spec.rb 72 <==
+RSpec.describe Foo, type: :channel do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/009/009_spec.rb 75 <==
+RSpec.describe Foo, type: :controller do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/010/010_spec.rb 72 <==
+RSpec.describe Foo, type: :feature do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/011/011_spec.rb 71 <==
+RSpec.describe Foo, type: :helper do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/012/012_spec.rb 68 <==
+RSpec.describe Foo, type: :job do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/013/013_spec.rb 71 <==
+RSpec.describe Foo, type: :mailer do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/014/014_spec.rb 72 <==
+RSpec.describe Foo, type: :request do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/015/015_spec.rb 72 <==
+RSpec.describe Foo, type: :routing do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/016/016_spec.rb 71 <==
+RSpec.describe Foo, type: :system do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/017/017_spec.rb 69 <==
+RSpec.describe Foo, type: :view do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/018/018_spec.rb 111 <==
+RSpec.describe Foo, type: :request do
+  context 'when frozen' do
+    it do
+      freeze_time
+    end
+  end
+end
+
+==> corrected/019/019_spec.rb 64 <==
+describe Foo, type: :model do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/020/020_spec.rb 108 <==
+RSpec.describe Foo, :aggregate_failures, type: :model, order: :defined do
+  it do
+    freeze_time
+  end
+end
+
+==> corrected/025/025_spec.rb 141 <==
+RSpec.describe Foo, type: :model do
+  before do
+    freeze_time
+    travel_back
+    Timecop.scale(factor)
+    Timecop.travel(time)
+  end
+end
+
+==> corrected/026/026_spec.rb 100 <==
+RSpec.describe Foo, type: :model do
+  around do |example|
+    freeze_time
+    example.run
+  end
+end
+

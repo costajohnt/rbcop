@@ -1,0 +1,6 @@
+==> offenses exit=1 175 <==
+app/controllers/000/000.rb:1:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+
+==> autocorrect exit=1 175 <==
+app/controllers/000/000.rb:1:1: C: Discourse/Plugins/CallRequiresPlugin: Use `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.
+

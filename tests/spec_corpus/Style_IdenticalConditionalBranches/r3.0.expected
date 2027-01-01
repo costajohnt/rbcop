@@ -1,0 +1,8 @@
+==> offenses exit=1 176 <==
+000.rb:2:13: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+000.rb:5:13: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+
+==> autocorrect exit=1 176 <==
+000.rb:2:13: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+000.rb:5:13: C: Style/IdenticalConditionalBranches: Move `do_z` out of the conditional.
+

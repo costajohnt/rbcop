@@ -11,7 +11,27 @@ def foo(bar
     )
 end
 
-==> 001.rb 41 <==
+==> 001.rb 42 <==
+def foo(bar,
+        baz # comment
+); end
+
+==> 002.rb 56 <==
+def foo(bar,
+        baz
+        # comment
+       )
+end
+
+==> 003.rb 76 <==
+def foo(bar,
+        baz = <<~TEXT
+          text
+        TEXT
+       )
+end
+
+==> 004.rb 41 <==
 class Foo
   def foo(
     arg
@@ -19,13 +39,13 @@ class Foo
   end
 end
 
-==> 002.rb 22 <==
+==> 005.rb 22 <==
 def
 foo(bar
     )
 end
 
-==> 003.rb 24 <==
+==> 006.rb 24 <==
 def
 
 
@@ -33,72 +53,72 @@ foo(bar
     )
 end
 
-==> 004.rb 26 <==
+==> 007.rb 26 <==
 def
 foo(bar,
     baz)
 end
 
-==> 005.rb 22 <==
+==> 008.rb 22 <==
 def foo(bar, baz)
 end
 
-==> 006.rb 12 <==
+==> 009.rb 12 <==
 def foo
 end
 
-==> 007.rb 25 <==
+==> 010.rb 25 <==
 def
 method_name arg; end
 
-==> 008.rb 27 <==
+==> 011.rb 27 <==
 def self.foo(bar
     )
 end
 
-==> 009.rb 27 <==
+==> 012.rb 27 <==
 def self.foo(bar, baz)
 end
 
-==> 010.rb 17 <==
+==> 013.rb 17 <==
 def self.foo
 end
 
-==> 011.rb 30 <==
+==> 014.rb 30 <==
 def foo(bar,
         baz)
 end
 
-==> 012.rb 31 <==
+==> 015.rb 31 <==
 def foo(bar,
         baz); end
 
-==> 013.rb 39 <==
+==> 016.rb 39 <==
 def foo(bar,
         baz
        ); end
 
-==> 014.rb 35 <==
+==> 017.rb 35 <==
 def self.foo(bar,
         baz)
 end
 
-==> 015.rb 36 <==
+==> 018.rb 36 <==
 def self.foo(bar,
         baz); end
 
-==> 016.rb 41 <==
+==> 019.rb 41 <==
 def self.foo(bar,
         baz
     ); end
 
-==> 017.rb 37 <==
+==> 020.rb 37 <==
 def foo(bar, baz = {
   qux: 1
 })
 end
 
-==> 018.rb 65 <==
+==> 021.rb 65 <==
 def foo(bar,
         baz = (qux = false
                nil))

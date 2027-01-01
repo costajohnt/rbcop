@@ -1,0 +1,35 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 161 <==
+raw.gsub(match, replacement)
+raw.gsub!(pattern, upload.url)
+raw.sub(pattern, "prefix #{value}")
+raw&.sub!(pattern, cond ? a : b)
+raw.gsub(pattern, @replacement)
+
+==> 001/001.rb 333 <==
+raw.gsub(/\s+/, " ")
+raw.sub(/^foo/, '\1')
+raw.gsub(
+  /foo/,
+  "first line " \
+  "second line",
+)
+raw.gsub(/[ab]/, "a" => "b", "b" => "a")
+raw.gsub(pattern, REPLACEMENT_MAP)
+raw.gsub(pattern, &:upcase)
+raw.gsub(match) { replacement }
+raw.sub!(pattern) { upload.url }
+raw.gsub(pattern)
+sub(pattern, replacement)
+amount.sub(other, 2)
+

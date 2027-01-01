@@ -1,13 +1,50 @@
-==> .rubocop.yml 158 <==
+==> .rubocop.yml 148 <==
 ---
 AllCops:
+  ActiveSupportExtensionsEnabled: false
   EnabledByDefault: true
   NewCops: enable
   SuggestExtensions: false
   TargetRubyVersion: 2.7
-Style/SymbolProc:
-  AllowedPatterns:
-  - respond_
 
-==> 000.rb 34 <==
-respond_to { |format| format.xml }
+==> 000.rb 19 <==
+->(x) { x.method }
+
+==> 001.rb 34 <==
+->(arg) do
+  arg.do_something
+end
+
+==> 002.rb 24 <==
+lambda { |x| x.method }
+
+==> 003.rb 22 <==
+proc { |x| x.method }
+
+==> 004.rb 26 <==
+Proc.new { |x| x.method }
+
+==> 005.rb 28 <==
+::Proc.new { |x| x.method }
+
+==> 006.rb 47 <==
+case value
+in ->(x) { x.positive? } then 1
+end
+
+==> 007.rb 49 <==
+case value
+in ->(x) do
+  x.positive?
+end
+  1
+end
+
+==> 008.rb 56 <==
+case value
+in [Integer, -> { _1.positive? }] then 1
+end
+
+==> 009.rb 31 <==
+value in ->(x) { x.positive? }
+

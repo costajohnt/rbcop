@@ -30,7 +30,13 @@ impl Cop for ClosingParenthesisIndentation {
     }
 
     fn kinds(&self) -> &'static [usize] {
-        &[kind::CALL_NODE, kind::PARENTHESES_NODE, kind::EMBEDDED_STATEMENTS_NODE, kind::DEF_NODE]
+        &[
+            kind::CALL_NODE,
+            kind::PARENTHESES_NODE,
+            kind::EMBEDDED_STATEMENTS_NODE,
+            kind::PINNED_EXPRESSION_NODE,
+            kind::DEF_NODE,
+        ]
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
@@ -59,6 +65,11 @@ impl Cop for ClosingParenthesisIndentation {
                 let e = node.as_embedded_statements_node().unwrap();
                 let elements = e.statements().map(|s| s.body().iter().collect()).unwrap_or_default();
                 (node.location().start_offset(), e.opening_loc(), e.closing_loc(), elements)
+            }
+            // `^(a)`: parser `(pin (begin a))`.
+            kind::PINNED_EXPRESSION_NODE => {
+                let p = node.as_pinned_expression_node().unwrap();
+                (p.lparen_loc().start_offset(), p.lparen_loc(), p.rparen_loc(), vec![p.expression()])
             }
             _ => {
                 let d = node.as_def_node().unwrap();

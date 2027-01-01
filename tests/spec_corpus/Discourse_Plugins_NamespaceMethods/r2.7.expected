@@ -1,0 +1,6 @@
+==> offenses exit=1 107 <==
+000/000.rb:1:1: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+
+==> autocorrect exit=1 107 <==
+000/000.rb:1:1: C: Discourse/Plugins/NamespaceMethods: Don’t define methods outside a class or a module.
+

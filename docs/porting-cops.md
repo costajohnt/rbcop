@@ -1,19 +1,19 @@
 # Porting a RuboCop cop to rbcop
 
-The bar is **identical output to RuboCop 1.92.2**: same offenses, same ranges, same messages, same
+The bar is **identical output to RuboCop 1.93.0**: same offenses, same ranges, same messages, same
 `[Correctable]` flag, on every corpus. RuboCop is the oracle; when in doubt, run it.
 
 ## Where things are
 
-- RuboCop source: `~/rubocop-1.92.2/gems/gems/rubocop-1.92.2/lib/rubocop/cop/<dept>/<cop>.rb` on the CI host,
+- RuboCop source: `~/rubocop-1.93.0/gems/gems/rubocop-1.93.0/lib/rubocop/cop/<dept>/<cop>.rb` on the CI host,
   mixins in `.../cop/mixin/`, cop config in `.../config/default.yml` (rbcop vendors a copy in `config/default.yml`).
 - rubocop-ast (node helpers such as `single_line?`, `method?`, `loc.selector`, node groups like `:any_block`):
-  `~/.rbenv/versions/4.0.6/lib/ruby/gems/4.0.0/gems/rubocop-ast-1.50.0/lib/rubocop/ast/`.
+  `~/rubocop-1.93.0/gems/gems/rubocop-ast-1.54.0/lib/rubocop/ast/`.
 - RuboCop's specs for the cop: `$RBCOP_CORPUS/rubocop-src/spec/rubocop/cop/<dept>/<cop>_spec.rb`.
 - Ruby tools: prefix commands with `RBENV_VERSION=4.0.6` (e.g. `RBENV_VERSION=4.0.6 rubocop ...`).
   Scripts take RuboCop from `$RUBOCOP` (default `rubocop` on PATH) and stop if it does not run
   or is not the release rbcop targets (`RUBOCOP_VERSION` in `src/config/mod.rs`):
-  `RUBOCOP=~/rubocop-1.92.2/bin/rubocop scripts/check-autocorrect.sh ...`.
+  `RUBOCOP=~/rubocop-1.93.0/bin/rubocop scripts/check-autocorrect.sh ...`.
 - Pre-merge gate: `scripts/ci.sh` (fmt, clippy, tests; with `RBCOP_CORPUS` and `RBCOP_ORACLE` set,
   also `check-cops.sh all`, `check-cold.sh` and `check-plugins.sh`). Prints `ci: ok at <sha>`.
 
@@ -540,14 +540,15 @@ their reason (known gap or issue number) in `tests/spec_corpus/skip.txt`.
 The other recorded expectations come from one recorder each (its header gives the arguments):
 `scripts/scenarios.sh` (`tests/scenarios`), `scripts/formatters.sh` (`tests/formatters`),
 `scripts/show-cops.sh` (`tests/show_cops`), `scripts/lsp.sh` (`tests/lsp`), `scripts/mcp.sh`
-(`tests/mcp`), `tests/autocorrect/record.sh` and `tests/auto_gen/record.sh`. They record with
-RuboCop 1.92.2, the plugin pins, and mcp 0.25.0 and rubydex 0.4.1 on the gem path (without
+(`tests/mcp`), `scripts/custom-cops.sh` (`tests/custom_cops`), `tests/autocorrect/record.sh` and
+`tests/auto_gen/record.sh`. They record with
+RuboCop 1.93.0, the plugin pins, and mcp 0.25.0 and rubydex 0.4.1 on the gem path (without
 rubydex the project-index scenarios lose their offenses). Never write or edit an expectation by
-hand. `~/rubocop-1.92.2/bin/rubocop` on the CI host resets `GEM_PATH`, so record (and check) with
+hand. `~/rubocop-1.93.0/bin/rubocop` on the CI host resets `GEM_PATH`, so record (and check) with
 the extra gem home first:
 
 ```sh
-g=~/rubocop-1.92.2
+g=~/rubocop-1.93.0
 RUBOCOP="env GEM_HOME=$g/gems GEM_PATH=$g/extra-gems:$g/gems RBENV_VERSION=4.0.6 \
   $HOME/.rbenv/versions/4.0.6/bin/ruby $g/gems/bin/rubocop" scripts/check-fixtures.sh
 ```
@@ -563,7 +564,7 @@ install on the host. `standard_directives*` carry standard's `lib/standard/ruboc
 `scripts/check-fixtures.sh` re-records every one of them into the working tree (tests/ must be
 clean first) and fails with the changed files and `git diff --stat` when anything differs, leaving
 the re-recorded files in place. GitHub CI runs it in the `fixtures` job, beside the fast tier; it
-takes 8 to 13 minutes on the CI host. A failure means a fixture is not what RuboCop 1.92.2 prints:
+takes 8 to 13 minutes on the CI host. A failure means a fixture is not what RuboCop 1.93.0 prints:
 re-record it with its recorder and commit the result. The spec corpus is not part of the check:
 re-recording it needs the RuboCop and plugin source checkouts at their tags and takes over half an
 hour (`scripts/record-spec-corpus.sh`).
@@ -590,12 +591,14 @@ scripts/check-cold.sh [Dept_Cop...] # offenses vs the oracle, plus `-A --only <c
 ### Differential fuzzing
 
 `scripts/fuzz/` compares rbcop with RuboCop on mutated corpus files (odd whitespace, comments,
-heredocs, encodings, truncations), which finds differences the fixed corpora never hit. Nothing
-runs it automatically: run a round on the CI host after a RuboCop upgrade (docs/upgrading-rubocop.md)
-and after a change to a shared helper or the parser layer. With `target/release/rbcop` built:
+heredocs, encodings, truncations), which finds differences the fixed corpora never hit. The CI
+host runs `scripts/fuzz/nightly.sh` after the nightly gate, with a new seed each night (the seed it
+prints repeats a failure). Run a round there yourself after a RuboCop upgrade
+(docs/upgrading-rubocop.md) and after a change to a shared helper or the parser layer. With
+`target/release/rbcop` built:
 
 ```sh
-export RBCOP_CORPUS=/path/to/corpus RUBOCOP=~/rubocop-1.92.2/bin/rubocop
+export RBCOP_CORPUS=/path/to/corpus RUBOCOP=~/rubocop-1.93.0/bin/rubocop
 scripts/fuzz/round.sh ~/scratch/fuzz r1 1000    # 4 batches of 500 variants, rng seeds 1001-1004
 cat ~/scratch/fuzz/r1.log                       # per batch: offense counts, diff size, buckets by cop
 ```
@@ -611,6 +614,8 @@ and `slow.txt` (files rbcop needed over 5 s for). To follow up a difference:
   entry and source.
 - `scripts/fuzz/minimize.rb <file> <Cop/Name>` (or `--autocorrect`) shrinks it to `<file>.min` while
   the tools still disagree; `scripts/fuzz/cmp1.sh` and `scripts/fuzz/acdiff.sh` re-compare one file.
+- `scripts/fuzz/targets.rb <batch-dir>...` checks that both tools reject the same variants under target
+  Rubies 2.7 and 3.2, where RuboCop parses with the parser gem.
 - `scripts/fuzz/ac.rb <batch-dir> [sample-size] [seed]` runs the `-A` comparison on a sample of a batch.
 
 The Ruby scripts run with `RBENV_VERSION=4.0.6 rbenv exec ruby` (usage in each header) and take

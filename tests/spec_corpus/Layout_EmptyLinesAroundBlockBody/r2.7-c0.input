@@ -68,14 +68,19 @@ some_method do do_something end
 
 something_else
 
-==> 010.rb 25 <==
+==> 010.rb 21 <==
+foo { bar(
+
+  baz) }
+
+==> 011.rb 25 <==
 foo :bar \
 do
 
   baz
 end
 
-==> 011.rb 46 <==
+==> 012.rb 46 <==
 foo do |bar,
         baz|
 

@@ -1,4 +1,4 @@
-==> .rubocop.yml 338 <==
+==> .rubocop.yml 337 <==
 ---
 AllCops:
   EnabledByDefault: true
@@ -6,7 +6,7 @@ AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 2.7
 Style/FormatStringToken:
-  EnforcedStyle: :annotated
+  EnforcedStyle: annotated
   SupportedStyles:
   - :annotated
   - :template

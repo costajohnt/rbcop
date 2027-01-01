@@ -182,7 +182,11 @@ instance_variable_set(
             )
 )
 
-==> 029.rb 161 <==
+==> 029.rb 27 <==
+foo(bar \
+            baz)
+
+==> 030.rb 161 <==
 instance_variable_set(
   "@diagnostics",
   Diagnostic.where(
@@ -191,7 +195,7 @@ instance_variable_set(
       )
 )
 
-==> 030.rb 196 <==
+==> 031.rb 196 <==
 instance_variable_set(
   "@diagnostic_ids",
   Diagnostic.where(
@@ -202,30 +206,30 @@ instance_variable_set(
       .ids,
 )
 
-==> 031.rb 55 <==
+==> 032.rb 55 <==
 foo.bar(
   baz(:qux).quux(
 corge,
     grault).garply
 )
 
-==> 032.rb 33 <==
+==> 033.rb 33 <==
 foo(bar, baz.qux(
 quux,
 corge
 ))
 
-==> 033.rb 36 <==
+==> 034.rb 36 <==
 run :foo, defaults.merge(
   bar: 3)
 
-==> 034.rb 88 <==
+==> 035.rb 88 <==
 run :foo, Diagnostic.where(
               'limit >= 10',
             )
             .ids
 
-==> 035.rb 145 <==
+==> 036.rb 145 <==
 sequences = CourseSequence
   .includes(
       course_sequence_memberships: {
@@ -234,7 +238,7 @@ sequences = CourseSequence
     )
   .joins(:courses)
 
-==> 036.rb 137 <==
+==> 037.rb 137 <==
 sequences = CourseSequence
   .includes(
     course_sequence_memberships: {

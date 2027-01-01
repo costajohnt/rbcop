@@ -49,7 +49,7 @@ fn same(tree: &Tree, text: &str, a: usize, b: usize) -> bool {
     na.t == nb.t && na.kind == nb.kind && text[na.start..na.end] == text[nb.start..nb.end]
 }
 
-/// `(block (send (const nil? :Ractor) :new ...) ...)`
+/// `(block (send (const {nil? cbase} :Ractor) :new ...) ...)`
 fn ractor_block(tree: &Tree, text: &str, scope: usize) -> bool {
     if tree.t(scope) != T::Block {
         return false;
@@ -59,7 +59,9 @@ fn ractor_block(tree: &Tree, text: &str, scope: usize) -> bool {
     };
     tree.child(send, 0).is_some_and(|r| {
         let n = &tree.nodes[r];
-        n.kind == kind::CONSTANT_READ_NODE && &text[n.start..n.end] == "Ractor"
+        let name = &text[n.start..n.end];
+        (n.kind == kind::CONSTANT_READ_NODE && name == "Ractor")
+            || (n.kind == kind::CONSTANT_PATH_NODE && name.strip_prefix("::").is_some_and(|n| n.trim_start() == "Ractor"))
     })
 }
 

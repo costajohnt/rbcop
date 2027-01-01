@@ -178,12 +178,32 @@ abcde = 2
 it_behaves_like 'foo', 'var = if',     'test',  'end'
 it_behaves_like 'foo', 'var = unless', 'test',  'end'
 
-==> 028.rb 58 <==
+==> 028.rb 92 <==
+def create(
+  features: DEFAULTS,
+  dummy:    nil,
+  async:    false,
+  admin:    nil
+)
+end
+
+==> 029.rb 47 <==
+call_long DEFAULTS
+bar       nil
+baz       nil
+
+==> 030.rb 144 <==
+result << "class: #{self.class}\n"
+result <<  "task needed: #{needed?}\n"
+result <<  "timestamp: #{timestamp}\n"
+result << "pre-requisites: \n"
+
+==> 031.rb 58 <==
 register(:a,    1)
 register(:bb,   :s)
 register(:ccc,  2)
 
-==> 029.rb 65 <==
+==> 032.rb 65 <==
 foo do
   bar(:abcd) { it.qux }
 end
@@ -192,7 +212,7 @@ foo do
   bar(:b) {  it }
 end
 
-==> 030.rb 44 <==
+==> 033.rb 44 <==
 if foo
   aaa  = 1
 end
@@ -200,7 +220,7 @@ if bar
   bbb  = 1
 end
 
-==> 031.rb 41 <==
+==> 034.rb 41 <==
 foo  = {
          a: 1
        }

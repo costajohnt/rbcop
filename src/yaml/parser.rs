@@ -64,6 +64,8 @@ pub struct Parser {
     states: Vec<State>,
     marks: Vec<Mark>,
     tag_directives: Vec<(String, String)>,
+    /// Where the last node started (an empty one has no token of its own and leaves it).
+    pub node_start: Mark,
 }
 
 fn parser_error(problem: &'static str) -> Error {
@@ -93,6 +95,7 @@ impl Parser {
             states: Vec::new(),
             marks: Vec::new(),
             tag_directives: Vec::new(),
+            node_start: Mark::default(),
         }
     }
 
@@ -214,6 +217,7 @@ impl Parser {
             return Ok(Event::Alias(a));
         }
         let start_mark = token.start;
+        self.node_start = start_mark;
         let mut anchor = None;
         let mut tag_parts = None;
         match token.kind.clone() {

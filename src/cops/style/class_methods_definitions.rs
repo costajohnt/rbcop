@@ -58,7 +58,13 @@ impl Cop for ClassMethodsDefinitions {
             let trailing = trailing.trim_start_matches(';').trim_start_matches(|c: char| c.is_ascii_whitespace());
             !trailing.is_empty() && !trailing.starts_with('#')
         };
-        if defs.iter().any(|&i| code_after(i)) {
+        // no_code_before?: only spaces and `;` may precede it on its first line.
+        let code_before = |i: usize| {
+            let start = stmts[i].location().start_offset();
+            let line = &text[src.line_start(src.line_of(start))..start];
+            !line.bytes().all(|c| c == b';' || helpers::parser_tokens::is_ruby_space(c))
+        };
+        if defs.iter().any(|&i| code_before(i) || code_after(i)) {
             return;
         }
         let sloc = node.location();

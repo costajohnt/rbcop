@@ -1,5 +1,5 @@
-# Build the "cold" corpus: every expect_offense / expect_no_offenses / expect_correction snippet of
-# the given cops' RuboCop specs, with `#{...}` interpolation, `%{key}` templates, `.each` loops,
+# Build the "cold" corpus: every expect_offense / expect_no_offenses / expect_correction /
+# inspect_source snippet of the given cops' RuboCop specs, with `#{...}` interpolation, `%{key}` templates, `.each` loops,
 # shared examples and `let`s resolved by a small static evaluator (the spec code is parsed with
 # Prism, never executed), grouped by the TargetRubyVersion and cop_config each example runs with.
 #
@@ -57,7 +57,10 @@ class Extractor
   def run
     ctx = Ctx.new({}, {}, {}, nil, false, nil)
     # `RSpec.shared_examples` from spec/support, available to every spec.
-    Dir[File.join(@file[%r{\A.*/spec/}], "support", "*.rb")].sort.each do |f|
+    shared = Dir[File.join(@file[%r{\A.*/spec/}], "support", "*.rb")].sort
+    # rubocop-i18n keeps its own in spec/shared_examples.rb.
+    shared << File.join(@file[%r{\A.*/spec/}], "shared_examples.rb") if i18n?
+    shared.each do |f|
       Prism.parse_file(f).value.statements.body.each { |n| prescan(n, ctx) }
     end
     walk(Prism.parse_file(@file).value.statements.body, ctx)
@@ -98,6 +101,10 @@ class Extractor
     when :shared_examples, :shared_examples_for, :shared_context
       name = node.arguments.arguments.first
       ctx.shared[value(name, ctx)] = node.block
+    when :subject
+      # `subject(:cop) { config = RuboCop::Config.new(...); described_class.new(config) }`
+      write = body_of(node.block).find { |n| n.is_a?(Prism::LocalVariableWriteNode) && n.name == :config }
+      ctx.lets["config"] = [write.value, ctx] if write && node.arguments&.arguments&.first&.slice == ":cop"
     end
   end
 
@@ -105,6 +112,10 @@ class Extractor
     case node
     when Prism::CallNode then visit_call(node, ctx)
     when Prism::LocalVariableWriteNode
+      # `offenses = inspect_source(source)` (Performance/RegexpMatch)
+      call = node.value
+      return record(call, ctx) if call.is_a?(Prism::CallNode) && call.name == :inspect_source && call.receiver.nil?
+
       ctx.env[node.name.to_s] = begin
         value(node.value, ctx)
       rescue Unresolved => e
@@ -119,7 +130,8 @@ class Extractor
 
       c = ctx.child
       tags(node, c)
-      walk(body_of(node.block), c)
+      own_source = body_of(node.block).any? { |n| n.slice.start_with?("let(:source)") }
+      with_let_source(node, c, own_source) { walk(body_of(node.block), c) }
     elsif %i[it_behaves_like include_examples include_context it_should_behave_like].include?(node.name)
       include_shared(node, ctx)
     elsif LOOPS.key?(node.name) && node.block.is_a?(Prism::BlockNode) && node.receiver
@@ -152,9 +164,38 @@ class Extractor
     vals = args.drop(1).map { |a| value(a, c) }
     bind(block.parameters, vals, c)
     walk(body_of(node.block), c) if node.block
-    walk(body_of(block), c)
+    with_let_source(node, c, true) { walk(body_of(block), c) }
   rescue Unresolved => e
     fail_at(node, e.message)
+  end
+
+  def i18n?
+    @cop.start_with?("I18n/")
+  end
+
+  # rubocop-i18n (this gem's cops only): examples that inspect `let(:source)` in a `before` and look
+  # at @offenses have no expect_offense, so the source of a group that recorded nothing is one.
+  def with_let_source(node, ctx, own_source)
+    seen = @snippets.size + @failures.size
+    yield
+    return unless i18n? && own_source && ctx.lets.key?("source") && @snippets.size + @failures.size == seen
+
+    add_snippet(node, ctx, let_value("source", ctx), nil)
+  rescue Unresolved => e
+    fail_at(node, e.message)
+  end
+
+  # `RuboCop::Cop::I18n::GetText.supported_decorators`: the literal list that method returns.
+  def i18n_list(mod, name)
+    file = mod.end_with?("::GetText") ? "gettext" : "rails_i18n"
+    queue = [Prism.parse_file(File.join(@file[%r{\A.*/spec/}], "../lib/rubocop/cop/i18n/#{file}.rb")).value]
+    until queue.empty?
+      n = queue.shift
+      return const_literal(n.body.body.last) if n.is_a?(Prism::DefNode) && n.name == name
+
+      queue.concat(n.compact_child_nodes)
+    end
+    raise Unresolved, "no #{mod}.#{name}"
   end
 
   def each_loop(node, ctx)
@@ -222,15 +263,26 @@ class Extractor
       end
       text = text.lines.grep_v(ANNOTATION).join
     end
+    add_snippet(node, ctx, text, filename)
+  rescue Unresolved => e
+    fail_at(node, e.message)
+  end
+
+  def add_snippet(node, ctx, text, filename)
     return if text.strip.empty? && !SPEC_MODE # Lint/EmptyFile needs them
     raise Unresolved, "unresolved interpolation in source" if text.b.include?(HOLE.b)
 
     cop_config = let_value("cop_config", ctx) || {}
     other = let_value("other_cops", ctx) || {}
-    # rubocop-graphql's specs configure with `let(:config) { RuboCop::Config.new(hash) }` instead:
-    # its entry for the cop is the cop's config, the rest other cops'. Only for that department, so
-    # the other plugins' corpora are recorded as before.
-    if @cop.start_with?("GraphQL/") && (whole = config_new_value(ctx))
+    # Other specs configure with `let(:config) { RuboCop::Config.new(hash) }`: its entry for the cop
+    # is the cop's config, the rest other cops'. One the evaluator cannot resolve is reported, and
+    # the example is kept with the cop_config alone.
+    begin
+      whole = config_new_value(ctx)
+    rescue Unresolved => e
+      fail_at(node, "let(:config) ignored: #{e.message}")
+    end
+    if whole
       cop_config = (whole[@cop] || {}).merge(cop_config)
       other = whole.except(@cop).merge(other)
     end
@@ -268,13 +320,13 @@ class Extractor
   # `let(:config) { RuboCop::Config.new(<hash>) }`: the hash, else nil.
   def config_new_value(ctx)
     entry = ctx.lets["config"] or return nil
-    stmts = body_of(entry.first)
+    stmts = entry.first.is_a?(Prism::BlockNode) ? body_of(entry.first) : [entry.first]
     call = stmts.last
     return nil unless stmts.size == 1 && call.is_a?(Prism::CallNode) && call.name == :new &&
                       call.receiver&.slice == "RuboCop::Config"
 
     args = call.arguments&.arguments || []
-    hash = args.first && value(args.first, ctx)
+    hash = args.empty? ? {} : value(args.first, ctx)
     raise Unresolved, "RuboCop::Config.new of #{hash.class}" unless hash.is_a?(Hash)
 
     hash
@@ -388,13 +440,21 @@ class Extractor
     end
     return let_value(name, ctx) if ctx.lets.key?(name)
 
-    raise Unresolved, "unbound #{name}"
+    # The 'config' shared context's own lets (lib/rubocop/rspec/shared_contexts.rb).
+    case name
+    when "cop_config", "other_cops", "all_cops_config" then {}
+    when "ruby_version" then (ctx.ruby || UNTAGGED_RUBIES.first).to_f
+    when "rails_version" then ctx.rails&.to_f
+    else raise Unresolved, "unbound #{name}"
+    end
   end
 
   def call_value(node, ctx)
     if node.receiver.nil? && node.arguments.nil? && node.block.nil?
       return lookup(node.name.to_s, ctx)
     end
+
+    return @cop if node.slice == "described_class.badge.to_s"
 
     recv = value(node.receiver, ctx) if node.receiver
     args = (node.arguments&.arguments || []).map { |a| value(a, ctx) }
@@ -415,6 +475,10 @@ class Extractor
       end
     when :[]
       recv[*args]
+    when :supported_decorators, :supported_methods
+      raise Unresolved, "call #{node.name}" unless i18n?
+
+      i18n_list(recv, node.name)
     when :format
       format(*args)
     else raise Unresolved, "call #{node.name}"
@@ -471,13 +535,26 @@ def snippet_path(cop, snip, idx)
   File.join(format("%03d", idx), f)
 end
 
+# Specs name styles with symbols too (`EnforcedStyle: :annotated`), which RuboCop refuses in a
+# .rubocop.yml, or leave one nil for the default. Other symbols stay: Style/InverseMethods needs them.
+def plain_styles(config)
+  config.transform_values do |params|
+    next params unless params.is_a?(Hash)
+
+    params.reject { |k, v| v.nil? && k.to_s.start_with?("EnforcedStyle") }
+          .to_h { |k, v| [k, k.to_s.start_with?("EnforcedStyle") && v.is_a?(Symbol) ? v.to_s : v] }
+  end
+end
+
 def rubocop_yml(snip)
   all = { "AllCops" => { "EnabledByDefault" => true, "NewCops" => "enable", "SuggestExtensions" => false,
                          "TargetRubyVersion" => snip[:ruby].to_f } }
   # PLUGINS=gem[,gem]: a plugin's specs run with the plugin loaded.
   all = { "plugins" => ENV["PLUGINS"].split(",") }.merge(all) if ENV["PLUGINS"]
   all["AllCops"]["TargetRailsVersion"] = snip[:rails].to_f if snip[:rails]
-  overrides = snip[:config].reject { |_, v| v.empty? }
+  overrides = plain_styles(snip[:config].reject { |_, v| v.empty? })
+  # A spec's own AllCops adds to the target Ruby above, it does not replace it.
+  all["AllCops"] = (overrides.delete("AllCops") || {}).compact.merge(all["AllCops"])
   # `--only` refuses Lint/RedundantCopDisableDirective, so the spec corpus runs it alone this way.
   if SPEC_MODE && snip[:config].key?("Lint/RedundantCopDisableDirective")
     all["AllCops"] = all["AllCops"].except("EnabledByDefault").merge("DisabledByDefault" => true)
@@ -506,6 +583,14 @@ cops.each do |cop|
   snake = underscore.call(name)
   # Plugin departments: RSpecRails -> rspec_rails, Capybara/RSpec -> capybara/rspec, GraphQL -> graphql.
   dept_dir = dept.split("/").map { |d| underscore.call(d.sub("RSpec", "Rspec").sub("GraphQL", "Graphql")) }.join("/")
+  # rubocop-discourse: specs in plugins/, discourse/services/ and, for the rest, the root; three are
+  # not named as their cop's name underscores.
+  if dept.start_with?("Discourse")
+    dept_dir = { "Discourse" => "", "Discourse/Plugins" => "plugins" }.fetch(dept, dept_dir)
+    snake = { "NoAddReferenceOrAliasesActiveRecordMigration" => "no_add_reference_active_record_migrations",
+              "NoResetColumnInformationInMigrations" => "no_reset_column_information_migrations",
+              "NoIterationOverRSpecDefinitions" => "no_iteration_over_rspec_definitions" }.fetch(name, snake)
+  end
   spec = File.join(spec_root, dept_dir, "#{snake}_spec.rb")
   # Some cops split their spec (conditional_assignment_assign_in_condition_spec.rb, ...).
   specs = File.exist?(spec) ? [spec] : Dir[File.join(spec_root, dept_dir, "#{snake}_*_spec.rb")].sort

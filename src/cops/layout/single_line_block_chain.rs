@@ -28,20 +28,28 @@ impl Cop for SingleLineBlockChain {
     }
 
     fn kinds(&self) -> &'static [usize] {
-        &[kind::CALL_NODE]
+        &[
+            kind::CALL_NODE,
+            kind::CALL_OPERATOR_WRITE_NODE,
+            kind::CALL_OR_WRITE_NODE,
+            kind::CALL_AND_WRITE_NODE,
+            kind::CALL_TARGET_NODE,
+        ]
     }
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
-        let call = node.as_call_node().unwrap();
-        let Some(recv) = call.receiver() else { return };
+        let (receiver, dot, selector) = match node.as_call_node() {
+            // `loc.selector || loc.begin`
+            Some(c) => (c.receiver(), c.call_operator_loc(), c.message_loc().or_else(|| c.opening_loc())),
+            None => crate::ast::written_call(node).map(|w| (w.receiver, w.dot, w.selector)).unwrap(),
+        };
+        let Some(recv) = receiver else { return };
         let Some((open, close)) = block_delimiters(&recv) else { return };
         let close_line = cx.src.line_of(close);
         if cx.src.line_of(open) < close_line {
             return;
         }
-        let Some(dot) = call.call_operator_loc() else { return };
-        // `loc.selector || loc.begin`
-        let Some(sel) = call.message_loc().or_else(|| call.opening_loc()) else { return };
+        let (Some(dot), Some(sel)) = (dot, selector) else { return };
         if cx.src.line_of(dot.start_offset()) > close_line
             || cx.src.column(dot.start_offset()) >= cx.src.column(sel.start_offset())
         {

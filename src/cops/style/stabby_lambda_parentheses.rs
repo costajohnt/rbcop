@@ -5,8 +5,8 @@ pub const NAME: &str = "Style/StabbyLambdaParentheses";
 pub static COP: StabbyLambdaParentheses = StabbyLambdaParentheses;
 pub struct StabbyLambdaParentheses;
 
-/// `arguments_require_parentheses?`: a block, lambda or braced hash among the descendants.
-#[derive(Default)]
+/// `arguments_require_parentheses?`: a destructured first argument, a block-local variable, or a
+/// block, lambda or braced hash among the descendants.
 struct NeedsParens(bool);
 
 impl<'pr> Visit<'pr> for NeedsParens {
@@ -49,7 +49,11 @@ impl Cop for StabbyLambdaParentheses {
         let (Some(first), Some(last)) = (first, last) else { return };
         if let Some((open, close)) = &parens {
             // redundant_parentheses?: not when the arguments need them or a comment sits inside.
-            let mut v = NeedsParens::default();
+            let destructured = params
+                .parameters()
+                .and_then(|p| p.requireds().first())
+                .is_some_and(|p| p.as_multi_target_node().is_some());
+            let mut v = NeedsParens(destructured || params.locals().iter().next().is_some());
             v.visit_block_parameters_node(&params);
             let src = &cx.src.text;
             if v.0

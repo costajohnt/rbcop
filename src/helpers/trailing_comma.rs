@@ -142,12 +142,5 @@ fn put_comma(cx: &mut Cx, items: &[Node], kind: &str) {
     };
     let start = s + ix + off;
     let msg = format!("Put a comma after the last {}.", kind.replace("{article}", "a multiline"));
-    let src = cx.src;
-    cx.add_fix(start, e, msg, |c| {
-        if src.slice(start, e) == "," {
-            c.remove(start, e)
-        } else {
-            c.insert_after(start, e, ",")
-        }
-    });
+    cx.add_fix(start, e, msg, |c| c.insert_after(s, e, ","));
 }

@@ -1,0 +1,23 @@
+==> .rubocop.yml 278 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Layout/ClassStructure:
+  ExpectedOrder:
+  - all_constants
+  - attribute_macros
+  Categories:
+    all_constants:
+    - constants
+    attribute_macros:
+    - attr_accessor
+
+==> 000.rb 59 <==
+class Foo
+  attr_accessor :foo
+  CONST = 'wrong place'
+end
+

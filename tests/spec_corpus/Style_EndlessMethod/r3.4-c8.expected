@@ -1,0 +1,9 @@
+==> offenses exit=1 83 <==
+000.rb:1:12: C: [Correctable] Style/EndlessMethod: Use endless method definitions.
+
+==> autocorrect exit=0 81 <==
+000.rb:1:12: C: [Corrected] Style/EndlessMethod: Use endless method definitions.
+
+==> corrected/000.rb 29 <==
+obj.attr = def foo = bar baz
+

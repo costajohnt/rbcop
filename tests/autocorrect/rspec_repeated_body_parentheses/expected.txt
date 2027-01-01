@@ -1,0 +1,12 @@
+ex_spec.rb:2:3: C: RSpec/RepeatedExample: Don't repeat examples within an example group. Repeated on line(s) 5.
+ex_spec.rb:5:3: C: RSpec/RepeatedExample: Don't repeat examples within an example group. Repeated on line(s) 2.
+nested_stmt_spec.rb:1:1: C: RSpec/RepeatedExampleGroupBody: Repeated describe block body on line(s) [6]
+nested_stmt_spec.rb:6:1: C: RSpec/RepeatedExampleGroupBody: Repeated describe block body on line(s) [1]
+paren_both_spec.rb:1:1: C: RSpec/RepeatedExampleGroupBody: Repeated describe block body on line(s) [4]
+paren_both_spec.rb:4:1: C: RSpec/RepeatedExampleGroupBody: Repeated describe block body on line(s) [1]
+paren_two_brace_spec.rb:1:1: C: RSpec/RepeatedExampleGroupBody: Repeated context block body on line(s) [2]
+paren_two_brace_spec.rb:2:1: C: RSpec/RepeatedExampleGroupBody: Repeated context block body on line(s) [1]
+paren_two_spec.rb:1:1: C: RSpec/RepeatedExampleGroupBody: Repeated describe block body on line(s) [4]
+paren_two_spec.rb:4:1: C: RSpec/RepeatedExampleGroupBody: Repeated describe block body on line(s) [1]
+rescue__spec.rb:1:1: C: RSpec/RepeatedExampleGroupBody: Repeated describe block body on line(s) [6]
+rescue__spec.rb:6:1: C: RSpec/RepeatedExampleGroupBody: Repeated describe block body on line(s) [1]

@@ -1,0 +1,7 @@
+binary.rb:3:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+binary.rb:4:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+binary.rb:5:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+binary.rb:5:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+selector.rb:2:9: C: I18n/GetText/DecorateString: decorator is missing around sentence
+selector.rb:3:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+selector.rb:4:6: C: I18n/GetText/DecorateString: decorator is missing around sentence

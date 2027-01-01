@@ -136,7 +136,16 @@ fn correct_send(call: &ruby_prism::CallNode, node: &Node, is_last: bool, src: &s
         }
         return;
     }
-    if matches!(name, "==" | "===" | "!=" | "<=" | ">=" | ">" | "<") {
+    // wrap_whole_call?: a comparison, or an operator called with a dot (`a.+ b`)
+    let dot = call.call_operator_loc().is_some_and(|d| d.as_slice() == b".");
+    if matches!(name, "==" | "===" | "!=" | "<=" | ">=" | ">" | "<")
+        || (dot && name != "[]" && helpers::node_types::is_operator_method(name))
+    {
+        if has_block(call) {
+            let l = node.location();
+            edits.push(Edit::Wrap(l.start_offset(), l.end_offset()));
+            return;
+        }
         return correct_other(node, is_last, edits);
     }
     correct_block_receiver(call, src, edits);

@@ -17,12 +17,15 @@ f = lambda { x }
 ==> 002.rb 24 <==
 f = lambda { |x; y| x }
 
-==> 003.rb 26 <==
+==> 003.rb 40 <==
+f = lambda { |x = lambda { |y| y }| x }
+
+==> 004.rb 26 <==
 f = lambda do |x|
   x
 end
 
-==> 004.rb 22 <==
+==> 005.rb 22 <==
 f = lambda do
   x
 end

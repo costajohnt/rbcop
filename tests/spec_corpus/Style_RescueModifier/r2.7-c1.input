@@ -1,0 +1,14 @@
+==> .rubocop.yml 169 <==
+---
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+Style/RescueModifier:
+  Enabled: true
+  Exclude:
+  - "**/**"
+
+==> 000/foo.rb 14 <==
+foo rescue bar

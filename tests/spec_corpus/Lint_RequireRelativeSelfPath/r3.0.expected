@@ -1,0 +1,6 @@
+==> offenses exit=1 101 <==
+000/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+
+==> autocorrect exit=1 101 <==
+000/foo.rb:2:3: W: Lint/RequireRelativeSelfPath: Remove the `require_relative` that requires itself.
+

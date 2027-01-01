@@ -33,3 +33,9 @@ Style/PercentLiteralDelimiters:
 ==> 005.rb 35 <==
 %I(#{foo} #{foo}bar foo#{bar} foo)
 
+==> 006.rb 14 <==
+%I(#@foo bar)
+
+==> 007.rb 29 <==
+%I(a_#{name.tr("-", "_")} b)
+

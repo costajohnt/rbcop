@@ -35,17 +35,59 @@ ONE
   two
 TWO
 
-==> 007.rb 23 <==
-->(arg) do foo arg end
+==> 007.rb 45 <==
+foo(<<~EOS) do |arg| bar(arg) end
+  text
+EOS
 
 ==> 008.rb 29 <==
+<<~EOS.foo do end
+  text
+EOS
+
+==> 009.rb 49 <==
+foo(<<~EOS) do |arg| bar(arg) end.baz
+  text
+EOS
+
+==> 010.rb 55 <==
+foo(<<~EOS) do |arg| bar(arg) end # comment
+  text
+EOS
+
+==> 011.rb 39 <==
+x = <<~EOS + foo do bar end
+  text
+EOS
+
+==> 012.rb 50 <==
+baz(<<~EOS, foo do |arg| bar(arg) end)
+  text
+EOS
+
+==> 013.rb 36 <==
+[<<~EOS, foo do bar end]
+  text
+EOS
+
+==> 014.rb 51 <==
+foo(<<~ONE) do bar(<<~TWO) end
+  one
+ONE
+  two
+TWO
+
+==> 015.rb 23 <==
+->(arg) do foo arg end
+
+==> 016.rb 29 <==
 lambda do |arg| foo(arg) end
 
-==> 009.rb 17 <==
+==> 017.rb 17 <==
 foo do
   bar
 end
 
-==> 010.rb 12 <==
+==> 018.rb 12 <==
 foo { bar }
 

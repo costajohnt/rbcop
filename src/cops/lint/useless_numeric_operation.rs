@@ -15,6 +15,21 @@ fn useless(op: &[u8], number: i128) -> bool {
     }
 }
 
+/// `register_offense`: no correction when it would drop a comment or a heredoc body (`unsafe_replacement?`).
+fn register(cx: &mut Cx, (start, end): (usize, usize), replacement: &str) {
+    use helpers::parser_tokens::{translated_sorted, within};
+    use ruby_prism_sys::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
+    let unsafe_replacement = cx.src.line_of(start) != cx.src.line_of(end)
+        && within(&translated_sorted(cx.src), start, end)
+            .iter()
+            .any(|t| matches!(t.kind, PM_TOKEN_COMMENT | PM_TOKEN_STRING_END));
+    cx.add_fix(start, end, MSG, |c| {
+        if !unsafe_replacement {
+            c.replace(start, end, replacement);
+        }
+    });
+}
+
 /// `(int $_)`: an integer literal's value (a folded `- 1` included).
 fn int_value(node: &Node) -> Option<i128> {
     int_literal_value(node)
@@ -70,9 +85,7 @@ impl Cop for UselessNumericOperation {
             if !useless(call.name().as_slice(), n) {
                 return;
             }
-            let replacement = node_text(&recv).to_string();
-            cx.add_fix(start, end, MSG, |c| c.replace(start, end, &replacement));
-            return;
+            return register(cx, (start, end), node_text(&recv));
         }
         let (var_end, op, value) = match kind::of(node) {
             kind::LOCAL_VARIABLE_OPERATOR_WRITE_NODE => {
@@ -105,7 +118,6 @@ impl Cop for UselessNumericOperation {
             return;
         }
         let var = &cx.src.text[start..var_end];
-        let replacement = format!("{var} = {var}");
-        cx.add_fix(start, end, MSG, |c| c.replace(start, end, &replacement));
+        register(cx, (start, end), &format!("{var} = {var}"));
     }
 }

@@ -1,0 +1,6 @@
+==> offenses exit=1 99 <==
+000/000.rb:1:1: C: Discourse/Plugins/UseRequireRelative: Use `require_relative` instead of `load`.
+
+==> autocorrect exit=1 99 <==
+000/000.rb:1:1: C: Discourse/Plugins/UseRequireRelative: Use `require_relative` instead of `load`.
+
