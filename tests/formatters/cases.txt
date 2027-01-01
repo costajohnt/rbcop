@@ -202,8 +202,8 @@ max-offenses-inline-zero|tests/formatters/project|-f e --max-offenses-per-cop=0
 max-offenses-prefix|tests/formatters/project|-f e --max 0
 max-offenses-word|tests/formatters/project|-f e --max-offenses-per-cop abc
 parallel-not-ignored|tests/formatters/project|-f e --no-parallel -F lib/clean.rb
-# A binary source with bytes that are no UTF-8 (a.rb) next to a UTF-8 one (b.rb): printed as they are, or the
-# exception of a formatter that cannot (#1013).
+# A binary source with bytes that are no UTF-8 (a.rb) next to a UTF-8 one (b.rb): printed as they are, or as
+# U+FFFD by json, sarif, rdjson and html, where RuboCop raises (rubocop-output/, #1013).
 binary-progress|tests/formatters/binary|-f progress --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
 binary-simple|tests/formatters/binary|-f simple --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
 binary-clang|tests/formatters/binary|-f clang --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
@@ -221,6 +221,7 @@ binary-fuubar|tests/formatters/binary|-f fuubar --only Style/StringLiterals,Styl
 binary-sarif-line|tests/formatters/binary|-f sarif --only Style/StringLiterals
 binary-json-clean|tests/formatters/binary|-f json --only Style/NegatedIf
 binary-suppressed-json|tests/formatters/binary|-f json --display-suppressed --only Style/NegatedIf
+binary-suppressed-sarif|tests/formatters/binary|-f sarif --display-suppressed --only Style/NegatedIf
 binary-several|tests/formatters/binary|-f e -f json -f fi --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
 binary-only-correctable|tests/formatters/binary|-f c --display-only-correctable --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
 binary-stdin-autocorrect|tests/formatters/binary|-f c -A --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf --stdin a.rb|tests/formatters/binary/a.rb

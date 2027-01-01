@@ -1,5 +1,6 @@
 //! Formatter and CLI goldens: rbcop's stdout and exit status must equal RuboCop's, recorded by
-//! scripts/formatters.sh from tests/formatters/cases.txt into tests/formatters/expected/.
+//! scripts/formatters.sh from tests/formatters/cases.txt into tests/formatters/expected/. Where rbcop
+//! deliberately differs (docs/known-gaps.md), expected/ is rbcop's and RuboCop's is in rubocop-output/.
 
 mod common;
 

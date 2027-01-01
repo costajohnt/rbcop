@@ -78,8 +78,9 @@ fn warm_run_prints_what_a_cold_run_prints() {
 }
 
 /// RuboCop's cache keeps UTF-8: a message that quotes a byte of a binary source has it on a cold run
-/// and U+FFFD on a warm one, where `-f json` no longer raises. The source line is read from the file
-/// (#1013; what RuboCop 1.93.0 prints).
+/// and U+FFFD on a warm one, one for the truncated character. The source line is read from the file
+/// (#1013; what RuboCop 1.93.0 prints). `-f json` has U+FFFD for each byte on the cold run, where
+/// RuboCop raises (docs/known-gaps.md).
 #[test]
 fn cached_messages_are_scrubbed() {
     let dir = project("binary");
@@ -95,12 +96,12 @@ fn cached_messages_are_scrubbed() {
         let stdout = common::visible(&out.stdout);
         assert!(stdout.starts_with(&expected), "{stdout}");
     }
-    let cold = rbcop(&dir, &["-f", "json", "a.rb"]);
-    assert_eq!(common::visible(&cold.stderr), "\"\\xE3\" from ASCII-8BIT to UTF-8\n");
-    assert_eq!((cold.status.code(), cold.stdout.len()), (Some(2), 0));
-    let warm = rbcop(&dir, &["-f", "json", "a.rb"]);
-    assert_eq!(warm.status.code(), Some(1));
-    assert!(common::visible(&warm.stdout).contains("Use `x['\u{fffd}']` instead"));
+    for shown in ["\u{fffd}\u{fffd}", "\u{fffd}"] {
+        let out = rbcop(&dir, &["-f", "json", "a.rb"]);
+        assert_eq!(out.status.code(), Some(1));
+        let stdout = common::visible(&out.stdout);
+        assert!(stdout.contains(&format!("Use `x['{shown}']` instead")), "{stdout}");
+    }
     let _ = fs::remove_dir_all(&dir);
 }
 

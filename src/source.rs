@@ -476,6 +476,11 @@ pub fn printed(text: &str) -> Vec<u8> {
     bytes
 }
 
+/// `marked` text for a format that must be UTF-8: each byte as U+FFFD.
+pub fn readable(text: &str) -> String {
+    text.chars().map(|c| if marked_byte(c).is_some() { '\u{fffd}' } else { c }).collect()
+}
+
 /// CachedData#encode_to_utf8 for a piece of a binary source's text: String#scrub, U+FFFD for what is
 /// no UTF-8 (one for a truncated character).
 pub fn scrubbed(piece: &str) -> String {
@@ -588,6 +593,7 @@ mod tests {
         assert_eq!(printed(&text), bytes);
         // One character, so one column, for each byte.
         assert_eq!(text.chars().count(), bytes.len() - 1);
+        assert_eq!(readable(&text), format!("# encoding: binary\n\u{e9}{}", "\u{fffd}".repeat(128)));
         assert_eq!(printed("\u{f7e3}\u{fffd}"), "\u{f7e3}\u{fffd}".as_bytes());
         assert_eq!(scrubbed(&raw_text(b"\xE3\x81 \xFF")), "\u{fffd} \u{fffd}");
     }

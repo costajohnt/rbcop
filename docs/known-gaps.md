@@ -140,6 +140,15 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - A source with such a magic comment that holds a character from U+F780 to U+F7FF is inspected but
   not corrected, and the formatters show the character as U+FFFD: rbcop uses these private-use
   characters for the bytes that are not UTF-8.
+- `-f json`, `sarif`, `rdjson` and `html` report a source with such a magic comment like any other, with
+  U+FFFD for each byte that is not UTF-8, and the run ends with its normal exit status (#1013). RuboCop's
+  formatters (reviewdog's, for rdjson) raise at the end of the run, which exits 2 without that report:
+  json (`"\xE3" from ASCII-8BIT to UTF-8`) when a message, a correction or the reason of a suppressed
+  offense holds such a byte, sarif for a message or a reason, rdjson for a message or a correction, html
+  (`incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)`) when a quoted line has any
+  character past ASCII, be it valid UTF-8 (`'café'`). One such file would cost the report of every other
+  file. The text formatters print the bytes as they are, as RuboCop's do. Cases:
+  tests/formatters/expected, with RuboCop's output in tests/formatters/rubocop-output.
 - Style/TrailingBodyOnClass, TrailingBodyOnModule and TrailingBodyOnMethodDefinition move a body in
   parentheses (`class A; (a)`) whole. RuboCop reports the same offense but breaks the line inside the
   parentheses: the offense is found again on every pass, or (`def a; (b; c)`) the file no longer parses.
@@ -684,10 +693,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   has byte escapes (`%I[\xC3\xA9]`).
 - RuboCop's formatters abort the whole run (`invalid byte sequence in UTF-8` from `String#tr`)
   when an offense message quotes invalid UTF-8 (from a non-UTF-8 source); rbcop reports the file and
-  goes on. For a source with an `ascii-8bit` or `binary` magic comment rbcop does as RuboCop: the text
-  formatters print its bytes as they are, and where `-f json`, `sarif`, `rdjson` (a message or a
-  correction with a byte that is not UTF-8) or `html` (a line that is not ASCII) raises, the run
-  prints the exception's message, without the backtrace, and exits 2 (#1013).
+  goes on. Sources with an `ascii-8bit` or `binary` magic comment: see the deliberate differences above.
 - On Windows, offenses from the RuboCop fallback are not kept in rbcop's result cache (its
   handshake passes the child a pipe as fd 3), so every run starts RuboCop for them. Files other
   than corrected sources (`.rubocop_todo.yml`, `--out`) are written with LF; RuboCop writes CRLF.

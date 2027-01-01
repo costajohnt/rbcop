@@ -5,6 +5,8 @@
 # RuboCop runs with --cache false --force-default-config --only <tests/formatters/cops.txt>, so the
 # goldens do not move when rbcop gains cops; cfg-* cases read their directory's config (no
 # --force-default-config). Machine-specific text is normalised (see normalise()).
+# A case with a rubocop-output/<name>.status is a deliberate difference (docs/known-gaps.md): RuboCop's
+# output is recorded there and expected/ is left as rbcop's.
 # usage: scripts/formatters.sh [name...]   (RuboCop from $RUBOCOP, see scripts/rubocop.sh)
 set -eu
 . "$(dirname "$0")/rubocop.sh"
@@ -36,12 +38,14 @@ while IFS='|' read -r name cwd args input; do
   args=$(printf '%s' "$args" | sed "s|-f rdjson|-r $root/scripts/rdjson_formatter.rb -f RdjsonFormatter|g")
   force=--force-default-config
   case "$name" in cfg-*) force= ;; esac
+  out=$dir/expected
+  [ -f "$dir/rubocop-output/$name.status" ] && out=$dir/rubocop-output
   set +e
   (cd "$run_dir" && eval "RUBY_PROGRESS_BAR_LENGTH=80 rubocop --cache false $force --only $cops $args" \
-    < "$stdin" 2>/dev/null) > "$dir/expected/$name.raw"
-  echo $? > "$dir/expected/$name.status"
+    < "$stdin" 2>/dev/null) > "$out/$name.raw"
+  echo $? > "$out/$name.status"
   set -e
-  normalise < "$dir/expected/$name.raw" > "$dir/expected/$name.txt"
-  rm "$dir/expected/$name.raw"
-  echo "$name: exit $(cat "$dir/expected/$name.status")"
+  normalise < "$out/$name.raw" > "$out/$name.txt"
+  rm "$out/$name.raw"
+  echo "$name: exit $(cat "$out/$name.status")"
 done < "$dir/cases.txt"

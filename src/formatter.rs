@@ -127,26 +127,38 @@ impl Off {
         let begin = self.column.min(n);
         (begin, (self.column + len).min(n).max(begin))
     }
-    /// Text of the highlighted area.
-    pub fn highlighted(&self) -> String {
-        let (b, e) = self.highlight();
-        self.source_line.chars().skip(b).take(e - b).collect()
-    }
     /// What is before the highlighted area and the area itself, as Unicode::DisplayWidth measures
     /// them: a binary line is cut at bytes, and a piece that is then no UTF-8 has U+FFFD for every
     /// byte past ASCII.
     pub fn measured(&self) -> (String, String) {
         if !self.binary {
-            return (self.source_line.chars().take(self.highlight().0).collect(), self.highlighted());
+            let [before, area, _] = self.pieces();
+            return (before, area);
         }
-        let line = crate::source::printed(&self.source_line);
-        let begin = self.column.min(line.len());
-        let end = if self.single_line() { self.last_column.clamp(begin, line.len()) } else { line.len() };
+        let (line, begin, end) = self.byte_cut();
         let piece = |bytes: &[u8]| match std::str::from_utf8(bytes) {
             Ok(s) => s.to_string(),
             Err(_) => bytes.iter().map(|&b| if b.is_ascii() { b as char } else { '\u{fffd}' }).collect(),
         };
         (piece(&line[..begin]), piece(&line[begin..end]))
+    }
+    /// The line before, in and after the highlighted area; a binary line is cut at bytes.
+    pub fn pieces(&self) -> [String; 3] {
+        if self.binary {
+            let (line, begin, end) = self.byte_cut();
+            return [&line[..begin], &line[begin..end], &line[end..]]
+                .map(|bytes| crate::source::marked(&crate::source::raw_text(bytes)));
+        }
+        let (begin, end) = self.highlight();
+        let line: Vec<char> = self.source_line.chars().collect();
+        [&line[..begin], &line[begin..end], &line[end..]].map(|chars| chars.iter().collect())
+    }
+    /// The bytes of a binary line and where the highlighted area begins and ends in them.
+    fn byte_cut(&self) -> (Vec<u8>, usize, usize) {
+        let line = crate::source::printed(&self.source_line);
+        let begin = self.column.min(line.len());
+        let end = if self.single_line() { self.last_column.clamp(begin, line.len()) } else { line.len() };
+        (line, begin, end)
     }
 }
 
@@ -624,9 +636,11 @@ pub trait Formatter {
     fn file_started(&mut self, _out: &mut String, _cx: &Ctx, _file: &Path) {}
     fn file_finished(&mut self, _out: &mut String, _cx: &Ctx, _file: &FileOut) {}
     fn finished(&mut self, _out: &mut String, _cx: &Ctx, _inspected: &[PathBuf]) {}
-    /// The message of the exception RuboCop's formatter raises in `finished`, before it writes.
-    fn raises(&self) -> Option<&str> {
-        None
+    /// Whether the bytes of a binary source that are no UTF-8 are printed as they are. Deliberate
+    /// difference: where RuboCop's formatter raises on them, this one prints U+FFFD for each, so that
+    /// one such file does not cost the whole report (#1013, docs/known-gaps.md).
+    fn prints_raw_bytes(&self) -> bool {
+        true
     }
 }
 
@@ -889,13 +903,18 @@ impl Set {
         Ok(Set { items, error: None, marked: false })
     }
 
-    /// Everything the formatters print goes through here, where `source::marked` bytes become bytes.
+    /// Everything the formatters print goes through here, where `source::marked` bytes become bytes,
+    /// or U+FFFD in a format that must be UTF-8.
     fn each(&mut self, mut f: impl FnMut(&mut dyn Formatter, &mut String)) {
         let mut buf = String::new();
         for (fmt, sink) in &mut self.items {
             f(fmt.as_mut(), &mut buf);
             if !buf.is_empty() {
-                let bytes = if self.marked { crate::source::printed(&buf).into() } else { Cow::from(buf.as_bytes()) };
+                let bytes: Cow<[u8]> = match self.marked {
+                    false => buf.as_bytes().into(),
+                    true if fmt.prints_raw_bytes() => crate::source::printed(&buf).into(),
+                    true => crate::source::readable(&buf).into_bytes().into(),
+                };
                 let (written, name) = match sink {
                     Sink::Stdout => (std::io::stdout().write_all(&bytes), "<STDOUT>".to_string()),
                     Sink::Stderr => (std::io::stderr().write_all(&bytes), "<STDERR>".to_string()),
@@ -938,19 +957,9 @@ impl Set {
     pub fn take_error(&mut self) -> Option<String> {
         self.error.take()
     }
-    /// Err: a formatter raised, which ends the run; those after it do not finish.
-    pub fn finished(&mut self, cx: &Ctx, inspected: &[PathBuf]) -> Result<(), String> {
-        let mut raised = None;
-        self.each(|f, out| {
-            if raised.is_none() {
-                raised = f.raises().map(String::from);
-            }
-            if raised.is_none() {
-                f.finished(out, cx, inspected);
-            }
-        });
+    pub fn finished(&mut self, cx: &Ctx, inspected: &[PathBuf]) {
+        self.each(|f, out| f.finished(out, cx, inspected));
         let _ = std::io::stdout().flush();
-        raised.map_or(Ok(()), Err)
     }
 }
 

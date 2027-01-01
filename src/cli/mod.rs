@@ -2678,11 +2678,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     {
         cache.cleanup(cli.debug);
     }
-    // An exception raised here replaces any other (Runner#inspect_files' ensure).
-    if let Err(e) = set.finished(&cx, &inspected) {
-        eprintln!("{e}");
-        return Ok(ERROR);
-    }
+    set.finished(&cx, &inspected);
     if let Some(e) = set.take_error() {
         error.get_or_insert(e);
     }
