@@ -1,0 +1,19 @@
+plugins:
+  - rubocop-acme:
+      require_path: ./tools/rbcop/rubocop_plugin.rb
+      plugin_class_name: RbcopPort::Plugin
+
+# A project whose cops are in Ruby: two that examples/custom_cops.rs has in Rust, one it has not, and
+# one in a department of RuboCop's. tests/port_custom_cops.rs copies it to a directory named acme.
+inherit_from: config/cops.yml
+
+require:
+  # Two cops in one file.
+  - ./cops/loud.rb
+
+AllCops:
+  NewCops: disable
+  SuggestExtensions: false
+
+Style/Loud:
+  Enabled: true
