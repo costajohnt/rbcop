@@ -133,6 +133,12 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   then stays as it was, its offenses are reported as not corrected, and the run ends with an
   `Autocorrection of ... was not saved` error naming the cops. RuboCop writes the broken file. The
   parity tests and gates set `RBCOP_TEST_KEEP_BROKEN` to compare those files too.
+- Nor do they save corrections that move an `ascii-8bit` or `binary` magic comment off the line it
+  counts on (Style/Copyright puts a notice above it) in a source with bytes that are not UTF-8: the
+  error says that it would change the source's encoding (#1005). RuboCop writes the file and then
+  reports an `Invalid byte sequence in utf-8.` in it.
+- A source with such a magic comment that holds a character from U+F780 to U+F7FF is inspected but
+  not corrected: rbcop uses these private-use characters for the bytes that are not UTF-8.
 - Style/TrailingBodyOnClass, TrailingBodyOnModule and TrailingBodyOnMethodDefinition move a body in
   parentheses (`class A; (a)`) whole. RuboCop reports the same offense but breaks the line inside the
   parentheses: the offense is found again on every pass, or (`def a; (b; c)`) the file no longer parses.
