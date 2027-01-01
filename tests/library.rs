@@ -496,3 +496,22 @@ fn cops_lists_what_rbcop_implements() {
     names.dedup();
     assert_eq!(names.len(), all.len(), "each cop once");
 }
+
+#[test]
+fn directive_warnings_are_in_the_report_of_their_file_only() {
+    let config = Config::from_yaml("AllCops:\n  NewCops: disable\n", Path::new("/app/.rubocop.yml")).unwrap();
+    let path = Path::new("/app/a.rb");
+    let warned = lint(b"# rubocop:disable LineLength\nx = 1\n", path, &config);
+    assert_eq!(
+        warned.warnings,
+        [format!(
+            "{}: Warning: no department given for LineLength. Run `rubocop -a --only Migration/DepartmentName` to fix.",
+            rbcop::config::ruby_path(&rbcop::config::expand_path(path, &std::env::current_dir().unwrap()))
+        )]
+    );
+    assert!(warned.errors.is_empty(), "{:?}", warned.errors);
+    // Nothing carries over to the next file linted on this thread.
+    assert!(lint(b"x = 1\n", path, &config).warnings.is_empty());
+    let fixed = autocorrect(b"# rubocop:disable LineLength\nx = 1\n", path, &config, Mode::Safe);
+    assert_eq!(fixed.report.warnings.len(), 1, "{:?}", fixed.report.warnings);
+}
