@@ -1,0 +1,2 @@
+Error: unrecognized cop or department Lint/NoReturnInMemoization found in .rubocop.yml
+Did you mean `Lint/RedundantStringCoercion`?

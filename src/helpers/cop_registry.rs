@@ -147,14 +147,31 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         default_yml: "",
         obsoletion: None,
     },
+    // No department of its own: its cops join RuboCop's Lint and Style (ADDED_COPS).
+    NativePlugin {
+        gem: "rubocop-shopify",
+        version: "3.1.0",
+        plugin_class: "RuboCop::Shopify::Plugin",
+        departments: &[],
+        default_yml: include_str!("../../config/plugins/rubocop-shopify.yml"),
+        obsoletion: None,
+    },
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
     crate::plugin::plugins().find(|p| p.gem == gem)
 }
 
-/// The native plugin a cop belongs to, if any.
+/// The cops a native plugin registers in a department that is not its own (rubocop-shopify's
+/// `RuboCop::Cop::Lint.register_cop`), by gem: they exist only once that plugin is loaded.
+const ADDED_COPS: &[(&str, &[&str])] = &[("rubocop-shopify", &["Lint/NoReturnInMemoization", "Style/ProcCaseWhen"])];
+
+/// The native plugin a cop belongs to, if any: the one that adds it to another's department, else
+/// the one whose department it is in.
 pub fn plugin_of(cop: &str) -> Option<&'static NativePlugin> {
+    if let Some((gem, _)) = ADDED_COPS.iter().find(|(_, cops)| cops.contains(&cop)) {
+        return native_plugin(gem);
+    }
     let dept = department_of(cop);
     crate::plugin::plugins().find(|p| p.departments.contains(&dept))
 }
