@@ -1,0 +1,35 @@
+==> offenses exit=1 774 <==
+spec/000/000.rb:1:19: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/001/001.rb:1:25: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/002/002.rb:1:19: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/003/003.rb:1:25: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/004/004.rb:2:3: C: [Correctable] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+
+==> autocorrect exit=0 764 <==
+spec/000/000.rb:1:19: C: [Corrected] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/001/001.rb:1:25: C: [Corrected] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/002/002.rb:1:19: C: [Corrected] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/003/003.rb:1:25: C: [Corrected] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+spec/004/004.rb:2:3: C: [Corrected] Discourse/NoSystemSpecMetadata: Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`.
+
+==> corrected/spec/000/000.rb 24 <==
+describe "login" do
+end
+
+==> corrected/spec/001/001.rb 30 <==
+RSpec.describe "login" do
+end
+
+==> corrected/spec/002/002.rb 34 <==
+describe "login", retry: 2 do
+end
+
+==> corrected/spec/003/003.rb 40 <==
+RSpec.describe "login", retry: 2 do
+end
+
+==> corrected/spec/004/004.rb 36 <==
+describe "login",
+  retry: 2 do
+end
+

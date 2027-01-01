@@ -181,26 +181,33 @@ fn line_parts(src: &[u8], value: &[u8], interp: bool, delims: &[u8]) -> Option<V
     Some(line_values(src, value, interp, delims)?.iter().map(|v| str_node(v)).collect())
 }
 
-fn line_values<'v>(src: &[u8], value: &'v [u8], interp: bool, delims: &[u8]) -> Option<Vec<&'v [u8]>> {
-    let body = src.strip_suffix(b"\n").unwrap_or(src);
-    if !body.contains(&b'\n') {
-        return Some(if value.is_empty() { Vec::new() } else { vec![value] });
-    }
-    let mut lines: Vec<&[u8]> = Vec::new();
+/// The source span of each of those parts: a string-literal body split at its newlines, except (in
+/// an interpolating body) after a backslash.
+pub fn line_spans(src: &[u8], interp: bool) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
     let mut start = 0;
     for (i, &b) in src.iter().enumerate() {
         let continued = interp && src[..i].iter().rev().take_while(|&&c| c == b'\\').count() % 2 == 1;
         if b == b'\n' && !continued {
-            lines.push(&src[start..=i]);
+            out.push((start, i + 1));
             start = i + 1;
         }
     }
     if start < src.len() {
-        lines.push(&src[start..]);
+        out.push((start, src.len()));
+    }
+    out
+}
+
+/// The value of each of those parts.
+pub fn line_values<'v>(src: &[u8], value: &'v [u8], interp: bool, delims: &[u8]) -> Option<Vec<&'v [u8]>> {
+    let body = src.strip_suffix(b"\n").unwrap_or(src);
+    if !body.contains(&b'\n') {
+        return Some(if value.is_empty() { Vec::new() } else { vec![value] });
     }
     let mut out = Vec::new();
     let mut at = 0;
-    for l in lines {
+    for l in line_spans(src, interp).into_iter().map(|(s, e)| &src[s..e]) {
         // an unescaped body (a regexp, a quoted heredoc) splits as written
         let len = if src == value { l.len() } else { unescaped_len(l, interp, delims)? };
         out.push(value.get(at..at + len)?);
@@ -260,7 +267,7 @@ fn regopt(closing: &[u8]) -> S {
 }
 
 /// Whether a literal opened by `opening` interpolates, and its delimiters.
-fn quoting(opening: &[u8]) -> (bool, Vec<u8>) {
+pub fn quoting(opening: &[u8]) -> (bool, Vec<u8>) {
     let interp = !(opening.starts_with(b"'")
         || opening.starts_with(b"%q")
         || opening.starts_with(b"%w")

@@ -1,0 +1,12 @@
+==> offenses exit=1 694 <==
+000/000.rb:2:3: C: Discourse/NoNetHttpSettingsInStartBlock: `open_timeout` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+000/000.rb:4:5: C: Discourse/NoNetHttpSettingsInStartBlock: `verify_mode` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+001/001.rb:1:51: C: Discourse/NoNetHttpSettingsInStartBlock: `ca_file` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+001/001.rb:3:3: C: Discourse/NoNetHttpSettingsInStartBlock: `use_ssl` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+
+==> autocorrect exit=1 694 <==
+000/000.rb:2:3: C: Discourse/NoNetHttpSettingsInStartBlock: `open_timeout` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+000/000.rb:4:5: C: Discourse/NoNetHttpSettingsInStartBlock: `verify_mode` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+001/001.rb:1:51: C: Discourse/NoNetHttpSettingsInStartBlock: `ca_file` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+001/001.rb:3:3: C: Discourse/NoNetHttpSettingsInStartBlock: `use_ssl` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead.
+

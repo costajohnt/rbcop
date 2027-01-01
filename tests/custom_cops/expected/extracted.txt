@@ -1,0 +1,4 @@
+--- stderr
+Error: `Rails/*` has been extracted to the `rubocop-rails` gem.
+(obsolete configuration found in config/extracted.yml, please update it)
+--- exit 2

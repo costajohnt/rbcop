@@ -1,0 +1,24 @@
+== calls.rb ==
+W:  3:  1: Lint/NoPp: Do not use pp.
+C:  4:  5: Style/NoTap: Do not use tap.
+W:  4: 15: [Correctable] Lint/Void: Variable x used in void context.
+C:  5:  9: Rails/NoTouch: Do not use touch.
+C:  6:  6: [Correctable] Rails/Date: Do not use Date.today without zone. Use Time.zone.today instead.
+== directives.rb ==
+W:  7:  1: Lint/NoPp: Do not use pp.
+W:  7:  6: Lint/RedundantCopDisableDirective: Unnecessary disabling of Style/NoPp (did you mean Lint/NoPp?).
+W:  8:  8: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of Lint/NoPp.
+W:  9:  8: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of Lint department.
+W: 10:  8: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of Style/NoTap.
+W: 11:  8: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of Lint/NoPp, Lint/Void.
+W: 14:  9: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of Rails/NoTouch.
+W: 18:  1: Lint/NoPp: Do not use pp.
+C: 26:  6: Style/NoTap: Do not use tap.
+W: 26: 16: [Correctable] Lint/Void: Variable x used in void context.
+W: 27:  1: Lint/RedundantCopDisableDirective: Unnecessary disabling of Lint/NoPpp (did you mean Lint/NoPp?).
+W: 28:  1: Lint/NoPp: Do not use pp.
+
+2 files inspected, 17 offenses detected, 8 offenses autocorrectable
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

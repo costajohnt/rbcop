@@ -1,0 +1,80 @@
+==> offenses exit=1 664 <==
+001/001.rb:5:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+002/002.rb:4:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+003/003.rb:4:3: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+003/003.rb:8:3: C: Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+007/007.rb:5:5: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+009/009.rb:6:5: C: [Correctable] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+
+==> autocorrect exit=0 555 <==
+001/001.rb:5:3: C: [Corrected] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+002/002.rb:4:3: C: [Corrected] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+003/003.rb:4:3: C: [Corrected] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+007/007.rb:5:5: C: [Corrected] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+009/009.rb:6:5: C: [Corrected] Discourse/Services/EmptyLinesAroundBlocks: Add empty lines around a step block.
+
+==> corrected/001/001.rb 111 <==
+class MyService
+  include Service::Base
+
+  step :first_step
+
+  params do
+    attribute :my_attribute
+  end
+end
+
+==> corrected/002/002.rb 110 <==
+class MyService
+  include Service::Base
+
+  params do
+    attribute :my_attribute
+  end
+
+  step :last_step
+end
+
+==> corrected/003/003.rb 186 <==
+class MyService
+  include Service::Base
+
+  params do
+    attribute :attribute
+    validates :attribute, presence: true
+  end
+
+  transaction do
+    step :first
+    step :second
+  end
+end
+
+==> corrected/007/007.rb 156 <==
+class MyService
+  include Service::Base
+
+  transaction do
+    try do
+      step :first_step
+      step :second_step
+    end
+
+    step :third_step
+  end
+end
+
+==> corrected/009/009.rb 156 <==
+class MyService
+  include Service::Base
+
+  transaction do
+    step :first_step
+
+    try do
+      step :second_step
+      step :third_step
+    end
+  end
+end
+

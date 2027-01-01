@@ -121,8 +121,8 @@ nothing records with the old release by accident. `scripts/rubocop.sh` also comp
 - `tests/spec_corpus`: `scripts/record-spec-corpus.sh <rubocop-src checkout at vX.Y.Z>` (clone into
   scratch, `git -C <dir> checkout vX.Y.Z`; the corpus copy of rubocop-src stays as it is).
 - `scripts/scenarios.sh`, `scripts/formatters.sh`, `scripts/show-cops.sh`, `scripts/lsp.sh`,
-  `scripts/mcp.sh`, `tests/autocorrect/record.sh`, and the `tests/auto_gen` expectations (their
-  `.rubocop_todo.yml` header names the version).
+  `scripts/mcp.sh`, `scripts/custom-cops.sh`, `tests/autocorrect/record.sh`, and
+  the `tests/auto_gen` expectations (their `.rubocop_todo.yml` header names the version).
 - Gate oracles: `scripts/oracle.sh` for the nine corpora, the corpus2 projects (default
   `config/all-cops.yml`, as the existing oracle3 set), each plugin oracle set
   (`CONFIG=config/all-cops-<plugin>.yml`, nine corpora plus the corpus2 projects),
@@ -169,7 +169,9 @@ Re-check `scripts/autocorrect-skip.txt` with the new release: run each entry's f
 `check-autocorrect-all.sh` does (a copy for each tool, `-A --only` the rbcop cops,
 `--force-default-config`). Drop entries where RuboCop no longer crashes or writes the syntax error
 the comment above them names (the gate must still pass without them), and stamp the header with
-the release that confirmed the rest. Then run a differential fuzz round (docs/porting-cops.md,
+the release that confirmed the rest. Do the same for `config/oracle-aborts.tsv`: run the named cop
+alone on each listed file, in its corpus with its plugin's config, and drop an entry that no longer
+ends RuboCop's run. Then run a differential fuzz round (docs/porting-cops.md,
 "Differential fuzzing").
 
 ## Gate environment for a new release

@@ -1,0 +1,86 @@
+<?xml version='1.0'?>
+<testsuites>
+  <testsuite name='rubocop' tests='2' failures='17'>
+    <testcase classname='calls' name='Lint/RedundantCopDisableDirective'/>
+    <testcase classname='calls' name='Lint/Syntax'/>
+    <testcase classname='calls' name='Lint/Void'>
+      <failure type='Lint/Void' message='Lint/Void: Variable `x` used in void context.'>
+        <project>/calls.rb:4:15
+      </failure>
+    </testcase>
+    <testcase classname='calls' name='Rails/Date'>
+      <failure type='Rails/Date' message='Rails/Date: Do not use `Date.today` without zone. Use `Time.zone.today` instead.'>
+        <project>/calls.rb:6:6
+      </failure>
+    </testcase>
+    <testcase classname='calls' name='Acme/NoSleep'/>
+    <testcase classname='calls' name='Acme/CommentLength'/>
+    <testcase classname='calls' name='Lint/NoPp'>
+      <failure type='Lint/NoPp' message='Lint/NoPp: Do not use `pp`.'>
+        <project>/calls.rb:3:1
+      </failure>
+    </testcase>
+    <testcase classname='calls' name='Style/NoTap'>
+      <failure type='Style/NoTap' message='Style/NoTap: Do not use `tap`.'>
+        <project>/calls.rb:4:5
+      </failure>
+    </testcase>
+    <testcase classname='calls' name='Rails/NoTouch'>
+      <failure type='Rails/NoTouch' message='Rails/NoTouch: Do not use `touch`.'>
+        <project>/calls.rb:5:9
+      </failure>
+    </testcase>
+    <testcase classname='directives' name='Lint/RedundantCopDisableDirective'>
+      <failure type='Lint/RedundantCopDisableDirective' message='Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/NoPp` (did you mean `Lint/NoPp`?).'>
+        <project>/directives.rb:7:6
+      </failure>
+      <failure type='Lint/RedundantCopDisableDirective' message='Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp`.'>
+        <project>/directives.rb:8:8
+      </failure>
+      <failure type='Lint/RedundantCopDisableDirective' message='Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint` department.'>
+        <project>/directives.rb:9:8
+      </failure>
+      <failure type='Lint/RedundantCopDisableDirective' message='Lint/RedundantCopDisableDirective: Unnecessary disabling of `Style/NoTap`.'>
+        <project>/directives.rb:10:8
+      </failure>
+      <failure type='Lint/RedundantCopDisableDirective' message='Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPp`, `Lint/Void`.'>
+        <project>/directives.rb:11:8
+      </failure>
+      <failure type='Lint/RedundantCopDisableDirective' message='Lint/RedundantCopDisableDirective: Unnecessary disabling of `Rails/NoTouch`.'>
+        <project>/directives.rb:14:9
+      </failure>
+      <failure type='Lint/RedundantCopDisableDirective' message='Lint/RedundantCopDisableDirective: Unnecessary disabling of `Lint/NoPpp` (did you mean `Lint/NoPp`?).'>
+        <project>/directives.rb:27:1
+      </failure>
+    </testcase>
+    <testcase classname='directives' name='Lint/Syntax'/>
+    <testcase classname='directives' name='Lint/Void'>
+      <failure type='Lint/Void' message='Lint/Void: Variable `x` used in void context.'>
+        <project>/directives.rb:26:16
+      </failure>
+    </testcase>
+    <testcase classname='directives' name='Rails/Date'/>
+    <testcase classname='directives' name='Acme/NoSleep'/>
+    <testcase classname='directives' name='Acme/CommentLength'/>
+    <testcase classname='directives' name='Lint/NoPp'>
+      <failure type='Lint/NoPp' message='Lint/NoPp: Do not use `pp`.'>
+        <project>/directives.rb:7:1
+      </failure>
+      <failure type='Lint/NoPp' message='Lint/NoPp: Do not use `pp`.'>
+        <project>/directives.rb:18:1
+      </failure>
+      <failure type='Lint/NoPp' message='Lint/NoPp: Do not use `pp`.'>
+        <project>/directives.rb:28:1
+      </failure>
+    </testcase>
+    <testcase classname='directives' name='Style/NoTap'>
+      <failure type='Style/NoTap' message='Style/NoTap: Do not use `tap`.'>
+        <project>/directives.rb:26:6
+      </failure>
+    </testcase>
+    <testcase classname='directives' name='Rails/NoTouch'/>
+  </testsuite>
+</testsuites>
+--- stderr
+directives.rb: Warning: no department given for NoPp. Run `rubocop -a --only Migration/DepartmentName` to fix.
+--- exit 1

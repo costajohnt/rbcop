@@ -1,0 +1,56 @@
+Acme/CommentLength:
+  Description: Comments must be short.
+  Enabled: true
+  Max: 3
+
+# Supports --autocorrect
+Acme/NoSleep:
+  Description: Tests must not sleep.
+  Enabled: true
+  Replacement: travel
+  Include:
+  - "**/test/**/*.rb"
+
+Acme/NotPorted:
+  Description: Still in Ruby.
+  Enabled: false
+
+Lint/NoPp:
+  Description: Debug output must not be committed.
+  Enabled: false
+
+Lint/NoReturnInBeginEndBlocks:
+  Description: Do not `return` inside `begin..end` blocks in assignment contexts.
+  Enabled: false
+  VersionAdded: '1.2'
+
+# Supports --autocorrect
+Lint/NonAtomicFileOperation:
+  Description: Checks for non-atomic file operations.
+  StyleGuide: "#atomic-file-operations"
+  Enabled: false
+  VersionAdded: '1.31'
+  SafeAutoCorrect: false
+
+# Supports --autocorrect
+Lint/NonDeterministicRequireOrder:
+  Description: Always sort arrays returned by Dir.glob when requiring files.
+  Enabled: false
+  VersionAdded: '0.78'
+  Safe: false
+
+Lint/NonLocalExitFromIterator:
+  Description: Do not use return in iterator to cause non-local exit.
+  Enabled: false
+  VersionAdded: '0.30'
+
+Rails/NoTouch:
+  Description: Touching a record skips its validations.
+  Enabled: true
+
+Style/NoTap:
+  Description: Use a local variable.
+  Enabled: false
+
+--- stderr
+--- exit 0

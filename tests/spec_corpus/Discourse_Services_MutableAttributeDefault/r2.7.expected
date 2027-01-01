@@ -1,0 +1,26 @@
+==> offenses exit=1 336 <==
+001/001.rb:5:36: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: {}` is shared across all instances; wrap it in a proc: `-> { {} }`.
+002/002.rb:5:30: C: [Correctable] Discourse/Services/MutableAttributeDefault: Mutable `default: [1, 2]` is shared across all instances; wrap it in a proc: `-> { [1, 2] }`.
+
+==> autocorrect exit=0 332 <==
+001/001.rb:5:36: C: [Corrected] Discourse/Services/MutableAttributeDefault: Mutable `default: {}` is shared across all instances; wrap it in a proc: `-> { {} }`.
+002/002.rb:5:30: C: [Corrected] Discourse/Services/MutableAttributeDefault: Mutable `default: [1, 2]` is shared across all instances; wrap it in a proc: `-> { [1, 2] }`.
+
+==> corrected/001/001.rb 109 <==
+class MyService
+  include Service::Base
+
+  options do
+    attribute :overrides, default: -> { {} }
+  end
+end
+
+==> corrected/002/002.rb 107 <==
+class MyService
+  include Service::Base
+
+  options do
+    attribute :ids, default: -> { [1, 2] }
+  end
+end
+

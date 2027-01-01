@@ -1,0 +1,4 @@
+inherit_from: acme.yml
+
+Style/NoPp:
+  Enabled: true

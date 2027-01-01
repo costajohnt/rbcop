@@ -1,0 +1,9 @@
+plugins:
+  - rubocop-i18n
+AllCops:
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+I18n/RailsI18n:
+  Enabled: true
+I18n/RailsI18n/DecorateString:
+  Regexp: '^[[:upper:]]\w+ b'

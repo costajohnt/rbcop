@@ -1,0 +1,43 @@
+Gemfile:1:1: W: Lint/EmptyFile: Empty file detected.
+a.rb:10:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:10:3: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:11:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:11:3: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+a.rb:1:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+a.rb:1:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+a.rb:1:7: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:2:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+a.rb:2:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:3:1: C: [Correctable] Style/RaiseArgs: Provide an exception class and message as arguments to `raise`.
+a.rb:3:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:3:23: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:3:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+a.rb:4:17: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:4:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:4:1: W: [Correctable] Lint/AmbiguousBlockAssociation: Parenthesize the param `Foo.new { "a b" }` to make sure that the block will be associated with the `Foo.new` method call.
+a.rb:4:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+a.rb:5:19: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:5:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:6:15: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:6:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:6:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+a.rb:7:12: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:7:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:7:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+a.rb:8:12: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:8:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:9:18: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:9:1: W: Lint/UnreachableCode: Unreachable code detected.
+a.rb:9:25: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+a.rb:9:25: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:9:33: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+a.rb:9:33: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:9:44: C: I18n/GetText/DecorateString: decorator is missing around sentence
+a.rb:9:44: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+a.rb:9:44: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:9:54: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+a.rb:9:54: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+a.rb:9:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+a.rb:9:6: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+a.rb:9:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.

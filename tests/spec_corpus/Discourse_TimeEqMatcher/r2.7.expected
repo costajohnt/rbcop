@@ -1,0 +1,6 @@
+==> offenses exit=1 85 <==
+spec/000/000.rb:1:1: C: Discourse/TimeEqMatcher: Use eq_time when testing timestamps
+
+==> autocorrect exit=1 85 <==
+spec/000/000.rb:1:1: C: Discourse/TimeEqMatcher: Use eq_time when testing timestamps
+

@@ -1,0 +1,33 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> db/migrate/000/000.rb 61 <==
+add_reference :posts, :users, foreign_key: true, null: false
+
+==> db/migrate/001/001.rb 62 <==
+add_belongs_to :posts, :users, foreign_key: true, null: false
+
+==> db/migrate/002/002.rb 130 <==
+create_table do |t|
+  t.references :topic, null: false
+end
+create_table do |mytable|
+  mytable.references :topic, null: false
+end
+
+==> db/migrate/003/003.rb 130 <==
+create_table do |t|
+  t.belongs_to :topic, null: false
+end
+create_table do |mytable|
+  mytable.belongs_to :topic, null: false
+end
+

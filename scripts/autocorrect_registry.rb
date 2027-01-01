@@ -19,6 +19,8 @@ require 'rubocop-rake'
 require 'rubocop-graphql'
 require 'standard-custom'
 require 'rubocop-shopify'
+require 'rubocop-discourse'
+require 'rubocop-i18n'
 
 RuboCop::Cop::Registry.global.filter_by_badge { true }.cops.each do |cop|
   incompatible = cop.autocorrect_incompatible_with.map(&:cop_name)

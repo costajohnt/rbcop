@@ -2037,6 +2037,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     for w in &store.warnings {
         eprintln!("Warning: {w}");
     }
+    fallback::version_notice(&store);
     // Deliberate difference: cops rbcop cannot run are named on stderr, or run by RuboCop. A cop
     // whose class a `require:`d local file defines or reopens is among them (#801).
     let names = fallback::native();
@@ -2064,8 +2065,11 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         // external_dependency_checksum).
         let schema = cwd.ancestors().find_map(|d| fs::read(d.join("db/schema.rb")).ok());
         let index = rbcop::project_index::get().map(|ix| cache::digest(&[ix.signature().as_bytes()]));
+        // Discourse/RequestSpecStructure's external_dependency_checksum: which controllers exist.
+        let controllers = rbcop::helpers::cop_registry::plugin_loaded("rubocop-discourse")
+            .then(|| cache::digest(&[rbcop::helpers::discourse::controller_paths(&cwd).join("\n").as_bytes()]));
         let context = format!(
-            "{}|{only:?}|{except:?}|{}|{}|{}|{}|{}|{:?}|{}|{}",
+            "{}|{only:?}|{except:?}|{}|{}|{}|{}|{}|{:?}|{}|{}|{}",
             // CachedData keeps Offense#corrections. rbcop records them only for the JSON
             // formatter (recording them on every run costs a warm run ~40% more CPU on rails),
             // so entries with and without them live apart: a JSON run never loads an entry
@@ -2080,7 +2084,8 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
             cwd.display(),
             store.loaded_plugins(),
             schema.map(|s| cache::digest(&[&s])).unwrap_or_default(),
-            index.unwrap_or_default()
+            index.unwrap_or_default(),
+            controllers.unwrap_or_default()
         );
         let all = pwd_config.all_cops();
         cache::Cache::new(
@@ -2158,24 +2163,27 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                 if unrunnable {
                     // Each file's offenses are kept in the result cache (#805), keyed also on the
                     // RuboCop command and the Ruby files the child has loaded once its config is
-                    // read (their contents, as ResultCache.source_checksum): it tells rbcop those
-                    // before inspecting any file, and skips the files rbcop has offenses for. Not
-                    // under -a/-A, where it corrects.
+                    // read (their contents, as ResultCache.source_checksum) and the checksum of
+                    // what its cops read elsewhere (#1001): it tells rbcop those before inspecting
+                    // any file, and skips the files rbcop has offenses for. Not under -a/-A,
+                    // where it corrects.
                     let cache = result_cache.as_ref().filter(|_| cli.autocorrect.is_none());
                     let rest: Vec<&(PathBuf, std::sync::Arc<Resolved>)> =
                         jobs.iter().filter(|(p, _)| !plugin_files.contains(p)).collect();
                     let paths: Vec<PathBuf> = rest.iter().map(|(p, _)| p.clone()).collect();
-                    let signature = |c: &std::sync::Arc<Resolved>, loaded: &str| {
-                        format!("{}|fallback|{program}|{loaded}", signatures[&(std::sync::Arc::as_ptr(c) as usize)])
-                    };
                     let hits = std::cell::RefCell::new(std::collections::HashMap::new());
-                    let child_key =
-                        |cache: &cache::Cache, p: &Path, c: &std::sync::Arc<Resolved>, loaded: &str, b: &[u8]| {
-                            cache.key(p, &signature(c, loaded), b).map(|k| k + cache::FALLBACK)
-                        };
+                    let child_key = |cache: &cache::Cache,
+                                     p: &Path,
+                                     c: &std::sync::Arc<Resolved>,
+                                     loaded: &fallback::Loaded,
+                                     b: &[u8]| {
+                        let config = &signatures[&(std::sync::Arc::as_ptr(c) as usize)];
+                        let signature = format!("{config}|fallback|{program}|{}", loaded.key(p)?);
+                        cache.key(p, &signature, b).map(|k| k + cache::FALLBACK)
+                    };
                     // The key of each file the child is about to inspect, as it is now.
                     let misses = std::cell::RefCell::new(std::collections::HashMap::new());
-                    let lookup = |loaded: &str| {
+                    let lookup = |loaded: &fallback::Loaded| {
                         let mut hits = hits.borrow_mut();
                         for (p, c) in &rest {
                             if let Some(cache) = cache
@@ -2193,11 +2201,8 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                     let found = fallback::run(&paths, &cwd, &names, child, cache.map(|_| &lookup as fallback::Cached))?;
                     let (hits, misses) = (hits.into_inner(), misses.into_inner());
                     // As Runner#save_in_cache: nothing for a file a cop raised an error or a
-                    // warning on; nor anything when a cop has an external dependency, which
-                    // ResultCache keys on and rbcop cannot.
-                    if let (Some(cache), Some(loaded)) = (cache, &found.loaded)
-                        && !found.external_dependency
-                    {
+                    // warning on.
+                    if let (Some(cache), Some(loaded)) = (cache, &found.loaded) {
                         for (p, c) in rest.iter().filter(|(p, _)| !found.uncached.contains(p)) {
                             let Some(before) = misses.get(p) else { continue };
                             let Ok(b) = fs::read(p) else { continue };

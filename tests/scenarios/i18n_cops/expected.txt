@@ -1,0 +1,534 @@
+decorated.rb:100:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:102:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:103:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:104:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:105:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:106:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:107:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:10:4: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:112:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:113:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:114:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:115:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:117:5: C: I18n/GetText/DecorateStringFormattingUsingPercent: 'np_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:118:4: C: I18n/GetText/DecorateStringFormattingUsingPercent: 'D_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:119:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:11:11: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:120:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:121:4: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't!' function, message key string should not contain #{} formatting
+decorated.rb:122:11: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate' function, message key string should not contain #{} formatting
+decorated.rb:123:12: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate!' function, message key string should not contain #{} formatting
+decorated.rb:124:8: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:126:7: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:127:9: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't=' function, message key string should not contain #{} formatting
+decorated.rb:128:17: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 'translate=' function, message key string should not contain #{} formatting
+decorated.rb:129:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:12:12: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:130:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:131:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:133:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:134:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:139:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:13:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:13:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:140:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:141:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:142:3: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:14:9: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:14:9: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:15:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:15:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:16:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:17:9: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:17:9: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:18:9: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:19:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:19:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:1:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:1:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:20:13: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:20:13: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:21:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:22:11: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:22:11: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:23:12: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:23:12: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:24:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:24:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:25:8: C: I18n/RailsI18n/DecorateStringFormattingUsingInterpolation: 't' function, message key string should not contain #{} formatting
+decorated.rb:26:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:26:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:27:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:27:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:28:21: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:28:21: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:28:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:28:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:29:3: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:2:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:30:3: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:31:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:31:3: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:32:4: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:32:4: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:33:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:34:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:34:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:35:16: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:35:4: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:36:9: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:37:10: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: 's_=' function, message string should not contain #{} formatting
+decorated.rb:37:10: C: I18n/GetText/DecorateStringFormattingUsingPercent: 's_=' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:38:4: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: 'N_' function, message string should not contain #{} formatting
+decorated.rb:39:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:3:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:3:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:40:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:41:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:42:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:43:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:44:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:45:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:46:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:47:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:4:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:50:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:51:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:53:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:54:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:56:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:57:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:5:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:60:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:62:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:64:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:65:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:66:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:6:15: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:6:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:72:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:72:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:75:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:75:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:7:17: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:7:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:81:3: C: I18n/GetText/DecorateStringFormattingUsingInterpolation: '_' function, message string should not contain #{} formatting
+decorated.rb:81:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:84:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:85:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:86:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:8:4: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:8:4: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:90:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:93:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:94:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:96:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:97:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:98:3: C: I18n/GetText/DecorateStringFormattingUsingPercent: '_' function, message string should not contain sprintf style formatting (ie %s)
+decorated.rb:9:17: C: I18n/GetText/DecorateString: decorator is missing around sentence
+decorated.rb:9:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+decorated.rb:9:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:100:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:103:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:105:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:107:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:109:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:10:15: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:10:15: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:10:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:112:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:113:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:115:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:117:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:118:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:11:23: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:11:23: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:11:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:120:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:121:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:122:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:123:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:124:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:125:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:126:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:129:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:12:15: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:12:15: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:12:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:130:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:131:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:132:14: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:133:17: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:134:17: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:135:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:136:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:137:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:138:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:139:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. 
+raising.rb:13:15: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:13:15: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:13:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:143:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:145:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:146:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:147:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:148:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:149:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:14:17: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:14:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:14:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:150:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:151:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:152:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:153:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:154:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:155:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:156:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:15:9: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:15:9: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:164:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:16:15: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:16:15: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:16:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:170:11: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:172:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:173:14: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:174:14: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+raising.rb:175:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:176:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:177:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:179:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:17:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:180:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:183:6: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+raising.rb:185:11: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage string should be decorated. 
+raising.rb:186:6: C: I18n/GetText/DecorateFunctionMessage: 'fail' function, \nmessage should not be a concatenated string. \nmessage should use correctly formatted interpolation. 
+raising.rb:187:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:188:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:189:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:18:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:18:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:18:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:190:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:191:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:192:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:193:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:194:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:195:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:196:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:197:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:198:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:199:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:19:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:19:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:19:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:1:12: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:1:12: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:200:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should not be a concatenated string. 
+raising.rb:203:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:204:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:205:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:206:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:207:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:208:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:209:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+raising.rb:20:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:20:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:20:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:21:18: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:21:18: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:21:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:22:23: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:22:23: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:22:36: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:22:36: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:22:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:23:11: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:23:11: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:23:11: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:24:12: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:24:12: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:25:20: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:25:20: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:26:13: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:26:13: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:26:13: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise=' function, \nmessage string should be decorated. 
+raising.rb:27:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'fail=' function, \nmessage string should be decorated. 
+raising.rb:29:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:2:15: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:2:15: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:30:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:31:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:32:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:33:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:36:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:37:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:3:12: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:3:12: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:41:15: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:43:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:44:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:45:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:46:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:47:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:48:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:49:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:4:17: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:4:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:50:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:51:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:53:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:54:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:55:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:56:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:57:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+raising.rb:59:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+raising.rb:5:11: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:5:11: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:61:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. \nmessage should not be a multi-line string. 
+raising.rb:63:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:64:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should use correctly formatted interpolation. 
+raising.rb:66:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. \nmessage should not be a multi-line string. 
+raising.rb:68:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:6:11: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:6:11: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:6:31: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:6:31: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:71:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:75:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:79:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:7:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:7:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:7:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:82:7: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:87:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:88:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:89:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should use correctly formatted interpolation. 
+raising.rb:8:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:8:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:8:7: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:90:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+raising.rb:91:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:92:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:93:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:94:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:95:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:96:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should be decorated. 
+raising.rb:97:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a concatenated string. 
+raising.rb:98:12: C: I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage should not be a multi-line string. \nmessage should not be a concatenated string. 
+raising.rb:9:12: C: I18n/GetText/DecorateString: decorator is missing around sentence
+raising.rb:9:12: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+raising.rb:9:12: C: [Correctable] I18n/GetText/DecorateFunctionMessage: 'raise' function, \nmessage string should be decorated. 
+strings.rb:101:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:101:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:10:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:10:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:110:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:110:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:113:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:113:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:119:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:119:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:11:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:11:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:124:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:124:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:127:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:127:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:130:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:130:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:131:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:133:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:134:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:134:3: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:135:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:135:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:136:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:137:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:138:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:139:9: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:139:9: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:140:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:140:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:141:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:142:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:143:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:143:3: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:145:4: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:145:4: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:146:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:147:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:147:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:14:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:14:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:151:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:151:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:152:9: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:152:9: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:153:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:153:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:154:9: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:154:9: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:155:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:155:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:156:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:156:6: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:157:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:157:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:158:18: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:158:18: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:158:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:158:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:159:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:159:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:15:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:15:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:160:2: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:160:2: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:161:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:161:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:162:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:162:6: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:163:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:163:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:164:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:164:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:165:13: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:165:13: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:165:29: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:165:29: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:166:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:166:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:167:28: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:167:28: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:167:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:167:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:168:15: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:168:15: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:169:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:169:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:170:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:170:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:171:2: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:171:2: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:172:14: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:172:14: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:172:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:172:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:173:3: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:173:3: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:174:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:174:6: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:175:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:175:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:176:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:176:6: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:19:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:19:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:1:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:1:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:20:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:20:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:21:22: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:21:22: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:21:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:21:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:23:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:23:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:25:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:25:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:26:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:26:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:26:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:26:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:27:11: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:27:11: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:28:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:28:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:28:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:28:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:29:13: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:29:13: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:2:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:2:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:30:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:30:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:31:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:31:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:33:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:33:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:34:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:34:6: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:36:13: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:36:13: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:37:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:37:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:38:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:38:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:3:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:3:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:42:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:42:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:43:1: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:43:1: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:46:7: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:46:7: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:47:10: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:47:10: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:4:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:4:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:50:17: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:50:17: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:51:19: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:51:19: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:53:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:53:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:54:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:54:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:55:18: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:55:18: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:55:8: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:55:8: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:56:6: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:56:6: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:57:18: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:57:18: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:57:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:57:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:58:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:58:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:59:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:59:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:5:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:5:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:60:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:61:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:61:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:64:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:64:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:66:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:66:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:68:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:68:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:6:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:6:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:71:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:71:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:73:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:73:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:79:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:79:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:7:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:7:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:82:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:82:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:86:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:86:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:8:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:8:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:93:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:93:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:97:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:97:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence
+strings.rb:9:5: C: I18n/GetText/DecorateString: decorator is missing around sentence
+strings.rb:9:5: C: I18n/RailsI18n/DecorateString: decorator is missing around sentence

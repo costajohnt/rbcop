@@ -57,7 +57,10 @@ class Extractor
   def run
     ctx = Ctx.new({}, {}, {}, nil, false, nil)
     # `RSpec.shared_examples` from spec/support, available to every spec.
-    Dir[File.join(@file[%r{\A.*/spec/}], "support", "*.rb")].sort.each do |f|
+    shared = Dir[File.join(@file[%r{\A.*/spec/}], "support", "*.rb")].sort
+    # rubocop-i18n keeps its own in spec/shared_examples.rb.
+    shared << File.join(@file[%r{\A.*/spec/}], "shared_examples.rb") if i18n?
+    shared.each do |f|
       Prism.parse_file(f).value.statements.body.each { |n| prescan(n, ctx) }
     end
     walk(Prism.parse_file(@file).value.statements.body, ctx)
@@ -127,7 +130,8 @@ class Extractor
 
       c = ctx.child
       tags(node, c)
-      walk(body_of(node.block), c)
+      own_source = body_of(node.block).any? { |n| n.slice.start_with?("let(:source)") }
+      with_let_source(node, c, own_source) { walk(body_of(node.block), c) }
     elsif %i[it_behaves_like include_examples include_context it_should_behave_like].include?(node.name)
       include_shared(node, ctx)
     elsif LOOPS.key?(node.name) && node.block.is_a?(Prism::BlockNode) && node.receiver
@@ -160,9 +164,38 @@ class Extractor
     vals = args.drop(1).map { |a| value(a, c) }
     bind(block.parameters, vals, c)
     walk(body_of(node.block), c) if node.block
-    walk(body_of(block), c)
+    with_let_source(node, c, true) { walk(body_of(block), c) }
   rescue Unresolved => e
     fail_at(node, e.message)
+  end
+
+  def i18n?
+    @cop.start_with?("I18n/")
+  end
+
+  # rubocop-i18n (this gem's cops only): examples that inspect `let(:source)` in a `before` and look
+  # at @offenses have no expect_offense, so the source of a group that recorded nothing is one.
+  def with_let_source(node, ctx, own_source)
+    seen = @snippets.size + @failures.size
+    yield
+    return unless i18n? && own_source && ctx.lets.key?("source") && @snippets.size + @failures.size == seen
+
+    add_snippet(node, ctx, let_value("source", ctx), nil)
+  rescue Unresolved => e
+    fail_at(node, e.message)
+  end
+
+  # `RuboCop::Cop::I18n::GetText.supported_decorators`: the literal list that method returns.
+  def i18n_list(mod, name)
+    file = mod.end_with?("::GetText") ? "gettext" : "rails_i18n"
+    queue = [Prism.parse_file(File.join(@file[%r{\A.*/spec/}], "../lib/rubocop/cop/i18n/#{file}.rb")).value]
+    until queue.empty?
+      n = queue.shift
+      return const_literal(n.body.body.last) if n.is_a?(Prism::DefNode) && n.name == name
+
+      queue.concat(n.compact_child_nodes)
+    end
+    raise Unresolved, "no #{mod}.#{name}"
   end
 
   def each_loop(node, ctx)
@@ -230,6 +263,12 @@ class Extractor
       end
       text = text.lines.grep_v(ANNOTATION).join
     end
+    add_snippet(node, ctx, text, filename)
+  rescue Unresolved => e
+    fail_at(node, e.message)
+  end
+
+  def add_snippet(node, ctx, text, filename)
     return if text.strip.empty? && !SPEC_MODE # Lint/EmptyFile needs them
     raise Unresolved, "unresolved interpolation in source" if text.b.include?(HOLE.b)
 
@@ -436,6 +475,10 @@ class Extractor
       end
     when :[]
       recv[*args]
+    when :supported_decorators, :supported_methods
+      raise Unresolved, "call #{node.name}" unless i18n?
+
+      i18n_list(recv, node.name)
     when :format
       format(*args)
     else raise Unresolved, "call #{node.name}"
@@ -540,6 +583,14 @@ cops.each do |cop|
   snake = underscore.call(name)
   # Plugin departments: RSpecRails -> rspec_rails, Capybara/RSpec -> capybara/rspec, GraphQL -> graphql.
   dept_dir = dept.split("/").map { |d| underscore.call(d.sub("RSpec", "Rspec").sub("GraphQL", "Graphql")) }.join("/")
+  # rubocop-discourse: specs in plugins/, discourse/services/ and, for the rest, the root; three are
+  # not named as their cop's name underscores.
+  if dept.start_with?("Discourse")
+    dept_dir = { "Discourse" => "", "Discourse/Plugins" => "plugins" }.fetch(dept, dept_dir)
+    snake = { "NoAddReferenceOrAliasesActiveRecordMigration" => "no_add_reference_active_record_migrations",
+              "NoResetColumnInformationInMigrations" => "no_reset_column_information_migrations",
+              "NoIterationOverRSpecDefinitions" => "no_iteration_over_rspec_definitions" }.fetch(name, snake)
+  end
   spec = File.join(spec_root, dept_dir, "#{snake}_spec.rb")
   # Some cops split their spec (conditional_assignment_assign_in_condition_spec.rb, ...).
   specs = File.exist?(spec) ? [spec] : Dir[File.join(spec_root, dept_dir, "#{snake}_*_spec.rb")].sort

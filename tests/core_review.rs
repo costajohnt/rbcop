@@ -2003,6 +2003,262 @@ fn gate_scripts_fail_without_a_binary_or_cops() {
     let _ = fs::remove_dir_all(&dir);
 }
 
+/// scripts/oracle.sh keeps a recording only of a run that got through every file: RuboCop exits 1
+/// both for offenses and for an exception it does not rescue (SystemStackError), and such a part of
+/// a recording once passed for a whole one. A pair in config/oracle-aborts.tsv is recorded with the
+/// cop excluded on the file and listed in .crashes, and check-autocorrect.sh leaves the file out.
+/// RuboCop is a stub here; the next test runs the real one.
+#[cfg(unix)] // Unix modes or shell-script stubs
+#[test]
+fn oracle_recordings_are_complete_or_rejected() {
+    use rbcop::config::*;
+    let dir = scratch("oracle");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let tree = dir.join("tree");
+    for file in [
+        "Cargo.toml",
+        "config/oracle-aborts.tsv",
+        "docs/plugins.md",
+        "scripts/autocorrect-skip.txt",
+        "scripts/check-autocorrect.sh",
+        "scripts/oracle.sh",
+        "scripts/oracle_formatter.rb",
+        "scripts/rbcop.sh",
+        "scripts/rubocop.sh",
+        "src/config/mod.rs",
+    ] {
+        fs::create_dir_all(tree.join(file).parent().unwrap()).unwrap();
+        fs::copy(root.join(file), tree.join(file)).unwrap();
+    }
+    let script = |path: PathBuf, body: &str| {
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, format!("#!/bin/sh\n{body}\n")).unwrap();
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+    };
+    let mut verbose = format!(
+        "{RUBOCOP_VERSION} (using Parser {PARSER_VERSION}, Prism {PRISM_VERSION}, rubocop-ast \
+         {RUBOCOP_AST_VERSION}, analyzing as Ruby 3.4, running on ruby {RUBY_VERSION}) [x86_64-linux]\n"
+    );
+    // As in gate_scripts_fail_without_a_binary_or_cops: not the plugins scripts/rubocop.sh does not load.
+    let loaded = |p: &&rbcop::helpers::cop_registry::NativePlugin| object_rules::upstream(p.gem).is_none();
+    for p in rbcop::helpers::cop_registry::NATIVE_PLUGINS.iter().filter(loaded) {
+        verbose += &format!("  - {} {}\n", p.gem, p.version);
+    }
+    fs::write(dir.join("verbose.txt"), verbose).unwrap();
+    let shown = dir.display().to_string();
+    // `-c <config>` comes first in both calls of oracle.sh. The plugin's cop is known to plugin.yml only.
+    let stub = |body: &str| {
+        let fixed = format!(
+            "case \"$1 $3\" in\n'--version '*) echo {RUBOCOP_VERSION}; exit;;\n-V*) exec cat {shown}/verbose.txt;;\n\
+             *' --show-cops') case $2 in */plugin.yml) exit 0;; *) exit 2;; esac;;\nesac\n\
+             [ \"$1\" = -c ] && echo \"$2\" > {shown}/config-path && cp \"$2\" {shown}/config-used"
+        );
+        script(dir.join("bin/rubocop"), &format!("{fixed}\n{body}"));
+    };
+    script(dir.join("bin/cargo"), "exit 0");
+    script(dir.join("bin/release/rbcop"), "exit 0");
+    let path = format!("{}:{}", dir.join("bin").display(), std::env::var("PATH").unwrap_or_default());
+    let run = |name: &str, args: &[&str], config: &str| {
+        let mut cmd = std::process::Command::new("sh");
+        cmd.arg(tree.join("scripts").join(name)).args(args).current_dir(&dir).env("PATH", &path);
+        for name in
+            ["RUBOCOP", "RUBOCOP_EXPECTED", "RUBOCOP_EXPECTED_DEPS", "ONLY", "MODE", "LIMIT", "ALLOW_EMPTY_ORACLE"]
+        {
+            cmd.env_remove(name);
+        }
+        let out = cmd
+            .env("CARGO_TARGET_DIR", dir.join("bin"))
+            .env("CONFIG", dir.join(config))
+            .env("RBCOP_CORPUS", &dir)
+            .env("RBCOP_ORACLE", &dir)
+            .env("OUT", dir.join("out"))
+            .output()
+            .unwrap();
+        (out.status.code(), text(&out.stdout), text(&out.stderr))
+    };
+    let listed = "app/controllers/admin/disputes/strikes_controller.rb";
+    for corpus in ["small", "mastodon"] {
+        fs::create_dir_all(dir.join(corpus).join(listed).parent().unwrap()).unwrap();
+        fs::write(dir.join(corpus).join(listed), "x\n").unwrap();
+    }
+    for config in ["plain.yml", "plugin.yml"] {
+        fs::write(dir.join(config), "AllCops:\n  NewCops: enable\n").unwrap();
+    }
+    let read = |name: &str| fs::read_to_string(dir.join(name)).unwrap();
+    let small = format!("{shown}/small.txt");
+    let oracle = |config: &str| run("oracle.sh", &["small", &small], config);
+    let offenses = "echo b; echo a";
+    let cop_error = format!("echo 'An error occurred while Style/Foo cop was inspecting {shown}/small/a.rb:1:0.' >&2");
+
+    // Offenses and a cop error, every file reported: recorded with the config as given.
+    stub(&format!("{offenses}\n{cop_error}\necho '2 2' > \"$RBCOP_ORACLE_RUN\"\nexit 1"));
+    let (code, out, err) = oracle("plain.yml");
+    assert_eq!((code, err.as_str()), (Some(0), ""), "{out}");
+    assert_eq!(read("small.txt"), "a\nb\n");
+    assert_eq!(read("small.txt.crashes"), format!("Style/Foo\t{shown}/small/a.rb\n"));
+    assert_eq!(read("config-path"), format!("{shown}/plain.yml\n"));
+    assert_eq!(out, format!("2 offenses recorded in {small}\n1 cop crashes recorded in {small}.crashes\n"));
+
+    // Runs that ended early leave no recording, not even the previous one.
+    let exception = "/g/base.rb:255:in 'Parser::Base#next_token': stack level too deep (SystemStackError)";
+    let short = "printf '3 1\\n/c/bad.rb\\n' > \"$RBCOP_ORACLE_RUN\"";
+    for (body, messages) in [
+        (format!("{short}\necho \"{exception}\" >&2\nexit 1"), &["exit status 1, 1 of 3", exception, "/c/bad.rb"][..]),
+        (format!("{short}\nexit 1"), &["exit status 1, 1 of 3", "/c/bad.rb"]),
+        (format!("echo '3 3' > \"$RBCOP_ORACLE_RUN\"\necho \"{exception}\" >&2\nexit 1"), &["3 of 3", exception]),
+        // Killed: the formatter wrote nothing.
+        ("kill -9 $$".to_string(), &["exit status 137, 0 of ? files"]),
+        ("echo 'Error: bad config' >&2\nexit 2".to_string(), &["exit status 2", "Error: bad config"]),
+    ] {
+        fs::write(&small, "stale\n").unwrap();
+        fs::write(format!("{small}.crashes"), "stale\n").unwrap();
+        stub(&format!("{offenses}\n{body}"));
+        let (code, out, err) = oracle("plain.yml");
+        assert_eq!((code, out.as_str()), (Some(1), ""), "{body}: {err}");
+        for message in messages {
+            assert!(err.contains(message), "{body}: {err}");
+        }
+        let left: Vec<String> = fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().into_string().unwrap())
+            .filter(|n| n.starts_with("small."))
+            .collect();
+        assert_eq!(left, ["small.txt.err"], "{body}");
+    }
+
+    // A listed pair: the cop is excluded on that file, wherever the corpus is, and recorded as a crash.
+    let cop = "Discourse/Plugins/CallRequiresPlugin";
+    let mastodon = |config: &str| run("oracle.sh", &["mastodon", &format!("{shown}/mastodon.txt")], config);
+    stub(&format!("{offenses}\necho '2 2' > \"$RBCOP_ORACLE_RUN\"\nexit 1"));
+    let (code, out, err) = mastodon("plugin.yml");
+    assert_eq!(code, Some(0), "{out}{err}");
+    assert_eq!(
+        read("config-used"),
+        format!(
+            "inherit_from: '{shown}/plugin.yml'\n{cop}:\n  inherit_mode:\n    merge:\n      - Exclude\n  \
+             Exclude:\n    - '{shown}/mastodon/{listed}'\n"
+        )
+    );
+    assert_eq!(read("mastodon.txt.crashes"), format!("{cop}\t{shown}/mastodon/{listed}\n"));
+    // A config without the plugin does not know the cop: nothing to leave out.
+    let (code, out, err) = mastodon("plain.yml");
+    assert_eq!(code, Some(0), "{out}{err}");
+    assert_eq!(read("config-path"), format!("{shown}/plain.yml\n"));
+    assert_eq!(read("mastodon.txt.crashes"), "");
+
+    // check-autocorrect.sh leaves the file out where the cop runs, and only there.
+    fs::write(dir.join("mastodon.txt"), format!("{shown}/mastodon/{listed}:1:1:1:2: C: Style/Foo: Bar.\n")).unwrap();
+    stub("exit 0");
+    let (code, out, err) = run("check-autocorrect.sh", &[&format!("Style/Foo,{cop}"), "mastodon"], "plugin.yml");
+    assert_eq!(code, Some(1), "{out}{err}");
+    assert!(err.contains("nothing was compared"), "{out}{err}");
+    let (code, out, err) = run("check-autocorrect.sh", &["Style/Foo", "mastodon"], "plugin.yml");
+    assert_eq!(code, Some(0), "{out}{err}");
+    assert!(out.contains("files     1"), "{out}{err}");
+    // And it does not take an aborted run for one that matches.
+    stub(&format!("echo \"{exception}\" >&2\nexit 1"));
+    let (code, out, err) = run("check-autocorrect.sh", &["Style/Foo", "mastodon"], "plugin.yml");
+    assert_eq!(code, Some(1), "{out}{err}");
+    assert!(err.contains("ended early") && err.contains(exception), "{out}{err}");
+
+    // A listed file the corpus does not have.
+    fs::remove_file(dir.join("mastodon").join(listed)).unwrap();
+    stub("exit 0");
+    let (code, out, err) = mastodon("plugin.yml");
+    assert_eq!(code, Some(1), "{out}{err}");
+    assert!(err.contains(&format!("oracle-aborts.tsv lists {listed}, which is not in")), "{out}{err}");
+    assert!(!dir.join("mastodon.txt").exists());
+    let _ = fs::remove_dir_all(&dir);
+}
+
+/// The abort config/oracle-aborts.tsv lists, with RuboCop itself: Discourse/Plugins/CallRequiresPlugin
+/// finds the controller's own file when it looks for the parent's and recurses until SystemStackError
+/// ends the run. rbcop reports a cop error there and inspects the other files (docs/known-gaps.md).
+#[cfg(unix)] // shell scripts
+#[test]
+fn a_controller_found_as_its_own_parent_ends_rubocops_run_only() {
+    let dir = scratch("own-parent");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let config = root.join("config/all-cops-discourse.yml");
+    let cops = "Discourse/Plugins/CallRequiresPlugin,Layout/ExtraSpacing";
+    let strikes = "app/controllers/admin/disputes/strikes_controller.rb";
+    for corpus in ["other", "mastodon"] {
+        let corpus = dir.join(corpus);
+        fs::create_dir_all(corpus.join(strikes).parent().unwrap()).unwrap();
+        fs::write(
+            corpus.join(strikes),
+            "class Admin::Disputes::StrikesController < Disputes::StrikesController\nend\n",
+        )
+        .unwrap();
+        // Only the last segment is the same: an ordinary offense.
+        fs::write(
+            corpus.join("app/controllers/kid_controller.rb"),
+            "class KidController < Other::KidController\nend\n",
+        )
+        .unwrap();
+        fs::write(corpus.join("z.rb"), "x  = 1\n").unwrap();
+    }
+    let recorded = |corpus: &str| {
+        let at = rbcop::config::ruby_path(&dir.join(corpus));
+        format!(
+            "{at}/app/controllers/kid_controller.rb:1:1:2:3: C: Discourse/Plugins/CallRequiresPlugin: Use \
+             `requires_plugin` in controllers to prevent routes from being accessible when plugin is disabled.\n\
+             {at}/z.rb:1:2:1:2: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.\n"
+        )
+    };
+
+    let config_arg = config.to_str().unwrap();
+    let args = ["--cache", "false", "--config", config_arg, "--only", cops, "-f", "rbcop-oracle", "."];
+    let out = rbcop(&dir.join("other"), &args);
+    assert_eq!((out.status.code(), text(&out.stdout)), (Some(1), recorded("other")), "{}", text(&out.stderr));
+    let mut errors: Vec<String> =
+        text(&out.stderr).lines().filter(|l| l.starts_with("An error")).map(String::from).collect();
+    errors.dedup(); // the list at the end of the run repeats it
+    let at = rbcop::config::ruby_path(&dir.join("other"));
+    assert_eq!(
+        errors,
+        [format!(
+            "An error occurred while Discourse/Plugins/CallRequiresPlugin cop was inspecting {at}/{strikes}:1:0."
+        )]
+    );
+
+    let oracle = |corpus: &str| {
+        let mut cmd = common::command("sh");
+        for name in ["RUBOCOP", "RUBOCOP_EXPECTED", "RUBOCOP_EXPECTED_DEPS"] {
+            cmd.env_remove(name);
+        }
+        let txt = dir.join(format!("{corpus}.txt"));
+        let out = cmd
+            .arg(root.join("scripts/oracle.sh"))
+            .args([&dir.join(corpus), &txt])
+            .env("HOME", &dir)
+            .env("CONFIG", &config)
+            .env("ONLY", cops)
+            .output()
+            .unwrap();
+        (out.status.code(), text(&out.stderr), txt)
+    };
+    let (code, err, txt) = oracle("other");
+    // scripts/rubocop.sh wants RuboCop and every plugin at the pinned versions, as CI has them.
+    if err.contains("RuboCop does not run as") || err.contains("(set RUBOCOP, ") || err.contains(" -V ") {
+        assert!(std::env::var_os("RBCOP_REQUIRE_RUBOCOP").is_none(), "{err}");
+        return;
+    }
+    assert_eq!(code, Some(1), "{err}");
+    assert!(err.contains("stack level too deep (SystemStackError)") && err.contains(strikes), "{err}");
+    assert!(!txt.exists() && !dir.join("other.txt.crashes").exists(), "{err}");
+
+    let (code, err, txt) = oracle("mastodon");
+    assert_eq!(code, Some(0), "{err}");
+    assert_eq!(fs::read_to_string(txt).unwrap(), recorded("mastodon"));
+    let at = rbcop::config::ruby_path(&dir.join("mastodon"));
+    assert_eq!(
+        fs::read_to_string(dir.join("mastodon.txt.crashes")).unwrap(),
+        format!("Discourse/Plugins/CallRequiresPlugin\t{at}/{strikes}\n")
+    );
+    let _ = fs::remove_dir_all(&dir);
+}
+
 /// The gem set GitHub CI installs (.github/workflows/ci.yml GEMS) and its Ruby (.ruby-version) are
 /// the ones `-V` names (src/config/mod.rs) and docs/plugins.md pins, which the oracle host's
 /// scripts/rubocop.sh checks (#726).

@@ -2,7 +2,9 @@
 
 use crate::config::value::{Value, parse_yaml};
 use crate::cop::Registered;
-use crate::helpers::cop_registry::{NATIVE_PLUGINS, NativePlugin, REGISTRY, department_of, plugin_cop_names};
+use crate::helpers::cop_registry::{
+    NATIVE_PLUGINS, NativePlugin, REGISTRY, built_in_owner, department_of, plugin_cop_names,
+};
 use std::collections::HashSet;
 use std::sync::OnceLock;
 
@@ -20,7 +22,8 @@ pub struct Plugin {
     /// Its `config/default.yml`. Every cop needs an entry. An entry with no cop in `cops` is one
     /// that only the Ruby gem of this name has, which the command line leaves to RuboCop.
     pub default_yml: &'static str,
-    /// Its cops, in departments of its own.
+    /// Its cops, in departments of its own (`Acme/NoSleep`) or in one of RuboCop's or of a plugin
+    /// rbcop has (`Lint/Mine`, `Rails/Mine`), under a name no cop has there.
     pub cops: &'static [Registered],
 }
 
@@ -47,9 +50,14 @@ pub(crate) fn registered_cops() -> &'static [Registered] {
     &cops()[crate::cops::ALL.len()..]
 }
 
+/// The registered plugins.
+pub(crate) fn registered() -> &'static [NativePlugin] {
+    &table().registered
+}
+
 /// The built-in plugins, then the registered ones.
 pub(crate) fn plugins() -> impl Iterator<Item = &'static NativePlugin> {
-    NATIVE_PLUGINS.iter().chain(&table().registered)
+    NATIVE_PLUGINS.iter().chain(registered())
 }
 
 /// Makes `plugins` available to every config this process loads, by the command line
@@ -60,12 +68,13 @@ pub(crate) fn plugins() -> impl Iterator<Item = &'static NativePlugin> {
 ///
 /// # Errors
 ///
-/// A plugin that cannot work (a cop without a `default_yml` entry, a department or a name rbcop
-/// has already), or a call after a config was loaded or other plugins were registered.
+/// A plugin that cannot work (a cop without a `default_yml` entry, or with the name of one that
+/// RuboCop or another plugin has), or a call after a config was loaded or other plugins were
+/// registered.
 pub fn register(plugins: &[Plugin]) -> Result<(), String> {
     if TABLE.get().is_none() {
-        let registered = plugins.iter().map(native).collect::<Result<Vec<_>, _>>()?;
-        distinct(&registered)?;
+        let registered = plugins.iter().map(|p| native(p, plugins)).collect::<Result<Vec<_>, _>>()?;
+        distinct(plugins, &registered)?;
         let cops: Vec<Registered> =
             crate::cops::ALL.iter().chain(plugins.iter().flat_map(|p| p.cops)).copied().collect();
         // Leaked once per process: cops are `&'static` everywhere.
@@ -83,8 +92,8 @@ pub fn register(plugins: &[Plugin]) -> Result<(), String> {
     }
 }
 
-/// `p` as rbcop's plugin table holds it.
-fn native(p: &Plugin) -> Result<NativePlugin, String> {
+/// `p`, one of `all`, as rbcop's plugin table holds it.
+fn native(p: &Plugin, all: &[Plugin]) -> Result<NativePlugin, String> {
     let err = |m: String| Err(format!("{}: {m}", p.name));
     // `./x` and `/x` are the Ruby files of a `require:`.
     if p.name.is_empty() || p.name.starts_with(['.', '/']) {
@@ -107,8 +116,12 @@ fn native(p: &Plugin) -> Result<NativePlugin, String> {
         if !configured.contains(&c.name) {
             return err(format!("{} has no entry in default_yml", c.name));
         }
-        if taken(department_of(c.name)) {
-            return err(format!("{} is in a department of RuboCop or of a plugin rbcop has", c.name));
+        // Perhaps only since an rbcop upgrade: two cops of one name could not be told apart.
+        if let Some(owner) = built_in_owner(c.name) {
+            return err(format!("{} is already a cop of {owner}: rename yours, or remove it to use that one", c.name));
+        }
+        if taken(c.name) {
+            return err(format!("{} is already a department", c.name));
         }
         if p.cops[..i].iter().any(|o| o.name == c.name) {
             return err(format!("{} is listed twice", c.name));
@@ -125,8 +138,17 @@ fn native(p: &Plugin) -> Result<NativePlugin, String> {
             return err(format!("{} has restrict_on_send but not CALL_NODE among its kinds", c.name));
         }
     }
-    // A plugin's default.yml may configure other cops too, RuboCop's for one.
-    let mut departments: Vec<&'static str> = configured.into_iter().map(department_of).filter(|d| !taken(d)).collect();
+    // In a department rbcop has already, the plugin's cops are its own by name: were the department
+    // the plugin's, a config that does not load it would lose RuboCop's cops there. An entry may also
+    // just configure a cop of RuboCop or of another plugin, which stays theirs.
+    let theirs = |n: &str| {
+        built_in_owner(n).is_some()
+            || all.iter().any(|o| o.name != p.name && o.cops.iter().any(|c| c.name == n))
+                && !p.cops.iter().any(|c| c.name == n)
+    };
+    let (shared, own): (Vec<&str>, Vec<&str>) = configured.into_iter().partition(|n| taken(department_of(n)));
+    let added: Vec<&str> = shared.into_iter().filter(|n| !theirs(n)).collect();
+    let mut departments: Vec<&str> = own.into_iter().map(department_of).collect();
     departments.sort_unstable();
     departments.dedup();
     Ok(NativePlugin {
@@ -134,6 +156,7 @@ fn native(p: &Plugin) -> Result<NativePlugin, String> {
         version: p.version,
         plugin_class: "",
         departments: Vec::leak(departments),
+        added: Vec::leak(added),
         default_yml: p.default_yml,
         obsoletion: None,
     })
@@ -144,15 +167,19 @@ fn repeats<T: Eq + std::hash::Hash>(items: &[T]) -> bool {
     !items.iter().all(|i| seen.insert(i))
 }
 
-/// No two plugins share a name or a department.
-fn distinct(plugins: &[NativePlugin]) -> Result<(), String> {
-    for (i, p) in plugins.iter().enumerate() {
-        for o in &plugins[..i] {
+/// No two plugins share a name, a department of their own or a cop. `table` has what `native` made
+/// of each of `plugins`.
+fn distinct(plugins: &[Plugin], table: &[NativePlugin]) -> Result<(), String> {
+    for (i, p) in table.iter().enumerate() {
+        for (j, o) in table[..i].iter().enumerate() {
             if o.gem == p.gem {
                 return Err(format!("{}: registered twice", p.gem));
             }
             if let Some(d) = p.departments.iter().find(|d| o.departments.contains(d)) {
                 return Err(format!("{}: {d} is a department of {}", p.gem, o.gem));
+            }
+            if let Some(c) = plugins[i].cops.iter().find(|c| plugins[j].cops.iter().any(|k| k.name == c.name)) {
+                return Err(format!("{}: {} is already a cop of {}", p.gem, c.name, o.gem));
             }
         }
     }

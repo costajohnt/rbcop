@@ -23,6 +23,21 @@ fi
 # `command` skips this function, so the default `rubocop` does not recurse.
 # shellcheck disable=SC2086
 rubocop() { command $rubocop_cmd "$@"; }
+# rubocop_exception <stderr file>: the first uncaught exception, nothing when there is none. What
+# RuboCop does not rescue (SystemStackError) ends the run with status 1, as offenses do.
+rubocop_exception() { grep -m 1 -E '^[^[:space:]].*:[0-9]+:in .*\([A-Z][A-Za-z0-9_:]*\)$' "$1" || true; }
+# rubocop_aborts <corpus>: its entries in config/oracle-aborts.tsv as "cop<TAB>file".
+rubocop_aborts() {
+  awk -F'\t' -v corpus="$1" '/^#/ || /^$/ { next }
+    NF != 3 { print FILENAME ": line " FNR " is not corpus<TAB>cop<TAB>file" > "/dev/stderr"; exit 1 }
+    $1 == corpus { print $2 "\t" $3 }' "$rubocop_root/config/oracle-aborts.tsv"
+}
+# rubocop_loads <cop> <config options>: whether the cop exists with that config (its plugin's loaded).
+rubocop_loads() {
+  rubocop_cop=$1
+  shift
+  rubocop "$@" --show-cops "$rubocop_cop" < /dev/null > /dev/null 2>&1
+}
 # Checked from outside the repo, the way the scripts call it.
 if ! rubocop_version=$(cd / && rubocop --version 2> /dev/null); then
   echo "$0: RuboCop does not run as '$rubocop_cmd'; set RUBOCOP (e.g. RUBOCOP=~/rubocop-1.93.0/bin/rubocop)" >&2
@@ -45,7 +60,7 @@ fi
 rubocop_const() { sed -n "s/^pub const $1: &str = \"\(.*\)\";\$/\1/p" "$rubocop_root/src/config/mod.rs"; }
 # standard-custom too, but not standard-performance and standard-rails: they have no cops, and their
 # gems do not load beside the pinned plugins they configure (docs/plugins.md).
-rubocop_plugins=$(sed -n -e 's/^| \(rubocop-[a-z_]*\) | \([0-9][^ ]*\) |.*/\1:\2/p' \
+rubocop_plugins=$(sed -n -e 's/^| \(rubocop-[a-z0-9_]*\) | \([0-9][^ ]*\) |.*/\1:\2/p' \
   -e 's/^| \(standard-custom\) | \([0-9][^ ]*\) |.*/\1:\2/p' "$rubocop_root/docs/plugins.md")
 rubocop_pins=$(
   for rubocop_d in "parser:$(rubocop_const PARSER_VERSION)" "prism:$(rubocop_const PRISM_VERSION)" \

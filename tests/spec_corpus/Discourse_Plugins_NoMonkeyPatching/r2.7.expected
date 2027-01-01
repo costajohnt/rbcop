@@ -1,0 +1,12 @@
+==> offenses exit=1 579 <==
+001/plugin.rb:8:3: C: Discourse/Plugins/NoMonkeyPatching: Don’t reopen existing classes. Instead, create a mixin and use `prepend`.
+002/plugin.rb:1:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t reopen serializers. Instead, use `add_to_serializer`.
+003/003.rb:1:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+004/004.rb:1:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`.
+
+==> autocorrect exit=1 579 <==
+001/plugin.rb:8:3: C: Discourse/Plugins/NoMonkeyPatching: Don’t reopen existing classes. Instead, create a mixin and use `prepend`.
+002/plugin.rb:1:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t reopen serializers. Instead, use `add_to_serializer`.
+003/003.rb:1:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval`. Instead, create a mixin and use `prepend`.
+004/004.rb:1:1: C: Discourse/Plugins/NoMonkeyPatching: Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`.
+

@@ -25,6 +25,8 @@ fn implemented() -> BTreeSet<String> {
         "graphql",
         "standard_custom",
         "shopify",
+        "discourse",
+        "i18n",
     ] {
         let config = format!("{}/config/all-cops-{plugin}.yml", env!("CARGO_MANIFEST_DIR"));
         let out = common::command(bin()).args(["--show-cops", "--config", &config]).output().unwrap();

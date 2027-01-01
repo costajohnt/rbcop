@@ -1,0 +1,6 @@
+plugins:
+  - rubocop-i18n
+AllCops:
+  EnabledByDefault: true
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4

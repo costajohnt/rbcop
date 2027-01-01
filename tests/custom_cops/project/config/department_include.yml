@@ -1,0 +1,5 @@
+inherit_from: acme.yml
+
+Lint:
+  Include:
+    - calls.rb

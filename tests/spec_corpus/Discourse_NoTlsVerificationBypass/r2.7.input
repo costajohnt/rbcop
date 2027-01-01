@@ -1,0 +1,32 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 90 <==
+http.verify_mode = OpenSSL::SSL::VERIFY_NONE
+pop3.enable_ssl(::OpenSSL::SSL::VERIFY_NONE)
+
+==> 001/001.rb 80 <==
+Excon.get(url, ssl_verify_peer: false)
+Faraday.new(url, ssl: { verify: false })
+
+==> 002/002.rb 58 <==
+http.verify_hostname = false
+ssl_options[:verify] = false
+
+==> 003/003.rb 318 <==
+http.verify_mode = OpenSSL::SSL::VERIFY_PEER
+http.verify_hostname = true
+Excon.get(url, ssl_verify_peer: true)
+Faraday.new(url, ssl: { verify: true })
+ssl_options[:verify] = webhook.verify_certificate
+raise ArgumentError if mode == OpenSSL::SSL::VERIFY_NONE
+verified = context.verify_mode != OpenSSL::SSL::VERIFY_NONE
+
