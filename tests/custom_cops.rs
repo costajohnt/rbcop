@@ -9,7 +9,7 @@ mod example;
 
 use rbcop::prelude::*;
 use rbcop::testing::CopTest;
-use rbcop::{Config, Plugin, Registered, register};
+use rbcop::{Config, Plugin, Registered, Severity, register};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -225,13 +225,103 @@ fn a_half_ported_gem_runs_on_both_sides() {
     assert_eq!(found, expected, "{stderr}");
 }
 
+/// Cops in departments that exist already (`Lint/NoPp`, `Style/NoTap`, `Rails/NoTouch`), against
+/// RuboCop with the same cops in Ruby: tests/custom_cops, recorded by scripts/custom-cops.sh.
+#[test]
+fn cops_in_existing_departments_match_rubocop() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).canonicalize().unwrap().join("tests/custom_cops");
+    // RuboCop's cops are configured as the example's are.
+    let theirs = fs::read_to_string(root.join("default.yml")).unwrap().replace("\r\n", "\n");
+    assert_eq!(theirs, example::ACME.default_yml, "tests/custom_cops/default.yml is not the example's default_yml");
+    let project = root.join("project");
+    let shown = rbcop::config::ruby_path(&project);
+    let cases = fs::read_to_string(root.join("cases")).unwrap();
+    let mut failures = Vec::new();
+    for case in cases.lines().filter(|l| !l.starts_with('#')) {
+        let (name, args) = case.split_once(' ').unwrap();
+        // The fallback is off, and PATH empty: no Ruby has a part in what is compared.
+        let out = common::command(program())
+            .env("PATH", "")
+            .args(["--cache", "false"])
+            .args(args.split(' '))
+            .current_dir(&project)
+            .env("PWD", &project)
+            .output()
+            .unwrap();
+        let text = |b: &[u8]| String::from_utf8_lossy(b).replace(&shown, "<project>");
+        let mut stdout = text(&out.stdout);
+        if name == "show_cops" {
+            stdout = stdout.split_inclusive('\n').filter(|l| !l.starts_with(' ')).collect();
+        }
+        // Acme/NotPorted, which has no Rust, is named in a notice under EnabledByDefault.
+        let stderr = text(&out.stderr);
+        let stderr: String = stderr.split_inclusive('\n').filter(|l| !l.starts_with("rbcop: not running ")).collect();
+        let actual = format!("{stdout}--- stderr\n{stderr}--- exit {}\n", out.status.code().unwrap());
+        let expected = fs::read_to_string(root.join(format!("expected/{name}.txt"))).unwrap().replace("\r\n", "\n");
+        if actual != expected {
+            failures.push(format!("{case}\n--- rubocop\n{expected}\n--- rbcop\n{actual}"));
+        }
+    }
+    assert!(failures.is_empty(), "{} cases differ:\n{}", failures.len(), failures.join("\n\n"));
+}
+
+/// The result cache keeps apart runs with and without the plugin, and with other department settings.
+#[test]
+fn the_cache_knows_a_cop_in_an_existing_department() {
+    let with = "plugins: rubocop-acme\nAllCops:\n  DisabledByDefault: true\nLint/NoPp:\n  Enabled: true\n";
+    let without = "AllCops:\n  DisabledByDefault: true\nLint/Void:\n  Enabled: true\n";
+    let excluded = format!("{with}Lint:\n  Exclude:\n    - a.rb\n");
+    // The cache refuses a root under a symlink (/tmp on macOS).
+    let dir = project("cache", with, &[("a.rb", "pp 1\n")]).canonicalize().unwrap();
+    let lint = |config: &str| {
+        fs::write(dir.join(".rubocop.yml"), config).unwrap();
+        let out = common::command(program())
+            .env("RUBOCOP_CACHE_ROOT", dir.join("cache"))
+            .args(["--cache", "true", "--format", "emacs"])
+            .current_dir(&dir)
+            .output()
+            .unwrap();
+        String::from_utf8(out.stdout).unwrap().lines().count()
+    };
+    // Twice around: the second time every answer is in the cache.
+    for _ in 0..2 {
+        assert_eq!([with, without, &excluded].map(lint), [1, 0, 0]);
+    }
+    let entries = |dir: &Path| {
+        let (mut dirs, mut files) = (vec![dir.to_path_buf()], 0);
+        while let Some(dir) = dirs.pop() {
+            for entry in fs::read_dir(dir).unwrap().flatten() {
+                match entry.path().is_dir() {
+                    true => dirs.push(entry.path()),
+                    false => files += 1,
+                }
+            }
+        }
+        files
+    };
+    assert_eq!(entries(&dir.join("cache")), 3, "one entry a config");
+}
+
 /// Neither a project that does not load the plugin nor rbcop's own binary has its cops.
 #[test]
 fn a_config_that_does_not_name_the_plugin_is_unaffected() {
-    let dir = project("unloaded", "AllCops:\n  NewCops: enable\n", &[("test/a.rb", SLEEPY)]);
+    let called = "pp 1 # rubocop:disable Lint/NoPp\npp 2\n[3].tap { |x| x }\nrecord.touch # rubocop:disable Rails\n";
+    let files = [("test/a.rb", SLEEPY), ("b.rb", called)];
+    let dir = project("unloaded", "AllCops:\n  NewCops: enable\n", &files);
+    let rails = project("unloaded-rails", "plugins: rubocop-rails\nAllCops:\n  EnabledByDefault: true\n", &files);
     let rbcop = Path::new(env!("CARGO_BIN_EXE_rbcop"));
-    for args in [&["--format", "json"][..], &["--show-cops"], &["-V"], &["--only", "Acme/NoSleep"]] {
+    for args in [
+        &["--format", "json"][..],
+        &["--format", "junit"],
+        &["--show-cops"],
+        &["-V"],
+        &["--only", "Acme/NoSleep"],
+        &["--only", "Lint/NoPp"],
+        &["--only", "Lint"],
+        &["--only", "Rails"],
+    ] {
         assert_eq!(run(&program(), &dir, args), run(rbcop, &dir, args), "{args:?}");
+        assert_eq!(run(&program(), &rails, args), run(rbcop, &rails, args), "with rubocop-rails: {args:?}");
     }
 }
 
@@ -273,9 +363,14 @@ const fn plugin(name: &'static str, default_yml: &'static str, cops: &'static [R
 #[test]
 fn register_refuses_a_plugin_that_cannot_work() {
     const YML: &str = "Beta/Silent:\n  Enabled: true\n";
-    const GAMMA: &[Registered] = &[Registered { name: "Gamma/Named", cop: &Named("Gamma.") }];
+    const GAMMA: &[Registered] = &[
+        Registered { name: "Gamma/Named", cop: &Named("Gamma.") },
+        Registered { name: "Style/Mine", cop: &Named("Mine.") },
+    ];
     const SILENT: Registered = Registered { name: "Beta/Silent", cop: &Silent };
     let beta = plugin("rubocop-beta", YML, &[SILENT]);
+    const MINE: &str = "Style/Mine:\n  Enabled: true\n";
+    const STYLE: &[Registered] = &[Registered { name: "Style/Mine", cop: &Silent }];
     for (plugins, said) in [
         (vec![plugin("rubocop-rails", YML, &[SILENT])], "rbcop has a plugin of this name"),
         (vec![plugin("./beta.rb", YML, &[SILENT])], "named as a gem is"),
@@ -285,13 +380,32 @@ fn register_refuses_a_plugin_that_cannot_work() {
         (vec![plugin("b", YML, &[SILENT, SILENT])], "listed twice"),
         (vec![plugin("b", YML, &[Registered { name: "Beta/Silent", cop: &Twice }])], "a method twice"),
         (
-            vec![plugin("b", "Style/Mine:\n  Enabled: true\n", &[Registered { name: "Style/Mine", cop: &Silent }])],
-            "Style/Mine is in a department of RuboCop",
+            vec![plugin("b", "Style/Not:\n  Enabled: true\n", &[Registered { name: "Style/Not", cop: &Silent }])],
+            "b: Style/Not is already a cop of RuboCop",
         ),
         (
-            vec![plugin("b", "Rails/Mine:\n  Enabled: true\n", &[Registered { name: "Rails/Mine", cop: &Silent }])],
-            "Rails/Mine is in a department of RuboCop",
+            vec![plugin("b", "Lint/Syntax:\n  Enabled: true\n", &[Registered { name: "Lint/Syntax", cop: &Silent }])],
+            "b: Lint/Syntax is already a cop of RuboCop",
         ),
+        // Whether or not a config loads rubocop-rails.
+        (
+            vec![plugin("b", "Rails/Output:\n  Enabled: true\n", &[Registered { name: "Rails/Output", cop: &Silent }])],
+            "b: Rails/Output is already a cop of rubocop-rails",
+        ),
+        // Not in rubocop-graphql's default.yml.
+        (
+            vec![plugin(
+                "b",
+                "GraphQL/PrepareMethod: {}\n",
+                &[Registered { name: "GraphQL/PrepareMethod", cop: &Silent }],
+            )],
+            "b: GraphQL/PrepareMethod is already a cop of rubocop-graphql",
+        ),
+        (
+            vec![plugin("b", "Capybara/RSpec: {}\n", &[Registered { name: "Capybara/RSpec", cop: &Silent }])],
+            "b: Capybara/RSpec is already a department",
+        ),
+        (vec![plugin("b", MINE, STYLE), plugin("c", MINE, STYLE)], "c: Style/Mine is already a cop of b"),
         (
             vec![plugin("b", YML, &[Registered { name: "Beta/Silent", cop: &NoKind }])],
             "a node kind that does not exist",
@@ -302,7 +416,13 @@ fn register_refuses_a_plugin_that_cannot_work() {
         let e = register(&plugins).unwrap_err();
         assert!(e.contains(said), "{said}: {e}");
     }
-    let gamma = plugin("rubocop-gamma", "'Gamma/Named':\n  Enabled: true\nStyle/Not:\n  Enabled: false\n", GAMMA);
+    // Style has cops of gamma and of the example; beta configures gamma's.
+    let beta = plugin("rubocop-beta", "Beta/Silent:\n  Enabled: true\nStyle/Mine:\n  Severity: error\n", &[SILENT]);
+    let gamma = plugin(
+        "rubocop-gamma",
+        "'Gamma/Named':\n  Enabled: true\nStyle/Not:\n  Enabled: false\nStyle/Mine:\n  Enabled: true\n",
+        GAMMA,
+    );
     register(&[beta, gamma, example::ACME]).unwrap();
     register(&[beta, gamma, example::ACME]).unwrap();
     register(&[gamma]).unwrap();
@@ -318,6 +438,16 @@ fn register_refuses_a_plugin_that_cannot_work() {
     assert!(config("plugins: rubocop-beta\nBeta/Silent:\n  Enabled: false\n").is_ok());
     assert!(config("Beta/Silent:\n  Enabled: false\n").is_err_and(|e| e.contains("unrecognized cop")));
     assert!(rbcop::cops().iter().any(|c| c.name == "Beta/Silent"));
+    let mine = |yaml: &str| -> Vec<Severity> {
+        let report = rbcop::lint(b"[1].tap { |x| x }\n", Path::new("/project/a.rb"), &config(yaml).unwrap());
+        report.offenses.iter().filter(|o| ["Style/Mine", "Style/NoTap"].contains(&o.cop)).map(|o| o.severity).collect()
+    };
+    let tap = "Style/NoTap:\n  Enabled: true\n";
+    assert_eq!(mine("plugins: rubocop-gamma\n"), [Severity::Convention]);
+    assert_eq!(mine("plugins: rubocop-beta\n"), []);
+    assert_eq!(mine("plugins: [rubocop-beta, rubocop-gamma]\n"), [Severity::Error]);
+    assert_eq!(mine(&format!("plugins: [rubocop-gamma, rubocop-acme]\n{tap}")), [Severity::Convention; 2]);
+    assert_eq!(mine(&format!("plugins: rubocop-acme\n{tap}")), [Severity::Convention]);
 
     let sleep = CopTest::new(&example::ACME, "Acme/NoSleep").path("test/a_test.rb");
     sleep.expect_correction("x = 'é'; sleep 1\n         ^^^^^ Use `travel`, not `sleep`.\n", "x = 'é'; travel 1\n");

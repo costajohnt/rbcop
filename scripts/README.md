@@ -20,6 +20,7 @@ One line per script; each header documents its arguments. Gates take RuboCop fro
 ## Recording (tests and oracles)
 - `oracle.sh`, `oracle_formatter.rb`: record the corpus oracles `check-cops.sh` reads.
 - `scenarios.sh`, `formatters.sh`, `show-cops.sh`, `lsp.sh`, `mcp.sh`: record tests/scenarios, tests/formatters, tests/show_cops, tests/lsp, tests/mcp.
+- `custom-cops.sh`: records tests/custom_cops (a project plugin's cops in existing departments).
 - `record-spec-corpus.sh`, `record_spec_corpus.rb`: re-record tests/spec_corpus.
 - `extract_cold_corpus.rb`, `extract_minitest_corpus.rb`: build the cold corpus from RuboCop's (and rubocop-minitest's) specs.
 

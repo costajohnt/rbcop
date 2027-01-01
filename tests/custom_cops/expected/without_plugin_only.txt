@@ -1,0 +1,4 @@
+--- stderr
+Unrecognized cop or department: Lint/NoPp.
+Did you mean? Lint/Loop, Lint/Void
+--- exit 2

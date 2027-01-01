@@ -1,0 +1,5 @@
+inherit_from: rails_first.yml
+
+Rails:
+  Exclude:
+    - calls.rb

@@ -1,0 +1,4 @@
+--- stderr
+Error: unrecognized cop or department Lint/NoPp found in config/without_plugin_named.yml
+Did you mean `Lint/Loop`, `Lint/Void`?
+--- exit 2

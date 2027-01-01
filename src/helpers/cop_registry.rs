@@ -17,6 +17,9 @@ pub struct NativePlugin {
     pub plugin_class: &'static str,
     /// The departments its cops live in.
     pub departments: &'static [&'static str],
+    /// The cops it adds to a department of RuboCop or of a built-in plugin (`Lint/Mine`), which does
+    /// not say whose they are. None for a built-in plugin.
+    pub added: &'static [&'static str],
     /// The gem's config/default.yml at the version in docs/plugins.md.
     pub default_yml: &'static str,
     /// The gem's config/obsoletion.yml (ConfigObsoletion.files), if it ships one.
@@ -29,6 +32,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "1.27.0",
         plugin_class: "RuboCop::Performance::Plugin",
         departments: &["Performance"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-performance.yml"),
         obsoletion: None,
     },
@@ -37,6 +41,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "2.38.0",
         plugin_class: "RuboCop::Rails::Plugin",
         departments: &["Rails"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-rails.yml"),
         obsoletion: Some(include_str!("../../config/plugins/rubocop-rails-obsoletion.yml")),
     },
@@ -45,6 +50,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.42.1",
         plugin_class: "RuboCop::Minitest::Plugin",
         departments: &["Minitest"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-minitest.yml"),
         obsoletion: None,
     },
@@ -53,6 +59,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "3.12.0",
         plugin_class: "RuboCop::RSpec::Plugin",
         departments: &["RSpec"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-rspec.yml"),
         obsoletion: Some(include_str!("../../config/plugins/rubocop-rspec-obsoletion.yml")),
     },
@@ -61,6 +68,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "2.34.0",
         plugin_class: "RuboCop::RSpecRails::Plugin",
         departments: &["RSpecRails"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-rspec_rails.yml"),
         obsoletion: None,
     },
@@ -69,6 +77,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "2.28.0",
         plugin_class: "RuboCop::FactoryBot::Plugin",
         departments: &["FactoryBot"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-factory_bot.yml"),
         obsoletion: None,
     },
@@ -77,6 +86,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "3.1.0",
         plugin_class: "RuboCop::Capybara::Plugin",
         departments: &["Capybara", "Capybara/RSpec"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-capybara.yml"),
         obsoletion: None,
     },
@@ -85,6 +95,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.8.0",
         plugin_class: "RuboCop::ThreadSafety::Plugin",
         departments: &["ThreadSafety"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-thread_safety.yml"),
         obsoletion: Some(include_str!("../../config/plugins/rubocop-thread_safety-obsoletion.yml")),
     },
@@ -93,6 +104,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.17.2",
         plugin_class: "RuboCop::Sorbet::Plugin",
         departments: &["Sorbet"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-sorbet.yml"),
         obsoletion: Some(include_str!("../../config/plugins/rubocop-sorbet-obsoletion.yml")),
     },
@@ -101,6 +113,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.6.0",
         plugin_class: "RuboCop::Packaging::Plugin",
         departments: &["Packaging"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-packaging.yml"),
         obsoletion: None,
     },
@@ -109,6 +122,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "0.7.1",
         plugin_class: "RuboCop::Rake::Plugin",
         departments: &["Rake"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-rake.yml"),
         obsoletion: None,
     },
@@ -117,6 +131,7 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         version: "1.9.0",
         plugin_class: "RuboCop::GraphQL::Plugin",
         departments: &["GraphQL"],
+        added: &[],
         default_yml: include_str!("../../config/plugins/rubocop-graphql.yml"),
         obsoletion: None,
     },
@@ -126,10 +141,22 @@ pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
     crate::plugin::plugins().find(|p| p.gem == gem)
 }
 
-/// The native plugin a cop belongs to, if any.
+/// The native plugin a cop belongs to, if any: a registered one that adds it to a department of
+/// others, else the one whose department it is in.
 pub fn plugin_of(cop: &str) -> Option<&'static NativePlugin> {
+    if let Some(p) = crate::plugin::registered().iter().find(|p| p.added.contains(&cop)) {
+        return Some(p);
+    }
     let dept = department_of(cop);
     crate::plugin::plugins().find(|p| p.departments.contains(&dept))
+}
+
+/// Whose cop `cop` is, loaded or not: `RuboCop`, a built-in plugin's gem, or None (a registered
+/// plugin's, or no cop).
+pub(crate) fn built_in_owner(cop: &str) -> Option<&'static str> {
+    crate::autocorrect::registry_position(cop)?;
+    let dept = department_of(cop);
+    Some(NATIVE_PLUGINS.iter().find(|p| p.departments.contains(&dept)).map_or("RuboCop", |p| p.gem))
 }
 
 /// Cop names in a default.yml, in file order.
@@ -278,8 +305,11 @@ fn add_plugin(loaded: &Loaded, plugin: &'static NativePlugin) {
     }
     reg.1.push(plugin.gem);
     let mut names = reg.0.unwrap_or_else(|| REGISTRY.core.as_slice()).to_vec();
-    // A plugin's default.yml also configures some of RuboCop's cops: those are registered already.
-    let mut new: Vec<&'static str> = plugin_cop_names(plugin.default_yml).into_iter().filter(|n| !names.contains(n)).collect();
+    // A plugin's default.yml also configures some of RuboCop's cops, which are registered already, or
+    // of another plugin's, which that one registers.
+    let own = |n: &str| plugin.departments.contains(&department_of(n)) || plugin.added.contains(&n);
+    let mut new = plugin_cop_names(plugin.default_yml);
+    new.retain(|n| own(n) && !names.contains(n));
     // A cop class the gem defines without a default.yml entry is registered all the same
     // (rubocop-sorbet's Sorbet/ValidGemVersionAnnotations); registry.tsv lists it.
     for n in crate::autocorrect::registry_cops() {

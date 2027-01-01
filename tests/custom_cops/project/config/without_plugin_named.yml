@@ -1,0 +1,4 @@
+inherit_from: no_plugin.yml
+
+Lint/NoPp:
+  Enabled: true

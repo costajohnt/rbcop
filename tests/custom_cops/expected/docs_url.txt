@@ -1,0 +1,5 @@
+https://docs.rubocop.org/rubocop-rails/cops_rails.html#railsnotouch
+https://docs.rubocop.org/rubocop/cops_lint.html#lintvoid
+
+--- stderr
+--- exit 0
