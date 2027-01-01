@@ -524,9 +524,9 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   is such a case: its rbi dependency does not accept Prism 2 yet (`scripts/allow-prism-2.sh`).
 - `Sorbet/EnforceSignatures` converts signatures with spoom, which fails on Prism 2
   (`undefined method 'attach_comments!'`), so RuboCop drops those offenses there. rbcop keeps them:
-  `tests/autocorrect/sorbet_signatures_to_sig`, `sorbet_signatures_to_rbs` and
-  `sorbet_rbs_optional_arguments` are recorded on Prism 1.9.0, and `scripts/check-fixtures.sh`
-  reports them as changed until spoom supports Prism 2.
+  `expected/` of `tests/autocorrect/sorbet_signatures_to_sig`, `sorbet_signatures_to_rbs` and
+  `sorbet_rbs_optional_arguments` was recorded on Prism 1.9.0, `rubocop-output/` on 2.3.0. Record
+  `expected/` again once spoom supports Prism 2.
 - Below 3.0, a command call with a `do` block as the body of an endless method
   (`def a(x) = puts x do`) is a syntax error either way, but Prism 2.x rejects the `do` too and gives
   another tree after it, so a follow-up error can be missing or another one
