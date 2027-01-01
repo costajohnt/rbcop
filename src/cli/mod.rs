@@ -2776,7 +2776,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
         return Ok(status);
     }
     // CLI#execute_runners: SuggestExtensions follows ExecuteRunner.
-    let suggestions = suggest_extensions(&cli, &pwd_config, &store.default_config(), store.loaded_plugins());
+    let suggestions = suggest_extensions(&cli, &pwd_config, &store.default_config(), &store.loaded_extensions());
     if cli.stderr {
         eprint!("{suggestions}");
     } else {

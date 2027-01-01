@@ -160,12 +160,28 @@ fn strings(v: Option<&Value>) -> Vec<String> {
     }
 }
 
+/// ConfigValidator#validate_parameter_names's warning for a parameter `default`, the section's
+/// default configuration, does not have.
+pub fn unsupported_parameter(name: &str, param: &str, default: &Map) -> (bool, String) {
+    let supported: Vec<&str> = default.keys().filter(|k| !INTERNAL_PARAMS.contains(k)).collect();
+    (
+        true,
+        format!(
+            "Warning: {name} does not support {param} parameter.\n\nSupported parameters are:\n\n  - {}\n",
+            supported.join("\n  - ")
+        ),
+    )
+}
+
 pub struct Validator<'a> {
     /// ConfigLoader.default_configuration as it stands (plugins integrated so far).
     pub default: &'a Map,
     pub pwd: &'a Path,
     /// Plugin and required gem names (ConfigLoader.loaded_plugins / loaded_features).
     pub loaded_plugins: &'a [String],
+    /// The plugins whose cops another plugin loaded (object_rules): loaded features, but their own
+    /// plugin class did not run.
+    pub loaded_features: &'a [String],
     /// `--ignore-unrecognized-cops`
     pub ignore_unrecognized_cops: bool,
     /// A `require:` rbcop cannot load (a local file, or a gem without config/default.yml) may
@@ -276,22 +292,18 @@ impl Validator<'_> {
             let (Some(section), Some(default)) = (hash.map(name), self.default.map(name)) else { continue };
             for param in section.keys() {
                 // rubocop-rails appends TargetRailsVersion to ConfigValidator::COMMON_PARAMS.
-                let rails_param =
-                    param == "TargetRailsVersion" && crate::helpers::cop_registry::plugin_loaded("rubocop-rails");
+                // (Its plugin class does, which standard-rails does not run.)
+                let named = |names: &[String]| names.iter().any(|n| n == "rubocop-rails");
+                let rails_param = param == "TargetRailsVersion"
+                    && crate::helpers::cop_registry::plugin_loaded("rubocop-rails")
+                    && (named(self.loaded_plugins) || !named(self.loaded_features));
                 if COMMON_PARAMS.contains(&param) || rails_param || default.contains(param) {
                     continue;
                 }
                 if param == "NewCops" && self.is_department(name) {
                     continue;
                 }
-                let supported: Vec<&str> = default.keys().filter(|k| !INTERNAL_PARAMS.contains(k)).collect();
-                out.push((
-                    true,
-                    format!(
-                        "Warning: {name} does not support {param} parameter.\n\nSupported parameters are:\n\n  - {}\n",
-                        supported.join("\n  - ")
-                    ),
-                ));
+                out.push(unsupported_parameter(name, param, default));
             }
         }
         // validate_enforced_styles
@@ -454,7 +466,7 @@ impl Validator<'_> {
                 break;
             }
             let Some(gem) = v.as_string() else { continue };
-            if self.loaded_plugins.contains(&gem) {
+            if self.loaded_plugins.contains(&gem) || self.loaded_features.contains(&gem) {
                 continue;
             }
             // Only whole departments (`Department/*`) are listed.

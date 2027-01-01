@@ -1,4 +1,4 @@
-# Available cops (868) + config for <project>: 
+# Available cops (869) + config for <project>: 
 # Department 'Bundler' (7):
 Bundler/DuplicatedGem:
   Description: Checks for duplicate gem entries in Gemfile.
@@ -5009,6 +5009,11 @@ Sorbet/VoidCheckedTests:
   Description: Forbid `.void.checked(:tests)`
   Enabled: true
   VersionAdded: 0.7.7
+
+# Department 'Standard' (1):
+# Supports --autocorrect
+Standard/BlockSingleLineBraces:
+  Enabled: true
 
 # Department 'Style' (299):
 # Supports --autocorrect
