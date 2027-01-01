@@ -21,6 +21,7 @@ running the pinned plugin version below.
 | standard-custom | 1.0.2 | Standard | all 1 | #1014 |
 | standard-performance | 1.9.0 | none: configures rubocop-performance's cops | no cops of its own | #1014 |
 | standard-rails | 1.6.0 | none: configures rubocop-rails' cops | no cops of its own | #1014 |
+| rubocop-shopify | 3.1.0 | Lint, Style (RuboCop's own) | all 2 | #1015 |
 
 Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
@@ -36,7 +37,8 @@ too, at the versions in .github/workflows/ci.yml; rubocop-packaging 0.6.0 requir
 rubocop-rake 0.7.1 requires `rubocop >= 1.72.1`, released 2025-02-16; rubocop-graphql 1.9.0
 requires `rubocop >= 1.89, < 2`, released 2026-11-07; standard-custom 1.0.2 requires
 `rubocop ~> 1.50`; standard-performance 1.9.0 and standard-rails 1.6.0 declare no rubocop
-dependency but pin the plugin they configure, see "The standard family" below). The gem's `config/default.yml` is vendored
+dependency but pin the plugin they configure, see "The standard family" below; rubocop-shopify
+3.1.0 requires `rubocop ~> 1.89`). The gem's `config/default.yml` is vendored
 as `config/plugins/<gem>.yml` (MIT, `config/plugins/LICENSE-<gem>`), so the gem need not be
 installed; a different installed version is ignored. When the project's lockfile has a newer release
 of one (or of RuboCop), the config may name cops rbcop does not know yet: rbcop says so on stderr
@@ -121,6 +123,38 @@ name, and changes to cops rbcop implements, are not noticed.
 - The four plugins share one oracle set (`oracle-rspec`, recorded with `config/all-cops-rspec.yml`)
   and one `scripts/check-plugins.sh` iteration (`rspec`), which also checks Metrics/BlockLength
   (rubocop-rspec's config adds spec files to its Exclude) and mastodon under its own `.rubocop.yml`.
+
+## rubocop-shopify specifics
+
+rubocop-shopify is Shopify's style guide: a config file, `rubocop.yml`, that projects take with
+`inherit_gem: { rubocop-shopify: rubocop.yml }`. Since 3.0 the gem is also a plugin with two cops,
+and its `rubocop.yml` lists it under `plugins:`, so every project on 3.x loads the plugin.
+
+- The cops are Lint/NoReturnInMemoization and Style/ProcCaseWhen. The gem registers them in
+  RuboCop's own departments, so the plugin has no department (`ADDED_COPS` in
+  `src/helpers/cop_registry.rs` says which plugin they belong to). Without the plugin they do not
+  exist: a config that names one gets RuboCop's unrecognized-cop error, and `--show-cops` does not
+  list them.
+- `rubocop.yml` is an ERB template and is not vendored: rbcop reads it from the installed gem, as
+  for any `inherit_gem`, and renders it with `ruby -rerb` (docs/known-gaps.md, "ERB in config
+  files"). It turns on cops by RuboCop version (`rubocop_version >= "1.91.0"`), reading the version
+  from `Gem.loaded_specs`, which rbcop answers with the RuboCop release it implements.
+- The vendored `config/plugins/rubocop-shopify.yml` is the gem's `config/default.yml`: the two
+  cops' entries and nothing else.
+
+**A project on rubocop-shopify 2.x** (2.18.0 is the last) gets the gem's config and nothing more,
+in rbcop as in RuboCop: 2.x has no cops, is not a plugin, and its `rubocop.yml` has no `plugins:`
+or `require:`. rbcop reads that `rubocop.yml` from the installed 2.x gem, so the project keeps the
+rules of the version it locked, no shopify cop runs, and RuboCop is not started. The template
+requires a file from the gem's lib (`rubocop/shopify/gem_version_string_comparable_backport`), so
+the gem has to be installed where `ruby` finds it, which `inherit_gem` needs anyway. The scenario
+`tests/scenarios/shopify_2x_config` carries 2.18.0's files and checks exactly that. `plugins:
+rubocop-shopify` with 2.x installed stops RuboCop (`cannot load such file -- rubocop-shopify`: the
+gem has no such file and no plugin class); rbcop loads its native 3.1.0 plugin instead, as it does
+not look at the installed gem of any native plugin.
+
+A project on 3.0.0 or 3.0.1 has a gem without Style/ProcCaseWhen (added in 3.0.2): rbcop runs
+3.1.0's two cops all the same.
 
 ## The standard family
 

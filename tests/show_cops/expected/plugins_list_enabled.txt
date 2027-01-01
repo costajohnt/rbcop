@@ -229,6 +229,7 @@ Lint/NestedMethodDefinition
 Lint/NestedPercentLiteral
 Lint/NextWithoutAccumulator
 Lint/NoReturnInBeginEndBlocks
+Lint/NoReturnInMemoization
 Lint/NonAtomicFileOperation
 Lint/NonDeterministicRequireOrder
 Lint/NonLocalExitFromIterator
@@ -663,6 +664,7 @@ Style/PerlBackrefs
 Style/PredicateWithKind
 Style/PreferredHashMethods
 Style/Proc
+Style/ProcCaseWhen
 Style/QuotedSymbols
 Style/RaiseArgs
 Style/RandomWithOffset
