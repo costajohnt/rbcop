@@ -1615,8 +1615,7 @@ impl Store {
     /// rbcop implements, as (gem, locked version, rbcop's); without those a warning already named.
     pub fn version_differences(&self, lock: &str) -> Vec<(&'static str, String, &'static str)> {
         let locked = locked_gem_versions(lock);
-        let plugins =
-            self.loaded_plugins.iter().filter_map(|gem| crate::helpers::cop_registry::native_plugin(gem));
+        let plugins = self.loaded_plugins.iter().filter_map(|gem| crate::helpers::cop_registry::native_plugin(gem));
         let mut out: Vec<(&'static str, String, &'static str)> = Vec::new();
         for (gem, ours) in std::iter::once(("rubocop", RUBOCOP_VERSION)).chain(plugins.map(|p| (p.gem, p.version))) {
             let Some(theirs) = locked.get(gem).filter(|v| *v != ours) else { continue };

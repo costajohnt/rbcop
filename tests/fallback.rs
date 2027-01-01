@@ -247,7 +247,8 @@ fn other_locked_versions_are_named() {
     fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nputs 1\n").unwrap();
     let lock = |rubocop: &str, minitest: &str| {
         let specs = format!("    rubocop ({rubocop})\n    rubocop-minitest ({minitest})\n    rubocop-rspec (0.1.0)\n");
-        fs::write(dir.join("Gemfile.lock"), format!("GEM\n  remote: https://rubygems.org/\n  specs:\n{specs}")).unwrap();
+        fs::write(dir.join("Gemfile.lock"), format!("GEM\n  remote: https://rubygems.org/\n  specs:\n{specs}"))
+            .unwrap();
     };
     let run = |args: &[&str], notice: &str| {
         let mut cmd = common::command(env!("CARGO_BIN_EXE_rbcop"));
