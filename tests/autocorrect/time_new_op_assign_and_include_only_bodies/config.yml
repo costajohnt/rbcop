@@ -1,0 +1,6 @@
+# `Time.new` as an operator assignment's target (#1019), and class bodies that only include modules
+# inside `begin`, `ensure`, parentheses or a loop (#1020).
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: disable
+  SuggestExtensions: false
