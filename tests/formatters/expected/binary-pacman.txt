@@ -1,0 +1,16 @@
+Eating 2 files
+ᗧ•ᗣ•a.rb:2:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+puts "�� a", 1
+     ^^^^^^
+a.rb:3:1: C: [Correctable] Style/SingleArgumentDig: Use x['café �'] instead of x.dig('café �').
+x.dig('café �')
+^^^^^^^^^^^^^^^^
+a.rb:4:15: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+puts 'café', "b"
+             ^^^
+ᗣᗧᗣᗣ
+b.rb:1:6: C: [Correctable] Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+puts "é "
+     ^^^^^
+
+2 files inspected, 4 offenses detected, 4 offenses autocorrectable

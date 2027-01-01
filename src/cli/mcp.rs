@@ -507,8 +507,9 @@ impl Server {
         entry.corrected = Some(changed);
         if changed {
             if request.dry_run {
-                entry.diff =
-                    Some(rbcop::unified_diff::unified_diff(&entry.path, &source, &autocorrect::as_written(&corrected)));
+                let new = autocorrect::as_written(&corrected);
+                let diff = rbcop::unified_diff::unified_diff(&entry.path, source.as_bytes(), new.as_bytes());
+                entry.diff = Some(String::from_utf8_lossy(&diff).into_owned());
             } else {
                 self.write_file(file, &corrected)?;
             }

@@ -230,8 +230,7 @@ impl Cache {
         // normalised; the saved length and digest tell which. A file transcoded from its magic
         // comment's encoding is neither (a lossy reading can even have the same length, with other
         // characters): a miss, never offsets into the wrong text.
-        let raw = rbcop::source::lossless(bytes.to_vec())
-            .unwrap_or_else(|bytes| String::from_utf8_lossy(&bytes).into_owned());
+        let raw = rbcop::source::lossless(bytes.to_vec()).unwrap_or_else(|bytes| rbcop::source::lossy(&bytes));
         let text = if raw.len() == text_len { raw } else { raw.replace("\r\n", "\n") };
         if text.len() != text_len || text_check(&text) != text_digest {
             return None;
@@ -263,6 +262,15 @@ impl Cache {
                 // A malformed or out-of-range correction makes the entry a miss.
                 edits: parse_edits(edits, &text)?,
             });
+        }
+        // CachedData saves its strings as UTF-8, a binary source's too.
+        if rbcop::source::binary_encoding(&text) && rbcop::source::has_raw_byte(&text) {
+            for o in &mut offenses {
+                let edits = o.edits.iter_mut().flatten().map(|e| &mut e.2);
+                for s in edits.chain(&mut o.justification).chain([&mut o.message]) {
+                    *s = rbcop::source::scrubbed(s);
+                }
+            }
         }
         // Deliberate difference: RuboCop's load leaves the mtime alone, so `cleanup`, which removes
         // the oldest entries, removed the ones every warm run reads first (#778). Best effort: a

@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 
 const CONTEXT_LINES: usize = 3;
-const NO_NEWLINE_MARKER: &str = "\\ No newline at end of file\n";
+const NO_NEWLINE_MARKER: &[u8] = b"\\ No newline at end of file\n";
 /// Past this many edits the changed region is reported as a single replacement.
 const MAX_EDIT_DISTANCE: i64 = 400;
 
@@ -17,26 +17,28 @@ enum Kind {
     Insert,
 }
 
-type Script<'a> = Vec<(Kind, &'a str)>;
+type Script<'a> = Vec<(Kind, &'a [u8])>;
 
-/// The diff of `old` to `new` with `--- a/<path>` / `+++ b/<path>` headers, or "" when the sources
-/// are identical.
-pub fn unified_diff(path: &str, old: &str, new: &str) -> String {
+/// The diff of `old` to `new` with `--- a/<path>` / `+++ b/<path>` headers, or nothing when the
+/// sources are identical. Bytes: a source need not be UTF-8 (`source::original`).
+pub fn unified_diff(path: &str, old: &[u8], new: &[u8]) -> Vec<u8> {
     // String#lines: each line keeps its "\n".
-    let old_lines: Vec<&str> = old.split_inclusive('\n').collect();
-    let new_lines: Vec<&str> = new.split_inclusive('\n').collect();
+    let old_lines: Vec<&[u8]> = old.split_inclusive(|&b| b == b'\n').collect();
+    let new_lines: Vec<&[u8]> = new.split_inclusive(|&b| b == b'\n').collect();
     if old_lines == new_lines {
-        return String::new();
+        return Vec::new();
     }
     let script = edit_script(&old_lines, &new_lines);
     let hunks = hunks_for(&script);
     if hunks.is_empty() {
-        return String::new();
+        return Vec::new();
     }
-    format!("--- a/{path}\n+++ b/{path}\n{}", hunks.concat())
+    let mut out = format!("--- a/{path}\n+++ b/{path}\n").into_bytes();
+    out.extend(hunks.concat());
+    out
 }
 
-fn edit_script<'a>(old: &[&'a str], new: &[&'a str]) -> Script<'a> {
+fn edit_script<'a>(old: &[&'a [u8]], new: &[&'a [u8]]) -> Script<'a> {
     let mut prefix = 0;
     while prefix < old.len() && Some(&old[prefix]) == new.get(prefix) {
         prefix += 1;
@@ -68,8 +70,8 @@ fn at(f: &Furthest, k: i64) -> i64 {
 }
 
 struct Myers<'s, 'a> {
-    from: &'s [&'a str],
-    to: &'s [&'a str],
+    from: &'s [&'a [u8]],
+    to: &'s [&'a [u8]],
 }
 
 impl<'a> Myers<'_, 'a> {
@@ -148,7 +150,7 @@ fn previous_diagonal(f: &Furthest, diagonal: i64, distance: i64) -> i64 {
     }
 }
 
-fn hunks_for(script: &Script) -> Vec<String> {
+fn hunks_for(script: &Script) -> Vec<Vec<u8>> {
     let mut ranges: Vec<(usize, usize)> = Vec::new();
     for (index, _) in script.iter().enumerate().filter(|(_, (k, _))| *k != Kind::Equal) {
         let first = index.saturating_sub(CONTEXT_LINES);
@@ -161,7 +163,7 @@ fn hunks_for(script: &Script) -> Vec<String> {
     ranges.into_iter().map(|(first, last)| hunk(script, first, last)).collect()
 }
 
-fn hunk(script: &Script, first: usize, last: usize) -> String {
+fn hunk(script: &Script, first: usize, last: usize) -> Vec<u8> {
     let (mut old_start, mut new_start) = (1, 1);
     for (kind, _) in &script[..first] {
         old_start += usize::from(*kind != Kind::Insert);
@@ -170,17 +172,18 @@ fn hunk(script: &Script, first: usize, last: usize) -> String {
     let body = &script[first..=last];
     let old_count = body.iter().filter(|(k, _)| *k != Kind::Insert).count();
     let new_count = body.iter().filter(|(k, _)| *k != Kind::Delete).count();
-    let mut out = format!("@@ -{} +{} @@\n", position(old_start, old_count), position(new_start, new_count));
+    let (old_position, new_position) = (position(old_start, old_count), position(new_start, new_count));
+    let mut out = format!("@@ -{old_position} +{new_position} @@\n").into_bytes();
     for &(kind, line) in body {
         out.push(match kind {
-            Kind::Equal => ' ',
-            Kind::Delete => '-',
-            Kind::Insert => '+',
+            Kind::Equal => b' ',
+            Kind::Delete => b'-',
+            Kind::Insert => b'+',
         });
-        out.push_str(line);
-        if !line.ends_with('\n') {
-            out.push('\n');
-            out.push_str(NO_NEWLINE_MARKER);
+        out.extend(line);
+        if !line.ends_with(b"\n") {
+            out.push(b'\n');
+            out.extend(NO_NEWLINE_MARKER);
         }
     }
     out
@@ -197,7 +200,9 @@ fn position(start: usize, count: usize) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::unified_diff;
+    fn unified_diff(path: &str, old: &str, new: &str) -> String {
+        String::from_utf8(super::unified_diff(path, old.as_bytes(), new.as_bytes())).unwrap()
+    }
 
     #[test]
     fn hunks_context_and_markers() {
@@ -215,5 +220,8 @@ mod tests {
         let new = old.replace("1\n", "one\n").replace("10\n", "ten\n");
         let d = unified_diff("p", &old, &new);
         assert_eq!(d.matches("@@ -").count(), 2, "{d}");
+        // Bytes that are not UTF-8 stay, and tell lines apart (#1013).
+        let d = super::unified_diff("a.rb", b"\xE3\n\xE9\n", b"\xE3\n\xE8\n");
+        assert_eq!(d, b"--- a/a.rb\n+++ b/a.rb\n@@ -1,2 +1,2 @@\n \xE3\n-\xE9\n+\xE8\n");
     }
 }

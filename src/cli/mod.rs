@@ -2426,7 +2426,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     let mut offered: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
     let mut all_passed = true;
     // Runner#diffs (`--diff`), in file order.
-    let mut diffs: Vec<String> = Vec::new();
+    let mut diffs: Vec<Vec<u8>> = Vec::new();
     let mut inspected: Vec<PathBuf> = Vec::new();
     let mut config_failure = None;
     let mut cop_warnings_raised: Vec<String> = Vec::new();
@@ -2629,7 +2629,7 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
                 }
             }
             report.offenses.extend(fallback_offenses.remove(path).unwrap_or_default());
-            let offs = formatter::offenses(&report.text, &report.offenses, |o| {
+            let offs = formatter::printed_offenses(&report.text, &report.offenses, |o| {
                 formatter::annotate(cfg, o.cop, &o.message, annotate)
             });
             let passed = !offs.iter().any(|o| considered_failure(o) && displayed(o));
@@ -2738,11 +2738,11 @@ fn run(mut cli: Cli, global: bool, parse_color: bool, phase: Option<u8>) -> Resu
     // integration formatters. Diffs mean the run has not passed.
     if cli.diff {
         if !diffs.is_empty() && !integration {
-            let text = format!("\n{}", diffs.concat());
+            let text = [b"\n", &*diffs.concat()].concat();
             if cli.stderr {
-                eprint!("{text}");
+                std::io::Write::write_all(&mut std::io::stderr(), &text).map_err(|e| e.to_string())?;
             } else {
-                print!("{text}");
+                std::io::Write::write_all(&mut std::io::stdout(), &text).map_err(|e| e.to_string())?;
             }
         }
         all_passed &= diffs.is_empty();

@@ -15,6 +15,7 @@ pub use report::{hash_for_offense, hash_for_problems, json, problem_counts, ruby
 
 use crate::config::{Resolved, relative_path};
 use crate::cop::{Offense, Severity};
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{IsTerminal, Write};
@@ -62,6 +63,9 @@ pub struct Off {
     pub last_column: usize,
     /// Range length in characters.
     pub length: usize,
+    /// The source is binary (`source::binary_encoding`); with `printed_offenses` its bytes that are
+    /// no UTF-8 are `source::marked`.
+    pub binary: bool,
     /// The first line of the range, without its newline.
     pub source_line: Arc<str>,
     /// `add_global_offense`: the location is Offense::NO_LOCATION, a PseudoSourceRange.
@@ -123,10 +127,38 @@ impl Off {
         let begin = self.column.min(n);
         (begin, (self.column + len).min(n).max(begin))
     }
-    /// Text of the highlighted area.
-    pub fn highlighted(&self) -> String {
-        let (b, e) = self.highlight();
-        self.source_line.chars().skip(b).take(e - b).collect()
+    /// What is before the highlighted area and the area itself, as Unicode::DisplayWidth measures
+    /// them: a binary line is cut at bytes, and a piece that is then no UTF-8 has U+FFFD for every
+    /// byte past ASCII.
+    pub fn measured(&self) -> (String, String) {
+        if !self.binary {
+            let [before, area, _] = self.pieces();
+            return (before, area);
+        }
+        let (line, begin, end) = self.byte_cut();
+        let piece = |bytes: &[u8]| match std::str::from_utf8(bytes) {
+            Ok(s) => s.to_string(),
+            Err(_) => bytes.iter().map(|&b| if b.is_ascii() { b as char } else { '\u{fffd}' }).collect(),
+        };
+        (piece(&line[..begin]), piece(&line[begin..end]))
+    }
+    /// The line before, in and after the highlighted area; a binary line is cut at bytes.
+    pub fn pieces(&self) -> [String; 3] {
+        if self.binary {
+            let (line, begin, end) = self.byte_cut();
+            return [&line[..begin], &line[begin..end], &line[end..]]
+                .map(|bytes| crate::source::marked(&crate::source::raw_text(bytes)));
+        }
+        let (begin, end) = self.highlight();
+        let line: Vec<char> = self.source_line.chars().collect();
+        [&line[..begin], &line[begin..end], &line[end..]].map(|chars| chars.iter().collect())
+    }
+    /// The bytes of a binary line and where the highlighted area begins and ends in them.
+    fn byte_cut(&self) -> (Vec<u8>, usize, usize) {
+        let line = crate::source::printed(&self.source_line);
+        let begin = self.column.min(line.len());
+        let end = if self.single_line() { self.last_column.clamp(begin, line.len()) } else { line.len() };
+        (line, begin, end)
     }
 }
 
@@ -173,10 +205,12 @@ struct Positions<'a> {
     lines: HashMap<usize, Arc<str>>,
     /// A binary source with bytes that are no UTF-8 (`source::lossless`).
     raw_bytes: bool,
+    /// How a piece of such a source is shown.
+    show: fn(&str) -> String,
 }
 
 impl<'a> Positions<'a> {
-    fn new(text: &'a str) -> Self {
+    fn new(text: &'a str, show: fn(&str) -> String) -> Self {
         let mut starts = vec![0];
         starts.extend(text.match_indices('\n').map(|(i, _)| i + 1));
         let mut chars = vec![0];
@@ -185,7 +219,7 @@ impl<'a> Positions<'a> {
         }
         let binary = crate::source::binary_encoding(text);
         let raw_bytes = binary && crate::source::char_len(true, text) != text.len();
-        Positions { text, starts, binary, chars, lines: HashMap::new(), raw_bytes }
+        Positions { text, starts, binary, chars, lines: HashMap::new(), raw_bytes, show }
     }
 
     /// Columns between two char boundaries.
@@ -240,10 +274,10 @@ impl<'a> Positions<'a> {
 
     /// The line starting at `ls`, without its newline; shared by every offense on it.
     fn line(&mut self, ls: usize) -> Arc<str> {
-        let (text, raw_bytes) = (self.text, self.raw_bytes);
+        let (text, show) = (self.text, self.raw_bytes.then_some(self.show));
         let line = self.lines.entry(ls).or_insert_with(|| {
             let le = text[ls..].find('\n').map_or(text.len(), |i| ls + i);
-            if raw_bytes { Arc::from(crate::source::displayed(&text[ls..le])) } else { Arc::from(&text[ls..le]) }
+            show.map_or_else(|| Arc::from(&text[ls..le]), |show| Arc::from(show(&text[ls..le])))
         });
         line.clone()
     }
@@ -254,16 +288,34 @@ fn char_starts(bytes: &[u8]) -> usize {
     bytes.iter().filter(|&&b| b & 0xC0 != 0x80).count()
 }
 
-/// Turn runner offenses into formatter offenses; `message` annotates each one.
+/// Turn runner offenses into formatter offenses; `message` annotates each one. A byte that is no
+/// UTF-8 is U+FFFD in them.
 pub fn offenses(text: &str, list: &[Offense], message: impl Fn(&Offense) -> String) -> Vec<Off> {
-    let mut main = Positions::new(text);
+    located(text, list, message, crate::source::displayed)
+}
+
+/// `offenses` for a `Set`, which prints such a byte as it is: `source::marked` in them.
+pub fn printed_offenses(text: &str, list: &[Offense], message: impl Fn(&Offense) -> String) -> Vec<Off> {
+    let mut out = located(text, list, message, crate::source::marked);
+    for o in out.iter_mut().filter(|o| o.binary) {
+        let edits = o.corrections.iter_mut().map(|e| &mut e.replacement);
+        let merged = o.merged_correction.iter_mut().map(|m| &mut m.text);
+        for s in edits.chain(merged).chain(&mut o.justification) {
+            *s = crate::source::marked(s);
+        }
+    }
+    out
+}
+
+fn located(text: &str, list: &[Offense], message: impl Fn(&Offense) -> String, show: fn(&str) -> String) -> Vec<Off> {
+    let mut main = Positions::new(text, show);
     // Under autocorrect an offense may refer to the source of an earlier iteration.
     let mut earlier: HashMap<*const u8, Positions> = HashMap::new();
     let mut out: Vec<Off> = list
         .iter()
         .map(|o| {
             let p = match &o.source {
-                Some(s) => earlier.entry(s.as_ptr()).or_insert_with(|| Positions::new(s)),
+                Some(s) => earlier.entry(s.as_ptr()).or_insert_with(|| Positions::new(s, show)),
                 None => &mut main,
             };
             let (line, column, ls, start) = p.pos(o.start);
@@ -296,6 +348,7 @@ pub fn offenses(text: &str, list: &[Offense], message: impl Fn(&Offense) -> Stri
                     last_line,
                     last_column,
                     length,
+                    binary: p.binary,
                     source_line,
                     global: true,
                     justification: o.justification.clone(),
@@ -326,13 +379,14 @@ pub fn offenses(text: &str, list: &[Offense], message: impl Fn(&Offense) -> Stri
             Off {
                 severity: o.severity,
                 cop: o.cop,
-                message: if p.raw_bytes { crate::source::displayed(&message(o)) } else { message(o) },
+                message: if p.raw_bytes { show(&message(o)) } else { message(o) },
                 status,
                 line,
                 column,
                 last_line,
                 last_column,
                 length: p.count(start, end) + overflow,
+                binary: p.binary,
                 source_line: p.line(ls),
                 global: false,
                 justification: o.justification.clone(),
@@ -582,6 +636,12 @@ pub trait Formatter {
     fn file_started(&mut self, _out: &mut String, _cx: &Ctx, _file: &Path) {}
     fn file_finished(&mut self, _out: &mut String, _cx: &Ctx, _file: &FileOut) {}
     fn finished(&mut self, _out: &mut String, _cx: &Ctx, _inspected: &[PathBuf]) {}
+    /// Whether the bytes of a binary source that are no UTF-8 are printed as they are. Deliberate
+    /// difference: where RuboCop's formatter raises on them, this one prints U+FFFD for each, so that
+    /// one such file does not cost the whole report (#1013, docs/known-gaps.md).
+    fn prints_raw_bytes(&self) -> bool {
+        true
+    }
 }
 
 /// Rainbow: ANSI colours when enabled.
@@ -801,6 +861,8 @@ pub struct Set {
     items: Vec<(Box<dyn Formatter>, Sink)>,
     /// The first failed write, worded as Ruby's.
     error: Option<String>,
+    /// A binary source was reported: the text may have `source::marked` bytes.
+    marked: bool,
 }
 
 impl Set {
@@ -838,18 +900,25 @@ impl Set {
             };
             items.push((fmt, sink));
         }
-        Ok(Set { items, error: None })
+        Ok(Set { items, error: None, marked: false })
     }
 
+    /// Everything the formatters print goes through here, where `source::marked` bytes become bytes,
+    /// or U+FFFD in a format that must be UTF-8.
     fn each(&mut self, mut f: impl FnMut(&mut dyn Formatter, &mut String)) {
         let mut buf = String::new();
         for (fmt, sink) in &mut self.items {
             f(fmt.as_mut(), &mut buf);
             if !buf.is_empty() {
+                let bytes: Cow<[u8]> = match self.marked {
+                    false => buf.as_bytes().into(),
+                    true if fmt.prints_raw_bytes() => crate::source::printed(&buf).into(),
+                    true => crate::source::readable(&buf).into_bytes().into(),
+                };
                 let (written, name) = match sink {
-                    Sink::Stdout => (std::io::stdout().write_all(buf.as_bytes()), "<STDOUT>".to_string()),
-                    Sink::Stderr => (std::io::stderr().write_all(buf.as_bytes()), "<STDERR>".to_string()),
-                    Sink::File(file, path) => (file.write_all(buf.as_bytes()), path.display().to_string()),
+                    Sink::Stdout => (std::io::stdout().write_all(&bytes), "<STDOUT>".to_string()),
+                    Sink::Stderr => (std::io::stderr().write_all(&bytes), "<STDERR>".to_string()),
+                    Sink::File(file, path) => (file.write_all(&bytes), path.display().to_string()),
                 };
                 // A closed pipe is ignored (output is going nowhere anyway); any other failure (a full
                 // disk, a file size limit) is an error that fails the run, as RuboCop's raise does.
@@ -861,6 +930,7 @@ impl Set {
                     let msg = msg.split(" (os error").next().unwrap_or(&msg).to_string();
                     self.error = Some(format!("{msg} @ rb_sys_fail_on_write - {name}"));
                 }
+                drop(bytes);
                 buf.clear();
             }
         }
@@ -880,6 +950,7 @@ impl Set {
         self.each(|f, out| f.file_started(out, cx, file));
     }
     pub fn file_finished(&mut self, cx: &Ctx, file: &FileOut) {
+        self.marked |= file.offenses.iter().any(|o| o.binary);
         self.each(|f, out| f.file_finished(out, cx, file));
     }
     /// The first output write that failed since the last call.

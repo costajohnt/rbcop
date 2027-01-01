@@ -138,7 +138,17 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   error says that it would change the source's encoding (#1005). RuboCop writes the file and then
   reports an `Invalid byte sequence in utf-8.` in it.
 - A source with such a magic comment that holds a character from U+F780 to U+F7FF is inspected but
-  not corrected: rbcop uses these private-use characters for the bytes that are not UTF-8.
+  not corrected, and the formatters show the character as U+FFFD: rbcop uses these private-use
+  characters for the bytes that are not UTF-8.
+- `-f json`, `sarif`, `rdjson` and `html` report a source with such a magic comment like any other, with
+  U+FFFD for each byte that is not UTF-8, and the run ends with its normal exit status (#1013). RuboCop's
+  formatters (reviewdog's, for rdjson) raise at the end of the run, which exits 2 without that report:
+  json (`"\xE3" from ASCII-8BIT to UTF-8`) when a message, a correction or the reason of a suppressed
+  offense holds such a byte, sarif for a message or a reason, rdjson for a message or a correction, html
+  (`incompatible character encodings: UTF-8 and BINARY (ASCII-8BIT)`) when a quoted line has any
+  character past ASCII, be it valid UTF-8 (`'café'`). One such file would cost the report of every other
+  file. The text formatters print the bytes as they are, as RuboCop's do. Cases:
+  tests/formatters/expected, with RuboCop's output in tests/formatters/rubocop-output.
 - Style/TrailingBodyOnClass, TrailingBodyOnModule and TrailingBodyOnMethodDefinition move a body in
   parentheses (`class A; (a)`) whole. RuboCop reports the same offense but breaks the line inside the
   parentheses: the offense is found again on every pass, or (`def a; (b; c)`) the file no longer parses.
@@ -674,8 +684,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   on each later pass (or into a transcoding error). The tables cover every single-byte and
   multibyte encoding Ruby converts. Sources in UTF-16/UTF-32/UTF-7 (where RuboCop raises
   `incompatible character encodings`) are inspected with invalid UTF-8 bytes replaced and never
-  autocorrected. `--diff` shows a transcoded source's `-` lines as UTF-8 text
-  where RuboCop prints the bytes as read.
+  autocorrected.
   Sources that must be UTF-8 and are not get RuboCop's `Lint/Syntax: Invalid byte sequence in utf-8.`
   In a binary source the regexp cops report RuboCop's ranges (pattern character indexes used as byte
   offsets, so a range after a multibyte character is off by its extra bytes), but `-a` and `-A` edit
@@ -684,7 +693,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   has byte escapes (`%I[\xC3\xA9]`).
 - RuboCop's formatters abort the whole run (`invalid byte sequence in UTF-8` from `String#tr`)
   when an offense message quotes invalid UTF-8 (from a non-UTF-8 source); rbcop reports the file and
-  goes on.
+  goes on. Sources with an `ascii-8bit` or `binary` magic comment: see the deliberate differences above.
 - On Windows, offenses from the RuboCop fallback are not kept in rbcop's result cache (its
   handshake passes the child a pipe as fd 3), so every run starts RuboCop for them. Files other
   than corrected sources (`.rubocop_todo.yml`, `--out`) are written with LF; RuboCop writes CRLF.

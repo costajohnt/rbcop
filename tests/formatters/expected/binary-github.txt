@@ -1,0 +1,5 @@
+
+::error file=a.rb,line=2,col=6::Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+::error file=a.rb,line=3,col=1::Style/SingleArgumentDig: Use `x['caf√© È']` instead of `x.dig('caf√© È')`.
+::error file=a.rb,line=4,col=15::Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+::error file=b.rb,line=1,col=6::Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.

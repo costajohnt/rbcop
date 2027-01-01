@@ -202,3 +202,31 @@ max-offenses-inline-zero|tests/formatters/project|-f e --max-offenses-per-cop=0
 max-offenses-prefix|tests/formatters/project|-f e --max 0
 max-offenses-word|tests/formatters/project|-f e --max-offenses-per-cop abc
 parallel-not-ignored|tests/formatters/project|-f e --no-parallel -F lib/clean.rb
+# A binary source with bytes that are no UTF-8 (a.rb) next to a UTF-8 one (b.rb): printed as they are, or as
+# U+FFFD by json, sarif, rdjson and html, where RuboCop raises (rubocop-output/, #1013).
+binary-progress|tests/formatters/binary|-f progress --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-simple|tests/formatters/binary|-f simple --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-clang|tests/formatters/binary|-f clang --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-emacs|tests/formatters/binary|-f emacs --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-github|tests/formatters/binary|-f github --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-tap|tests/formatters/binary|-f tap --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-pacman|tests/formatters/binary|-f pacman --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-junit|tests/formatters/binary|-f junit --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-markdown|tests/formatters/binary|-f markdown --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-json|tests/formatters/binary|-f json --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-sarif|tests/formatters/binary|-f sarif --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-html|tests/formatters/binary|-f html --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-rdjson|tests/formatters/binary|-f rdjson --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-fuubar|tests/formatters/binary|-f fuubar --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf a.rb
+binary-sarif-line|tests/formatters/binary|-f sarif --only Style/StringLiterals
+binary-json-clean|tests/formatters/binary|-f json --only Style/NegatedIf
+binary-suppressed-json|tests/formatters/binary|-f json --display-suppressed --only Style/NegatedIf
+binary-suppressed-sarif|tests/formatters/binary|-f sarif --display-suppressed --only Style/NegatedIf
+binary-several|tests/formatters/binary|-f e -f json -f fi --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-only-correctable|tests/formatters/binary|-f c --display-only-correctable --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+binary-stdin-autocorrect|tests/formatters/binary|-f c -A --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf --stdin a.rb|tests/formatters/binary/a.rb
+binary-stdin-diff|tests/formatters/binary|-f c -A --diff --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf --stdin a.rb|tests/formatters/binary/a.rb
+fix-binary-clang|tests/formatters/binary|-f c -A --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+fix-diff-binary|tests/formatters/binary|-f s --diff --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+fix-diff-binary-all|tests/formatters/binary|-f s --diff -A --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf
+fix-diff-binary-json|tests/formatters/binary|-f json --diff -A --only Style/StringLiterals,Style/SingleArgumentDig,Style/NegatedIf

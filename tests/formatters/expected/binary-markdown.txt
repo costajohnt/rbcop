@@ -1,0 +1,30 @@
+# RuboCop Inspection Report
+
+2 files inspected, 4 offenses detected:
+
+### a.rb - (3 offenses)
+  * **Line # 2 - convention:** Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+
+    ```rb
+    puts "„ˇ a", 1
+    ```
+
+  * **Line # 3 - convention:** Style/SingleArgumentDig: Use `x['caf√© È']` instead of `x.dig('caf√© È')`.
+
+    ```rb
+    x.dig('caf√© È')
+    ```
+
+  * **Line # 4 - convention:** Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+
+    ```rb
+    puts 'caf√©', "b"
+    ```
+
+### b.rb - (1 offense)
+  * **Line # 1 - convention:** Style/StringLiterals: Prefer single-quoted strings when you don't need string interpolation or special symbols.
+
+    ```rb
+    puts "√© Ôü©"
+    ```
+
