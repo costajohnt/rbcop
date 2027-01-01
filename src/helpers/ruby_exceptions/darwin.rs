@@ -348,7 +348,7 @@ pub static EXCEPTIONS: &[(&str, &str, &str, bool, bool)] = &[
     ("Parser::SyntaxError", "Parser::SyntaxError StandardError Exception", "", false, false),
     ("Parser::UnknownEncodingInMagicComment", "Parser::UnknownEncodingInMagicComment ArgumentError StandardError Exception", "", false, false),
     ("Prism::ConstantPathNode::DynamicPartsInConstantPathError", "Prism::ConstantPathNode::DynamicPartsInConstantPathError StandardError Exception", "", false, false),
-    ("Prism::ConstantPathNode::MissingNodesInConstantPathError", "Prism::ConstantPathNode::MissingNodesInConstantPathError StandardError Exception", "", false, false),
+    ("Prism::ConstantPathNode::ErrorRecoveryNodesInConstantPathError", "Prism::ConstantPathNode::ErrorRecoveryNodesInConstantPathError StandardError Exception", "", false, false),
     ("Prism::CurrentVersionError", "Prism::CurrentVersionError ArgumentError StandardError Exception", "", false, false),
     ("Psych::AliasesNotEnabled", "Psych::AliasesNotEnabled Psych::BadAlias Psych::Exception RuntimeError StandardError Exception", "", false, false),
     ("Psych::AnchorNotDefined", "Psych::AnchorNotDefined Psych::BadAlias Psych::Exception RuntimeError StandardError Exception", "", false, false),
