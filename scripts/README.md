@@ -18,7 +18,7 @@ One line per script; each header documents its arguments. Gates take RuboCop fro
 - `check-skip.txt`, `cold-skip.txt`, `autocorrect-skip.txt`: files the gates skip (docs/known-gaps.md).
 
 ## Recording (tests and oracles)
-- `oracle.sh`, `oracle_formatter.rb`: record the corpus oracles `check-cops.sh` reads.
+- `oracle.sh`, `oracle_formatter.rb`: record the corpus oracles `check-cops.sh` reads (`config/oracle-aborts.tsv`: cops left out on a file because they end RuboCop's run).
 - `scenarios.sh`, `formatters.sh`, `show-cops.sh`, `lsp.sh`, `mcp.sh`: record tests/scenarios, tests/formatters, tests/show_cops, tests/lsp, tests/mcp.
 - `record-spec-corpus.sh`, `record_spec_corpus.rb`: re-record tests/spec_corpus.
 - `extract_cold_corpus.rb`, `extract_minitest_corpus.rb`: build the cold corpus from RuboCop's (and rubocop-minitest's) specs.

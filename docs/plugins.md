@@ -156,6 +156,15 @@ of the gem (docs/porting-cops.md).
 3. Record oracles with the plugin on every corpus:
    `CONFIG=$PWD/config/all-cops-<plugin>.yml scripts/oracle.sh $RBCOP_CORPUS/<c> $ORACLES/oracle-<plugin>/<c>.txt`
    for the nine corpora and the corpus2 projects (oracle dir next to `$RBCOP_ORACLE`).
+   `oracle.sh` exits 1 and leaves no `<c>.txt` when RuboCop did not report every file: an exception
+   RuboCop does not rescue (SystemStackError) ends its run with exit 1, like offenses do. Cop errors
+   (`An error occurred while ...`) are no failure: they go to `<c>.txt.crashes`, as before. After an
+   abort, run RuboCop on the files the message lists, one at a time and then with `--only`, to find
+   the cop and the file. If RuboCop itself is at fault, add the pair to `config/oracle-aborts.tsv`
+   (corpus, cop, file, and a comment saying why) and record again: the cop is then excluded on that
+   file, the pair is added to `<c>.txt.crashes`, which `check-cops.sh` skips, and
+   `check-autocorrect.sh` leaves the file out when that cop runs. Name the corpus directory as the
+   list does. An entry whose file the corpus does not have stops the recording.
 4. Record the gem's spec examples into `tests/spec_corpus` from the gem's source at the pinned tag:
    `PLUGIN=<gem> scripts/record-spec-corpus.sh <gem-src>` (only that plugin's cop dirs are replaced).
    A gem tested with Minitest (`test/rubocop/cop`, rubocop-minitest) is extracted by running its

@@ -1,0 +1,11 @@
+# (cop, file) pairs on which a RuboCop cop ends the whole run (docs/plugins.md, "Porting a plugin",
+# step 3). scripts/oracle.sh records the corpus with that cop excluded on that file and lists the pair
+# in the recording's .crashes; scripts/check-autocorrect.sh leaves the file out when the cop runs.
+# Columns, separated by one tab: corpus (the name of its directory), cop, file (relative to the
+# corpus). Say above each entry why RuboCop dies there. Entries were confirmed with RuboCop 1.93.0;
+# re-check them on each upgrade (docs/upgrading-rubocop.md, step 6).
+#
+# rubocop-discourse 4.6.0 looks for the parent class's file from the controller's own directory up and
+# finds this file itself (`Admin::Disputes::StrikesController < Disputes::StrikesController`):
+# endless recursion, SystemStackError (docs/known-gaps.md).
+mastodon	Discourse/Plugins/CallRequiresPlugin	app/controllers/admin/disputes/strikes_controller.rb
