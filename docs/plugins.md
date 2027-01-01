@@ -41,8 +41,9 @@ as `config/plugins/<gem>.yml` (MIT, `config/plugins/LICENSE-<gem>`), so the gem 
 installed; a different installed version is ignored. When the project's lockfile has a newer release
 of one (or of RuboCop), the config may name cops rbcop does not know yet: rbcop says so on stderr
 (`Warning: rbcop: the lockfile has rubocop-minitest 0.43.0, rbcop implements 0.42.1: it does not know ...`) and leaves
-the ones the config does not disable to RuboCop, as it does custom cops. New cops the config does not
-name, and changes to cops rbcop implements, are not noticed.
+the ones the config does not disable to RuboCop, as it does custom cops. For any other difference
+between the locked version and rbcop's, older or newer, it prints one line that offenses can differ
+(README, "Plugins and custom cops"); `RBCOP_VERSION_NOTICE=0` hides it.
 
 ## How it works
 

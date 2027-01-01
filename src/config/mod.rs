@@ -949,6 +949,8 @@ pub struct Store {
     open_constants: std::collections::HashSet<String>,
     /// Cops only a newer RuboCop or plugin release has (see admit_newer_cops).
     newer_cops: std::collections::HashSet<String>,
+    /// The gems a warning of admit_newer_cops named.
+    newer_gems: Vec<&'static str>,
     dir_to_file: HashMap<PathBuf, Option<PathBuf>>,
     /// inherit_from files being loaded (outermost first), to detect cycles.
     loading: Vec<PathBuf>,
@@ -1030,6 +1032,7 @@ impl Store {
             open_custom: false,
             open_constants: Default::default(),
             newer_cops: Default::default(),
+            newer_gems: Vec::new(),
             dir_to_file: HashMap::new(),
             loading: Vec::new(),
             remote: HashMap::new(),
@@ -1608,6 +1611,22 @@ impl Store {
         Ok(hash)
     }
 
+    /// RuboCop and the loaded native plugins whose version in the lockfile text `lock` is not the one
+    /// rbcop implements, as (gem, locked version, rbcop's); without those a warning already named.
+    pub fn version_differences(&self, lock: &str) -> Vec<(&'static str, String, &'static str)> {
+        let locked = locked_gem_versions(lock);
+        let plugins =
+            self.loaded_plugins.iter().filter_map(|gem| crate::helpers::cop_registry::native_plugin(gem));
+        let mut out: Vec<(&'static str, String, &'static str)> = Vec::new();
+        for (gem, ours) in std::iter::once(("rubocop", RUBOCOP_VERSION)).chain(plugins.map(|p| (p.gem, p.version))) {
+            let Some(theirs) = locked.get(gem).filter(|v| *v != ours) else { continue };
+            if !self.newer_gems.contains(&gem) && !out.iter().any(|o| o.0 == gem) {
+                out.push((gem, theirs.clone(), ours));
+            }
+        }
+        out
+    }
+
     /// Cops of a RuboCop or native plugin release newer than the one rbcop implements: the config
     /// may name them when the project's lockfile has that release, so they are not unrecognized.
     /// Unless the config disables them they go to RuboCop, as cops from required code do.
@@ -1631,7 +1650,7 @@ impl Store {
             .find_map(|n| self.cwd.ancestors().map(|d| d.join(n)).find(|f| f.is_file()));
         let Some(text) = lockfile.and_then(|f| std::fs::read_to_string(f).ok()) else { return };
         let locked = locked_gem_versions(&text);
-        let mut newer: Vec<(&str, &str, &str, Vec<&str>)> = Vec::new();
+        let mut newer: Vec<(&'static str, &str, &str, Vec<&str>)> = Vec::new();
         for (cop, disabled) in unknown {
             let department = cop.rsplit_once('/').map_or("", |(d, _)| d);
             let plugin = self
@@ -1657,6 +1676,7 @@ impl Store {
             }
         }
         for (gem, theirs, ours, cops) in &newer {
+            self.newer_gems.push(gem);
             self.warnings.push(format!(
                 "rbcop: the lockfile has {gem} {theirs}, rbcop implements {ours}: it does not know {}",
                 cops.join(", ")
