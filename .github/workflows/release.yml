@@ -1,4 +1,4 @@
-# Release, in two manual runs (docs/releasing.md); the same steps can also run by hand with
+# Release, in three manual runs (docs/releasing.md); the same steps can also run by hand with
 # scripts/dist/*.sh.
 #
 #   stage `build`: build the archives, gems and Homebrew formula and attach them, with SHA256SUMS,
@@ -8,14 +8,16 @@
 #   stage `publish-gems` (run on the tag): download the gems from the published release, check them
 #     against the committed packaging/checksums file, and push them with RubyGems trusted
 #     publishing (OIDC, no API key secret).
+#   stage `publish-crates` (run on the tag, or on master with the `tag` input): publish the crates of
+#     the tagged commit that crates.io does not have yet, with crates.io trusted publishing.
 #
 #   job `attest` (after `draft-release`): a GitHub build-provenance attestation for every file in
 #     SHA256SUMS, so a pinned digest traces back to this workflow, run and commit (`gh attestation
 #     verify <file> -R costajohnt/rbcop`).
 #
 # Hardening: third-party actions are pinned to commit SHAs; the workflow token is read-only except
-# in the two publishing jobs, which run no project code (no build scripts, no Bundler, no caches),
-# check what they publish against checksums first, and wait for the `release` environment (give
+# in the publishing jobs, which run no project code (no build scripts, no Bundler, no caches),
+# check what they publish first (files against checksums, crates against the release's tag), and wait for the `release` environment (give
 # it a required reviewer), and in `attest`, which checks out nothing, runs only the attest action
 # on the SHA256SUMS that `draft-release` checked, and starts only after that job succeeded; only manual runs trigger the workflow, never pushes or pull requests;
 # no event data is interpolated into scripts; Rust is rust-toolchain.toml's (the toolchain ci.yml
@@ -28,10 +30,14 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: build (draft release) or publish-gems (run on the published tag)
+        description: build (draft release), then publish-gems and publish-crates (run on the published tag)
         type: choice
-        options: [build, publish-gems]
+        options: [build, publish-gems, publish-crates]
         default: build
+      tag:
+        description: publish-crates only, the release's tag when the run is not on it (vX.Y.Z)
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -323,3 +329,54 @@ jobs:
       - run: |
           set -euo pipefail
           while read -r gem; do gem push "gems/$gem"; done < gems.txt
+
+  publish-crates:
+    if: inputs.stage == 'publish-crates'
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      # Before the checkout: TAG is a version tag with a published release.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)" = false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+      - run: rustup toolchain install
+      # In dependency order; a version crates.io has is skipped.
+      - name: Crates to publish
+        run: |
+          set -euo pipefail
+          cargo metadata --locked --no-deps --format-version 1 > "$RUNNER_TEMP/metadata.json"
+          version() { jq -er --arg n "$1" '.packages[] | select(.name == $n) | .version' "$RUNNER_TEMP/metadata.json"; }
+          test "v$(version rbcop)" = "$TAG"
+          : > "$RUNNER_TEMP/crates.txt"
+          for crate in rbcop-ruby-prism rbcop-rubydex rbcop; do
+            v=$(version "$crate")
+            code=$(curl -sS --retry 3 -A rbcop-release -o /dev/null -w '%{http_code}' "https://crates.io/api/v1/crates/$crate/$v")
+            case "$code" in
+              200) echo "$crate $v is on crates.io" ;;
+              404) echo "$crate $v to publish"; echo "$crate" >> "$RUNNER_TEMP/crates.txt" ;;
+              *) echo "crates.io answered $code for $crate $v" >&2; exit 1 ;;
+            esac
+          done
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        id: auth
+      # --no-verify: a verify build would run build scripts with the token in reach. ci.yml builds
+      # all three from their packages on every pull request.
+      - env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          set -euo pipefail
+          while read -r crate; do
+            cargo publish --locked --no-verify -p "$crate" < /dev/null
+          done < "$RUNNER_TEMP/crates.txt"

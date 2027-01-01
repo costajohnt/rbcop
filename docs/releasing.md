@@ -76,7 +76,12 @@ built and uploaded by hand (steps 2 to 8) get no attestation. Check one with
 
 ## crates.io
 
-After the release is published, from a clean checkout of its tag:
+After the release is published, run the workflow on its tag with stage `publish-crates`. It publishes
+each crate whose version is not on crates.io yet, through crates.io trusted publishing: each crate's
+settings there need `release.yml` with environment `release` as a trusted publisher. For a tag
+older than the stage, run it on `master` with the `tag` input.
+
+By hand, with a crates.io login, from a clean checkout of the tag:
 
     cargo publish --locked -p rbcop-ruby-prism   # only when vendor/ruby-prism changed
     cargo publish --locked -p rbcop-rubydex      # only when vendor/rubydex changed
