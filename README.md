@@ -96,6 +96,8 @@ rbcop: RuboCop runs them when one is found: add the rubocop gem to the bundle, p
 
 `--no-ruby` (or `RBCOP_NO_RUBY=1`), rbcop's own option, guarantees rbcop never starts `ruby`, `rubocop` or `bundle`, whatever `RBCOP_FALLBACK` says: for a pinned binary in an environment without Ruby. The cops the fallback would run are skipped and reported (on stderr, and as `skipped_cops` and `skipped_ruby_code` in `-f json`); anything else that needs Ruby (ERB in config files, remote `inherit_from`, `inherit_gem`, `AllCops/ProjectIndexIncludesGems`, `-r`, `--plugin`, custom formatter classes) fails with exit 2 and a `rbcop: --no-ruby: ...` error. [docs/known-gaps.md](docs/known-gaps.md) ("Security: when rbcop runs Ruby") has the details.
 
+When the project's `Gemfile.lock` has another version of RuboCop, or of a plugin the configuration loads, than rbcop implements, rbcop names them in one line on stderr: `rbcop: the lockfile has rubocop-rspec 3.11.0 (rbcop implements 3.12.0): offenses can differ; set RBCOP_VERSION_NOTICE=0 to hide this`. stdout and the exit status are unchanged, and editors, servers and `--stdin` never get the line.
+
 `rbcop --rbcop-version` prints the version of rbcop itself. `-v` and `-V` print what RuboCop's do.
 
 Limits of the fallback:
