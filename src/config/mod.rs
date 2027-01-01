@@ -1,6 +1,7 @@
 //! `.rubocop.yml` loading and resolution. Section numbers refer to docs/rubocop-config-semantics.md.
 
 pub mod glob;
+pub mod object_rules;
 pub mod target_ruby;
 pub mod validator;
 pub mod value;
@@ -932,6 +933,8 @@ pub struct Store {
     plugin_entries: Vec<String>,
     /// ConfigLoader.loaded_features: every `require:` entry.
     required: Vec<String>,
+    /// The plugins whose cops another plugin's rules loaded (object_rules): features too.
+    upstream_features: Vec<String>,
     /// A `require:` rbcop cannot load (see validator::Validator::custom_cops).
     custom_cops: bool,
     /// Loaded plugins rbcop does not implement that define no cops (rubocop-erb, rubocop-md):
@@ -1019,6 +1022,7 @@ impl Store {
             failed_entry: None,
             loaded_plugins: Vec::new(),
             plugin_entries: Vec::new(),
+            upstream_features: Vec::new(),
             required: Vec::new(),
             custom_cops: false,
             copless_plugins: Vec::new(),
@@ -1129,6 +1133,14 @@ impl Store {
     /// ConfigLoader.loaded_plugins and loaded_features: every `plugins:`/`require:` name loaded so far.
     pub fn loaded_plugins(&self) -> &[String] {
         &self.loaded_plugins
+    }
+
+    /// The loaded plugins and features (ConfigLoader.loaded_features), which also names a plugin
+    /// whose cops another plugin loaded (object_rules).
+    pub fn loaded_extensions(&self) -> Vec<String> {
+        let mut names = self.loaded_plugins.clone();
+        names.extend(self.required.iter().filter(|r| !self.loaded_plugins.contains(r)).cloned());
+        names
     }
 
     /// RuboCop::Version.extension_versions: `  - <gem> <version>` for each loaded plugin, in load
@@ -1401,6 +1413,13 @@ impl Store {
             self.lookups.extend(gems.keys().map(|g| (Lookup::GemDir, g.to_string())));
         }
         // Plugins (and plugin-capable `require:` gems) only matter here for their default configs.
+        // A plugin's `rules` gets a context made of this file as loaded so far (`Config.create(hash,
+        // path)`: its own AllCops, before any inheritance), and the plugin the Hash of its entry.
+        let mut context = PluginContext {
+            all_cops: hash.map("AllCops").cloned().unwrap_or_default(),
+            base_dir: base_dir_for(Some(path)),
+            options: Vec::new(),
+        };
         let mut plugins: Vec<(String, Load)> = Vec::new();
         let mut migrate = Vec::new();
         let mut require_from = 0;
@@ -1466,6 +1485,9 @@ impl Store {
                                 continue;
                             }
                             let named = config.and_then(|c| c.get("plugin_class_name")).and_then(Value::as_string);
+                            if let Some(c) = config.filter(|_| key == "plugins") {
+                                context.options.push((name.clone(), c.clone()));
+                            }
                             // BUILTIN_INTERNAL_PLUGINS is looked up for a String entry only: a Hash
                             // one requires its `require_path` (default: the name)
                             if name == INTERNAL_AFFAIRS {
@@ -1506,7 +1528,7 @@ impl Store {
         // before it.
         let names: Vec<String> = plugins.iter().map(|(n, _)| n.clone()).collect();
         self.required.extend(names[require_from..].iter().cloned());
-        let failed = match self.integrate_plugins(plugins, require_from, &mut local) {
+        let failed = match self.integrate_plugins(plugins, require_from, &mut local, &context) {
             Err(e) => {
                 let at = self.failed_entry.take().and_then(|f| names.iter().position(|n| *n == f));
                 match (at, missing) {
@@ -1561,6 +1583,7 @@ impl Store {
                 default: &self.default,
                 pwd: &self.cwd,
                 loaded_plugins: &self.loaded_plugins,
+                loaded_features: &self.upstream_features,
                 ignore_unrecognized_cops: self.opts.ignore_unrecognized_cops,
                 custom_cops: self.custom_cops,
                 plugin_constants: &self.plugin_constants,
@@ -1888,6 +1911,7 @@ impl Store {
             default: &self.default,
             pwd: &self.cwd,
             loaded_plugins: &self.loaded_plugins,
+            loaded_features: &self.upstream_features,
             ignore_unrecognized_cops: self.opts.ignore_unrecognized_cops,
             custom_cops: self.custom_cops,
             plugin_constants: &self.plugin_constants,
@@ -1911,6 +1935,7 @@ impl Store {
         names: Vec<(String, Load)>,
         require_from: usize,
         local: &mut Vec<(usize, PathBuf)>,
+        context: &PluginContext,
     ) -> Result<(), String> {
         let names: Vec<(usize, String, Load)> = names
             .into_iter()
@@ -1930,8 +1955,9 @@ impl Store {
         // one batch; RuboCop integrates each such `require:` on its own, after `plugins:`.
         // Err: a gem's config path, with the plugin's name when it came in as a plugin (LintRoller
         // `:path` rules) rather than injected by a plain `require:`.
-        let mut configs: Vec<Result<&'static crate::helpers::cop_registry::NativePlugin, (PathBuf, Option<String>)>> =
-            Vec::new();
+        // Ok: a native plugin, with its rules when they are an object it builds and no file.
+        type Native = (&'static crate::helpers::cop_registry::NativePlugin, Option<Map>);
+        let mut configs: Vec<Result<Native, (PathBuf, Option<String>)>> = Vec::new();
         for (at, name, load) in names {
             // `require:` loads in order, each entry on its own: the `plugins:` batch and every gem
             // with a config before this entry have memoized Registry#unqualified_cop_names, and a
@@ -1986,7 +2012,15 @@ impl Store {
                         .unwrap_or(native),
                     _ => native,
                 };
-                configs.push(Ok(rules));
+                let built = match object_rules::upstream(rules.gem) {
+                    Some(_) => {
+                        let target = target_ruby::detect(&context.all_cops, &context.base_dir);
+                        let options = context.options.iter().find(|(n, _)| *n == name).map(|(_, o)| o);
+                        object_rules::build(rules.gem, target, options)?
+                    }
+                    None => None,
+                };
+                configs.push(Ok((rules, built)));
                 continue;
             }
             // RuboCop's built-in plugin (Plugin::BUILTIN_INTERNAL_PLUGINS) lives in the rubocop
@@ -2129,7 +2163,33 @@ impl Store {
             self.debug(&format!("{ONCE}Plugin "));
             let mut stale_check = None;
             let mut plugin = match config {
-                Ok(native) => {
+                // An object of rules (`Config.create`, which prints no path): the plugin's `rules`
+                // method has loaded the cops of the plugin it configures by now, after every
+                // plugin of the batch was required.
+                Ok((native, Some(mut m))) => {
+                    if let Some(upstream) = object_rules::upstream(native.gem) {
+                        crate::helpers::cop_registry::register_plugin(upstream);
+                        // `default_configuration.loaded_features.add("rubocop-performance")`
+                        self.required.push(upstream.gem.to_string());
+                        self.upstream_features.push(upstream.gem.to_string());
+                    }
+                    // `Config.create(rules.value, path, check: true)` validates the rules against
+                    // the configuration so far. rubocop-rails' own plugin is what makes AllCops
+                    // take a TargetRailsVersion, and standard-rails does not run it.
+                    // ponytail: that one warning; the rest of the validation finds nothing in
+                    // the rules these plugins build.
+                    let all = combined.map("AllCops").cloned().unwrap_or_default();
+                    if m.map("AllCops").is_some_and(|a| a.contains("TargetRailsVersion"))
+                        && !all.contains("TargetRailsVersion")
+                        && !self.loaded_plugins.iter().any(|p| p == "rubocop-rails")
+                    {
+                        self.emit(&[validator::unsupported_parameter("AllCops", "TargetRailsVersion", &all)]);
+                    }
+                    make_excludes_absolute(&mut m, &self.cwd);
+                    crate::helpers::cop_registry::add_default_yml(object_rules::base_yml(native.gem).unwrap_or(""));
+                    m
+                }
+                Ok((native, None)) => {
                     self.debug(&format!("configuration from {BUILT_IN}/{}/config/default.yml\n", native.gem));
                     // Path parameters there resolve against the working directory, as for any
                     // config file not named .rubocop*.
@@ -2516,6 +2576,16 @@ enum Load {
     /// the name is required (no such file); with one (`rubocop/cop/internal_affairs`) the plugin
     /// class comes from a `plugin_class_name` only.
     BuiltinHash { require_path: bool, class: Option<String> },
+}
+
+/// What a plugin sees of the config file that loads it (LintRoller::Context, and the Hash of its
+/// own `plugins:` entry).
+struct PluginContext {
+    /// The file's own `AllCops`, which with `base_dir` gives the context's target Ruby version.
+    all_cops: Map,
+    base_dir: PathBuf,
+    /// The Hash entries of `plugins:`, by plugin name.
+    options: Vec<(String, Map)>,
 }
 
 /// A feature found by Store::feature.

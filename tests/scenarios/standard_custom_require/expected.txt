@@ -1,0 +1,4 @@
+Gemfile:1:1: C: [Correctable] Style/FrozenStringLiteralComment: Missing frozen string literal comment.
+a.rb:3:12: C: [Correctable] Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:4:17: C: Standard/BlockSingleLineBraces: Prefer `{...}` over `do...end` for single-line blocks.
+a.rb:4:6: W: Lint/AmbiguousBlockAssociation: `map` is called without a block because the `do` block binds to `puts`. Use braces or extract to a variable.

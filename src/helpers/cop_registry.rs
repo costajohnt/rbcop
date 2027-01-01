@@ -120,6 +120,33 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         default_yml: include_str!("../../config/plugins/rubocop-graphql.yml"),
         obsoletion: None,
     },
+    NativePlugin {
+        gem: "standard-custom",
+        version: "1.0.2",
+        plugin_class: "Standard::Custom::Plugin",
+        departments: &["Standard"],
+        // The gem's config/base.yml, which is the file its plugin names.
+        default_yml: include_str!("../../config/plugins/standard-custom.yml"),
+        obsoletion: None,
+    },
+    // No cops and no file of rules: each loads another plugin's cops and builds its config from
+    // config/plugins/<gem>*.yml and that plugin's default.yml (config::object_rules).
+    NativePlugin {
+        gem: "standard-performance",
+        version: "1.9.0",
+        plugin_class: "Standard::Performance::Plugin",
+        departments: &[],
+        default_yml: "",
+        obsoletion: None,
+    },
+    NativePlugin {
+        gem: "standard-rails",
+        version: "1.6.0",
+        plugin_class: "Standard::Rails::Plugin",
+        departments: &[],
+        default_yml: "",
+        obsoletion: None,
+    },
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
@@ -431,7 +458,13 @@ pub fn rspec_rails_load_error() -> Option<String> {
 
 /// Records that a native plugin's default.yml joined the default configuration.
 pub fn add_plugin_default(plugin: &'static NativePlugin) {
-    loaded(|l| l.configured.write().unwrap().get_or_insert_default().extend(plugin_cop_names(plugin.default_yml)));
+    add_default_yml(plugin.default_yml);
+}
+
+/// `add_plugin_default` for a config that is no plugin's default.yml: the one a plugin builds from
+/// `yml` (config::object_rules).
+pub fn add_default_yml(yml: &'static str) {
+    loaded(|l| l.configured.write().unwrap().get_or_insert_default().extend(plugin_cop_names(yml)));
 }
 
 /// Whether the default configuration got an entry for the cop from a native plugin's default.yml.
