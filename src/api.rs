@@ -210,7 +210,8 @@ pub struct Report {
     /// autocorrected file's offense has one.
     pub offenses: Vec<Offense>,
     /// The source as cops see it: UTF-8, with CRLF line ends as LF. After [`autocorrect`], the
-    /// corrected source.
+    /// corrected source. In a file whose magic comment says `ascii-8bit` or `binary`, each byte that
+    /// is not UTF-8 is a private-use character, U+F700 plus the byte.
     pub text: String,
     /// Failures while inspecting this file: a cop that stopped, corrections that loop, a thread
     /// that did not start.
@@ -221,10 +222,20 @@ pub struct Report {
 #[derive(Clone, Debug)]
 #[non_exhaustive]
 pub struct Fixed {
-    /// The new content, or None when nothing changed.
+    /// The new content, or None when nothing changed. To write it to a file use [`Fixed::bytes`]:
+    /// like [`Report::text`], this has characters in place of bytes that are not UTF-8.
     pub source: Option<String>,
     /// Every offense found, the corrected ones included.
     pub report: Report,
+}
+
+impl Fixed {
+    /// The new content as the command line writes it on Unix, or None when nothing changed. These
+    /// are the bytes of `source`, except in a file whose magic comment says `ascii-8bit` or
+    /// `binary`: there the bytes that are not UTF-8 are the ones the file had.
+    pub fn bytes(&self) -> Option<Vec<u8>> {
+        self.source.as_deref().map(|s| crate::source::original(s).into_owned())
+    }
 }
 
 /// Lints `source` as the content of `path`, which need not exist.
