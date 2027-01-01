@@ -1,0 +1,168 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 108 <==
+class NotAService
+  step :first_step
+  params do
+    attribute :my_attribute
+  end
+  step :another_step
+end
+
+==> 001/001.rb 110 <==
+class MyService
+  include Service::Base
+
+  step :first_step
+  params do
+    attribute :my_attribute
+  end
+end
+
+==> 002/002.rb 109 <==
+class MyService
+  include Service::Base
+
+  params do
+    attribute :my_attribute
+  end
+  step :last_step
+end
+
+==> 003/003.rb 185 <==
+class MyService
+  include Service::Base
+
+  params do
+    attribute :attribute
+    validates :attribute, presence: true
+  end
+  transaction do
+    step :first
+    step :second
+  end
+end
+
+==> 004/004.rb 91 <==
+class MyService
+  include Service::Base
+
+  try { step :might_raise }
+  step :last_step
+end
+
+==> 005/005.rb 134 <==
+class MyService
+  include Service::Base
+
+  transaction do
+    try do
+      step :first_step
+      step :second_step
+    end
+  end
+end
+
+==> 006/006.rb 156 <==
+class MyService
+  include Service::Base
+
+  transaction do
+    try do
+      step :first_step
+      step :second_step
+    end
+
+    step :third_step
+  end
+end
+
+==> 007/007.rb 155 <==
+class MyService
+  include Service::Base
+
+  transaction do
+    try do
+      step :first_step
+      step :second_step
+    end
+    step :third_step
+  end
+end
+
+==> 008/008.rb 156 <==
+class MyService
+  include Service::Base
+
+  transaction do
+    step :first_step
+
+    try do
+      step :second_step
+      step :third_step
+    end
+  end
+end
+
+==> 009/009.rb 155 <==
+class MyService
+  include Service::Base
+
+  transaction do
+    step :first_step
+    try do
+      step :second_step
+      step :third_step
+    end
+  end
+end
+
+==> 010/010.rb 148 <==
+class MyService
+  include Service::Base
+
+  step :first_step
+
+  def first_step(model:)
+    model.transaction do
+      do_something
+    end
+  end
+end
+
+==> 011/011.rb 313 <==
+class MyService
+  include Service::Base
+
+  step :first_step
+
+  params do
+    attribute :my_attribute
+
+    validates :my_attributes, presence: true
+  end
+
+  policy :allowed?
+  model :user
+
+  transaction do
+    try do
+      step :save_user
+      step :log
+    end
+
+    step :other_step
+  end
+
+  step :last_step
+end
+

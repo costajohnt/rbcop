@@ -8,6 +8,7 @@ plugins:
   - rubocop-graphql
   - standard-custom
   - rubocop-shopify
+  - rubocop-discourse
 AllCops:
   NewCops: enable
   SuggestExtensions: false

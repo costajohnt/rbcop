@@ -63,10 +63,10 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
   names -= names.map { |n| n.rpartition("/").first }
   # A plugin's default.yml also configures some of RuboCop's cops: those stay RuboCop's.
   names -= File.read(File.join(root, "config/default.yml")).scan(%r{^([A-Z]\w+/\w+):$}).flatten if plugin
-  # GraphQL/PrepareMethod has no default.yml entry; registry.tsv lists it (rubocop-graphql only, so
-  # other plugins' cop lists are unchanged).
-  if plugin == "rubocop-graphql"
-    names |= File.readlines(File.join(root, "src/autocorrect/registry.tsv")).map { |l| l.split("\t").first }.grep(%r{\AGraphQL/})
+  # GraphQL/PrepareMethod and Discourse/FabricatorShorthand have no default.yml entry; registry.tsv
+  # lists them (these two plugins only, so other plugins' cop lists are unchanged).
+  if (dept = { "rubocop-graphql" => "GraphQL", "rubocop-discourse" => "Discourse" }[plugin])
+    names |= File.readlines(File.join(root, "src/autocorrect/registry.tsv")).map { |l| l.split("\t").first }.grep(%r{\A#{dept}/})
   end
   names &= ENV["COPS"].split(",") if ENV["COPS"]
   abort "no such cop: #{ENV["COPS"]}" if names.empty?
@@ -74,8 +74,12 @@ Dir.mktmpdir("rbcop-spec-corpus") do |tmp|
   log = File.join(tmp, "extract.log")
   # A plugin tested with Minitest (rubocop-minitest) has test/rubocop/cop instead of specs.
   minitest = plugin && !File.directory?(File.join(src, "spec")) && File.directory?(File.join(src, "test/rubocop/cop"))
-  script, from = minitest ? ["extract_minitest_corpus.rb", src] : ["extract_cold_corpus.rb", File.join(src, "spec/rubocop/cop")]
-  ok = system({ "SPEC" => "1", "PLUGINS" => ENV.fetch("PLUGINS", plugin) }, RbConfig.ruby, File.join(root, "scripts", script),
+  # rubocop-discourse keeps its specs in spec/lib/rubocop/cop.
+  spec_dir = %w[spec/rubocop/cop spec/lib/rubocop/cop].map { |d| File.join(src, d) }.find { |d| File.directory?(d) }
+  script, from = minitest ? ["extract_minitest_corpus.rb", src] : ["extract_cold_corpus.rb", spec_dir]
+  # rubocop-discourse's RSpec::Base cops need rubocop-rspec's `RSpec: Language`.
+  plugins = plugin == "rubocop-discourse" ? "rubocop-rspec,rubocop-discourse" : plugin
+  ok = system({ "SPEC" => "1", "PLUGINS" => ENV.fetch("PLUGINS", plugins) }, RbConfig.ruby, File.join(root, "scripts", script),
               from, extracted, cops, default_yml, out: File::NULL, err: log)
   abort "extractor failed, see #{log}:\n#{File.read(log)[-2000..]}" unless ok
   unresolved = File.readlines(log).count { |l| !l.include?(" snippets, ") }

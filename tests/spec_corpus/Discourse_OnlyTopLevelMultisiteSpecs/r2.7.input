@@ -1,0 +1,52 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> spec/000/000.rb 72 <==
+describe "test" do
+  describe "sub-test", type: :multisite do
+  end
+end
+
+==> spec/001/001.rb 84 <==
+RSpec.describe "test" do
+  RSpec.describe "sub-test", type: :multisite do
+  end
+end
+
+==> spec/002/002.rb 106 <==
+describe "test" do
+  it "acts as an example" do
+  end
+
+  it "does a thing", type: :multisite do
+  end
+end
+
+==> spec/003/003.rb 84 <==
+describe "test" do
+  context "special circumstances", type: :multisite do
+  end
+end
+
+==> spec/004/004.rb 72 <==
+describe "test", type: :multisite do
+  describe "sub-test" do
+  end
+end
+
+==> spec/005/005.rb 102 <==
+require "rails_helper"
+
+RSpec.describe "test", type: :multisite do
+  describe "sub-test" do
+  end
+end
+

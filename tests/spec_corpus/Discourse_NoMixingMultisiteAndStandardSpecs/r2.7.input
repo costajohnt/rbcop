@@ -1,0 +1,52 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> spec/000/000.rb 72 <==
+RSpec.describe "test" do
+end
+
+describe "test2", type: :multisite do
+end
+
+==> spec/001/001.rb 109 <==
+describe "test", type: :multisite do
+end
+
+describe "test2", type: :multisite do
+end
+
+describe "test2" do
+end
+
+==> spec/002/002.rb 163 <==
+require "foo"
+
+describe "test", type: :multisite do
+  describe "inner-test" do
+    it "test" do
+    end
+  end
+end
+
+RSpec.describe "test2", type: :multisite do
+end
+
+==> spec/003/003.rb 111 <==
+require "rails_helper"
+
+describe "test" do
+end
+
+describe "test2" do
+  RSpec.describe "inner-test" do
+  end
+end
+

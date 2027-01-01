@@ -1,0 +1,48 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 186 <==
+Net::HTTP.get(URI(url))
+Net::HTTP.start(uri.host, uri.port) { |http| http.request(request) }
+::Net::HTTP.new(host, port)
+request = Net::HTTP::Post.new(uri)
+class Client < Net::HTTP; end
+
+==> 001/001.rb 72 <==
+require "open-uri"
+URI.open(url)
+URI.parse(url).open
+URI(url).open.read
+
+==> 002/002.rb 141 <==
+Faraday.get(url)
+::Faraday.new(url)
+Faraday::Connection.new(url)
+Faraday::RackBuilder.new
+client = Faraday
+Excon.post(url)
+require "faraday"
+
+==> 003/003.rb 530 <==
+rescue_from Faraday::Error
+rescue_from Faraday::TimeoutError
+class Formatter < Faraday::Logging::Formatter; end
+class Adapter < Faraday::Adapter::NetHttp; end
+builder.adapter FinalDestination::FaradayAdapter
+FinalDestination::HTTP.get_response(uri)
+FinalDestination::HTTP.start(uri.host, uri.port) { |http| http.request(request) }
+FinalDestination::HTTP::Post.new(uri)
+FinalDestination.new(url).get { |response, chunk, uri| chunk }
+response.is_a?(Net::HTTPSuccess)
+rescue_from Net::ReadTimeout
+File.open(path)
+URI.parse(url).host
+

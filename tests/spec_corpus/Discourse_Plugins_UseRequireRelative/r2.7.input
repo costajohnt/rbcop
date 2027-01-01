@@ -1,0 +1,17 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 84 <==
+load File.expand_path("../app/jobs/onceoff/voting_ensure_consistency.rb", __FILE__)
+
+==> 001/001.rb 57 <==
+require_relative "app/controllers/encrypt_controller.rb"
+

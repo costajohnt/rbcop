@@ -1,0 +1,20 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> spec/000/000.rb 23 <==
+Jobs.expects(:enqueue)
+
+==> spec/001/001.rb 26 <==
+Jobs.expects(:enqueue_in)
+
+==> spec/002/002.rb 24 <==
+Jobs.enqueue(:some_job)
+

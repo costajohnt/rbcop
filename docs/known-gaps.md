@@ -162,7 +162,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   corrections always (recording them on every run cost a warm rails run about 40% more CPU).
   Output is the same either way.
 - Offenses rbcop reports without applying a fix it withholds on purpose (the rubocop-rails,
-  rubocop-rspec, rubocop-factory_bot and rubocop-capybara corrections below that would splice
+  rubocop-rspec, rubocop-factory_bot, rubocop-capybara and rubocop-discourse corrections below that would splice
   content that is not inert) carry no `correction` in the JSON formatter's output, where
   RuboCop's carry the edits it would make. The offense, its message and `correctable` are the same.
 - A bare `+` cop name in a `rubocop:push` or `rubocop:next` directive that two departments share
@@ -176,6 +176,16 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - Style/RedundantFormat evaluates `format` at lint time; a width, precision or result over 10,000
   bytes (`format('%999999999d', 1)`) gets no offense instead of building a huge string
   (`MAX_FORMAT_OUTPUT` in `src/cops/style/redundant_format.rs`).
+- Discourse/Plugins/CallRequiresPlugin on a controller whose parent class is looked up as a file already
+  being checked is a cop error on that file: rbcop prints `An error occurred while ...`, inspects the
+  other files and exits 1. RuboCop recurses until SystemStackError, which it does not rescue: its run
+  ends there (exit 1, a backtrace that does not name the file) and reports nothing for the files
+  after that one. The cop looks for the parent's file from the controller's own directory up, so the
+  file itself is enough (`Admin::UsersController < UsersController` in
+  `app/controllers/admin/users_controller.rb`, whether or not `app/controllers/users_controller.rb`
+  exists), as are two files that name each other, or a controller whose parent is such a file. Left
+  as it is: an abort cannot be matched without stopping the run on a file RuboCop cannot lint at all.
+  mastodon has one such file; its recording leaves the cop out there (`config/oracle-aborts.tsv`).
 - A file whose AST is nested more than 1,000 levels deep (`runner::MAX_AST_DEPTH`; the deepest
   corpus file is 46) is not inspected: rbcop prints `rbcop: <file>: nested more than 1000 levels
   deep, not inspected.` and counts it as an error (exit 1). RuboCop dies with SystemStackError on
@@ -290,7 +300,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
 - rubocop-minitest corrections were checked against the same rule: none splices string or symbol
   content into new source (they move the source of whole arguments and receivers, and write method
   names and operators, which are identifiers), so none is withheld.
-- rubocop-rspec, rubocop-factory_bot and rubocop-capybara corrections that splice string or symbol
+- rubocop-rspec, rubocop-factory_bot, rubocop-capybara and rubocop-discourse corrections that splice string or symbol
   content into new source are withheld by the same rule (offenses and `[Correctable]` unchanged).
   Corrections are applied only when:
   RSpec/ExcessiveDocstringSpacing, and RSpec/ExampleWording on a `'a' \ 'b'` concatenation: the
@@ -312,6 +322,7 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   FactoryBot/AssociationStyle (implicit style): the association name, keys and factory names are
   plain names.
   FactoryBot/CreateList (block form): the factory name is a plain name.
+  Discourse/FabricatorShorthand (different names): both are plain names.
   Capybara/RSpec/CurrentPathExpectation and Capybara/RSpec/CurrentUrlExpectation: a string turned
   into a regexp literal (`Regexp.new(text).inspect`) is printable ASCII or tabs, and rbcop's regexp
   checks (Prism, `helpers::regexp_parser`, `helpers::onigmo_compile`) model all of it. Text they

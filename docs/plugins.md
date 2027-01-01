@@ -22,6 +22,7 @@ running the pinned plugin version below.
 | standard-performance | 1.9.0 | none: configures rubocop-performance's cops | no cops of its own | #1014 |
 | standard-rails | 1.6.0 | none: configures rubocop-rails' cops | no cops of its own | #1014 |
 | rubocop-shopify | 3.1.0 | Lint, Style (RuboCop's own) | all 2 | #1015 |
+| rubocop-discourse | 4.6.0 | Discourse, Discourse/Plugins, Discourse/Services | all 31 (docs/discourse-port-status.md) | |
 
 Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
@@ -38,7 +39,8 @@ rubocop-rake 0.7.1 requires `rubocop >= 1.72.1`, released 2025-02-16; rubocop-gr
 requires `rubocop >= 1.89, < 2`, released 2026-11-07; standard-custom 1.0.2 requires
 `rubocop ~> 1.50`; standard-performance 1.9.0 and standard-rails 1.6.0 declare no rubocop
 dependency but pin the plugin they configure, see "The standard family" below; rubocop-shopify
-3.1.0 requires `rubocop ~> 1.89`). The gem's `config/default.yml` is vendored
+3.1.0 requires `rubocop ~> 1.89`; rubocop-discourse 4.6.0 requires `rubocop >= 1.82.0`, released
+2026-12-24). The gem's `config/default.yml` is vendored
 as `config/plugins/<gem>.yml` (MIT, `config/plugins/LICENSE-<gem>`), so the gem need not be
 installed; a different installed version is ignored. When the project's lockfile has a newer release
 of one (or of RuboCop), the config may name cops rbcop does not know yet: rbcop says so on stderr
@@ -242,6 +244,15 @@ of the gem (docs/porting-cops.md).
 3. Record oracles with the plugin on every corpus:
    `CONFIG=$PWD/config/all-cops-<plugin>.yml scripts/oracle.sh $RBCOP_CORPUS/<c> $ORACLES/oracle-<plugin>/<c>.txt`
    for the nine corpora and the corpus2 projects (oracle dir next to `$RBCOP_ORACLE`).
+   `oracle.sh` exits 1 and leaves no `<c>.txt` when RuboCop did not report every file: an exception
+   RuboCop does not rescue (SystemStackError) ends its run with exit 1, like offenses do. Cop errors
+   (`An error occurred while ...`) are no failure: they go to `<c>.txt.crashes`, as before. After an
+   abort, run RuboCop on the files the message lists, one at a time and then with `--only`, to find
+   the cop and the file. If RuboCop itself is at fault, add the pair to `config/oracle-aborts.tsv`
+   (corpus, cop, file, and a comment saying why) and record again: the cop is then excluded on that
+   file, the pair is added to `<c>.txt.crashes`, which `check-cops.sh` skips, and
+   `check-autocorrect.sh` leaves the file out when that cop runs. Name the corpus directory as the
+   list does. An entry whose file the corpus does not have stops the recording.
 4. Record the gem's spec examples into `tests/spec_corpus` from the gem's source at the pinned tag:
    `PLUGIN=<gem> scripts/record-spec-corpus.sh <gem-src>` (only that plugin's cop dirs are replaced).
    A gem tested with Minitest (`test/rubocop/cop`, rubocop-minitest) is extracted by running its

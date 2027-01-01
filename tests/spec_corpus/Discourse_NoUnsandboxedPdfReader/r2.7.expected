@@ -1,0 +1,8 @@
+==> offenses exit=1 264 <==
+000/000.rb:1:1: C: Discourse/NoUnsandboxedPdfReader: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+000/000.rb:2:1: C: Discourse/NoUnsandboxedPdfReader: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+
+==> autocorrect exit=1 264 <==
+000/000.rb:1:1: C: Discourse/NoUnsandboxedPdfReader: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+000/000.rb:2:1: C: Discourse/NoUnsandboxedPdfReader: Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`.
+

@@ -1,0 +1,58 @@
+==> .rubocop.yml 153 <==
+---
+plugins:
+- rubocop-rspec
+- rubocop-discourse
+AllCops:
+  EnabledByDefault: true
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 2.7
+
+==> 000/000.rb 88 <==
+def my_method
+  "my_value"
+end
+
+class MyClass
+  def my_method
+    "my_method"
+  end
+end
+
+==> 001/001.rb 55 <==
+class MyClass
+  def my_method
+    "my_value"
+  end
+end
+
+==> 002/002.rb 128 <==
+class MyClass
+  class << self
+    def my_method
+      "my_value"
+    end
+
+    def another_method
+      "plop"
+    end
+  end
+end
+
+==> 003/003.rb 57 <==
+module MyModule
+  def my_method
+    "my_value"
+  end
+end
+
+==> 004/004.rb 85 <==
+module MyModule
+  class << self
+    def my_method
+      "my_value"
+    end
+  end
+end
+

@@ -177,6 +177,15 @@ pub const NATIVE_PLUGINS: &[NativePlugin] = &[
         default_yml: include_str!("../../config/plugins/rubocop-shopify.yml"),
         obsoletion: None,
     },
+    NativePlugin {
+        gem: "rubocop-discourse",
+        version: "4.6.0",
+        plugin_class: "RuboCop::Discourse::Plugin",
+        departments: &["Discourse", "Discourse/Plugins", "Discourse/Services"],
+        added: &[],
+        default_yml: include_str!("../../config/plugins/rubocop-discourse.yml"),
+        obsoletion: None,
+    },
 ];
 
 pub fn native_plugin(gem: &str) -> Option<&'static NativePlugin> {
