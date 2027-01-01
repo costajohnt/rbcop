@@ -1324,8 +1324,7 @@ const NEWLINE_IGNORED: u32 = 0x1 | 0x80 | 0x100 | 0x200;
 
 /// Trailing comments the parser gem lexes without a tNL after them, by COMMENT start offset: the
 /// lexer state skips the newline (`foo( # c`, `x = # c`, `begin # c`), so the expression goes on
-/// on the next line. Prism's translation lexer (3.3+) emits a tNL there. A cheap pass on the
-/// state before each comment finds the candidates; `convert` decides only for files that have one.
+/// on the next line. A cheap pass on the state before each comment finds the candidates; `convert` decides only for files that have one.
 pub fn comments_without_newline(tokens: &[Token], text: &str, target: f64) -> Vec<usize> {
     let mut state = EXPR_BEG;
     let mut candidates = Vec::new();

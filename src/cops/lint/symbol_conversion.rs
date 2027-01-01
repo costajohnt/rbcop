@@ -203,7 +203,7 @@ fn hash_keys<'pr>(hash: &Node<'pr>) -> Vec<Node<'pr>> {
     elements(hash)
         .into_iter()
         .filter_map(|e| e.as_assoc_node().map(|a| a.key()))
-        .filter(|k| k.as_symbol_node().is_some())
+        .filter(|k| k.as_symbol_node().is_some() && !is_parser_dsym(k, f64::INFINITY))
         .collect()
 }
 

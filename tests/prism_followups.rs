@@ -2,6 +2,7 @@
 //! Prism 2.x rejects the `do` block of a command in an endless method's body and recovers from it
 //! with another tree (docs/known-gaps.md). The first error and its position match RuboCop's; this
 //! pins rbcop's own output for the rest, so a change to it is a decision. Not a RuboCop recording.
+//! Also the valid code RuboCop fails on with Prism 2.3.
 
 mod common;
 
@@ -46,4 +47,22 @@ fn a_command_with_a_do_block_in_an_endless_method_keeps_the_first_error() {
             "endless_super_do.rb:1:10 tEQL",
         ]
     );
+}
+
+#[test]
+fn an_implicit_it_passed_by_name_is_inspected() {
+    let dir = std::env::temp_dir().join(format!("rbcop-prism-implicit-it-{}", std::process::id()));
+    fs::create_dir_all(&dir).unwrap();
+    fs::write(dir.join("Gemfile"), "").unwrap();
+    fs::write(dir.join(".rubocop.yml"), "AllCops:\n  TargetRubyVersion: 3.4\n  SuggestExtensions: false\n").unwrap();
+    fs::write(dir.join("a.rb"), "foo { bar(it:) }\nputs \"a\"\n").unwrap();
+    let out = common::command(env!("CARGO_BIN_EXE_rbcop"))
+        .args(["-f", "emacs", "--only", "Lint/Syntax,Style/StringLiterals"])
+        .current_dir(&dir)
+        .output()
+        .unwrap();
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    let _ = fs::remove_dir_all(&dir);
+    assert_eq!(stdout.lines().count(), 1, "{stdout}");
+    assert!(stdout.contains("a.rb:2:6: C: [Correctable] Style/StringLiterals:"), "{stdout}");
 }

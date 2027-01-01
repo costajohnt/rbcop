@@ -245,20 +245,6 @@ fn translate(src: &Source) -> Vec<Token> {
                 };
                 let continued = matches!(after, Some(PM_TOKEN_COMMENT | PM_TOKEN_AMPERSAND_DOT | PM_TOKEN_DOT));
                 out.push(t);
-                // The translation lexer gives a trailing comment its own tNL even where Prism
-                // ignores the newline (`begin # c`, `foo( # c`); the parser gem does not (below 3.3).
-                let ignored = next.filter(|n| n.kind == PM_TOKEN_IGNORED_NEWLINE && n.start == t.end);
-                let inline = i >= 2
-                    && src.line_of(raw[i - 2].start) == src.line_of(t.start)
-                    && !src.gem_silent_comments.contains(&t.start);
-                if let Some(n) = ignored
-                    && inline
-                    && !continued
-                {
-                    out.push(tok(PM_TOKEN_NEWLINE, n.start, n.end));
-                } else if ignored.is_some() && inline && after == Some(PM_TOKEN_COMMENT) {
-                    pending_nl = Some(tok(PM_TOKEN_NEWLINE, t.end, t.end + 1));
-                }
                 if pending_nl.is_some() && !continued {
                     out.push(pending_nl.take().unwrap());
                 }

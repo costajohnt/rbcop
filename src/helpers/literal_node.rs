@@ -27,26 +27,23 @@ pub fn literal(node: &Node) -> bool {
 
 thread_local! {
     /// The file being inspected parses with the parser gem (target < 3.3), whose lexer folds a
-    /// separated unary plus too (set by runner::analyze).
-    static FOLD_PLUS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// separated sign into the number (set by runner::analyze).
+    static FOLD_SIGN: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
-/// Whether `folded_numeric` folds `+ 1` as well as `- 1` (target < 3.3) for this thread's file.
-pub fn set_fold_plus(on: bool) {
-    FOLD_PLUS.set(on);
+/// Whether `folded_numeric` folds `- 1` and `+ 1` (target < 3.3) for this thread's file.
+pub fn set_fold_sign(on: bool) {
+    FOLD_SIGN.set(on);
 }
 
-/// `- 1` (a minus, whitespace, a numeric literal): Prism makes it a `-@` call, the Prism
-/// translation RuboCop parses with folds it into one negative literal (`(int -1)`), as the parser
-/// gem does; below 3.3 the parser gem folds `+ 1` into `(int 1)` as well (#249). Returns the
-/// literal; `folded_negative` tells the sign.
-// ponytail: the parser gem (target < 3.3) also folds `- 1.abs`; the Prism translation does not, so
-// it stays a call here.
+/// `- 1` (a sign, whitespace, a numeric literal): Prism makes it a `-@` call, and so does RuboCop
+/// from 3.3; below it the parser gem folds it into one literal (`(int -1)`), and `+ 1` into
+/// `(int 1)` (#249). Returns the literal; `folded_negative` tells the sign.
+// ponytail: the parser gem also folds `- 1.abs`; it stays a call here.
 pub fn folded_numeric<'pr>(node: &Node<'pr>) -> Option<Node<'pr>> {
-    let call = node.as_call_node()?;
+    let call = node.as_call_node().filter(|_| FOLD_SIGN.get())?;
     let recv = call.receiver()?;
-    let op = call.name().as_slice();
-    ((op == b"-@" || (op == b"+@" && FOLD_PLUS.get()))
+    (matches!(call.name().as_slice(), b"-@" | b"+@")
         && call.call_operator_loc().is_none()
         && call.arguments().is_none()
         && call.block().is_none()
@@ -375,9 +372,9 @@ pub fn parser_type(node: &Node) -> &'static str {
 }
 
 /// Whether this thread's file parses with the parser gem (target < 3.3), for helpers that get no
-/// Source (set by runner::analyze with `set_fold_plus`).
+/// Source (set by runner::analyze with `set_fold_sign`).
 pub fn parser_gem_file() -> bool {
-    FOLD_PLUS.get()
+    FOLD_SIGN.get()
 }
 
 #[cfg(test)]

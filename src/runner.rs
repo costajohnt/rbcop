@@ -580,7 +580,7 @@ fn investigate(
     let version = target_ruby::prism_version(cfg.target_ruby);
     // Below 3.3 RuboCop parses with the parser gem, which accepts some things Prism rejects.
     let parser_gem = cfg.target_ruby < 3.3;
-    crate::helpers::literal_node::set_fold_plus(parser_gem);
+    crate::helpers::literal_node::set_fold_sign(parser_gem);
     let mut buf = Vec::new();
     // From 3.3 the parse is parse_for_target's plain one, with the lexer's tokens collected on the
     // way when a cop will read them: `Source::lex_tokens` would otherwise parse the same text again
@@ -628,9 +628,10 @@ fn investigate(
             return (Vec::new(), None, Vec::new());
         }
     }
-    // Pattern variable names the parser gem's builder rejects, only reached when Prism found no
-    // error (a tree walk, so only on trees the depth check below accepts).
-    if errors.is_empty()
+    // Pattern variable names and singleton methods on a hash the parser gem's builder rejects, only
+    // reached when Prism found no error (a tree walk, so only on trees the depth check below accepts).
+    if parser_gem
+        && errors.is_empty()
         && let Some((patterns, _)) = checks()
     {
         errors.extend(patterns.iter().cloned());

@@ -63,9 +63,8 @@ untrusted_spec.rb:48:22: F: Lint/Syntax: unexpected ';'; expected a `)` to close
 untrusted_spec.rb:48:24: F: Lint/Syntax: unexpected write target (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:48:37: F: Lint/Syntax: unexpected write target (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:48:38: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-untrusted_spec.rb:48:40: F: Lint/Syntax: unexpected '{', expecting '}' or a key in the hash literal (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-untrusted_spec.rb:48:41: F: Lint/Syntax: expected a `=>` between the hash key and value (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-untrusted_spec.rb:48:42: F: Lint/Syntax: unexpected '|'; expected a value in the hash literal (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:40: F: Lint/Syntax: unexpected token { (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+untrusted_spec.rb:48:42: F: Lint/Syntax: unexpected token | (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:48:54: F: Lint/Syntax: unexpected '}', expecting end-of-input (Using Ruby 3.3 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 untrusted_spec.rb:50:5: C: [Corrected] FactoryBot/CreateList: Prefer create_list.
 untrusted_spec.rb:51:5: C: [Corrected] FactoryBot/CreateList: Prefer create_list.

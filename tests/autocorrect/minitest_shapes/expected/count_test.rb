@@ -1,7 +1,6 @@
 class T1Test < Minitest::Test
   def test_a
     foo(assert(a), assert(b))
-
     assert 1
     assert 2
     assert 3
@@ -18,7 +17,6 @@ end
 class T3Test < Minitest::Test
   def test_a
     a[1, assert(b)]
-
     assert 1
     assert 2
     assert 3
@@ -27,7 +25,6 @@ end
 class T4Test < Minitest::Test
   def test_a
     a[1, assert(b)] += 1
-
     assert 1
     assert 2
     assert 3
@@ -36,7 +33,6 @@ end
 class T5Test < Minitest::Test
   def test_a
     a[1, assert(b)] ||= 1
-
     assert 1
     assert 2
     assert 3
@@ -45,7 +41,6 @@ end
 class T6Test < Minitest::Test
   def test_a
     a[1, assert(b)] = 1
-
     assert 1
     assert 2
     assert 3
@@ -54,7 +49,6 @@ end
 class T7Test < Minitest::Test
   def test_a
     [1, assert(b)]
-
     assert 1
     assert 2
     assert 3
@@ -63,7 +57,6 @@ end
 class T8Test < Minitest::Test
   def test_a
     super 1, assert(b)
-
     assert 1
     assert 2
     assert 3
@@ -72,7 +65,6 @@ end
 class T9Test < Minitest::Test
   def test_a
     yield 1, assert(b)
-
     assert 1
     assert 2
     assert 3
@@ -80,8 +72,7 @@ class T9Test < Minitest::Test
 end
 class T10Test < Minitest::Test
   def test_a
-    skip
-
+    return 1, assert(b)
     assert 1
     assert 2
     assert 3
@@ -89,7 +80,7 @@ class T10Test < Minitest::Test
 end
 class T11Test < Minitest::Test
   def test_a
-    _(foo).must_equal 1
+    foo.must_equal 1
     assert 1
     assert 2
     assert 3
@@ -98,7 +89,6 @@ end
 class T12Test < Minitest::Test
   def test_a
     foo&.bar(1, assert(b))
-
     assert 1
     assert 2
     assert 3
@@ -115,7 +105,6 @@ end
 class T14Test < Minitest::Test
   def test_a
     foo(1, assert(b)) { c }
-
     assert 1
     assert 2
     assert 3
@@ -140,7 +129,6 @@ end
 class T17Test < Minitest::Test
   def test_a
     a = foo || assert(b)
-
     assert 1
     assert 2
     assert 3
@@ -213,7 +201,6 @@ end
 class T26Test < Minitest::Test
   def test_a
     x, y = assert(b), assert(c)
-
     assert 1
     assert 2
     assert 3
@@ -238,7 +225,6 @@ end
 class T29Test < Minitest::Test
   def test_a
     a.b = assert(b)
-
     assert 1
     assert 2
     assert 3
@@ -247,7 +233,6 @@ end
 class T30Test < Minitest::Test
   def test_a
     a[1] = assert(b)
-
     assert 1
     assert 2
     assert 3
