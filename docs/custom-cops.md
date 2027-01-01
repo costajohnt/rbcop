@@ -16,7 +16,7 @@ version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-rbcop = "=0.9.0" # exact: see "What may change"
+rbcop = "=0.10.0" # exact: see "What may change"
 
 # rbcop's own binary uses it on Linux; the system allocators slow the worker threads down.
 # Keep it on the version line your rbcop release uses: 0.1 up to rbcop 0.8.1, 3.7 after that.
@@ -124,6 +124,10 @@ sleep 1
 a message matches the rest of it.
 
 ## Moving from Ruby, a cop at a time
+
+[porting-custom-cops.md](porting-custom-cops.md) is the procedure for cops a project `require:`s from
+its own Ruby files: a script writes the crate, another compares each port with RuboCop, and a brief
+hands the job to a coding agent. What follows is what it rests on, and what a gem needs.
 
 - While the gem `rubocop-acme` still has cops you have not ported, keep their entries in
   `default_yml`. RuboCop runs a cop that has an entry but no Rust, and rbcop runs the ported ones.

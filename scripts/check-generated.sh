@@ -79,6 +79,9 @@ for f in config/plugins/*.yml; do
   g=$(basename "$f" .yml)
   case $g in
     *-obsoletion) gen "$f" cat "$(gem_dir "${g%-obsoletion}")/config/obsoletion.yml" ;;
+    # The standard gems have no default.yml: config/base.yml, and standard-performance's variants.
+    standard-*-ruby-*) gen "$f" cat "$(gem_dir "${g%-ruby-*}")/config/ruby-${g##*-ruby-}.yml" ;;
+    standard-*) gen "$f" cat "$(gem_dir "$g")/config/base.yml" ;;
     *) gen "$f" cat "$(gem_dir "$g")/config/default.yml" ;;
   esac
 done

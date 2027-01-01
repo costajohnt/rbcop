@@ -4,10 +4,13 @@
 # an error, `rbcop-fallback-custom<TAB>cop<TAB>autocorrect` for each cop rbcop implements whose class
 # the required code replaced or patched (#809), then `rbcop-fallback-done`. Offenses are tab-separated:
 #   path  begin_byte  end_byte  severity  correctable  corrected  global  cop  message  disabled  justification
-#   corrections
+#   corrections  source
 # (justification empty when there is none; disabled offenses come only under --display-suppressed)
-# with `\`, tab and newline escaped in path and message. rbcop annotates messages itself (cop
-# name, details, style guide URL), so RuboCop's annotation is turned off here.
+# with `\`, tab and newline escaped in path and message. Under -a/-A each correction round inspects
+# a source of its own, and an offense's offsets are into the one it was found in (#1007): `source`
+# is the number, from 0, of the `rbcop-fallback-source<TAB>hex(source)` line, written before the
+# offense, that has it (empty without -a/-A: the file as it is). rbcop annotates messages itself
+# (cop name, details, style guide URL), so RuboCop's annotation is turned off here.
 
 require 'set'
 require 'stringio'
@@ -71,6 +74,7 @@ end)
 
 class RbcopFallbackFormatter < RuboCop::Formatter::BaseFormatter
   def file_finished(file, offenses)
+    sources = {}.compare_by_identity
     offenses.each do |o|
       # rbcop reports syntax errors itself (and Lint/Syntax cannot be excluded), except in the
       # files it leaves wholly to RuboCop.
@@ -82,13 +86,14 @@ class RbcopFallbackFormatter < RuboCop::Formatter::BaseFormatter
         b = source[0, loc.begin_pos].bytesize
         e = source[0, loc.end_pos].bytesize
         global = 0
+        number = (sources[loc.source_buffer] ||= write_source(source)) if options[:autocorrect]
       else
         b = e = 0
         global = 1
       end
       output.puts [esc(file), b, e, o.severity.name, o.correctable? ? 1 : 0, o.corrected? ? 1 : 0, global,
                    o.cop_name, esc(o.message), o.disabled? ? 1 : 0, esc(o.justification.to_s),
-                   corrections(o)].join("\t")
+                   corrections(o), number].join("\t")
     end
     output.puts "rbcop-fallback-uncached\t#{esc(file)}" if RbcopFiles::UNCACHED.include?(file)
     # A cop that forks (rubocop-require_tools) would flush a copy of anything still buffered.
@@ -130,6 +135,12 @@ class RbcopFallbackFormatter < RuboCop::Formatter::BaseFormatter
   end
 
   private
+
+  # Returns the number of the line it writes.
+  def write_source(source)
+    output.puts "rbcop-fallback-source\t#{source.unpack1('H*')}"
+    @sources = (@sources || -1) + 1
+  end
 
   # Offense#corrections as `begin_byte,end_byte,hex(replacement)` joined by `;` (empty when none).
   def corrections(offense)

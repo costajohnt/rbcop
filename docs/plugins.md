@@ -18,6 +18,9 @@ running the pinned plugin version below.
 | rubocop-packaging | 0.6.0 | Packaging | all 4 | |
 | rubocop-rake | 0.7.1 | Rake | all 5 | |
 | rubocop-graphql | 1.9.0 | GraphQL | all 32 (docs/graphql-port-status.md) | #838 |
+| standard-custom | 1.0.2 | Standard | all 1 | #1014 |
+| standard-performance | 1.9.0 | none: configures rubocop-performance's cops | no cops of its own | #1014 |
+| standard-rails | 1.6.0 | none: configures rubocop-rails' cops | no cops of its own | #1014 |
 
 Each version is the newest release that supports RuboCop 1.93.0 (rubocop-performance 1.27.0
 requires `rubocop >= 1.89.0, < 2.0`, released 2026-08-16; rubocop-rails 2.38.0 requires
@@ -31,7 +34,9 @@ rubocop-sorbet 0.17.2 declares no rubocop dependency and refuses to load below `
 released 2026-10-20; it needs rbi, rbs and spoom, so the oracle host and GitHub CI install those
 too, at the versions in .github/workflows/ci.yml; rubocop-packaging 0.6.0 requires `rubocop >= 1.72.1, < 2.0`, released 2025-03-23;
 rubocop-rake 0.7.1 requires `rubocop >= 1.72.1`, released 2025-02-16; rubocop-graphql 1.9.0
-requires `rubocop >= 1.89, < 2`, released 2026-11-07). The gem's `config/default.yml` is vendored
+requires `rubocop >= 1.89, < 2`, released 2026-11-07; standard-custom 1.0.2 requires
+`rubocop ~> 1.50`; standard-performance 1.9.0 and standard-rails 1.6.0 declare no rubocop
+dependency but pin the plugin they configure, see "The standard family" below). The gem's `config/default.yml` is vendored
 as `config/plugins/<gem>.yml` (MIT, `config/plugins/LICENSE-<gem>`), so the gem need not be
 installed; a different installed version is ignored. When the project's lockfile has a newer release
 of one (or of RuboCop), the config may name cops rbcop does not know yet: rbcop says so on stderr
@@ -117,6 +122,54 @@ name, and changes to cops rbcop implements, are not noticed.
   and one `scripts/check-plugins.sh` iteration (`rspec`), which also checks Metrics/BlockLength
   (rubocop-rspec's config adds spec files to its Exclude) and mastodon under its own `.rubocop.yml`.
 
+## The standard family
+
+standard (the `standardrb` gem) ships its rules as three plugin gems, and projects that run them
+through RuboCop list those gems under `plugins:`. None has a `config/default.yml`: each plugin
+class hands RuboCop its rules itself, so rbcop ports the three classes (`src/config/object_rules.rs`
+for the two that build their rules) and vendors their config files as
+`config/plugins/standard-*.yml`.
+
+- **standard-custom** has one cop, Standard/BlockSingleLineBraces, and its rules are the file
+  `config/base.yml`.
+- **standard-performance** has no cops. Its plugin class loads rubocop-performance's cops (without
+  running rubocop-performance's own plugin class) and returns its `config/base.yml` with, for every
+  cop the file names, the parameters of rubocop-performance's `config/default.yml` that the file
+  leaves out. Below TargetRubyVersion 2.3 the file is `config/ruby-<version>.yml` instead, which
+  inherits from the next one up. So `plugins: standard-performance` alone gives a project the
+  Performance department with standard's choice of enabled cops: it is not a config-only gem, and
+  without this port rbcop started RuboCop for it.
+- **standard-rails** does the same with rubocop-rails, and then removes what rubocop-rails' config
+  sets for RuboCop's own cops (Lint/SafeNavigationChain and three more) and
+  `AllCops: MigratedSchemaVersion`. Its `target_rails_version` plugin option
+  (`plugins: [{standard-rails: {target_rails_version: 7.0}}]`) becomes `AllCops: TargetRailsVersion`.
+  rubocop-rails' own plugin class is what makes `AllCops` accept that parameter, so with
+  standard-rails alone RuboCop warns `AllCops does not support TargetRailsVersion parameter`
+  wherever it is set, and so does rbcop; the version is used all the same.
+
+The upstream plugin counts as a loaded feature, not a plugin: `-V` lists it
+(`  - rubocop-performance 1.27.0`), extension suggestions leave it out, a `Performance/` cop in the
+config is not reported as extracted.
+`require: standard-performance` is the same as `plugins:` after RuboCop's warning that the
+extension supports plugins, as for every plugin gem.
+
+The two gems pin the plugin they configure more tightly than rbcop does: standard-performance
+1.9.0 requires `rubocop-performance ~> 1.26.0` and standard-rails 1.6.0 requires
+`rubocop-rails ~> 2.34.0`, where rbcop implements rubocop-performance 1.27.0 and rubocop-rails
+2.38.0, the versions in the table above. A project with either gem therefore has an older plugin
+in its lockfile than the one whose cops rbcop runs (docs/known-gaps.md). For rubocop-performance
+the two `config/default.yml` files are identical and 13 cop files differ; for rubocop-rails the
+two configs name the same cops with different `Include` patterns for a few. The scenario
+`tests/scenarios/standard_performance` carries the released gem and is recorded with the pinned
+rubocop-performance, which works because the gem's Ruby runs unchanged on 1.27.0.
+standard-rails 1.6.0 does not run on rubocop-rails 2.38.0 at all (it calls
+`RuboCop::Rails::MigrationFileSkippable.apply_to_cops!`, which 2.38.0 no longer has), so it has
+unit tests and differential runs against RuboCop with rubocop-rails 2.34.3, and no recorded
+scenario.
+
+standard itself, `require: standard` and `inherit_gem: standard: config/base.yml`, is the next
+section.
+
 ## standard's directive comments
 
 standard (the `standardrb` gem) is not a plugin rbcop implements, but the setup its README gives
@@ -137,8 +190,8 @@ which patches RuboCop. rbcop does what that patch does (`src/directives.rs`), fr
   and every file after it, in any directory, gets standard's.
 
 `plugins: standard` fails in both (standard is not a lint_roller plugin), `inherit_gem: standard:
-config/base.yml` alone loads no Ruby, and standard-custom and standard-performance do not touch
-directives. Without a `require:` of standard, `# standard:` comments are plain comments. The
+config/base.yml` alone loads no Ruby, and standard-custom and standard-performance (the section
+above) do not touch directives. Without a `require:` of standard, `# standard:` comments are plain comments. The
 behaviour was recorded with standard built from standardrb/standard a7199b91 (1.57.0's lib with
 `rubocop ~> 1.92.0`, unreleased); the released 1.57.0 does not load in RuboCop 1.93.0
 (docs/known-gaps.md). The scenarios (`tests/scenarios/standard_directives*`) carry a trimmed copy

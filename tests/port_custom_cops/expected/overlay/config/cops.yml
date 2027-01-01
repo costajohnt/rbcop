@@ -1,0 +1,8 @@
+
+Acme/NoSleep:
+  Replacement: travel
+  Include:
+    - '**/test/**/*.rb'
+
+Acme/CommentLength:
+  Max: 3
