@@ -608,8 +608,17 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
   keyed also on the RuboCop command and the contents of the Ruby files the child has loaded once
   its config is read (as ResultCache.source_checksum): the child reports those before inspecting
   any file and skips the files rbcop has offenses for. Nothing is kept for a file a cop raised an
-  error or a warning on, nor when a cop declares an external dependency
-  (`external_dependency_checksum`), which rbcop cannot key on. What a fallback cop's constructor
+  error or a warning on. Where a cop enabled in the file's config declares an external dependency
+  (`external_dependency_checksum`), the key also has the checksum RuboCop's own cache uses, that of
+  the config's cops together (#1001). As there, a cop that returns nil counts as having none, and a
+  checksum that raises ends the run with exit 2 (in rbcop also under `--cache false` when the child
+  inspects in parallel, where RuboCop asks for no checksum). The child takes the checksums of all
+  configs before it inspects the first file, RuboCop as it reaches each config. One case is never
+  kept: a file with a directive that may opt in a cop with an external dependency that its config
+  disables. RuboCop leaves that cop out of its checksum, so its own warm run can report old offenses
+  there; rbcop has the file inspected on every run. An error RuboCop does not rescue
+  (NotImplementedError), in a fallback cop or its checksum, ends rbcop's run with exit 2 and
+  RuboCop's with 1. What a fallback cop's constructor
   does (output, say) may happen a different number of times than in RuboCop, and what cops print
   while inspecting may come in another order: the child inspects
   several files in RuboCop's parallel worker processes, whose count depends on the machine, also

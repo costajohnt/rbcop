@@ -1293,6 +1293,7 @@ fn fallback_results_are_cached() {
         "#!/bin/sh\no=/dev/null\nwhile [ $# -gt 0 ]; do case $1 in --out) o=$2; shift;; --) shift; break;; esac; \
          shift; done\nd=${0%/*}\nskip=\nif [ -n \"$RBCOP_FALLBACK_HANDSHAKE\" ]; then\n  \
          printf '%s\\n' \"$d/no_foo.rb\" > \"$RBCOP_FALLBACK_HANDSHAKE/loaded\"\n  \
+         for f; do printf '%s\\t\\n' \"$f\"; done > \"$RBCOP_FALLBACK_HANDSHAKE/checksums\"\n  \
          printf '\\036rbcop-fallback-loaded\\n' >&2\n  skip=$(cat <&3)\nfi\n: > \"$o\"\nfor f; do\n  \
          case \"\n$skip\n\" in *\"\n$f\n\"*) continue;; esac\n  printf '%s ' \"${f##*/}\" >> \"$d/log\"\n  \
          case $f in */a.rb) printf '%s\\t2\\t5\\tconvention\\t0\\t0\\t0\\tCustom/NoFoo\\tAvoid.\\t0\\t\\n' \"$f\" >> \
@@ -1400,31 +1401,223 @@ fn cached_fallback_offenses_follow_loaded_files() {
     let _ = fs::remove_dir_all(&dir);
 }
 
-/// #805 review F3: a custom cop's external dependency (Base#external_dependency_checksum) is
-/// something rbcop cannot key on, so its offenses are not cached.
+/// A cop with an external dependency (Base#external_dependency_checksum): the words of banned.txt,
+/// no checksum (nil) when that is empty, and an error when it asks for one. Custom/Log, which has
+/// none, logs the files inspected.
+#[cfg(unix)]
+const DEPENDENT: &str = r##"require 'digest'
+module RuboCop
+  module Cop
+    module Custom
+      class Banned < Base
+        def external_dependency_checksum
+          text = File.read('banned.txt')
+          raise 'no list' if text == 'raise'
+          raise NotImplementedError, 'no list' if text == 'not implemented'
+
+          Digest::SHA1.hexdigest(text) unless text.empty?
+        end
+
+        def on_send(node)
+          add_offense(node, message: 'banned') if File.read('banned.txt').split.include?(node.method_name.to_s)
+        end
+      end
+
+      class Log < Base
+        def on_new_investigation
+          File.write('log', "#{File.basename(processed_source.file_path)}\n", mode: 'a')
+        end
+      end
+    end
+  end
+end
+"##;
+
+/// A project with that cop, `files` (each calls foo and bar) and `config` after the require.
+#[cfg(unix)]
+fn dependent_project(name: &str, config: &str, files: &[&str]) -> Project {
+    let dir = project(name);
+    fs::write(dir.join(".rubocop.yml"), format!("require:\n  - ./cops.rb\n{REQUIRE_ONLY}{config}")).unwrap();
+    fs::write(dir.join("cops.rb"), DEPENDENT).unwrap();
+    fs::write(dir.join("banned.txt"), "foo\n").unwrap();
+    for f in files {
+        fs::create_dir_all(dir.join(f).parent().unwrap()).unwrap();
+        fs::write(dir.join(f), "# frozen_string_literal: true\n\nfoo\nbar\n").unwrap();
+    }
+    dir
+}
+
+/// The files the child inspects in an rbcop run, whose output is then RuboCop's (without a cache:
+/// what a cached run must still report).
+#[cfg(unix)]
+fn inspected(dir: &Path, args: &[&str]) -> String {
+    let _ = fs::remove_file(dir.join("log"));
+    let ours = rbcop(dir, true, args);
+    let log = fs::read_to_string(dir.join("log")).unwrap_or_default();
+    let theirs = rubocop(dir, &[&["--cache", "false"], args].concat());
+    assert_eq!(text(&ours.stdout), text(&theirs.stdout), "{args:?}");
+    assert_eq!(text(&ours.stderr), text(&theirs.stderr), "{args:?}");
+    assert_eq!(ours.status.code(), theirs.status.code(), "{args:?}");
+    let mut files: Vec<&str> = log.lines().collect();
+    files.sort_unstable();
+    files.join(" ")
+}
+
+/// #1001: the checksum of a fallback cop's external dependency is part of the cache key, as in
+/// ResultCache#context_checksum: a warm run inspects nothing until it changes. A nil one counts as
+/// none, as there. In parallel workers, in one process and for one file.
+#[cfg(unix)] // no result cache for the fallback on Windows
 #[test]
-fn external_dependencies_are_not_cached() {
+fn external_dependencies_are_part_of_the_cache_key() {
     if !have_rubocop() {
         eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
         return;
     }
-    let dir = project("external");
-    fs::write(dir.join(".rubocop.yml"), format!("require:\n  - ./cops.rb\n{REQUIRE_ONLY}")).unwrap();
+    let dir = dependent_project("external", "", &["a.rb", "b.rb"]);
+    let runs: [(&[&str], &str); 3] = [
+        (&["-f", "e", "a.rb", "b.rb"], "a.rb b.rb"),
+        (&["--no-parallel", "-f", "e", "a.rb", "b.rb"], "a.rb b.rb"),
+        (&["-f", "e", "a.rb"], "a.rb"),
+    ];
+    for (args, all) in runs {
+        let _ = fs::remove_dir_all(dir.join(".cache"));
+        // (banned.txt, whether its content is new to the cache)
+        let steps = [("foo\n", true), ("bar\n", true), ("foo\n", false), ("", true), ("foo bar\n", true)];
+        for (banned, new) in steps.into_iter().take(if args == runs[0].0 { 5 } else { 2 }) {
+            fs::write(dir.join("banned.txt"), banned).unwrap();
+            assert_eq!(inspected(&dir, args), if new { all } else { "" }, "{args:?} {banned:?}");
+            assert_eq!(inspected(&dir, args), "", "{args:?} {banned:?}, warm");
+            same_cached(&dir, &[], args);
+        }
+    }
+}
+
+/// #1001: each file is keyed on the cops of its own config's team, also those a directory's
+/// config requires, and only on the cops that --only and --except leave.
+#[cfg(unix)] // no result cache for the fallback on Windows
+#[test]
+fn external_dependencies_are_per_config() {
+    if !have_rubocop() {
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
+        return;
+    }
+    let dir = dependent_project("external-dirs", "", &["a.rb", "off/b.rb", "own/c.rb"]);
+    fs::write(dir.join("off/.rubocop.yml"), "inherit_from: ../.rubocop.yml\nCustom/Banned:\n  Enabled: false\n")
+        .unwrap();
     fs::write(
-        dir.join("cops.rb"),
-        "require 'digest'\nmodule RuboCop\n  module Cop\n    module Custom\n      class Banned < Base\n        \
-         def external_dependency_checksum\n          Digest::SHA1.hexdigest(File.read('banned.txt'))\n        \
-         end\n\n        def on_send(node)\n          add_offense(node, message: 'banned') if \
-         File.read('banned.txt').split.include?(node.method_name.to_s)\n        end\n      end\n    end\n  \
-         end\nend\n",
+        dir.join("own/.rubocop.yml"),
+        "inherit_from: ../.rubocop.yml\nrequire: ./own.rb\nCustom/Banned:\n  Enabled: false\n",
     )
     .unwrap();
-    fs::write(dir.join("banned.txt"), "foo\n").unwrap();
-    fs::write(dir.join("a.rb"), "# frozen_string_literal: true\n\nfoo\nbar\n").unwrap();
-    same_cached(&dir, &[], &["-f", "e", "a.rb"]);
-    fs::write(dir.join("banned.txt"), "bar\n").unwrap();
-    same_cached(&dir, &[], &["-f", "e", "a.rb"]);
-    let _ = fs::remove_dir_all(&dir);
+    let own = "class RuboCop::Cop::Custom::Own < RuboCop::Cop::Base\n  def external_dependency_checksum = \
+               File.read('own.txt')\n\n  def on_send(node)\n    add_offense(node, message: 'own') if \
+               node.method?(File.read('own.txt').to_sym)\n  end\nend\n";
+    fs::write(dir.join("own/own.rb"), own).unwrap();
+    let files = ["a.rb", "off/b.rb", "own/c.rb"];
+    for parallel in [&[][..], &["--no-parallel"]] {
+        let _ = fs::remove_dir_all(dir.join(".cache"));
+        fs::write(dir.join("banned.txt"), "foo\n").unwrap();
+        fs::write(dir.join("own.txt"), "foo").unwrap();
+        fs::write(dir.join("own/own.rb"), own).unwrap();
+        let run = |extra: &[&str]| inspected(&dir, &[parallel, &["-f", "e"], extra, &files].concat());
+        let without: [&[&str]; 2] = [&["--only", "Custom/Log"], &["--except", "Custom/Banned"]];
+        let with: &[&str] = &["--only", "Custom/Banned,Custom/Log"];
+        for extra in [&[][..], without[0], without[1], with] {
+            assert_eq!(run(extra), "a.rb b.rb c.rb", "{extra:?}");
+            assert_eq!(run(extra), "", "{extra:?}");
+        }
+        fs::write(dir.join("banned.txt"), "bar\n").unwrap();
+        assert_eq!(run(&[]), "a.rb");
+        // --only enables it in every directory (Registry#enabled_cop_name?).
+        assert_eq!(run(with), "a.rb b.rb c.rb");
+        for extra in without {
+            assert_eq!(run(extra), "", "{extra:?}");
+        }
+        fs::write(dir.join("own.txt"), "bar").unwrap();
+        assert_eq!(run(&[]), "c.rb");
+        assert_eq!(run(without[0]), "");
+        // The Ruby file only that directory's config requires.
+        fs::write(dir.join("own/own.rb"), own.replace("'own'", "'changed'")).unwrap();
+        assert!(run(&[]).contains("c.rb"));
+        assert_eq!(run(&[]), "");
+    }
+}
+
+/// --except naming a custom cop keeps the child from running it, as does its department; so does
+/// one naming a cop rbcop implements whose class the required code patches.
+#[test]
+fn except_leaves_custom_cops_out() {
+    if !have_rubocop() {
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
+        return;
+    }
+    let dir = project("except");
+    let patch = "RuboCop::Cop::Style::StringLiterals.prepend(Module.new { def on_str(node) = add_offense(node, \
+                 message: 'patched') })\n";
+    fs::write(dir.join("no_foo.rb"), format!("{COP}{patch}")).unwrap();
+    for except in ["Custom/NoFoo", "Custom", "Style/StringLiterals", "Custom/NoFoo,Style/StringLiterals"] {
+        same(&dir, &[], &["-f", "e", "--except", except, "a.rb", "b.rb"]);
+    }
+    assert!(text(&rubocop(&dir, &["-f", "e", "a.rb"]).stdout).contains("patched"));
+}
+
+/// #1001: a checksum that raises ends the run, as RuboCop's with its cache on, and nothing is
+/// kept: not the files that were not inspected either.
+#[cfg(unix)] // no result cache for the fallback on Windows
+#[test]
+fn a_raising_checksum_caches_nothing() {
+    if !have_rubocop() {
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
+        return;
+    }
+    let dir = dependent_project("external-raise", "", &["a.rb", "off/b.rb"]);
+    fs::write(dir.join("off/.rubocop.yml"), "inherit_from: ../.rubocop.yml\nCustom/Banned:\n  Enabled: false\n")
+        .unwrap();
+    for args in [&["-f", "e", "a.rb", "off/b.rb"][..], &["--no-parallel", "-f", "e", "a.rb", "off/b.rb"]] {
+        // RuboCop rescues a StandardError (exit 2) and no NotImplementedError (Ruby exits 1, as
+        // for offenses): rbcop says that its child failed either way.
+        for (banned, status) in [("raise", 2), ("not implemented", 1)] {
+            let _ = fs::remove_dir_all(dir.join(".cache"));
+            fs::write(dir.join("banned.txt"), banned).unwrap();
+            for _ in 0..2 {
+                let (ours, theirs) = (rbcop(&dir, true, args), rubocop(&dir, args));
+                assert_eq!(theirs.status.code(), Some(status), "{}", text(&theirs.stderr));
+                assert_eq!(ours.status.code(), Some(2), "{args:?} {banned}: {}", text(&ours.stderr));
+                for stderr in [text(&ours.stderr), text(&theirs.stderr)] {
+                    assert!(stderr.contains("no list"), "{args:?} {banned}: {stderr}");
+                }
+            }
+            fs::write(dir.join("banned.txt"), "foo\n").unwrap();
+            assert_eq!(inspected(&dir, args), "a.rb b.rb", "{args:?} {banned}");
+            assert_eq!(inspected(&dir, args), "", "{args:?} {banned}");
+        }
+    }
+}
+
+/// #1001: a cop its config disables is not in the team whose checksum is the key, and a directive
+/// that opts it in makes its offenses depend on it all the same (RuboCop's own cache then reports
+/// old ones): such a file is inspected on every run.
+#[cfg(unix)] // no result cache for the fallback on Windows
+#[test]
+fn opted_in_external_dependencies_are_not_cached() {
+    if !have_rubocop() {
+        eprintln!("skipped: RuboCop 1.93.0 is not on PATH");
+        return;
+    }
+    let config = "Custom/Banned:\n  Enabled: false\n";
+    let dir = dependent_project("external-opt-in", config, &["a.rb", "b.rb", "c.rb", "d.rb"]);
+    let directive = |d: &str| format!("# frozen_string_literal: true\n\n# rubocop:{d}\nfoo\nbar\n");
+    fs::write(dir.join("a.rb"), directive("enable Custom/Banned")).unwrap();
+    fs::write(dir.join("b.rb"), directive("push +Custom")).unwrap();
+    fs::write(dir.join("c.rb"), directive("disable Layout/LineLength")).unwrap();
+    for args in [&["-f", "e", "--except", "Lint"][..], &["--no-parallel", "-f", "e", "--except", "Lint"]] {
+        let _ = fs::remove_dir_all(dir.join(".cache"));
+        let args = [args, &["a.rb", "b.rb", "c.rb", "d.rb"]].concat();
+        fs::write(dir.join("banned.txt"), "foo\n").unwrap();
+        assert_eq!(inspected(&dir, &args), "a.rb b.rb c.rb d.rb");
+        fs::write(dir.join("banned.txt"), "bar\n").unwrap();
+        assert_eq!(inspected(&dir, &args), "a.rb b.rb");
+    }
 }
 
 /// #805 review F4: what the required code prints on stdout while it loads comes on every run,
