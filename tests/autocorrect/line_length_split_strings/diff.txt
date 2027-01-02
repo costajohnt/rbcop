@@ -13,11 +13,12 @@ a.rb:24:61: C: [Corrected] Layout/LineLength: Line is too long. [78/60]
 a.rb:25:61: C: [Corrected] Layout/LineLength: Line is too long. [71/60]
 a.rb:31:61: C: [Corrected] Layout/LineLength: Line is too long. [80/60]
 a.rb:34:61: C: [Corrected] Layout/LineLength: Line is too long. [85/60]
-a.rb:39:3: W: [Corrected] Lint/Void: Literal `- 1` used in void context.
-a.rb:40:3: W: [Corrected] Lint/Void: Literal `- 0.5` used in void context.
-a.rb:41:3: W: [Corrected] Lint/Void: Literal `[- 1, 2]` used in void context.
+a.rb:39:3: W: [Corrected] Lint/Void: Operator `-@` used in void context.
+a.rb:40:3: W: [Corrected] Lint/Void: Operator `-@` used in void context.
 a.rb:42:3: W: [Corrected] Lint/Void: Operator `-@` used in void context.
 a.rb:44:61: C: Layout/LineLength: Line is too long. [78/60]
+a.rb:50:3: W: [Corrected] Lint/Void: Literal `1` used in void context.
+a.rb:51:3: W: [Corrected] Lint/Void: Literal `0.5` used in void context.
 
 --- a/a.rb
 +++ b/a.rb
@@ -40,7 +41,7 @@ a.rb:44:61: C: Layout/LineLength: Line is too long. [78/60]
    z = "#{bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb} cccccc ddddddd"
    [x, y, z]
  end
-@@ -19,26 +25,29 @@
+@@ -19,26 +25,30 @@
  end
  
  def escapes
@@ -75,7 +76,7 @@ a.rb:44:61: C: Layout/LineLength: Line is too long. [78/60]
  def negative_literals
 -  - 1
 -  - 0.5
--  [- 1, 2]
+   [- 1, 2]
 -  - foo
 +  foo
    puts

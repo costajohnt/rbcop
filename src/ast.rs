@@ -296,7 +296,7 @@ pub fn parameter_nodes<'pr>(params: &ruby_prism::ParametersNode<'pr>) -> Vec<Nod
     out.extend(params.posts().iter());
     out.extend(params.keywords().iter());
     out.extend(params.keyword_rest());
-    out.extend(params.block().map(|b| b.as_node()));
+    out.extend(params.block());
     out.sort_by_key(|n| n.location().start_offset());
     out
 }
@@ -423,10 +423,10 @@ pub fn is_parser_dstr(node: &Node) -> bool {
 }
 
 /// Parser `dsym`: an interpolated symbol, or a symbol literal spanning several lines (split like
-/// `is_parser_dstr`). An empty quoted one (`:""`, `%s()`) is an empty `dsym`; an empty quoted
-/// label (`"": 1`) is a `dsym` for the parser gem (target below 3.3) but a `sym` for the Prism
-/// translation.
-pub fn is_parser_dsym(node: &Node, target_ruby: f64) -> bool {
+/// `is_parser_dstr`). An empty quoted one (`:""`, `%s()`, `"": 1`) is an empty `dsym`.
+// ponytail: every target reads alike since Prism 2.3; drop the parameter when the callers are next
+// touched.
+pub fn is_parser_dsym(node: &Node, _target_ruby: f64) -> bool {
     if node.as_interpolated_symbol_node().is_some() {
         return true;
     }
@@ -434,8 +434,7 @@ pub fn is_parser_dsym(node: &Node, target_ruby: f64) -> bool {
     let content = sym.value_loc().map_or("", |v| text(&v));
     let quoted = sym.opening_loc().is_some_and(|o| o.as_slice() != b":");
     if quoted && content.is_empty() {
-        let label = sym.closing_loc().is_some_and(|c| c.as_slice().ends_with(b":"));
-        return !label || target_ruby < 3.3;
+        return true;
     }
     let body = content.strip_suffix('\n').unwrap_or(content).as_bytes();
     let opening = sym.opening_loc().map(|o| text(&o)).unwrap_or("");

@@ -13,7 +13,7 @@ impl Cop for SpaceBeforeComment {
         let src = cx.src;
         for pair in helpers::parser_tokens::sorted_tokens(src).windows(2) {
             let (t1, t2) = (&pair[0], &pair[1]);
-            if !matches!(t2.kind, sys::PM_TOKEN_COMMENT | sys::PM_TOKEN_EMBDOC_BEGIN)
+            if !matches!(t2.kind, crate::token_kind::PM_TOKEN_COMMENT | crate::token_kind::PM_TOKEN_EMBDOC_BEGIN)
                 || t1.end != t2.start
                 || !helpers::parser_tokens::same_line(src, t1, t2)
             {

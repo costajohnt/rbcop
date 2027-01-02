@@ -175,14 +175,15 @@ impl Cop for MisplacedMagicComment {
             .find(|t| {
                 !matches!(
                     t.kind,
-                    sys::PM_TOKEN_COMMENT
-                        | sys::PM_TOKEN_EMBDOC_BEGIN
-                        | sys::PM_TOKEN_EMBDOC_LINE
-                        | sys::PM_TOKEN_EMBDOC_END
-                        | sys::PM_TOKEN_NEWLINE
-                        | sys::PM_TOKEN_IGNORED_NEWLINE
-                        | sys::PM_TOKEN___END__
-                        | sys::PM_TOKEN_EOF
+                    crate::token_kind::PM_TOKEN_COMMENT
+                        | crate::token_kind::PM_TOKEN_EMBDOC_BEGIN
+                        | crate::token_kind::PM_TOKEN_EMBDOC_LINE
+                        | crate::token_kind::PM_TOKEN_EMBDOC_END
+                        | crate::token_kind::PM_TOKEN_NEWLINE
+                        | crate::token_kind::PM_TOKEN_NEWLINE_TERMINATOR
+                        | crate::token_kind::PM_TOKEN_IGNORED_NEWLINE
+                        | crate::token_kind::PM_TOKEN___END__
+                        | crate::token_kind::PM_TOKEN_EOF
                 )
             })
             .map(|t| t.start);

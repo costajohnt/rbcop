@@ -110,7 +110,7 @@ jobs:
         run: |
           rustup toolchain install
           rustup target add x86_64-pc-windows-msvc
-      # bindgen (ruby-prism-sys) loads libclang from the image's LLVM.
+      # bindgen (ruby-rbs-sys) loads libclang from the image's LLVM.
       - shell: bash
         env:
           LIBCLANG_PATH: C:\Program Files\LLVM\bin

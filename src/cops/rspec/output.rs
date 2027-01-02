@@ -12,8 +12,8 @@ fn modifier_form(n: &Node) -> bool {
             i.if_keyword_loc().is_some() && i.end_keyword_loc().is_none()
         }
         Node::UnlessNode { .. } => n.as_unless_node().unwrap().end_keyword_loc().is_none(),
-        Node::WhileNode { .. } => n.as_while_node().unwrap().closing_loc().is_none(),
-        Node::UntilNode { .. } => n.as_until_node().unwrap().closing_loc().is_none(),
+        Node::WhileNode { .. } => n.as_while_node().unwrap().end_keyword_loc().is_none(),
+        Node::UntilNode { .. } => n.as_until_node().unwrap().end_keyword_loc().is_none(),
         _ => false,
     }
 }

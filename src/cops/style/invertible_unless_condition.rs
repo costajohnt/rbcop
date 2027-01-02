@@ -173,7 +173,7 @@ impl Cop for InvertibleUnlessCondition {
             return;
         }
         let msg = format!("Prefer `if {}` over `unless {}`.", preferred(&condition, &inv), node_text(&condition));
-        let kw = unless.keyword_loc();
+        let kw = unless.unless_keyword_loc();
         let mut list = vec![Edit::Replace(kw.start_offset(), kw.end_offset(), "if".to_string())];
         edits(&condition, &inv, &mut list);
         let loc = node.location();

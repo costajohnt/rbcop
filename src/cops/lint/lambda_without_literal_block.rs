@@ -1,6 +1,6 @@
 use crate::prelude::*;
 use helpers::parser_tokens;
-use ruby_prism_sys::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
+use crate::token_kind::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
 
 pub const NAME: &str = "Lint/LambdaWithoutLiteralBlock";
 pub static COP: LambdaWithoutLiteralBlock = LambdaWithoutLiteralBlock;

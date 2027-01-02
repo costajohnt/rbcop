@@ -124,7 +124,7 @@ impl Cop for RaiseArgs {
                     let arg_end = arg.location().end_offset();
                     let tokens = helpers::parser_tokens::translated_sorted(cx.src);
                     let next = tokens.iter().find(|t| t.start >= arg_end);
-                    if let Some(comma) = next.filter(|t| t.kind == sys::PM_TOKEN_COMMA) {
+                    if let Some(comma) = next.filter(|t| t.kind == crate::token_kind::PM_TOKEN_COMMA) {
                         edits.push((arg_end, comma.end, String::new()));
                     }
                     edits.push((close.start_offset(), close.end_offset(), String::new()));

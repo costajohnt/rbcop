@@ -12,7 +12,7 @@ impl Cop for InitialIndentation {
     fn on_file(&self, cx: &mut Cx) {
         let src = cx.src;
         let tokens = helpers::parser_tokens::translated(src);
-        let Some(t) = tokens.iter().find(|t| t.kind != ruby_prism_sys::PM_TOKEN_COMMENT) else { return };
+        let Some(t) = tokens.iter().find(|t| t.kind != crate::token_kind::PM_TOKEN_COMMENT) else { return };
         // Only spaces/tabs to the left count (a BOM gives a non-zero column but no space):
         // range_with_surrounding_space(newlines: false) moves over `/[ \t]/` only, not Ruby's `\s`.
         if matches!(src.text.as_bytes()[..t.start].last(), Some(b' ' | b'\t')) {

@@ -68,3 +68,4 @@ symbols.rb:2:12: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conv
 symbols.rb:2:17: C: Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
 symbols.rb:2:5: C: [Correctable] Layout/SpaceInsideArrayLiteralBrackets: Use space inside array brackets.
 symbols.rb:4:5: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `:ab` instead.
+symbols.rb:8:10: W: [Correctable] Lint/SymbolConversion: Unnecessary symbol conversion; use `a:` instead.

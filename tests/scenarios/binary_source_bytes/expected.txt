@@ -14,16 +14,16 @@ binary.rb:6:61: C: Layout/LineLength: Line is too long. [121/60]
 binary.rb:9:54: C: [Correctable] Style/IfUnlessModifier: Modifier form of `if` makes the line too long.
 binary.rb:9:61: C: Layout/LineLength: Line is too long. [82/60]
 property.rb:3:1: F: Lint/Syntax: invalid character property name {L}: /\p{L}\xC3\xA9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_binary.rb:3:5: F: Lint/Syntax: empty range in char class: /[b-a]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_binary.rb:4:5: F: Lint/Syntax: empty range in char class: /[b-a]\/\xC3\xA9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_binary.rb:5:5: F: Lint/Syntax: empty range in char class: /[b-a]\/\xC3\xA9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_binary.rb:6:5: F: Lint/Syntax: empty range in char class: /[b-a]\xE3\x81\x82\xF0\x9F\x90\xA7	x/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_binary.rb:7:5: F: Lint/Syntax: empty range in char class: /[b-a]\x01\/ / (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_utf8.rb:3:5: F: Lint/Syntax: empty range in char class: /[b-a]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_utf8.rb:4:5: F: Lint/Syntax: empty range in char class: /[b-a]\/\u00E9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_utf8.rb:5:5: F: Lint/Syntax: empty range in char class: /[b-a]\/\u00E9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_utf8.rb:6:5: F: Lint/Syntax: empty range in char class: /[b-a]\u3042\u{1F427}	x/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-regexp_error_utf8.rb:7:5: F: Lint/Syntax: empty range in char class: /[b-a]\x01\/ / (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:3:7: F: Lint/Syntax: empty range in char class: /[b-a]/i (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:4:9: F: Lint/Syntax: empty range in char class: /[b-a]\/\xC3\xA9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:5:9: F: Lint/Syntax: empty range in char class: /[b-a]\/\xC3\xA9/mi (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:6:7: F: Lint/Syntax: empty range in char class: /[b-a]\xE3\x81\x82\xF0\x9F\x90\xA7	x/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_binary.rb:7:7: F: Lint/Syntax: empty range in char class: /[b-a]\x01\/ / (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:3:7: F: Lint/Syntax: empty range in char class: /[b-a]/i (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:4:9: F: Lint/Syntax: empty range in char class: /[b-a]\/\u00E9/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:5:9: F: Lint/Syntax: empty range in char class: /[b-a]\/\u00E9/mi (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:6:7: F: Lint/Syntax: empty range in char class: /[b-a]\u3042\u{1F427}	x/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+regexp_error_utf8.rb:7:7: F: Lint/Syntax: empty range in char class: /[b-a]\x01\/ / (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 utf8.rb:10:1: C: [Correctable] Style/IfUnlessModifier: Favor modifier `if` usage when having a single-line body. Another good alternative is the usage of control flow `&&`/`||`.
 utf8.rb:13:7: C: [Correctable] Layout/TrailingWhitespace: Trailing whitespace detected.
 utf8.rb:14:2: W: [Correctable] Lint/ArrayLiteralInRegexp: Use a character class instead of interpolating an array in a regexp.

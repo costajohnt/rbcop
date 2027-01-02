@@ -16,10 +16,10 @@ impl Cop for NegatedWhile {
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         // `begin ... end while x` is while_post in parser, which this cop does not handle.
         let (post, predicate, kw, inverse, current) = match node.as_while_node() {
-            Some(w) => (w.is_begin_modifier(), w.predicate(), w.keyword_loc(), "until", "while"),
+            Some(w) => (w.is_begin_modifier(), w.predicate(), w.while_keyword_loc(), "until", "while"),
             None => {
                 let u = node.as_until_node().unwrap();
-                (u.is_begin_modifier(), u.predicate(), u.keyword_loc(), "while", "until")
+                (u.is_begin_modifier(), u.predicate(), u.until_keyword_loc(), "while", "until")
             }
         };
         if !post && helpers::negative_conditional::single_negative(predicate) {

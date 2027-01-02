@@ -84,7 +84,7 @@ impl Cop for Copyright {
             // insert_notice_before: after a shebang and an encoding comment
             let tokens = translated(src);
             let is_comment = |i: usize| {
-                tokens.get(i).filter(|t| matches!(t.kind, sys::PM_TOKEN_COMMENT | sys::PM_TOKEN_EMBDOC_BEGIN))
+                tokens.get(i).filter(|t| matches!(t.kind, crate::token_kind::PM_TOKEN_COMMENT | crate::token_kind::PM_TOKEN_EMBDOC_BEGIN))
                     .map(|t| src.slice(t.start, t.end).trim_end_matches('\n'))
             };
             let mut idx = 0;

@@ -518,9 +518,23 @@ worktree's `.gitattributes` still apply. Those are files the user, not an MCP cl
     tokens than the whole-file one the walk goes on over its tokens (#753). Not when recovery
     resumes inside a `#{...}`, or with a heredoc left open further on: there the whole file's
     tokens are used, and the follow-ups can differ.
-- rbcop is compared with RuboCop 1.93.0 on Prism 1.9.0. A fresh install of RuboCop can resolve a later
-  Prism, which reads a few forms differently (`x = foo 1 or c` under 2.3.0), so its offenses there
-  can differ from rbcop's until rbcop moves to that Prism (#864).
+- rbcop is compared with RuboCop 1.93.0 on Prism 2.3.0, which a fresh install resolves. On Prism 1.x
+  RuboCop differs at targets from 3.3: it accepts `x = foo 1 or c`, words some `Lint/Syntax` messages
+  differently and places an invalid regexp's error on the whole literal. A bundle with rubocop-sorbet
+  is such a case: its rbi dependency does not accept Prism 2 yet (`scripts/allow-prism-2.sh`).
+- `Sorbet/EnforceSignatures` converts signatures with spoom, which fails on Prism 2
+  (`undefined method 'attach_comments!'`), so RuboCop drops those offenses there. rbcop keeps them:
+  `expected/` of `tests/autocorrect/sorbet_signatures_to_sig`, `sorbet_signatures_to_rbs` and
+  `sorbet_rbs_optional_arguments` was recorded on Prism 1.9.0, `rubocop-output/` on 2.3.0. Record
+  `expected/` again once spoom supports Prism 2.
+- Below 3.0, a command call with a `do` block as the body of an endless method
+  (`def a(x) = puts x do`) is a syntax error either way, but Prism 2.x rejects the `do` too and gives
+  another tree after it, so a follow-up error can be missing or another one
+  (`tests/prism_followups.rs`).
+- From target 3.4, RuboCop on Prism 2.3 fails on a file that passes the implicit block parameter by
+  name alone (`foo { bar(it:) }`): ``Undefined method 'name' for an instance of
+  prism::itlocalvariablereadnode``, with no other offense for the file. The code is valid, so rbcop
+  inspects the file (`tests/prism_followups.rs`).
 - `-d/--debug` (#297, tests/debug.rs) prints RuboCop's lines: each config file as it loads
   (`For <dir>: `, `configuration from`, `Inheriting `, `AllCops/Exclude `, `Plugin `, `Ignoring
   AllCops/Exclude from parent folders`), a setting an inherited file's overrides, `Use parallel by

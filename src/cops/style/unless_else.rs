@@ -25,7 +25,7 @@ impl Cop for UnlessElse {
         let correctable = !cx.ancestors.iter().any(unless_else);
         let loc = node.location();
         let u = node.as_unless_node().unwrap();
-        let kw = u.keyword_loc();
+        let kw = u.unless_keyword_loc();
         let else_kw = u.else_clause().unwrap().else_keyword_loc();
         let Some(end_kw) = u.end_keyword_loc() else { return };
         // range_between_condition_and_else / range_between_else_and_end

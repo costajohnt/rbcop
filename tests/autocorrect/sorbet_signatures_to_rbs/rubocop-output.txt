@@ -1,0 +1,16 @@
+s00.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s01.rb:3:21: F: Lint/Syntax: unexpected **nil; no keywords marker disallowed after keywords (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s02.rb:2:155: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s02.rb:2:165: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s20.rb:6:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s21.rb:2:128: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s21.rb:2:138: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s21.rb:2:139: F: Lint/Syntax: unexpected token . (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s23.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s30.rb:6:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s33.rb:4:3: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s44.rb:3:1: C: [Corrected] Sorbet/EnforceSignatures: Each method is required to have an RBS signature.
+s45.rb:2:128: F: Lint/Syntax: unexpected '=>'; expected a `)` to close the arguments (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s45.rb:2:140: F: Lint/Syntax: expected a pattern expression after `,` (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s45.rb:2:172: F: Lint/Syntax: unexpected ')', expecting end-of-input (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+s48.rb:3:21: F: Lint/Syntax: unexpected **nil; no keywords marker disallowed after keywords (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)

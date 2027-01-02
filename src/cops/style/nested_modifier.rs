@@ -60,15 +60,15 @@ fn modifier<'pr>(node: &Node<'pr>) -> Option<Modifier<'pr>> {
     }
     if let Some(n) = node.as_unless_node() {
         n.end_keyword_loc().is_none().then_some(())?;
-        return Some(Modifier { keyword: n.keyword_loc(), condition: n.predicate(), is_if: true });
+        return Some(Modifier { keyword: n.unless_keyword_loc(), condition: n.predicate(), is_if: true });
     }
     if let Some(n) = node.as_while_node() {
-        (n.closing_loc().is_none() && !n.is_begin_modifier()).then_some(())?;
-        return Some(Modifier { keyword: n.keyword_loc(), condition: n.predicate(), is_if: false });
+        (n.end_keyword_loc().is_none() && !n.is_begin_modifier()).then_some(())?;
+        return Some(Modifier { keyword: n.while_keyword_loc(), condition: n.predicate(), is_if: false });
     }
     let n = node.as_until_node()?;
-    (n.closing_loc().is_none() && !n.is_begin_modifier()).then_some(())?;
-    Some(Modifier { keyword: n.keyword_loc(), condition: n.predicate(), is_if: false })
+    (n.end_keyword_loc().is_none() && !n.is_begin_modifier()).then_some(())?;
+    Some(Modifier { keyword: n.until_keyword_loc(), condition: n.predicate(), is_if: false })
 }
 
 /// `low_precedence?`: operands that bind differently next to `&&`/`||`, or do not parse there.

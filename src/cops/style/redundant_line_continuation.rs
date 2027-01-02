@@ -32,7 +32,7 @@ impl Cop for RedundantLineContinuation {
         let sorted = translated_sorted(src);
         let string_tokens: Vec<(usize, usize)> = translated(src)
             .iter()
-            .filter(|t| t.kind == T_STRING || t.kind == sys::PM_TOKEN_STRING_CONTENT)
+            .filter(|t| t.kind == T_STRING || t.kind == crate::token_kind::PM_TOKEN_STRING_CONTENT)
             .map(|t| (t.start, t.end))
             .collect();
 
@@ -41,14 +41,14 @@ impl Cop for RedundantLineContinuation {
             let idx = sorted.partition_point(|t| t.end <= s);
             let before = (idx < sorted.len() && idx > 0).then(|| sorted[idx - 1]);
             let ending = before.is_some_and(|t| {
-                matches!(t.kind, T_STRING | sys::PM_TOKEN_STRING_END) && src.line_of(t.end) == line
+                matches!(t.kind, T_STRING | crate::token_kind::PM_TOKEN_STRING_END) && src.line_of(t.end) == line
             });
             if !ending {
                 return false;
             }
             let after = sorted.iter().find(|t| t.start >= e);
             after.is_some_and(|t| {
-                matches!(t.kind, T_STRING | sys::PM_TOKEN_STRING_BEGIN) && src.line_of(t.start) == line + 1
+                matches!(t.kind, T_STRING | crate::token_kind::PM_TOKEN_STRING_BEGIN) && src.line_of(t.start) == line + 1
             })
         };
 

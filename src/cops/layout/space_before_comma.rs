@@ -10,6 +10,6 @@ impl Cop for SpaceBeforeComma {
     }
 
     fn on_file(&self, cx: &mut Cx) {
-        helpers::space_before_punctuation::check(cx, sys::PM_TOKEN_COMMA, "comma");
+        helpers::space_before_punctuation::check(cx, crate::token_kind::PM_TOKEN_COMMA, "comma");
     }
 }

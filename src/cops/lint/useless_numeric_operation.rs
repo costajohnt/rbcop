@@ -18,7 +18,7 @@ fn useless(op: &[u8], number: i128) -> bool {
 /// `register_offense`: no correction when it would drop a comment or a heredoc body (`unsafe_replacement?`).
 fn register(cx: &mut Cx, (start, end): (usize, usize), replacement: &str) {
     use helpers::parser_tokens::{translated_sorted, within};
-    use ruby_prism_sys::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
+    use crate::token_kind::{PM_TOKEN_COMMENT, PM_TOKEN_STRING_END};
     let unsafe_replacement = cx.src.line_of(start) != cx.src.line_of(end)
         && within(&translated_sorted(cx.src), start, end)
             .iter()

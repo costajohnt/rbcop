@@ -19,7 +19,7 @@ fn def_params<'pr>(p: &ruby_prism::ParametersNode<'pr>) -> Vec<Node<'pr>> {
     v.extend(p.posts().iter());
     v.extend(p.keywords().iter());
     v.extend(p.keyword_rest());
-    v.extend(p.block().map(|b| b.as_node()));
+    v.extend(p.block());
     v.sort_by_key(|n| n.location().start_offset());
     v
 }

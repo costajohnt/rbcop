@@ -105,15 +105,15 @@ fn modifier<'pr>(p: &Node<'pr>) -> Option<(&'pr str, &'pr str)> {
         }
         Node::UnlessNode { .. } => {
             let n = p.as_unless_node().unwrap();
-            n.end_keyword_loc().is_none().then(|| (text(&n.keyword_loc()), node_text(&n.predicate())))
+            n.end_keyword_loc().is_none().then(|| (text(&n.unless_keyword_loc()), node_text(&n.predicate())))
         }
         Node::WhileNode { .. } => {
             let n = p.as_while_node().unwrap();
-            (n.closing_loc().is_none() && !n.is_begin_modifier()).then(|| (text(&n.keyword_loc()), node_text(&n.predicate())))
+            (n.end_keyword_loc().is_none() && !n.is_begin_modifier()).then(|| (text(&n.while_keyword_loc()), node_text(&n.predicate())))
         }
         Node::UntilNode { .. } => {
             let n = p.as_until_node().unwrap();
-            (n.closing_loc().is_none() && !n.is_begin_modifier()).then(|| (text(&n.keyword_loc()), node_text(&n.predicate())))
+            (n.end_keyword_loc().is_none() && !n.is_begin_modifier()).then(|| (text(&n.until_keyword_loc()), node_text(&n.predicate())))
         }
         _ => None,
     }

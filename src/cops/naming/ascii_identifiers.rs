@@ -9,8 +9,8 @@ impl Cop for AsciiIdentifiers {
         let constants = cx.cfg.bool("AsciiConstants").unwrap_or(false);
         let src = cx.src;
         for t in helpers::parser_tokens::translated(src) {
-            let identifier = t.kind == sys::PM_TOKEN_IDENTIFIER;
-            if !identifier && !(constants && t.kind == sys::PM_TOKEN_CONSTANT) {
+            let identifier = t.kind == crate::token_kind::PM_TOKEN_IDENTIFIER;
+            if !identifier && !(constants && t.kind == crate::token_kind::PM_TOKEN_CONSTANT) {
                 continue;
             }
             let text = src.slice(t.start, t.end);

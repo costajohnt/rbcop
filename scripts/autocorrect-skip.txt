@@ -6,3 +6,8 @@
 # A chef syntax-error file listed in scripts/check-skip.txt: rbcop's report lacks the parser gem's
 # follow-up Lint/Syntax error (`unknown regexp options: f`).
 chef/habitat/config/client.rb
+# On Prism 2, Sorbet/EnforceSignatures fails in RuboCop on these two (spoom: `undefined method
+# 'attach_comments!'`), so it corrects nothing where rbcop does (docs/known-gaps.md). Remove them once
+# spoom supports Prism 2.
+specs/layout/leading_comment_space/022.rb
+specs/layout/line_length/004.rb

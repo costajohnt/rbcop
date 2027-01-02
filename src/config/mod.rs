@@ -23,7 +23,7 @@ pub const RUBOCOP_VERSION: &str = "1.93.0";
 /// every fixture. scripts/rubocop.sh checks the live RuboCop against them, and a test checks that
 /// .github/workflows/ci.yml installs them (and .ruby-version names RUBY_VERSION).
 pub const PARSER_VERSION: &str = "3.3.12.0";
-pub const PRISM_VERSION: &str = "1.9.0";
+pub const PRISM_VERSION: &str = "2.3.0";
 pub const RUBOCOP_AST_VERSION: &str = "1.54.0";
 pub const RUBY_VERSION: &str = "4.0.6";
 const DOTFILE: &str = ".rubocop.yml";

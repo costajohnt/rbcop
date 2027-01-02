@@ -48,6 +48,7 @@ def lines
 end
 
 def negative_literals
+  [- 1, 2]
   foo
   puts
 end

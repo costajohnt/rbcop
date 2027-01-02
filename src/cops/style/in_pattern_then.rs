@@ -31,7 +31,7 @@ impl Cop for InPatternThen {
 
     fn on_node(&self, cx: &mut Cx, node: &Node) {
         let in_node = node.as_in_node().unwrap();
-        if in_node.then_loc().is_some() || in_node.statements().is_none() {
+        if in_node.then_keyword_loc().is_some() || in_node.statements().is_none() {
             return;
         }
         let loc = node.location();

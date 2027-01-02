@@ -1,16 +1,17 @@
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -11,7 +11,7 @@
+@@ -11,8 +11,8 @@
  
  [package]
  edition = "2021"
 -name = "ruby-prism"
--version = "1.9.0"
+-version = "2.3.0"
 +name = "rbcop-ruby-prism"
-+version = "1.9.100"
++version = "2.3.100"
  authors = [
      "Steve Loveless <steve.loveless@gmail.com>",
-@@ -31,7 +31,7 @@
+     "Ian Ker-Seymer <hello@ianks.com>",
+@@ -32,7 +32,7 @@
  autoexamples = false
  autotests = false
  autobenches = false
@@ -20,9 +21,9 @@
  keywords = [
      "ruby",
 @@ -47,7 +47,7 @@
+     "parsing",
  ]
  license = "MIT"
- license-file = "LICENSE.md"
 -repository = "https://github.com/ruby/prism"
 +repository = "https://github.com/costajohnt/rbcop"
  
@@ -30,13 +31,13 @@
  default = ["vendored"]
 --- a/build.rs
 +++ b/build.rs
-@@ -116,7 +116,8 @@
+@@ -101,7 +101,8 @@
  /// building the library.
  ///
  fn main() -> Result<(), Box<dyn std::error::Error>> {
 -    let prism_dir = format!("prism-{}", env!("CARGO_PKG_VERSION"));
 +    // rbcop patch: this package's version is not the bundled Prism's.
-+    let prism_dir = "prism-1.9.0";
++    let prism_dir = "prism-2.3.0";
      let config_path = Path::new(env!("CARGO_MANIFEST_DIR")).join("vendor").join(prism_dir).join("config.json");
  
      let config_file = std::fs::File::open(&config_path)?;

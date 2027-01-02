@@ -1,19 +1,19 @@
 # frozen_string_literal: true
 
 X = - 1
-Y = (- 1)
+Y = (- 1).freeze
 Z = [- 1].freeze
 foo.each_with_object(- 1) { |e, a| a + e }
 begin
   foo
-rescue
+rescue - 1
   bar
 end
-puts(- 1)
-puts '-1'
-puts '-1.500000'
+puts(*- 1)
+puts format('%d', - 1)
+puts format('%f', - 1.5)
 puts $~[- 1]
-puts(/(?:\-1|2)/)
+puts(/#{[- 1, 2]}/)
 puts Integer('1') + - 1
 puts foo == - 1
 puts(- 1 == foo)

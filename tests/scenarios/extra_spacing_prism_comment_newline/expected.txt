@@ -4,11 +4,13 @@ a.rb:1:1: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detecte
 a.rb:1:7: C: [Correctable] Style/CommentedKeyword: Do not place comments on the same line as the `begin` keyword.
 a.rb:4:10: C: [Correctable] Style/Semicolon: Do not use semicolons to terminate expressions.
 a.rb:4:12: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+a.rb:4:17: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
 a.rb:4:1: C: [Correctable] Style/SelfAssignment: Use self-assignment shorthand `-=`.
 a.rb:4:1: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `p`.
 a.rb:4:26: C: [Correctable] Style/Semicolon: Do not use semicolons to terminate expressions.
 a.rb:5:10: C: [Correctable] Style/Semicolon: Do not use semicolons to terminate expressions.
 a.rb:5:12: C: [Correctable] Style/RedundantBegin: Redundant `begin` block detected.
+a.rb:5:17: C: [Correctable] Layout/ExtraSpacing: Unnecessary spacing detected.
 a.rb:5:19: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `cmd`.
 a.rb:5:1: C: [Correctable] Style/SelfAssignment: Use self-assignment shorthand `-=`.
 a.rb:5:1: W: [Correctable] Lint/UselessAssignment: Useless assignment to variable - `q`.

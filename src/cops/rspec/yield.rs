@@ -57,7 +57,7 @@ impl Cop for Yield {
         {
             return;
         }
-        let Some(name) = p.block().and_then(|b| b.name()) else { return };
+        let Some(name) = p.block().and_then(|b| b.as_block_parameter_node()).and_then(|b| b.name()) else { return };
         let name = name.as_slice().to_vec();
         // calling_block?: every statement calls the block (RuboCop raises without a body)
         let Some(body) = helpers::rspec::parser_body(block.body()) else { return };

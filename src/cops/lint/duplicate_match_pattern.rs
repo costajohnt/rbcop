@@ -39,7 +39,7 @@ impl Cop for DuplicateMatchPattern {
                 ),
                 (_, Some(u)) => (
                     u.statements().and_then(|s| s.body().iter().next()),
-                    Some(cx.src.text[u.keyword_loc().start_offset()..u.predicate().location().end_offset()].to_string()),
+                    Some(cx.src.text[u.unless_keyword_loc().start_offset()..u.predicate().location().end_offset()].to_string()),
                 ),
                 _ => (Some(pattern), None),
             };

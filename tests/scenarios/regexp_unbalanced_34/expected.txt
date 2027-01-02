@@ -1,15 +1,15 @@
-bracket_first.rb:1:7: F: Lint/Syntax: empty char-class (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+bracket_first.rb:2:1: C: [Correctable] Style/Not: Use `!` instead of `not`.
 bracket_first_negated.rb:2:1: C: [Correctable] Style/Not: Use `!` instead of `not`.
-comment.rb:1:5: F: Lint/Syntax: end pattern in group: /(?#a/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-extended.rb:1:5: F: Lint/Syntax: premature end of char-class: /   a # )   [z # ) /x (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+comment.rb:1:7: F: Lint/Syntax: end pattern in group: /(?#a/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+extended.rb:3:3: F: Lint/Syntax: premature end of char-class: /   a # )   [z # ) /x (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 extended_valid.rb:5:1: C: [Correctable] Style/Not: Use `!` instead of `not`.
 interpolated.rb:2:1: C: [Correctable] Style/Not: Use `!` instead of `not`.
-name.rb:1:5: F: Lint/Syntax: invalid group name <a>: /(?<a/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-negated_empty.rb:1:5: F: Lint/Syntax: empty char-class: /[^]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-nested.rb:1:5: F: Lint/Syntax: premature end of char-class: /[a[b]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-nested_empty.rb:1:9: F: Lint/Syntax: empty char-class (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-paren.rb:1:5: F: Lint/Syntax: unmatched close parenthesis: /a)/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-two.rb:1:5: F: Lint/Syntax: premature end of char-class: /[a/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-two.rb:2:5: F: Lint/Syntax: unmatched close parenthesis: /b)/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
-unclosed.rb:1:5: F: Lint/Syntax: premature end of char-class: /[a-z/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+name.rb:1:9: F: Lint/Syntax: invalid group name <a>: /(?<a/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+negated_empty.rb:1:8: F: Lint/Syntax: empty char-class: /[^]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+nested.rb:1:6: F: Lint/Syntax: premature end of char-class: /[a[b]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+nested_empty.rb:1:6: F: Lint/Syntax: premature end of char-class: /[a[]]/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+paren.rb:1:7: F: Lint/Syntax: unmatched close parenthesis: /a)/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+two.rb:1:6: F: Lint/Syntax: premature end of char-class: /[a/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+two.rb:2:7: F: Lint/Syntax: unmatched close parenthesis: /b)/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+unclosed.rb:1:6: F: Lint/Syntax: premature end of char-class: /[a-z/ (Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
 valid.rb:2:1: C: [Correctable] Style/Not: Use `!` instead of `not`.

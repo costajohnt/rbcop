@@ -15,10 +15,10 @@ fn modifier_op(n: &Node) -> bool {
         return u.end_keyword_loc().is_none();
     }
     if let Some(w) = n.as_while_node() {
-        return w.closing_loc().is_none();
+        return w.end_keyword_loc().is_none();
     }
     if let Some(u) = n.as_until_node() {
-        return u.closing_loc().is_none();
+        return u.end_keyword_loc().is_none();
     }
     n.as_rescue_modifier_node().is_some()
 }

@@ -100,7 +100,7 @@ impl Cop for NonNilCheck {
             if is_pattern_guard(parent_node, &cx.ancestors[..pi]) {
                 return;
             }
-            let kw = parent.keyword_loc();
+            let kw = parent.unless_keyword_loc();
             let recv = call.receiver();
             let fix = recv.as_ref().map_or("self", node_text).to_string();
             let keep = removes_heredoc(cx, (s, e), recv.as_ref());
@@ -120,7 +120,7 @@ fn removes_heredoc(cx: &Cx, (s, e): (usize, usize), receiver: Option<&Node>) -> 
     let Some(r) = receiver.map(helpers::node_types::range) else { return false };
     cx.src.line_of(s) != cx.src.line_of(e)
         && cx.src.tokens().iter().any(|t| {
-            t.kind == sys::PM_TOKEN_HEREDOC_END && s <= t.start && t.end <= e && !(r.0 <= t.start && t.end <= r.1)
+            t.kind == crate::token_kind::PM_TOKEN_HEREDOC_END && s <= t.start && t.end <= e && !(r.0 <= t.start && t.end <= r.1)
         })
 }
 

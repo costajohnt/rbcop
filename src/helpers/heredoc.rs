@@ -56,24 +56,30 @@ pub fn parts(node: &Node) -> Option<(Span, Span, bool)> {
     let (opening, closing, empty) = match node {
         Node::StringNode { .. } => {
             let n = node.as_string_node()?;
-            (n.opening_loc()?, n.closing_loc()?, n.content_loc().as_slice().is_empty())
+            (n.opening_loc()?, n.closing_loc(), n.content_loc().as_slice().is_empty())
         }
         Node::InterpolatedStringNode { .. } => {
             let n = node.as_interpolated_string_node()?;
-            (n.opening_loc()?, n.closing_loc()?, n.parts().is_empty())
+            (n.opening_loc()?, n.closing_loc(), n.parts().is_empty())
         }
         Node::XStringNode { .. } => {
             let n = node.as_x_string_node()?;
-            (n.opening_loc(), n.closing_loc(), n.content_loc().as_slice().is_empty())
+            (n.opening_loc(), Some(n.closing_loc()), n.content_loc().as_slice().is_empty())
         }
         _ => {
             let n = node.as_interpolated_x_string_node()?;
-            (n.opening_loc(), n.closing_loc(), n.parts().is_empty())
+            (n.opening_loc(), Some(n.closing_loc()), n.parts().is_empty())
         }
     };
-    let close = closing.as_slice();
-    let trim = close.iter().rev().take_while(|&&b| b == b'\n' || b == b'\r').count();
-    let end = (closing.start_offset(), closing.end_offset() - trim);
+    // A heredoc unterminated at the end of the file (`<<''` and nothing after) has no closing in
+    // Prism 2.x; the parser gem ends it at the end of the file.
+    let end = match closing {
+        Some(closing) => {
+            let trim = closing.as_slice().iter().rev().take_while(|&&b| b == b'\n' || b == b'\r').count();
+            (closing.start_offset(), closing.end_offset() - trim)
+        }
+        None => (node.location().end_offset(), node.location().end_offset()),
+    };
     Some(((opening.start_offset(), opening.end_offset()), end, empty))
 }
 
